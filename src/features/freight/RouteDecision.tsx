@@ -18,6 +18,16 @@ type Decision = {
 };
 
 const decisions: Partial<Record<string, Partial<Record<string, Decision>>>> = {
+  kazakhstan: { pt: {
+    source: 'central_asia_route_builder',
+    title: 'Quando os paletes chegam ao armazém em Almaty?',
+    intro: 'Use a mesma lista de paletes e a mesma data de recebimento nas duas propostas. Na ferrovia, verifique a data de retirada no terminal. No rodoviário, confira o horário previsto de entrega na doca.',
+    options: [
+      { name: 'Ferrovia até o terminal em Almaty', handoff: 'Peça o nome da estação, a data prevista de liberação e o contato que avisa quando os paletes estiverem disponíveis para retirada.', charges: 'Separe a ferrovia da retirada no terminal, da armazenagem se houver e do veículo até o armazém.', destination: 'Cazaquistão · terminal em Almaty', quoteNote: 'Cotar ferrovia até o terminal em Almaty. Indicar estação, data de disponibilização, custo da retirada e estimativa do trecho até o armazém.' },
+      { name: 'Rodoviário até o armazém em Almaty', handoff: 'Informe a doca, o horário em que o veículo pode entrar e a data-limite para repor o estoque. Confirme se há transferência entre veículos.', charges: 'Peça o valor até a doca e confirme se espera, transferência e descarga estão incluídas.', destination: 'Cazaquistão · armazém em Almaty', quoteNote: 'Cotar rodoviário até o armazém em Almaty. Detalhar recebimento na doca, data-limite, eventuais transferências, espera e descarga.' },
+    ],
+    note: 'Confirme o trajeto, a disponibilidade e o prazo de cada etapa na proposta para a sua carga.',
+  }},
   kyrgyzstan: { pt: {
     source: 'central_asia_route_builder',
     title: 'Um armazém em Bishkek ou entregas separadas para Osh?',
@@ -138,7 +148,16 @@ const decisions: Partial<Record<string, Partial<Record<string, Decision>>>> = {
     ],
     note:'请分别注明发车依据、到站可提时间和到仓签收日。路线及货物可接条件以逐票书面确认为准。',
   }},
-  turkmenistan: { zh: {
+  turkmenistan: { pt: {
+    source: 'central_asia_route_builder',
+    title: 'Em Asgabate, o importador retira ou o transportador entrega a máquina?',
+    intro: 'Antes de escolher, confirme quem recebe a carga quando ela é liberada. Se for usar o próprio veículo, verifique a capacidade de carregamento no local. Se for entrega no endereço, confirme espaço e equipamento de descarga.',
+    options: [
+      { name: 'Retirada no ponto de entrega em Asgabate', handoff: 'Confirme endereço, horário de atendimento e autorização do motorista. Informe o peso da caixa mais pesada e as condições para carregá-la no veículo do importador.', charges: 'Veja se o carregamento está incluído e quanto custa manter a caixa no local caso a retirada atrase.', destination: 'Turcomenistão · retirada em Asgabate', quoteNote: 'Cotar retirada em Asgabate. Identificar local, autorização do motorista, equipamento de carregamento e eventual armazenagem.' },
+      { name: 'Entrega no armazém indicado pelo comprador', handoff: 'Informe o endereço final, medidas da entrada, janela de recebimento e contato que vai assinar. Defina de quem é o equipamento para içar ou descarregar.', charges: 'Discrimine o veículo local, a descarga no endereço e eventual espera ou reagendamento.', destination: 'Turcomenistão · armazém indicado', quoteNote: 'Cotar entrega no armazém. Confirmar cidade, endereço, altura da entrada, equipamento de descarga e responsabilidade por espera e assinatura.' },
+    ],
+    note: 'A proposta deve nomear o ponto de entrega, quem assume a máquina após a liberação e como será registrado o recebimento.',
+  }, zh: {
     source: 'central_asia_route_builder',
     title: '设备到了阿什哈巴德，买家派车提货还是让承运商送仓？',
     intro: '先问当地进口方能否在放货后安排车辆。能自提就报现场交接；需要送仓就把仓库门高、可用吊装设备和签收联系人写进询价。',

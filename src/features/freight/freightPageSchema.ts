@@ -2,6 +2,7 @@ import {isCandidate,candidateInfo,candidateLocale,candidateSchema,candidateTrail
 import { centralAsiaHeadline, centralAsiaIntro } from './centralAsiaOverviewIntro';
 import { COMPANY } from '../../config/companyIdentity';
 import { resolveEurasiaIntro } from './eurasiaPageIntro';
+import { portugueseCentralAsiaFreight } from './portugueseCentralAsiaFreight';
 import centralAfricaCopy from './centralAfricaCopy.json';
 import marketRegions from './marketRegions.json';
 import {isNewMarket,newMarketMetadata,type NewMarketLocale} from './new-markets/model';
@@ -36,9 +37,9 @@ export function freightPageInfo(path:string,language?:string){
  const isRussiaRu = slug === 'russia' && locale === 'ru';
  const isKazakhstanRu = slug === 'kazakhstan' && locale === 'ru';
  const destination=destinationForm(freightCountries[slug]||slug,locale,name);
- if(locale==='pt' && (slug==='kyrgyzstan' || slug==='tajikistan')){
-  const intro=resolveEurasiaIntro(slug,locale)!;
-  return {slug,locale,prefix,name,url:`${origin}${prefix}/${last}/`,title:intro.headline+' | DDNZ',description:intro.subheadline,language:locale};
+ const portuguese = locale === 'pt' ? portugueseCentralAsiaFreight[slug] : undefined;
+ if (portuguese) {
+  return {slug,locale,prefix,name,url:`${origin}${prefix}/${last}/`,title:portuguese.headline+' | DDNZ',description:portuguese.description??portuguese.subheadline,language:locale};
  }
  const description = isKazakhstanRu
   ? 'Автоперевозки и доставка грузов по железной дороге из Китая в Казахстан. Укажите маршрут и параметры груза, чтобы запросить расчёт стоимости у Heaven Born.'

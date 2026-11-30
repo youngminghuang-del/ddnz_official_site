@@ -1,7 +1,9 @@
 type FreightCopy = {
   headline: string;
   subheadline: string;
+  description?: string;
   arrival: string;
+  arrivalText?: string;
   preparation: string;
   checks: readonly (readonly [string, string])[];
   equipment: string;
@@ -13,6 +15,48 @@ type FreightCopy = {
 };
 
 export const portugueseCentralAsiaFreight: Partial<Record<string, FreightCopy>> = {
+  kazakhstan: {
+    headline: 'Frete da China ao Cazaquistão: reposição em Almaty',
+    subheadline: 'Precisa repor estoque em Almaty? Compare a retirada no terminal ferroviário com a entrega rodoviária ao seu armazém usando a mesma data-limite de recebimento.',
+    description: 'Cote frete da China para Almaty, no Cazaquistão. Compare ferrovia até o terminal e rodoviário ao armazém, com prazos e custos por trecho.',
+    arrival: 'Confirme quando o estoque estará disponível em Almaty',
+    arrivalText: 'Informe a data em que o estoque precisa estar no armazém. Se a proposta terminar no terminal ferroviário, some o tempo para liberação, retirada e transporte local antes de comparar com a entrega rodoviária.',
+    preparation: 'O que informar para comparar as duas propostas',
+    checks: [
+      ['Passe a data de disponibilidade de cada fornecedor', 'Se as fábricas liberarem a mercadoria em dias diferentes, identifique o lote prioritário e a data-limite de recebimento. Pergunte quanto custa aguardar a consolidação ou separar a reposição urgente.'],
+      ['Combine o agendamento com o armazém', 'Confirme o endereço, o horário da doca e o contato que recebe os paletes em Almaty. Se o comprador for retirar no terminal, indique quem agenda o veículo local e recebe o aviso de liberação.'],
+    ],
+    equipment: 'Paletes de estoque e peças de reposição',
+    equipmentBody: 'Agrupe a lista de paletes por fornecedor e produto, com peso e dimensões externas. Identifique as caixas que precisam chegar primeiro e confirme se a doca consegue descarregar o palete mais pesado.',
+    faqTitle: 'Dúvidas sobre a reposição do estoque em Almaty',
+    faqs: [
+      ['Como comparar um prazo até o terminal e outro até o armazém?', 'Peça a data prevista de disponibilização no terminal e o tempo para retirar e chegar à doca. Só então compare a previsão de recebimento com a proposta rodoviária.'],
+      ['E se uma fábrica atrasar a entrega ao depósito na China?', 'Informe quais itens não podem esperar. Peça ao transportador o impacto em data e custo se o lote prioritário seguir separado, sem alterar os demais volumes da comparação.'],
+    ],
+    next: 'Cote a reposição com a mesma data de recebimento',
+    brief: 'Envie cidades de coleta na China, datas por fornecedor, lista de paletes e endereço em Almaty. Indique se a sua equipe já tem transporte do terminal até o armazém.',
+  },
+  turkmenistan: {
+    headline: 'Frete da China ao Turcomenistão: retirada ou entrega em Asgabate',
+    subheadline: 'Vai receber máquinas ou peças em Asgabate (Ashgabat)? Compare a retirada pelo importador com a entrega no armazém e confirme quem fornece o equipamento de descarga.',
+    description: 'Cote máquinas e peças da China ao Turcomenistão. Compare retirada em Asgabate e entrega no armazém, com custos de carga e descarga separados.',
+    arrival: 'Defina quem pega a carga após a liberação em Asgabate',
+    arrivalText: 'Se o importador retirar o equipamento, peça o local, o horário e o procedimento de autorização do motorista. Para envio a um armazém em Asgabate ou em Turcomenabate, dê o endereço completo e confirme se a proposta inclui apenas a entrega ou também a descarga.',
+    preparation: 'Verifique se a máquina cabe no veículo e no portão',
+    checks: [
+      ['Confirme a autorização de retirada', 'Peça ao importador que valide os documentos aplicáveis, o contato de liberação e os dados que o motorista deve apresentar no local de retirada.'],
+      ['Dimensione a descarga no endereço final', 'Informe altura do portão, espaço para manobra e peso, centro de gravidade e pontos de içamento da caixa. Combine quem fornece a empilhadeira ou o guindaste e quem assina o recebimento.'],
+    ],
+    equipment: 'Ficha da caixa da máquina',
+    equipmentBody: 'Anexe um desenho ou foto da caixa com dimensões, peso bruto e pontos de içamento. No caso de retirada, confirme a capacidade tanto do veículo do comprador quanto do equipamento disponível para carregar a caixa.',
+    faqTitle: 'Dúvidas sobre retirada e descarga no Turcomenistão',
+    faqs: [
+      ['Posso enviar meu próprio veículo para retirar a carga?', 'Confirme com o importador o endereço e as regras do ponto de retirada. Peça ao operador a capacidade de carregamento para verificar se o veículo é compatível com a caixa.'],
+      ['A entrega no endereço inclui tirar a máquina do caminhão?', 'Peça que a proposta diga quem descarrega e com qual equipamento. Inclua o horário da doca e o tempo de espera previsto se o recebimento atrasar.'],
+    ],
+    next: 'Cote retirada em Asgabate ou entrega até o seu endereço',
+    brief: 'Informe a origem na China, o peso e as dimensões do maior volume e o responsável pela importação. Para entrega no armazém, acrescente o endereço, as condições de acesso e o equipamento de descarga.',
+  },
   kyrgyzstan: {
     headline: 'Frete da China ao Quirguistão: entregas em Bishkek e Osh',
     subheadline: 'Compra de várias fábricas na China? Cote um armazém em Bishkek ou entregas separadas em Bishkek e Osh, com os custos de cada destino.',
