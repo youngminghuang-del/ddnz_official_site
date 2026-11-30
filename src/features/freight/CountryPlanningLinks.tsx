@@ -15,6 +15,17 @@ const pilotNotes: Record<string, Record<string, PlanningNote>> = {
     chile: ['Organiser le retrait et la restitution au Chili', 'Demandez à l’agent le terminal indiqué au connaissement, la disponibilité du conteneur et le lieu de retour du vide. Donnez au camionneur l’adresse et la plage de réception à Santiago.'],
     argentina: ['Préparer deux dossiers pour Buenos Aires', 'Si l’échantillon part avant le réassort, distinguez les listes de colis et les destinataires. Pour le stock, confirmez l’importateur, le retrait au terminal ou au dépôt et le créneau de réception.'],
   },
+  ru: {
+    chile: ['Подготовьте вывоз и возврат контейнера в Чили', 'Попросите агента сверить терминал в коносаменте, статус выдачи и площадку возврата порожнего контейнера. Передайте водителю адрес и часы приёмки в Сантьяго.'],
+    argentina: ['Подготовьте два комплекта данных для Буэнос-Айреса', 'Разведите образец и товарную партию по упаковочным листам и получателям. Для складской партии уточните импортёра, место выдачи и окно разгрузки.'],
+  },
+  ar: {
+    chile: ['رتّب استلام الحاوية وإعادتها في تشيلي', 'اطلب من الوكيل مطابقة المحطة في بوليصة الشحن مع إشعار الإفراج وتأكيد موقع إعادة الحاوية الفارغة. أرسل للسائق عنوان مستودع سانتياغو وساعات الاستلام.'],
+    argentina: ['جهّز ملفين للشحن إلى بوينس آيرس', 'إذا سبقت العينة شحنة المخزون، افصل قوائم الطرود والمستلمين. أكّد مستورد الدفعة التجارية ومكان استلامها وموعد دخول الشاحنة إلى المستودع.'],
+    kyrgyzstan: ['جهّز الاستلام في قيرغيزستان', 'اطلب من المستورد أو وسيطه تأكيد الوثائق اللازمة. عند توزيع الشحنة على مدينتين، سلّم قائمة منفصلة لكل مستودع تشمل علامات الطرود واسم مسؤول الاستلام.'],
+    tajikistan: ['رتّب التسليم في المستودع الطاجيكي', 'راجع مع الوسيط وثائق هذه الشحنة. إذا نُقلت الحمولة إلى شاحنة، اتفق مع الطرف الذي يستلمها على موعد التحويل ونافذة الدخول ومعدات التفريغ في العنوان النهائي.'],
+    turkmenistan: ['اتفق على إجراءات الاستلام في عشق آباد', 'اطلب من المستورد تأكيد نقطة الإفراج وتفويض السائق والمرجع الذي سيستخدمه للاستلام. أرسل للناقل تفاصيل رصيف المستودع وبيانات الموقّع إذا شمل العرض التوصيل.'],
+  },
   es: {
     kyrgyzstan: ['Prepare la recepción en Kirguistán', 'Pida al importador o a su agente que confirme la documentación aplicable. Para dos entregas, identifique las marcas y los destinatarios por ciudad antes de recoger la carga.'],
     tajikistan: ['Prepare la entrega en la bodega tayika', 'Confirme con el agente los documentos que corresponden a ese embarque. Si el último tramo es en camión, indique acceso, horario y medios de descarga en el domicilio pactado.'],
@@ -26,12 +37,15 @@ const pilotNotes: Record<string, Record<string, PlanningNote>> = {
 type Region = 'central-asia' | 'latin-america';
 const regionalLinks: Record<Region, Record<string, { href: string; label: string }[]>> = {
   'central-asia': {
+    ar: [{ href: '/ar/shipping-from-china-to-central-asia/', label: 'اطّلع على دليل الشحن إلى آسيا الوسطى' }],
     en: [{ href: '/shipping-from-china-to-central-asia/#central-asia-shipping-checklist', label: 'See the Central Asia shipment checklist and FAQs' }],
     zh: [{ href: '/zh-cn/shipping-from-china-to-central-asia/#central-asia-shipping-checklist', label: '查看中亚口岸、单证与运输常见问题' }],
     fr: [{ href: '/fr/shipping-from-china-to-central-asia/', label: 'Consulter le guide du fret en Asie centrale' }],
     es: [{ href: '/es/shipping-from-china-to-central-asia/', label: 'Consultar la guía de transporte a Asia Central' }],
   },
   'latin-america': {
+    ru: [{ href: '/ru/shipping-from-china-to-latin-america/', label: 'Сравнить варианты перевозки по Латинской Америке' }],
+    ar: [{ href: '/ar/shipping-from-china-to-latin-america/', label: 'قارن خيارات الشحن إلى أمريكا اللاتينية' }],
     fr: [{ href: '/fr/shipping-from-china-to-latin-america/', label: 'Comparer les options de fret en Amérique latine' }],
     es: [
       { href: '/es/shipping-from-china-to-latin-america/#latin-america-shipping-checklist', label: 'Comparar modalidades y preparar el despacho en Latinoamérica' },

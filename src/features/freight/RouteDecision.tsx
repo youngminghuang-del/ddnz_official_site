@@ -54,6 +54,15 @@ const decisions: Partial<Record<string, Partial<Record<string, Decision>>>> = {
       {name:'Reparto entre Biskek y Osh', handoff:'Asigne marcas, bultos y peso a cada ciudad. Pregunte dónde se separa la carga y quién firma en cada destino.', charges:'Separe el costo de clasificación, el segundo reparto y las dos entregas.', destination:'Kirguistán · Biskek / Osh', quoteNote:'Cotizar reparto en Biskek y Osh. Detallar punto de separación, segundo tramo y comprobantes de recepción.'},
     ],
     note:'El transportista confirma el paso y los cambios de vehículo según el lote y la fecha.',
+  }, ar: {
+    source: 'central_asia_route_builder',
+    title: 'مستودع واحد في بيشكيك أم تسليم في بيشكيك وأوش؟',
+    intro: 'اطلب من الناقل تحديد المعبر المقترح لشحنتك، مثل إركشتام أو تورغارت. قارن خطتي الاستلام باستخدام قائمة الطرود نفسها.',
+    options: [
+      {name:'مستودع واحد في بيشكيك', handoff:'أرسل عنوان المستودع وساعات التفريغ واسم من يوقّع عند الاستلام.', charges:'اطلب تفصيل انتظار الحدود وتبديل الشاحنة عند الحاجة والتفريغ في المستودع.', destination:'قيرغيزستان · بيشكيك', quoteNote:'اطلب عرض سعر إلى مستودع واحد في بيشكيك مع تحديد المعبر وتبديل الشاحنة عند الحاجة ونطاق التفريغ.'},
+      {name:'توزيع بين بيشكيك وأوش', handoff:'وزّع علامات الطرود وعددها ووزنها على المدينتين وحدّد نقطة الفرز ومستلم كل دفعة.', charges:'افصل تكلفة الفرز والرحلة الثانية وإثبات التسليم في كل مدينة.', destination:'قيرغيزستان · بيشكيك / أوش', quoteNote:'اطلب تسعير التوزيع بين بيشكيك وأوش. بيّن نقطة الفرز وأجرة الرحلة الثانية وإثبات التسليم في المدينتين.'},
+    ],
+    note:'يؤكّد الناقل المعبر وأي تبديل للمركبة وفق البضاعة وتاريخ جاهزيتها.',
   }},
   tajikistan: { en: {
     source: 'central_asia_route_builder',
@@ -91,6 +100,25 @@ const decisions: Partial<Record<string, Partial<Record<string, Decision>>>> = {
       {name:'Tren con último tramo en camión', handoff:'Pida el nombre de la última estación, el lugar de transbordo y quién recoge allí la carga.', charges:'Desglose la maniobra, el almacenaje breve y el camión al domicilio pactado.', destination:'Tayikistán · Dusambé / Juyand', quoteNote:'Cotizar tren más camión. Indicar estación final, responsable del retiro, almacenaje y transporte a bodega.'},
     ],
     note:'Confirme que la combinación propuesta está disponible para la carga y fecha concretas.',
+  }, ar: {
+    source: 'central_asia_route_builder',
+    title: 'دوشنبه أو خجند: طريق بري كامل أم قطار يتبعه نقل بالشاحنة؟',
+    intro: 'ثبّت عنوان المستودع وأبعاد الطرود في العرضين. اسأل من يستلم البضاعة عند كل انتقال، وما إذا كان الوصول يوافق ساعات عمل المستودع.',
+    options: [
+      {name:'نقل بري حتى المستودع', handoff:'حدّد دول العبور واسأل إن كانت مركبة المرحلة الأخيرة تصل إلى ساحة الاستلام.', charges:'أكّد فترة الانتظار المشمولة عند المعبر والمستودع ومن يتحمل التفريغ.', destination:'طاجيكستان · دوشنبه / خجند', quoteNote:'اطلب تسعير النقل البري إلى عنوان المستودع. حدّد دول العبور وأي تبديل للشاحنة والانتظار والتفريغ.'},
+      {name:'قطار ثم شاحنة إلى المستودع', handoff:'اطلب اسم آخر محطة تخدم الشحنة فعلياً ومكان نقل الحمولة ومن يرسل الشاحنة لاستلامها.', charges:'افصل أجرة المناولة والتخزين القصير والنقل من نقطة التحويل إلى المستودع.', destination:'طاجيكستان · دوشنبه / خجند', quoteNote:'اطلب تسعير القطار ثم الشاحنة. حدّد آخر محطة ومسؤول الاستلام وتكاليف المناولة والتخزين والنقل الأخير.'},
+    ],
+    note:'أكّد توافر المسار الكامل ونقاط التسليم والمسؤولية عند تأخّر الاستلام.',
+  }},
+  turkmenistan: { ar: {
+    source: 'central_asia_route_builder',
+    title: 'عشق آباد: استلام من نقطة التسليم أم توصيل إلى المستودع؟',
+    intro: 'ابدأ بتحديد من يتسلّم الشحنة بعد الإفراج عنها في عشق آباد. قارن الاستلام بمركبتك مع طلب توصيل إلى مستودعك، وحدّد نقطة انتهاء كل عرض.',
+    options: [
+      {name:'استلام من نقطة التسليم في عشق آباد', handoff:'اطلب عنوان نقطة الاستلام وساعاتها والمستند المطلوب لتفويض السائق. حدّد قدرة مركبتك على تحميل أكبر طرد.', charges:'تحقّق من رسوم المناولة والتخزين وكيف تُحسب إذا تأخرت المركبة.', destination:'تركمانستان · عشق آباد', quoteNote:'اطلب سعراً حتى نقطة الاستلام في عشق آباد. حدّد العنوان والتفويض وساعات العمل ورسوم المناولة والتخزين.'},
+      {name:'توصيل إلى مستودع المستلم', handoff:'أرسل الحي والعنوان وموعد الدخول وسعة معدات الرفع في المستودع. سمّ الشخص المخوّل بالتوقيع على التسليم.', charges:'اطلب تفصيل التوصيل المحلي وانتظار السائق والتفريغ ومصاريف إعادة المحاولة عند تعذّر الدخول.', destination:'تركمانستان · مستودع في عشق آباد', quoteNote:'اطلب سعراً إلى المستودع في عشق آباد يشمل تفصيلاً للتوصيل والانتظار والتفريغ وشروط إعادة محاولة التسليم.'},
+    ],
+    note:'أكّد نقطة الإفراج ونطاق التسليم مع المستورد والناقل قبل الحجز.',
   }},
   chile: { es: {
     source: 'international_country',
@@ -110,6 +138,24 @@ const decisions: Partial<Record<string, Partial<Record<string, Decision>>>> = {
       {name:'Via Valparaíso', handoff:'Faites coïncider le créneau de retrait avec les heures de réception de l’entrepôt à Santiago.', charges:'Chiffrez le même domicile et précisez à partir de quand l’attente camion est facturée.', destination:'Chili · Valparaíso → Santiago', quoteNote:'Comparer via Valparaíso vers la même adresse. Préciser le terminal, le retrait et l’attente camion.'},
     ],
     note:'Le service maritime et les créneaux se confirment pour la date, le terminal et le conteneur retenus.',
+  }, ru: {
+    source: 'international_country',
+    title: 'Сан-Антонио или Вальпараисо для доставки в Сантьяго?',
+    intro: 'Запросите два расчёта для одного контейнера и одного склада в Сантьяго. Сравните названный терминал, окно вывоза и место возврата порожнего контейнера.',
+    options: [
+      {name:'Через Сан-Антонио', handoff:'Уточните терминал выгрузки и кто согласует выпуск с агентом и водителем.', charges:'Разделите услуги терминала, рейс до Сантьяго и возврат порожнего контейнера.', destination:'Чили · Сан-Антонио → Сантьяго', quoteNote:'Рассчитать через Сан-Антонио до склада в Сантьяго. Указать терминал, окно вывоза и место возврата порожнего контейнера.'},
+      {name:'Через Вальпараисо', handoff:'Сверьте время вывоза с часами приёмки склада и уточните, возможен ли въезд тягача.', charges:'Запросите расчёт на тот же адрес и уточните, когда начисляется плата за ожидание.', destination:'Чили · Вальпараисо → Сантьяго', quoteNote:'Рассчитать через Вальпараисо до того же склада. Указать терминал, окно вывоза и условия платного ожидания.'},
+    ],
+    note:'Терминал, рейс и часы выдачи уточняются для выбранного судна и даты отправки.',
+  }, ar: {
+    source: 'international_country',
+    title: 'سان أنطونيو أم فالبارايسو للتسليم في سانتياغو؟',
+    intro: 'اطلب تسعير الحاوية نفسها إلى عنوان مستودع واحد في سانتياغو. قارن محطة التفريغ وموعد استلام الحاوية وموقع إعادتها فارغة.',
+    options: [
+      {name:'عبر سان أنطونيو', handoff:'حدّد محطة التفريغ واسأل من ينسق الإفراج والاستلام مع وكيل الشحن والسائق.', charges:'اطلب فصل رسوم المحطة عن النقل إلى سانتياغو وتكلفة إعادة الحاوية الفارغة.', destination:'تشيلي · سان أنطونيو إلى سانتياغو', quoteNote:'قارن الشحن عبر سان أنطونيو إلى مستودع سانتياغو. حدّد محطة التفريغ وموعد الاستلام ومكان إعادة الحاوية الفارغة.'},
+      {name:'عبر فالبارايسو', handoff:'طابق موعد استلام الحاوية مع ساعات عمل المستودع وتحقّق من إمكانية دخول الشاحنة.', charges:'اطلب تسعير النقل إلى العنوان نفسه وحدّد متى تبدأ رسوم انتظار الشاحنة.', destination:'تشيلي · فالبارايسو إلى سانتياغو', quoteNote:'قارن الشحن عبر فالبارايسو إلى المستودع نفسه. حدّد المحطة وموعد الاستلام وشروط احتساب انتظار الشاحنة.'},
+    ],
+    note:'أكّد المحطة وموعد الاستلام للرحلة وتاريخ الشحن المختارين.',
   }},
   argentina: { es: {
     source: 'international_country',
@@ -129,12 +175,32 @@ const decisions: Partial<Record<string, Partial<Record<string, Decision>>>> = {
       {name:'Réassort commercial par Buenos Aires', handoff:'Identifiez le terminal ou dépôt, le courtier et la personne qui réserve le créneau de retrait.', charges:'Détaillez le retrait, le stockage éventuel et le trajet jusqu’à l’entrepôt.', destination:'Argentine · Port de Buenos Aires', quoteNote:'Chiffrer le réassort via Buenos Aires. Séparer terminal ou dépôt, retrait et livraison à l’entrepôt.'},
     ],
     note:'Faites confirmer à l’importateur les documents et les responsabilités propres à chaque envoi.',
+  }, ru: {
+    source: 'international_country',
+    title: 'Буэнос-Айрес: образец на проверку и отдельное пополнение склада',
+    intro: 'У образца есть дата проверки, у складской партии — график приёмки. Передайте отдельный список мест и ответственного получателя для каждой отправки.',
+    options: [
+      {name:'Образец для проверки', handoff:'Укажите размеры упаковки, заявленную стоимость, контакт получателя и крайний день получения.', charges:'Уточните цену до точки приёмки и какие операции по прибытии оплачиваются отдельно.', destination:'Аргентина · Буэнос-Айрес', quoteNote:'Рассчитать образец отдельно. Указать доступный способ перевозки, крайний срок получения и точку передачи.'},
+      {name:'Пополнение склада через порт', handoff:'Согласуйте с импортёром терминал или склад выдачи и кто запишет машину на вывоз.', charges:'Разделите морскую перевозку, вывоз, хранение при необходимости и доставку на склад.', destination:'Аргентина · порт Буэнос-Айреса', quoteNote:'Рассчитать складскую партию через Буэнос-Айрес. Раздельно указать терминал, вывоз, возможное хранение и доставку на склад.'},
+    ],
+    note:'Попросите импортёра проверить документы и объём услуг отдельно по каждой отправке.',
+  }, ar: {
+    source: 'international_country',
+    title: 'بوينس آيرس: عينة للتقييم وشحنة مستقلة لتجديد المخزون',
+    intro: 'حدّد آخر موعد لاستلام العينة وموعد استقبال دفعة المخزون في المستودع. أعدّ لكل دفعة قائمة طرود وبيانات المستلم قبل طلب السعر.',
+    options: [
+      {name:'عينة للتقييم', handoff:'أرسل أبعاد الطرد وقيمته المصرّح بها واسم المستلم وآخر يوم للاستلام.', charges:'أكّد نطاق السعر حتى نقطة الاستلام وحدّد العمليات المحلية التي تُحسب منفصلة.', destination:'الأرجنتين · بوينس آيرس', quoteNote:'اطلب عرضاً مستقلاً للعينة يبيّن وسيلة النقل المتاحة وآخر موعد للاستلام ونقطة التسليم.'},
+      {name:'دفعة تجديد المخزون عبر الميناء', handoff:'نسّق مع المستورد لتحديد محطة التفريغ أو مستودع الإفراج ومن يحجز موعد استلام الشاحنة.', charges:'اطلب فصل أجرة النقل البحري والاستلام والتخزين عند الحاجة والنقل إلى المستودع.', destination:'الأرجنتين · ميناء بوينس آيرس', quoteNote:'اطلب سعراً لدفعة المخزون عبر ميناء بوينس آيرس مع تفصيل المحطة والاستلام والتخزين المحتمل والنقل إلى المستودع.'},
+    ],
+    note:'اطلب من المستورد مراجعة مستندات كل دفعة وتقسيم المسؤوليات قبل الحجز.',
   }},
 };
 
 const labels = {
   en: {option:'Delivery option', handoff:'What to confirm at handover', charges:'Charges to itemise', quote:'Get a quote for this option', reference:'See route timing and sources'},
   zh: {option:'报价方案', handoff:'交接要确认什么', charges:'哪些费用要单列', quote:'按此方案询价', reference:'查看线路时效及来源'},
+  ru: {option:'Вариант доставки', handoff:'Что подтвердить при передаче', charges:'Какие расходы выделить', quote:'Запросить расчёт этого варианта', reference:'Сроки перевозки и источники'},
+  ar: {option:'خيار التسليم', handoff:'ما الذي يجب تأكيده عند التسليم', charges:'التكاليف التي تُفصّل', quote:'اطلب عرض سعر لهذا الخيار', reference:'راجع المدد والمصادر'},
   fr: {option:'Option de livraison', handoff:'Points de remise à confirmer', charges:'Frais à détailler', quote:'Demander un devis pour cette option', reference:'Consulter les délais et les sources'},
   es: {option:'Opción', handoff:'Qué confirmar para la entrega', charges:'Qué costos separar', quote:'Cotizar esta opción', reference:'Ver plazos y fuentes de la ruta'},
 };
@@ -146,7 +212,7 @@ export function routeDecision(country: string, locale: string) {
 export default function RouteDecision({decision, country, locale}: {decision: Decision; country: string; locale: string}) {
   const text = labels[locale as keyof typeof labels] ?? labels.en;
   const prefix = locale === 'en' ? '' : locale === 'zh' ? '/zh-cn' : `/${locale}`;
-  return <section className="route-depth latin-arrival" id="freight-transit-reference" aria-labelledby="freight-decision-heading" data-route-decision>
+  return <section className="route-depth latin-arrival" id="freight-transit-reference" aria-labelledby="freight-decision-heading" dir={locale === 'ar' ? 'rtl' : undefined} data-route-decision>
     <div className="route-depth-inner">
       <h2 id="freight-decision-heading">{decision.title}</h2>
       <p className="route-depth-intro">{decision.intro}</p>

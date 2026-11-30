@@ -22,6 +22,17 @@ const equipmentHandoffs: Record<string, Record<string, string>> = {
     chile: 'Pour une machine livrée à Santiago, vérifiez si le conteneur doit être vidé à l’entrepôt ou dans un dépôt avant le dernier trajet. Transmettez le gabarit de la caisse, les points de levage et le temps de déchargement prévu pour chiffrer le retour du vide.',
     argentina: 'Pour un échantillon avant réassort, identifiez séparément la caisse d’essai et les accessoires destinés au stock. Indiquez le poids et la valeur de chaque envoi, le destinataire qui signera et l’adresse de remise. Déclarez les composants soumis à restriction avant le devis.',
   },
+  ru: {
+    chile: 'Если станок доставляют в Сантьяго в контейнере, укажите габариты ящика, точки подъёма и допустимое время разгрузки. Уточните, примет ли склад контейнер целиком или лучше организовать перегрузку до последнего рейса.',
+    argentina: 'Если испытательный образец идёт раньше основной партии, укажите отдельно его упаковку, стоимость и получателя. Запчасти к товарной партии внесите в её упаковочный лист и заранее сообщите об ограниченных компонентах.',
+  },
+  ar: {
+    chile: 'لشحن آلة إلى سانتياغو، أرسل أبعاد الصندوق ونقاط الرفع والزمن المتوقع للتفريغ. أكّد مع المستودع هل يمكنه استقبال الحاوية كاملة أم يلزم نقل الصندوق إلى شاحنة أصغر قبل التسليم.',
+    argentina: 'إذا خرجت عينة الاختبار قبل دفعة المخزون، سجّل تغليفها وقيمتها ومستلمها بصورة مستقلة. أدرج الملحقات الخاصة بالدفعة التجارية في قائمة تعبئتها، وأبلغ الناقل مسبقاً بأي مكوّنات مقيّدة.',
+    kyrgyzstan: 'إذا توزّعت الآلات وقطع الغيار بين بيشكيك وأوش، ضع علامة المدينة على كل صندوق. أخبر كل مستودع بوزن أثقل صندوق وقدرة الرفع المطلوبة، وصرّح عن البطاريات أو السوائل قبل الاستلام من المصنع.',
+    tajikistan: 'عند نقل الآلة من القطار إلى شاحنة، قدّم مخطط الصندوق والوزن الإجمالي ونقاط الرفع قبل اختيار محطة التحويل. تحقّق من إمكانية مناولة الصندوق نفسه عند التحويل وعند مستودع الوجهة.',
+    turkmenistan: 'إذا كنت ستستلم آلة في عشق آباد بمركبتك، أرسل وزن الصندوق وأبعاده ونقاط الرفع للتحقق من ملاءمة المركبة. إذا كان العرض حتى المستودع، أكّد ارتفاع المدخل ومساحة المناورة والمعدة المتاحة للتفريغ.',
+  },
   es: {
     kyrgyzstan: 'Si las máquinas y los repuestos van a ciudades distintas, marque cada caja para Biskek u Osh. Indique el peso de la pieza más pesada y los medios de izaje en cada punto de recepción. Declare baterías o líquidos antes del retiro.',
     tajikistan: 'Si la máquina pasa del tren a un camión, comparta el plano de embalaje, el peso bruto y los puntos de izaje antes de elegir la estación de transferencia. Confirme que se pueda recoger la misma caja y descargarla en la bodega final. Avise de componentes sujetos a restricciones.',
