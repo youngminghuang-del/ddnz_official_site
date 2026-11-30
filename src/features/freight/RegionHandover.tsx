@@ -31,8 +31,74 @@ const images: Record<Region, readonly FreightPhoto[]> = {
   ],
 };
 
-const copy: Record<Region, Record<'fr' | 'ru', Handover>> = {
+const copy: Record<Region, Partial<Record<Language, Handover>>> = {
   'central-africa': {
+    pt: {
+      network: 'Do porto de Douala ao endereço de entrega nos Camarões',
+      routes: 'Camarões: onde termina o serviço contratado?',
+      focus: { cameroon: 'Compare duas propostas para o mesmo lote: retirada em Douala e entrega no endereço em Yaoundé. Se a proposta indicar Kribi, confirme o terminal e peça o trecho rodoviário desse porto em separado.' },
+      photosTitle: 'Identificação da carga e preparação da descarga',
+      photoNote: 'Fotos de referência de outras operações de carga e transferência.',
+      photos: {
+        'ru-container-origin': { alt: 'Contêiner carregado com uma empilhadeira junto às portas', caption: 'Acesso à carga pelas portas do contêiner', detail: 'Confirme se o veículo seguirá com o contêiner até o endereço ou se os volumes serão transferidos.' },
+        'tm-staged-cargo': { alt: 'Caixas e volumes separados em uma área de carga coberta', caption: 'Marcação das caixas antes do embarque', detail: 'Use as mesmas marcas na carga e na lista entregue ao despachante e ao transportador.' },
+        'ru-unloading-reference': { alt: 'Equipe transferindo caixas entre um contêiner e um caminhão', caption: 'Equipamento para a transferência', detail: 'Informe o peso da caixa mais pesada e verifique quem fornece o equipamento de descarga.' },
+      },
+      heading: 'Monte a cotação de Douala até a entrega em Yaoundé',
+      checks: [
+        ['Local de retirada e liberação', 'Peça o nome do terminal e o contato que agenda a retirada depois da liberação. Para carga consolidada, identifique o depósito onde os volumes serão separados e os serviços que ele cobra.'],
+        ['Condições de descarga no endereço', 'Informe o bairro, o horário de recebimento e o acesso disponível para o caminhão. Separe na proposta o transporte rodoviário, a movimentação, a espera e a devolução do contêiner vazio, quando aplicável.'],
+        ['Conferência antes da saída do porto', 'Compare destinatário, quantidade de volumes e marcas na fatura, na lista de embalagem e no documento de transporte. Peça ao despachante que confirme os documentos e tributos aplicáveis ao lote.'],
+      ],
+      scenarios: [
+        { label: 'Cotar retirada em Douala', destination: 'Camarões · Douala', notes: 'Cotar retirada em Douala. Informar terminal ou depósito de desconsolidação, contato para liberação, agendamento e custos de retirada.' },
+        { label: 'Cotar entrega em Yaoundé', destination: 'Camarões · Yaoundé', notes: 'Cotar Douala a Yaoundé até o endereço final. Discriminar trecho rodoviário, descarga, espera e devolução do vazio, se aplicável.' },
+      ],
+    },
+    ar: {
+      network: 'من ميناء دوالا إلى عنوان الاستلام في الكاميرون',
+      routes: 'الكاميرون: حدّد نقطة تسلّم البضاعة',
+      focus: { cameroon: 'قارن استلام الشحنة في دوالا بتسليمها إلى عنوان محدد في ياوندي. إذا اقترح الناقل ميناء كريبي، فاطلب تسعير النقل البري من محطته على حدة.' },
+      photosTitle: 'تجهيز الطرود قبل تسليمها للناقل وعند التفريغ',
+      photoNote: 'صور مرجعية من عمليات شحن ومناولة أخرى.',
+      photos: {
+        'ru-container-origin': { alt: 'حاوية محمّلة ورافعة شوكية بجوار بابها', caption: 'إتاحة الوصول إلى الطرود عند التفريغ', detail: 'حدّد ما إذا كانت الحاوية ستصل إلى العنوان أم ستُنقل الطرود إلى مركبة أخرى.' },
+        'tm-staged-cargo': { alt: 'صناديق وطرود مرتبة في منطقة تحميل مغطاة', caption: 'وضع علامات على الصناديق', detail: 'طابق العلامات مع قائمة التعبئة التي يستلمها المخلّص والناقل.' },
+        'ru-unloading-reference': { alt: 'عمال ينقلون صناديق بين حاوية وشاحنة', caption: 'تجهيز معدات المناولة', detail: 'اذكر وزن أثقل صندوق وحدّد الطرف المسؤول عن معدات التفريغ.' },
+      },
+      heading: 'تسعير الاستلام في دوالا أو التوصيل إلى ياوندي',
+      checks: [
+        ['موعد الاستلام بعد الإفراج', 'اطلب اسم المحطة وبيانات من يحجز موعد إخراج الشحنة. للشحنات المجمّعة، حدّد مستودع فصل الطرود وما يفرضه من رسوم مناولة وتسليم.'],
+        ['دخول الشاحنة إلى عنوان المستلم', 'أرسل الحي وساعات عمل المستودع ومعلومات مدخل الشاحنات. اطلب تفصيل أجرة الطريق والمناولة والانتظار وإعادة الحاوية الفارغة عند الحاجة.'],
+        ['مراجعة بيانات الشحنة مع المخلّص', 'طابق اسم المستلم وعدد الطرود وعلاماتها بين الفاتورة وقائمة التعبئة ومستند النقل. اطلب من المخلّص تأكيد المستندات والرسوم التي تنطبق على هذه الشحنة.'],
+      ],
+      scenarios: [
+        { label: 'اطلب سعر الاستلام في دوالا', destination: 'الكاميرون · دوالا', notes: 'تسعير استلام الشحنة في دوالا. يرجى تحديد المحطة أو مستودع فصل الطرود، وإجراءات الإفراج، والموعد، ورسوم الاستلام.' },
+        { label: 'اطلب سعر التسليم في ياوندي', destination: 'الكاميرون · ياوندي', notes: 'تسعير النقل من دوالا إلى عنوان التسليم في ياوندي مع فصل أجرة الطريق والتفريغ والانتظار وإعادة الحاوية الفارغة عند الحاجة.' },
+      ],
+    },
+    tr: {
+      network: 'Douala Limanı ve Kamerun içindeki teslimat',
+      routes: 'Kamerun’da yükün teslim alınacağı noktayı belirleyin',
+      focus: { cameroon: 'Aynı yük için Douala’da teslim alma ve Yaoundé’de adrese teslim seçeneklerini karşılaştırın. Kribi önerilirse terminali teyit edin ve o limandan başlayan kara taşımasını ayrıca fiyatlandırın.' },
+      photosTitle: 'Yük işaretleri ve boşaltma hazırlığı',
+      photoNote: 'Fotoğraflar başka yükleme ve aktarma operasyonlarından alınmış örneklerdir.',
+      photos: {
+        'ru-container-origin': { alt: 'Kapısında forklift bulunan yüklü konteyner', caption: 'Boşaltma sırasında yüke erişim', detail: 'Konteynerin adrese kadar gidip gitmeyeceğini veya kolilerin başka araca aktarılacağını belirleyin.' },
+        'tm-staged-cargo': { alt: 'Kapalı yükleme alanında sıralanmış sandıklar ve koliler', caption: 'Sevkiyat öncesi koli işaretleri', detail: 'Sandık işaretlerini gümrük müşaviri ve taşıyıcıya verilen çeki listesiyle eşleştirin.' },
+        'ru-unloading-reference': { alt: 'Konteyner ile kamyon arasında sandık taşıyan ekip', caption: 'Aktarmada kullanılacak ekipman', detail: 'En ağır sandığın ağırlığını belirtin ve boşaltma ekipmanını kimin sağlayacağını netleştirin.' },
+      },
+      heading: 'Douala’dan teslim alma ile Yaoundé’ye teslimi karşılaştırın',
+      checks: [
+        ['Terminalde yükün teslim alınması', 'Terminal adını, yükün teslimine kimin onay vereceğini ve araç randevusunu kimin alacağını sorun. Parsiyel yükte kolilerin ayrıldığı depoyu ve teslim alma ücretlerini öğrenin.'],
+        ['Alıcının adresine kara taşıması', 'Yaoundé’de mahalleyi, depo saatlerini ve araç giriş koşullarını bildirin. Kara yolu, elleçleme, bekleme ve gerekiyorsa boş konteyner iadesini ayrı kalemler halinde isteyin.'],
+        ['Müşavire iletilecek sevkiyat bilgileri', 'Faturadaki alıcıyı, koli adedini ve işaretleri çeki listesi ve taşıma belgesiyle karşılaştırın. Bu yüke uygulanacak belge ve vergi kalemlerini müşavirle teyit edin.'],
+      ],
+      scenarios: [
+        { label: 'Douala’da teslim alma teklifi isteyin', destination: 'Kamerun · Douala', notes: 'Douala’da teslim alma için terminali veya ayrıştırma deposunu, teslim onayını, araç randevusunu ve yerel ücretleri belirtin.' },
+        { label: 'Yaoundé’ye teslim teklifi isteyin', destination: 'Kamerun · Yaoundé', notes: 'Douala’dan Yaoundé’deki son adrese teslimi fiyatlandırın. Kara taşıması, boşaltma, bekleme ve gerekiyorsa boş konteyner iadesini ayırın.' },
+      ],
+    },
     fr: {
       network: 'Douala et l’acheminement intérieur au Cameroun',
       routes: 'Partir de Douala pour établir le périmètre au Cameroun',
@@ -79,6 +145,81 @@ const copy: Record<Region, Record<'fr' | 'ru', Handover>> = {
     },
   },
   'central-america': {
+    pt: {
+      network: 'Terminais do Pacífico e do Caribe na América Central',
+      routes: 'Escolha o porto pelo país e pelo endereço final',
+      focus: {
+        panama: 'Balboa fica no Pacífico. Para uma opção via Colón ou Cristóbal, compare o ponto de descarga e as despesas locais. Confirme se o porto indicado é a descarga final ou apenas uma escala de transbordo.',
+        'costa-rica': 'Compare Caldera, no Pacífico, e Moín, no Caribe, para o mesmo cantão e endereço. O custo rodoviário desde o terminal precisa constar em cada proposta.',
+      },
+      photosTitle: 'Embarque, separação dos lotes e conferência na chegada',
+      photoNote: 'Fotos de outras expedições ilustram como preparar os lotes e conferir a entrega.',
+      photos: {
+        'ph-container-loading': { alt: 'Volumes embalados no contêiner e mastro de empilhadeira junto às portas', caption: 'Carga pronta para o embarque', detail: 'Compare as opções usando o mesmo tipo de contêiner e a mesma semana de disponibilidade da carga.' },
+        'ar-consolidation': { alt: 'Caixas de tamanhos diferentes empilhadas no contêiner', caption: 'Separação dos volumes por destinatário', detail: 'Quando houver mais de uma entrega, marque cada caixa para facilitar a separação no destino.' },
+        'ph-receiving-check': { alt: 'Pessoa conferindo caixas perto de uma balança de piso', caption: 'Contagem no recebimento', detail: 'Defina quem compara os volumes com o comprovante de entrega e registra diferenças.' },
+      },
+      heading: 'Compare o custo total por terminal no Panamá e na Costa Rica',
+      checks: [
+        ['Panamá: porto de descarga e destino do caminhão', 'Indique Balboa, Colón ou Cristóbal e o endereço final. Se a entrega ficar fora do Panamá, solicite uma proposta que detalhe a fronteira, o transportador do segundo trecho e o ponto de transferência.'],
+        ['Costa Rica: entrega até o cantão indicado', 'Passe o cantão, o código postal e a janela de recebimento. Compare Caldera e Moín com os mesmos dados e confirme onde devolver o contêiner vazio em cada opção.'],
+        ['Compare as mesmas linhas de custo', 'Peça os valores de movimentação no terminal, armazenagem quando houver, retirada, transporte, espera e devolução. A tarifa marítima isolada não mostra a diferença até o endereço final.'],
+      ],
+      scenarios: [
+        { label: 'Cotar embarque via Balboa', destination: 'Panamá · Balboa', notes: 'Cotar rota via Balboa. Confirmar porto de descarga, endereço final e custos de retirada. Detalhar o trânsito internacional se houver.' },
+        { label: 'Comparar Caldera e Moín', destination: 'Costa Rica · Caldera / Moín', notes: 'Comparar Caldera e Moín para o mesmo cantão e código postal. Separar terminal, transporte rodoviário, espera e devolução do contêiner vazio.' },
+      ],
+    },
+    ar: {
+      network: 'محطات المحيط الهادئ والبحر الكاريبي',
+      routes: 'بنما وكوستاريكا: اختَر محطة التفريغ حسب عنوان التسليم',
+      focus: {
+        panama: 'تقع بالبوا على المحيط الهادئ. إذا كان العرض عبر كولون أو كريستوبال، فقارن رسوم المحطة ومسار الشاحنة. تحقّق مما إذا كان الميناء محطة التفريغ النهائية أم محطة لإعادة الشحن.',
+        'costa-rica': 'قارن كالديرا على المحيط الهادئ وموين على البحر الكاريبي على أساس العنوان نفسه. اطلب تكلفة النقل من كل محطة إلى منطقة التسليم في كوستاريكا.',
+      },
+      photosTitle: 'تجهيز دفعات الشحن ومطابقة الطرود عند الوصول',
+      photoNote: 'صور من شحنات أخرى توضّح ترتيب الطرود ومراجعتها يوم الاستلام.',
+      photos: {
+        'ph-container-loading': { alt: 'طرود مغلّفة داخل الحاوية وصاري رافعة قرب الباب', caption: 'تجهيز الحاوية قبل الإبحار', detail: 'قارن الخدمات لنوع الحاوية نفسه وللأسبوع نفسه من جاهزية البضاعة.' },
+        'ar-consolidation': { alt: 'كراتين مختلفة الأحجام مرصوصة في حاوية', caption: 'فصل الطرود حسب المستلم', detail: 'ضع علامة واضحة على كل طرد إذا كانت البضاعة ستوزّع على أكثر من عنوان.' },
+        'ph-receiving-check': { alt: 'موظف يعدّ الصناديق بجوار ميزان أرضي', caption: 'العدّ عند استلام الدفعة', detail: 'اتفق مسبقاً على من يطابق عدد الطرود مع سند التسليم ويسجّل أي فرق.' },
+      },
+      heading: 'حضّر طلبين منفصلين لبنما وكوستاريكا',
+      checks: [
+        ['بنما: ثبّت ميناء التفريغ ومسار الشاحنة', 'حدّد بالبوا أو كولون أو كريستوبال واكتب العنوان النهائي. إذا استمر النقل إلى بلد آخر، اطلب عرضاً منفصلاً لعبور الحدود يتضمّن المستندات والناقل ونقطة التسليم.'],
+        ['كوستاريكا: قارن التكلفة حتى منطقة التسليم', 'للمقارنة بين كالديرا وموين، استخدم المقاطعة والرمز البريدي وساعات الاستلام نفسها في العرضين. اطلب تحديد مسار الشاحنة ومكان إرجاع الحاوية الفارغة في كل عرض.'],
+        ['بنود المقارنة بين مسارات المحطات', 'قارن المناولة والتخزين عند الحاجة وخروج الحاوية وانتظار الشاحنة وإعادة الفارغ. بهذه التفاصيل يظهر الفرق في التكلفة حتى العنوان النهائي.'],
+      ],
+      scenarios: [
+        { label: 'اطلب عرضاً عبر ميناء بالبوا', destination: 'بنما · بالبوا', notes: 'تسعير الشحن عبر بالبوا مع تأكيد محطة التفريغ والعنوان النهائي ورسوم إخراج الحاوية وأي عبور حدودي.' },
+        { label: 'قارن كالديرا وموين', destination: 'كوستاريكا · كالديرا / موين', notes: 'مقارنة كالديرا وموين إلى نفس المنطقة والرمز البريدي. يرجى فصل رسوم المحطة والنقل البري والانتظار وإعادة الحاوية الفارغة.' },
+      ],
+    },
+    tr: {
+      network: 'Pasifik ve Karayip kıyısındaki yük terminalleri',
+      routes: 'Panama ve Kosta Rika için teslimat adresine göre liman seçimi',
+      focus: {
+        panama: 'Balboa, Pasifik kıyısındadır. Colón veya Cristóbal tekliflerinde tahliye terminalini ve yerel masrafları ayrıca karşılaştırın. Belirtilen limanın son tahliye noktası mı yoksa aktarma limanı mı olduğunu sorun.',
+        'costa-rica': 'Pasifik kıyısındaki Caldera ile Karayip kıyısındaki Moín’i aynı teslimat adresi için karşılaştırın. Her terminalden depoya kara taşımasını ayrı kalem olarak isteyin.',
+      },
+      photosTitle: 'Yükleme, alıcıya göre ayırma ve teslimde sayım',
+      photoNote: 'Başka sevkiyatlardan çekilen fotoğraflar yükleme ve teslim kontrollerini örnekliyor.',
+      photos: {
+        'ph-container-loading': { alt: 'Konteynerde ambalajlı yük ve kapıda forklift direği', caption: 'Çıkışta konteyner yüklemesi', detail: 'Hatları aynı konteyner tipi ve aynı yük hazır olma haftası üzerinden karşılaştırın.' },
+        'ar-consolidation': { alt: 'Konteyner içinde üst üste dizilmiş farklı boylarda koliler', caption: 'Kolilerin alıcıya göre işaretlenmesi', detail: 'Birden fazla teslim olacaksa her kolinin hangi adrese gideceğini önceden işaretleyin.' },
+        'ph-receiving-check': { alt: 'Yer terazisi yanında koli sayan görevli', caption: 'Teslimde koli sayımı', detail: 'Kolileri teslim belgesiyle kimin karşılaştıracağını ve fark çıkarsa kimin tutanak tutacağını belirleyin.' },
+      },
+      heading: 'Panama ve Kosta Rika için ayrı teklif hazırlayın',
+      checks: [
+        ['Panama: tahliye limanı ve kara taşımasının sonu', 'Talebe Balboa, Colón veya Cristóbal’ı ve nihai adresi yazın. Yük başka ülkeye geçecekse sınır evrakı, devam taşıyıcısı ve devir noktasını ayrı fiyatlandırın.'],
+        ['Kosta Rika: limandan teslimat ilçesine toplam maliyet', 'Caldera ve Moín tekliflerinde aynı ilçe, posta kodu ve kabul saatlerini kullanın. Kara taşıması için ayrı fiyat ve her seçenekte boş konteyner iade noktası isteyin.'],
+        ['Terminal giderlerini ve araç süresini eşitleyin', 'Terminal elleçlemesini, varsa depolamayı, aracın beklemesini ve boş konteyner iadesini kalem kalem alın. Böylece iki rotanın adrese kadar maliyetini karşılaştırabilirsiniz.'],
+      ],
+      scenarios: [
+        { label: 'Balboa üzerinden teklif isteyin', destination: 'Panama · Balboa', notes: 'Balboa güzergâhı için tahliye terminalini, nihai adresi, limandan teslim alma giderlerini ve varsa sınır geçişini belirtin.' },
+        { label: 'Caldera ile Moín’i karşılaştırın', destination: 'Kosta Rika · Caldera / Moín', notes: 'Aynı ilçe ve posta kodu için Caldera ile Moín’i karşılaştırın. Terminal, kara taşıması, bekleme ve boş konteyner iadesini ayrı yazın.' },
+      ],
+    },
     fr: {
       network: 'Terminaux du Pacifique et des Caraïbes',
       routes: 'Panama et Costa Rica : choisir le terminal par pays',
@@ -133,9 +274,9 @@ const copy: Record<Region, Record<'fr' | 'ru', Handover>> = {
 };
 
 export function regionHandover(region: RegionId, locale: Language) {
-  if ((region === 'central-africa' || region === 'central-america') && (locale === 'fr' || locale === 'ru')) {
-    return { text: copy[region][locale], photos: images[region] };
-  }
+  if (region !== 'central-africa' && region !== 'central-america') return;
+  const text = copy[region][locale];
+  if (text) return { text, photos: images[region] };
 }
 
 export function RegionHandoverPhotos({ handover }: { handover: NonNullable<ReturnType<typeof regionHandover>> }) {
