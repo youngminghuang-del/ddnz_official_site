@@ -1,3 +1,4 @@
+import { regionHandover, RegionHandoverPhotos, RegionHandoverPlanning } from './RegionHandover';
 import {CandidateRegionLinks} from './candidate-markets/CandidateRegionLinks';
 import CentralAsiaRouteOptions from './CentralAsiaRouteOptions';
 import EuropeDocumentExamples from "./EuropeDocumentExamples";
@@ -83,6 +84,7 @@ export function regionPageMetadata(region: RegionId, locale: Language) {
 /** Shared by browser and static HTML renderer; no router hooks or browser-only state. */
 export default function RegionContent({ region, locale }: { region: RegionId; locale: Language }) {
   const data = regions[region];
+  const handover = regionHandover(region, locale);
   const c = copy[locale];
   const prefix = freightPrefix(locale);
   const countryPrefix = prefix;
@@ -103,7 +105,7 @@ export default function RegionContent({ region, locale }: { region: RegionId; lo
   </>;
   const networkSection = (
     <section id={region === 'europe' ? 'europe-port-network' : region === 'latin-america' ? 'latin-america-route-map' : undefined} className={`freight-region-map-section${region === 'latin-america' ? ' scroll-mt-32' : ''}`} aria-labelledby="region-map-heading"><div className="freight-wrap">
-      <div className="freight-region-section-head"><p className="freight-kicker">01 / {c.network}</p><h2 id="region-map-heading">{c.network}</h2></div>
+      <div className="freight-region-section-head"><p className="freight-kicker">01 / {c.network}</p><h2 id="region-map-heading">{handover?.text.network ?? c.network}</h2></div>
       {earlyMap && <p className="freight-map-mobile-hint">Desliza para ver todo el mapa.</p>}
       {region==='central-africa'?<figure className="new-central-route"><p><bdi>{displayNames.of('CN')}</bdi> <span aria-hidden="true">{locale==='ar'?'←':'→'}</span> <bdi>Douala / CMDLA</bdi></p><figcaption>{centralAfricaCopy[locale].diagram}</figcaption></figure>:region==='central-america'?<figure className="market-region-route"><p><bdi>{new Intl.DisplayNames([locale],{type:'region'}).of('CN')}</bdi><span aria-hidden="true">{locale==='ar'?'←':'→'}</span><bdi>{gatewayNames[region].join(' / ')}</bdi></p><figcaption>{marketRegions[region][locale].diagram}</figcaption></figure>:<RegionalFreightMap region={region} locale={locale} title={c.network} description={c.networkNote} keyboardScroll={earlyMap} />}
       {region === 'europe' && <div className="europe-port-map-links">
@@ -126,16 +128,16 @@ export default function RegionContent({ region, locale }: { region: RegionId; lo
     {earlyMap && <div className="freight-wrap">{originPlanning}</div>}
     {region === 'europe' && <div className="freight-wrap"><CandidateRegionLinks locale={locale}/></div>}
     {region === 'europe' && <CentralAsiaRouteOptions locale={locale} destination="europe" />}
-    <section id="country-routes" className="freight-wrap freight-section"><p className="freight-kicker">02 / {c.routes}</p><h2 className="mt-4">{c.routesHeading}</h2>
+    <section id="country-routes" className="freight-wrap freight-section"><p className="freight-kicker">02 / {c.routes}</p><h2 className="mt-4">{handover?.text.routes ?? c.routesHeading}</h2>
       <div className="mt-8 border-t border-[#dedde1]">{data.countries.map((country, index) => {
         const countryName = locale === 'en' || locale === 'zh' || locale === 'es'
           ? country.name[locale] : displayNames.of(countryIso[country.slug]) || country.name.en;
-        const focus = locale === 'en' || locale === 'zh' || locale === 'es' ? country.focus[locale] : c.countryPrompt;
+        const focus = handover?.text.focus[country.slug] ?? (locale === 'en' || locale === 'zh' || locale === 'es' ? country.focus[locale] : c.countryPrompt);
         return <a className="freight-country" key={country.slug} href={`${countryPrefix}/shipping-from-china-to-${country.slug}/`}><span className="font-mono text-[#8c7398]">{String(index + 1).padStart(2, '0')}</span><h3>{countryName}</h3><p>{focus}{englishGuideLabel && <small className="freight-english-guide">{englishGuideLabel}</small>}</p><span className="freight-arrow" aria-hidden="true">↗</span></a>;
       })}</div>
     </section>
     {region==='latin-america' && <EcuadorRegionEntry locale={locale} prefix={prefix}/>}
-    {region === 'west-africa' ? <NigeriaMarketGuide locale={locale} compact /> : <section id={region === 'europe' ? 'europe-handover' : undefined} className="freight-region-evidence" aria-labelledby="region-evidence-heading"><div className="freight-wrap freight-section">
+    {handover ? <RegionHandoverPhotos handover={handover} /> : region === 'west-africa' ? <NigeriaMarketGuide locale={locale} compact /> : <section id={region === 'europe' ? 'europe-handover' : undefined} className="freight-region-evidence" aria-labelledby="region-evidence-heading"><div className="freight-wrap freight-section">
       <p className="freight-kicker">03{region !== 'europe' && ` / ${c.evidence}`}</p><h2 id="region-evidence-heading">{region === 'europe' ? europeIllustrationCopy[locale][0] : c.evidenceHeading}</h2>
       <div className="freight-region-evidence-grid">
         <article><span>{c.origin}</span><img src={originImage} alt={c.originCaption} loading="lazy" /><p>{c.originCaption}</p></article>
@@ -144,10 +146,10 @@ export default function RegionContent({ region, locale }: { region: RegionId; lo
       </div><p className="freight-region-evidence-note">{c.evidenceNote} {region === 'europe' && c.pending}</p>
       {region === "europe" && <EuropeDocumentExamples locale={locale} />}
     </div></section>}
-    <section className="freight-wrap freight-section"><p className="freight-kicker">04 / {c.planning}</p><h2 className="mt-4">{c.planningHeading}</h2>
+    {handover ? <RegionHandoverPlanning handover={handover} prefix={prefix} /> : <section className="freight-wrap freight-section"><p className="freight-kicker">04 / {c.planning}</p><h2 className="mt-4">{c.planningHeading}</h2>
       <div className="freight-steps">{[[c.cargo, c.cargoBody], [c.import, c.importBody], [c.scope, c.scopeBody]].map(([title, body]) => <article key={title}><h3>{title}</h3><p>{body}</p></article>)}</div>
       <a className="freight-cta mt-8" href={quote}>{c.quote} ↗</a>
-    </section>
+    </section>}
     {region === 'latin-america' && locale === 'es' && <section id="latin-america-shipping-checklist" className="freight-wrap freight-section scroll-mt-32">
       <h2>Modalidades de transporte y documentos para Latinoamérica</h2>
       <div className="freight-steps mt-6">
