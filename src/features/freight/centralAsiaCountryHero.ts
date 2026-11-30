@@ -1,6 +1,18 @@
 import { buildSupplementalCorridorSpec } from './eurasiaCorridors';
 
 export function centralAsiaCountryHero(country: string, locale: string) {
+  if (country === 'russia' && locale === 'zh') {
+    return {
+      headline: '中国到俄罗斯货运：莫斯科铁路与公路报价',
+      subheadline: '发往莫斯科仓库的补货、设备或配件，先确定收货地址和货好日。比较铁路到站、公路送仓的费用、时效和交接责任。',
+    };
+  }
+  if (country === 'turkmenistan' && locale === 'zh') {
+    return {
+      headline: '中国到土库曼斯坦货运：阿什哈巴德自提或送仓',
+      subheadline: '设备或备件发往阿什哈巴德、土库曼纳巴德，先确定当地派车自提还是送仓。报上最大件尺寸、重量和卸货条件，分开询价。',
+    };
+  }
   if (country === 'kyrgyzstan' && locale === 'zh') {
     return {
       headline: '中国到吉尔吉斯斯坦货运',
