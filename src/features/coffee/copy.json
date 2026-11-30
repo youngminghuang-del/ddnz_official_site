@@ -1,18 +1,29 @@
 {
   "en": {
-    "title": "Source commercial coffee machines from China",
-    "intro": "Compare commercial espresso and automatic coffee machines from China for cafés, offices and self-service counters. Review models and utilities.",
+    "title": "Commercial Coffee Machines for Wholesale and Projects",
+    "intro": "Compare single-group, two-group and fully automatic machines. Send your quantities, destination and site requirements for a model-by-model quote.",
+    "seoTitle": "Commercial Coffee Machines from China for Export",
+    "seoDescription": "Compare commercial coffee machines for wholesale and projects. Request a quote by model, quantity, electrical version and export packing.",
     "nav": "Commercial coffee machines",
+    "supply": {
+      "title": "Coffee machine supply and export",
+      "text": "DDNZ Global combines manufacturing and export supply. For commercial coffee machines from China, send your shortlist so we can confirm the manufacturer, supply scope, available configuration and order terms for each model."
+    },
     "plan": "Plan the whole coffee workstation.",
     "topics": [
       "Staffed espresso bar",
       "Office and hotel self-service",
-      "Distributor and mixed orders"
+      "Distributor and project quotes"
     ],
     "texts": [
       "Choose one or two brewing groups around the rush-hour menu and staffing. Compare steam and extraction boilers; ask for a measured drink-throughput test rather than estimating cups per hour from wattage. Plan a separate grinder, knock box, scale and cleaning kit.",
       "Check whether staff will refill a tank or maintain a fixed water connection. For bean-to-cup service, agree milk storage, daily cleaning, waste disposal and who handles faults. An automatic machine still needs an operating plan.",
-      "List each machine and quantity, then add grinders, water filters and spare-parts kits to the brief. Confirm destination voltage, frequency, phase, packing and service manuals. Keep samples and production configurations consistent."
+      "List each model and quantity, the destination, the available electrical supply and the water connection. Add grinders, water filters or spare-parts kits if you need them in the same order."
+    ],
+    "quoteChecks": [
+      "Confirm voltage, frequency, phase and the applicable service manuals for each model. Check that the sample matches the configuration quoted for your order.",
+      "Review the minimum order quantity, lead time and export packing for each model.",
+      "Confirm the shipping terms for your destination before placing the order."
     ],
     "question": "What must be checked before choosing a model?",
     "answer": "Share the destination, available electrical circuit, counter drawing, water and drainage points, menu and peak-service requirement. Ask the supplier to confirm dimensions, tested capacity, quotation validity, MOQ, lead time and the spare-parts plan for that exact version.",
