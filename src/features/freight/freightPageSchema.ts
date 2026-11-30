@@ -27,9 +27,19 @@ export function freightPageInfo(path:string,language?:string){
  if(slug==='central-africa'){const x=centralAfricaCopy[locale as keyof typeof centralAfricaCopy];return {slug,locale,prefix,name:x.name,url:`${origin}${prefix}/${last}/`,title:x.title+' | DDNZ Global',description:x.intro,language:locale==='zh'?'zh-CN':locale};}
  if(slug==='central-america'||slug==='europe'){const x=marketRegions[slug][locale as keyof typeof marketRegions.europe];return {slug,locale,prefix,name:x.name,url:`${origin}${prefix}/${last}/`,title:x.title+' | DDNZ Global',description:x.intro,language:locale==='zh'?'zh-CN':locale};}
  const name=freightCountries[slug]?new Intl.DisplayNames([locale==='zh'?'zh-CN':locale],{type:'region'}).of(freightCountries[slug])!:c[2+Object.keys(freightRegions).indexOf(slug)];
+ const chineseRouteIntro = locale === 'zh' && (slug === 'russia' || slug === 'turkmenistan')
+  ? resolveEurasiaIntro(slug, locale)
+  : null;
+ if (chineseRouteIntro) {
+  return {slug,locale,prefix,name,url:`${origin}${prefix}/${last}/`,title:chineseRouteIntro.headline+' | DDNZ',description:chineseRouteIntro.subheadline,language:'zh-CN'};
+ }
  const isRussiaRu = slug === 'russia' && locale === 'ru';
  const isKazakhstanRu = slug === 'kazakhstan' && locale === 'ru';
  const destination=destinationForm(freightCountries[slug]||slug,locale,name);
+ if(locale==='pt' && (slug==='kyrgyzstan' || slug==='tajikistan')){
+  const intro=resolveEurasiaIntro(slug,locale)!;
+  return {slug,locale,prefix,name,url:`${origin}${prefix}/${last}/`,title:intro.headline+' | DDNZ',description:intro.subheadline,language:locale};
+ }
  const description = isKazakhstanRu
   ? 'Автоперевозки и доставка грузов по железной дороге из Китая в Казахстан. Укажите маршрут и параметры груза, чтобы запросить расчёт стоимости у Heaven Born.'
   : isRussiaRu

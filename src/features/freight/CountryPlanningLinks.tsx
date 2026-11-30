@@ -6,6 +6,8 @@ const pilotNotes: Record<string, Record<string, PlanningNote>> = {
     tajikistan: ['Confirm clearance and warehouse access', 'Ask the Tajik importer or broker which documents apply under Tajikistan’s import rules. Give the carrier the receiving hours and unloading equipment at the final address before booking either option.'],
   },
   zh: {
+    russia: ['发俄罗斯前，把进口方和货物可接条件核实到这一票', '把买方、收货方、最终用途和货物清单一起交给出口方及承运商，发运前核实出口管制、制裁和承运限制。让进口方确认申报与放货职责，再按莫斯科仓库最迟收货日倒推订舱。'],
+    turkmenistan: ['设备抵达土库曼斯坦前，落实谁接车和谁卸货', '让当地进口方确认本票设备的单证、放货联系人和提货授权。若收货点在土库曼纳巴德，把准确地址写进报价，并确认车辆是否需从阿什哈巴德另行调度。'],
     kyrgyzstan: ['吉尔吉斯斯坦交接前确认', '若比什凯克和奥什分别收货，按仓库拆分箱单和唛头，逐仓确认联系人、卸货条件及二次分拨是否单独计费。'],
     tajikistan: ['塔吉克斯坦到仓前确认', '如果报价含铁转公，列明铁路段截至哪个站、谁安排接车，以及杜尚别或苦盏仓库的卸货和等待费用由谁承担。'],
   },

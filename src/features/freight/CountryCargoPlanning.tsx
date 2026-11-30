@@ -16,6 +16,10 @@ const copy = {
  ar:{title:'المعدات وطلبات الموردين وعنوان التسليم النهائي',equipment:(c:string)=>`شحن آلات تجهيز الأغذية من الصين إلى ${c}`,equipmentBody:'حدد الطراز والكمية وأبعاد التغليف والوزن الإجمالي. أكد نقاط الرفع وحماية الصناديق والمحركات والملحقات، واذكر البطاريات والسوائل والمكونات المقيدة قبل مراجعة الشحن.',rail:'الشحن بالسكك أو الطرق من الصين: قارن المسار الكامل',sea:'شحن الحاويات الكاملة أو المشتركة من الصين: قارن النطاق الكامل',modeBody:'قارن الاستلام والتجميع والتحميل والمناولة في الوجهة والتسليم وفق قائمة بضائع واحدة. يتطلب المسار والتوفر تأكيد نوع البضاعة والتاريخ والعنوان؛ اسم الوسيلة وحده ليس التزاماً بالتسليم.',address:'الوصول إلى الميناء أو المحطة يختلف عن التسليم إلى عنوانك.',addressBody:'أمثلة لمواقع الاستلام التي يمكن تحديدها في الطلب:',addressNote:'قدم العنوان الفعلي وشروط التفريغ وبيانات المستورد. لا تضمن الأمثلة مساراً أو تغطية توصيل محلية.',product:'قارن آلات تجهيز الأغذية من الصين',kitchen:'قارن معدات المطابخ التجارية',service:'تجميع طلبات الموردين وتنسيق التصدير',quote:'اطلب خطة شحن حسب بضاعتك'},
 };
 const equipmentHandoffs: Record<string, Record<string, string>> = {
+  zh: {
+    russia: '给莫斯科仓库补货时，请按供应商汇总成箱件数和到货截止日。设备和备件同票出运时分开列型号、用途和包装尺寸；若有电池或液体，发运前一并申报并核实能否承运。',
+    turkmenistan: '设备整箱送仓前，请标出最重一件的包装尺寸、毛重、重心和吊点。由买家自提时拿这些数据确认能否现场装车；由承运方送仓时，则让库方确认进门高度和能否吊卸。',
+  },
   fr: {
     kyrgyzstan: 'Si les machines et les pièces partent vers deux villes, affectez chaque caisse à Bichkek ou à Och. Indiquez par quai le poids de la caisse la plus lourde et le moyen de levage disponible. Déclarez les batteries ou liquides avant enlèvement.',
     tajikistan: 'Pour une machine acheminée par rail puis camion, envoyez le plan de caisse, le poids brut et les points de levage avant le choix de la gare de transfert. Confirmez que la même caisse peut être reprise par le camion et déchargée au quai final. Signalez tout composant soumis à restriction.',

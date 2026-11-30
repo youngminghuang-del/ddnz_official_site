@@ -18,7 +18,16 @@ type Decision = {
 };
 
 const decisions: Partial<Record<string, Partial<Record<string, Decision>>>> = {
-  kyrgyzstan: { en: {
+  kyrgyzstan: { pt: {
+    source: 'central_asia_route_builder',
+    title: 'Um armazém em Bishkek ou entregas separadas para Osh?',
+    intro: 'Apresente os mesmos volumes, pesos e data de coleta para as duas propostas. Pergunte onde a carga seria separada e quem assina o recebimento de cada lote.',
+    options: [
+      { name: 'Entrega em um armazém em Bishkek', handoff: 'Indique o armazém, o horário de descarga e quem recebe também os volumes que seguirão para Osh.', charges: 'Peça o custo até o endereço em Bishkek e confirme se a descarga está incluída.', destination: 'Quirguistão · Bishkek', quoteNote: 'Cotar um armazém em Bishkek. Indicar a fronteira proposta, o ponto de entrega e o custo de descarga.' },
+      { name: 'Entregas em Bishkek e Osh', handoff: 'Envie uma lista por cidade, com marcas das caixas e dois contatos de recebimento.', charges: 'Separe a triagem, o segundo percurso e as eventuais taxas de descarga por endereço.', destination: 'Quirguistão · Bishkek / Osh', quoteNote: 'Cotar entregas em Bishkek e Osh. Detalhar onde os volumes serão separados, o custo do segundo percurso e a comprovação de cada entrega.' },
+    ],
+    note: 'Confirme a passagem de fronteira, o ponto de separação e as datas disponíveis com o transportador antes da coleta.',
+  }, en: {
     source: 'central_asia_route_builder',
     title: 'One warehouse in Bishkek or split delivery to Osh?',
     intro: 'Ask the carrier which crossing it proposes for your cargo, such as Irkeshtam or Torugart, and where the truck would change. Then price both receiving plans using the same shipment.',
@@ -64,7 +73,16 @@ const decisions: Partial<Record<string, Partial<Record<string, Decision>>>> = {
     ],
     note:'يؤكّد الناقل المعبر وأي تبديل للمركبة وفق البضاعة وتاريخ جاهزيتها.',
   }},
-  tajikistan: { en: {
+  tajikistan: { pt: {
+    source: 'central_asia_route_builder',
+    title: 'Rodoviário ou trem seguido de caminhão até Dushanbe ou Khujand?',
+    intro: 'Compare as propostas para a mesma doca. No trajeto com trem, pergunte qual estação atende a carga e onde é feita a transferência ao veículo da última etapa.',
+    options: [
+      { name: 'Rodoviário até o armazém', handoff: 'Confirme os países de trânsito e as condições de acesso do último veículo à doca.', charges: 'Detalhe as esperas incluídas, as eventuais trocas de veículo e a responsabilidade pela descarga.', destination: 'Tadjiquistão · Dushanbe / Khujand', quoteNote: 'Cotar todo o percurso rodoviário até o endereço. Indicar trânsito, eventual troca de veículo, espera e condições de descarga na doca.' },
+      { name: 'Ferrovia e último trecho em caminhão', handoff: 'Confirme a estação, quem retira a carga e se o ponto de transferência consegue movimentar a caixa mais pesada.', charges: 'Separe o transbordo, eventual armazenagem e o caminhão até o endereço final.', destination: 'Tadjiquistão · ferrovia e caminhão', quoteNote: 'Cotar ferrovia com entrega em caminhão. Informar estação, ponto de transferência, armazenamento se aplicável e quem responde pelo último trecho.' },
+    ],
+    note: 'A estação e a disponibilidade de transferência dependem do lote, da data e da proposta confirmada.',
+  }, en: {
     source: 'central_asia_route_builder',
     title: 'All-road or rail-to-road delivery to Dushanbe or Khujand?',
     intro: 'Use the same warehouse address and cargo dimensions for both quotes. Compare when the warehouse can receive the cargo and who takes responsibility at each handover.',
@@ -110,7 +128,26 @@ const decisions: Partial<Record<string, Partial<Record<string, Decision>>>> = {
     ],
     note:'أكّد توافر المسار الكامل ونقاط التسليم والمسؤولية عند تأخّر الاستلام.',
   }},
-  turkmenistan: { ar: {
+  russia: { zh: {
+    source: 'central_asia_route_builder',
+    title: '莫斯科仓库有收货日期，铁路到站和公路送仓怎么比？',
+    intro: '铁路方案先问到哪个站、何时可提；公路方案先问车能否进仓、什么时候签收。把同一份箱单和最迟收货日发给承运方，按送到同一地址的成本和日期比较。',
+    options: [
+      {name:'铁路到莫斯科站，再安排送仓', handoff:'写明拟到站名、场站可提日期和负责提箱的公司。若仓库只收散件，确认掏箱地点和送仓车辆。', charges:'把铁路段、场站提箱、短驳及适用的还箱或堆存费拆开。', destination:'俄罗斯 · 莫斯科', quoteNote:'请报铁路到莫斯科，列明到站、可提货日期、提箱和到仓短驳费用，以及是否需另计掏箱、堆存或还箱。'},
+      {name:'公路送到莫斯科仓库', handoff:'报仓库门牌、可进场车型和收货预约。要求方案写清入境口岸、是否换车，以及最终签收人。', charges:'区分跨境车费、换车或接驳、预约外等待与卸货。', destination:'俄罗斯 · 莫斯科仓库', quoteNote:'请按公路到莫斯科仓库报价，写明口岸、换车或接驳、约仓、等待与卸货范围。'},
+    ],
+    note:'请分别注明发车依据、到站可提时间和到仓签收日。路线及货物可接条件以逐票书面确认为准。',
+  }},
+  turkmenistan: { zh: {
+    source: 'central_asia_route_builder',
+    title: '设备到了阿什哈巴德，买家派车提货还是让承运商送仓？',
+    intro: '先问当地进口方能否在放货后安排车辆。能自提就报现场交接；需要送仓就把仓库门高、可用吊装设备和签收联系人写进询价。',
+    options: [
+      {name:'阿什哈巴德交接点自提', handoff:'请对方确认提货地址、营业时间和司机授权。重箱自提时，提前核对车辆载重和现场装车能力。', charges:'问清交接点装车是否包含，超时未提如何计收保管费。', destination:'土库曼斯坦 · 阿什哈巴德自提', quoteNote:'请报阿什哈巴德交接点自提，注明放货联系人、司机授权、装车能力及逾期保管费。'},
+      {name:'送至收货方指定仓库', handoff:'提供阿什哈巴德或土库曼纳巴德的具体地址、卸货设备及在场收货人。确认承运方负责送达还是包含卸货。', charges:'单列当地派车、设备卸货和超出预约时间的等待。', destination:'土库曼斯坦 · 指定仓库', quoteNote:'请报土库曼斯坦指定仓库交付，确认最终城市、收货地址、派车、卸货及签收各由谁负责。'},
+    ],
+    note:'两种报价都应写明放货后从哪里交接、由谁接手，以及交接完成的凭证。',
+  }, ar: {
     source: 'central_asia_route_builder',
     title: 'عشق آباد: استلام من نقطة التسليم أم توصيل إلى المستودع؟',
     intro: 'ابدأ بتحديد من يتسلّم الشحنة بعد الإفراج عنها في عشق آباد. قارن الاستلام بمركبتك مع طلب توصيل إلى مستودعك، وحدّد نقطة انتهاء كل عرض.',
@@ -198,6 +235,7 @@ const decisions: Partial<Record<string, Partial<Record<string, Decision>>>> = {
 
 const labels = {
   en: {option:'Delivery option', handoff:'What to confirm at handover', charges:'Charges to itemise', quote:'Get a quote for this option', reference:'See route timing and sources'},
+  pt: {option:'Opção de frete', handoff:'O que confirmar na entrega', charges:'Custos a discriminar', quote:'Cotar esta opção', reference:'Ver prazos por trajeto e fontes'},
   zh: {option:'报价方案', handoff:'交接要确认什么', charges:'哪些费用要单列', quote:'按此方案询价', reference:'查看线路时效及来源'},
   ru: {option:'Вариант доставки', handoff:'Что подтвердить при передаче', charges:'Какие расходы выделить', quote:'Запросить расчёт этого варианта', reference:'Сроки перевозки и источники'},
   ar: {option:'خيار التسليم', handoff:'ما الذي يجب تأكيده عند التسليم', charges:'التكاليف التي تُفصّل', quote:'اطلب عرض سعر لهذا الخيار', reference:'راجع المدد والمصادر'},
