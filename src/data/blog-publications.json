@@ -126,6 +126,12 @@
       "run_id": 46026954375,
       "commit": "2ed7f134ea1a21ff9526b9c8e55e9ccb064fe722",
       "source": "Successful Deploy to GitHub Pages step"
+    },
+    "china-freight-update-december-2026": {
+      "published_at": "2026-11-30T04:19:31Z",
+      "run_id": 46352053839,
+      "commit": "3a5504b7fcbe23dff88c4c13705157900ccc6373",
+      "source": "Successful Deploy to GitHub Pages step"
     }
   }
 }
