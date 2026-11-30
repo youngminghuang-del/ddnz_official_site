@@ -1,4 +1,5 @@
 import { CentralAsiaCountryPhotos } from './CentralAsiaCasePhotos';
+import { FreightPhotoStory } from './FreightPhotoStory';
 import FreightBreadcrumbs from './FreightBreadcrumbs';
 import { resolveEurasiaIntro } from './eurasiaPageIntro';
 import CentralAsiaRouteOptions from './CentralAsiaRouteOptions';
@@ -7,7 +8,7 @@ import {freightPageInfo} from './freightPageSchema';
 import FreightRelatedLinks from './FreightRelatedLinks';
 import RoutePlanningDepth from './RoutePlanningDepth';
 import { countryBuyerBriefs } from './countryBuyerBriefs';
-import { portugueseCentralAsiaFreight } from './portugueseCentralAsiaFreight';
+import { portugueseCountryFreight } from './portugueseCountryFreight';
 import { buildQuoteHref } from '../../lib/quoteLinks';
 import { freightLanguagePrefix } from './freightLanguages';
 
@@ -43,11 +44,18 @@ export default function InternationalCountryContent({country,locale}:{country:st
  const c=text[locale],brief=countryBuyerBriefs[country][locale],profile=internationalCountries[country],name=internationalCountryName(country,locale),prefix=freightLanguagePrefix(locale);
  const heading=freightPageInfo(`/shipping-from-china-to-${country}/`,locale)?.title.replace(' | DDNZ','')||c.title(name);
  const pageIntro=resolveEurasiaIntro(country,locale,heading);
- const tailored=locale==='pt'?portugueseCentralAsiaFreight[country]:undefined;
+ const tailored=locale==='pt'?portugueseCountryFreight[country]:undefined;
  const body=tailored??c;
+ const photos=tailored?.photoStory;
  const quote=buildQuoteHref({intent:'Freight Export',language:locale,source:'international_country',destination:name});
  const card='rounded-2xl border border-slate-200 bg-white p-6';
- return <main id="main-content" lang={locale} className={`bg-slate-50 text-slate-900 country-editorial country-editorial--utility`}><header className="bg-slate-950 text-white"><div className="mx-auto max-w-7xl px-6 py-20">{profile.region === 'central-asia' ? <FreightBreadcrumbs path={`/shipping-from-china-to-${country}/`} locale={locale} className="mb-8 flex flex-wrap gap-2 text-sm" /> : <nav aria-label={c.overview} className="mb-8 flex flex-wrap gap-4 text-sm"><a href={`${prefix}/`}>{c.home}</a><a href={`${prefix}/shipping-from-china-to-${profile.region}/`}>{c.overview} →</a></nav>}<p className="mb-6 text-sm text-orange-300">DDNZ GLOBAL · HEAVEN BORN</p><h1 className="max-w-4xl text-4xl font-bold leading-tight md:text-6xl">{pageIntro?.headline ?? heading}</h1><p className="mt-6 max-w-3xl text-lg leading-8 text-slate-200">{pageIntro?.subheadline ?? brief[0]}</p><a className="mt-8 inline-block rounded-xl bg-orange-700 px-6 py-4 font-bold" href={quote}>{c.quote} →</a><p className="mt-6 text-sm text-slate-300">{freightRoles[locale].description}</p></div></header>{profile.region === 'central-asia' && <CentralAsiaRouteOptions locale={locale} destination={country} />}<RoutePlanningDepth country={country} locale={locale} countryPage/><CentralAsiaCountryPhotos country={country} locale={locale}/><div className="mx-auto max-w-7xl space-y-16 px-6 py-16">
+ return <main id="main-content" lang={locale} className={`bg-slate-50 text-slate-900 country-editorial country-editorial--utility`}><header className="bg-slate-950 text-white"><div className="mx-auto max-w-7xl px-6 py-20">{profile.region === 'central-asia' ? <FreightBreadcrumbs path={`/shipping-from-china-to-${country}/`} locale={locale} className="mb-8 flex flex-wrap gap-2 text-sm" /> : <nav aria-label={c.overview} className="mb-8 flex flex-wrap gap-4 text-sm"><a href={`${prefix}/`}>{c.home}</a><a href={`${prefix}/shipping-from-china-to-${profile.region}/`}>{c.overview} →</a></nav>}<p className="mb-6 text-sm text-orange-300">DDNZ GLOBAL · HEAVEN BORN</p><h1 className="max-w-4xl text-4xl font-bold leading-tight md:text-6xl">{tailored?.headline ?? pageIntro?.headline ?? heading}</h1><p className="mt-6 max-w-3xl text-lg leading-8 text-slate-200">{tailored?.subheadline ?? pageIntro?.subheadline ?? brief[0]}</p><a className="mt-8 inline-block rounded-xl bg-orange-700 px-6 py-4 font-bold" href={quote}>{c.quote} →</a><p className="mt-6 text-sm text-slate-300">{freightRoles[locale].description}</p></div></header>{profile.region === 'central-asia' && <CentralAsiaRouteOptions locale={locale} destination={country} />}<RoutePlanningDepth country={country} locale={locale} countryPage/><CentralAsiaCountryPhotos country={country} locale={locale}/>
+ {photos && <section className="mx-auto max-w-7xl px-6 py-12" aria-labelledby="country-photo-heading">
+  <h2 id="country-photo-heading" className="text-3xl font-bold">{photos.title}</h2>
+  <p className="mt-4">Fotos de outras operações, usadas como referência para preparar a sua carga.</p>
+  <FreightPhotoStory entries={photos.entries} copy={{credit:'',adjustment:'',photos:Object.fromEntries(photos.entries.map(photo => [photo.file,photo]))}} />
+ </section>}
+ <div className="mx-auto max-w-7xl space-y-16 px-6 py-16">
  {!tailored && <section><h2 className="text-3xl font-bold">{c.modes}</h2><div className="mt-7 grid gap-6 md:grid-cols-2"><article className={card}><h3 className="text-xl font-bold">{profile.land?c.landTitle:c.seaTitle}</h3><p className="mt-4 leading-7">{profile.land?c.landBody:c.seaBody}</p></article><article className={card}><h3 className="text-xl font-bold">{c.airTitle}</h3><p className="mt-4 leading-7">{c.airBody}</p></article></div></section>}
  <section className={card}><h2 className="text-3xl font-bold">{body.arrival}</h2><p className="mt-5 font-semibold">{c.cityLabel} <bdi>{profile.cities}</bdi></p><p className="mt-4 max-w-4xl leading-7">{tailored?.arrivalText ?? brief[1]}</p></section>
  <section><h2 className="text-3xl font-bold">{body.preparation}</h2><div className="mt-7 grid gap-6 md:grid-cols-2">{body.checks.map(([h,p])=><article className={card} key={h}><h3 className="text-xl font-bold">{h}</h3><p className="mt-4 leading-7">{p}</p></article>)}</div></section>
