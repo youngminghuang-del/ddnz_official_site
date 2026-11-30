@@ -18,6 +18,27 @@ type Decision = {
 };
 
 const decisions: Partial<Record<string, Partial<Record<string, Decision>>>> = {
+  kuwait: { pt: {
+    source: 'international_country',
+    title: 'Entrega em um depósito na Cidade do Kuwait ou por filial?',
+    intro: 'Cote o mesmo lote nos dois cenários. Para um depósito, confirme onde termina a entrega. Se a carga for para as lojas, peça o preço e o horário possível por endereço.',
+    options: [
+      {name:'Um depósito na Cidade do Kuwait',handoff:'Passe o endereço, horário de descarga e contato que recebe tudo. Combine quem vai separar os volumes para as lojas.',charges:'Peça o total até o depósito e separe descarga, espera e triagem caso sejam necessárias.',destination:'Kuwait · depósito na Cidade do Kuwait',quoteNote:'Cotar um depósito na Cidade do Kuwait. Detalhar entrega, janela de descarga e eventual triagem. O comprador confirmará o endereço e o contato.'},
+      {name:'Entregas em lojas diferentes',handoff:'Envie a lista de caixas por loja, os endereços e quem confere cada entrega. Identifique quais volumes precisam chegar juntos.',charges:'Discrimine a separação dos lotes, as paradas por endereço, a espera e eventual nova tentativa.',destination:'Kuwait · entrega por filial',quoteNote:'Cotar distribuição por filial no Kuwait. Separar custos de triagem, paradas, descarga e espera conforme a lista de volumes e os endereços.'},
+    ],
+    note:'Confirme o terminal ou ponto de liberação, a disponibilidade da distribuição e os horários de cada endereço na cotação.',
+  }},
+  'saudi-arabia': { pt: {
+    source: 'international_country',
+    title: 'Retirar em Jidá ou receber os equipamentos no restaurante em Riade?',
+    intro: 'Se a rota proposta passar por Jidá, confira qual terminal receberá a carga. Compare a retirada no porto com a entrega até o restaurante, usando a mesma lista de máquinas e a mesma data de disponibilidade.',
+    options: [
+      {name:'Retirada no terminal indicado em Jidá',handoff:'Confirme terminal, agente local, liberação e quem leva as caixas na etapa seguinte. Passe a relação de máquinas ao importador.',charges:'Peça a separação do frete, da operação no terminal e da retirada, indicando onde termina a responsabilidade do transportador.',destination:'Arábia Saudita · retirada em Jidá',quoteNote:'Cotar retirada no terminal indicado em Jidá para equipamento de cozinha. Informar o terminal, o contato responsável pela liberação, os custos locais e o ponto de entrega.'},
+      {name:'Entrega no restaurante em Riade',handoff:'Envie o endereço, a janela de recebimento e as medidas do acesso. Diga quem fornece a empilhadeira ou outro equipamento para descarregar.',charges:'Discrimine o trecho rodoviário até Riade, a espera no local e a descarga ou movimentação contratada.',destination:'Arábia Saudita · restaurante em Riade',quoteNote:'Cotar entrega em restaurante em Riade. Detalhar retirada no porto, trajeto até o endereço, horário de recebimento e responsabilidade pelo equipamento de descarga.'},
+    ],
+    note:'Confirme com o importador os documentos por modelo e peça ao transportador a validação do trajeto e do acesso antes de reservar.',
+  }},
+
   kazakhstan: { pt: {
     source: 'central_asia_route_builder',
     title: 'Quando os paletes chegam ao armazém em Almaty?',

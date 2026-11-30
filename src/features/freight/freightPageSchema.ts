@@ -2,7 +2,7 @@ import {isCandidate,candidateInfo,candidateLocale,candidateSchema,candidateTrail
 import { centralAsiaHeadline, centralAsiaIntro } from './centralAsiaOverviewIntro';
 import { COMPANY } from '../../config/companyIdentity';
 import { resolveEurasiaIntro } from './eurasiaPageIntro';
-import { portugueseCentralAsiaFreight } from './portugueseCentralAsiaFreight';
+import { portugueseCountryFreight } from './portugueseCountryFreight';
 import centralAfricaCopy from './centralAfricaCopy.json';
 import marketRegions from './marketRegions.json';
 import {isNewMarket,newMarketMetadata,type NewMarketLocale} from './new-markets/model';
@@ -37,7 +37,7 @@ export function freightPageInfo(path:string,language?:string){
  const isRussiaRu = slug === 'russia' && locale === 'ru';
  const isKazakhstanRu = slug === 'kazakhstan' && locale === 'ru';
  const destination=destinationForm(freightCountries[slug]||slug,locale,name);
- const portuguese = locale === 'pt' ? portugueseCentralAsiaFreight[slug] : undefined;
+ const portuguese = locale === 'pt' ? portugueseCountryFreight[slug] : undefined;
  if (portuguese) {
   return {slug,locale,prefix,name,url:`${origin}${prefix}/${last}/`,title:portuguese.headline+' | DDNZ',description:portuguese.description??portuguese.subheadline,language:locale};
  }

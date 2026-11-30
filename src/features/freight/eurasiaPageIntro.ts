@@ -2,12 +2,12 @@ import { CENTRAL_ASIA_DATA } from './centralAsiaCountryData';
 import { centralAsiaCountryHero } from './centralAsiaCountryHero';
 import { buildSupplementalCorridorSpec, EURASIA_COUNTRIES, type EurasiaCountry, type EurasiaLocale } from './eurasiaCorridors';
 import { countryBuyerBriefs } from './countryBuyerBriefs';
-import { portugueseCentralAsiaFreight } from './portugueseCentralAsiaFreight';
+import { portugueseCountryFreight } from './portugueseCountryFreight';
 
 /** Keep the service description and visible introduction on one authored source. */
 export function resolveEurasiaIntro(country: string, locale: string, fallbackHeadline = '') {
   if (!(EURASIA_COUNTRIES as readonly string[]).includes(country)) return null;
-  const portuguese = locale === 'pt' ? portugueseCentralAsiaFreight[country] : undefined;
+  const portuguese = locale === 'pt' ? portugueseCountryFreight[country] : undefined;
   if (portuguese) {
     const { headline, subheadline } = portuguese;
     return { headline, subheadline };
