@@ -432,6 +432,25 @@
       ],
       "faq_count": 3,
       "item_list_count": 5
+    },
+    {
+      "slug": "china-freight-update-december-2026",
+      "canonical": "https://www.ddnzglobal.com/blog/china-freight-update-december-2026/",
+      "language": "en",
+      "notion_page_id": "428eac33-2618-818d-a594-e578b2850ccd",
+      "release_file": "src/data/chinaFreightDecember2026Release.json",
+      "schema_file": "src/data/china-freight-update-december-2026-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/china-freight-update-december-2026/genoa-sech-container-terminal.webp",
+      "images": [
+        "/images/posts/china-freight-update-december-2026/genoa-sech-container-terminal.webp",
+        "/images/posts/china-freight-update-december-2026/montreal-container-rail-and-truck.webp",
+        "/images/posts/china-freight-update-december-2026/ho-chi-minh-air-cargo-loading.webp"
+      ],
+      "faq_count": 3,
+      "item_list_count": 5
     }
   ]
 }

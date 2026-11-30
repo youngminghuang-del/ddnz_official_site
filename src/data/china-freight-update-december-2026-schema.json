@@ -1,0 +1,224 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/blog/china-freight-update-december-2026/#webpage",
+      "name": "China Freight Update: Early December 2026",
+      "inLanguage": "en",
+      "description": "Italy strike dates lead five China freight checks for December 2026: Jeddah bookings, LA and Long Beach pickups, ZIM transfers and air cargo.",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/blog/china-freight-update-december-2026/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/blog/china-freight-update-december-2026/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/china-freight-update-december-2026/#photo-a"
+      },
+      "url": "https://www.ddnzglobal.com/blog/china-freight-update-december-2026/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Huang Matthew"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/blog/china-freight-update-december-2026/#article",
+      "headline": "China Freight Update: Early December 2026",
+      "inLanguage": "en",
+      "description": "Italy strike dates lead five China freight checks for December 2026: Jeddah bookings, LA and Long Beach pickups, ZIM transfers and air cargo.",
+      "creativeWorkStatus": "Published",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/china-freight-update-december-2026/#webpage"
+      },
+      "citation": [
+        "https://www.mit.gov.it/index.php/come-fare-per/trasporti/calendario-scioperi-trasporti",
+        "https://www.confetra.com/wp-content/uploads/circ239-2026.pdf",
+        "https://www.trenitalia.com/it/informazioni/Infomobilita/notizie-infomobilita.html?cid=primafascia1",
+        "https://www.confetra.com/wp-content/uploads/circ277-2026.pdf",
+        "https://www.ukmto.org/-/media/ukmto/products/jmic_advisory_update_118_29-nov.pdf",
+        "https://www.maersk.com/stay-ahead",
+        "https://www.pmanet.org/press_releases/statement-from-the-pacific-maritime-association-on-contract-talks-with-ilwu-local-26-at-ports-of-la-and-long-beach-2/",
+        "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-daytime-lane-closure-vtb-pothole-repairs-2--12/vtb-full-closure-release-11-4-26",
+        "https://kentico.portoflosangeles.org/getmedia/e738dff4-39ec-4290-a54c-f3ca57be77f4/import-on-dock-rail-report",
+        "https://www.zim.com/customer-updates/zns-kowloon-114e-will-omit-shanghai",
+        "https://www.zim.com/customer-updates/schedule-change-notice-zns-kowloon-114e-ugw",
+        "https://www.zim.com/customer-updates/zns-kostas-k-30w-will-omit-ningbo",
+        "https://www.freightos.com/freight-resources/transpac-ocean-rates-finally-ease-us-tariff-announcement-coming-but-new-duties-could-be-months-away-november-25-2026-update/"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/blog/china-freight-update-december-2026/#photo-a"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/china-freight-update-december-2026/#photo-d"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/china-freight-update-december-2026/#photo-e"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/blog/china-freight-update-december-2026/",
+      "datePublished": "2026-11-30T12:14:14+08:00",
+      "dateModified": "2026-11-30T12:14:14+08:00",
+      "author": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/china-freight-update-december-2026/#photo-a",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-freight-update-december-2026/genoa-sech-container-terminal.webp",
+      "description": "Blue gantry cranes above stacked shipping containers at Genoa's SECH terminal",
+      "width": 1600,
+      "height": 1200,
+      "creator": {
+        "@type": "Person",
+        "name": "Sabas88"
+      },
+      "creditText": "Sabas88",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "acquireLicensePage": "https://commons.wikimedia.org/wiki/File:Genova_-_Terminal_SECH.JPG",
+      "url": "https://www.ddnzglobal.com/images/posts/china-freight-update-december-2026/genoa-sech-container-terminal.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/china-freight-update-december-2026/#photo-d",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-freight-update-december-2026/montreal-container-rail-and-truck.webp",
+      "description": "Container railcars beside rows of parked trucks near Montréal's waterfront",
+      "width": 880,
+      "height": 1321,
+      "creator": {
+        "@type": "Person",
+        "name": "Louis Le Pessot"
+      },
+      "creditText": "Louis Le Pessot",
+      "license": "https://unsplash.com/license",
+      "acquireLicensePage": "https://unsplash.com/photos/cargo-containers-on-trains-and-trucks-at-a-port-0dKKJ0f4fQw",
+      "url": "https://www.ddnzglobal.com/images/posts/china-freight-update-december-2026/montreal-container-rail-and-truck.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/china-freight-update-december-2026/#photo-e",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-freight-update-december-2026/ho-chi-minh-air-cargo-loading.webp",
+      "description": "Netted cargo pallets on the apron beside an aircraft cargo loader in Ho Chi Minh City",
+      "width": 1360,
+      "height": 1020,
+      "creator": {
+        "@type": "Person",
+        "name": "Ethan Nguyen"
+      },
+      "creditText": "Ethan Nguyen",
+      "license": "https://www.pexels.com/license/",
+      "acquireLicensePage": "https://www.pexels.com/photo/boxes-being-loaded-onto-an-airplane-9749472/",
+      "url": "https://www.ddnzglobal.com/images/posts/china-freight-update-december-2026/ho-chi-minh-air-cargo-loading.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/blog/china-freight-update-december-2026/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does the Italian strike change my sailing date?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check the carrier schedule and the terminal gate separately. If the carrier still shows the same sailing, confirm the truck or rail slot and gate cutoff before changing the booking."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use the Busan ETA as the new delivery estimate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use it as the transfer-port milestone. Ask ZIM for the connecting vessel and destination ETA, then add the time needed for release and final delivery."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should a revised freight quote show?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask for the routing, validity period, confirmed space, applicable surcharges and the point where delivery ends. Give each provider the same shipment details and delivery deadline."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/blog/china-freight-update-december-2026/#decision-table",
+      "name": "China freight checklist for the first week of December",
+      "numberOfItems": 5,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Italy rail and trucking",
+          "description": "Import pickups, export gate-ins and inland rail connections around December 4 or 7 · Gate appointment, truck or rail slot, and the last free day or export cutoff",
+          "url": "https://www.ddnzglobal.com/blog/china-freight-update-december-2026/#decision-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Jeddah and the Red Sea",
+          "description": "New Saudi bookings and shipments with a Jeddah call or connection · Cargo acceptance, vessel routing and any applicable war-risk surcharge in writing",
+          "url": "https://www.ddnzglobal.com/blog/china-freight-update-december-2026/#decision-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Los Angeles and Long Beach",
+          "description": "Terminal Island drayage and inland rail moves · Truck route, gate slot, rail loading status and empty return plan",
+          "url": "https://www.ddnzglobal.com/blog/china-freight-update-december-2026/#decision-3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "ZIM port omissions",
+          "description": "Containers booked on KOWLOON 114E or KOSTAS K 30W · Busan transfer status, connecting vessel and revised arrival at the destination",
+          "url": "https://www.ddnzglobal.com/blog/china-freight-update-december-2026/#decision-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Far East to North America air",
+          "description": "Time-sensitive shipments and flexible cargo comparing modes · Confirmed space, cargo tender cutoff and total cost to the same delivery point",
+          "url": "https://www.ddnzglobal.com/blog/china-freight-update-december-2026/#decision-5"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/blog/china-freight-update-december-2026/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ddnzglobal.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "China Freight Update: Early December 2026",
+          "item": "https://www.ddnzglobal.com/blog/china-freight-update-december-2026/"
+        }
+      ]
+    }
+  ]
+}
