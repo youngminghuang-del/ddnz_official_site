@@ -1,26 +1,6 @@
-import type { FreightPhoto } from './FreightPhotoStory';
+import type { CountryFreightCopy } from './countryFreightCopy';
 
-type FreightCopy = {
-  headline: string;
-  subheadline: string;
-  description?: string;
-  photoStory?: {
-    title: string;
-    entries: (FreightPhoto & {alt: string; caption: string; detail: string})[];
-  };
-  arrival: string;
-  arrivalText?: string;
-  preparation: string;
-  checks: readonly (readonly [string, string])[];
-  equipment: string;
-  equipmentBody: string;
-  faqTitle: string;
-  faqs: readonly (readonly [string, string])[];
-  next: string;
-  brief: string;
-};
-
-export const portugueseCountryFreight: Partial<Record<string, FreightCopy>> = {
+export const portugueseCountryFreight: Partial<Record<string, CountryFreightCopy>> = {
   kuwait: {
     headline: 'Frete da China ao Kuwait: estoque em um depósito ou por loja',
     subheadline: 'Compra de vários fornecedores na China? Compare concentrar o estoque em um depósito na Cidade do Kuwait com distribuir lotes para as lojas.',
