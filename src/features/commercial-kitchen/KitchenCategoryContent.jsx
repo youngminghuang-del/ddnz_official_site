@@ -69,6 +69,10 @@ export default function KitchenCategoryContent({ category, homeHref = '/', onTra
           <IceSpecificationComparison/>
         </details>
       </IceBuyingChecklist>
+      <section className="wrap mb-10" aria-labelledby="ice-supply-title">
+        <h2 id="ice-supply-title">Ice machine supply and export</h2>
+        <p className="mt-3 max-w-3xl leading-relaxed">DDNZ Global combines manufacturing and export supply. For each ice machine on your shortlist, we confirm the manufacturer, available configuration and supply terms. Share your destination, quantities, peak ice demand and site requirements so we can quote the machine, storage bin where applicable and export packing.</p>
+      </section>
       <IceQuotePaths count={sharedList.count}/>
       <EquipmentConfiguration/>
       <aside id="equipment-buying-support" className="wrap category-reading" aria-label="Order support">

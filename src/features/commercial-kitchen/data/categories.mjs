@@ -21,7 +21,7 @@ export const kitchenCategories = [
   {
     id: 'ice-machines', path: '/sourcing/commercial-ice-machines-from-china/', label: 'Ice machines',
     title: 'Commercial Ice Machines from China: Compare Models | DDNZ',
-    description: 'Source commercial ice machines from China: compare cube, crescent and granular ice configurations, rated output, storage and installation requirements.',
+    description: 'Compare commercial ice machines from China by ice type, rated daily output, storage and installation. Request a wholesale quote by model.',
     heading: 'Commercial ice machines.', emphasis: 'Find your output range.',
     intro: 'Source commercial ice machines from China for cafés, restaurants and hospitality buyers. Compare cube, crescent and granular ice configurations by rated output, storage and installation space, then request a configuration for your market.',
     productIds: ['ice-39', 'ice-49', 'ice-58', 'ice-61', 'ice-64', 'ice-69'],

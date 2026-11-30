@@ -38,6 +38,13 @@ export default function CoffeeContent({ locale = 'en' }: { locale?: string }) {
         <CatalogueHeroMedia src="/images/product-series/ky-168-product-v2.webp" alt="KY-168" language={lang} label="KY-168" />
       </section>
 
+      {copy.supply && (
+        <section className="coffee-plan" aria-labelledby="coffee-supply-title">
+          <h2 id="coffee-supply-title">{copy.supply.title}</h2>
+          <p>{copy.supply.text}</p>
+        </section>
+      )}
+
       <section className="coffee-types" id="coffee-types" aria-labelledby="coffee-types-title">
         <h2 id="coffee-types-title">{selection.title}</h2>
         <ul className="coffee-type-grid">
@@ -60,7 +67,19 @@ export default function CoffeeContent({ locale = 'en' }: { locale?: string }) {
 
       <section className="coffee-plan">
         <h2>{copy.plan}</h2>
-        <div>{copy.topics.map((topic, index) => <article key={topic}><h3>{topic}</h3><p>{copy.texts[index]}</p></article>)}</div>
+        <div>
+          {copy.topics.map((topic, index) => (
+            <article key={topic}>
+              <h3>{topic}</h3>
+              <p>{copy.texts[index]}</p>
+              {index === 2 && copy.quoteChecks && (
+                <ul className="mt-3 list-disc space-y-2 ps-5">
+                  {copy.quoteChecks.map(check => <li key={check}>{check}</li>)}
+                </ul>
+              )}
+            </article>
+          ))}
+        </div>
       </section>
       <ProgressiveSection title={experienceCopy(lang).coffeeScene} locale={lang}><ScenePlanning family="coffee" locale={lang} /></ProgressiveSection>
       <section className="coffee-plan">
