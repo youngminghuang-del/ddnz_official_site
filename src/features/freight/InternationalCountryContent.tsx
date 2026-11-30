@@ -8,7 +8,7 @@ import {freightPageInfo} from './freightPageSchema';
 import FreightRelatedLinks from './FreightRelatedLinks';
 import RoutePlanningDepth from './RoutePlanningDepth';
 import { countryBuyerBriefs } from './countryBuyerBriefs';
-import { portugueseCountryFreight } from './portugueseCountryFreight';
+import { getCountryFreightCopy } from './countryFreightCopy';
 import { buildQuoteHref } from '../../lib/quoteLinks';
 import { freightLanguagePrefix } from './freightLanguages';
 
@@ -44,7 +44,7 @@ export default function InternationalCountryContent({country,locale}:{country:st
  const c=text[locale],brief=countryBuyerBriefs[country][locale],profile=internationalCountries[country],name=internationalCountryName(country,locale),prefix=freightLanguagePrefix(locale);
  const heading=freightPageInfo(`/shipping-from-china-to-${country}/`,locale)?.title.replace(' | DDNZ','')||c.title(name);
  const pageIntro=resolveEurasiaIntro(country,locale,heading);
- const tailored=locale==='pt'?portugueseCountryFreight[country]:undefined;
+ const tailored=getCountryFreightCopy(country,locale);
  const body=tailored??c;
  const photos=tailored?.photoStory;
  const quote=buildQuoteHref({intent:'Freight Export',language:locale,source:'international_country',destination:name});

@@ -49,7 +49,16 @@ const decisions: Partial<Record<string, Partial<Record<string, Decision>>>> = {
     ],
     note: 'Confirme o trajeto, a disponibilidade e o prazo de cada etapa na proposta para a sua carga.',
   }},
-  kyrgyzstan: { pt: {
+  kyrgyzstan: { tr: {
+    source: 'central_asia_route_builder',
+    title: 'Bişkek’te tek depo mu, Bişkek ve Oş’a ayrı teslimat mı?',
+    intro: 'İki teklif için aynı koli listesini ve hazır olma tarihini kullanın. Çift teslimatta yükün nerede ayrılacağını ve her partiyi kimin teslim alacağını sorun.',
+    options: [
+      {name:'Bişkek’te tek depoya teslimat',handoff:'Deponun adresini, boşaltma saatini ve teslim alacak kişiyi yazın. Oş kolilerini daha sonra alıcı dağıtacaksa bunu teklifte belirtin.',charges:'Depoya kadar taşıma, boşaltma ve varsa ayrıştırmayı ayrı satırlarda isteyin.',destination:'Kırgızistan · Bişkek deposu',quoteNote:'Bişkek’te tek depo için teklif verin. Teslimat noktası, kabul saati, boşaltma ve varsa ayrıştırma ücretini belirtin.'},
+      {name:'Bişkek ve Oş’a ayrı teslimat',handoff:'Her şehir için koli işareti, adet, adres ve teslim alacak kişiyi ayrı paylaşın.',charges:'Yük ayrıştırma, Oş’a devam taşıması, ikinci boşaltma ve varsa beklemeyi ayırın.',destination:'Kırgızistan · Bişkek / Oş',quoteNote:'Bişkek ve Oş’a ayrı teslimatı fiyatlandırın. Ayrıştırma yeri, ikinci teslimat, boşaltma ve iki alıcının teslim tutanağını belirtin.'},
+    ],
+    note:'Sınır geçişini, varsa araç değişimini ve iki deponun kabul saatlerini taşıyıcıyla teyit edin.',
+  }, pt: {
     source: 'central_asia_route_builder',
     title: 'Um armazém em Bishkek ou entregas separadas para Osh?',
     intro: 'Apresente os mesmos volumes, pesos e data de coleta para as duas propostas. Pergunte onde a carga seria separada e quem assina o recebimento de cada lote.',
@@ -104,7 +113,16 @@ const decisions: Partial<Record<string, Partial<Record<string, Decision>>>> = {
     ],
     note:'يؤكّد الناقل المعبر وأي تبديل للمركبة وفق البضاعة وتاريخ جاهزيتها.',
   }},
-  tajikistan: { pt: {
+  tajikistan: { tr: {
+    source: 'central_asia_route_builder',
+    title: 'Duşanbe veya Hocent’e tam karayolu mu, tren ve kamyon mu?',
+    intro: 'Aynı varış adresini ve makine kasasının ölçülerini verin. Tren teklifinde son istasyonu ve kamyona aktarma yerini, doğrudan karayolunda son aracın depoya giriş koşullarını sorun.',
+    options: [
+      {name:'Depoya kadar karayolu',handoff:'Geçiş ülkelerini, varsa araç değişikliğini ve son kamyonun depo sahasına girip giremeyeceğini teyit edin.',charges:'Sınır ve depo beklemesini, son taşıma bedelini ve boşaltmanın kime ait olduğunu ayırın.',destination:'Tacikistan · Duşanbe / Hocent karayolu',quoteNote:'Belirtilen depoya kadar karayolu teklifini verin. Geçiş, varsa araç değişimi, bekleme ve depo boşaltmasını ayrı belirtin.'},
+      {name:'Demiryolu ve son bölümde kamyon',handoff:'Son istasyonu, kasanın kamyona yüklendiği yeri ve yükü devralacak firmayı belirtin. Kasanın kaldırılabileceğini teyit edin.',charges:'Aktarma işlemi, varsa kısa süreli depolama ve son kamyonun ücretini ayrı isteyin.',destination:'Tacikistan · demiryolu ve kamyon',quoteNote:'Demiryolu ve kamyon için teklif verin. Son istasyon, aktarma yeri, yükü teslim alan firma, varsa depolama ve depoya son taşıma bedelini belirtin.'},
+    ],
+    note:'Aktarma imkanını ve tahmini teslim tarihini yük, hazır olma tarihi ve depo adresi belli olduktan sonra doğrulayın.',
+  }, pt: {
     source: 'central_asia_route_builder',
     title: 'Rodoviário ou trem seguido de caminhão até Dushanbe ou Khujand?',
     intro: 'Compare as propostas para a mesma doca. No trajeto com trem, pergunte qual estação atende a carga e onde é feita a transferência ao veículo da última etapa.',
@@ -275,6 +293,7 @@ const decisions: Partial<Record<string, Partial<Record<string, Decision>>>> = {
 
 const labels = {
   en: {option:'Delivery option', handoff:'What to confirm at handover', charges:'Charges to itemise', quote:'Get a quote for this option', reference:'See route timing and sources'},
+  tr: {option:'Taşıma seçeneği', handoff:'Teslimde neyi teyit etmeli?', charges:'Ayrı fiyatlandırılacak giderler', quote:'Bu seçenek için teklif alın', reference:'Güzergâh sürelerini ve kaynakları görün'},
   pt: {option:'Opção de frete', handoff:'O que confirmar na entrega', charges:'Custos a discriminar', quote:'Cotar esta opção', reference:'Ver prazos por trajeto e fontes'},
   zh: {option:'报价方案', handoff:'交接要确认什么', charges:'哪些费用要单列', quote:'按此方案询价', reference:'查看线路时效及来源'},
   ru: {option:'Вариант доставки', handoff:'Что подтвердить при передаче', charges:'Какие расходы выделить', quote:'Запросить расчёт этого варианта', reference:'Сроки перевозки и источники'},
