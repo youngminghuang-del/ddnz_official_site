@@ -451,6 +451,25 @@
       ],
       "faq_count": 3,
       "item_list_count": 5
+    },
+    {
+      "slug": "saudi-commercial-gas-griddle",
+      "canonical": "https://www.ddnzglobal.com/ar/blog/saudi-commercial-gas-griddle/",
+      "language": "ar",
+      "notion_page_id": "429eac33-2618-81b8-9c08-ec885211c4b8",
+      "release_file": "src/data/saudiCommercialGasGriddleRelease.json",
+      "schema_file": "src/data/saudi-commercial-gas-griddle-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/saudi-commercial-gas-griddle/The_grill_at_White_Manna_in_Hackensack%2C_NJ.jpg",
+      "images": [
+        "/images/posts/saudi-commercial-gas-griddle/The_grill_at_White_Manna_in_Hackensack%2C_NJ.jpg",
+        "/images/posts/saudi-commercial-gas-griddle/Kitchen-cookig_gas_regulator01.JPG",
+        "/images/posts/saudi-commercial-gas-griddle/Griddle-commercial-countertop-cooking.png"
+      ],
+      "faq_count": 2,
+      "item_list_count": 5
     }
   ]
 }

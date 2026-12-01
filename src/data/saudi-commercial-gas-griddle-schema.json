@@ -1,0 +1,213 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/ar/blog/saudi-commercial-gas-griddle/#webpage",
+      "name": "شراء صاج غاز لمطعم في السعودية: أي نسخة تطلب من المصنع؟",
+      "inLanguage": "ar",
+      "description": "قبل شراء صاج غاز لمطعم في السعودية، تأكد من نسخة الغاز في عرض السعر، وقارن ضغط الموقع بدليل الطراز، وراجع أوراق المطابقة مع المستورد.",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/ar/blog/saudi-commercial-gas-griddle/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/ar/blog/saudi-commercial-gas-griddle/#article"
+      },
+      "url": "https://www.ddnzglobal.com/ar/blog/saudi-commercial-gas-griddle/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Huang Matthew"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/ar/blog/saudi-commercial-gas-griddle/#image-cover"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/ar/blog/saudi-commercial-gas-griddle/#article",
+      "headline": "شراء صاج غاز لمطعم في السعودية: أي نسخة تطلب من المصنع؟",
+      "inLanguage": "ar",
+      "description": "قبل شراء صاج غاز لمطعم في السعودية، تأكد من نسخة الغاز في عرض السعر، وقارن ضغط الموقع بدليل الطراز، وراجع أوراق المطابقة مع المستورد.",
+      "creativeWorkStatus": "Published",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/ar/blog/saudi-commercial-gas-griddle/#webpage"
+      },
+      "citation": [
+        "https://saso.gov.sa/ar/Laws-And-Regulations/Technical_regulations/Documents/TR-Gas-Appliances.pdf#page=8",
+        "https://saber.sa/UserGuids/UserGuideforAddingNewProducts-Ar.pdf#page=6",
+        "https://www.electroluxprofessional.com/gb/commercial-kitchen-equipment/cooking-ranges/900xp-700xp-cooking-ranges/modular-cooking-range-line-900xp-800mm-gas-fry-top-smooth-brushed-chrome-plate-391401/",
+        "https://www.vulcanequipment.com/sites/default/files/webdam_asset/2023-01/83517237.pdf"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/ar/blog/saudi-commercial-gas-griddle/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/ar/blog/saudi-commercial-gas-griddle/#image-regulator"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/ar/blog/saudi-commercial-gas-griddle/#image-countertop"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/ar/blog/saudi-commercial-gas-griddle/",
+      "datePublished": "2026-12-01T13:02:13+08:00",
+      "dateModified": "2026-12-01T13:02:13+08:00",
+      "author": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/ar/blog/saudi-commercial-gas-griddle/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/saudi-commercial-gas-griddle/The_grill_at_White_Manna_in_Hackensack%2C_NJ.jpg",
+      "width": 4032,
+      "height": 3024,
+      "description": "قطع برغر وبصل على صاج مسطّح في مطعم وايت مانا",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "creditText": "Gatorfan252525 / Wikimedia Commons",
+      "creator": {
+        "@type": "Person",
+        "name": "Gatorfan252525"
+      },
+      "mainEntityOfPage": "https://commons.wikimedia.org/wiki/File:The_grill_at_White_Manna_in_Hackensack%2C_NJ.jpg",
+      "acquireLicensePage": "https://commons.wikimedia.org/wiki/File:The_grill_at_White_Manna_in_Hackensack%2C_NJ.jpg",
+      "url": "https://www.ddnzglobal.com/images/posts/saudi-commercial-gas-griddle/The_grill_at_White_Manna_in_Hackensack%2C_NJ.jpg",
+      "copyrightNotice": "Gatorfan252525 · CC BY-SA 4.0"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/ar/blog/saudi-commercial-gas-griddle/#image-regulator",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/saudi-commercial-gas-griddle/Kitchen-cookig_gas_regulator01.JPG",
+      "width": 1222,
+      "height": 902,
+      "description": "صورة مقرّبة لمنظّم ضغط غاز للطبخ",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "creditText": "Palagiri / Wikimedia Commons",
+      "creator": {
+        "@type": "Person",
+        "name": "Palagiri"
+      },
+      "mainEntityOfPage": "https://commons.wikimedia.org/wiki/File:Kitchen-cookig_gas_regulator01.JPG",
+      "acquireLicensePage": "https://commons.wikimedia.org/wiki/File:Kitchen-cookig_gas_regulator01.JPG",
+      "url": "https://www.ddnzglobal.com/images/posts/saudi-commercial-gas-griddle/Kitchen-cookig_gas_regulator01.JPG",
+      "copyrightNotice": "Palagiri · CC BY-SA 3.0"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/ar/blog/saudi-commercial-gas-griddle/#image-countertop",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/saudi-commercial-gas-griddle/Griddle-commercial-countertop-cooking.png",
+      "width": 624,
+      "height": 418,
+      "description": "صاج مسطّح تجاري موضوع على سطح العمل أثناء الطهي",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "creditText": "Cyungbluth / Wikimedia Commons",
+      "creator": {
+        "@type": "Person",
+        "name": "Cyungbluth"
+      },
+      "mainEntityOfPage": "https://commons.wikimedia.org/wiki/File:Griddle-commercial-countertop-cooking.png",
+      "acquireLicensePage": "https://commons.wikimedia.org/wiki/File:Griddle-commercial-countertop-cooking.png",
+      "url": "https://www.ddnzglobal.com/images/posts/saudi-commercial-gas-griddle/Griddle-commercial-countertop-cooking.png",
+      "copyrightNotice": "Cyungbluth · CC BY-SA 4.0"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/ar/blog/saudi-commercial-gas-griddle/#faq",
+      "inLanguage": "ar",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "هل أطلب صورة اللوحة قبل دفع العربون أم قبل الشحن؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "اطلب نموذجاً للوحة النسخة المعروضة قبل اعتماد الطلب. وقبل الشحن اطلب صورة لوحة الوحدة التي ستستلمها فعلاً."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "وصلني عرضان متقاربان في السعر، وأحدهما يذكر الغاز المسال كخيار. كيف أقارنهما؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "إذا كان غاز الموقع مسالاً، اطلب من المورد الأول عرضاً مكتوباً لنسخة الغاز المسال. وراجع ضغط الدخول والأوراق للنسخة المذكورة في كل عرض قبل الاختيار."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/ar/blog/saudi-commercial-gas-griddle/#decision-table",
+      "name": "جدول مطابقة صاج الغاز قبل الطلب",
+      "numberOfItems": 5,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "الغاز والطراز",
+          "description": "اكتب رقم الطراز كاملاً ونوع الغاز الذي سيُجهّز له في أمر الشراء.",
+          "url": "https://www.ddnzglobal.com/ar/blog/saudi-commercial-gas-griddle/#decision-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "الضغط",
+          "description": "أرفق بيانات الموقع وصفحة ضغط الدخول من دليل الطراز.",
+          "url": "https://www.ddnzglobal.com/ar/blog/saudi-commercial-gas-griddle/#decision-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "الملحقات",
+          "description": "سجّل ما يورده المصنع، بما فيه المنظّم إن شمله العرض، وما سيوفره فريق التركيب.",
+          "url": "https://www.ddnzglobal.com/ar/blog/saudi-commercial-gas-griddle/#decision-3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "لوحة البيانات",
+          "description": "اطلب صورة لوحة الوحدة الفعلية قبل الشحن، وراجعها مع الطلب وقائمة الملحقات. يطلب دليل Vulcan VCCG أيضاً مطابقة غاز الموقع مع اللوحة قبل التركيب.",
+          "url": "https://www.ddnzglobal.com/ar/blog/saudi-commercial-gas-griddle/#decision-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "المطابقة",
+          "description": "اربط المستند برقم الطراز الوارد في العرض، وكلّف المستورد بالتحقق منه في سابر.",
+          "url": "https://www.ddnzglobal.com/ar/blog/saudi-commercial-gas-griddle/#decision-5"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/ar/blog/saudi-commercial-gas-griddle/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "المدونة",
+          "item": "https://www.ddnzglobal.com/ar/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "شراء صاج غاز لمطعم في السعودية: أي نسخة تطلب من المصنع؟",
+          "item": "https://www.ddnzglobal.com/ar/blog/saudi-commercial-gas-griddle/"
+        }
+      ]
+    }
+  ]
+}
