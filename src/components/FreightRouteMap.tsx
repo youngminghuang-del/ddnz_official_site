@@ -366,7 +366,7 @@ export function CountryGatewayMap({ country, locale, destination, showDestinatio
   const mapId = `gateway-${country}`;
   return <figure className="freight-regional-map country-gateway-map" data-country-gateway-map={country}>
     <svg viewBox={`0 0 ${gatewayWidth} ${gatewayHeight}`} role="img" aria-labelledby={`${mapId}-title ${mapId}-description`}>
-      <title id={`${mapId}-title`}>{destination} · {title}</title>
+      <title id={`${mapId}-title`}>{`${destination} · ${title}`}</title>
       <desc id={`${mapId}-description`}>{ports.map(port => port.name).join(' · ')}. {note}</desc>
       <rect width={gatewayWidth} height={gatewayHeight} className="freight-map-ocean" />
       <g aria-hidden="true">
