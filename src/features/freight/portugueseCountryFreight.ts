@@ -1,6 +1,48 @@
 import type { CountryFreightCopy } from './countryFreightCopy';
 
 export const portugueseCountryFreight: Partial<Record<string, CountryFreightCopy>> = {
+  argentina: {
+    headline: 'Frete da China à Argentina para amostras e reposição',
+    subheadline: 'Vai testar uma amostra em Buenos Aires antes de repor o estoque? Cote o envio para avaliação e o lote comercial com datas de recebimento próprias.',
+    description: 'Cote frete da China à Argentina para receber uma amostra ou repor estoque em Buenos Aires. Compare prazos, retirada e entrega para cada envio.',
+    arrival: 'Marque a avaliação da amostra e a entrada do estoque',
+    arrivalText: 'Informe a data em que a amostra precisa estar com a equipe que vai testá-la e quem recebe a caixa em Buenos Aires. Para a reposição comercial, diga em que semana o estoque precisa entrar no armazém e quantos volumes a equipe pode conferir por turno.',
+    preparation: 'Prepare dois pedidos de cotação',
+    checks: [
+      ['Identifique o que será avaliado na amostra', 'Envie o modelo, a finalidade do teste, as dimensões embaladas e o valor declarado ao importador para que ele confira os documentos do envio. Peça ao transportador a previsão de entrega até o endereço da equipe técnica.'],
+      ['Organize o lote de reposição por fornecedor e produto', 'Marque as caixas por SKU e data de disponibilidade. Se a carga for liberada no porto de Buenos Aires, confirme o terminal ou depósito, quem agenda a retirada e o custo até o armazém.'],
+    ],
+    equipment: 'Inclua as peças que a equipe precisa para aprovar a compra',
+    equipmentBody: 'Para avaliar um conjunto, liste os acessórios que precisam chegar junto com a amostra. No pedido de estoque, mantenha os códigos aprovados na lista de volumes e destaque as unidades que precisam receber prioridade na conferência.',
+    faqTitle: 'Dúvidas sobre amostras e pedidos comerciais em Buenos Aires',
+    faqs: [
+      ['O lote de reposição precisa seguir na mesma remessa da amostra?', 'Se o lote depende da aprovação do teste, peça uma proposta apenas para a amostra e informe a data prevista da decisão de compra. Depois da aprovação, atualize as quantidades, a data de coleta e o ponto de recebimento para cotar o estoque.'],
+      ['Que custos devo verificar quando retiro o lote no porto?', 'Peça ao agente o escopo até o ponto de retirada. Some o veículo até o armazém, a descarga e eventuais despesas de armazenagem antes de comparar com uma proposta que já inclui entrega.'],
+    ],
+    next: 'Cote o envio conforme a etapa da sua compra',
+    brief: 'Para a amostra, envie as medidas, o valor declarado e o prazo para avaliação. Para repor o estoque, envie a lista por fornecedor, a data de disponibilidade na China e o endereço do armazém em Buenos Aires.',
+  },
+  chile: {
+    headline: 'Frete da China ao Chile para equipamentos de restaurante',
+    subheadline: 'Vai instalar uma cozinha em Santiago? Planeje a retirada em San Antonio, quando for o porto da proposta, e combine a descarga com a janela da obra.',
+    description: 'Cote equipamentos de restaurante da China ao Chile. Planeje a retirada em San Antonio, a entrega em Santiago e a descarga antes de agendar a instalação.',
+    arrival: 'Combine a entrega com a equipe que vai montar a cozinha',
+    arrivalText: 'Se a rota cotada passar por San Antonio, peça a data prevista de liberação da carga e o horário disponível para retirada. Cruze essa previsão com a janela da obra em Santiago. Se o endereço só recebe caminhões em horários específicos, diga onde o veículo pode parar e quem acompanha a descarga.',
+    preparation: 'Monte a sequência da descarga com base nas caixas',
+    checks: [
+      ['Meça o caminho do caminhão até o local de recebimento', 'Passe a altura do acesso, a largura das portas e as restrições de parada. Diga se o percurso tem rampas ou desníveis e confirme com a equipe qual equipamento de movimentação cabe no local.'],
+      ['Coordene os volumes que a instalação exige primeiro', 'Informe o peso bruto e as dimensões do maior engradado, os pontos de içamento indicados pelo fornecedor e a ordem de descarga. Identifique a caixa com acessórios e fixadores que o instalador precisa abrir no primeiro dia.'],
+    ],
+    equipment: 'Evite uma visita da equipe de instalação antes de a carga estar pronta',
+    equipmentBody: 'Informe ao instalador a previsão de entrega e quais volumes a equipe deve inspecionar antes da montagem. Programe a visita após confirmar a liberação e o horário do caminhão. Na entrega, confira o número de caixas e fotografe qualquer avaria visível na embalagem.',
+    faqTitle: 'Dúvidas sobre a entrega na obra em Santiago',
+    faqs: [
+      ['Quando posso reservar a equipe de montagem?', 'Use a previsão de chegada para planejar a obra. Confirme o compromisso com a equipe assim que o operador confirmar a retirada e a entrega no horário em que a cozinha pode receber as caixas.'],
+      ['Como cotar uma cozinha sem doca de descarga?', 'Envie fotos e medidas da entrada, peso e dimensões do maior volume e o horário permitido. Peça ao operador que indique o veículo, o equipamento de descarga e o ponto em que a equipe da obra assume a movimentação.'],
+    ],
+    next: 'Peça uma proposta até o ponto em que sua equipe assume',
+    brief: 'Envie a lista de equipamentos, o prazo da obra, as dimensões das caixas e o endereço em Santiago. Informe se você tem um transportador para a retirada no porto ou se precisa cotar o trecho rodoviário e a descarga.',
+  },
   kuwait: {
     headline: 'Frete da China ao Kuwait: estoque em um depósito ou por loja',
     subheadline: 'Compra de vários fornecedores na China? Compare concentrar o estoque em um depósito na Cidade do Kuwait com distribuir lotes para as lojas.',

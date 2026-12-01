@@ -233,7 +233,28 @@ const decisions: Partial<Record<string, Partial<Record<string, Decision>>>> = {
     ],
     note:'أكّد نقطة الإفراج ونطاق التسليم مع المستورد والناقل قبل الحجز.',
   }},
-  chile: { es: {
+  chile: { pt: {
+    source: 'international_country',
+    title: 'Sua equipe retira no porto ou recebe na obra?',
+    intro: 'Para uma proposta via San Antonio, confira o terminal efetivo. Use a mesma ficha das máquinas para avaliar a retirada pelo seu agente e a entrega coordenada com a obra em Santiago.',
+    options: [
+      {
+        name: 'Retirada pelo agente no porto',
+        handoff: 'Peça a previsão de liberação e passe ao agente as dimensões do maior engradado. Combine quem agenda o veículo e envia a confirmação de retirada à equipe da obra.',
+        charges: 'Separe as despesas no terminal, a operação de retirada e, se aplicável, a devolução do contêiner vazio.',
+        destination: 'Chile · retirada em San Antonio',
+        quoteNote: 'Avaliar retirada pelo nosso agente se a rota passar por San Antonio. Indicar terminal previsto, liberação, custos de retirada e eventual devolução do contêiner vazio.',
+      },
+      {
+        name: 'Entrega para instalação em Santiago',
+        handoff: 'Forneça a janela da obra, as medidas da entrada e o ponto de entrega. Combine onde o caminhão pode descarregar e quem recebe cada volume.',
+        charges: 'Detalhe o trecho rodoviário, a espera e o equipamento necessário para a descarga. Indique até onde vai a movimentação das caixas.',
+        destination: 'Chile · entrega de equipamentos na obra em Santiago',
+        quoteNote: 'Cotar transporte de equipamentos até a obra em Santiago. Indicar a previsão de retirada no porto, veículo, janela de entrega, custos de espera e escopo da descarga até o ponto acordado.',
+      },
+    ],
+    note: 'A data da montagem depende da confirmação da liberação e da janela de entrega no endereço.',
+  }, es: {
     source: 'international_country',
     title: 'San Antonio o Valparaíso para entregar en Santiago',
     intro: 'Pida dos cotizaciones para el mismo contenedor y la misma dirección en Santiago. La terminal de descarga, la cita de retiro y el regreso del contenedor vacío pueden cambiar el costo hasta la bodega.',
@@ -270,7 +291,28 @@ const decisions: Partial<Record<string, Partial<Record<string, Decision>>>> = {
     ],
     note:'أكّد المحطة وموعد الاستلام للرحلة وتاريخ الشحن المختارين.',
   }},
-  argentina: { es: {
+  argentina: { pt: {
+    source: 'international_country',
+    title: 'Que envio precisa chegar primeiro a Buenos Aires?',
+    intro: 'A amostra tem uma data de avaliação. O pedido comercial tem uma data de entrada no estoque. Use o contato e o endereço de cada recebimento para comparar o escopo das duas cotações.',
+    options: [
+      {
+        name: 'Amostra para avaliação',
+        handoff: 'Identifique quem recebe para o teste, o endereço, a data-limite e as dimensões da caixa. Peça ao importador que confira os dados da amostra.',
+        charges: 'Peça o valor até o ponto de recebimento e discrimine as despesas locais que ficam por conta do comprador.',
+        destination: 'Argentina · amostra para avaliação em Buenos Aires',
+        quoteNote: 'Cotar separadamente uma amostra para avaliação em Buenos Aires. Indicar o transporte disponível, o ponto de recebimento e os custos locais. A data de teste, as dimensões e o valor declarado serão confirmados.',
+      },
+      {
+        name: 'Reposição comercial para o armazém',
+        handoff: 'Confirme o terminal ou depósito de retirada, o contato que agenda o veículo e a janela em que o armazém recebe o lote.',
+        charges: 'Discrimine frete, retirada, eventual armazenagem, entrega e descarga usando a mesma lista de volumes.',
+        destination: 'Argentina · reposição comercial em Buenos Aires',
+        quoteNote: 'Cotar pedido comercial para reposição em Buenos Aires. Informar terminal ou depósito, retirada, transporte até o armazém e despesas de recebimento. Considerar volumes discriminados por fornecedor.',
+      },
+    ],
+    note: 'Confirme com o importador os responsáveis e os documentos aplicáveis a cada envio antes da coleta.',
+  }, es: {
     source: 'international_country',
     title: 'Buenos Aires: separar una muestra de un pedido de reposición',
     intro: 'Una muestra con fecha de evaluación y un pedido comercial para reponer inventario pueden requerir cotizaciones distintas. Defina quién recibe cada envío y dónde termina el servicio antes de comparar precios.',
