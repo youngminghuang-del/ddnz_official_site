@@ -7,7 +7,7 @@ type QuoteOption = {
   notes: string;
 };
 
-type HandoverCopy = {
+export type HandoverCopy = {
   title: string;
   subtitle: string;
   description: string;

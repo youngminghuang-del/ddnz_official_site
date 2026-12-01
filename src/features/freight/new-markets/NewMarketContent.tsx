@@ -1,6 +1,6 @@
 import transitNotes from './transitNotes.json';
 import procurementLinks from './procurementLinks.json';
-import {newMarketMetadata,marketCopy,marketInfo,marketPrefix,type NewMarket,type NewMarketLocale} from './model';
+import {newMarketMetadata,getWestAfricaHandover,marketCopy,marketInfo,marketPrefix,type NewMarket,type NewMarketLocale} from './model';
 import marketRegions from '../marketRegions.json';
 import senegalScopes from './senegalScopes.json';
 import CountryTransitPlanner from '../CountryTransitPlanner';
@@ -9,7 +9,6 @@ import { CountryGatewayMap } from '../../../components/FreightRouteMap';
 import FreightBreadcrumbs from '../FreightBreadcrumbs';
 import {quoteLinkProps} from '../../../lib/quoteLinkPolicy.mjs';
 import {FreightPhotoStory} from '../FreightPhotoStory';
-import {chineseWestAfricaHandover} from './chineseWestAfricaHandover';
 const documentExamplesLink: Record<NewMarketLocale, string> = {
   en: 'Compare sample shipping documents',
   zh: '对照海运单证示意',
@@ -23,7 +22,7 @@ const documentExamplesLink: Record<NewMarketLocale, string> = {
 
 export default function NewMarketContent({country,locale}:{country:NewMarket;locale:NewMarketLocale}){
  const c=marketCopy(locale),m=marketInfo(country),meta=newMarketMetadata(country,locale),prefix=marketPrefix(locale),region=m.region==='latin-america'?c.latin:m.region==='west-africa'?c.west:m.region==='central-africa'?c.central:marketRegions[m.region as keyof typeof marketRegions][locale].name;
- const handover=locale==='zh'?chineseWestAfricaHandover[country]:undefined;
+ const handover=getWestAfricaHandover(country,locale);
  const quoteFor=(destinationText:string,notes:string)=>quoteLinkProps(`${prefix}/get-a-quote/?${new URLSearchParams({leadGoal:'Freight Export',source:'international_country',destinationText,notes})}`);
  const quote=quoteFor(`${meta.name} · ${m.port}`,handover?.quoteNotes??`${c.boundary}\n${m.notes[locale]}`);
  const isEurope = country === 'spain' || country === 'germany';
@@ -76,7 +75,7 @@ export default function NewMarketContent({country,locale}:{country:NewMarket;loc
      </section>
      {handover && <section className="gulf-section" aria-labelledby="west-africa-photo-heading">
       <h2 id="west-africa-photo-heading">{handover.photosTitle}</h2>
-      <p>以下是其他货运作业的参考照片，用于说明交接环节。</p>
+      <p>{handover.photoIntro}</p>
       <FreightPhotoStory entries={handover.photos} copy={{
         credit:'',
         adjustment:'',
