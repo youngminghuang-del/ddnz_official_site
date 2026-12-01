@@ -13,6 +13,7 @@ import React, { useState, useRef, useId, useEffect } from 'react';
 import { buyerLocales, buyerLocale, buyerGroupPath, buildBuyerPayload, validateBuyerBrief } from './data.mjs';
 import { localizedProductPath, hasProductTranslation } from '../../lib/productLocalization.mjs';
 import { currentHostname, isProductionHost, submitInquiry } from '../commercial-kitchen/data/inquiry.mjs';
+import { directInquirySourceFields } from '../inquiry/InquirySourceFields';
 import BuyerGuideLinks from './BuyerGuideLinks.jsx';
 
 export function BuyerBriefForm({ guide, locale = 'en', starter = '', onRemoveStarter = () => {}, initialCountry = '', onPrivacy = () => {}, onAction = (_action) => {} }) {
@@ -33,7 +34,12 @@ export function BuyerBriefForm({ guide, locale = 'en', starter = '', onRemoveSta
       document.getElementById(`${id}-${Object.keys(next)[0]}`)?.focus(); return;
     }
     sending.current = true; setStatus('submitting');
-    try { const result = await submitInquiry(payload); setStatus(result.mode === 'preview' ? 'preview' : 'success'); if (result.mode === 'production') onAction('submit_success'); }
+    try {
+      const sourceFields = guide.group === 'kitchen' ? directInquirySourceFields() : undefined;
+      const result = await submitInquiry(payload, { sourceFields });
+      setStatus(result.mode === 'preview' ? 'preview' : 'success');
+      if (result.mode === 'production') onAction('submit_success');
+    }
     catch { setStatus('error'); if (production) onAction('submit_error'); }
     finally { sending.current = false; }
   }

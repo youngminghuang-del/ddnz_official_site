@@ -4,7 +4,8 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { inquiryIntent } from '../src/features/inquiry/intent.mjs';
 import { intentCopy } from '../src/features/inquiry/IntentChoice';
-import InquirySourceFields, { inquirySourceFields } from '../src/features/inquiry/InquirySourceFields';
+import InquirySourceFields, { directInquirySourceFields, inquirySourceFields } from '../src/features/inquiry/InquirySourceFields';
+import { formspreeBody, submitInquiry } from '../src/features/commercial-kitchen/data/inquiry.mjs';
 import { rememberAttribution, readAttribution, safePagePath } from '../src/lib/attribution';
 import { captureQuoteLink, quoteParamsForLocation, clearQuoteContext } from '../src/lib/quoteLinkPolicy.mjs';
 const store = () => { const data = new Map(); return { getItem: (k: string) => data.get(k) ?? null, setItem: (k: string,v: string) => data.set(k,v), removeItem: (k: string) => data.delete(k) }; };
@@ -38,6 +39,40 @@ test('blocked storage and corrupted session data do not block inquiry rendering'
  assert.doesNotThrow(() => rememberAttribution('', '/products/'));
  assert.doesNotThrow(() => inquirySourceFields(new URLSearchParams(), '/get-a-quote/'));
 });
+test('direct kitchen receipts carry the original landing and the current entry without URL queries or fragments', async () => {
+ browser();
+ const landing = '/blog/coffee-shop-equipment-checklist/';
+ const entry = '/sourcing/restaurant-project-equipment/';
+ rememberAttribution('?utm_source=google&utm_term=sample', landing, 'https://www.google.com/search?q=sample');
+ const sourceFields = directInquirySourceFields(entry + '?entryPage=/different/#buyer-brief');
+ assert.deepEqual(sourceFields, {
+  Landing_Page: landing, Inquiry_Entry_Page: entry, Current_Page: entry, First_Referrer_Host: 'www.google.com',
+ });
+ const payload = { name: 'Local QA', email: 'qa@example.invalid', subject: 'Project enquiry', message: 'Model and quantity' };
+ const original = { name: payload.name, email: payload.email, _subject: payload.subject, message: payload.message };
+ let sent = 0;
+ const fetchImpl: typeof fetch = async (_url, init) => {
+  sent++;
+  assert.ok(init?.body instanceof URLSearchParams);
+  assert.deepEqual(Object.fromEntries(init.body), { ...original, ...sourceFields });
+  return Response.json({ ok: true });
+ };
+ await submitInquiry(payload, { hostname: 'localhost', fetchImpl, sourceFields });
+ assert.equal(sent, 0);
+ await submitInquiry(payload, { hostname: 'www.ddnzglobal.com', fetchImpl, sourceFields });
+ assert.equal(sent, 1);
+ assert.deepEqual(Object.fromEntries(formspreeBody(payload, { UTM_Term: 'sample', Inquiry_Entry_Page: '' })), original);
+ assert.deepEqual(Object.fromEntries(formspreeBody(payload)), original);
+});
+test('direct kitchen enquiries can submit without access to browser storage', () => {
+ browser();
+ Object.defineProperty(window, 'sessionStorage', {value: {getItem(){throw Error('blocked')}}});
+ const entry = '/fr/sourcing/commercial-kitchen-equipment-from-china/';
+ assert.deepEqual(directInquirySourceFields(entry), {
+  Landing_Page: '', Inquiry_Entry_Page: entry, Current_Page: entry, First_Referrer_Host: '',
+ });
+});
+
 test('real quote-link handoff keeps originating product page and works with preview flags', () => {
  browser(); clearQuoteContext('/get-a-quote/');
  const attrs = new Map([['href','/get-a-quote/'],['data-quote-context',JSON.stringify({leadGoal:'Product Sourcing', model:'CK-129', overviewBrief:'CK-129 × 20'})]]);
