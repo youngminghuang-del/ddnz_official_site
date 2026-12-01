@@ -1,5 +1,6 @@
 import React,{useMemo,useRef,useState}from 'react';
 import {buildDraftLinks,buildInquiryPayload,currentHostname,emitInquiryEvent,isProductionHost,submitInquiry,validateInquiryContact} from '../data/inquiry.mjs';
+import { directInquirySourceFields } from '../../inquiry/InquirySourceFields';
 import '../styles/inquiry.css';
 
 const countSelected=(products,list)=>{
@@ -34,7 +35,7 @@ export default function InquiryActions({products=[],list={},form={},brief,onPriv
   if(Object.keys(nextErrors).length){setErrors(nextErrors);setStatus('idle');return;}
   sending.current=true;setStatus('submitting');setMessage('');
   try{
-   const result=await submitInquiry(payload,{hostname});
+   const result=await submitInquiry(payload,{hostname,sourceFields:directInquirySourceFields()});
    if(result.mode==='preview'){
     setStatus('preview');
     setMessage('Preview completed in this browser only. No network request was made and DDNZ has not received this enquiry.');

@@ -32,6 +32,7 @@ import Footer from '../../components/Footer';
 import SEO from '../../components/SEO';
 import SourcingHomepageNav from '../../components/SourcingHomepageNav';
 import { submitInquiry, validEmail } from '../../features/commercial-kitchen/data/inquiry.mjs';
+import { directInquirySourceFields } from '../../features/inquiry/InquirySourceFields';
 import { trackEvent } from '../../lib/analytics';
 import './restaurant-kitchen-packages.css';
 
@@ -302,7 +303,7 @@ function PlanDownloadGate({ scenario }) {
     submitting.current = true;
     setStatus('submitting');
     try {
-      const result = await submitInquiry(planLeadPayload(lead, scenario));
+      const result = await submitInquiry(planLeadPayload(lead, scenario), { sourceFields: directInquirySourceFields() });
       setStatus(result.mode === 'preview' ? 'preview' : 'success');
       trackEvent('kitchen_plan_gate_submit', { scenario: scenario.id, mode: result.mode });
     } catch {

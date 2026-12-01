@@ -16,6 +16,14 @@ export function inquirySourceFields(params: URLSearchParams, pathname: string) {
   Source_Article_Slug: clean(params.get('article') || a.article),
  };
 }
+// The enquiry form and its entry are on the same route for a direct submission.
+export function directInquirySourceFields(pathname = typeof window === 'undefined' ? '' : window.location.pathname) {
+ const entryPage = safePagePath(pathname);
+ const { Landing_Page, Inquiry_Entry_Page, Current_Page, First_Referrer_Host } =
+  inquirySourceFields(new URLSearchParams({ entryPage }), entryPage);
+ return { Landing_Page, Inquiry_Entry_Page, Current_Page, First_Referrer_Host };
+}
+
 export default function InquirySourceFields({ params, pathname }: { params: URLSearchParams; pathname: string }) {
  return <>{Object.entries(inquirySourceFields(params, pathname)).map(([name, value]) => <input key={name} type="hidden" name={name} value={value} />)}</>;
 }

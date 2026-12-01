@@ -21,6 +21,7 @@ import {
   validateLocalizedKitchenInquiry,
 } from './data/localization.mjs';
 import { buildDraftLinks, createInquirySubmitter, currentHostname, isProductionHost } from './data/inquiry.mjs';
+import { directInquirySourceFields } from '../inquiry/InquirySourceFields';
 import LocalizedKitchenMargin from './components/LocalizedKitchenMargin.jsx';
 import { quantityBand } from './data/model.mjs';
 import { IsolatedText } from './components/LocalizedKitchenText.jsx';
@@ -127,7 +128,10 @@ export default function LocalizedKitchenContent({ locale, activeAnchor = '', ini
     }
     setPending(true);
     try {
-      const result = await submitter.current.submit(payload, { hostname: currentHostname() });
+      const result = await submitter.current.submit(payload, {
+        hostname: currentHostname(),
+        sourceFields: directInquirySourceFields(),
+      });
       if (result.mode === 'blocked') return;
       setSubmission({ fingerprint, status: result.mode === 'preview' ? 'preview' : 'success', message: result.mode === 'preview' ? u.previewSuccess : u.success });
       if (result.mode === 'production') onAction('submit_success', { mode: 'production', productCount: selected.length, unitCount: count });

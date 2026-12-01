@@ -89,17 +89,21 @@ export function buildDraftLinks(payload){
  };
 }
 
-export function formspreeBody(payload){
- return new URLSearchParams({name:payload.name,email:payload.email,_subject:payload.subject,message:payload.message});
+export function formspreeBody(payload,sourceFields={}){
+ const body=new URLSearchParams({name:payload.name,email:payload.email,_subject:payload.subject,message:payload.message});
+ for(const field of ['Landing_Page','Inquiry_Entry_Page','Current_Page','First_Referrer_Host']){
+  if(sourceFields[field])body.set(field,sourceFields[field]);
+ }
+ return body;
 }
 
-export async function submitInquiry(payload,{hostname=currentHostname(),fetchImpl=globalThis.fetch,timeoutMs=15000}={}){
+export async function submitInquiry(payload,{hostname=currentHostname(),fetchImpl=globalThis.fetch,timeoutMs=15000,sourceFields={}}={}){
  if(!isProductionHost(hostname))return {mode:'preview',networked:false};
  if(typeof fetchImpl!=='function')throw new Error('Sending is unavailable in this browser. Please try again or use the email draft.');
  const controller=new AbortController();let timer;
  const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();const error=new Error('Submission could not be confirmed in time.');error.code='TIMEOUT';reject(error);},timeoutMs);});
  try{
- const request=(async()=>{const response=await fetchImpl(FORMSPREE_ENDPOINT,{method:'POST',headers:{Accept:'application/json','Content-Type':'application/x-www-form-urlencoded'},body:formspreeBody(payload),signal:controller.signal});
+ const request=(async()=>{const response=await fetchImpl(FORMSPREE_ENDPOINT,{method:'POST',headers:{Accept:'application/json','Content-Type':'application/x-www-form-urlencoded'},body:formspreeBody(payload,sourceFields),signal:controller.signal});
  let data={};
  try{data=await response.json();}catch{}
  if(!response.ok||data.ok===false)throw new Error('We could not submit your enquiry. Please retry or use the email draft.');
