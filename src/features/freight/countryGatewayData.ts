@@ -15,11 +15,60 @@ const kazakhstanLandmarks = [
  { coordinates: [71.43, 51.13], labels: ['Astana', '阿斯塔纳', 'Астана'] },
 ] as const;
 
+const inlandCities = {
+ moscow: {en:'Moscow', zh:'莫斯科', es:'Moscú', fr:'Moscou', ru:'Москва', ar:'موسكو', pt:'Moscou', tr:'Moskova'},
+ yekaterinburg: {en:'Yekaterinburg', zh:'叶卡捷琳堡', es:'Ekaterimburgo', fr:'Iekaterinbourg', ru:'Екатеринбург', ar:'يكاترينبورغ', pt:'Ecaterimburgo', tr:'Yekaterinburg'},
+ bishkek: {en:'Bishkek', zh:'比什凯克', es:'Biskek', fr:'Bichkek', ru:'Бишкек', ar:'بيشكيك', pt:'Bisqueque', tr:'Bişkek'},
+ osh: {en:'Osh', zh:'奥什', es:'Osh', fr:'Och', ru:'Ош', ar:'أوش', pt:'Osh', tr:'Oş'},
+ dushanbe: {en:'Dushanbe', zh:'杜尚别', es:'Dusambé', fr:'Douchanbé', ru:'Душанбе', ar:'دوشنبه', pt:'Dushanbe', tr:'Duşanbe'},
+ khujand: {en:'Khujand', zh:'苦盏', es:'Juyand', fr:'Khodjent', ru:'Худжанд', ar:'خجند', pt:'Khujand', tr:'Hocent'},
+ ashgabat: {en:'Ashgabat', zh:'阿什哈巴德', es:'Asjabad', fr:'Achgabat', ru:'Ашхабад', ar:'عشق آباد', pt:'Asgabate', tr:'Aşkabat'},
+ turkmenabat: {en:'Türkmenabat', zh:'土库曼纳巴德', es:'Türkmenabat', fr:'Türkmenabat', ru:'Туркменабат', ar:'تركمان آباد', pt:'Türkmenabat', tr:'Türkmenabat'},
+ tashkent: {en:'Tashkent', zh:'塔什干', es:'Taskent', fr:'Tachkent', ru:'Ташкент', ar:'طشقند', pt:'Tashkent', tr:'Taşkent'},
+ khorgos: {en:'Khorgos', zh:'霍尔果斯', es:'Khorgos', fr:'Khorgos', ru:'Хоргос', ar:'خورغوس', pt:'Khorgos', tr:'Horgos'},
+ dostyk: {en:'Alashankou / Dostyk', zh:'阿拉山口 / 多斯特克', es:'Alashankou / Dostyk', fr:'Alashankou / Dostyk', ru:'Алашанькоу / Достык', ar:'ألاشانكو / دوستيك', pt:'Alashankou / Dostyk', tr:'Alaşankou / Dostık'},
+ almaty: {en:'Almaty', zh:'阿拉木图', es:'Almatý', fr:'Almaty', ru:'Алматы', ar:'ألماتي', pt:'Almaty', tr:'Almatı'},
+ astana: {en:'Astana', zh:'阿斯塔纳', es:'Astaná', fr:'Astana', ru:'Астана', ar:'أستانا', pt:'Astana', tr:'Astana'},
+} satisfies Record<string, Record<Language, string>>;
+
+const inlandMapText: Record<Language, [string, string, string]> = {
+ en:['Delivery cities', 'Border crossings and delivery cities', 'Approximate locations for planning. Confirm the actual crossing, transfer point and delivery address for each shipment.'],
+ zh:['目的地交付城市', '边境口岸与交付城市', '点位仅供地理参考。实际通关口岸、交接点和收货地址按票确认。'],
+ es:['Ciudades de entrega', 'Pasos fronterizos y ciudades de entrega', 'Ubicaciones aproximadas. Confirme el paso fronterizo, el punto de transferencia y la dirección de entrega de cada envío.'],
+ fr:['Villes de livraison', 'Postes-frontières et villes de livraison', 'Emplacements approximatifs. Confirmez le poste-frontière, le point de transfert et l’adresse de livraison de chaque envoi.'],
+ ru:['Города доставки', 'Погранпереходы и города доставки', 'Расположение ориентировочное. Для каждой отправки уточните погранпереход, пункт передачи груза и адрес доставки.'],
+ ar:['مدن التسليم', 'المعابر الحدودية ومدن التسليم', 'المواقع تقريبية للتخطيط. أكّد المعبر الحدودي ونقطة المناولة وعنوان التسليم لكل شحنة.'],
+ pt:['Cidades de entrega', 'Passagens de fronteira e cidades de entrega', 'Localizações aproximadas. Confirme a passagem de fronteira, o ponto de transferência e o endereço de entrega de cada envio.'],
+ tr:['Teslimat şehirleri', 'Sınır kapıları ve teslimat şehirleri', 'Konumlar yaklaşık olarak gösterilir. Her gönderi için sınır kapısını, aktarma noktasını ve teslimat adresini teyit edin.'],
+};
+
+type InlandPoint = readonly [name: keyof typeof inlandCities, longitude: number, latitude: number];
+
+// Destination references are city points from GeoNames and existing Kazakhstan crossing coordinates.
+const inlandGateways: Record<string, { id: string; bounds?: Bounds; points: readonly InlandPoint[] }> = {
+ russia: {id:'643', bounds:[27,47,67,63], points:[['moscow',37.618,55.752],['yekaterinburg',60.615,56.857]]},
+ turkmenistan: {id:'795', points:[['ashgabat',58.383,37.950],['turkmenabat',63.579,39.073]]},
+ kyrgyzstan: {id:'417', points:[['bishkek',74.590,42.870],['osh',72.799,40.528]]},
+ tajikistan: {id:'762', points:[['dushanbe',68.779,38.536],['khujand',69.622,40.283]]},
+ uzbekistan: {id:'860', points:[['tashkent',69.216,41.265]]},
+ kazakhstan: {id:'398', points:kazakhstanLandmarks.map(({coordinates: [longitude, latitude]}, index) =>
+  [(['khorgos', 'dostyk', 'almaty', 'astana'] as const)[index], longitude, latitude])},
+};
+
+export function hasInlandPlanningMap(country: string, locale: string) {
+ // These language variants already have a dedicated destination or corridor map.
+ return Object.hasOwn(inlandGateways, country)
+  && !(country === 'kazakhstan' && locale === 'ru')
+  && (country !== 'uzbekistan' || locale === 'pt' || locale === 'tr');
+}
+
 // Page gateways only. Terminal positions use the SMDG Terminal Code List,
 // and named port areas use UN/LOCODE or the port authority's published layout.
 export const countryGateways: Record<string, GatewayMap> = {
- kazakhstan: {id:'398', ports:kazakhstanLandmarks.map(({ coordinates: [longitude, latitude], labels: [en, zh] }) =>
-  [en, zh, longitude, latitude])},
+ ...Object.fromEntries(Object.entries(inlandGateways).map(([country, {id, bounds, points}]) => [
+  country, {id, bounds, ports:points.map(([name, longitude, latitude]) =>
+   [inlandCities[name].en, inlandCities[name].zh, longitude, latitude] as const)},
+ ])),
  thailand: {id:'764', ports:[
   ['Laem Chabang','林查班',100.882,13.075,'LAEM CHABANG'],
   ['Siam Commercial Seaport','Siam Commercial Seaport（SSP）',100.877222,13.13],
@@ -143,6 +192,17 @@ export function countryGatewayLabels(country: string, locale: Language) {
    note: 'Переход и место выдачи уточняются для каждой отправки.',
    ports: kazakhstanLandmarks.map(({ coordinates: [longitude, latitude], labels: [, , ru] }) => ({
     name: ru, coordinates: [longitude, latitude] as [number, number],
+   })),
+  };
+ }
+ const inland = inlandGateways[country];
+ if (inland) {
+  const [cityTitle, borderTitle, note] = inlandMapText[locale];
+  return {
+   title: country === 'kazakhstan' ? borderTitle : cityTitle,
+   note,
+   ports: inland.points.map(([name, longitude, latitude]) => ({
+    name: inlandCities[name][locale], coordinates: [longitude, latitude] as [number, number],
    })),
   };
  }

@@ -1,5 +1,5 @@
 import { CountryGatewayMap } from '../../components/FreightRouteMap';
-import { countryGateways } from './countryGatewayData';
+import { countryGateways, hasInlandPlanningMap } from './countryGatewayData';
 import { localizedDestination } from './locales/index.mjs';
 import type { Language } from '../../i18n/translations';
 import CountryTransitPlanner, {hasCountryTransitPlan,countryTransitUi} from './CountryTransitPlanner';
@@ -67,8 +67,9 @@ export default function RoutePlanningDepth({country,locale,countryPage=false}:{c
    <p className="route-depth-note">{c.note || labels[1]}{c.source && <> <a href={c.source} target="_blank" rel="noreferrer" aria-label={c.routes[0][0] + " · " + c.source.split("/")[2]} style={{textDecoration:"underline"}}>{c.source.split("/")[2]} ↗</a></>}</p><div className="route-depth-arrival"><h3>{c.arrivalTitle}</h3><div><p>{c.arrival}</p><p>{c.cargo}</p></div></div>
   </div>
  </section>;
- const destinationMap = countryGateways[country]?.placement === 'route-planning'
-  ? <div id="destination-ports" className="route-depth-destination-map"><CountryGatewayMap country={country} locale={locale as Language} destination={localizedDestination(country,locale)}/></div>
+ const inlandMap = countryPage && hasInlandPlanningMap(country, locale);
+ const destinationMap = inlandMap || countryGateways[country]?.placement === 'route-planning'
+  ? <div id={inlandMap ? 'destination-gateways' : 'destination-ports'} className="route-depth-destination-map"><CountryGatewayMap country={country} locale={locale as Language} destination={localizedDestination(country,locale)}/></div>
   : null;
  return <>{decision ? <RouteDecision decision={decision} country={country} locale={locale}/> : countryPage && <RouteDecisionPhotos country={country} locale={locale} standalone/>} {hasCountryTransitPlan(country) && <CountryTransitPlanner country={country} locale={locale}/>} {hasLatinArrivalPlan(country) && <LatinArrivalPlanner country={country} locale={locale}/>}{destinationMap}{hasCountryTransitPlan(country)?<><FreightRatePreview context={country} locale={locale}/>{!decision && <details className="frp-existing"><summary>{countryTransitUi(locale).preparation}</summary>{content}</details>}</>:<FreightRatePreview context={country} locale={locale}>{!decision && content}</FreightRatePreview>}<MarketPreparationDepth country={country} locale={locale}/><DoorDeliveryLink locale={locale} context={country}/></>;
 }
