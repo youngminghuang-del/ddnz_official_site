@@ -177,7 +177,16 @@ const decisions: Partial<Record<string, Partial<Record<string, Decision>>>> = {
     ],
     note:'أكّد توافر المسار الكامل ونقاط التسليم والمسؤولية عند تأخّر الاستلام.',
   }},
-  russia: { zh: {
+  russia: { en: {
+    source: 'central_asia_route_builder',
+    title: 'Collect at a Moscow terminal or receive stock at your dock?',
+    intro: 'Use the same shipment and stock deadline for both quotes. Identify the release and collection time before you compare the final receiving dates.',
+    options: [
+      {name:'Collect from the Moscow rail terminal',handoff:'Ask where and when the pallets are released, who books collection, and what the driver needs.',charges:'Itemise the rail leg, terminal collection, possible storage, and the last truck to the warehouse.',destination:'Russia · Moscow rail terminal',quoteNote:'Quote freight for Moscow terminal pickup. Name the terminal, expected release, collection requirements, and local charges.'},
+      {name:'Deliver the stock to the Moscow warehouse',handoff:'Give the address, receiving slot, and accepted vehicle type. Confirm who unloads and signs for the stock.',charges:'Separate the warehouse leg, waiting outside the slot, unloading, and any transfer between vehicles.',destination:'Russia · Moscow warehouse',quoteNote:'Quote delivery to the Moscow warehouse. Confirm the receiving deadline, dock access and unloading scope, with local charges separated.'},
+    ],
+    note:'Confirm cargo acceptance and the proposed handover points with the carrier and importer before booking.',
+  }, zh: {
     source: 'central_asia_route_builder',
     title: '莫斯科仓库有收货日期，铁路到站和公路送仓怎么比？',
     intro: '铁路方案先问到哪个站、何时可提；公路方案先问车能否进仓、什么时候签收。把同一份箱单和最迟收货日发给承运方，按送到同一地址的成本和日期比较。',
@@ -187,7 +196,16 @@ const decisions: Partial<Record<string, Partial<Record<string, Decision>>>> = {
     ],
     note:'请分别注明发车依据、到站可提时间和到仓签收日。路线及货物可接条件以逐票书面确认为准。',
   }},
-  turkmenistan: { pt: {
+  turkmenistan: { en: {
+    source: 'central_asia_route_builder',
+    title: 'Importer pickup in Ashgabat or delivery to your site?',
+    intro: 'Supply the crate drawing and final delivery address. Ask each provider to state where the crate is handed over and who supplies the lifting equipment.',
+    options: [
+      {name:'Importer collects in Ashgabat',handoff:'Confirm driver authorisation, handover address, loading appointment and vehicle capacity.',charges:'Separate loading at the collection point, waiting, and any storage if the vehicle is late.',destination:'Turkmenistan · Ashgabat pickup',quoteNote:'Quote importer pickup in Ashgabat. Confirm the site, authorisation requirements, loading equipment, and possible waiting charges.'},
+      {name:'Deliver machinery to the receiving site',handoff:'Share gate height, turning space, unloading equipment, and the name of the person signing for the crate.',charges:'Quote the last truck leg, waiting, lift equipment, and unloading as separate items.',destination:'Turkmenistan · machinery site delivery',quoteNote:'Quote machinery delivery to the named site in Turkmenistan. Separate local trucking, lifting, unloading, and waiting charges.'},
+    ],
+    note:'Verify the lift and vehicle against the actual crate dimensions and gross weight.',
+  }, pt: {
     source: 'central_asia_route_builder',
     title: 'Em Asgabate, o importador retira ou o transportador entrega a máquina?',
     intro: 'Antes de escolher, confirme quem recebe a carga quando ela é liberada. Se for usar o próprio veículo, verifique a capacidade de carregamento no local. Se for entrega no endereço, confirme espaço e equipamento de descarga.',

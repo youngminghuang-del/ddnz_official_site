@@ -1,4 +1,5 @@
 import { CENTRAL_ASIA_DATA } from '../features/freight/centralAsiaCountryData';
+import { getCountryFreightCopy } from '../features/freight/countryFreightCopy';
 import { resolveEurasiaIntro } from '../features/freight/eurasiaPageIntro';
 import CentralAsiaRouteOptions from '../features/freight/CentralAsiaRouteOptions';
 import { centralAsiaCountryHero } from '../features/freight/centralAsiaCountryHero';
@@ -311,6 +312,7 @@ export default function ShippingCentralAsia() {
   const planningNote = countryPlanningNote(selectedCountry, activeLang);
   const hero = centralAsiaCountryHero(selectedCountry, language);
   const pageIntro = resolveEurasiaIntro(selectedCountry, language)!;
+  const countryCopy = language === 'en' ? getCountryFreightCopy(selectedCountry, language) : undefined;
   // Verified origin records are decoration here; the case sections explain their scope.
   const originPhoto = selectedCountry === 'kazakhstan'
     ? EURASIA_CASE_LOADING.src
@@ -539,14 +541,14 @@ export default function ShippingCentralAsia() {
         {planningNote ? <CountryPlanningLinks note={planningNote} locale={activeLang} region="central-asia" /> : <>
         <CountryRegionalReference locale={activeLang} region="central-asia" />
 
-        <section className="mx-auto max-w-7xl border-b border-slate-200 px-4 py-8 sm:px-6 lg:px-8">
+        {!countryCopy && <section className="mx-auto max-w-7xl border-b border-slate-200 px-4 py-8 sm:px-6 lg:px-8">
           <details><summary className="flex min-h-11 cursor-pointer items-center justify-between gap-4 text-xl font-bold">{corridorUi.modesTitle}<span aria-hidden="true">▾</span></summary>
             <div className="mt-5 grid gap-5 md:grid-cols-2">{spec.multimodalTable?.map((row:any) => <article key={row.mode} className="border-t border-slate-300 py-4">
               <h3 className="font-bold">{row.mode}</h3><p className="mt-3 leading-7">{row.suitability}</p><p className="mt-2 leading-7">{row.sellingPoint}</p><p className="mt-2 leading-7">{row.warning}</p>
               <button type="button" className="mt-3 min-h-11 font-bold underline" onClick={()=>{document.getElementById('central-asia-quote-form')?.scrollIntoView({behavior:'smooth'});trackEvent('lead_table_cta_click',{mode:row.mode,selectedCountry});}}>{corridorUi.requestMode} ↗</button>
             </article>)}</div>
           </details>
-        </section>
+        </section>}
 
         </>}
 
@@ -753,7 +755,32 @@ export default function ShippingCentralAsia() {
         </section>
         )}
 
-        {!planningNote && <>
+        {countryCopy && <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8" aria-labelledby="country-delivery-heading">
+          <h2 id="country-delivery-heading" className="text-3xl font-black">{countryCopy.arrival}</h2>
+          <p className="mt-4 max-w-3xl leading-7">{countryCopy.arrivalText}</p>
+
+          <h2 className="mt-10 text-2xl font-black">{countryCopy.preparation}</h2>
+          <div className="mt-5 grid gap-5 md:grid-cols-2">
+            {countryCopy.checks.map(([heading, text]) => (
+              <article key={heading} className="rounded-2xl border border-slate-200 p-6">
+                <h3 className="text-lg font-bold">{heading}</h3>
+                <p className="mt-3 leading-7">{text}</p>
+              </article>
+            ))}
+          </div>
+
+          <h2 className="mt-10 text-2xl font-black">{countryCopy.faqTitle}</h2>
+          <div className="mt-5 space-y-4">
+            {countryCopy.faqs.map(([question, answer]) => (
+              <details key={question} className="rounded-2xl border border-slate-200 px-6 py-4">
+                <summary className="cursor-pointer font-bold">{question}</summary>
+                <p className="mt-3 leading-7">{answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>}
+
+        {!planningNote && !countryCopy && <>
         {/* Section 3: Compliance & Solutions Grid */}
         <section className="py-16 md:py-24 border-b border-white/[0.05]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -840,6 +867,10 @@ export default function ShippingCentralAsia() {
         <section id="central-asia-quote-form" tabIndex={hero ? -1 : undefined} className="py-16 md:py-24 border-t border-white/[0.05]">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="bg-white/[0.03] backdrop-blur-md rounded-3xl p-8 md:p-12 shadow-2xl border border-white/[0.08] dark-form-container">
+              {countryCopy && <>
+                <h2 className="text-2xl font-black">{countryCopy.next}</h2>
+                <p className="mt-3 mb-6 leading-7">{countryCopy.brief}</p>
+              </>}
               <GetAQuote
                 presetDestination={
                   countryLabel(selectedCountry)
@@ -850,7 +881,7 @@ export default function ShippingCentralAsia() {
           </div>
         </section>
 
-      <CountryCargoPlanning country={selectedCountry} countryName={countryLabel(selectedCountry)} />
+      <CountryCargoPlanning country={selectedCountry} countryName={countryLabel(selectedCountry)} copyOverride={countryCopy} />
       <FreightRelatedLinks country={selectedCountry} locale={activeLang}/></main>
 
       <Footer />
