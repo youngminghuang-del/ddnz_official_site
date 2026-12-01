@@ -1,3 +1,4 @@
+import type { CountryFreightCopy } from './countryFreightCopy';
 import { buildQuoteHref } from '../../lib/quoteLinks';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { localizedProductPath } from '../../lib/productLocalization.mjs';
@@ -43,14 +44,14 @@ const equipmentHandoffs: Record<string, Record<string, string>> = {
   },
 };
 
-export default function CountryCargoPlanning({country, countryName}:{country:string;countryName:string}) {
+export default function CountryCargoPlanning({country, countryName, copyOverride}:{country:string;countryName:string;copyOverride?:Pick<CountryFreightCopy, 'equipment' | 'equipmentBody'>}) {
  const {language}=useLanguage(); const lang=language in copy ? language as keyof typeof copy : 'en'; const c=copy[lang];
  const rail=['kazakhstan','uzbekistan','kyrgyzstan','tajikistan','turkmenistan','russia'].includes(country);
  const prefix=language==='en'?'':`/${language==='zh'?'zh-cn':language}`;
  return <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8" aria-labelledby="country-cargo-planning" data-country-cargo-planning>
-  <h2 id="country-cargo-planning" className="text-2xl font-bold text-slate-900">{c.title}</h2>
+  <h2 id="country-cargo-planning" className="text-2xl font-bold text-slate-900">{copyOverride?.equipment ?? c.title}</h2>
   <div className="mt-5 max-w-4xl">
-   <p className="leading-7">{equipmentHandoffs[lang]?.[country] ?? c.equipmentBody}</p>
+   <p className="leading-7">{copyOverride?.equipmentBody ?? equipmentHandoffs[lang]?.[country] ?? c.equipmentBody}</p>
    <nav className="mt-4 flex flex-wrap gap-x-6 gap-y-2" aria-label={c.title}>
     <a className="inline-flex min-h-11 items-center underline" href="/sourcing/food-processing-machinery-from-china/" hrefLang="en">{c.product}</a>
     <a className="inline-flex min-h-11 items-center underline" href={localizedProductPath('/sourcing/commercial-kitchen-equipment-from-china',language)}>{c.kitchen}</a>

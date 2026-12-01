@@ -1,5 +1,6 @@
 import type { FreightPhoto } from './FreightPhotoStory';
 
+import { englishCountryFreight } from './englishCountryFreight';
 import { portugueseCountryFreight } from './portugueseCountryFreight';
 import { turkishCountryFreight } from './turkishCountryFreight';
 
@@ -24,6 +25,7 @@ export type CountryFreightCopy = {
 };
 
 const countryCopyByLocale: Partial<Record<string, Partial<Record<string, CountryFreightCopy>>>> = {
+  en: englishCountryFreight,
   pt: portugueseCountryFreight,
   tr: turkishCountryFreight,
 };
