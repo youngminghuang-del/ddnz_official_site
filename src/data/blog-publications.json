@@ -138,6 +138,12 @@
       "run_id": 46580768206,
       "commit": "6d29b38f1e117ba2c869abb4c9c00078c84cca7d",
       "source": "Successful Deploy to GitHub Pages step"
+    },
+    "china-ambarli-lcl-pickup-local-charges": {
+      "published_at": "2026-12-02T03:02:00Z",
+      "run_id": 46799050349,
+      "commit": "18f47450a4fccd43588b0ff6023675d726fc17ae",
+      "source": "Successful Deploy to GitHub Pages step"
     }
   }
 }
