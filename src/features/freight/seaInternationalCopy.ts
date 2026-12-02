@@ -7,3 +7,51 @@ export const seaInternationalCopy:Record<LclExtraLocale,Copy>={
  pt:{title:'Frete marítimo da China: cada detalhe conta',intro:'De vários fornecedores a um plano de embarque. Contêineres completos, carga compartilhada e consolidação: conheça o trabalho por trás da reserva.',quote:'Conversar sobre o embarque',hero:'China: carregamento junto à fábrica',nav:['Carregamento','Carga compartilhada','Plano de carga','Destinos'],choose:'Comece pela forma de transportar.',services:[['Contêiner completo','Planeje carregamento, saída e entrega de todo o lote.'],['Carga marítima compartilhada','Menos de um contêiner? Revise embalagem, cobranças e operações no destino.'],['Consolidação de fornecedores','Receba e confira cargas de várias fábricas antes de organizar LCL ou FCL.']],loadingTitle:'De perto: como a carga entra no contêiner.',loadingIntro:'Carregamento, posicionamento e conferência de marcas. Três registros separados mostram o manuseio no local.',films:['Entrada e posicionamento das caixas','Equipamentos e trabalho dentro do contêiner','Recebimento: conferência de etiquetas e volumes'],arrivalTitle:'As operações no destino',arrival:'Uganda: abertura do contêiner e descarga',mixedTitle:'Embalagens diferentes, decisões diferentes.',mixed:'Caixas, sacos, paletes e caixotes exigem mais que um volume total. Informe cedo o formato de embalagem e as dimensões de cada volume.',lclLink:'Ver fotos e condições do LCL',planTitle:'O volume cabe. E a mercadoria?',plan:'Dimensões, orientação e combinação de cargas alteram a quantidade que cabe. Transforme a lista de embalagem em plano de carregamento antes da saída.',simulation:'Simulação 40HC: 1.000 unidades de Item B previstas, 906 acomodadas. Confirme a capacidade conforme a lista e as condições de carregamento.',destTitle:'Escolha o mercado, depois a rota.',destinations:['América Latina','África Ocidental','Oriente Médio'],specialist:'Cargas perigosas e baterias de lítio: transporte especializado e registros de carregamento',close:'Vamos falar da sua carga.',signature:'DDNZ coordena compras e entrega para exportação · Frete executado pela Heaven Born'},
  tr:{title:'Çin’den denizyolu taşımacılığı: her ayrıntı önemli',intro:'Birden fazla tedarikçiden tek sevkiyat planına. Komple konteyner, parsiyel yük ve konsolidasyon: rezervasyonun arkasındaki işi görün.',quote:'Sevkiyatınızı görüşelim',hero:'Çin: fabrika önünde konteyner yükleme',nav:['Yükleme','Parsiyel yük','Yükleme planı','Varış noktaları'],choose:'Yükün nasıl taşınacağını seçerek başlayın.',services:[['Komple konteyner','Tüm parti için yükleme, sefer ve teslimatı planlayın.'],['Parsiyel denizyolu yükü','Bir konteynerden az mı? Ambalaj, ücret ve varış işlemlerini gözden geçirin.'],['Tedarikçi konsolidasyonu','LCL veya FCL düzenlemeden önce farklı fabrikaların yüklerini teslim alın ve eşleştirin.']],loadingTitle:'Yakından bakın: yük konteynere nasıl giriyor?',loadingIntro:'Yükleme, yerleştirme ve işaret kontrolü. Üç ayrı saha kaydı elleçleme işlerini gösteriyor.',films:['Kolilerin içeri alınması ve yerleştirilmesi','Elleçleme ekipmanı ve konteyner içi çalışma','Kabul: etiket ve paket adedi kontrolü'],arrivalTitle:'Varış noktasındaki işlemler',arrival:'Uganda: konteyner açma ve boşaltma',mixedTitle:'Farklı ambalaj, farklı yükleme kararı.',mixed:'Koli, çuval, palet ve sandık için toplam hacimden fazlası gerekir. Ambalaj biçimini ve parça ölçülerini önceden paylaşın.',lclLink:'LCL fotoğraf ve koşullarını inceleyin',planTitle:'Hacim uyuyor. Peki yük?',plan:'Paket ölçüsü, yönü ve yük birleşimi sığan adedi değiştirir. Çıkıştan önce çeki listesini bir yükleme planına dönüştürün.',simulation:'40HC simülasyonu: 1.000 Item B planlandı, 906 yerleştirildi. Kapasiteyi çeki listesi ve yükleme koşullarıyla teyit edin.',destTitle:'Önce pazarı, sonra rotayı seçin.',destinations:['Latin Amerika','Batı Afrika','Orta Doğu'],specialist:'Tehlikeli yük ve lityum piller: özel taşıma ve yükleme kayıtları',close:'Yükünüzün ayrıntılarını konuşalım.',signature:'DDNZ satın alma ve ihracat teslimini koordine eder · Taşımayı Heaven Born yürütür'}
 };
+
+type SeaBookingCopy = {
+  questions: readonly (readonly [question: string, answer: string])[];
+  brief: string;
+};
+
+export const seaBookingCopy: Record<LclExtraLocale, SeaBookingCopy> = {
+  ru: {
+    questions: [
+      ['Что сверить до бронирования контейнера?', 'Выберите тип контейнера с учётом ширины дверного проёма, размеров самых крупных мест и распределения веса. Подтвердите, где будет загрузка и кто подаст порожний контейнер.'],
+      ['Почему у рейса несколько крайних сроков?', 'Уточните у перевозчика время приёма гружёного контейнера на терминале, подачи инструкций для коносамента и передачи подтверждённой массы брутто (VGM). Сопоставьте каждый срок с графиком погрузки и вывоза.'],
+      ['Какие условия проверить в ставке FCL?', 'Сравните предложения для одинаковой пары портов, типа контейнера и периода действия ставки. Проверьте перевалку, терминальные сборы и с какого момента начисляется плата за задержку контейнера.'],
+    ],
+    brief: 'Для расчёта укажите порт или город отправления в Китае, порт назначения, неделю готовности, тип и число контейнеров и место погрузки. Если порт или тип контейнера ещё не выбран, перечислите варианты для сравнения.',
+  },
+  fr: {
+    questions: [
+      ['Que vérifier avant de réserver un conteneur ?', 'Vérifiez le passage des plus gros colis par les portes et la répartition du poids dans le conteneur envisagé. Confirmez le lieu d’empotage et qui y mettra à disposition le conteneur vide.'],
+      ['Quelles dates limites demander pour le départ ?', 'Demandez séparément la date limite de remise du conteneur plein au terminal, celle des instructions de connaissement et celle de la masse brute vérifiée (VGM). Reportez ces échéances dans le planning d’empotage et d’acheminement au port.'],
+      ['Comment comparer deux tarifs FCL ?', 'Alignez la paire de ports, le type de conteneur et la période de validité. Vérifiez les transbordements, les frais de terminal et le délai avant facturation de l’immobilisation ou de la restitution tardive du conteneur.'],
+    ],
+    brief: 'Pour comparer des départs, indiquez le port ou la ville d’origine en Chine, le port d’arrivée, la semaine de disponibilité, le type et le nombre de conteneurs ainsi que le lieu d’empotage. Signalez les variantes à chiffrer séparément.',
+  },
+  ar: {
+    questions: [
+      ['ما الذي يجب التحقق منه قبل حجز حاوية كاملة؟', 'تحقق من مرور أكبر قطعة عبر باب الحاوية ومن إمكانية توزيع الوزن داخلها. حدد موقع التحميل ومن يتولى إحضار الحاوية الفارغة إلى ذلك الموقع.'],
+      ['ما المواعيد النهائية التي يجب طلبها من الناقل؟', 'اطلب موعداً منفصلاً لتسليم الحاوية المحمّلة إلى المحطة، ولتقديم تعليمات بوليصة الشحن، ولإرسال الكتلة الإجمالية المتحقَّق منها (VGM). رتّب التحميل والنقل إلى الميناء وفق هذه المواعيد.'],
+      ['كيف تقارن بين عرضين للحاوية الكاملة؟', 'قارن بين الميناءين نفسيهما ونوع الحاوية نفسه وفترة الصلاحية نفسها. تحقق من إعادة الشحن ورسوم المحطة والمدة المتاحة قبل احتساب رسوم بقاء الحاوية أو تأخر إعادتها.'],
+    ],
+    brief: 'لطلب عرض بحري، اذكر ميناء أو مدينة الانطلاق في الصين وميناء الوصول وأسبوع جاهزية البضاعة ونوع الحاويات وعددها ومكان التحميل. حدد الخيارات التي تريد تسعيرها بشكل منفصل.',
+  },
+  pt: {
+    questions: [
+      ['O que conferir antes de reservar um contêiner?', 'Confira se os maiores volumes passam pela porta e como o peso será distribuído no equipamento proposto. Combine onde será feita a estufagem e quem posicionará o contêiner vazio.'],
+      ['Quais prazos pedir ao armador?', 'Peça separadamente o prazo de entrega do contêiner cheio ao terminal, o de envio das instruções do conhecimento de embarque e o da massa bruta verificada (VGM). Use essas datas para programar a estufagem e o transporte ao porto.'],
+      ['Como comparar duas cotações FCL?', 'Use os mesmos portos, o mesmo tipo de contêiner e a mesma janela de validade. Confira os transbordos, as despesas de terminal e quando começam as cobranças por permanência ou devolução fora do prazo.'],
+    ],
+    brief: 'Para cotar as saídas, indique o porto ou a cidade de origem na China, o porto de destino, a semana em que a carga estará pronta, o tipo e a quantidade de contêineres e o local de estufagem. Aponte as alternativas que precisam de preços separados.',
+  },
+  tr: {
+    questions: [
+      ['Konteyner ayırtmadan önce ne kontrol edilmeli?', 'Önerilen konteynerin kapısından en büyük parçaların geçebildiğini ve ağırlığın nasıl dağıtılacağını kontrol edin. Yüklemenin nerede yapılacağını ve boş konteyneri kimin getireceğini belirleyin.'],
+      ['Hangi son teslim tarihleri sorulmalı?', 'Dolu konteynerin terminale teslimi, konşimento talimatı ve doğrulanmış brüt ağırlık (VGM) bildirimi için ayrı ayrı son tarih isteyin. Yüklemeyi ve limana sevki bu tarihlere göre planlayın.'],
+      ['İki FCL teklifi nasıl karşılaştırılır?', 'Aynı limanları, konteyner tipini ve teklif geçerlilik dönemini esas alın. Aktarma, terminal masrafları ve konteynerin beklemesi veya geç iadesi nedeniyle ücretin ne zaman başlayacağını teyit edin.'],
+    ],
+    brief: 'Denizyolu teklifi için Çin’deki çıkış limanını veya şehrini, varış limanını, yükün hazır olacağı haftayı, konteyner tipi ve adedini ve yükleme yerini bildirin. Ayrı fiyatlandırılmasını istediğiniz seçenekleri belirtin.',
+  },
+};

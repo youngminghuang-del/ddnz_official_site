@@ -1,0 +1,127 @@
+.freight-service-front {
+  border-block-end: 1px solid var(--ddnz-brand-line);
+}
+.freight-editorial .freight-service-front .gulf-hero h1 {
+  font-size: clamp(34px,3.8vw,53px);
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -.045em;
+  margin-block: 22px;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.freight-editorial .freight-service-front[lang=zh-CN] .gulf-hero h1 {
+  word-break: keep-all;
+  letter-spacing: normal;
+}
+.freight-editorial .freight-service-front[dir=rtl] .gulf-hero h1 {
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+.freight-editorial .freight-service-front .gulf-cta {
+  text-decoration: none;
+}
+.freight-service-detail figure { margin: 0; }
+.freight-service-detail img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  object-position: center 49%;
+  border-radius: var(--ddnz-media-radius);
+}
+.freight-editorial .freight-service-detail figcaption {
+  color: #526073;
+  padding: 12px 8px 2px;
+}
+.freight-service-detail .ddp-coverage-panel {
+  padding: clamp(1rem,2vw,1.5rem);
+  background: var(--ddnz-surface-soft);
+  border-radius: var(--ddnz-media-radius);
+}
+.freight-service-detail .ddp-coverage-panel h2 {
+  margin: 0;
+  color: var(--ddnz-ink);
+  font-size: clamp(1.2rem,2vw,1.55rem);
+  line-height: 1.35;
+  letter-spacing: normal;
+}
+.freight-service-detail .ddp-coverage-panel ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+}
+.freight-service-detail .ddp-coverage-panel li {
+  border: 1px solid var(--ddnz-brand-line);
+  border-radius: var(--ddnz-control-radius);
+  background: var(--ddnz-surface-raised);
+  padding: .4rem .65rem;
+  color: var(--ddnz-purple-strong);
+  font-weight: 650;
+}
+.freight-service-detail .ddp-coverage-panel p {
+  margin: 0;
+  font-size: .94rem;
+  color: #4c5c70;
+  line-height: 1.7;
+}
+.freight-service-detail .ddp-coverage-panel p + p {
+  margin-block-start: .65rem;
+}
+.freight-editorial .freight-service-primary-section {
+  padding-block: clamp(2.75rem,5vw,4.25rem);
+  border-block-end: 1px solid var(--ddnz-brand-line);
+}
+.freight-editorial .freight-service-primary-section h2 {
+  font-size: clamp(27px,2.7vw,37px);
+  font-weight: 730;
+  letter-spacing: -.025em;
+  line-height: 1.25;
+  margin-block: 0 1rem;
+}
+.freight-editorial[dir=rtl] .freight-service-primary-section h2 {
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+.freight-service-choice {
+  display: grid;
+  grid-template-columns: minmax(4rem,.2fr) minmax(0,1fr) auto;
+  gap: clamp(.75rem,3vw,2rem);
+  align-items: baseline;
+  padding-block: 1.25rem;
+  border-block-end: 1px solid var(--ddnz-brand-line);
+}
+.freight-service-choice .service-choice-key {
+  color: var(--ddnz-purple-strong);
+  font-weight: 700;
+}
+.freight-service-choice:hover strong { text-decoration: underline; }
+.ddp-cargo-review {
+  display: grid;
+  grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr);
+  gap: clamp(1.5rem,5vw,4rem);
+}
+.ddp-cargo-review ul {
+  list-style: none;
+  border-block-start: 1px solid var(--ddnz-brand-line);
+  margin: 0;
+  padding: 0;
+}
+.ddp-cargo-review li {
+  padding-block: .8rem;
+  border-block-end: 1px solid var(--ddnz-brand-line);
+  color: #4c5c70;
+  line-height: 1.7;
+}
+@media (max-width: 760px) {
+  .freight-editorial .freight-service-front .gulf-hero h1 {
+    font-size: clamp(30px,9vw,35px);
+    line-height: 1.17;
+    margin-block: 16px;
+  }
+  .freight-editorial .freight-service-front[dir=rtl] .gulf-hero h1 { line-height: 1.4; }
+  .ddp-cargo-review { grid-template-columns: minmax(0,1fr); }
+}

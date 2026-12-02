@@ -1,0 +1,226 @@
+{
+  "en": {
+    "seaCover": {
+      "caption": "Container at a factory loading bay",
+      "alt": "Workers beside the open doors of a container at an indoor loading bay"
+    },
+    "photos": {
+      "sea-yantian-port": {
+        "caption": "Yantian container terminal, Shenzhen · 2026",
+        "alt": "Quayside cranes and ships seen across the water at Yantian container terminal",
+        "detail": "Port reference. Confirm the loading terminal, sailing and cargo cut-off on the booking."
+      },
+      "sea-carton-label-check": {
+        "caption": "Carton label check at the consolidation warehouse",
+        "alt": "Worker scanning a label on a carton in a warehouse",
+        "detail": "Check each supplier’s carton marks and package count against the packing list before loading."
+      },
+      "door-carton-count": {
+        "caption": "Carton count at warehouse receipt",
+        "alt": "Warehouse worker recording carton counts beside a floor scale",
+        "detail": "Receiving example. Agree who checks package counts, records discrepancies and signs for delivery."
+      },
+      "door-liftgate-unloading": {
+        "caption": "Unloading with a truck liftgate",
+        "alt": "Worker with a pallet jack and a loaded pallet on a truck liftgate",
+        "detail": "Delivery example. If the address has no dock or forklift, confirm whether a liftgate is suitable and who pays for unloading."
+      }
+    }
+  },
+  "zh": {
+    "seaCover": {
+      "caption": "工厂装货区的集装箱",
+      "alt": "工作人员站在室内装货区敞开的集装箱门旁"
+    },
+    "photos": {
+      "sea-yantian-port": {
+        "caption": "深圳盐田集装箱码头 · 2026 年",
+        "alt": "从水面望向盐田集装箱码头的岸吊和船舶",
+        "detail": "港口参考。请按订舱确认核对装货码头、船期和截货时间。"
+      },
+      "sea-carton-label-check": {
+        "caption": "集货仓核对外箱标签",
+        "alt": "工作人员在仓库扫描纸箱上的标签",
+        "detail": "装柜前，按装箱单核对各家供应商的箱唛和件数。"
+      },
+      "door-carton-count": {
+        "caption": "到仓收货清点",
+        "alt": "仓库人员在地磅旁记录纸箱件数",
+        "detail": "收货示例。提前确认谁清点件数、登记差异并签收。"
+      },
+      "door-liftgate-unloading": {
+        "caption": "卡车尾板卸货",
+        "alt": "工作人员在卡车尾板上用托盘车搬运货盘",
+        "detail": "交付示例。收货地址没有月台或叉车时，确认是否适用尾板及卸货费由谁承担。"
+      }
+    }
+  },
+  "es": {
+    "seaCover": {
+      "caption": "Contenedor en la zona de carga de una fábrica",
+      "alt": "Operarios junto a las puertas abiertas del contenedor en una zona de carga cubierta"
+    },
+    "photos": {
+      "sea-yantian-port": {
+        "caption": "Terminal de contenedores de Yantian, Shenzhen · 2026",
+        "alt": "Grúas de muelle y barcos vistos desde el agua en la terminal de Yantian",
+        "detail": "Referencia del puerto. Consulte en la reserva la terminal de carga, la salida y la hora límite de recepción."
+      },
+      "sea-carton-label-check": {
+        "caption": "Revisión de etiquetas en el almacén de consolidación",
+        "alt": "Operario escaneando la etiqueta de una caja en un almacén",
+        "detail": "Antes de cargar, coteje las marcas de cada proveedor y el total de bultos con la lista de empaque."
+      },
+      "door-carton-count": {
+        "caption": "Conteo de cajas al recibir en almacén",
+        "alt": "Operaria anotando la cantidad de cajas junto a una báscula de piso",
+        "detail": "Ejemplo de recepción. Acuerde quién cuenta los bultos, registra las diferencias y firma la entrega."
+      },
+      "door-liftgate-unloading": {
+        "caption": "Descarga con plataforma elevadora",
+        "alt": "Operario con una transpaleta y un palé cargado sobre la plataforma de un camión",
+        "detail": "Ejemplo de entrega. Si no hay muelle ni montacargas, confirme si se puede usar una plataforma elevadora y quién paga la descarga."
+      }
+    }
+  },
+  "fr": {
+    "seaCover": {
+      "caption": "Conteneur dans la zone de chargement d’une usine",
+      "alt": "Opérateurs près des portes ouvertes d’un conteneur dans une zone de chargement couverte"
+    },
+    "photos": {
+      "sea-yantian-port": {
+        "caption": "Terminal à conteneurs de Yantian, Shenzhen · 2026",
+        "alt": "Grues de quai et navires au terminal de Yantian, vus depuis l’eau",
+        "detail": "Repère portuaire. Vérifiez dans la réservation le terminal de chargement, le départ et la date limite de remise du fret."
+      },
+      "sea-carton-label-check": {
+        "caption": "Contrôle des étiquettes au dépôt de groupage",
+        "alt": "Opérateur scannant l’étiquette d’un carton dans un entrepôt",
+        "detail": "Avant le chargement, comparez les marques et le nombre de colis de chaque fournisseur avec la liste de colisage."
+      },
+      "door-carton-count": {
+        "caption": "Comptage des cartons à la réception en entrepôt",
+        "alt": "Employée notant le nombre de cartons près d’une balance au sol",
+        "detail": "Exemple de réception. Précisez qui compte les colis, consigne les écarts et signe le bon de livraison."
+      },
+      "door-liftgate-unloading": {
+        "caption": "Déchargement avec un hayon élévateur",
+        "alt": "Opérateur avec un transpalette et une palette chargée sur le hayon d’un camion",
+        "detail": "Exemple de livraison. Si le site est dépourvu de quai ou de chariot élévateur, vérifiez si un hayon convient et qui paie le déchargement."
+      }
+    }
+  },
+  "ru": {
+    "seaCover": {
+      "caption": "Контейнер в зоне погрузки на заводе",
+      "alt": "Работники рядом с открытыми дверями контейнера в крытой зоне погрузки"
+    },
+    "photos": {
+      "sea-yantian-port": {
+        "caption": "Контейнерный терминал Яньтянь, Шэньчжэнь · 2026",
+        "alt": "Вид с воды на причальные краны и суда у контейнерного терминала Яньтянь",
+        "detail": "Фото порта для ориентира. Сверьте с бронированием терминал погрузки, рейс и срок приёма груза."
+      },
+      "sea-carton-label-check": {
+        "caption": "Проверка этикеток на складе консолидации",
+        "alt": "Работник сканирует этикетку коробки на складе",
+        "detail": "Перед загрузкой сверьте маркировку и число мест каждого поставщика с упаковочным листом."
+      },
+      "door-carton-count": {
+        "caption": "Подсчёт коробок при приёмке на складе",
+        "alt": "Сотрудница записывает количество коробок рядом с напольными весами",
+        "detail": "Пример приёмки. Согласуйте, кто считает места, фиксирует расхождения и подписывает документы о доставке."
+      },
+      "door-liftgate-unloading": {
+        "caption": "Разгрузка с помощью гидроборта",
+        "alt": "Работник с тележкой и загруженной палетой на гидроборте грузовика",
+        "detail": "Пример доставки. Если на объекте нет рампы или погрузчика, уточните, подходит ли гидроборт и кто оплачивает разгрузку."
+      }
+    }
+  },
+  "ar": {
+    "seaCover": {
+      "caption": "حاوية في منطقة التحميل بالمصنع",
+      "alt": "عمّال بجوار أبواب حاوية مفتوحة في منطقة تحميل داخلية"
+    },
+    "photos": {
+      "sea-yantian-port": {
+        "caption": "محطة يانتيان للحاويات في شنتشن · 2026",
+        "alt": "رافعات رصيف وسفن في محطة يانتيان، كما تبدو من جهة البحر",
+        "detail": "صورة مرجعية للميناء. راجع في الحجز محطة التحميل والرحلة وآخر موعد لتسليم البضائع."
+      },
+      "sea-carton-label-check": {
+        "caption": "فحص ملصقات الكراتين في مستودع التجميع",
+        "alt": "عامل يمسح ملصقًا على كرتون في المستودع",
+        "detail": "قبل التحميل، طابق علامات الكراتين وعدد الطرود لكل مورّد مع قائمة التعبئة."
+      },
+      "door-carton-count": {
+        "caption": "عدّ الكراتين عند الاستلام في المستودع",
+        "alt": "عاملة تسجّل عدد الكراتين بجوار ميزان أرضي",
+        "detail": "مثال للاستلام. حدّد من يعدّ الطرود ويسجّل الفروقات ويوقّع على الاستلام."
+      },
+      "door-liftgate-unloading": {
+        "caption": "التفريغ بمنصة رفع خلفية للشاحنة",
+        "alt": "عامل يستخدم عربة منصات مع منصة محمّلة على الرافعة الخلفية للشاحنة",
+        "detail": "مثال للتسليم. إذا لم يتوفر رصيف تحميل أو رافعة شوكية، فتحقّق من ملاءمة منصة الرفع ومن يتحمّل تكلفة التفريغ."
+      }
+    }
+  },
+  "pt": {
+    "seaCover": {
+      "caption": "Contêiner na área de carregamento de uma fábrica",
+      "alt": "Operadores junto às portas abertas do contêiner em uma área coberta de carregamento"
+    },
+    "photos": {
+      "sea-yantian-port": {
+        "caption": "Terminal de Contêineres de Yantian, Shenzhen · 2026",
+        "alt": "Guindastes de cais e navios vistos da água no terminal de Yantian",
+        "detail": "Referência do porto. Confira na reserva o terminal de embarque, a saída e o prazo de recebimento da carga."
+      },
+      "sea-carton-label-check": {
+        "caption": "Conferência de etiquetas no armazém de consolidação",
+        "alt": "Operador lendo a etiqueta de uma caixa com um scanner no armazém",
+        "detail": "Antes de carregar, confira as marcas e o número de volumes de cada fornecedor com a lista de embalagem."
+      },
+      "door-carton-count": {
+        "caption": "Contagem de caixas no recebimento em armazém",
+        "alt": "Funcionária registra o total de caixas junto de uma balança de piso",
+        "detail": "Exemplo de recebimento. Combine quem confere os volumes, registra divergências e assina o comprovante de entrega."
+      },
+      "door-liftgate-unloading": {
+        "caption": "Descarga com plataforma elevatória",
+        "alt": "Operador com uma paleteira e um palete carregado sobre a plataforma de um caminhão",
+        "detail": "Exemplo de entrega. Se o local não tiver doca nem empilhadeira, confira se a plataforma é adequada e quem paga a descarga."
+      }
+    }
+  },
+  "tr": {
+    "seaCover": {
+      "caption": "Fabrikanın yükleme alanında konteyner",
+      "alt": "Kapalı yükleme alanında konteynerin açık kapılarının yanında çalışanlar"
+    },
+    "photos": {
+      "sea-yantian-port": {
+        "caption": "Yantian Konteyner Terminali, Shenzhen · 2026",
+        "alt": "Yantian terminalindeki rıhtım vinçleri ve gemilerin denizden görünümü",
+        "detail": "Limanı gösteren referans fotoğraf. Yükleme terminalini, seferi ve son yük kabul zamanını rezervasyondan teyit edin."
+      },
+      "sea-carton-label-check": {
+        "caption": "Konsolidasyon deposunda koli etiketi kontrolü",
+        "alt": "Depoda bir kolinin etiketini el terminaliyle okutan çalışan",
+        "detail": "Yüklemeden önce her tedarikçinin koli işaretlerini ve parça sayısını paketleme listesiyle karşılaştırın."
+      },
+      "door-carton-count": {
+        "caption": "Depo tesliminde koli sayımı",
+        "alt": "Yer kantarının yanında koli adedini kaydeden depo çalışanı",
+        "detail": "Teslim alma örneği. Kolileri kimin sayacağını, farkları kimin kaydedeceğini ve teslim belgesini kimin imzalayacağını belirleyin."
+      },
+      "door-liftgate-unloading": {
+        "caption": "Kamyonun arka platformuyla boşaltma",
+        "alt": "Kamyonun kaldırma platformunda transpaletle yüklü palet taşıyan çalışan",
+        "detail": "Teslimat örneği. Tesiste rampa ya da forklift yoksa arka platformun uygunluğunu ve boşaltma ücretini kimin karşılayacağını teyit edin."
+      }
+    }
+  }
+}

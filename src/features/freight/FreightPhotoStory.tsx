@@ -3,6 +3,7 @@ export type FreightPhoto = {
   width: number;
   height: number;
   focus?: string;
+  sizes?: string;
   credit?: { name: string; source: string; license: string; licensePath: string };
 };
 
@@ -20,12 +21,12 @@ export function FreightPhotoStory({ entries, copy }: { entries: readonly Freight
     ? '(max-width: 640px) calc(100vw - 40px), (max-width: 1200px) 46vw, 580px'
     : '(max-width: 640px) calc(100vw - 40px), (max-width: 1200px) 30vw, 370px';
   return <div className={paired ? 'candidate-route-photos candidate-route-photos--pair' : 'candidate-route-photos'} id="route-photos">
-    {entries.map(({ file, width, height, focus, credit }) => {
+    {entries.map(({ file, width, height, focus, credit, sizes: imageSizes }) => {
       const src = `${directory}/${file}-${width}.webp`;
       const { alt, caption, detail } = copy.photos[file];
       return <figure key={file}>
         <img src={src} srcSet={`${directory}/${file}-384.webp 384w, ${src} ${width}w`}
-          sizes={sizes}
+          sizes={imageSizes ?? sizes}
           width={width} height={height} alt={alt} loading="lazy" decoding="async"
           style={focus ? { objectPosition: focus } : undefined} />
         <figcaption>
