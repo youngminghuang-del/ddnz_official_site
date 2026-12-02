@@ -1,4 +1,7 @@
-const copy = {
+import { chineseRegionHandover } from './chineseRegionHandover';
+import { englishRegionHandover } from './englishRegionHandover';
+
+const spanishCopy = {
   "central-africa": {
     "title": "Flete de China a África Central para recibir en Camerún",
     "subtitle": "¿Importa maquinaria o repuestos con destino a Yaundé? Compare cuánto cuesta retirar los bultos en Duala y cuánto cuesta recibirlos en su taller o almacén.",
@@ -118,8 +121,9 @@ const copy = {
   }
 } as const;
 
-export function spanishRegionHandover(region: string, locale: string) {
-  if (locale === 'es' && (region === 'central-africa' || region === 'central-america')) {
-    return copy[region];
-  }
+export function authoredRegionHandover(region: string, locale: string) {
+  if (region !== 'central-africa' && region !== 'central-america') return;
+  if (locale === 'en') return englishRegionHandover[region];
+  if (locale === 'zh') return chineseRegionHandover[region];
+  if (locale === 'es') return spanishCopy[region];
 }

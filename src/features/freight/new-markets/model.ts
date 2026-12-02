@@ -1,3 +1,10 @@
+import {turkishColombiaPanamaHandover} from './turkishColombiaPanamaHandover';
+import {russianColombiaPanamaHandover} from './russianColombiaPanamaHandover';
+import {portuguesePanamaSpainHandover} from './portuguesePanamaSpainHandover';
+import {portugueseBeninColombiaHandover} from './portugueseBeninColombiaHandover';
+import {chineseBeninSenegalHandover} from './chineseBeninSenegalHandover';
+import {chineseGermanySpainHandover} from './chineseGermanySpainHandover';
+import {englishColombiaPanamaHandover} from './englishColombiaPanamaHandover';
 import {arabicWestAfricaHandover} from './arabicWestAfricaHandover';
 import {turkishWestAfricaHandover} from './turkishWestAfricaHandover';
 import {frenchColombiaPanamaHandover} from './frenchColombiaPanamaHandover';
@@ -23,14 +30,14 @@ const marketHandover: Partial<Record<NewMarketLocale, {
   copy: Partial<Record<string, HandoverCopy>>;
   photoIntro: string;
 }>> = {
-  en: {copy: englishWestAfricaHandover, photoIntro: 'Reference photos from other shipments illustrate preparation and handoff.'},
-  zh: {copy: chineseWestAfricaHandover, photoIntro: '以下是其他货运作业的参考照片，用于说明交接环节。'},
+  en: {copy: {...englishWestAfricaHandover, ...englishColombiaPanamaHandover}, photoIntro: 'Reference photos from other shipments illustrate preparation and handoff.'},
+  zh: {copy: {...chineseWestAfricaHandover, ...chineseBeninSenegalHandover, ...chineseGermanySpainHandover}, photoIntro: '以下是其他货运作业的参考照片，用于说明交接环节。'},
   es: {copy: {...spanishWestAfricaHandover, ...spanishColombiaPanamaHandover}, photoIntro: 'Fotos de referencia de otras operaciones para ilustrar la preparación y la entrega de la carga.'},
   fr: {copy: {...frenchWestAfricaHandover, ...frenchColombiaPanamaHandover}, photoIntro: 'Ces photos d’autres opérations illustrent la préparation et la remise du fret.'},
-  pt: {copy: portugueseWestAfricaHandover, photoIntro: 'Fotos de referência de outras operações para ilustrar a preparação e a entrega da carga.'},
-  ru: {copy: russianWestAfricaHandover, photoIntro: 'На фотографиях других перевозок показаны подготовка и передача груза.'},
+  pt: {copy: {...portugueseWestAfricaHandover, ...portuguesePanamaSpainHandover, ...portugueseBeninColombiaHandover}, photoIntro: 'Fotos de referência de outras operações para ilustrar a preparação e a entrega da carga.'},
+  ru: {copy: {...russianWestAfricaHandover, ...russianColombiaPanamaHandover}, photoIntro: 'На фотографиях других перевозок показаны подготовка и передача груза.'},
   ar: {copy: arabicWestAfricaHandover, photoIntro: 'صور مرجعية من عمليات شحن أخرى توضّح تجهيز الطرود وتسليمها.'},
-  tr: {copy: turkishWestAfricaHandover, photoIntro: 'Başka sevkiyatlara ait referans fotoğraflar, yükün hazırlanmasını ve teslimini gösterir.'},
+  tr: {copy: {...turkishWestAfricaHandover, ...turkishColombiaPanamaHandover}, photoIntro: 'Başka sevkiyatlara ait referans fotoğraflar, yükün hazırlanmasını ve teslimini gösterir.'},
 };
 
 export function getMarketHandover(country: NewMarket, locale: NewMarketLocale) {

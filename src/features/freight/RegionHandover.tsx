@@ -2,7 +2,7 @@ import { quoteLinkProps } from '../../lib/quoteLinkPolicy.mjs';
 import { FreightPhotoStory, type FreightPhoto } from './FreightPhotoStory';
 import type { Language } from '../../i18n/translations';
 import type { RegionId } from './regions';
-import { spanishRegionHandover } from './spanishRegionHandover';
+import { authoredRegionHandover } from './authoredRegionHandover';
 
 type Region = 'central-africa' | 'central-america';
 type Scenario = { label: string; destination: string; notes: string };
@@ -276,7 +276,7 @@ const copy: Record<Region, Partial<Record<Language, Handover>>> = {
 
 export function regionHandover(region: RegionId, locale: Language) {
   if (region !== 'central-africa' && region !== 'central-america') return;
-  const text: Handover | undefined = spanishRegionHandover(region, locale)?.text ?? copy[region][locale];
+  const text: Handover | undefined = authoredRegionHandover(region, locale)?.text ?? copy[region][locale];
   if (text) return { text, photos: images[region] };
 }
 
