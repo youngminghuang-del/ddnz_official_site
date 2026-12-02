@@ -18,7 +18,16 @@ type Decision = {
 };
 
 const decisions: Partial<Record<string, Partial<Record<string, Decision>>>> = {
-  kuwait: { pt: {
+  kuwait: { tr: {
+    source: 'international_country',
+    title: 'Ana depoya mı, şubelere ayrı ayrı mı?',
+    intro: 'Tek tablodan koli adetlerini verin. Mağazalara dağıtım gerekiyorsa her teslimin kabul saatini ve ikinci uğrama koşulunu ekleyin.',
+    options: [
+      {name:'Kuveyt şehrinde tek depo',handoff:'Depo ve kabul sorumlusunu belirtin. Kutuların mağazalara dağıtımını kendi ekibiniz yapacaksa not düşürün.',charges:'Depoya taşıma ve boşaltmayı, varsa bekleme ve ayrıştırmadan ayrı isteyin.',destination:'Kuveyt · ana depo',quoteNote:'Kuveyt şehrindeki tek depo için fiyat verin. Kabul saati, boşaltma ve varsa beklemeyi belirtin.'},
+      {name:'Mağazalara ayrı teslimat',handoff:'Şube başına adres, koli kodu, kabul saati ve imza yetkilisini verin.',charges:'Ayırma, her durak ve yeniden teslimat bedelini ayrı gösterin.',destination:'Kuveyt · şube dağıtımı',quoteNote:'Kuveyt’te mağaza bazında dağıtımı fiyatlandırın. Şubeler için ayırma, durak, bekleme ve teslim belgesini belirtin.'},
+    ],
+    note:'Her adrese uygun aracı ve kabul saatlerini rezervasyondan önce doğrulayın.',
+  }, pt: {
     source: 'international_country',
     title: 'Entrega em um depósito na Cidade do Kuwait ou por filial?',
     intro: 'Cote o mesmo lote nos dois cenários. Para um depósito, confirme onde termina a entrega. Se a carga for para as lojas, peça o preço e o horário possível por endereço.',
@@ -28,7 +37,16 @@ const decisions: Partial<Record<string, Partial<Record<string, Decision>>>> = {
     ],
     note:'Confirme o terminal ou ponto de liberação, a disponibilidade da distribuição e os horários de cada endereço na cotação.',
   }},
-  'saudi-arabia': { pt: {
+  'saudi-arabia': { tr: {
+    source: 'international_country',
+    title: 'Cidde’de teslim alma veya Riyad’da restorana teslim',
+    intro: 'Aynı makine listesi ve hazır olma tarihiyle iki seçenek isteyin. Kurulum adresi için taşıyıcıya kapı ölçülerini ve boşaltma saatini bildirin.',
+    options: [
+      {name:'Cidde terminalinden teslim alma',handoff:'Teklifteki terminali, teslim alacak firmayı ve liman sonrası taşımayı kimin üstlendiğini sorun.',charges:'Terminal işlemleri ile teslim alma giderlerini ve varsa depolamayı ayrı görün.',destination:'Suudi Arabistan · Cidde terminali',quoteNote:'Cidde terminalinden teslim alma için mutfak ekipmanı taşımasını fiyatlandırın. Terminali, yerel giderleri ve yükün devredileceği noktayı belirtin.'},
+      {name:'Riyad’da restoran adresine teslim',handoff:'Kabul alanını, manevra mesafesini ve yükü indirecek ekibi teyit edin.',charges:'Son araç, bekleme ve adresteki boşaltma işini ayrı fiyatlandırın.',destination:'Suudi Arabistan · Riyad restoran teslimi',quoteNote:'Riyad’da restoran adresine mutfak ekipmanı teslimini fiyatlandırın. Son taşıma, araç erişimi ve boşaltma kapsamını belirtin.'},
+    ],
+    note:'Yük kabulü, teslim noktası ve ekipman uygunluğu sevkiyat bilgileriyle teyit edilir.',
+  }, pt: {
     source: 'international_country',
     title: 'Retirar em Jidá ou receber os equipamentos no restaurante em Riade?',
     intro: 'Se a rota proposta passar por Jidá, confira qual terminal receberá a carga. Compare a retirada no porto com a entrega até o restaurante, usando a mesma lista de máquinas e a mesma data de disponibilidade.',
@@ -39,7 +57,16 @@ const decisions: Partial<Record<string, Partial<Record<string, Decision>>>> = {
     note:'Confirme com o importador os documentos por modelo e peça ao transportador a validação do trajeto e do acesso antes de reservar.',
   }},
 
-  kazakhstan: { pt: {
+  kazakhstan: { tr: {
+    source: 'central_asia_route_builder',
+    title: 'Almatı deposuna yetişmek için tren mi, kamyon mu?',
+    intro: 'Aynı palet listesini ve depo kabul tarihini verin. Tren seçeneğinde terminalden alınabilir tarihi, kamyonda ise depodaki randevuyu teyit edin.',
+    options: [
+      {name:'Almatı’da tren terminalinden alım',handoff:'İstasyon, yükün teslim alınabilir olduğu zaman ve yerel aracı ayarlayacak kişiyi doğrulayın.',charges:'Tren, terminal çıkışı, olası depolama ve son araç için ayrı bedel isteyin.',destination:'Kazakistan · Almatı tren terminali',quoteNote:'Almatı tren terminaline stok sevkiyatını fiyatlandırın. Terminalden alım tarihi, masraflar ve depoya son taşıma ayrı gösterilsin.'},
+      {name:'Kamyonla Almatı deposuna teslim',handoff:'Depo adresini, randevu saatini ve varsa araç değişiminin nerede yapılacağını sorun.',charges:'Depoya kadar taşıma, bekleme ve boşaltma kapsamını yazdırın.',destination:'Kazakistan · Almatı deposu',quoteNote:'Almatı deposuna kamyon teslimini fiyatlandırın. Son kabul tarihi, bekleme, araç değişimi ve boşaltma kapsamını belirtin.'},
+    ],
+    note:'Tahmini süreyi, paletlerin hazır olduğu hafta ve depo kabul saatine göre doğrulayın.',
+  }, pt: {
     source: 'central_asia_route_builder',
     title: 'Quando os paletes chegam ao armazém em Almaty?',
     intro: 'Use a mesma lista de paletes e a mesma data de recebimento nas duas propostas. Na ferrovia, verifique a data de retirada no terminal. No rodoviário, confira o horário previsto de entrega na doca.',
@@ -49,7 +76,28 @@ const decisions: Partial<Record<string, Partial<Record<string, Decision>>>> = {
     ],
     note: 'Confirme o trajeto, a disponibilidade e o prazo de cada etapa na proposta para a sua carga.',
   }},
-  kyrgyzstan: { tr: {
+  kyrgyzstan: { ru: {
+    source: 'central_asia_route_builder',
+    title: 'Один склад в Бишкеке или развоз до Оша?',
+    intro: 'Дайте перевозчику одну ведомость партии и два варианта приёмки. Сравните доставку в Бишкек с полной сметой на развоз и подписью получателя в каждой точке.',
+    options: [
+      {
+        name: 'Вся партия на склад в Бишкеке',
+        handoff: 'Укажите склад, часы работы и маркировку коробок, которые позже заберёт ваша машина в Ош.',
+        charges: 'Выделите доставку до склада, выгрузку и ожидание, если оно оплачивается отдельно.',
+        destination: 'Кыргызстан · склад в Бишкеке',
+        quoteNote: 'Рассчитать доставку всей партии до склада в Бишкеке. Указать условия приёмки, выгрузки и ожидания.',
+      },
+      {
+        name: 'Доставка в Бишкек и Ош',
+        handoff: 'Передайте два адреса, ведомость по городам и контакты тех, кто подпишет приёмку.',
+        charges: 'Попросите раздельные суммы за сортировку, рейс в Ош и выгрузку по обоим адресам.',
+        destination: 'Кыргызстан · Бишкек и Ош',
+        quoteNote: 'Рассчитать развоз в Бишкек и Ош. Указать место сортировки, стоимость второго рейса и порядок подтверждения двух доставок.',
+      },
+    ],
+    note: 'До забора уточните переход, условия смены машины и часы приёмки в каждой точке.',
+  }, tr: {
     source: 'central_asia_route_builder',
     title: 'Bişkek’te tek depo mu, Bişkek ve Oş’a ayrı teslimat mı?',
     intro: 'İki teklif için aynı koli listesini ve hazır olma tarihini kullanın. Çift teslimatta yükün nerede ayrılacağını ve her partiyi kimin teslim alacağını sorun.',
@@ -113,7 +161,28 @@ const decisions: Partial<Record<string, Partial<Record<string, Decision>>>> = {
     ],
     note:'يؤكّد الناقل المعبر وأي تبديل للمركبة وفق البضاعة وتاريخ جاهزيتها.',
   }},
-  tajikistan: { tr: {
+  tajikistan: { ru: {
+    source: 'central_asia_route_builder',
+    title: 'Автомобиль или поезд с перегрузкой на машину?',
+    intro: 'Зафиксируйте адрес площадки и параметры самого тяжёлого места. Попросите указать ожидаемую дату приёмки и ответственного за ящик при каждой передаче.',
+    options: [
+      {
+        name: 'Автоперевозка до объекта',
+        handoff: 'Уточните транзит и возможную смену машины. Проверьте, может ли последний автомобиль заехать на площадку.',
+        charges: 'Сверьте платное ожидание, возможную перегрузку и работы на площадке при выгрузке.',
+        destination: 'Таджикистан · автодоставка до объекта',
+        quoteNote: 'Рассчитать автодоставку оборудования на площадку. Указать транзит, возможную смену машины, ожидание и условия выгрузки.',
+      },
+      {
+        name: 'Железная дорога и машина от станции',
+        handoff: 'Запросите станцию выдачи, способ подъёма ящика и имя компании, которая заберёт груз.',
+        charges: 'Выделите перегрузку, хранение при необходимости, рейс от станции и выгрузку на объекте.',
+        destination: 'Таджикистан · железная дорога и машина',
+        quoteNote: 'Рассчитать перевозку по железной дороге с машиной до объекта. Указать станцию выдачи, перегрузку, хранение и стоимость последнего рейса.',
+      },
+    ],
+    note: 'Станцию, срок выдачи и доступность перегрузки перевозчик подтверждает по грузу и дате его готовности.',
+  }, tr: {
     source: 'central_asia_route_builder',
     title: 'Duşanbe veya Hocent’e tam karayolu mu, tren ve kamyon mu?',
     intro: 'Aynı varış adresini ve makine kasasının ölçülerini verin. Tren teklifinde son istasyonu ve kamyona aktarma yerini, doğrudan karayolunda son aracın depoya giriş koşullarını sorun.',
@@ -177,7 +246,25 @@ const decisions: Partial<Record<string, Partial<Record<string, Decision>>>> = {
     ],
     note:'أكّد توافر المسار الكامل ونقاط التسليم والمسؤولية عند تأخّر الاستلام.',
   }},
-  russia: { en: {
+  russia: { fr: {
+    source: 'central_asia_route_builder',
+    title: 'Retirer les palettes au terminal ou recevoir le stock à quai ?',
+    intro: 'Utilisez le même lot et la même date limite de réception dans les deux demandes. Précisez aussi qui gère le camion local si le devis s’arrête au terminal.',
+    options: [
+      {name:'Retrait au terminal dans la région de Moscou',handoff:'Demandez le terminal, le créneau de mise à disposition et le contact qui valide l’enlèvement.',charges:'Isolez le retrait, le stockage éventuel et le camion jusqu’à votre quai.',destination:'Russie · retrait au terminal à Moscou',quoteNote:'Chiffrer le fret de réapprovisionnement jusqu’au terminal dans la région de Moscou. Indiquer le terminal, la mise à disposition, le retrait et les frais locaux.'},
+      {name:'Livraison à l’entrepôt à Moscou',handoff:'Donnez l’adresse, le créneau de réception et le nombre de palettes à décharger.',charges:'Précisez le prix jusqu’au quai, l’attente et le déchargement éventuel.',destination:'Russie · entrepôt à Moscou',quoteNote:'Chiffrer la livraison des palettes à l’entrepôt à Moscou. Confirmer la date de réception, le dernier trajet et le déchargement.'},
+    ],
+    note:'Le transporteur et l’importateur doivent confirmer l’admissibilité du lot et le périmètre écrit de la prestation avant réservation.',
+  }, es: {
+    source: 'central_asia_route_builder',
+    title: '¿Retiro en la terminal de Moscú o entrega al almacén?',
+    intro: 'Use el mismo lote y la misma fecha límite en las dos cotizaciones. Para la terminal, pregunte cuándo podrá retirar la mercancía y quién reserva el camión.',
+    options: [
+      {name:'Retiro en terminal ferroviaria en Moscú',handoff:'Confirme la terminal, la fecha en que se puede retirar el lote y el contacto que autoriza el retiro.',charges:'Separe el flete ferroviario, la operación de retiro, el almacenaje si corresponde y el camión hasta el almacén.',destination:'Rusia · retiro en terminal de Moscú',quoteNote:'Cotice hasta una terminal ferroviaria de Moscú. Indique terminal, disponibilidad, requisitos de retiro y gastos locales.'},
+      {name:'Entrega al almacén en Moscú',handoff:'Indique domicilio, turno de descarga y tipo de vehículo admitido por el almacén. Identifique quién firma la entrega.',charges:'Separe el último tramo, la espera y la descarga. Indique si el precio incluye un cambio de vehículo.',destination:'Rusia · almacén en Moscú',quoteNote:'Cotice la entrega al almacén en Moscú. Confirme fecha límite, acceso del camión, gastos locales y alcance de la descarga.'},
+    ],
+    note:'Antes de reservar, confirme la admisión de la carga y los puntos de entrega con el transportista y el importador.',
+  }, en: {
     source: 'central_asia_route_builder',
     title: 'Collect at a Moscow terminal or receive stock at your dock?',
     intro: 'Use the same shipment and stock deadline for both quotes. Identify the release and collection time before you compare the final receiving dates.',
@@ -196,7 +283,34 @@ const decisions: Partial<Record<string, Partial<Record<string, Decision>>>> = {
     ],
     note:'请分别注明发车依据、到站可提时间和到仓签收日。路线及货物可接条件以逐票书面确认为准。',
   }},
-  turkmenistan: { en: {
+  turkmenistan: { tr: {
+    source: 'central_asia_route_builder',
+    title: 'Aşkabat’ta kendi aracınızla alın veya depoya gönderin',
+    intro: 'Sandığın ölçülerini, brüt ağırlığını ve kaldırma noktalarını verin. İki teklifte de yükün hangi noktada ve kime devredileceğini belirtin.',
+    options: [
+      {name:'Aşkabat’ta ithalatçının aracıyla alım',handoff:'Teslim yeri, sürücü yetkisi ve sandığın araca nasıl yükleneceğini doğrulayın.',charges:'Yükleme, bekleme ve teslim yerindeki işlemleri ayrı fiyatlandırın.',destination:'Türkmenistan · Aşkabat’ta teslim alma',quoteNote:'Aşkabat’ta ithalatçının kamyonuna teslimi fiyatlandırın. Teslim yeri, sürücü evrakı, yükleme ve beklemeyi belirtin.'},
+      {name:'Makinenin depo adresine teslimi',handoff:'Giriş ölçülerini ve vinç ya da forklift olanağını paylaşın. Boşaltmadan sorumlu tarafı yazın.',charges:'Son araç, bekleme, kaldırma ekipmanı ve boşaltma giderlerini ayırın.',destination:'Türkmenistan · depoya makine teslimi',quoteNote:'Makine sandığını Türkmenistan’daki depoya teslim etmek için fiyat verin. Araç erişimi, son taşıma, boşaltma ve beklemeyi ayrı gösterin.'},
+    ],
+    note:'Alım yetkisini ithalatçıyla, aracın ve kaldırma ekipmanının kapasitesini operatörle teyit edin.',
+  }, fr: {
+    source: 'central_asia_route_builder',
+    title: 'Votre véhicule à Achgabat ou une livraison jusqu’au dépôt ?',
+    intro: 'Envoyez le poids de la caisse, ses points de levage et le contact qui doit la reprendre. Faites préciser où chacun prend en charge la machine.',
+    options: [
+      {name:'Enlèvement à Achgabat par l’importateur',handoff:'Validez le point de retrait, l’accès du chauffeur et la capacité de levage pour charger son véhicule.',charges:'Séparez la manutention au retrait, le chargement et l’attente.',destination:'Turkménistan · enlèvement à Achgabat',quoteNote:'Chiffrer la remise de la machine au véhicule de l’importateur à Achgabat. Indiquer les modalités de retrait, le chargement et l’attente.'},
+      {name:'Livraison de la machine à l’entrepôt',handoff:'Précisez l’adresse, la hauteur du portail et l’engin disponible. Désignez l’équipe qui décharge la caisse.',charges:'Détaillez le dernier trajet, l’équipement de levage, l’attente et le travail de déchargement.',destination:'Turkménistan · livraison à l’entrepôt',quoteNote:'Chiffrer la livraison de la machine jusqu’au dépôt. Séparer le véhicule, l’attente, le levage et le déchargement.'},
+    ],
+    note:'Faites confirmer la remise et les moyens de levage d’après les caractéristiques de la caisse.',
+  }, es: {
+    source: 'central_asia_route_builder',
+    title: '¿Retiro en Asjabad o entrega de la máquina en su instalación?',
+    intro: 'Comparta el plano de la caja y la dirección de recepción. En cada propuesta, confirme quién recibe el equipo y quién dispone de medios para levantarlo.',
+    options: [
+      {name:'Retiro en Asjabad con vehículo del importador',handoff:'Confirme autorización del conductor, horario de carga y capacidad del camión antes de que salga a recoger.',charges:'Separe la carga al vehículo, la espera y el almacenaje si hay demora.',destination:'Turkmenistán · retiro en Asjabad',quoteNote:'Cotice la entrega al vehículo del importador en Asjabad. Indique punto de retiro, requisitos, equipo de carga y espera.'},
+      {name:'Entrega de la máquina en la instalación',handoff:'Indique altura del portón, espacio de maniobra, equipo de descarga y responsable de la firma.',charges:'Pida líneas separadas para tramo local, espera, izaje y descarga.',destination:'Turkmenistán · entrega de maquinaria en sitio',quoteNote:'Cotice la entrega de la máquina en la dirección indicada. Separe traslado local, espera, izaje y descarga.'},
+    ],
+    note:'Compruebe que el vehículo y el equipo de izaje admitan las medidas y el peso bruto de la caja.',
+  }, en: {
     source: 'central_asia_route_builder',
     title: 'Importer pickup in Ashgabat or delivery to your site?',
     intro: 'Supply the crate drawing and final delivery address. Ask each provider to state where the crate is handed over and who supplies the lifting equipment.',

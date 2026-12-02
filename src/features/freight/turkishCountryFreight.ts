@@ -1,6 +1,106 @@
 import type { CountryFreightCopy } from './countryFreightCopy';
 
 export const turkishCountryFreight: Partial<Record<string, CountryFreightCopy>> = {
+  kuwait: {
+    headline: 'Çin’den Kuveyt’e yük taşımacılığı: depo ve mağaza teslimatı',
+    subheadline: 'Kuveyt’teki şubelerinize stok mu gönderiyorsunuz? Tek depoya teslim ile mağaza başına dağıtımı, durak ve ayrıştırma ücretleriyle karşılaştırın.',
+    description: 'Çin’den Kuveyt’e mağaza stoku için navlun teklifi alın. Kuveyt şehrinde tek depo ile şubelere ayrı teslimatın maliyetini karşılaştırın.',
+    arrival: 'Koliler Kuveyt’te kimin elinde ayrılacak?',
+    arrivalText: 'Kendi dağıtım aracınız varsa ana deponun kabul saatini ve koli gruplarını bildirin. Taşıyıcı şubelere gidecekse her adres için sorumlu kişi, kabul aralığı ve o şubeye ait koli numaralarını paylaşın.',
+    preparation: 'Şubelere göre koli listesi hazırlayın',
+    checks: [
+      ['Çin’de etiketleri eşleştirin', 'Tedarikçi ve sipariş kodunun yanına şube kodunu ekletin. Farklı fabrikalardan gelip aynı şubede kullanılacak ürünleri tek listede gösterin.'],
+      ['Kapalı mağaza için ikinci teslimatı planlayın', 'AVM veya mağaza mal kabul alanının girişini ve araç sınırını sorun. Bekleme süresini, yeniden teslimat ücretini ve imzalı teslim belgesini teklifte ayrı belirtin.'],
+    ],
+    equipment: 'Aynı mağazada birlikte kullanılacak ürünler',
+    equipmentBody: 'Raf, bağlantı parçaları ve teşhir malzemesi farklı tedarikçilerden geliyorsa aynı şube kodunu kullanın. Kutuların birlikte teslim edilmesi gerekiyorsa bunu taşıyıcının listesinde işaretleyin.',
+    faqTitle: 'Kuveyt’te depo ve şube teslimatı hakkında',
+    faqs: [
+      ['Şubelere dağıtımı biz üstlenirsek teklif nerede biter?', 'Ana deponun açık adresini ve boşaltma koşullarını verin. Yerel dağıtım sizin ekibinizdeyse teklifin depoda hangi işlemle tamamlanacağını yazılı isteyin.'],
+      ['Şube teslimatında eksik koli nasıl kayda alınır?', 'Alıcıya şube listesini önceden gönderin. Her adreste teslim alan kişinin koli sayısını onaylamasını ve varsa eksiği teslim belgesine yazmasını isteyin.'],
+    ],
+    next: 'Kuveyt’te depo veya şube teslimatı için fiyat alın',
+    brief: 'Çin’deki alım noktalarını, yükün hazır olacağı haftayı ve koli listesini verin. Şube teslimatı için adresleri ve kabul saatlerini ayrı yazın.',
+    photoStory: {
+      title: 'Konsolidasyon, şube etiketi ve koli kontrolü',
+      entries: [
+        {file:'uk-groupage-loading',width:760,height:980,focus:'center 65%',alt:'Konteyner içinde sabitlenmiş ahşap sandıklar ve paletler',caption:'Birleştirilen yük',detail:'İlk durakta inecek paletleri taşıyıcıya önceden bildirin.'},
+        {file:'ar-consolidation',width:760,height:878,focus:'center 68%',alt:'Konteyner içinde farklı boyutlarda istiflenmiş koliler',caption:'Şube koduyla ayırma',detail:'Koli işaretiyle mağaza listesindeki kodun aynı olmasını sağlayın.'},
+        {file:'ar-receiving-scan',width:760,height:1189,focus:'center 54%',alt:'Kolilerin yanında barkod okutan görevli',caption:'Teslimde koli sayımı',detail:'Her şubede etiketi listeyle karşılaştıracak kişiyi belirleyin.'},
+      ],
+    },
+  },
+  'saudi-arabia': {
+    headline: 'Çin’den Suudi Arabistan’a mutfak ekipmanı taşımacılığı',
+    subheadline: 'Riyad’da restoran açılışı mı planlıyorsunuz? Cidde terminalinden teslim alma ile kurulum adresine teslimatı, sandık ölçüleri ve boşaltma dahil karşılaştırın.',
+    description: 'Çin’den Suudi Arabistan’a mutfak ekipmanı için taşıma teklifi alın. Cidde’de teslim alma ve Riyad’a adrese teslim seçeneklerini karşılaştırın.',
+    arrival: 'Ekipmanı montaj sırasına göre teslim alın',
+    arrivalText: 'Teklif Cidde üzerinden geliyorsa terminali ve yükü serbest bırakıldıktan sonra kimin alacağını belirleyin. Riyad’daki restoran için montajdan önce kabul edilebilecek günü verin ve teslimatın araç yanında mı, kabul alanında mı biteceğini sorun.',
+    preparation: 'Siparişten önce ithalatçı ve montaj ekibiyle doğrulayın',
+    checks: [
+      ['Her cihazın teknik bilgilerini gönderin', 'Fırın, fritöz ve soğutucu için model, besleme gerilimi ve teknik föyü paylaşın. İthalatçı, ilgili evrakı sevkiyat öncesinde her model için doğrulasın.'],
+      ['Sandığın mutfağa gireceği yolu ölçün', 'Kapı, servis koridoru ve boşaltma alanını kontrol edin. En ağır sandığın bilgilerini iletin ve forklift veya platformu kimin sağlayacağını yazılı olarak teyit edin.'],
+    ],
+    equipment: 'Kurulum için eşleşmesi gereken ekipman ve parçalar',
+    equipmentBody: 'Makineleri tedarikçiye ve modele göre listeleyin. Ayaklar, montaj takımları ve diğer aksesuarlar ayrı sandıktaysa cihaz numarasını üzerlerine yazdırın. Üstüne yük konamayacak kasaları işaretleyin.',
+    faqTitle: 'Cidde ve Riyad teslimi için sık sorulan sorular',
+    faqs: [
+      ['Cidde’ye kadar olan fiyat Riyad teslimini kapsar mı?', 'Teklifin son noktasını kontrol edin. Adrese taşıma istiyorsanız terminalden çıkış, Riyad’a araç, bekleme ve boşaltma kalemlerini ayrı isteyin.'],
+      ['Restoranın yük indirme rampası yoksa ne yapmalıyım?', 'Sokak girişini, araç yüksekliği sınırını ve sandık ölçülerini paylaşın. Taşıyıcıdan uygun aracı ve ekipmanı doğrulamasını, montaj ekibinden de kabul alanını hazırlamasını isteyin.'],
+    ],
+    next: 'Terminalden teslim alma veya restoran teslimi için teklif isteyin',
+    brief: 'Model listesini, Çin’deki alım tarihini, en büyük kasaların ölçülerini ve restoran adresini gönderin. İthalat işlemlerini ve boşaltmayı kimin üstleneceğini belirtin.',
+    photoStory: {
+      title: 'Sandık hazırlığı ve ekipman boşaltma',
+      entries: [
+        {file:'cl-origin-container',width:760,height:865,focus:'center 67%',alt:'Depoda yarı römork üzerinde açık bir konteyner',caption:'Yükleme alanı',detail:'Depodan çıkıştan önce en ağır sandığın ölçülerini ve kilosunu kaydedin.'},
+        {file:'tm-staged-cargo',width:760,height:575,alt:'Kapalı yükleme alanında bekleyen ahşap sandıklar',caption:'Taşımaya hazır sandıklar',detail:'Kaldırma noktalarını ve istif kısıtlarını kasa üzerinde gösterin.'},
+        {file:'ru-unloading-reference',width:760,height:553,alt:'Konteynerle araç arasında sandık taşıyan ekip',caption:'Boşaltma koşulları',detail:'Araç için açıklığı ve yükü alacak ekipmanın kapasitesini teyit edin.'},
+      ],
+    },
+  },
+  kazakhstan: {
+    headline: 'Çin’den Kazakistan’a yük taşımacılığı: Almatı’da stok teslimi',
+    subheadline: 'Almatı deponuz için stok mu yeniliyorsunuz? Tren terminalinden alım ile kamyonla depo teslimini, paletlerin depoya gireceği tarihe göre karşılaştırın.',
+    description: 'Çin’den Almatı’ya stok sevkiyatı için teklif alın. Tren terminalinden alım ve kamyonla depo tesliminde süreleri ve teslim masraflarını karşılaştırın.',
+    arrival: 'Stok hangi gün Almatı deposunda olmalı?',
+    arrivalText: 'Depoya giriş için son günü ve mal kabul saatini yazın. Tren teklifinde terminale varış ile paletlerin teslim alınabileceği zamanı ayrı sorun. Terminalden sonraki aracı kendi ekibiniz ayarlıyorsa onun teslim süresini de hesaba katın.',
+    preparation: 'Tedarikçi tarihlerini tek bir sevkiyat planında toplayın',
+    checks: [
+      ['Stoksuz kalacak ürünleri önce belirleyin', 'Her tedarikçinin hazır olma tarihini ve palet adedini ekleyin. Son parti gecikecekse acil paletleri bekletmenin ve ayrı göndermenin teslim tarihine ve maliyete etkisini sorun.'],
+      ['Depo randevusunu taşıma planına dahil edin', 'Kabul adresini, boşaltma aralığını ve paletleri karşılayan kişiyi belirtin. Terminalden alımda kimin yerel araç ayarlayacağını ve teslim bildirimini alacağını teyit edin.'],
+    ],
+    equipment: 'Almatı’da önce depoya girmesi gereken paletler',
+    equipmentBody: 'Palet listesinde ürün kodu, tedarikçi, brüt ağırlık ve ambalaj ölçüsü yer alsın. Öncelikli ürünleri işaretleyin. Depo ekibine en geniş ve en ağır paletin ölçülerini gönderin.',
+    faqTitle: 'Almatı’da stok teslimiyle ilgili sorular',
+    faqs: [
+      ['Tren Almatı’ya vardığında paletler hemen alınabilir mi?', 'Terminalin hazırlık ve teslim zamanını taşıyıcıdan yazılı isteyin. Depo için yerel araç ve boşaltma randevusunu bu saate göre planlayın.'],
+      ['Bir fabrika geç kalırsa diğer paletleri gönderebilir miyim?', 'Öncelikli paletleri listeleyin. Taşıyıcıdan bölünmüş sevkiyat için ayrı bir süre ve fiyat alın, böylece beklemenin toplam etkisini görebilirsiniz.'],
+    ],
+    next: 'Aynı depo kabul tarihi için iki seçenek isteyin',
+    brief: 'Çin’deki alım adreslerini, her tedarikçinin hazır olma gününü ve Almatı depo adresini gönderin. Yerel aracı kimin sağlayacağını belirtin.',
+  },
+  turkmenistan: {
+    headline: 'Çin’den Türkmenistan’a makine taşımacılığı: Aşkabat teslimi',
+    subheadline: 'Makine sandığını Aşkabat’ta kendi aracınızla mı alacaksınız, depoya mı göndereceksiniz? Yükleme ve boşaltma dahil teklif isteyin.',
+    description: 'Çin’den Türkmenistan’a makine taşıma teklifi alın. Aşkabat’ta kendi aracınızla teslim alma ile depoya teslimin elleçleme giderlerini karşılaştırın.',
+    arrival: 'Makineyi Aşkabat’ta kim teslim alacak?',
+    arrivalText: 'Kendi aracınız gelecekse yükün teslim edileceği yeri, yükleme saatini ve sürücünün sunacağı belgeleri öğrenin. Depoya gönderilecekse taşıyıcının sorumluluğunun araç yanında mı, sandık yere indirildiğinde mi bittiğini yazılı olarak netleştirin.',
+    preparation: 'Aracı ve depoyu en ağır sandığa göre hazırlayın',
+    checks: [
+      ['Teslim alma yetkisini ithalatçıyla doğrulayın', 'Aracın plakasını ve sürücünün bilgilerini kimin bildireceğini sorun. İthalatçı, yükün teslim alınması için gereken belgeleri ve işlem tamamlandığında kimin haber vereceğini doğrulasın.'],
+      ['Kapı ölçüsünü ve kaldırma kapasitesini kontrol edin', 'Depo giriş yüksekliğini ve manevra alanını ölçün. Brüt ağırlık, ağırlık merkezi ve kaldırma noktalarını boşaltmayı yapacak ekibe iletin.'],
+    ],
+    equipment: 'Makine sandığı için yükleme bilgileri',
+    equipmentBody: 'Ölçülü bir çizim veya fotoğraf paylaşın. Sandığın dik tutulması gerekiyorsa veya çatallar yalnızca belirli bir yönden girebiliyorsa bunu yükleme talimatına yazın.',
+    faqTitle: 'Aşkabat’ta makine teslimi ve boşaltma',
+    faqs: [
+      ['Yükü almaya kendi kamyonumu gönderebilir miyim?', 'Teslim noktasının şartlarını ithalatçıdan alın. Aracın taşıma kapasitesini ve sandığı araca yükleyecek ekipmanın uygunluğunu önceden kontrol ettirin.'],
+      ['Depoya teslim fiyatına boşaltma dahil mi?', 'Boşaltmayı kimin yaptığını, kullanılan ekipmanı ve bekleme süresini teklifte ayrı yazdırın. Türkmenabat’a devam edecekse son adresi ayrıca verin.'],
+    ],
+    next: 'Aşkabat’ta teslim alma veya depoya teslim için teklif alın',
+    brief: 'Çin’deki alım yerini, ithalatçıyı ve en ağır sandığın ölçülerini paylaşın. Depoya teslim seçeneği için son adresi, araç girişini ve boşaltma imkanını ekleyin.',
+  },
   argentina: {
     headline: 'Çin’den Arjantin’e numune ve stok taşımacılığı',
     subheadline: 'Buenos Aires’te ürünü denedikten sonra mı stok siparişi vereceksiniz? Numune için test tarihine, ticari parti için depo kabul tarihine göre ayrı teklif isteyin.',

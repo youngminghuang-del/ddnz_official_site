@@ -10,13 +10,34 @@ import { useLanguage } from "../contexts/LanguageContext";
 import SEO from "../components/SEO";
 import type { BlogPost } from "../types/content";
 import { trackEvent } from "../lib/analytics";
-import { articleRoutePath, normalizeArticleLocale } from "../lib/notionArticleRouting";
+import { articleRoutePath, normalizeArticleLocale, type ArticleLocale } from "../lib/notionArticleRouting";
 import { DdnzEyebrow } from "../components/DdnzUi";
+
+const articleLanguages: Record<ArticleLocale, string> = {
+  en: 'English', es: 'Español', ar: 'العربية', fr: 'Français', 'zh-cn': '中文',
+  ru: 'Русский', pt: 'Português', tr: 'Türkçe', pl: 'Polski', id: 'Bahasa Indonesia',
+};
+
+const topicLabels = {
+  en: ['Sourcing', 'Project logistics', 'Markets', 'Supply chain strategy', 'Compliance', 'Logistics', 'Rail freight'],
+  zh: ['采购', '项目物流', '市场', '供应链策略', '合规', '物流', '铁路运输'],
+  es: ['Abastecimiento', 'Logística de proyectos', 'Mercados', 'Estrategia de cadena de suministro', 'Cumplimiento', 'Logística', 'Transporte ferroviario'],
+  ar: ['التوريد', 'لوجستيات المشاريع', 'الأسواق', 'استراتيجية سلسلة التوريد', 'الامتثال', 'الخدمات اللوجستية', 'الشحن بالسكك الحديدية'],
+  fr: ['Achats', 'Logistique de projets', 'Marchés', 'Stratégie de chaîne logistique', 'Conformité', 'Logistique', 'Fret ferroviaire'],
+  ru: ['Закупки', 'Проектная логистика', 'Рынки', 'Стратегия цепочки поставок', 'Соответствие требованиям', 'Логистика', 'Железнодорожные перевозки'],
+  pt: ['Compras', 'Logística de projetos', 'Mercados', 'Estratégia da cadeia de suprimentos', 'Conformidade', 'Logística', 'Transporte ferroviário'],
+  tr: ['Tedarik', 'Proje lojistiği', 'Pazarlar', 'Tedarik zinciri stratejisi', 'Uyum', 'Lojistik', 'Demiryolu taşımacılığı'],
+};
+const indexedTopics = ['sourcing', 'project logistics', 'market', 'supply chain strategy', 'compliance', 'logistics', 'railway'];
+const topicKey = (post: BlogPost) => (post.category || '').trim().replace(/\s+/g, ' ').toLowerCase();
+const posts = notionBlogPosts as BlogPost[];
+const availableLanguages = [...new Set(posts.map(post => normalizeArticleLocale(post.language)))]
+  .sort((a, b) => articleLanguages[a].localeCompare(articleLanguages[b]));
+const availableTopics = new Map(posts.filter(topicKey).map(post => [topicKey(post), post.category.trim()]));
 
 export default function InsightsHub() {
   const { language, t } = useLanguage();
-  const [posts] = useState<BlogPost[]>(notionBlogPosts as BlogPost[]);
-  const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [selectedCategory, setSelectedCategory] = useState("");
   const [selectedLanguage, setSelectedLanguage] = useState<string>("all");
   const [page, setPage] = useState(1);
   const resultsStart = useRef<HTMLParagraphElement>(null);
@@ -81,36 +102,31 @@ export default function InsightsHub() {
     window.scrollTo(0, 0);
   }, []);
 
-  // Compute unique categories dynamically from database pages
-  const getPostPath = (post: BlogPost) => articleRoutePath(post);
-  const languageLabels: Record<string, string> = {
-    all: language === 'zh' ? '全部语言' : language === 'fr' ? 'Toutes les langues' : language === 'ru' ? 'Все языки' : language === 'es'
-      ? 'Todos los idiomas'
-      : language === 'ar'
-        ? 'جميع اللغات'
-        : language === 'pt'
-          ? 'Todos os idiomas'
-          : language === 'tr'
-            ? 'Tüm diller'
-            : 'All languages',
-    en: 'English',
-    es: 'Español',
-    ar: 'العربية',
-    fr: 'Français',
-    'zh-cn': '中文',
-    ru: 'Русский',
-    pt: 'Português',
-    tr: 'Türkçe',
-  };
-  const availableLanguages = ['all', ...Array.from(new Set(posts.map((post) => normalizeArticleLocale(post.language))))];
-  const languageFilteredPosts = selectedLanguage === 'all'
-    ? posts
-    : posts.filter((post) => normalizeArticleLocale(post.language) === selectedLanguage);
-  const categories = ["All", ...Array.from(new Set(languageFilteredPosts.map((p) => p.category)))];
-
-  const filteredPosts = languageFilteredPosts.filter(post =>
-    (selectedCategory === 'All' || post.category === selectedCategory) &&
-    (post.title + ' ' + (post.summary || '')).toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())
+  const allLanguages = ({
+    zh: '全部语言', fr: 'Toutes les langues', ru: 'Все языки', es: 'Todos los idiomas',
+    ar: 'جميع اللغات', pt: 'Todos os idiomas', tr: 'Tüm diller', en: 'All languages',
+  })[language];
+  const clearFilters = ({
+    zh: '清除筛选', fr: 'Effacer les filtres', ru: 'Сбросить фильтры', es: 'Borrar filtros',
+    ar: 'مسح عوامل التصفية', pt: 'Limpar filtros', tr: 'Filtreleri temizle', en: 'Clear filters',
+  })[language];
+  const noResults = ({
+    zh: '没有符合当前筛选条件的文章。', fr: 'Aucun article ne correspond aux filtres.',
+    ru: 'Нет статей, соответствующих фильтрам.', es: 'Ningún artículo coincide con los filtros.',
+    ar: 'لا توجد مقالات تطابق عوامل التصفية.', pt: 'Nenhum artigo corresponde aos filtros.',
+    tr: 'Filtrelere uyan makale bulunamadı.', en: 'No articles match these filters.',
+  })[language];
+  const uiLocale = language === 'zh' ? 'zh-CN' : language;
+  const localizedTopic = (key: string) => topicLabels[language][indexedTopics.indexOf(key)] || availableTopics.get(key);
+  const categories = [...availableTopics.keys()].sort((a, b) => (
+    (localizedTopic(a) || a).localeCompare(localizedTopic(b) || b, uiLocale)
+  ));
+  const dateFormat = new Intl.DateTimeFormat(uiLocale, { dateStyle: 'medium', timeZone: 'UTC' });
+  const needle = query.trim().toLocaleLowerCase(uiLocale);
+  const filteredPosts = posts.filter(post =>
+    (selectedLanguage === 'all' || normalizeArticleLocale(post.language) === selectedLanguage) &&
+    (!selectedCategory || topicKey(post) === selectedCategory) &&
+    (post.title + ' ' + (post.summary || '')).toLocaleLowerCase(uiLocale).includes(needle)
   );
   const pageCount = Math.max(1, Math.ceil(filteredPosts.length / 6));
   const items = filteredPosts.slice((page - 1) * 6, page * 6);
@@ -122,15 +138,29 @@ export default function InsightsHub() {
     fr: ['Rechercher un article','Précédent','Suivant','Autres articles','Tous les thèmes'], ru: ['Поиск статей','Назад','Далее','Другие статьи','Все темы'],
     pt: ['Pesquisar artigos','Anterior','Seguinte','Mais artigos','Todos os temas'], tr: ['Makale ara','Önceki','Sonraki','Diğer makaleler','Tüm konular'],
   })[language] || ['Search articles','Previous','Next','More articles','All topics'];
-  const metadata = (post: BlogPost) => <span className="text-xs font-medium opacity-85">
-    {post.category} · {languageLabels[normalizeArticleLocale(post.language)] || post.language} · <bdi>{post.date}</bdi>
-  </span>;
-  const feature = (post: BlogPost, lead = false) => <Link key={post.id} to={getPostPath(post)} className="group flex min-w-0 flex-col overflow-hidden rounded-xl bg-[#302039] text-white hover:bg-[#442953] focus-visible:outline focus-visible:outline-2">
-    <img src={post.listingThumbnailUrl || post.thumbnailUrl} srcSet={post.listingThumbnailSrcSet} sizes={lead ? '(min-width: 1024px) 55vw, 100vw' : '(min-width: 1024px) 38vw, 50vw'} alt="" width={960} height={540} loading={lead ? 'eager' : 'lazy'} decoding="async" referrerPolicy="no-referrer" className={lead ? 'aspect-video w-full object-cover' : 'h-24 w-full object-cover sm:h-32'} />
-    <div className={lead ? 'p-5 sm:p-6' : 'p-3 sm:p-4'}>{metadata(post)}
-      <h2 dir="auto" lang={normalizeArticleLocale(post.language)} className={lead ? 'mt-2 text-xl font-bold sm:text-2xl' : 'mt-1 text-sm font-bold sm:text-base'}>{post.title}</h2>
-    </div>
-  </Link>;
+  const metadata = (post: BlogPost) => {
+    const locale = normalizeArticleLocale(post.language);
+    const date = post.date?.slice(0, 10);
+    const day = date ? new Date(date) : null;
+    const topic = localizedTopic(topicKey(post));
+    return <span className="block text-xs font-medium opacity-90">
+      {topic && <>{topic} · </>}<bdi lang={locale}>{articleLanguages[locale]}</bdi>
+      {day && Number.isFinite(day.getTime()) && <> · <time dateTime={date}>{dateFormat.format(day)}</time></>}
+    </span>;
+  };
+  const feature = (post: BlogPost, lead = false) => (
+    <Link key={post.id} to={articleRoutePath(post)} className={'group flex min-w-0 flex-col overflow-hidden rounded-xl bg-[#302039] text-white hover:bg-[#442953] focus-visible:outline focus-visible:outline-2' + (lead ? ' sm:grid sm:grid-cols-[1fr_1fr]' : '')}>
+      <div className={lead ? 'relative h-44 sm:h-auto sm:min-h-56' : 'relative h-24 sm:h-32'}>
+        <img src={post.listingThumbnailUrl || post.thumbnailUrl} srcSet={post.listingThumbnailSrcSet} sizes={lead ? '(min-width: 640px) 50vw, 100vw' : '(min-width: 640px) 30vw, 50vw'} alt="" width={960} height={540} loading={lead ? 'eager' : 'lazy'} decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover" />
+      </div>
+      <div className={lead ? 'self-center p-5 sm:p-6 lg:p-8' : 'p-3 sm:p-4'}>
+        {metadata(post)}
+        <h2 dir="auto" lang={normalizeArticleLocale(post.language)} className={lead ? 'mt-2 text-xl font-bold sm:text-2xl' : 'mt-1 text-sm font-bold sm:text-base'}>{post.title}</h2>
+        {lead && post.summary && <p dir="auto" lang={normalizeArticleLocale(post.language)} className="mt-3 hidden line-clamp-2 text-sm text-white/90 sm:block">{post.summary}</p>}
+        <ArrowRight aria-hidden="true" className="mt-3 h-5 w-5 rtl:rotate-180" />
+      </div>
+    </Link>
+  );
 
   return (
     <div className="ddnz-home flex min-h-screen flex-col justify-between bg-[#fbfaf7] font-sans text-slate-900">
@@ -139,13 +169,13 @@ export default function InsightsHub() {
         <SourcingHomepageNav />
 
         {/* Page Header */}
-        <section className="ddnz-ribbon-surface relative overflow-hidden border-b border-slate-200 px-4 py-7 sm:px-6 sm:py-9 lg:px-8">
+        <section className="ddnz-ribbon-surface relative overflow-hidden border-b border-slate-200 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           <div className="relative z-10 mx-auto max-w-7xl">
             <DdnzEyebrow>{t('insights.hubLabel')}</DdnzEyebrow>
             <h1 className="mt-5 text-[clamp(2rem,4vw,3.5rem)] font-black leading-[1.03] tracking-[-0.05em] text-[var(--ddnz-ink)]">
               {positioning[language].insightsHeading}
             </h1>
-            <p className="mt-6 max-w-3xl text-base font-medium leading-8 text-slate-600 md:text-lg">
+            <p className="mt-4 max-w-3xl text-base font-medium leading-relaxed text-slate-600 md:text-lg">
               {positioning[language].insightsDescription}
             </p>
           </div>
@@ -155,22 +185,24 @@ export default function InsightsHub() {
         <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
           <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-[2fr_1fr_1fr]">
             <input aria-label={controls[0]} type="search" value={query} placeholder={controls[0]} onChange={event => { setQuery(event.target.value); setPage(1); }} className="col-span-2 min-h-11 min-w-0 rounded-lg border border-slate-300 bg-white px-3 text-base sm:col-span-1" />
-            <select aria-label={languageLabels.all} value={selectedLanguage} onChange={event => { setSelectedLanguage(event.target.value); setSelectedCategory('All'); setPage(1); }} className="min-h-11 min-w-0 rounded-lg border border-slate-300 bg-white px-2 text-base">
-              {availableLanguages.map(lang => <option key={lang} value={lang}>{languageLabels[lang] || lang}</option>)}
+            <select aria-label={allLanguages} value={selectedLanguage} onChange={event => { setSelectedLanguage(event.target.value); setPage(1); }} className="min-h-11 min-w-0 rounded-lg border border-slate-300 bg-white px-2 text-base">
+              <option value="all">{allLanguages}</option>
+              {availableLanguages.map(lang => <option key={lang} value={lang} lang={lang}>{articleLanguages[lang]}</option>)}
             </select>
             <select aria-label={controls[4]} value={selectedCategory} onChange={event => { setSelectedCategory(event.target.value); setPage(1); }} className="min-h-11 min-w-0 rounded-lg border border-slate-300 bg-white px-2 text-base">
-              {categories.map(cat => <option key={cat} value={cat}>{cat === 'All' ? controls[4] : cat}</option>)}
+              <option value="">{controls[4]}</option>
+              {categories.map(cat => <option key={cat} value={cat}>{localizedTopic(cat)}</option>)}
             </select>
           </div>
           <p ref={resultsStart} tabIndex={-1} aria-live="polite" className="mb-3 scroll-mt-32 text-sm text-slate-600">{filteredPosts.length ? (page - 1) * 6 + 1 : 0}–{(page - 1) * 6 + items.length} / {filteredPosts.length}</p>
-          {featured.length > 0 && <div className={featured.length > 1 ? 'grid gap-4 lg:grid-cols-[1.45fr_1fr]' : 'grid'}>
+          {featured.length > 0 && <div className="grid gap-4">
             {feature(featured[0], true)}
-            {featured.length > 1 && <div className="grid grid-cols-2 gap-3 lg:grid-cols-1">{featured.slice(1).map(post => feature(post))}</div>}
+            {featured.length > 1 && <div className="grid grid-cols-2 gap-3">{featured.slice(1).map(post => feature(post))}</div>}
           </div>}
           {remaining.length > 0 && <section className="mt-5">
             <h2 className="mb-2 text-lg font-bold">{controls[3]}</h2>
             <ul className="divide-y divide-slate-200 border-y border-slate-200">{remaining.map(post => <li key={post.id}>
-              <Link to={getPostPath(post)} className="flex items-center justify-between gap-4 px-2 py-3 hover:bg-purple-50 focus-visible:outline focus-visible:outline-2">
+              <Link to={articleRoutePath(post)} className="flex items-center justify-between gap-4 px-2 py-3 hover:bg-purple-50 focus-visible:outline focus-visible:outline-2">
                 <div className="min-w-0">{metadata(post)}<p dir="auto" lang={normalizeArticleLocale(post.language)} className="font-semibold">{post.title}</p></div>
                 <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 rtl:rotate-180" />
               </Link>
@@ -178,8 +210,10 @@ export default function InsightsHub() {
           </section>}
           {items.length === 0 && <div className="rounded-xl border border-slate-200 bg-white p-8 text-center">
             <BookOpen aria-hidden="true" className="mx-auto mb-2 h-8 w-8 text-purple-400" />
-            <h2 className="font-bold">{t('insights.no_articles')}</h2>
-            <p>{t('insights.no_articles_desc')}</p>
+            <p className="font-semibold">{noResults}</p>
+            {(selectedLanguage !== 'all' || selectedCategory || needle) && <button type="button" onClick={() => {
+              setQuery(''); setSelectedLanguage('all'); setSelectedCategory(''); setPage(1);
+            }} className="mt-2 min-h-11 font-semibold text-purple-800 underline underline-offset-4">{clearFilters}</button>}
           </div>}
           {pageCount > 1 && <div className="my-5 flex items-center justify-center gap-4">
             <button type="button" disabled={page <= 1} onClick={() => changePage(page - 1)} className="min-h-11 rounded-lg border px-3 disabled:opacity-40">{controls[1]}</button>
