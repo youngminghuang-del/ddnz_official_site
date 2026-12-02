@@ -470,6 +470,25 @@
       ],
       "faq_count": 2,
       "item_list_count": 5
+    },
+    {
+      "slug": "china-ambarli-lcl-pickup-local-charges",
+      "canonical": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-pickup-local-charges/",
+      "language": "tr",
+      "notion_page_id": "42aeac33-2618-81a5-8747-f3b290c981b6",
+      "release_file": "src/data/chinaAmbarliLclRelease.json",
+      "schema_file": "src/data/china-ambarli-lcl-pickup-local-charges-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/china-ambarli-lcl-pickup-local-charges/ambarli-port-2007.webp",
+      "images": [
+        "/images/posts/china-ambarli-lcl-pickup-local-charges/ambarli-port-2007.webp",
+        "/images/posts/china-ambarli-lcl-pickup-local-charges/pallet-cargo-container-loading.webp",
+        "/images/posts/china-ambarli-lcl-pickup-local-charges/truck-warehouse-loading-dock.webp"
+      ],
+      "faq_count": 3,
+      "item_list_count": 5
     }
   ]
 }
