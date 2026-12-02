@@ -1,4 +1,5 @@
 import SensitiveAirFreightScenarios from './SensitiveAirFreightScenarios';
+import { spanishRegionHandover } from './spanishRegionHandover';
 import { regionHandover, RegionHandoverPhotos, RegionHandoverPlanning } from './RegionHandover';
 import {CandidateRegionLinks} from './candidate-markets/CandidateRegionLinks';
 import CentralAsiaRouteOptions from './CentralAsiaRouteOptions';
@@ -75,6 +76,8 @@ export function regionDescription(region: RegionId, locale: Language) {
   return locale === 'en' || locale === 'zh' || locale === 'es' ? regions[region].intro[local] : copy[locale].intro;
 }
 export function regionPageMetadata(region: RegionId, locale: Language) {
+  const authored = spanishRegionHandover(region, locale);
+  if (authored) return {title: authored.title+' | DDNZ Global', desc: authored.description, keywords: ''};
   if(region==='central-africa')return {title:centralAfricaCopy[locale].title+' | DDNZ Global',desc:centralAfricaCopy[locale].intro,keywords:''};
   if(region==='central-america'||region==='europe')return {title:marketRegions[region][locale].title+' | DDNZ Global',desc:marketRegions[region][locale].intro,keywords:''};
   const titleStart: Record<Language, string> = { en: 'Shipping from China to', zh: '中国至', es: 'Envíos de China a', ru: 'Доставка из Китая в', fr: 'Expédier de Chine vers', ar: 'الشحن من الصين إلى', pt: 'Envio da China para', tr: 'Çin’den sevkiyat:' };
@@ -86,6 +89,7 @@ export function regionPageMetadata(region: RegionId, locale: Language) {
 export default function RegionContent({ region, locale }: { region: RegionId; locale: Language }) {
   const data = regions[region];
   const handover = regionHandover(region, locale);
+  const authored = spanishRegionHandover(region, locale);
   const c = copy[locale];
   const prefix = freightPrefix(locale);
   const countryPrefix = prefix;
@@ -119,8 +123,8 @@ export default function RegionContent({ region, locale }: { region: RegionId; lo
   return <main id="main-content" className="country-editorial freight-region-unified freight-editorial freight-next freight-region-stage">
     <header className="freight-region-intro"><div className="freight-wrap">
       <FreightBreadcrumbs path={`/shipping-from-china-to-${region}/`} locale={locale} className="freight-region-breadcrumb"/>
-      <p className="freight-kicker">{c.eyebrow}</p><h1>{region==='europe'?highlightedEuropeTitle:region==='central-america'?marketRegions[region][locale].title:<>{heading} <em>{name}.</em></>}</h1>
-      <p className="freight-intro">{regionDescription(region, locale)}</p>
+      <p className="freight-kicker">{c.eyebrow}</p><h1>{authored?.title ?? (region==='europe'?highlightedEuropeTitle:region==='central-america'?marketRegions[region][locale].title:<>{heading} <em>{name}.</em></>)}</h1>
+      <p className="freight-intro">{authored?.subtitle ?? regionDescription(region, locale)}</p>
       <div className="freight-region-actions"><a className="freight-cta" href="#country-routes">{c.choose} ↓</a><a href={quote}>{c.quote} ↗</a>{earlyMap && <a href="#latin-america-route-map">Ver el mapa de puertos ↓</a>}</div>
     </div></header>
     {earlyMap && networkSection}

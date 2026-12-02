@@ -233,7 +233,28 @@ const decisions: Partial<Record<string, Partial<Record<string, Decision>>>> = {
     ],
     note:'أكّد نقطة الإفراج ونطاق التسليم مع المستورد والناقل قبل الحجز.',
   }},
-  chile: { pt: {
+  chile: { tr: {
+    source: 'international_country',
+    title: 'Ekipmanı limandan mı, Santiago’daki kurulum adresinde mi teslim alacaksınız?',
+    intro: 'Teklifte San Antonio yer alıyorsa terminali doğrulayın. Aynı makine ve kasa listesiyle yerel nakliyecinizin limandan çekim planını, kurulum adresine teslim seçeneğiyle karşılaştırın.',
+    options: [
+      {
+        name: 'San Antonio’da yerel nakliyeciyle çekim',
+        handoff: 'Acenteden çekime açılacağı günü öğrenin. Kamyon randevusunu kimin alacağını ve çekim bilgisini montaj ekibine kimin ileteceğini belirleyin.',
+        charges: 'Terminal işlemlerini, çekimi ve gerekiyorsa boş konteyner iadesini ayrı fiyatlandırın.',
+        destination: 'Şili · San Antonio’da limandan çekim',
+        quoteNote: 'San Antonio güzergâhı uygunsa ekipmanın yerel nakliyecimiz tarafından limandan çekilmesi için teklif verin. Terminali, çekim zamanını, masrafları ve varsa boş konteynerin iade yerini belirtin.',
+      },
+      {
+        name: 'Santiago’da restoranın kurulum adresine teslim',
+        handoff: 'Kamyonun giriş saatini, kapı ölçülerini ve en büyük kasanın ağırlığını verin. Teslim ve boşaltma sırasında sahada kimin bulunacağını bildirin.',
+        charges: 'Liman sonrası taşıma, araç beklemesi ve gerekli boşaltma ekipmanını ayrı kalemlerde isteyin. Kasaların bırakılacağı noktayı fiyatla birlikte teyit edin.',
+        destination: 'Şili · Santiago’da restoran kurulum adresine teslim',
+        quoteNote: 'Restoran ekipmanının Santiago’daki kurulum adresine teslimi için teklif verin. Limandan çekim, teslim saati, araç beklemesi, boşaltma ekipmanı ve sahadaki teslim noktasını belirtin.',
+      },
+    ],
+    note: 'Kurulum randevusunu kesinleştirmeden önce limandan çekim saatini ve adresteki teslim saatini taşıyıcıyla teyit edin.',
+  }, pt: {
     source: 'international_country',
     title: 'Sua equipe retira no porto ou recebe na obra?',
     intro: 'Para uma proposta via San Antonio, confira o terminal efetivo. Use a mesma ficha das máquinas para avaliar a retirada pelo seu agente e a entrega coordenada com a obra em Santiago.',
@@ -291,7 +312,28 @@ const decisions: Partial<Record<string, Partial<Record<string, Decision>>>> = {
     ],
     note:'أكّد المحطة وموعد الاستلام للرحلة وتاريخ الشحن المختارين.',
   }},
-  argentina: { pt: {
+  argentina: { tr: {
+    source: 'international_country',
+    title: 'Buenos Aires’e test numunesi mi, ticari stok mu?',
+    intro: 'Numune için teslim adresini ve test tarihini yazın. Stok teklifinde depoya kabul haftasını ve hazır olan tedarikçi partilerini belirtin. Her gönderinin ücretlerini kendi teslim noktasına göre isteyin.',
+    options: [
+      {
+        name: 'Değerlendirme için numune gönderimi',
+        handoff: 'Numuneyi test ekibinden kimin teslim alacağını, paketin ölçülerini ve son kabul tarihini bildirin. Beyan bilgilerini ithalatçıyla kontrol edin.',
+        charges: 'Teslim adresine kadar taşıma bedelini ve alıcının ayrıca karşılayacağı yerel işlemleri ayrı gösterin.',
+        destination: 'Arjantin · Buenos Aires’te test numunesi',
+        quoteNote: 'Buenos Aires’te ürün değerlendirmesi için ayrı numune teklifi verin. Uygun taşıma seçeneğini, teslim noktasını ve yerel masrafları belirtin. Son test tarihi ve paket ölçüleri teyit edilecek.',
+      },
+      {
+        name: 'Ticari stok partisinin depoya sevki',
+        handoff: 'Tedarikçi ve koli listesini iletin. Yükün alınacağı terminali veya depoyu, kamyonu ayarlayacak kişiyi ve stok kabul saatini belirleyin.',
+        charges: 'Navlun, çekim, varsa depolama, yerel taşıma ve depo boşaltmasını ayrı kalemlerde isteyin.',
+        destination: 'Arjantin · Buenos Aires deposuna stok sevkiyatı',
+        quoteNote: 'Buenos Aires’teki depoya ticari stok sevkiyatı için fiyat verin. Terminal veya depo teslimini, çekimi, adrese taşıma ve boşaltma ücretlerini ayrı gösterin.',
+      },
+    ],
+    note: 'Her gönderinin evrakını ve yerel teslim sorumlusunu rezervasyondan önce ithalatçıyla teyit edin.',
+  }, pt: {
     source: 'international_country',
     title: 'Que envio precisa chegar primeiro a Buenos Aires?',
     intro: 'A amostra tem uma data de avaliação. O pedido comercial tem uma data de entrada no estoque. Use o contato e o endereço de cada recebimento para comparar o escopo das duas cotações.',

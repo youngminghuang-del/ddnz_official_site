@@ -1,3 +1,7 @@
+import {arabicWestAfricaHandover} from './arabicWestAfricaHandover';
+import {turkishWestAfricaHandover} from './turkishWestAfricaHandover';
+import {frenchColombiaPanamaHandover} from './frenchColombiaPanamaHandover';
+import {spanishColombiaPanamaHandover} from './spanishColombiaPanamaHandover';
 import copy from './copy.json';
 import markets from './markets.json';
 import {destinationForm} from '../destinationGrammar';
@@ -15,23 +19,25 @@ export const isNewMarket=(country:string):country is NewMarket=>Object.hasOwn(ma
 export const marketInfo=(country:NewMarket)=>markets[country];
 export const marketCopy=(locale:NewMarketLocale)=>copy[locale];
 export const marketPrefix=(locale:NewMarketLocale)=>locale==='en'?'':locale==='zh'?'/zh-cn':`/${locale}`;
-const westAfricaHandover: Partial<Record<NewMarketLocale, {
+const marketHandover: Partial<Record<NewMarketLocale, {
   copy: Partial<Record<string, HandoverCopy>>;
   photoIntro: string;
 }>> = {
   en: {copy: englishWestAfricaHandover, photoIntro: 'Reference photos from other shipments illustrate preparation and handoff.'},
   zh: {copy: chineseWestAfricaHandover, photoIntro: '以下是其他货运作业的参考照片，用于说明交接环节。'},
-  es: {copy: spanishWestAfricaHandover, photoIntro: 'Fotos de referencia de otras operaciones para ilustrar la preparación y la entrega de la carga.'},
-  fr: {copy: frenchWestAfricaHandover, photoIntro: 'Ces photos d’autres opérations illustrent la préparation et la remise du fret.'},
+  es: {copy: {...spanishWestAfricaHandover, ...spanishColombiaPanamaHandover}, photoIntro: 'Fotos de referencia de otras operaciones para ilustrar la preparación y la entrega de la carga.'},
+  fr: {copy: {...frenchWestAfricaHandover, ...frenchColombiaPanamaHandover}, photoIntro: 'Ces photos d’autres opérations illustrent la préparation et la remise du fret.'},
   pt: {copy: portugueseWestAfricaHandover, photoIntro: 'Fotos de referência de outras operações para ilustrar a preparação e a entrega da carga.'},
   ru: {copy: russianWestAfricaHandover, photoIntro: 'На фотографиях других перевозок показаны подготовка и передача груза.'},
+  ar: {copy: arabicWestAfricaHandover, photoIntro: 'صور مرجعية من عمليات شحن أخرى توضّح تجهيز الطرود وتسليمها.'},
+  tr: {copy: turkishWestAfricaHandover, photoIntro: 'Başka sevkiyatlara ait referans fotoğraflar, yükün hazırlanmasını ve teslimini gösterir.'},
 };
 
-export function getWestAfricaHandover(country: NewMarket, locale: NewMarketLocale) {
-  const localized = westAfricaHandover[locale];
+export function getMarketHandover(country: NewMarket, locale: NewMarketLocale) {
+  const localized = marketHandover[locale];
   const authored = localized?.copy[country];
   if (localized && authored) return {...authored, photoIntro: localized.photoIntro};
 }
 
-export function newMarketMetadata(country:NewMarket,locale:NewMarketLocale){const c=copy[locale],m=markets[country],name=new Intl.DisplayNames([locale==='zh'?'zh-CN':locale],{type:'region'}).of(m.iso)!;const authored=getWestAfricaHandover(country,locale);return {name,title:authored?.title??c.title.replace('{name}',destinationForm(m.iso,locale,name)),description:authored?.description??`${c.description} ${m.notes[locale]}`,path:`${marketPrefix(locale)}/shipping-from-china-to-${country}/`};}
+export function newMarketMetadata(country:NewMarket,locale:NewMarketLocale){const c=copy[locale],m=markets[country],name=new Intl.DisplayNames([locale==='zh'?'zh-CN':locale],{type:'region'}).of(m.iso)!;const authored=getMarketHandover(country,locale);return {name,title:authored?.title??c.title.replace('{name}',destinationForm(m.iso,locale,name)),description:authored?.description??`${c.description} ${m.notes[locale]}`,path:`${marketPrefix(locale)}/shipping-from-china-to-${country}/`};}
 export const newMarketAlternates=(country:NewMarket)=>newMarketLocales.map(locale=>({hrefLang:locale==='zh'?'zh-CN':locale,href:`https://www.ddnzglobal.com${marketPrefix(locale)}/shipping-from-china-to-${country}/`}));

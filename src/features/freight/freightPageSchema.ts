@@ -1,3 +1,4 @@
+import { spanishRegionHandover } from './spanishRegionHandover';
 import {isCandidate,candidateInfo,candidateLocale,candidateSchema,candidateTrail,type CandidateLocale} from './candidate-markets/model';
 import { centralAsiaHeadline, centralAsiaIntro } from './centralAsiaOverviewIntro';
 import { COMPANY } from '../../config/companyIdentity';
@@ -25,6 +26,11 @@ export function freightPageInfo(path:string,language?:string){
  if(!freightCountries[slug]&&!freightRegions[slug])return null;
  const locale=(language|| (parts.length>1?parts[0]:'en')).replace('zh-cn','zh');const c=labels[locale]||labels.en;
  const prefix=locale==='en'?'':locale==='zh'?'/zh-cn':`/${locale}`;
+ const authoredRegion=spanishRegionHandover(slug,locale);
+ if (authoredRegion && (slug==='central-africa'||slug==='central-america')) {
+  const regionName=slug==='central-africa'?centralAfricaCopy.es.name:marketRegions[slug].es.name;
+  return {slug,locale,prefix,name:regionName,url:`${origin}${prefix}/${last}/`,title:authoredRegion.title+' | DDNZ Global',description:authoredRegion.description,language:locale};
+ }
  if(slug==='central-africa'){const x=centralAfricaCopy[locale as keyof typeof centralAfricaCopy];return {slug,locale,prefix,name:x.name,url:`${origin}${prefix}/${last}/`,title:x.title+' | DDNZ Global',description:x.intro,language:locale==='zh'?'zh-CN':locale};}
  if(slug==='central-america'||slug==='europe'){const x=marketRegions[slug][locale as keyof typeof marketRegions.europe];return {slug,locale,prefix,name:x.name,url:`${origin}${prefix}/${last}/`,title:x.title+' | DDNZ Global',description:x.intro,language:locale==='zh'?'zh-CN':locale};}
  const name=freightCountries[slug]?new Intl.DisplayNames([locale==='zh'?'zh-CN':locale],{type:'region'}).of(freightCountries[slug])!:c[2+Object.keys(freightRegions).indexOf(slug)];
