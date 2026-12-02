@@ -1,3 +1,4 @@
+import SensitiveAirFreightScenarios from '../features/freight/SensitiveAirFreightScenarios';
 import {hasCountryTransitPlan} from '../features/freight/CountryTransitPlanner';
 import {reviewedMiddleEastFaqs} from '../features/freight/reviewedMiddleEastFaqs';
 import {reviewedMiddleEastIntro,reviewedMiddleEastLabel} from '../features/freight/reviewedMiddleEastCopy';
@@ -1565,6 +1566,7 @@ export default function MiddleEastRoute() {
           </div>
         </section>
 
+        {location.pathname.replace(/\/$/, '').endsWith('/shipping-from-china-to-' + slugByCountry[selectedCountry]) && <SensitiveAirFreightScenarios market={slugByCountry[selectedCountry]} locale={activeLang}/>}
         {<RoutePlanningDepth country={slugByCountry[selectedCountry]} locale={activeLang}/>}
         <MarketSourcingHandoff compact destination={selectedCountryLabel} />
         {selectedCountry === 'UAE' && ['zh', 'en', 'es'].includes(activeLang) && <NewFreightEvidence locale={activeLang as 'zh' | 'en' | 'es'} uaeOnly />}

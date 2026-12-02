@@ -1,3 +1,4 @@
+import SensitiveAirFreightScenarios from './SensitiveAirFreightScenarios';
 import FreightBreadcrumbs from './FreightBreadcrumbs';
 import RoutePlanningDepth from './RoutePlanningDepth';
 import FreightRelatedLinks from './FreightRelatedLinks';
@@ -86,7 +87,7 @@ export default function GulfFreightPage() {
           <div className="gulf-hero-copy"><p className="gulf-eyebrow">{ui[locale][country].heroEyebrow}</p><h1>{data.heading}</h1><p className="gulf-lede">{data.intro}</p><div className="gulf-actions">{cta()}{cta(true)}</div></div>
           <figure className="gulf-hero-image"><GulfCountryMark map={map} locale={locale} /><img src={`/media/freight-20261014/${heroId}-poster.jpg`} width="540" height={country === 'qatar' ? '756' : '984'} fetchPriority="high" alt={ui[locale][country].posterAlt} /><figcaption>{ui[locale][country].heroCaption}<small>{ui[locale].chinaRecord}</small></figcaption></figure>
         </header>
-        <GulfChapters country={country} locale={locale} /><RoutePlanningDepth country={country} locale={locale}/>
+        <><GulfChapters country={country} locale={locale} /><SensitiveAirFreightScenarios market={country} locale={locale}/></><RoutePlanningDepth country={country} locale={locale}/>
         {country === 'qatar' ? <>
           {section(0, <QatarCargoGallery key={`production-${locale}`} group="production" locale={locale} />, 'gulf-cargo-intro')}
           <section className="gulf-section qatar-style-section"><QatarCargoGallery key={`style-${locale}`} group="style" locale={locale} /></section>
