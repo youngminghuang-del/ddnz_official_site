@@ -1,3 +1,4 @@
+import SensitiveAirFreightScenarios from './SensitiveAirFreightScenarios';
 import { regionHandover, RegionHandoverPhotos, RegionHandoverPlanning } from './RegionHandover';
 import {CandidateRegionLinks} from './candidate-markets/CandidateRegionLinks';
 import CentralAsiaRouteOptions from './CentralAsiaRouteOptions';
@@ -125,6 +126,7 @@ export default function RegionContent({ region, locale }: { region: RegionId; lo
     {earlyMap && networkSection}
     <FreightRatePreview context={region} locale={locale}/><DoorDeliveryLink locale={locale} context={region}/>
     {!earlyMap && networkSection}
+    <SensitiveAirFreightScenarios market={region} locale={locale}/>
     {earlyMap && <div className="freight-wrap">{originPlanning}</div>}
     {region === 'europe' && <div className="freight-wrap"><CandidateRegionLinks locale={locale}/></div>}
     {region === 'europe' && <CentralAsiaRouteOptions locale={locale} destination="europe" />}

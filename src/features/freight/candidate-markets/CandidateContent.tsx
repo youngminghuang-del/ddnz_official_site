@@ -1,3 +1,4 @@
+import SensitiveAirFreightScenarios from '../SensitiveAirFreightScenarios';
 import {Fragment} from 'react';
 import {PortMarketContent} from './PortMarketContent';
 import {isPortMarketCountry} from './portMarkets';
@@ -63,6 +64,7 @@ export default function CandidateContent({country,locale,initialRates=[]}:{count
      <p>{c.freightQuestion[1]}</p>
     </details>
    </section>}
+   <SensitiveAirFreightScenarios market={country} locale={locale}/>
    <section className="gulf-section candidate-final"><p className="gulf-eyebrow">05 / {c.shipment}</p><h2>{c.shipmentHeading}</h2><p>{c.shipmentBody}</p><p data-freight-provider>{c.providerBody}</p><a className="gulf-cta" {...quote}>{c.ask} ↗</a><div className="candidate-related"><a href={sea?`${prefix}/services/sea-freight/`:`${prefix}/shipping-from-china-to-europe/`}>{sea?candidateSeaLabel(locale):c.europeLink} ↗</a><a href={`${prefix}/services/lcl-shipping-from-china/`}>{c.lclLink} ↗</a><a href={`${prefix}/sourcing-services/consolidation-export/`}>{c.consolidationLink} ↗</a>{!isSouthAfrica && (sea?pacificCandidateSlugs:europeCandidateSlugs).filter(s=>s!==country).map(s=><a key={s} href={candidatePath(s,locale)}>{candidateInfo(s,locale).name} ↗</a>)}</div></section>
   </div>
  </main>;

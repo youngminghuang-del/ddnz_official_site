@@ -1,3 +1,4 @@
+import SensitiveAirFreightScenarios from './SensitiveAirFreightScenarios';
 import CountryFreightIntro from './CountryFreightIntro';
 import FreightRelatedLinks from './FreightRelatedLinks';
 import RoutePlanningDepth from './RoutePlanningDepth';
@@ -30,6 +31,7 @@ export default function UaeContent({locale}: {locale: FreightLocale}) {
       <div className="freight-cover-actions"><a className="freight-cta" href={quote}>{t('询阿联酋运价', 'Request a UAE quote', 'Cotizar envío a EAU')} ↗</a><a href="#delivery-scope">{t('先看交付范围', 'Compare delivery scope', 'Comparar alcance')} ↓</a></div>
 
     </CountryFreightIntro>
+    <SensitiveAirFreightScenarios market="uae" locale={locale}/>
     <RoutePlanningDepth country="uae" locale={locale}/>
     <nav className="freight-chapters" aria-label={t('本页内容', 'On this page', 'En esta página')}><a href="#delivery-scope">01 / {t('交付范围', 'Delivery scope', 'Alcance')}</a><a href="#uae-routing">02 / {t('收货地点', 'Receiving location', 'Destino')}</a><a href="#arrival-handover">03 / {t('到货衔接', 'Arrival handover', 'Llegada')}</a><a href="#uae-quote">04 / {t('询价准备', 'Quote details', 'Cotización')}</a></nav>
     <section className="freight-wrap freight-section" id="delivery-scope"><div className="freight-section-heading"><p className="freight-kicker">{t("01 / 先确认服务范围，再比较价格","01 / SCOPE BEFORE PRICE","01 / ALCANCE ANTES DEL PRECIO")}</p><h2>{t('同样到阿联酋，\n报价可能不是同一件事。', 'Same country.\nDifferent quotation scopes.', 'Mismo país.\nDistintos alcances.')}</h2><p>{t('比较总价之前，先把提货、起运端操作、海运、目的地处理和派送逐项对齐。', 'Before comparing totals, align pickup, origin handling, sea freight, destination handling and delivery.', 'Antes de comparar totales, aclarar recogida, gestión en origen, transporte y entrega.')}</p></div>
