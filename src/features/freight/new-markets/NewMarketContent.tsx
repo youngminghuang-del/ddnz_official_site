@@ -1,6 +1,6 @@
 import transitNotes from './transitNotes.json';
 import procurementLinks from './procurementLinks.json';
-import {newMarketMetadata,getWestAfricaHandover,marketCopy,marketInfo,marketPrefix,type NewMarket,type NewMarketLocale} from './model';
+import {newMarketMetadata,getMarketHandover,marketCopy,marketInfo,marketPrefix,type NewMarket,type NewMarketLocale} from './model';
 import marketRegions from '../marketRegions.json';
 import senegalScopes from './senegalScopes.json';
 import CountryTransitPlanner from '../CountryTransitPlanner';
@@ -22,7 +22,7 @@ const documentExamplesLink: Record<NewMarketLocale, string> = {
 
 export default function NewMarketContent({country,locale}:{country:NewMarket;locale:NewMarketLocale}){
  const c=marketCopy(locale),m=marketInfo(country),meta=newMarketMetadata(country,locale),prefix=marketPrefix(locale),region=m.region==='latin-america'?c.latin:m.region==='west-africa'?c.west:m.region==='central-africa'?c.central:marketRegions[m.region as keyof typeof marketRegions][locale].name;
- const handover=getWestAfricaHandover(country,locale);
+ const handover=getMarketHandover(country,locale);
  const quoteFor=(destinationText:string,notes:string)=>quoteLinkProps(`${prefix}/get-a-quote/?${new URLSearchParams({leadGoal:'Freight Export',source:'international_country',destinationText,notes})}`);
  const quote=quoteFor(`${meta.name} · ${m.port}`,handover?.quoteNotes??`${c.boundary}\n${m.notes[locale]}`);
  const isEurope = country === 'spain' || country === 'germany';

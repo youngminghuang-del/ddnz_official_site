@@ -1,6 +1,48 @@
 import type { CountryFreightCopy } from './countryFreightCopy';
 
 export const turkishCountryFreight: Partial<Record<string, CountryFreightCopy>> = {
+  argentina: {
+    headline: 'Çin’den Arjantin’e numune ve stok taşımacılığı',
+    subheadline: 'Buenos Aires’te ürünü denedikten sonra mı stok siparişi vereceksiniz? Numune için test tarihine, ticari parti için depo kabul tarihine göre ayrı teklif isteyin.',
+    description: 'Çin’den Arjantin’e numune ve stok için ayrı teklif alın. Buenos Aires’te test tarihini, limandan çekim masraflarını ve depoya teslimi karşılaştırın.',
+    arrival: 'Test ekibi ile depo için ayrı teslim tarihleri belirleyin',
+    arrivalText: 'Numune test gününden önce ürünü inceleyecek kişiye ulaşmalı. Buenos Aires’teki test adresini, teslim alacak kişiyi ve son kabul gününü bildirin. Onay sonrasında sevk edilecek stok için depo adresini, mal kabul haftasını ve vardiya başına karşılanabilecek palet sayısını yazın.',
+    preparation: 'Numune ve ticari parti için iki ayrı dosya hazırlayın',
+    checks: [
+      ['Numunenin hangi karara hizmet edeceğini belirtin', 'Ürün modelini, değerlendirme amacını, tek paketin ölçülerini ve beyan değerini yazın. İthalatçı evrakı kontrol ederken taşıyıcıya paketin test adresine hangi tarihte teslim edilebileceğini sorun.'],
+      ['Ticari siparişte koli numaralarını ürün kodlarıyla eşleştirin', 'Her tedarikçi için hazır olma tarihini, koli adedini ve brüt ağırlığı ayrı verin. Teklif Buenos Aires’te bir terminalde veya depoda bitiyorsa yükün çekime açılacağı tarihi ve yerel aracı kimin ayarlayacağını öğrenin.'],
+    ],
+    equipment: 'Numune ile birlikte ulaşması gereken parçaları listeleyin',
+    equipmentBody: 'Test için adaptör, bağlantı parçası veya yedek bileşen gerekiyorsa numuneyle aynı teslim listesine ekleyin. Ticari stok hazırlanırken onaylanan model kodlarını koli listesinde kullanın. Depoya hangi ürünlerin önce sayılacağını bildirin.',
+    faqTitle: 'Buenos Aires’e numune ve stok gönderimi hakkında',
+    faqs: [
+      ['Numuneyi göndermeden stok için de fiyat alabilir miyim?', 'Tahmini koli adediyle ön fiyat isteyebilirsiniz. Numune onaylandıktan sonra kesin ürün kodlarını, miktarları ve yükün Çin’de hazır olacağı tarihi paylaşarak stok teklifini güncelleyin.'],
+      ['Ticari partinin liman fiyatına hangi giderleri eklemeliyim?', 'Çekim, varsa depolama, yerel kamyon ve depo boşaltmasını ayrı kalemlerde isteyin. Toplamı karşılaştırırken iki teklifin de Buenos Aires’teki aynı depo adresine kadar olan giderlerini hesaba katın.'],
+    ],
+    next: 'Satın alma aşamanıza göre taşıma teklifi alın',
+    brief: 'Numune için paket ölçüsünü, beyan değerini ve son test kabul tarihini yazın. Stok partisi için tedarikçi listesi, yükün hazır olacağı gün ve Buenos Aires’teki depo kabul bilgilerini gönderin.',
+  },
+  chile: {
+    headline: 'Çin’den Şili’ye restoran ekipmanı taşımacılığı',
+    subheadline: 'Santiago’da mutfak kurulumu mu planlıyorsunuz? Teklif San Antonio üzerinden geliyorsa limandan çekim ve şantiyede boşaltma saatlerini montaj ekibiyle eşleştirin.',
+    description: 'Çin’den Şili’ye restoran ekipmanı için teklif alın. Montajdan önce San Antonio’dan çekimi, Santiago’da teslim saatini ve boşaltma ekipmanını teyit edin.',
+    arrival: 'Montaj ekibini çağırmadan önce boşaltma saatini teyit edin',
+    arrivalText: 'Taşıyıcı San Antonio’yu önerirse hangi terminalde boşaltma yapılacağını ve yükün ne zaman çekime açılacağını sorun. Bu tarihten sonra kamyonun Santiago’daki adrese girebildiği saati netleştirin. Mutfak teslimi için bir sorumlu ve kamyonun durabileceği bir yer ayarlayın.',
+    preparation: 'En büyük kasayı girişten teslim noktasına kadar ölçün',
+    checks: [
+      ['Kamyonun ve kasanın geçeceği yerleri bildirin', 'Adresin araç kabul saatini, giriş yüksekliğini, kapı genişliğini ve varsa rampayı yazın. Yükleme rampası yoksa boşaltma ekipmanının yerleştirileceği alanı ve kasanın ilerleyeceği yolu fotoğraflayın.'],
+      ['Önce indirilecek ekipmanı belirleyin', 'En ağır kasanın brüt ağırlığını, dış ölçülerini ve üreticinin belirttiği kaldırma noktalarını paylaşın. Montaj ekibinin ilk gün kullanacağı bağlantı parçalarını ve hangi kasada olduklarını listeleyin.'],
+    ],
+    equipment: 'Taşıma, boşaltma ve montaj için görevleri ayırın',
+    equipmentBody: 'Yerel nakliyeciyle kasaların kamyondan nereye indirileceğini kararlaştırın. O noktadan mutfak içine taşıma gerekiyorsa uygun ekipmanı kimin getireceğini ve kasaları kimin açacağını yazılı olarak belirleyin. Teslim sırasında ambalajda görülen hasarı tutanağa kaydedin.',
+    faqTitle: 'Santiago’da restoran ekipmanı kabulü hakkında',
+    faqs: [
+      ['Montaj randevusunu ne zaman kesinleştirebilirim?', 'İlk planı tahmini varışa göre yapın. Yükün terminalden alınabileceği gün ve Santiago’daki boşaltma saati kesinleştiğinde montaj ekibiyle randevuyu teyit edin.'],
+      ['Adres kamyonu yalnızca belirli saatlerde kabul ediyorsa ne yapmalıyım?', 'Teslim teklifine uygun saat aralığını yazın. Kamyonun beklemesi gerekirse ücretin ne zaman başlayacağını ve yükün nerede güvenle boşaltılabileceğini sorun.'],
+    ],
+    next: 'Teklifi yükü devralacağınız noktaya kadar isteyin',
+    brief: 'Çin’deki yükleme adresini, makine ve kasa listesini, Santiago’daki teslim adresini ve montaj tarihini gönderin. Limandan çekimi kimin yapacağını ve sahada hangi boşaltma ekipmanının bulunduğunu belirtin.',
+  },
   kyrgyzstan: {
     headline: 'Çin’den Kırgızistan’a yük taşımacılığı: Bişkek ve Oş’a teslimat',
     subheadline: 'Çin’deki farklı tedarikçilerden aldığınız malları Bişkek’te tek depoya mı, Bişkek ve Oş’a ayrı ayrı mı göndereceksiniz? Her adres için ayrı teklif isteyin.',
