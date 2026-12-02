@@ -1,0 +1,152 @@
+{
+  "india": {
+    "title": "Fret de Chine vers l’Inde pour grossistes et importateurs",
+    "subtitle": "Votre entrepôt doit valider les références avant leur mise en stock ? Comparez un contrôle au point de groupage en Chine et une vérification au quai de votre importateur en Inde.",
+    "description": "Cotez le fret de Chine vers l’Inde avec contrôle au groupage ou à la réception de l’importateur. Précisez les références et les critères d’acceptation.",
+    "chapters": [
+      "Critères d’acceptation du stock",
+      "Contrôle au groupage et identification des cartons",
+      "Vérification au quai de l’importateur",
+      "Devis et questions sur le contrôle de réception"
+    ],
+    "focus": "Pour un grossiste, des cartons livrés ne sont disponibles à la vente qu’après la vérification prévue avec l’entrepôt. Fixez les références à vérifier, les écarts à signaler et la personne qui autorise la mise en stock.",
+    "paragraphs": [
+      "Préparez une fiche par référence avec la quantité commandée, l’étiquette attendue et les points à vérifier sur l’emballage. Distinguez le comptage des cartons d’un contrôle du produit. Si certains cartons peuvent être ouverts, indiquez lesquels, par qui et selon quel accord avec le fournisseur.",
+      "Pour un contrôle au groupage en Chine, demandez comment l’équipe peut rapprocher la liste de colisage du lot réellement reçu. Indiquez les photos et les relevés attendus, et dites qui décide de corriger ou d’écarter un carton avant d’autoriser le départ.",
+      "Si le contrôle se fait au quai en Inde, transmettez les repères des cartons et les quantités avant la livraison. Réservez un espace pour les articles à vérifier et précisez comment l’équipe identifie les références déjà acceptées et celles en attente.",
+      "En cas de différence, relevez le numéro de carton, l’article et le nombre d’unités concernées. Selon le point où le contrôle a lieu, conservez la trace sur le relevé du groupage ou sur le document de réception.",
+      "Pour comparer le coût des deux options, indiquez les adresses, le nombre de cartons, la vérification demandée et le format du compte rendu. Faites chiffrer séparément l’ouverture, le reconditionnement éventuel, l’attente et le transport."
+    ],
+    "faq": [
+      [
+        "Qu’est-ce qu’un comptage au groupage permet de vérifier ?",
+        "Le comptage porte sur les colis et leurs repères. Si vous devez vérifier les quantités à l’intérieur ou l’état du produit, convenez en amont de qui peut ouvrir les colis et du contrôle demandé."
+      ],
+      [
+        "Que faut-il communiquer au quai de l’importateur ?",
+        "Envoyez la liste de colisage, les références de la commande et les éventuelles remarques relevées avant le départ. Précisez qui doit valider les écarts avant la mise en stock."
+      ],
+      [
+        "Que faire si une référence ne correspond pas à la commande ?",
+        "Isolez la référence dans le relevé et documentez les cartons concernés. Demandez à la personne chargée de l’acceptation de décider s’il faut corriger, mettre le lot de côté ou le réceptionner avec réserve."
+      ]
+    ],
+    "options": [
+      {
+        "label": "Faire chiffrer le contrôle au point de groupage",
+        "destination": "Inde · contrôle avant départ au point de groupage",
+        "notes": "Merci de chiffrer le transport vers l’Inde avec le contrôle demandé en Chine. Détaillez comptage, contrôle des références, photos et éventuel reconditionnement avant départ."
+      },
+      {
+        "label": "Chiffrer la livraison pour contrôle au quai en Inde",
+        "destination": "Inde · contrôle au quai de l’importateur",
+        "notes": "Merci de chiffrer la remise au quai indiqué. L’importateur y vérifiera les cartons et les références. Précisez l’horaire à prévoir, le déchargement et les frais liés à l’attente."
+      }
+    ],
+    "photosTitle": "Exemples de repérage des cartons et de contrôle à la réception",
+    "photoNote": "Ces images d’autres opérations illustrent les vérifications que vous pouvez convenir avec le fournisseur et votre entrepôt.",
+    "photos": [
+      {
+        "file": "ar-consolidation",
+        "width": 760,
+        "height": 878,
+        "focus": "center 68%",
+        "alt": "Cartons et colis de différentes tailles chargés dans un conteneur",
+        "caption": "Gardez les références visibles après regroupement",
+        "detail": "Reportez chaque numéro de carton dans la fiche de contrôle avant de charger le lot."
+      },
+      {
+        "file": "ph-receiving-check",
+        "width": 760,
+        "height": 950,
+        "alt": "Employée d’entrepôt notant le nombre de cartons près d’une balance au sol",
+        "caption": "Consignez les colis réellement présentés au quai",
+        "detail": "Enregistrez le comptage initial et les écarts avant de répartir les colis entre les zones de réception."
+      },
+      {
+        "file": "ar-receiving-scan",
+        "width": 760,
+        "height": 1189,
+        "focus": "center 54%",
+        "alt": "Opérateur lisant un code-barres à côté de cartons",
+        "caption": "Reliez le relevé d’acceptation à la référence de stock",
+        "detail": "Utilisez l’identifiant sur l’emballage pour retrouver la commande et le résultat du contrôle."
+      }
+    ]
+  },
+  "pakistan": {
+    "title": "Transport de pièces de maintenance de Chine vers le Pakistan",
+    "subtitle": "Des équipes doivent intervenir sur plusieurs machines ? Associez chaque caisse à son intervention et choisissez une remise au dépôt de l’importateur ou dans l’atelier qui utilisera le kit.",
+    "description": "Cotez le fret de Chine vers le Pakistan pour vos pièces de maintenance. Comparez la remise au dépôt et la livraison sur rendez-vous à l’atelier.",
+    "chapters": [
+      "Pièces et kits nécessaires à chaque intervention",
+      "Marquage des caisses et regroupement des pièces",
+      "Remise au dépôt ou à l’atelier",
+      "Devis et questions de réception"
+    ],
+    "focus": "S’il manque une pièce dans un kit, l’équipe risque de reporter l’intervention. Identifiez les jeux complets et les références qui doivent être réceptionnées par la même personne.",
+    "paragraphs": [
+      "Faites préciser les références et les versions des pièces par le fournisseur en Chine. Associez les caisses à un ordre de maintenance, surtout lorsque les fixations et les accessoires voyagent séparément.",
+      "Dans la liste de colisage, indiquez les kits qui tiennent dans une seule caisse et ceux qui occupent plusieurs colis. Apposez sur chaque emballage un repère lisible en précisant le nombre total de colis de ce kit pour que le réceptionnaire détecte immédiatement un manque.",
+      "Une livraison au dépôt de l’importateur permet à son équipe d’affecter les jeux de pièces aux interventions avant de les remettre aux techniciens. Pour une remise directe à l’atelier, communiquez les références au responsable du site et indiquez où seront déposées les caisses.",
+      "Demandez au correspondant local de confirmer le point et le moment de mise à disposition. Pour une livraison à l’atelier, convenez ensuite du créneau, du véhicule et des moyens de manutention avec la personne qui réceptionnera le matériel.",
+      "Pour chaque devis, indiquez la date de maintenance, l’adresse de remise, le poids de la caisse la plus lourde et les caisses qui doivent arriver ensemble. Faites préciser qui coordonnera la remise à l’atelier si une caisse arrive après les autres."
+    ],
+    "faq": [
+      [
+        "Comment l’atelier sait-il qu’un kit est complet ?",
+        "Utilisez le même repère sur le colis, le bordereau et l’ordre de maintenance. Indiquez combien de caisses constituent le kit pour aider l’équipe à les regrouper au moment de la réception."
+      ],
+      [
+        "Quand demander la remise au dépôt de l’importateur ?",
+        "Cette option peut convenir s’il faut d’abord répartir des pièces entre plusieurs interventions ou sites. Confirmez qui fera cette répartition et quand les pièces seront remises aux équipes."
+      ],
+      [
+        "Quelles informations donner pour livrer directement à l’atelier ?",
+        "Communiquez l’accès prévu, le nom du réceptionnaire, le créneau et le poids du plus lourd colis. Indiquez l’endroit où le conducteur doit remettre les caisses et le matériel disponible pour les décharger."
+      ]
+    ],
+    "options": [
+      {
+        "label": "Chiffrer la remise des kits au dépôt de l’importateur",
+        "destination": "Pakistan · kits de maintenance au dépôt",
+        "notes": "Merci de chiffrer la remise des caisses au dépôt indiqué. L’équipe locale triera les kits par intervention. Précisez le point de reprise, les prestations incluses et la preuve de remise."
+      },
+      {
+        "label": "Chiffrer la livraison des kits à l’atelier sur rendez-vous",
+        "destination": "Pakistan · kits remis à l’atelier",
+        "notes": "Merci de chiffrer la livraison à l’atelier désigné. Confirmez le véhicule, les conditions de rendez-vous et le périmètre du déchargement jusqu’au point de remise convenu."
+      }
+    ],
+    "photosTitle": "Exemples de préparation et de remise des pièces sur palettes",
+    "photoNote": "Ces photos d’autres opérations montrent ce qu’il faut préciser pour identifier un lot, le déplacer et le remettre au réceptionnaire.",
+    "photos": [
+      {
+        "file": "tj-pallet-restraint",
+        "width": 760,
+        "height": 927,
+        "alt": "Pièces de roue filmées et maintenues sur une palette par des feuillards",
+        "caption": "Associez la palette au jeu de pièces prévu",
+        "detail": "Conservez sur l’emballage un repère visible pour que le dépôt puisse l’attribuer au bon ordre de maintenance."
+      },
+      {
+        "file": "tj-forklift-transfer",
+        "width": 760,
+        "height": 935,
+        "focus": "center 58%",
+        "alt": "Chariot élévateur déplaçant une palette filmée dans un véhicule",
+        "caption": "Vérifiez les moyens de reprise du plus gros colis",
+        "detail": "Donnez au réceptionnaire les dimensions et le poids brut avant de réserver le véhicule et le créneau."
+      },
+      {
+        "file": "kg-pallet-handoff",
+        "width": 760,
+        "height": 924,
+        "focus": "center 62%",
+        "alt": "Personnel d’entrepôt vérifiant une palette de pièces de roue filmées",
+        "caption": "Confirmez quels jeux ont été remis",
+        "detail": "Faites relever les repères reçus afin que l’équipe de maintenance puisse savoir si elle dispose de toutes ses pièces."
+      }
+    ]
+  }
+}

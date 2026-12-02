@@ -1,3 +1,4 @@
+import { southConeChineseBuyer } from '../features/freight/southConeChineseBuyer';
 import {hasCountryTransitPlan} from '../features/freight/CountryTransitPlanner';
 import {hasLatinArrivalPlan} from '../features/freight/LatinArrivalPlanner';
 import FreightRelatedLinks from '../features/freight/FreightRelatedLinks';
@@ -845,7 +846,13 @@ export default function ShippingLatinAmerica() {
 
   const activeLang = language === 'zh' ? 'zh' : language === 'ru' ? 'ru' : language === 'fr' ? 'fr' : language === 'es' ? 'es' : language === 'ar' ? 'ar' : 'en';
 
-  const spec = LATAM_LOCALIZED[selectedCountry][activeLang];
+  const countryPage = location.pathname.replace(/\/$/, '') === buildShippingCountryPath(location.pathname, selectedCountry);
+  const buyer = countryPage ? southConeChineseBuyer(selectedCountry, activeLang) : undefined;
+  const originalSpec = LATAM_LOCALIZED[selectedCountry][activeLang];
+  const spec = buyer ? {
+    ...originalSpec, headline: buyer.title, subheadline: buyer.subtitle,
+    seoTitle: buyer.title + ' | DDNZ Global', seoDesc: buyer.description,
+  } : originalSpec;
   const planningNote = countryPlanningNote(selectedCountry, activeLang);
   const t = (key: string) => {
     const data = PAGE_LANG_DATA[activeLang];
@@ -1166,7 +1173,7 @@ export default function ShippingLatinAmerica() {
       {/* Main Content Sections */}
       <main className="relative z-10">
 
-        {<RoutePlanningDepth country={selectedCountry} locale={activeLang} countryPage={location.pathname.replace(/\/$/, '') === buildShippingCountryPath(location.pathname, selectedCountry)}/>}
+        {<RoutePlanningDepth country={selectedCountry} locale={activeLang} countryPage={countryPage}/>}
         <MarketSourcingHandoff compact destination={countryLabel(selectedCountry)} />
 
         <LatinAmericaFreightDepth
@@ -1177,6 +1184,15 @@ export default function ShippingLatinAmerica() {
         />
 
         {planningNote && <CountryPlanningLinks note={planningNote} locale={activeLang} region="latin-america" />}
+
+        {buyer && <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="south-cone-buyer-checks">
+          <h2 id="south-cone-buyer-checks" className="text-2xl font-bold">{buyer.checklistTitle}</h2>
+          <ul className="mt-5 grid list-disc gap-4 pl-5 md:grid-cols-2">{buyer.checks.map(check => <li key={check}>{check}</li>)}</ul>
+          <h3 className="mb-3 mt-8 text-xl font-semibold">{buyer.arrivalTitle}</h3>
+          <div className="grid gap-4 md:grid-cols-2">{buyer.faq.map(([question,answer]) => <details key={question} className="rounded-lg border border-slate-200 bg-white p-4">
+            <summary className="cursor-pointer font-semibold">{question}</summary><p className="mt-3">{answer}</p>
+          </details>)}</div>
+        </section>}
 
         {selectedCountry === 'peru' && (
           <PeruTileFreightCase locale={activeLang} onQuote={scrollToQuote} />
@@ -1444,6 +1460,7 @@ export default function ShippingLatinAmerica() {
         <section id="latam-quote-form" className="bg-[#0b1c2c] py-16 md:py-24">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="rounded-2xl border border-white/[0.1] bg-white/[0.035] p-8 dark-form-container md:p-12">
+              {buyer && <h2 className="mb-5 text-xl font-semibold text-white">{buyer.quoteTitle}</h2>}
               <GetAQuote
                 presetDestination={countryLabel(selectedCountry)}
                 presetService="Sea"

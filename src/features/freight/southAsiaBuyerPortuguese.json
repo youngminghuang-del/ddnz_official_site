@@ -1,0 +1,150 @@
+{
+  "india": {
+    "title": "Frete da China para a Índia para pedidos de e-commerce",
+    "subtitle": "Vai testar um produto em uma loja on-line na Índia? Cote o lote piloto até o local de recebimento e confira se as caixas chegam prontas para a entrada no estoque.",
+    "description": "Cote o frete da China para a Índia para um lote piloto de e-commerce. Compare o envio inicial e o pedido comercial com entrega no centro de distribuição.",
+    "chapters": [
+      "Planejamento do lote piloto",
+      "Etiquetas e embalagem para entrada no estoque",
+      "Recebimento no centro de distribuição",
+      "Cotações e dúvidas sobre o primeiro envio"
+    ],
+    "focus": "Quem testa um novo produto precisa saber quanto pagará para colocar as primeiras unidades no estoque e quais dados do piloto poderão ser usados para cotar um pedido maior.",
+    "paragraphs": [
+      "Defina os modelos e as quantidades que entram no teste antes de pedir o frete. Confirme com a fábrica na China quando as unidades estarão prontas. Decida se quer cotar apenas o piloto ou calcular também um pedido comercial, mantendo os dois volumes separados na comparação.",
+      "Separe produtos, acessórios e materiais de exposição na lista. Para cada modelo, indique a quantidade por caixa, o peso bruto e as dimensões. Peça ao importador e ao transportador que confiram quais versões e embalagens podem seguir na opção avaliada antes de aprovar o envio.",
+      "Pergunte ao centro de distribuição na Índia como cada caixa deve chegar identificada. Envie à fábrica um exemplo de etiqueta e peça fotos das primeiras caixas para verificar a leitura do código e a correspondência com o pedido. Confirme quem corrige as etiquetas se houver divergência.",
+      "Antes do embarque, combine com o importador quem acompanha a documentação, a disponibilidade para retirada e o agendamento no centro de distribuição. Envie ao responsável pela entrada de estoque a lista com número de pedido, caixas, códigos de produto e quantidades que deverá conferir.",
+      "Na cotação, forneça endereço de retirada na China, medidas do lote piloto, código postal final e as instruções de recebimento. Solicite o total até o ponto de entrega e o custo de etiquetagem ou manuseio, se necessário. Se quiser estimar o pedido comercial, envie uma segunda lista para que ele seja avaliado em separado."
+    ],
+    "faq": [
+      [
+        "Quais dados preciso para cotar o lote piloto?",
+        "Informe os modelos, unidades por caixa, peso e dimensões embaladas, local de retirada e endereço de entrega. Envie também as instruções de recebimento do depósito para avaliar se há trabalho de preparação adicional."
+      ],
+      [
+        "Posso aproveitar a cotação para calcular o pedido maior?",
+        "Use os mesmos endereços e compare com as novas quantidades, pesos e dimensões. Peça novo cálculo do custo de entrega e preparação, pois o valor do piloto não se aplica automaticamente a um lote comercial."
+      ],
+      [
+        "Como evitar devolução por etiqueta ilegível ou incorreta?",
+        "Peça ao centro de distribuição um exemplo do padrão aceito. Confira uma foto do rótulo aplicado e verifique se o código da caixa corresponde à lista antes de liberar a coleta."
+      ]
+    ],
+    "options": [
+      {
+        "label": "Cotar apenas o lote piloto",
+        "destination": "Índia · lote piloto de e-commerce",
+        "notes": "Preciso cotar o primeiro lote até o centro de distribuição na Índia. Informem frete, manuseio e entrega. Vou enviar as medidas das caixas e as instruções de identificação."
+      },
+      {
+        "label": "Comparar lote piloto e pedido comercial",
+        "destination": "Índia · piloto e lote comercial em propostas separadas",
+        "notes": "Quero um cálculo para o piloto e outro para o lote comercial, usando o mesmo endereço. Vou enviar as duas listas de volumes. Detalhem retirada, preparação e entrega em cada proposta."
+      }
+    ],
+    "photosTitle": "Exemplos de identificação e conferência de caixas",
+    "photoNote": "Fotos de outras operações mostram como relacionar a embalagem ao pedido e conferir a entrada no estoque.",
+    "photos": [
+      {
+        "file": "ar-consolidation",
+        "width": 760,
+        "height": 878,
+        "focus": "center 68%",
+        "alt": "Caixas de tamanhos diferentes empilhadas dentro de um contêiner",
+        "caption": "Identifique as caixas do lote piloto",
+        "detail": "Use o número do pedido e o código do produto no rótulo e na lista enviada ao depósito."
+      },
+      {
+        "file": "ar-receiving-scan",
+        "width": 760,
+        "height": 1189,
+        "focus": "center 54%",
+        "alt": "Operador usando um leitor de código de barras junto às caixas",
+        "caption": "Teste se os códigos são legíveis no recebimento",
+        "detail": "Confira se a etiqueta permite ao depósito localizar a caixa e registrar as unidades certas."
+      },
+      {
+        "file": "ph-receiving-check",
+        "width": 760,
+        "height": 950,
+        "alt": "Pessoa conferindo caixas perto de uma balança de piso",
+        "caption": "Compare a entrada no estoque com a lista do teste",
+        "detail": "Registre quais caixas foram recebidas para avaliar se o lote está disponível para a primeira venda."
+      }
+    ]
+  },
+  "pakistan": {
+    "title": "Frete da China para o Paquistão com conferência na entrega",
+    "subtitle": "Precisa registrar o estado das embalagens antes de aceitar a carga? Compare a entrega com conferência externa e a abertura de caixas selecionadas em um depósito indicado.",
+    "description": "Cote o frete da China para o Paquistão. Compare entrega com conferência externa e abertura de caixas selecionadas em depósito indicado.",
+    "chapters": [
+      "Instruções para conferência na descarga",
+      "Registro das embalagens e transferência",
+      "Liberação e entrega ao responsável pela conferência",
+      "Cotações e dúvidas sobre a aceitação"
+    ],
+    "focus": "Se o comprador precisa registrar avarias antes que a carga entre em estoque, defina quem vai fotografar e contar os volumes. Informe também quem poderá autorizar a abertura de uma caixa quando a conferência externa for insuficiente.",
+    "paragraphs": [
+      "Monte uma lista com números das caixas e fotos tiradas após o fechamento na China. Escolha quais pontos serão conferidos a cada entrega, como lacres, cantos amassados ou sinais de umidade, e informe quem recebe as imagens.",
+      "Identifique equipamentos frágeis, acessórios e outras mercadorias pelo número de volume. Informe quais caixas exigem manuseio especial, o peso bruto e a forma de movimentação. Verifique com a transportadora se a equipe pode conferir as embalagens sem abrir a carga durante a transferência.",
+      "Antes de passar a carga de um veículo para outro, peça que a equipe compare as marcas externas com a lista e fotografe as divergências. Se for necessário abrir caixas, organize a etapa em um depósito que aceite a tarefa. Defina quem autoriza a abertura, quem registra o conteúdo e como os volumes são fechados de novo.",
+      "Confirme com o importador no Paquistão o local de liberação e o contato que avisa quando houver retirada. Combine com o depósito ou destinatário o horário e a área para descarregar. Passe ao motorista a instrução de obter um registro da condição das caixas no momento da entrega.",
+      "Para cotar, diga se o serviço termina com as caixas fechadas no destinatário ou inclui passagem por um depósito para abertura e conferência. Informe o endereço escolhido e solicite valores distintos para transporte, descarga, registro fotográfico e eventual abertura, fechamento e armazenagem."
+    ],
+    "faq": [
+      [
+        "Como registrar uma caixa amassada sem abrir a embalagem?",
+        "Fotografe a caixa e sua etiqueta ainda no ponto de entrega. Registre no comprovante o número do volume, a condição observada e quem recebeu a carga. Combine quem decide se a caixa deve ser aberta depois."
+      ],
+      [
+        "Quem deve autorizar a abertura no depósito?",
+        "Informe o contato responsável pela decisão e quais caixas podem ser abertas. Peça ao depósito que confirme se ele fará apenas a contagem ou se registrará itens e condições antes de fechar cada caixa."
+      ],
+      [
+        "A troca de veículo muda o que deve ser fotografado?",
+        "Peça o registro antes e depois da troca se a transferência fizer parte do plano. Use as mesmas etiquetas para comparar as fotos e identificar em qual etapa surgiu uma diferença."
+      ]
+    ],
+    "options": [
+      {
+        "label": "Cotar entrega com conferência externa",
+        "destination": "Paquistão · entrega de caixas fechadas e fotografadas",
+        "notes": "Solicito entrega no endereço que vou indicar. Preciso de contagem e fotos das embalagens na descarga, mantendo as caixas fechadas. Detalhem transporte, descarga e registro."
+      },
+      {
+        "label": "Avaliar abertura de caixas no depósito indicado",
+        "destination": "Paquistão · transferência para conferência no depósito",
+        "notes": "Solicito avaliar a transferência para um depósito que vou indicar e a abertura das caixas autorizadas. Detalhem descarga, fotos, conferência, fechamento e eventual armazenagem."
+      }
+    ],
+    "photosTitle": "Exemplos de embalagem, transferência e registro de entrega",
+    "photoNote": "Fotos de referência mostram operações de outros embarques e ilustram os pontos que o responsável pode registrar.",
+    "photos": [
+      {
+        "file": "tj-pallet-restraint",
+        "width": 760,
+        "height": 927,
+        "alt": "Rodas envolvidas com filme e presas por cintas sobre um palete",
+        "caption": "Fotografe a condição da embalagem antes da coleta",
+        "detail": "Inclua os pontos de fixação e as marcas externas para ter uma referência quando a carga for descarregada."
+      },
+      {
+        "file": "ru-unloading-reference",
+        "width": 760,
+        "height": 553,
+        "alt": "Equipe transferindo volumes entre um contêiner e um caminhão baú",
+        "caption": "Registre os volumes na troca de veículo",
+        "detail": "Identifique quais caixas chegaram à área de transferência e quem assumiu a carga após a movimentação."
+      },
+      {
+        "file": "tm-staged-cargo",
+        "width": 760,
+        "height": 575,
+        "alt": "Engradados de madeira e outros volumes sob uma cobertura",
+        "caption": "Reserve uma área para os volumes que precisam de conferência",
+        "detail": "Mantenha os volumes autorizados para abertura separados e registre as condições antes de devolver a carga ao transporte."
+      }
+    ]
+  }
+}
