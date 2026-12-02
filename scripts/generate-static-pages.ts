@@ -1711,7 +1711,9 @@ function injectStaticRouteContent(
   if (relPath===ddpPath || freightReleasePaths.includes(relPath) || modernizedFreightServicePaths.some(path => path === relPath)) {
     const language = (lang === 'zh-cn' ? 'zh' : lang) as Language;
     const body = renderToStaticMarkup(createElement(FreightReleaseContent, {path: relPath, language}));
-    const css = fs.readFileSync(path.resolve('src/features/freight/freight.css'), 'utf8');
+    const sheets = ['freight.css'];
+    if (body.includes('freight-service-front')) sheets.push('gulf-stories.css', 'freight-service-front.css');
+    const css = sheets.map(file => fs.readFileSync(path.resolve('src/features/freight', file), 'utf8')).join('\n');
     const schema = JSON.stringify(freightServiceSchema(relPath, language, freightReleaseMetadata(relPath, language))).replace(/</g, '\\u003c');
     return htmlContent.replace(/<script id="schema-jsonld-static-page"[^>]*>[\s\S]*?<\/script>/g, '').replace('</head>', '<style>'+css+'</style><script id="schema-jsonld-static-page" type="application/ld+json">'+schema+'</script></head>').replace('<div id="root"></div>', '<div id="root" dir="'+(lang === 'ar' ? 'rtl' : 'ltr')+'">'+body+'</div>');
   }

@@ -8,6 +8,8 @@ import Footer from '../components/Footer';
 import FreightReleaseContent, { freightReleaseMetadata, freightReleasePaths } from '../features/freight/FreightReleaseContent';
 import { establishedFreightServiceLanguages, freightAlternates, freightLanguagePrefix } from '../features/freight/freightLanguages';
 import '../features/freight/freight.css';
+import '../features/freight/gulf-stories.css';
+import '../features/freight/freight-service-front.css';
 
 export default function FreightReleasePage() {
   const { language } = useLanguage();

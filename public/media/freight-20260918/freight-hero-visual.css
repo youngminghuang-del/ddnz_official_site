@@ -1,0 +1,211 @@
+.freight-visual-zh .freight-service-front .gulf-hero {
+  grid-template-columns: minmax(0,.87fr) minmax(0,1.13fr);
+  gap: clamp(1.65rem,4vw,3.5rem);
+  padding-block: 22px clamp(2.3rem,4.2vw,3.8rem);
+}
+.freight-visual-zh .freight-service-front .gulf-hero .freight-service-detail {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.freight-visual-zh .freight-hero-photograph {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 16px;
+  background: #152d43;
+}
+.freight-visual-zh .freight-hero-photograph img {
+  width: 100%;
+  height: clamp(345px,37vw,505px);
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: center 46%;
+  border-radius: 0;
+}
+.freight-visual-zh .freight-service-detail .freight-hero-photograph figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2.85rem clamp(1.1rem,2vw,1.7rem) 1.2rem;
+  color: #fff;
+  font-size: .83rem;
+  line-height: 1.55;
+  background: linear-gradient(transparent,#071828f0 66%);
+}
+.freight-visual-zh .freight-hero-photograph figcaption strong {
+  display: block;
+  font-size: 1rem;
+  margin-block-end: .22rem;
+}
+.freight-visual-zh #freight-destinations .freight-destination-links {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  border: 0;
+  gap: 12px;
+  margin-block: 1.75rem 1.65rem;
+}
+.freight-visual-zh #freight-destinations .freight-destination-links > a {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .85rem 1rem;
+  min-height: 82px;
+  font-size: clamp(1.1rem,2vw,1.45rem);
+  background: #fffcf9;
+  border: 1px solid #ced8e2;
+  border-radius: 9px;
+  color: #142e49;
+  text-decoration: none;
+}
+.freight-visual-zh .freight-market-action {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  border-radius: 7px;
+  padding: .6rem .75rem;
+  font-size: .8rem;
+  font-weight: 720;
+  white-space: nowrap;
+  background: #25435f;
+  color: #fff;
+}
+.freight-visual-zh #freight-destinations .freight-destination-links > a:hover .freight-market-action,
+.freight-visual-zh #freight-destinations .freight-destination-links > a:focus-visible .freight-market-action {
+  background: #8f3c27;
+}
+.freight-visual-zh #freight-destinations .freight-destination-links > a:focus-visible,
+.freight-visual-zh .ddp-map-filters button:focus-visible {
+  outline: 2px solid #9d422a;
+  outline-offset: 3px;
+}
+.freight-visual-zh .freight-market-action svg { flex: none; }
+
+.freight-visual-zh .ddp-coverage-panel.ddp-coverage-map-panel {
+  background: #fffdfb;
+  padding: clamp(.85rem,1.6vw,1.2rem);
+  border: 1px solid #cedce7;
+  border-radius: 16px;
+  box-shadow: inset 0 3px 0 #466783;
+}
+.freight-visual-zh .ddp-coverage-figure {
+  position: relative;
+  border: 1px solid #c8d9e6;
+  border-radius: 9px;
+  overflow: hidden;
+  margin: .85rem 0 0;
+  background: #dbeaf4;
+}
+.freight-visual-zh .ddp-coverage-figure svg { display:block; width:100%; height:auto; }
+.freight-visual-zh .ddp-coverage-figure figcaption {
+  color: #425b75;
+  text-align: end;
+  background: #edf5facf;
+  padding: .2rem .5rem;
+  font-size: .66rem;
+}
+.freight-visual-zh .ddp-map-land {
+  fill: #e7eade;
+  stroke: #a3b3ad;
+  stroke-width: .55;
+}
+.freight-visual-zh .ddp-map-land[data-origin] { fill: #b9ccbf; }
+.freight-visual-zh .ddp-map-marker {
+  --map-pin: #9e422c;
+}
+.freight-visual-zh .ddp-map-marker[data-state="muted"] { --map-pin: #58768d; }
+.freight-visual-zh .ddp-map-marker[data-state="active"] { --map-pin: #bd4b28; }
+.freight-visual-zh .ddp-map-marker path { stroke: var(--map-pin); stroke-width: 1.25; fill: none; }
+.freight-visual-zh .ddp-map-marker circle { stroke: #fff; stroke-width: 1.4; }
+.freight-visual-zh .ddp-map-ring { fill: var(--map-pin); opacity: .32; }
+.freight-visual-zh .ddp-map-dot { fill: var(--map-pin); }
+.freight-visual-zh .ddp-map-marker rect { fill: #fffdfb; stroke: #95abbc; }
+.freight-visual-zh .ddp-map-marker[data-state="active"] rect { fill: #8f3c27; stroke: #8f3c27; }
+.freight-visual-zh .ddp-map-marker text { font-size: 14px; fill: #142e49; font-weight: 720; }
+.freight-visual-zh .ddp-map-marker[data-state="active"] text { fill: #fff; }
+.freight-visual-zh .ddp-map-filters {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  align-items: start;
+  gap: .35rem;
+  margin-block: .7rem;
+}
+.freight-visual-zh .ddp-coverage-panel .ddp-map-filters ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin: 0;
+}
+.freight-visual-zh .ddp-coverage-panel .ddp-map-filters li {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+.freight-visual-zh .ddp-map-filters button {
+  display: inline-flex;
+  min-height: 44px;
+  padding-inline: .52rem;
+  align-items: center;
+  gap: .25rem;
+  border: 1px solid #cedae4;
+  border-radius: 6px;
+  color: #24415c;
+  background: #f6f8fa;
+  font-size: .77rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.freight-visual-zh .ddp-map-filters button[aria-pressed="true"] { color:#fff; background:#264562; border-color:#264562; }
+@media (max-width: 880px) {
+  .freight-visual-zh #freight-destinations .freight-destination-links { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 640px) {
+  .freight-visual-zh .freight-hero-photograph img { height: clamp(270px,84vw,390px); }
+  .freight-visual-zh #freight-destinations .freight-destination-links > a { min-height: 64px; padding: .65rem .7rem; }
+  .freight-visual-zh #freight-destinations .freight-destination-links { grid-template-columns: 1fr; }
+}
+
+.freight-visual-zh .sea-rfq-brief {
+  display: grid;
+  grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);
+  gap: clamp(1.8rem,5vw,4.1rem);
+  align-items: center;
+}
+.freight-visual-zh .sea-rfq-brief h2 {
+  margin: 0;
+  font-size: clamp(1.85rem,3.5vw,3rem);
+  line-height: 1.22;
+}
+.sea-rfq-copy > p { margin: .85rem 0 1.1rem; color: #4d5e73; }
+.sea-rfq-checklist {
+  margin: 0;
+  border-block-start: 1px solid #d1d8e2;
+}
+.sea-rfq-checklist > div { padding-block: .65rem; border-block-end: 1px solid #d1d8e2; }
+.sea-rfq-checklist dt { font-size: .95rem; font-weight: 760; }
+.sea-rfq-checklist dd { margin: .18rem 0 0; color: #4d5e73; font-size: .9rem; line-height: 1.55; }
+.sea-rfq-brief .freight-cta { display: inline-flex; align-items: center; gap: .55rem; }
+.sea-rfq-figure {
+  margin: 0;
+  border: 1px solid #24425d;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #132c43;
+}
+.sea-rfq-figure svg { display: block; width: 100%; height: auto; }
+.sea-rfq-dimensions { fill: #fff0dc; font-size: 15px; font-weight: 700; }
+.sea-rfq-figure figcaption {
+  display: grid;
+  gap: .4rem;
+  padding: 1rem 1.1rem;
+  border-top: 1px solid #41617a;
+  color: #e5edf4;
+  font-size: .87rem;
+  line-height: 1.6;
+}
+.sea-rfq-figure figcaption strong { color: #ffddb1; }
+@media (max-width: 700px) {
+  .freight-visual-zh .sea-rfq-brief { grid-template-columns: minmax(0,1fr); }
+}
+
+.freight-visual-zh .sea-rfq-figure figcaption span { color: #e5edf4; }
