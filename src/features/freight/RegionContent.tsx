@@ -1,5 +1,5 @@
 import SensitiveAirFreightScenarios from './SensitiveAirFreightScenarios';
-import { spanishRegionHandover } from './spanishRegionHandover';
+import { authoredRegionHandover } from './authoredRegionHandover';
 import { regionHandover, RegionHandoverPhotos, RegionHandoverPlanning } from './RegionHandover';
 import {CandidateRegionLinks} from './candidate-markets/CandidateRegionLinks';
 import CentralAsiaRouteOptions from './CentralAsiaRouteOptions';
@@ -76,7 +76,7 @@ export function regionDescription(region: RegionId, locale: Language) {
   return locale === 'en' || locale === 'zh' || locale === 'es' ? regions[region].intro[local] : copy[locale].intro;
 }
 export function regionPageMetadata(region: RegionId, locale: Language) {
-  const authored = spanishRegionHandover(region, locale);
+  const authored = authoredRegionHandover(region, locale);
   if (authored) return {title: authored.title+' | DDNZ Global', desc: authored.description, keywords: ''};
   if(region==='central-africa')return {title:centralAfricaCopy[locale].title+' | DDNZ Global',desc:centralAfricaCopy[locale].intro,keywords:''};
   if(region==='central-america'||region==='europe')return {title:marketRegions[region][locale].title+' | DDNZ Global',desc:marketRegions[region][locale].intro,keywords:''};
@@ -89,7 +89,7 @@ export function regionPageMetadata(region: RegionId, locale: Language) {
 export default function RegionContent({ region, locale }: { region: RegionId; locale: Language }) {
   const data = regions[region];
   const handover = regionHandover(region, locale);
-  const authored = spanishRegionHandover(region, locale);
+  const authored = authoredRegionHandover(region, locale);
   const c = copy[locale];
   const prefix = freightPrefix(locale);
   const countryPrefix = prefix;
