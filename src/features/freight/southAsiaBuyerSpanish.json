@@ -1,0 +1,150 @@
+{
+  "india": {
+    "title": "Flete de China a la India para reponer inventario",
+    "subtitle": "¿Se está quedando sin algunos productos? Compare cuánto cuesta adelantar una partida urgente y cuánto cuesta enviar el pedido completo cuando esté listo.",
+    "description": "Cotice flete de China a la India para reponer inventario. Compare un solo embarque con una partida urgente y confirme el costo de cada entrega.",
+    "chapters": [
+      "Prioridades del pedido y fechas de fábrica",
+      "Embalaje y entrega de cada partida",
+      "Recepción del inventario en la India",
+      "Cotizaciones y dudas de reposición"
+    ],
+    "focus": "Para un importador que abastece tiendas o vende al por mayor, la fecha importante es cuándo puede disponer del producto en su almacén. Empiece con la lista de referencias que necesita recibir primero y la fecha límite de recepción.",
+    "paragraphs": [
+      "Pida a cada proveedor chino una fecha de disponibilidad por referencia. Identifique en su lista cuáles tiene que reponer primero, cuántas unidades necesita y qué pedidos pueden esperar. Con esos datos podrá comparar un embarque conjunto con la salida anticipada de una partida.",
+      "Distinga en la lista los tipos de mercancía y lo que viene en cada caja. Si una referencia requiere condiciones especiales de embalaje o documentación, sepárela y consulte con el importador y el transportista si pueden aceptarla con la propuesta indicada.",
+      "Marque las cajas y los pallets de cada partida con el número de orden y el código del lote. Si el proveedor entrega a un consolidador, pida el recuento por escrito antes de autorizar cada salida. Envíe al almacén la misma lista para que pueda preparar la primera recepción sin esperar el resto.",
+      "Confirme con el importador quién recibe el aviso de llegada, qué datos necesitará para la liberación y a quién avisará cuando la carga esté lista para retirar. Si divide el pedido, acuerde con el almacén cuándo puede recibir cada partida y cómo dará entrada a sus referencias.",
+      "Para pedir dos precios comparables, facilite las direcciones de recogida en China, los pesos y medidas por partida, la fecha límite y la dirección final en la India. Pida el total hasta esa dirección y que se detallen los costos que se repiten al dividir el embarque."
+    ],
+    "faq": [
+      [
+        "¿Cómo sé si vale la pena adelantar parte del pedido?",
+        "Compare cuánto antes podría recibir las referencias prioritarias y cuánto sube el costo por enviarlas aparte. Use la fecha en que el almacén dispondrá del producto y pregunte cómo se obtuvo la estimación."
+      ],
+      [
+        "¿Puedo cambiar la lista urgente si un proveedor se retrasa?",
+        "Pida al operador que confirme hasta qué momento puede cambiar la asignación de cajas y qué costo o plazo se modificaría. Envíe las cantidades actualizadas al almacén antes de que salga la primera partida."
+      ],
+      [
+        "¿Cómo identifica el almacén lo que todavía falta?",
+        "Prepare listas separadas por partida con los códigos de las cajas y sus referencias. Use el mismo número de pedido para ambas listas y circule al equipo receptor la actualización después de cada salida."
+      ]
+    ],
+    "options": [
+      {
+        "label": "Cotizar el pedido completo en un embarque",
+        "destination": "India · reposición en un solo embarque",
+        "notes": "Solicito cotización para enviar el pedido completo cuando estén listas todas las referencias. Indiquen los costos de recogida, consolidación, espera en origen si aplica y entrega hasta el almacén."
+      },
+      {
+        "label": "Evaluar una partida urgente por separado",
+        "destination": "India · partida urgente y saldo por separado",
+        "notes": "Solicito comparar una partida urgente con el resto del pedido por separado. Indiquen el costo y la fecha estimada de recepción para cada partida, y qué cargos se duplican."
+      }
+    ],
+    "photosTitle": "Referencias para separar partidas y verificar la reposición",
+    "photoNote": "Fotos de otras operaciones que ilustran el embalaje, la carga y el recuento. El almacén puede aplicar estas comprobaciones al pedido que va a recibir.",
+    "photos": [
+      {
+        "file": "ar-consolidation",
+        "width": 760,
+        "height": 878,
+        "focus": "center 68%",
+        "alt": "Cajas de varios tamaños apiladas dentro de un contenedor",
+        "caption": "Distinga las cajas prioritarias desde la preparación",
+        "detail": "Use el código de cada partida en un lado visible y repítalo en la lista de empaque."
+      },
+      {
+        "file": "ph-container-loading",
+        "width": 760,
+        "height": 428,
+        "alt": "Mercancía embalada dentro de un contenedor y montacargas junto a la puerta",
+        "caption": "Valide qué bultos salen en el primer embarque",
+        "detail": "Compare el recuento de carga con la lista de las referencias que necesita reponer con urgencia."
+      },
+      {
+        "file": "ph-receiving-check",
+        "width": 760,
+        "height": 950,
+        "alt": "Persona revisando cajas junto a una báscula de piso",
+        "caption": "Registre la recepción de cada partida",
+        "detail": "Coteje caja por caja con la lista que corresponde a esa entrega y deje marcado lo que se recibirá más tarde."
+      }
+    ]
+  },
+  "pakistan": {
+    "title": "Flete de China a Pakistán con entrega en almacén",
+    "subtitle": "¿Su almacén recibe con cita o tiene restricciones de entrada? Compare el retiro con el camión de su importador y la entrega con un vehículo adecuado al muelle.",
+    "description": "Cotice flete de China a Pakistán. Compare retiro por el importador y entrega programada, con tipo de vehículo, descarga y espera detallados.",
+    "chapters": [
+      "Condiciones de acceso y horario de almacén",
+      "Medidas de la carga y equipo de descarga",
+      "Liberación y programación del vehículo",
+      "Opciones y preguntas para su cotización"
+    ],
+    "focus": "Si el acceso al muelle limita los vehículos o solo se descarga en un turno concreto, confirme estas condiciones con el receptor antes de contratar el traslado desde el punto de retiro.",
+    "paragraphs": [
+      "Solicite al encargado del almacén la dirección de acceso de mercancías, el horario disponible, el espacio de maniobra y los límites del vehículo. Pase esa información al importador si organizará el retiro o al operador que cotizará el transporte hasta el muelle.",
+      "Indique qué productos vienen en cajas, pallets o cajones y qué bultos requieren manipulación especial. Marque cuáles se pueden apilar y comunique sus dimensiones exteriores. Así el operador podrá verificar si el vehículo y el equipo de recepción admiten la carga.",
+      "Separe en el embalaje las referencias que tengan un orden de descarga. Si un camión con contenedor queda fuera de las condiciones de acceso, pida evaluar dónde se transferiría la mercancía a otro vehículo y qué equipos se necesitarían. Registre el recuento y el estado de los bultos al cambiar de transportista.",
+      "Pida al importador que confirme el lugar de retiro, la documentación que debe revisar y quién dará el aviso de disponibilidad. Reserve el vehículo y coordine el turno del almacén cuando tenga esos datos. Transmita al conductor el acceso exacto, el contacto del receptor y el número de cita.",
+      "En la solicitud de precio, adjunte el horario del muelle, el peso del bulto más pesado y el vehículo autorizado a ingresar. Pregunte si cada propuesta incluye el tramo local, la transferencia de carga, la espera y la descarga, y cómo se ajusta el precio si cambia la cita."
+    ],
+    "faq": [
+      [
+        "¿Qué debo enviar si mi importador organiza el retiro?",
+        "Comparta el lugar de entrega de la carga, el aviso de disponibilidad, los datos de contacto y las dimensiones de los bultos. El importador puede confirmar con su transportista qué vehículo asignará y si podrá llegar al muelle."
+      ],
+      [
+        "¿Qué pasa si el vehículo no puede entrar al almacén?",
+        "Pida un presupuesto para el cambio a un vehículo que cumpla las restricciones. Confirme dónde se haría la transferencia, quién cuenta los bultos y quién organiza la descarga en destino."
+      ],
+      [
+        "¿Qué fecha sirve para reservar el turno de descarga?",
+        "Use la confirmación de que la carga puede retirarse, el tiempo previsto del viaje local y la disponibilidad del muelle. Acuerde con el receptor qué ocurre si el vehículo tiene que llegar en otro horario."
+      ]
+    ],
+    "options": [
+      {
+        "label": "Cotizar retiro organizado por mi importador",
+        "destination": "Pakistán · retiro por el importador",
+        "notes": "Solicito precio hasta el punto donde mi importador retirará la carga. Indiquen el lugar de retiro, el aviso de disponibilidad y qué debe confirmar mi transportista."
+      },
+      {
+        "label": "Cotizar entrega con cita en el almacén",
+        "destination": "Pakistán · entrega programada en almacén",
+        "notes": "Solicito precio hasta el muelle del almacén. Compartiré dirección, cita y restricciones de acceso. Desglosen vehículo, traslado, transferencia si se necesita, espera y descarga."
+      }
+    ],
+    "photosTitle": "Referencias para preparar el vehículo y la descarga",
+    "photoNote": "Fotos de otras operaciones que ilustran la transferencia entre vehículos y los medios de descarga que conviene confirmar con el receptor.",
+    "photos": [
+      {
+        "file": "ru-unloading-reference",
+        "width": 760,
+        "height": 553,
+        "alt": "Operarios trasladando bultos entre un contenedor y un camión cerrado",
+        "caption": "Defina dónde se haría un cambio de vehículo",
+        "detail": "Si el vehículo principal no entra al almacén, confirme el lugar de transferencia y el equipo que recibirá los bultos."
+      },
+      {
+        "file": "tj-forklift-transfer",
+        "width": 760,
+        "height": 935,
+        "focus": "center 58%",
+        "alt": "Montacargas que introduce en un vehículo un pallet sujeto con película",
+        "caption": "Verifique la capacidad de descarga",
+        "detail": "Comparta el peso y las dimensiones de la unidad más pesada con el personal del muelle."
+      },
+      {
+        "file": "uk-receiving-liftgate",
+        "width": 760,
+        "height": 456,
+        "alt": "Operario con transpaleta y carga sobre la plataforma elevadora trasera de un camión",
+        "caption": "Confirme el acceso para el equipo elegido",
+        "detail": "Cuando se contemple una plataforma elevadora, verifique su capacidad y el espacio disponible para operar a la llegada."
+      }
+    ]
+  }
+}

@@ -1,3 +1,4 @@
+import { southConeChineseBuyer } from '../src/features/freight/southConeChineseBuyer';
 import { kitchenHeroItems } from '../src/features/commercial-kitchen/data/catalogueNavigation.mjs';
 import {partsMetadata} from '../src/features/electric-mobility/parts-i18n';
 import {customerFreightEndpoint,customerFreightPeriodActive,validateCustomerFreight} from '../src/features/freight/rates/public-feed.mjs';
@@ -808,6 +809,8 @@ const candidateStaticLanguages = candidateLocales.map(locale => locale==='zh'?'z
 for(const country of candidateSlugs){seoDataMatrix[`shipping-from-china-to-${country}`]=Object.fromEntries(candidateLocales.map(locale=>{const p=candidateInfo(country,locale);return [locale==='zh'?'zh-cn':locale,{title:p.title,desc:p.description,keywords:''}];}));}
 
 function buildCountrySeo(countrySlug: string, lang: string): SEOItem {
+  const buyer=southConeChineseBuyer(countrySlug,lang==='zh-cn'?'zh':lang);
+  if (buyer) return {title:buyer.title+' | DDNZ Global',desc:buyer.description,keywords:''};
  if (['ghana','india','bangladesh','pakistan'].includes(countrySlug)) {const m=usedGoodsMetadata(countrySlug as UsedGoodsCountry,(lang==='zh-cn'?'zh':lang) as Parameters<typeof usedGoodsMetadata>[1]);return {title:m.title,desc:m.description,keywords:''};}
   if (countrySlug === 'nigeria' || countrySlug === 'peru') return marketMetadata(countrySlug,(lang==='zh-cn'?'zh':lang) as Parameters<typeof marketMetadata>[1]);
   if ((countrySlug === 'qatar' || countrySlug === 'oman')) return { title: gulfStories[countrySlug][lang === 'zh-cn' ? 'zh' : lang].title, desc: gulfStories[countrySlug][lang === 'zh-cn' ? 'zh' : lang].desc, keywords: '' };

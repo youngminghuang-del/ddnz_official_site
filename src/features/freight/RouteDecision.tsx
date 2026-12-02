@@ -1,4 +1,4 @@
-import RouteDecisionPhotos from './RouteDecisionPhotos';
+import RouteDecisionPhotos, { type RoutePhotoCaptions } from './RouteDecisionPhotos';
 import { quoteLinkProps } from '../../lib/quoteLinkPolicy.mjs';
 
 type DecisionOption = {
@@ -408,14 +408,14 @@ export function routeDecision(country: string, locale: string) {
   return decisions[country]?.[locale];
 }
 
-export default function RouteDecision({decision, country, locale}: {decision: Decision; country: string; locale: string}) {
+export default function RouteDecision({decision, country, locale, photoCaptions}: {decision: Decision; country: string; locale: string; photoCaptions?: RoutePhotoCaptions}) {
   const text = labels[locale as keyof typeof labels] ?? labels.en;
   const prefix = locale === 'en' ? '' : locale === 'zh' ? '/zh-cn' : `/${locale}`;
   return <section className="route-depth latin-arrival" id="freight-transit-reference" aria-labelledby="freight-decision-heading" dir={locale === 'ar' ? 'rtl' : undefined} data-route-decision>
     <div className="route-depth-inner">
       <h2 id="freight-decision-heading">{decision.title}</h2>
       <p className="route-depth-intro">{decision.intro}</p>
-      <RouteDecisionPhotos country={country} locale={locale} />
+      <RouteDecisionPhotos country={country} locale={locale} captions={photoCaptions} />
       <table className="latin-transit-table freight-decision-table">
         <thead><tr><th scope="col">{text.option}</th><th scope="col">{text.handoff}</th><th scope="col">{text.charges}</th><th scope="col">{text.quote}</th></tr></thead>
         <tbody>{decision.options.map(option => {

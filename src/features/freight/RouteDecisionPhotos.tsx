@@ -4,16 +4,18 @@ import labels from './routePhotoCopy.json';
 import stories from './regionalPhotoStories.json';
 import photoCopy from './regionalPhotoCopy.json';
 
+export type RoutePhotoCaptions = Record<string, { alt: string; caption: string; detail: string }>;
+
 export default function RouteDecisionPhotos({
-  country, locale, standalone = false,
-}: { country: string; locale: string; standalone?: boolean }) {
+  country, locale, standalone = false, captions,
+}: { country: string; locale: string; standalone?: boolean; captions?: RoutePhotoCaptions }) {
   const gallery = stories[country as keyof typeof stories];
   if (!gallery || !Object.hasOwn(photoCopy, locale)) return null;
 
   const language = locale as Language;
   const { credit, adjustment } = labels[language];
   const photos = <FreightPhotoStory entries={gallery.entries} copy={{
-    credit, adjustment, photos: photoCopy[language],
+    credit, adjustment, photos: { ...photoCopy[language], ...captions },
   }}/>;
 
   return standalone
