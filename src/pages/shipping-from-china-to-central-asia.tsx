@@ -312,7 +312,7 @@ export default function ShippingCentralAsia() {
   const planningNote = countryPlanningNote(selectedCountry, activeLang);
   const hero = centralAsiaCountryHero(selectedCountry, language);
   const pageIntro = resolveEurasiaIntro(selectedCountry, language)!;
-  const countryCopy = language === 'en' ? getCountryFreightCopy(selectedCountry, language) : undefined;
+  const countryCopy = language === 'en' || language === 'es' || language === 'fr' || language === 'ru' ? getCountryFreightCopy(selectedCountry, language) : undefined;
   // Verified origin records are decoration here; the case sections explain their scope.
   const originPhoto = selectedCountry === 'kazakhstan'
     ? EURASIA_CASE_LOADING.src

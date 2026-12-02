@@ -25,6 +25,7 @@ import copy from './copy.json';
 import markets from './markets.json';
 import {destinationForm} from '../destinationGrammar';
 import {chineseWestAfricaHandover, type HandoverCopy} from './chineseWestAfricaHandover';
+import {chineseMarketHandover} from './chineseMarketHandover';
 import {englishWestAfricaHandover} from './englishWestAfricaHandover';
 import {spanishWestAfricaHandover} from './spanishWestAfricaHandover';
 import {frenchWestAfricaHandover} from './frenchWestAfricaHandover';
@@ -43,7 +44,7 @@ const marketHandover: Partial<Record<NewMarketLocale, {
   photoIntro: string;
 }>> = {
   en: {copy: {...englishWestAfricaHandover, ...englishColombiaPanamaHandover, ...englishBeninSenegalHandover, ...englishGermanySpainHandover}, photoIntro: 'Reference photos from other shipments illustrate preparation and handoff.'},
-  zh: {copy: {...chineseWestAfricaHandover, ...chineseBeninSenegalHandover, ...chineseGermanySpainHandover, ...chineseCameroonCostaRicaHandover}, photoIntro: '以下是其他货运作业的参考照片，用于说明交接环节。'},
+  zh: {copy: {...chineseWestAfricaHandover, ...chineseBeninSenegalHandover, ...chineseGermanySpainHandover, ...chineseCameroonCostaRicaHandover, ...chineseMarketHandover}, photoIntro: '以下是其他货运作业的参考照片，用于说明交接环节。'},
   es: {copy: {...spanishWestAfricaHandover, ...spanishColombiaPanamaHandover, ...spanishBeninSenegalHandover, ...spanishGermanySpainHandover}, photoIntro: 'Fotos de referencia de otras operaciones para ilustrar la preparación y la entrega de la carga.'},
   fr: {copy: {...frenchWestAfricaHandover, ...frenchColombiaPanamaHandover, ...frenchBeninSenegalHandover, ...frenchGermanySpainHandover}, photoIntro: 'Ces photos d’autres opérations illustrent la préparation et la remise du fret.'},
   pt: {copy: {...portugueseWestAfricaHandover, ...portuguesePanamaSpainHandover, ...portugueseBeninColombiaHandover, ...portugueseCameroonSenegalHandover}, photoIntro: 'Fotos de referência de outras operações para ilustrar a preparação e a entrega da carga.'},

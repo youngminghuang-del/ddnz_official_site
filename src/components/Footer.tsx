@@ -9,7 +9,7 @@ import {supplyPositioning,roleExtras} from '../features/product-positioning/Prod
 import {splitNavigationPath} from '../lib/productLanguageRouting';
 import CrawlableLanguageLinks from './CrawlableLanguageLinks';
 import { useId, useState } from 'react';
-import { ArrowRight, Clock3, Instagram, Linkedin, Mail, MapPin, MessageCircle, Music2, Phone, Share2 } from 'lucide-react';
+import { ArrowRight, ChevronDown, Clock3, QrCode, Instagram, Linkedin, Mail, MapPin, MessageCircle, Music2, Phone, Share2 } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import LegalModal, { LegalType } from './LegalModal';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -19,6 +19,7 @@ import { canonicalSitePath } from '../lib/notionArticleRouting';
 import { navigationPath } from '../lib/productLanguageRouting';
 import { PUBLIC_SOCIAL_CHANNELS, SOCIAL_CHANNELS } from '../config/socialChannels';
 import ContactQrCodes from './contact-qr/ContactQrCodes';
+import { contactQrCopy } from './contact-qr/locales';
 import { mobileCategoryNavigation } from '../config/mobileCategoryNavigation';
 import { outdoorCategoryNavigation, outdoorOverviewNavigation } from '../config/outdoorCategoryNavigation';
 import { screenProtectorNavigation } from '../config/screenProtectorNavigation';
@@ -71,6 +72,11 @@ export default function Footer({ quotePath, footerId, pageKey = 'site', descript
     { label: serviceCopy.supplier, to: localizedPath(siteNavigation.sourcingServices[1]) },
     { label: serviceCopy.process, to: localizedPath(siteNavigation.process) },
   ];
+  const navigationGroups = [
+    { key: 'products', title: copy.categories, links: productLinks },
+    { key: 'services', title: serviceCopy.heading, links: serviceLinks },
+    { key: 'markets', title: copy.markets, links: marketLinks },
+  ];
   const contextualLinks = language === 'en' ? pageLinks.filter(link => link.href !== '/screen-protectors') : [];
   return (
     <footer lang={language === 'zh' ? 'zh-CN' : language} id={footerId} className="showcase-contact-footer ddnz-footer" dir={language === 'ar' ? 'rtl' : 'ltr'} data-site-footer="unified">
@@ -100,18 +106,27 @@ export default function Footer({ quotePath, footerId, pageKey = 'site', descript
                 <a key={channel.platform} href={channel.publicUrl} target="_blank" rel="noopener noreferrer" aria-label={channel.label + ': ' + channel.handle} data-analytics-tracked="true" onClick={() => handleContactClick(channel.platform)}><Icon size={17} aria-hidden="true"/>{channel.label}</a>
               ); })}
             </nav>
+            <details className="ddnz-footer__qr">
+              <summary><QrCode size={17} aria-hidden="true" />{contactQrCopy[language].heading}<ChevronDown size={16} aria-hidden="true" /></summary>
+              <ContactQrCodes tone="light" location={'footer_' + pageKey} />
+            </details>
           </section>
-          <div className="ddnz-footer__qr"><ContactQrCodes tone="light" location={'footer_' + pageKey} /></div>
         </div>
         <div className="ddnz-footer__navigation">
-          <nav aria-labelledby={id + '-products'}><h3 id={id + '-products'}>{copy.categories}</h3><ul>{productLinks.map(item => <li key={item.to}><Link to={canonicalSitePath(item.to)}>{item.label}</Link></li>)}</ul></nav>
-          <nav aria-labelledby={id + '-services'}><h3 id={id + '-services'}>{serviceCopy.heading}</h3><ul>{serviceLinks.map(item => <li key={item.to}><Link to={item.to}>{item.label}</Link></li>)}</ul></nav>
-          <nav aria-labelledby={id + '-markets'}><h3 id={id + '-markets'}>{copy.markets}</h3><ul>{marketLinks.map(item => <li key={item.to}><Link to={item.to}>{item.label}</Link></li>)}</ul></nav>
-          <section className="ddnz-footer__operations">
-            <h3>{copy.freight}</h3><p>{language === 'zh' ? COMPANY.freightZh : COMPANY.freightEn}</p><p>{copy.hbLabel}</p>
+          {navigationGroups.map(group => (
+            <details className="ddnz-footer__group" key={group.key}>
+              <summary id={id + '-' + group.key}>{group.title}<ChevronDown size={17} aria-hidden="true" /></summary>
+              <nav aria-labelledby={id + '-' + group.key}>
+                <ul>{group.links.map(link => <li key={link.to}><Link to={canonicalSitePath(link.to)}>{link.label}</Link></li>)}</ul>
+              </nav>
+            </details>
+          ))}
+          <details className="ddnz-footer__group ddnz-footer__operations">
+            <summary>{copy.freight}<ChevronDown size={17} aria-hidden="true" /></summary>
+            <p>{language === 'zh' ? COMPANY.freightZh : COMPANY.freightEn}</p><p>{copy.hbLabel}</p>
             <address><MapPin size={15} aria-hidden="true"/><span>{t('footer.hq')} · {t('footer.hk')}</span></address>
             <p><Clock3 size={15} aria-hidden="true"/>{copy.hours}</p>
-          </section>
+          </details>
         </div>
         {contextualLinks.length > 0 && <nav aria-label={copy.onPage} className="ddnz-footer__page-links">{contextualLinks.map(link => <a href={link.href.startsWith('/') ? canonicalSitePath(link.href) : link.href} key={link.href}>{link.label}</a>)}</nav>}
         <div className="ddnz-footer__bottom">
