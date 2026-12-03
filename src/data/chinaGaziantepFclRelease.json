@@ -48,8 +48,10 @@
     "primaryCTA": "Freight Quote",
     "topicKey": "Freight Export｜Not Applicable｜Ocean FCL｜Türkiye Gaziantep｜Comparison｜Compare Mersin and İskenderun to one named warehouse including actual booking, discharge and empty return",
     "lastVerified": "2026-12-03",
-    "evidenceCount": 3,
+    "evidenceCount": 4,
     "topicCount": 1,
-    "auditCount": 1
-  }
+    "auditCount": 2,
+    "qualityScore": 90
+  },
+  "editorialSummary": "Çin’den Gaziantep’e 40 HQ taşımada Mersin ve İskenderun’u karşılaştırın. Sefer, aktarma, depoya teslim ve boş konteyner iadesini kontrol edin."
 }
