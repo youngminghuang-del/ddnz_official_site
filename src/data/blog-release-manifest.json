@@ -489,6 +489,25 @@
       ],
       "faq_count": 3,
       "item_list_count": 5
+    },
+    {
+      "slug": "china-gaziantep-fcl-mersin-iskenderun",
+      "canonical": "https://www.ddnzglobal.com/tr/blog/china-gaziantep-fcl-mersin-iskenderun/",
+      "language": "tr",
+      "notion_page_id": "42beac33-2618-81b9-b874-e4144741d794",
+      "release_file": "src/data/chinaGaziantepFclRelease.json",
+      "schema_file": "src/data/china-gaziantep-fcl-mersin-iskenderun-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/china-gaziantep-fcl-mersin-iskenderun/mersin-port-berna.jpg",
+      "images": [
+        "/images/posts/china-gaziantep-fcl-mersin-iskenderun/mersin-port-berna.jpg",
+        "/images/posts/china-gaziantep-fcl-mersin-iskenderun/gaziantep-rotalari.png",
+        "/images/posts/china-gaziantep-fcl-mersin-iskenderun/container-trailer-aan-amrin.jpg"
+      ],
+      "faq_count": 3,
+      "item_list_count": 2
     }
   ]
 }

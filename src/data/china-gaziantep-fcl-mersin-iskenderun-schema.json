@@ -1,0 +1,195 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-gaziantep-fcl-mersin-iskenderun/#webpage",
+      "name": "Çin’den Gaziantep’e konteyner taşımacılığı: Mersin mi, İskenderun mu?",
+      "inLanguage": "tr",
+      "description": "Çin’den Gaziantep’e 40 HQ konteyner için Mersin ve İskenderun’u karşılaştırın. Seferi, aktarmayı, depoya taşımayı ve boş konteyner iadesini aynı teklifte görün.",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/tr/blog/china-gaziantep-fcl-mersin-iskenderun/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/tr/blog/china-gaziantep-fcl-mersin-iskenderun/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/tr/blog/china-gaziantep-fcl-mersin-iskenderun/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/tr/blog/china-gaziantep-fcl-mersin-iskenderun/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Huang Matthew"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-gaziantep-fcl-mersin-iskenderun/#article",
+      "headline": "Çin’den Gaziantep’e konteyner taşımacılığı: Mersin mi, İskenderun mu?",
+      "inLanguage": "tr",
+      "description": "Çin’den Gaziantep’e 40 HQ konteyner için Mersin ve İskenderun’u karşılaştırın. Seferi, aktarmayı, depoya taşımayı ve boş konteyner iadesini aynı teklifte görün.",
+      "creativeWorkStatus": "Published",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/tr/blog/china-gaziantep-fcl-mersin-iskenderun/#webpage"
+      },
+      "citation": [
+        "https://www.cma-cgm.com/local/turkey-agencies/news/1123/bex-via-suez-strengthening-our-asia-turkiye-connectivity",
+        "https://www.limakports.com.tr/tr/hizmetler/demiryolu-baglantili-terminal-hizmetleri",
+        "https://www.maersk.com/local-information/europe/turkey/import"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/tr/blog/china-gaziantep-fcl-mersin-iskenderun/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/tr/blog/china-gaziantep-fcl-mersin-iskenderun/#image-route"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/tr/blog/china-gaziantep-fcl-mersin-iskenderun/#image-trailer"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/tr/blog/china-gaziantep-fcl-mersin-iskenderun/",
+      "datePublished": "2026-12-03T13:33:48+08:00",
+      "dateModified": "2026-12-03T13:33:48+08:00",
+      "author": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-gaziantep-fcl-mersin-iskenderun/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-gaziantep-fcl-mersin-iskenderun/mersin-port-berna.jpg",
+      "width": 1920,
+      "height": 1280,
+      "description": "Mersin Limanı’ndaki yük vinçleri ve gün doğumunun suya yansıması",
+      "caption": "Mersin Limanı, 2025",
+      "creditText": "Berna / Pexels",
+      "creator": {
+        "@type": "Person",
+        "name": "Berna"
+      },
+      "license": "https://www.pexels.com/license/",
+      "acquireLicensePage": "https://www.pexels.com/photo/sunlit-port-cranes-in-mersin-turkiye-33902138/",
+      "url": "https://www.ddnzglobal.com/images/posts/china-gaziantep-fcl-mersin-iskenderun/mersin-port-berna.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-gaziantep-fcl-mersin-iskenderun/#image-route",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-gaziantep-fcl-mersin-iskenderun/gaziantep-rotalari.png",
+      "width": 1920,
+      "height": 1440,
+      "description": "Çin çıkışlı bir konteynerin Mersin veya İskenderun üzerinden Gaziantep’te aynı depoya teslimini gösteren şema",
+      "caption": "İki liman, aynı Gaziantep deposu. Ölçekli değildir.",
+      "creditText": "DDNZ Global",
+      "creator": {
+        "@type": "Organization",
+        "name": "DDNZ Global Trade Co., Ltd."
+      },
+      "copyrightNotice": "© DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/images/posts/china-gaziantep-fcl-mersin-iskenderun/gaziantep-rotalari.png"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-gaziantep-fcl-mersin-iskenderun/#image-trailer",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-gaziantep-fcl-mersin-iskenderun/container-trailer-aan-amrin.jpg",
+      "width": 1440,
+      "height": 960,
+      "description": "Cakarta’da çekici dorsesindeki konteynerin yanında çalışan liman işçileri",
+      "caption": "Konteyner ve dorse operasyonu, Cakarta, Endonezya. Temsili fotoğraf.",
+      "creditText": "Aan Amrin / Pexels",
+      "creator": {
+        "@type": "Person",
+        "name": "Aan Amrin"
+      },
+      "license": "https://www.pexels.com/license/",
+      "acquireLicensePage": "https://www.pexels.com/photo/container-on-truck-trailer-15229827/",
+      "url": "https://www.ddnzglobal.com/images/posts/china-gaziantep-fcl-mersin-iskenderun/container-trailer-aan-amrin.jpg"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-gaziantep-fcl-mersin-iskenderun/#faq",
+      "inLanguage": "tr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Gaziantep için önce hangi limandan fiyat isteyeyim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yükünüzün hazır olduğu haftada Mersin’e doğrudan sefer varsa Mersin’i başlangıç teklifi olarak alın. İskenderun için de aynı adrese deniz bağlantısı, araç ve boş kutu iadesi dahil fiyat isteyin. Toplam tutarı ve depoya teslim gününü karşılaştırın."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mersin için açıklanan 41 gün depoya teslim süresi mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "41 gün, CMA CGM’nin Ningbo–Mersin için yayımladığı limandan limana transit örneğidir. Depo planına konteynerin terminalden alınması, gümrük işlemleri, Gaziantep’e araç ve boşaltma randevusu da girer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "İskenderun’dan Gaziantep’e demiryolunu her konteyner için kullanabilir miyim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Önce yükünüze uygun bir servis ve hareket günü olup olmadığını sorun. Teklif demiryolu içeriyorsa istasyondan depoya son taşımanın kimin kapsamında olduğunu ve boş kutunun nereye bırakılacağını teyit edin."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-gaziantep-fcl-mersin-iskenderun/#decision-table",
+      "name": "Mersin ve İskenderun için aynı teslimatı fiyatlatın",
+      "numberOfItems": 2,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Mersin",
+          "description": "Kalkış limanınızdan doğrudan uğrak var mı? Gemi, sefer numarası ve tahmini varış nedir? · Tahliye terminali, depoya araç ve taşıyıcının belirlediği boş iade sahası.",
+          "url": "https://www.ddnzglobal.com/tr/blog/china-gaziantep-fcl-mersin-iskenderun/#decision-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "İskenderun",
+          "description": "Aktarma varsa hangi limanda yapılacak? İkinci gemi ve tahmini varışı belli mi? · LimakPort’tan depoya araç dahil mi? Demiryolu teklif ediliyorsa istasyondan depoya son taşıma kimin fiyatında?",
+          "url": "https://www.ddnzglobal.com/tr/blog/china-gaziantep-fcl-mersin-iskenderun/#decision-2"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-gaziantep-fcl-mersin-iskenderun/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ddnzglobal.com/tr/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Çin’den Gaziantep’e konteyner taşımacılığı: Mersin mi, İskenderun mu?",
+          "item": "https://www.ddnzglobal.com/tr/blog/china-gaziantep-fcl-mersin-iskenderun/"
+        }
+      ]
+    }
+  ]
+}
