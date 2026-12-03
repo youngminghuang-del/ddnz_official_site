@@ -144,6 +144,12 @@
       "run_id": 46799050349,
       "commit": "18f47450a4fccd43588b0ff6023675d726fc17ae",
       "source": "Successful Deploy to GitHub Pages step"
+    },
+    "china-gaziantep-fcl-mersin-iskenderun": {
+      "published_at": "2026-12-03T05:48:34Z",
+      "run_id": 47044692848,
+      "commit": "2b16d3630396e62ccecc3c10a437c2bbaf500634",
+      "source": "Successful Deploy to GitHub Pages step"
     }
   }
 }
