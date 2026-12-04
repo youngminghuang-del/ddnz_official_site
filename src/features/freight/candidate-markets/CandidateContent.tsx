@@ -1,5 +1,7 @@
 import EgyptFreightContent from './EgyptFreightContent';
 import GuatemalaFreightContent from './GuatemalaFreightContent';
+import CoastalMarketContent from './CoastalMarketContent';
+import { isCoastalMarket } from './coastalMarketCopy';
 import SyriaFreightContent from './SyriaFreightContent';
 import UgandaFreightContent from './UgandaFreightContent';
 import NewZealandFreightContent from './NewZealandFreightContent';
@@ -35,6 +37,7 @@ import {candidateData,candidateQuoteDestination,candidateCopy,candidateInfo,cand
 export default function CandidateContent({country,locale,initialRates=[]}:{country:CandidateCountry;locale:CandidateLocale;initialRates?:readonly MarketRateRow[]}) {
  if (country === 'egypt') return <EgyptFreightContent locale={locale === 'ar' ? 'ar' : 'en'}/>;
  if (country === 'guatemala') return <GuatemalaFreightContent/>;
+ if (isCoastalMarket(country)) return <CoastalMarketContent country={country} locale={locale === 'zh' ? 'zh' : 'en'}/>;
  if (country === 'syria') return <SyriaFreightContent locale={locale === 'zh' ? 'zh' : 'en'}/>;
  if (country === 'uganda') return <UgandaFreightContent locale={locale === 'zh' ? 'zh' : 'en'}/>;
  if (country === 'new-zealand') return <NewZealandFreightContent locale={locale === 'zh' ? 'zh' : 'en'}/>;

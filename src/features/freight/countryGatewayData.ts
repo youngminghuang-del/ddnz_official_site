@@ -77,6 +77,14 @@ export const countryGateways: Record<string, GatewayMap> = {
   ['Tauranga','陶朗加',176.179,-37.646],
   ['Lyttelton','利特尔顿',172.718,-43.608],
  ]},
+ 'sri-lanka': {id:'144', bounds:[79.2,5.7,82.1,9.9], ports:[
+  ['Colombo port','科伦坡港',79.845,6.951],
+  ['Kandy (inland delivery)','康提（内陆交付）',80.633,7.291],
+ ]},
+ greece: {id:'300', bounds:[19.4,34.6,28.7,42], ports:[
+  ['Piraeus container port','比雷埃夫斯集装箱港',23.588,37.952],
+  ['Thessaloniki container port','塞萨洛尼基集装箱港',22.905,40.642],
+ ]},
  syria: {id:'760', bounds:[34.9,32.45,40.3,36.95], ports:[
   ['Latakia port','拉塔基亚港',35.77,35.52],
   ['Tartus port','塔尔图斯港',35.874,34.913],
@@ -296,10 +304,10 @@ export function countryGatewayLabels(country: string, locale: Language) {
  const ugandaMapText = locale === 'zh'
   ? ['口岸、交付城市与机场', '点位供地理参考。实际过境口岸、交接货站和收货地址按票确认。']
   : ['Border, delivery city and airport', 'Locations are for planning. Confirm the crossing, handover depot and delivery address for the shipment.'];
- const syriaMapText = locale === 'zh'
+ const portAndInlandText = locale === 'zh'
   ? ['港口与内陆交付点', '点位供地理参考。实际卸货港和交付地址按票核对。']
   : ['Ports and inland delivery', 'Locations are approximate. Confirm the actual discharge port and delivery address for each shipment.'];
- const [title, note] = country === 'syria' ? syriaMapText
+ const [title, note] = country === 'syria' || country === 'sri-lanka' ? portAndInlandText
   : country === 'guatemala' && locale === 'es'
   ? ['Puerto y ciudad de entrega', 'Ubicaciones de referencia. Confirme la terminal y la dirección de entrega al cotizar.']
   : country === 'uganda' ? ugandaMapText : (country === 'united-states' ? usMapText : mapText)[locale];
