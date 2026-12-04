@@ -1,3 +1,5 @@
+import LocalizedCountryFreightContent from './LocalizedCountryFreightContent';
+import { localizedCountryMarket } from './country-locales';
 import EgyptFreightContent from './EgyptFreightContent';
 import GuatemalaFreightContent from './GuatemalaFreightContent';
 import CoastalMarketContent from './CoastalMarketContent';
@@ -35,6 +37,8 @@ import {quoteLinkProps} from '../../../lib/quoteLinkPolicy.mjs';
 import {candidateData,candidateQuoteDestination,candidateCopy,candidateInfo,candidateTrail,candidatePrefix,europeCandidateSlugs,pacificCandidateSlugs,eastAfricaSlugs,isEastAfrica,isSeaCandidate,candidateSeaLabel,candidatePath,type CandidateCountry,type CandidateLocale} from './model';
 
 export default function CandidateContent({country,locale,initialRates=[]}:{country:CandidateCountry;locale:CandidateLocale;initialRates?:readonly MarketRateRow[]}) {
+ const localized = localizedCountryMarket(country, locale);
+ if (localized) return <LocalizedCountryFreightContent country={country} locale={locale} market={localized}/>;
  if (country === 'egypt') return <EgyptFreightContent locale={locale === 'ar' ? 'ar' : 'en'}/>;
  if (country === 'guatemala') return <GuatemalaFreightContent/>;
  if (isCoastalMarket(country)) return <CoastalMarketContent country={country} locale={locale === 'zh' ? 'zh' : 'en'}/>;

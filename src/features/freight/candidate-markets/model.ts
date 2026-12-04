@@ -1,3 +1,4 @@
+import { localizedCountryMarket, localizedRegionName } from './country-locales';
 import { COMPANY } from '../../../config/companyIdentity';
 import { coastalMarketCopy, coastalMarketSlugs, isCoastalMarket } from './coastalMarketCopy';
 import { syriaCopy } from './syriaCopy';
@@ -179,6 +180,8 @@ const eastAfricaSearch = {
 const origin = 'https://www.ddnzglobal.com';
 
 export function candidateInfo(slug: CandidateCountry, locale: CandidateLocale) {
+ const localized = localizedCountryMarket(slug, locale);
+ if (localized) return {slug, locale, prefix:candidatePrefix(locale), name:localized.name, url:origin+candidatePath(slug, locale), title:localized.copy.title+' | DDNZ', description:localized.copy.intro, language:candidateLanguage(locale)};
  if (slug === 'egypt') {
   const c = egyptCopy[locale === 'ar' ? 'ar' : 'en'];
   return {slug, locale, prefix:candidatePrefix(locale), name:c.name, url:origin+candidatePath(slug, locale), title:c.searchTitle+' | DDNZ', description:c.description, language:candidateLanguage(locale)};
@@ -212,12 +215,12 @@ export function candidateTrail(slug: CandidateCountry, locale: CandidateLocale) 
  const c = sharedCopy[locale];
  if (slug === 'syria') return [
   {name:c.home,path:p.prefix+'/'},
-  {name:locale === 'zh' ? '中东货运' : 'Middle East freight',path:p.prefix+'/shipping-from-china-to-middle-east/'},
+  {name:localizedRegionName['middle-east'][locale],path:p.prefix+'/shipping-from-china-to-middle-east/'},
   {name:p.name,path:candidatePath(slug,locale)},
  ];
  if (slug === 'guatemala') return [
   {name:c.home,path:p.prefix+'/'},
-  {name:'América Central',path:p.prefix+'/shipping-from-china-to-central-america/'},
+  {name:localizedRegionName['central-america'][locale],path:p.prefix+'/shipping-from-china-to-central-america/'},
   {name:p.name,path:candidatePath(slug,locale)},
  ];
  return [{name:c.home,path:p.prefix+'/'},(isSeaCandidate(slug) || slug === 'sri-lanka' || slug === 'new-zealand' || slug === 'uganda' || slug === 'egypt' || slug === 'morocco' || slug === 'turkey' ? {name:candidateSeaLabel(locale),path:p.prefix+'/services/sea-freight/'} : {name:c.europe,path:p.prefix+'/shipping-from-china-to-europe/'}),{name:p.name,path:candidatePath(slug,locale)}];
@@ -225,7 +228,9 @@ export function candidateTrail(slug: CandidateCountry, locale: CandidateLocale) 
 
 export function candidateSchema(slug: CandidateCountry, locale: CandidateLocale) {
  const p = candidateInfo(slug,locale);
- const c = slug === 'egypt' ? {...egyptCopy[locale === 'ar' ? 'ar' : 'en'], serviceType:candidateSeaLabel(locale)}
+ const localized = localizedCountryMarket(slug, locale);
+ const c = localized ? {title:localized.copy.title, serviceType:slug === 'uganda' ? sharedCopy[locale].serviceType : candidateSeaLabel(locale)}
+  : slug === 'egypt' ? {...egyptCopy[locale === 'ar' ? 'ar' : 'en'], serviceType:candidateSeaLabel(locale)}
   : slug === 'guatemala' ? {...guatemalaCopy, serviceType:candidateSeaLabel(locale)}
   : isCoastalMarket(slug) ? coastalMarketCopy[slug][locale === 'zh' ? 'zh' : 'en']
   : slug === 'syria' ? syriaCopy[locale === 'zh' ? 'zh' : 'en']

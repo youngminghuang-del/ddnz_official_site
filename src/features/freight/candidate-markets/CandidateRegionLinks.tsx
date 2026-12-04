@@ -21,7 +21,7 @@ const africaHeading = {
 };
 
 export function AfricanCountryLinks({locale}: {locale: CandidateLocale}) {
- const countries = [...eastAfricaSlugs, 'egypt' as const].filter(country => candidateLocalesFor(country).includes(locale));
+ const countries = [...eastAfricaSlugs, 'uganda' as const, 'egypt' as const].filter(country => candidateLocalesFor(country).includes(locale));
  return <>
   <h2 className="mt-8">{africaHeading[locale]}</h2>
   <div className="mt-4 flex flex-wrap gap-6">
@@ -53,7 +53,7 @@ export function PacificCountryLinks({locale}:{locale:CandidateLocale}) {
   <div className="flex flex-wrap gap-6 mt-4">{pacificCountrySlugs.map(country=>
    <a className="underline underline-offset-4" key={country} href={candidatePath(country,locale)}>{candidateInfo(country,locale).name} ↗</a>
   )}
-   {locale === 'en' && <a className="underline underline-offset-4" href={candidatePath('new-zealand',locale)}>New Zealand ↗</a>}
+   <a className="underline underline-offset-4" href={candidatePath('new-zealand',locale)}>{candidateInfo('new-zealand',locale).name} ↗</a>
   </div>
   <h2 className="mt-8">{eastAsiaHeading[locale]}</h2>
   <div className="flex flex-wrap gap-6 mt-4">{eastAsiaCountrySlugs.map(country=>

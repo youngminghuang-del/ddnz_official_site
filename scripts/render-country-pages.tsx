@@ -10,7 +10,6 @@ import ElectricScootersPage from '../src/features/electric-mobility/ElectricScoo
 import Partners from '../src/components/Partners';
 import Footer from '../src/components/Footer';
 import BrazilCountryPage from '../src/features/freight/BrazilCountryPage';
-import WorldFreightMap from '../src/components/WorldFreightMap';
 import GulfFreightPage from '../src/features/freight/GulfFreightPage';
 import About from '../src/pages/About';
 import Insights from '../src/components/Insights';
@@ -35,7 +34,7 @@ export function renderCountryPage(route: string) {
 }
 
 import SourcingHomepageHero from '../src/components/SourcingHomepageHero';
-import HomeOneTeamBridge from '../src/components/HomeOneTeamBridge';
+import { HomeFreightSections } from '../src/features/product-positioning/HomeFreightSections';
 import CompanyIdentity from '../src/features/company-identity/CompanyIdentity';
 import SourcingHomepageNav from '../src/components/SourcingHomepageNav';
 import HowWeWork from '../src/pages/HowWeWork';
@@ -52,7 +51,7 @@ export function renderCorePage(route: string) {
   const match=route.match(/^\/(zh-cn|ru|fr|es|ar|pt|tr)(?=\/|$)/);
   const language=(match?.[1]==='zh-cn'?'zh':match?.[1] || 'en') as any;
   const relative=(match?route.slice(match[0].length):route).replace(/^\/+|\/+$/g,'');
-  const home=<div className="ddnz-home min-h-screen overflow-x-hidden bg-[#fffefb] font-sans text-slate-900"><SourcingHomepageNav/><main><SourcingHomepageHero/><HomeOneTeamBridge/><WorldFreightMap language={language}/><HomeV2Preview embedded beforeFinal={<><Insights/><Partners/></>}/></main><Footer/></div>;
+  const home=<div className="ddnz-home min-h-screen overflow-x-hidden bg-[#fffefb] font-sans text-slate-900"><SourcingHomepageNav/><main><SourcingHomepageHero/><HomeFreightSections language={language}/><HomeV2Preview embedded beforeFinal={<><Insights/><Partners/></>}/></main><Footer/></div>;
   const content=relative==='sourcing/electric-scooter-spare-parts-from-china'?<ScooterPartsPage/>:relative==='screen-protectors/compare'?<ScreenProtectorPage prerenderComparison/>:relative==='sourcing/mobile-accessories-from-china'?<MobileSourcingPage/>:relative==='sourcing/electric-utility-vehicles-from-china'?<ElectricUtilityVehiclesPage/>:relative==='sourcing/electric-tricycles-from-china'?<ElectricTricyclesPage/>:relative==='sourcing/portable-power-stations-from-china'?<PortablePowerPage/>:relative==='sourcing/electric-bicycles-from-china'?<ElectricBicyclesPage/>:relative==='sourcing/home-energy-storage-from-china'?<HomeStoragePage/>:relative==='sourcing/electric-scooters-from-china'?<ElectricScootersPage/>:relative===''?home:relative==='about'?<About/>:relative==='get-a-quote'?<GetAQuotePage/>:relative==='insights'?<InsightsHub/>:relative==='how-we-work'?<HowWeWork/>:relative==='products'?(language==='en'?<ProductsIndex/>:<LocalizedOverviewPage kind="products"/>):relative==='sourcing-services'?(language==='en'?<SourcingServices/>:<LocalizedOverviewPage kind="sourcing-services"/>):null;
   if(!content)throw new Error(`Unsupported core page ${route}`);
   return renderToStaticMarkup(<HelmetProvider><MemoryRouter initialEntries={[route]}><LanguageProvider initialLanguage={language}>{content}</LanguageProvider></MemoryRouter></HelmetProvider>);

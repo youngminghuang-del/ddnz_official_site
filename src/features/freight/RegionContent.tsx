@@ -1,3 +1,5 @@
+import { localizedCountryMarket } from './candidate-markets/country-locales';
+import { candidateInfo, candidatePath } from './candidate-markets/model';
 import SensitiveAirFreightScenarios from './SensitiveAirFreightScenarios';
 import { authoredRegionHandover } from './authoredRegionHandover';
 import { regionHandover, RegionHandoverPhotos, RegionHandoverPlanning } from './RegionHandover';
@@ -95,6 +97,11 @@ export default function RegionContent({ region, locale }: { region: RegionId; lo
   const countryPrefix = prefix;
   const englishGuideLabel = '';
   const name = regionDisplayName(region, locale);
+  const regionCountry = region === 'middle-east' ? 'syria' : region === 'central-america' ? 'guatemala' : undefined;
+  const regionCountryFocus = regionCountry && (localizedCountryMarket(regionCountry, locale)?.copy.intro
+    ?? (regionCountry === 'guatemala'
+      ? 'Compare el retiro en Puerto Quetzal con la entrega en una bodega de Ciudad de Guatemala.'
+      : locale === 'zh' ? '比较拉塔基亚、塔尔图斯到港运费，另核大马士革续运。' : 'Compare Latakia and Tartus port pickup, then check onward delivery to Damascus.'));
   const heading = locale === 'ru' && region === 'middle-east' ? 'Доставка из Китая на' : c.heading;
   const displayNames = new Intl.DisplayNames([languageTag[locale]], { type: 'region' });
   const quote = `${prefix}/get-a-quote/?leadGoal=Freight+Export&source=freight_region_${region}&dest=${encodeURIComponent(name)}`;
@@ -141,19 +148,11 @@ export default function RegionContent({ region, locale }: { region: RegionId; lo
         const focus = handover?.text.focus[country.slug] ?? (locale === 'en' || locale === 'zh' || locale === 'es' ? country.focus[locale] : c.countryPrompt);
         return <a className="freight-country" key={country.slug} href={`${countryPrefix}/shipping-from-china-to-${country.slug}/`}><span className="font-mono text-[#8c7398]">{String(index + 1).padStart(2, '0')}</span><h3>{countryName}</h3><p>{focus}{englishGuideLabel && <small className="freight-english-guide">{englishGuideLabel}</small>}</p><span className="freight-arrow" aria-hidden="true">↗</span></a>;
       })}
-      {region === 'middle-east' && (locale === 'zh' || locale === 'en') && (
-        <a className="freight-country" href={prefix + '/shipping-from-china-to-syria/'}>
+      {regionCountry && (
+        <a className="freight-country" href={candidatePath(regionCountry, locale)}>
           <span className="font-mono text-[#8c7398]" aria-hidden="true">{String(data.countries.length + 1).padStart(2, '0')}</span>
-          <h3>{locale === 'zh' ? '叙利亚' : 'Syria'}</h3>
-          <p>{locale === 'zh' ? '比较拉塔基亚、塔尔图斯到港运费，另核大马士革续运。' : 'Compare Latakia and Tartus port pickup, then check onward delivery to Damascus.'}</p>
-          <span className="freight-arrow" aria-hidden="true">↗</span>
-        </a>
-      )}
-      {region === 'central-america' && locale === 'es' && (
-        <a className="freight-country" href="/es/shipping-from-china-to-guatemala/">
-          <span className="font-mono text-[#8c7398]" aria-hidden="true">{String(data.countries.length + 1).padStart(2, '0')}</span>
-          <h3>Guatemala</h3>
-          <p>Compare el retiro en Puerto Quetzal con la entrega en una bodega de Ciudad de Guatemala.</p>
+          <h3>{candidateInfo(regionCountry, locale).name}</h3>
+          <p>{regionCountryFocus}</p>
           <span className="freight-arrow" aria-hidden="true">↗</span>
         </a>
       )}
