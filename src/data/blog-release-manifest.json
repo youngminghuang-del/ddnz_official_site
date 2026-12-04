@@ -527,6 +527,24 @@
       ],
       "faq_count": 3,
       "item_list_count": 2
+    },
+    {
+      "slug": "china-istanbul-40hq-ambarli-devanning",
+      "canonical": "https://www.ddnzglobal.com/tr/blog/china-istanbul-40hq-ambarli-devanning/",
+      "language": "tr",
+      "notion_page_id": "42ceac33-2618-81c0-93a3-f30c5c1c1792",
+      "release_file": "src/data/chinaIstanbul40HqRelease.json",
+      "schema_file": "src/data/china-istanbul-40hq-ambarli-devanning-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/china-istanbul-40hq-ambarli-devanning/ambarli-limani-2007.webp",
+      "images": [
+        "/images/posts/china-istanbul-40hq-ambarli-devanning/ambarli-limani-2007.webp",
+        "/images/posts/china-istanbul-40hq-ambarli-devanning/local-truck-warehouse-dock.webp"
+      ],
+      "faq_count": 3,
+      "item_list_count": 2
     }
   ]
 }

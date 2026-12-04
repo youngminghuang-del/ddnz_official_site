@@ -1,0 +1,177 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-istanbul-40hq-ambarli-devanning/#webpage",
+      "name": "Çin’den İstanbul’a 40 HC: Depoya konteyner mi, Ambarlı’da aktarma mı?",
+      "description": "Guangzhou, Foshan, Dongguan ve Shenzhen’den çıkan 40 HC yük için Ambarlı’da iç boşaltma ile İstanbul’a doğrudan konteyner teslimini karşılaştırın.",
+      "inLanguage": "tr",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/tr/blog/china-istanbul-40hq-ambarli-devanning/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/tr/blog/china-istanbul-40hq-ambarli-devanning/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/tr/blog/china-istanbul-40hq-ambarli-devanning/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/tr/blog/china-istanbul-40hq-ambarli-devanning/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Huang Matthew"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-istanbul-40hq-ambarli-devanning/#article",
+      "headline": "Çin’den İstanbul’a 40 HC: Depoya konteyner mi, Ambarlı’da aktarma mı?",
+      "description": "Guangzhou, Foshan, Dongguan ve Shenzhen’den çıkan 40 HC yük için Ambarlı’da iç boşaltma ile İstanbul’a doğrudan konteyner teslimini karşılaştırın.",
+      "inLanguage": "tr",
+      "creativeWorkStatus": "Published",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/tr/blog/china-istanbul-40hq-ambarli-devanning/#webpage"
+      },
+      "citation": [
+        "https://marport.com.tr/hizmetler",
+        "https://www.celikor.com/konteyner-ic-dolum-ic-bosaltma",
+        "https://www.maersk.com/local-information/europe/turkey/import",
+        "https://ticaret.gov.tr/gumruk-islemleri/sikca-sorulan-sorular/ticari/ithalat"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/tr/blog/china-istanbul-40hq-ambarli-devanning/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/tr/blog/china-istanbul-40hq-ambarli-devanning/#image-dock"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/tr/blog/china-istanbul-40hq-ambarli-devanning/",
+      "datePublished": "2026-12-04T15:12:14+08:00",
+      "dateModified": "2026-12-04T15:12:14+08:00",
+      "author": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-istanbul-40hq-ambarli-devanning/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-istanbul-40hq-ambarli-devanning/ambarli-limani-2007.webp",
+      "description": "Marmara Denizi kıyısındaki İstanbul Ambarlı Limanı’nın denizden görünümü",
+      "width": 1440,
+      "height": 1080,
+      "creditText": "Maderibeyza",
+      "creator": {
+        "@type": "Person",
+        "name": "Maderibeyza"
+      },
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "acquireLicensePage": "https://commons.wikimedia.org/wiki/File:Ambarl%C4%B1_Liman%C4%B1.JPG",
+      "copyrightNotice": "Maderibeyza",
+      "caption": "Ambarlı Limanı, 2007 arşiv fotoğrafı.",
+      "url": "https://www.ddnzglobal.com/images/posts/china-istanbul-40hq-ambarli-devanning/ambarli-limani-2007.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-istanbul-40hq-ambarli-devanning/#image-dock",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-istanbul-40hq-ambarli-devanning/local-truck-warehouse-dock.webp",
+      "description": "Bir yükleme rampasından çıkan beyaz dağıtım kamyonu",
+      "width": 1200,
+      "height": 801,
+      "creditText": "Juan R. Real",
+      "creator": {
+        "@type": "Person",
+        "name": "Juan R. Real"
+      },
+      "license": "https://www.pexels.com/license/",
+      "acquireLicensePage": "https://www.pexels.com/photo/warehouse-with-delivery-truck-exiting-the-loading-dock-29786116/",
+      "url": "https://www.ddnzglobal.com/images/posts/china-istanbul-40hq-ambarli-devanning/local-truck-warehouse-dock.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-istanbul-40hq-ambarli-devanning/#faq",
+      "inLanguage": "tr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Ambarlı’da konteyneri boşaltınca taşıma parsiyel sayılır mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. Çin’den Ambarlı’ya deniz taşıması bir 40 HC ile tam konteyner (FCL) olarak kalır. Değişen kısım, Ambarlı’dan sonra yükün depoya hangi araçla taşındığıdır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "İkitelli’de depo şasi kabul etmiyorsa kaç araç gerekir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paletlerin ölçüsü, brüt ağırlığı ve depoya girebilen aracın taşıma kapasitesi belli olduktan sonra hesaplanır. Tesise 18 paletin listesini gönderin, her aracın hangi paletleri alacağını ve teslim saatini yazmasını isteyin."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ambarlı’da boşaltma yapılınca boş iade tamamlanmış olur mu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tesiste boşaltılan konteyner hâlâ iade bekleyebilir. İade yerini ve randevuyu varış acentesinden teyit edin. İade tamamlandığında boş konteynerin kabul kaydını isteyin."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-istanbul-40hq-ambarli-devanning/#decision-table",
+      "name": "İki teklifi aynı depo kapısına kadar karşılaştırın",
+      "numberOfItems": 2,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Konteynerle doğrudan depoya",
+          "description": "Terminalden dolu çekim, şasili araç, bekleme, depoda boşaltma ve boş iade · Şasi rampaya yanaşabiliyor mu? Depo kesin bir saat verebiliyor mu?",
+          "url": "https://www.ddnzglobal.com/tr/blog/china-istanbul-40hq-ambarli-devanning/#decision-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ambarlı’da boşaltma ve kamyonla teslim",
+          "description": "Gerekirse tesise çekim, iç boşaltma, sayım, yükleme, varsa depolama, son taşıma ve boş iade · Teslim için kaç araç gerekiyor? Tesis ile depo arasındaki teslim planı ve hasar kaydı kimin sorumluluğunda?",
+          "url": "https://www.ddnzglobal.com/tr/blog/china-istanbul-40hq-ambarli-devanning/#decision-2"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-istanbul-40hq-ambarli-devanning/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ddnzglobal.com/tr/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Çin’den İstanbul’a 40 HC: Depoya konteyner mi, Ambarlı’da aktarma mı?",
+          "item": "https://www.ddnzglobal.com/tr/blog/china-istanbul-40hq-ambarli-devanning/"
+        }
+      ]
+    }
+  ]
+}
