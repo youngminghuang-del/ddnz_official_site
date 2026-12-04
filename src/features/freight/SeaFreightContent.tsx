@@ -105,7 +105,10 @@ export default function SeaFreightContent({ locale }: { locale: FreightLocale })
    <CountryRouteCarouselZh/>
    <section className="freight-wrap freight-section">
     <AfricanCountryLinks locale={locale}/>
-    <a className="mt-4 inline-block underline underline-offset-4" href="/zh-cn/shipping-from-china-to-united-states/">美国海运与内陆交付 ↗</a>
+    <div className="mt-4 flex flex-wrap gap-6">
+     <a className="underline underline-offset-4" href="/zh-cn/shipping-from-china-to-united-states/">美国海运与内陆交付 ↗</a>
+     <a className="underline underline-offset-4" href="/zh-cn/shipping-from-china-to-new-zealand/">新西兰海运 ↗</a>
+    </div>
    </section>
   </> : <PacificCountryLinks locale={locale} />}<DoorDeliveryLink locale={locale} context="services/sea-freight"/></main>;
 }

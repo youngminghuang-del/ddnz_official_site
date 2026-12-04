@@ -1,0 +1,60 @@
+import { ArrowUpRight } from 'lucide-react';
+import { quoteLinkProps } from '../../../lib/quoteLinkPolicy.mjs';
+
+export type SeaDeliveryOption = {
+  id: string;
+  title: string;
+  detail: string;
+  destination: string;
+  notes: string;
+  action: string;
+};
+
+export type SeaEvidencePhoto = {
+  src: string;
+  alt: string;
+  caption: string;
+  credit?: {url: string; label: string};
+};
+
+export function SeaDeliveryOptions({ options, prefix }: {
+  options: readonly SeaDeliveryOption[];
+  prefix: string;
+}) {
+  return (
+    <div className="candidate-mode-grid">
+      {options.map(({id, title, detail, destination, notes, action}) => {
+        const context = new URLSearchParams({
+          leadGoal: 'Freight Export',
+          source: 'international_country',
+          destinationText: destination,
+          notes,
+        });
+        return (
+          <article key={id}>
+            <h3>{title}</h3>
+            <p>{detail}</p>
+            <a className="candidate-scenario-cta" data-sea-delivery-quote={id} {...quoteLinkProps(prefix + '/get-a-quote/?' + context)}>
+              {action} <ArrowUpRight size={17} aria-hidden="true"/>
+            </a>
+          </article>
+        );
+      })}
+    </div>
+  );
+}
+
+export function SeaEvidenceGallery({ photos }: {photos: readonly SeaEvidencePhoto[]}) {
+  return (
+    <div className="mt-6 grid gap-6 sm:grid-cols-3">
+      {photos.map(({src, alt, caption, credit}) => (
+        <figure className="m-0" key={src}>
+          <img className="aspect-[4/3] w-full rounded-xl object-cover" src={src} alt={alt} loading="lazy" decoding="async"/>
+          <figcaption className="mt-3 text-sm leading-relaxed text-slate-600">
+            {caption}{credit && <> <a className="underline underline-offset-4" href={credit.url}>{credit.label}</a></>}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}

@@ -141,6 +141,14 @@ export default function RegionContent({ region, locale }: { region: RegionId; lo
         const focus = handover?.text.focus[country.slug] ?? (locale === 'en' || locale === 'zh' || locale === 'es' ? country.focus[locale] : c.countryPrompt);
         return <a className="freight-country" key={country.slug} href={`${countryPrefix}/shipping-from-china-to-${country.slug}/`}><span className="font-mono text-[#8c7398]">{String(index + 1).padStart(2, '0')}</span><h3>{countryName}</h3><p>{focus}{englishGuideLabel && <small className="freight-english-guide">{englishGuideLabel}</small>}</p><span className="freight-arrow" aria-hidden="true">↗</span></a>;
       })}
+      {region === 'middle-east' && (locale === 'zh' || locale === 'en') && (
+        <a className="freight-country" href={prefix + '/shipping-from-china-to-syria/'}>
+          <span className="font-mono text-[#8c7398]" aria-hidden="true">{String(data.countries.length + 1).padStart(2, '0')}</span>
+          <h3>{locale === 'zh' ? '叙利亚' : 'Syria'}</h3>
+          <p>{locale === 'zh' ? '比较拉塔基亚、塔尔图斯到港运费，另核大马士革续运。' : 'Compare Latakia and Tartus port pickup, then check onward delivery to Damascus.'}</p>
+          <span className="freight-arrow" aria-hidden="true">↗</span>
+        </a>
+      )}
       {region === 'central-america' && locale === 'es' && (
         <a className="freight-country" href="/es/shipping-from-china-to-guatemala/">
           <span className="font-mono text-[#8c7398]" aria-hidden="true">{String(data.countries.length + 1).padStart(2, '0')}</span>

@@ -56,7 +56,8 @@ export function supportedNavigationLanguages(path: string): Language[] {
   if (route === hotCookingPath) return ['zh'];
   if (route === '/shipping-from-china-to-egypt') return ['en', 'ar'];
   if (route === '/shipping-from-china-to-guatemala') return ['es'];
-  if (route === '/shipping-from-china-to-uganda') return ['en', 'zh'];
+  if (route === '/shipping-from-china-to-syria') return ['en', 'zh'];
+  if (route === '/shipping-from-china-to-uganda' || route === '/shipping-from-china-to-new-zealand') return ['en', 'zh'];
   if(route==='/shipping-from-china-to-ecuador') return allNavigationLanguages;
   if(route==='/services/ddp-shipping-from-china') return allNavigationLanguages;
   if(['/sourcing/home-energy-storage-from-china','/sourcing/electric-bicycles-from-china','/sourcing/electric-tricycles-from-china','/sourcing/electric-utility-vehicles-from-china','/sourcing/portable-power-stations-from-china','/sourcing/electric-scooters-from-china'].includes(route)) return allNavigationLanguages;

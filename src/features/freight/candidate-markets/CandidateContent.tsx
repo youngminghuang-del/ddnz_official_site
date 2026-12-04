@@ -1,6 +1,9 @@
 import EgyptFreightContent from './EgyptFreightContent';
 import GuatemalaFreightContent from './GuatemalaFreightContent';
+import SyriaFreightContent from './SyriaFreightContent';
 import UgandaFreightContent from './UgandaFreightContent';
+import NewZealandFreightContent from './NewZealandFreightContent';
+import ThailandDeliveryContent from './ThailandDeliveryContent';
 import SensitiveAirFreightScenarios from '../SensitiveAirFreightScenarios';
 import {Fragment} from 'react';
 import {PortMarketContent} from './PortMarketContent';
@@ -32,7 +35,9 @@ import {candidateData,candidateQuoteDestination,candidateCopy,candidateInfo,cand
 export default function CandidateContent({country,locale,initialRates=[]}:{country:CandidateCountry;locale:CandidateLocale;initialRates?:readonly MarketRateRow[]}) {
  if (country === 'egypt') return <EgyptFreightContent locale={locale === 'ar' ? 'ar' : 'en'}/>;
  if (country === 'guatemala') return <GuatemalaFreightContent/>;
+ if (country === 'syria') return <SyriaFreightContent locale={locale === 'zh' ? 'zh' : 'en'}/>;
  if (country === 'uganda') return <UgandaFreightContent locale={locale === 'zh' ? 'zh' : 'en'}/>;
+ if (country === 'new-zealand') return <NewZealandFreightContent locale={locale === 'zh' ? 'zh' : 'en'}/>;
  if (isPortMarketCountry(country)) return <PortMarketContent country={country} locale={locale}/>;
  const m=candidateData[country],c=candidateCopy(country,locale),p=candidateInfo(country,locale),prefix=candidatePrefix(locale);
  const quoteFor = (destinationText: string, notes: string) => quoteLinkProps(`${prefix}/get-a-quote/?${new URLSearchParams({leadGoal:'Freight Export',source:'international_country',destinationText,notes})}`);
@@ -48,6 +53,7 @@ export default function CandidateContent({country,locale,initialRates=[]}:{count
  const isSouthAfrica = country === 'south-africa';
  const eastAfrica = isEastAfrica(country);
  const isUs = country === 'united-states';
+ const thailandLocale = country === 'thailand' && (locale === 'en' || locale === 'zh') ? locale : null;
  const modes=[
   [c.fcl,c.fclBody],
   [c.lcl,c.lclBody],
@@ -60,7 +66,7 @@ export default function CandidateContent({country,locale,initialRates=[]}:{count
     <div className="gulf-hero-copy" data-whatsapp-clear={isUs || undefined}>
      <p className="gulf-eyebrow">{isUs ? usRouteCopy[locale].eyebrow : `${sea ? p.name : c.europe} · ${m.gateway.toUpperCase()}`}</p>
      <h1>{c.title}</h1>
-     <p className="gulf-lede">{isUs ? c.intro : p.description}</p>
+     <p className="gulf-lede">{isUs || thailandLocale ? c.intro : p.description}</p>
      <p className="candidate-hero-detail">{c.summary}</p>
      <div className="gulf-actions">
       <a className="gulf-cta" {...quote}>{c.ask} ↗</a>
@@ -87,7 +93,7 @@ export default function CandidateContent({country,locale,initialRates=[]}:{count
    </a>}
     <FactoryHandoff country={country} locale={locale}/>
    </section>
-   <section id="arrival" className="gulf-section"><p className="gulf-eyebrow">04 / {c.arrivalSection}</p><h2>{c.gatewayHeading}</h2><p>{c.gatewayText}</p><div className="candidate-handover"><article><PackageCheck size={28}/><h3>{c.release}</h3><p>{c.releaseBody}</p>{isUs && <UsFreightPhoto locale={locale} kind="terminal"/>}</article><article><Truck size={28}/><h3>{c.addressDelivery}</h3><p>{c.inlandText}</p>{isUs && <UsFreightPhoto locale={locale} kind="rail"/>}</article></div></section>
+   {thailandLocale ? <ThailandDeliveryContent locale={thailandLocale}/> : <section id="arrival" className="gulf-section"><p className="gulf-eyebrow">04 / {c.arrivalSection}</p><h2>{c.gatewayHeading}</h2><p>{c.gatewayText}</p><div className="candidate-handover"><article><PackageCheck size={28}/><h3>{c.release}</h3><p>{c.releaseBody}</p>{isUs && <UsFreightPhoto locale={locale} kind="terminal"/>}</article><article><Truck size={28}/><h3>{c.addressDelivery}</h3><p>{c.inlandText}</p>{isUs && <UsFreightPhoto locale={locale} kind="rail"/>}</article></div></section>}
    {'freightQuestion' in c && c.freightQuestion && <section className="gulf-section candidate-market-guide">
     <details className="candidate-scenario-details">
      <summary>{c.freightQuestion[0]}</summary>
