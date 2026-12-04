@@ -3,8 +3,9 @@ import { pacificPorts } from '../locales/index.mjs';
 import { originNames } from '../rates/model.mjs';
 import { originNamesEn } from '../rates/copy.mjs';
 import southAfricaCopy from './southAfricaCopy.json';
+import eastAfricaCopy from './eastAfricaCopy.json';
 import guide from './marketGuideCopy.json';
-import { candidateCopy, isSeaCandidate, seaCountryCopy, seaMarketBadges, type StandardCandidateCountry, type CandidateLocale } from './model';
+import { candidateCopy, isEastAfrica, isSeaCandidate, seaCountryCopy, seaMarketBadges, type StandardCandidateCountry, type CandidateLocale } from './model';
 
 export const marketGuide = guide;
 
@@ -31,6 +32,8 @@ const ports = {
  france: { en:'Le Havre', zh:'勒阿弗尔', es:'Le Havre', fr:'Le Havre', ru:'Гавр', ar:'لوهافر', pt:'Le Havre', tr:'Le Havre' },
 };
 const importReferences: Partial<Record<StandardCandidateCountry, { name: string; url: string }>> = {
+ kenya: {name:'KEBS · PVoC',url:'https://www.kebs.org/wp-content/uploads/2026/01/PVoC-Manual-v14-Editing-12112025.pdf'},
+ tanzania: {name:'Tanzania Ports Authority · Import process',url:'https://ports.go.tz/index.php/en/services/port-process/import-process'},
  thailand: { name: 'Thai Customs · e-Customs', url: 'https://lcpcb.customs.go.th/th/import-procedures' },
  indonesia: { name: 'Bea Cukai · PIB', url: 'https://beacukai.go.id/impor-untuk-dipakai' },
  philippines: { name: 'Bureau of Customs · Importation', url: 'https://customs.gov.ph/guidelines-on-importation/' },
@@ -58,7 +61,7 @@ export function MarketRateOverview({ country, locale, rows }: {
  const originCodes = [...new Set(selected.map(row => row.origin))];
  const originLabels = originCodes.map(origin => origins[origin] || origin);
  return <section id="cost-transit" className="gulf-section candidate-market-guide" aria-labelledby="cost-transit-title">
-  <h2 id="cost-transit-title">{c.costTitle.replace('{port}', country === 'south-africa' ? southAfricaCopy[locale].durban : ports[country][locale])}</h2>
+  <h2 id="cost-transit-title">{c.costTitle.replace('{port}', country === 'south-africa' ? southAfricaCopy[locale].durban : isEastAfrica(country) ? eastAfricaCopy[country][locale].port : ports[country][locale])}</h2>
   {selected.length>0 && <>
    <div className="candidate-rate-summary">
     <div className="candidate-rate-transit">

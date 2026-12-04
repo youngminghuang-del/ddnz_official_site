@@ -1,7 +1,8 @@
 import { ArrowRight } from 'lucide-react';
 import southAfricaCopy from './southAfricaCopy.json';
 import copy from './factoryHandoffCopy.json';
-import { candidatePrefix, type StandardCandidateCountry, type CandidateLocale } from './model';
+import eastAfricaCopy from './eastAfricaCopy.json';
+import { candidatePrefix, isEastAfrica, type StandardCandidateCountry, type CandidateLocale } from './model';
 
 const servicePaths = {
  japan: '/sourcing-services/inspection-quality-control/',
@@ -25,6 +26,17 @@ export function FactoryHandoff({country, locale}: {country: StandardCandidateCou
    <h3 id="factory-handoff-title">{c.factoryTitle}</h3>
    <p>{c.factoryText}</p>
    <a href={candidatePrefix(locale)+'/sourcing-services/consolidation-export/'}>
+    {c.factoryLink}<ArrowRight className="candidate-direction" size={16} aria-hidden="true"/>
+   </a>
+  </section>;
+ }
+ if (isEastAfrica(country)) {
+  const c = eastAfricaCopy[country][locale];
+  const path = country === 'kenya' ? '/sourcing-services/inspection-quality-control/' : '/sourcing-services/consolidation-export/';
+  return <section id="factory-handoff" className="candidate-factory-handoff" aria-labelledby="factory-handoff-title">
+   <h3 id="factory-handoff-title">{c.factoryTitle}</h3>
+   <p>{c.factoryText}</p>
+   <a href={candidatePrefix(locale)+path}>
     {c.factoryLink}<ArrowRight className="candidate-direction" size={16} aria-hidden="true"/>
    </a>
   </section>;

@@ -1,4 +1,5 @@
 import { COMPANY } from '../../../config/companyIdentity';
+import { egyptCopy } from './egyptCopy';
 import { freightDestinationLanguages, navigationPrefixes } from '../../../lib/productLanguageRouting';
 import type { Language } from '../../../i18n/translations';
 import { localizedPacificPort } from '../locales/index.mjs';
@@ -13,6 +14,13 @@ import additionalSoutheastAsiaCopy from './additionalSoutheastAsiaCopy.json';
 
 import southAfricaTradeCopy from './southAfricaTradeCopy.json';
 import southAfricaCopy from './southAfricaCopy.json';
+import eastAfricaAirCopy from './eastAfricaAirCopy.json';
+import eastAfricaCopy from './eastAfricaCopy.json';
+import scenarioCopy from './quoteScenarioCopy.json';
+
+export const eastAfricaSlugs = ['kenya', 'tanzania'] as const;
+export type EastAfricaCountry = typeof eastAfricaSlugs[number];
+export const isEastAfrica = (slug: string): slug is EastAfricaCountry => eastAfricaSlugs.includes(slug as EastAfricaCountry);
 import {isPortMarketCountry, portMarketCopy, portMarketSlugs} from './portMarkets';
 
 const seaMarketCopy = {...pacificCopy, ...eastAsiaCopy, ...southeastAsiaCopy, ...additionalSoutheastAsiaCopy};
@@ -25,30 +33,51 @@ export const pacificCountrySlugs = ['canada', 'australia'] as const;
 export const eastAsiaCountrySlugs = ['japan', 'south-korea'] as const;
 export const southeastAsiaCountrySlugs = ['vietnam', 'malaysia', 'singapore', 'thailand', 'indonesia', 'philippines'] as const;
 export const pacificCandidateSlugs = [...pacificCountrySlugs, ...eastAsiaCountrySlugs, ...southeastAsiaCountrySlugs] as const;
-const seaCandidateSlugs = [...pacificCandidateSlugs, 'south-africa'] as const;
+const seaCandidateSlugs = [...pacificCandidateSlugs, ...eastAfricaSlugs, 'south-africa'] as const;
 const standardCandidateSlugs = [...europeCandidateSlugs, ...seaCandidateSlugs] as const;
-export const candidateSlugs = [...standardCandidateSlugs, ...portMarketSlugs] as const;
+export const candidateSlugs = [...standardCandidateSlugs, ...portMarketSlugs, 'egypt'] as const;
 export type StandardCandidateCountry = typeof standardCandidateSlugs[number];
 type SeaCandidate = typeof seaCandidateSlugs[number];
 export const isSeaCandidate = (slug: string): slug is SeaCandidate => seaCandidateSlugs.includes(slug as SeaCandidate);
 const seaLabels = {en:'Sea freight',zh:'海运服务',es:'Flete marítimo',fr:'Fret maritime',ru:'Морские перевозки',ar:'الشحن البحري',pt:'Frete marítimo',tr:'Deniz taşımacılığı'};
 export const candidateSeaLabel = (locale: CandidateLocale) => seaLabels[locale];
 export function seaCountryCopy(country: SeaCandidate, locale: CandidateLocale) {
- if (country !== 'south-africa') return seaMarketCopy[country][locale];
- const c = southAfricaCopy[locale];
+ if (country === 'south-africa') {
+  const c = southAfricaCopy[locale];
+  return {
+   ...c,
+   intro: southAfricaTradeCopy[locale].intro,
+   routeText: c.summary,
+   release: c.checkTitle,
+   releaseBody: c.checkBody,
+   inlandText: c.door,
+   documentText: c.importText,
+   steps: [c.importText, c.taxBody, c.checkBody],
+  };
+ }
+ if (!isEastAfrica(country)) return seaMarketCopy[country][locale];
+ const c = eastAfricaCopy[country][locale];
+ const shared = sharedCopy[locale];
+ const guidance = scenarioCopy[locale];
+ const [entry, , conformity] = seaMarketBadges[country];
  return {
   ...c,
-  intro: southAfricaTradeCopy[locale].intro,
+  intro: eastAfricaAirCopy[locale][country].intro,
   routeText: c.summary,
-  release: c.checkTitle,
-  releaseBody: c.checkBody,
+  gatewayHeading: `${c.port} → ${c.inland}`,
+  gatewayText: c.summary,
+  importHeading: entry,
+  taxTitle: guidance.clearance,
+  taxBody: guidance.doorTaxes,
+  checkTitle: conformity,
   inlandText: c.door,
   documentText: c.importText,
-  steps: [c.importText, c.taxBody, c.checkBody],
+  steps: [c.importText, c.checkBody, shared.releaseBody],
  };
 }
 export type CandidateCountry = typeof candidateSlugs[number];
 export const isCandidate = (slug: string): slug is CandidateCountry => candidateSlugs.includes(slug as CandidateCountry);
+export const candidateLocalesFor = (country: CandidateCountry): CandidateLocale[] => country === 'egypt' ? ['en', 'ar'] : candidateLocales;
 export const candidatePrefix = (locale: CandidateLocale) => navigationPrefixes[locale];
 export const candidateLanguage = (locale: CandidateLocale) => locale === 'zh' ? 'zh-CN' : locale;
 export function candidateLocale(language: string): CandidateLocale | undefined {
@@ -57,6 +86,7 @@ export function candidateLocale(language: string): CandidateLocale | undefined {
 }
 export const candidatePath = (slug: CandidateCountry, locale: CandidateLocale) => `${candidatePrefix(locale)}/shipping-from-china-to-${slug}/`;
 export const candidateData = {
+ egypt: {iso:'EG'},
  netherlands: { iso: 'NL', gateway: 'Rotterdam', airport: 'AMS' },
  'united-kingdom': { iso: 'GB', gateway: 'Southampton', airport: 'LHR' },
  france: { iso: 'FR', gateway: 'Le Havre', airport: 'CDG' },
@@ -71,6 +101,8 @@ export const candidateData = {
  indonesia: {iso:'ID',gateway:'Jakarta · Tanjung Priok',airport:'CGK'},
  philippines: {iso:'PH',gateway:'Manila',airport:'MNL'},
  'south-africa': {iso:'ZA', gateway:'Durban', airport:'JNB'},
+ kenya: {iso:'KE', gateway:'Mombasa', airport:'NBO'},
+ tanzania: {iso:'TZ', gateway:'Dar es Salaam', airport:'DAR'},
  italy: {iso:'IT'},
  morocco: {iso:'MA'},
  belgium: {iso:'BE'},
@@ -87,6 +119,10 @@ export function candidateQuoteDestination(country: StandardCandidateCountry, loc
  if (country === 'south-africa') {
   const c = southAfricaCopy[locale];
   return `${name} · ${scope === 'door' ? c.johannesburg : c.durban}`;
+ }
+ if (isEastAfrica(country)) {
+  const c = eastAfricaCopy[country][locale];
+  return `${name} · ${scope === 'door' ? c.inland : c.port}`;
  }
  const quotePort = southeastQuotePorts[country as keyof typeof southeastQuotePorts];
  const gateway = quotePort ? localizedPacificPort(quotePort,locale) : candidateData[country].gateway;
@@ -105,25 +141,45 @@ export const seaMarketBadges = {
  indonesia: ['PIB','PDRI','INSW','PIB · INSW'],
  philippines: ['BOC / E2M','CMTA','PNTR','BOC · E2M'],
  'south-africa': ['SARS','HS / VAT','DURBAN','SARS · DURBAN'],
+ kenya: ['KRA','HS / VAT','KEBS PVoC','KRA · KEBS'],
+ tanzania: ['TANCIS','HS / VAT','TBS PVoC','TANCIS · TBS'],
 } as const;
+const eastAfricaSearch = {
+ kenya: {
+  en: ['China to Kenya Freight | Mombasa & Nairobi Quotes', 'Compare China to Kenya freight quotes for Mombasa pickup, Nairobi inland depot or warehouse delivery, and urgent air cargo to NBO.'],
+  zh: ['中国到肯尼亚货运｜蒙巴萨提货与内罗毕到仓报价', '比较中国到肯尼亚运费。分别核价蒙巴萨到港提货、内罗毕内陆站或仓库交付，急件可询 NBO 空运，报价按实际收货点和卸货条件确认。'],
+ },
+ tanzania: {
+  en: ['China to Tanzania Freight | Dar es Salaam & Inland Quotes', 'Check China to Tanzania freight to Dar es Salaam. Compare port release charges, inland delivery to Dodoma or your address, and urgent air cargo to DAR.'],
+  zh: ['中国到坦桑尼亚货运｜达累斯萨拉姆港提货与内陆续运', '核对中国到达累斯萨拉姆海运、目的港放货费用和当地代理交接。转运至多多马等内陆地址时另核派送，急件可按 DAR 空运询价。'],
+ },
+} as const;
+
 const origin = 'https://www.ddnzglobal.com';
 
 export function candidateInfo(slug: CandidateCountry, locale: CandidateLocale) {
+ if (slug === 'egypt') {
+  const c = egyptCopy[locale === 'ar' ? 'ar' : 'en'];
+  return {slug, locale, prefix:candidatePrefix(locale), name:c.name, url:origin+candidatePath(slug, locale), title:c.searchTitle+' | DDNZ', description:c.description, language:candidateLanguage(locale)};
+ }
  const {name,title,intro} = isPortMarketCountry(slug) ? portMarketCopy[slug][locale] : candidateCopy(slug, locale);
- return {slug, locale, prefix:candidatePrefix(locale), name, url:origin+candidatePath(slug,locale), title:title+' | DDNZ', description:intro, language:candidateLanguage(locale)};
+ const search = isEastAfrica(slug) && (locale === 'en' || locale === 'zh') ? eastAfricaSearch[slug][locale] : [title, intro];
+ return {slug, locale, prefix:candidatePrefix(locale), name, url:origin+candidatePath(slug,locale), title:search[0]+' | DDNZ', description:search[1], language:candidateLanguage(locale)};
 }
 
 export function candidateTrail(slug: CandidateCountry, locale: CandidateLocale) {
  const p = candidateInfo(slug,locale);
  const c = sharedCopy[locale];
- return [{name:c.home,path:p.prefix+'/'},(isSeaCandidate(slug) || slug === 'morocco' || slug === 'turkey' ? {name:candidateSeaLabel(locale),path:p.prefix+'/services/sea-freight/'} : {name:c.europe,path:p.prefix+'/shipping-from-china-to-europe/'}),{name:p.name,path:candidatePath(slug,locale)}];
+ return [{name:c.home,path:p.prefix+'/'},(isSeaCandidate(slug) || slug === 'egypt' || slug === 'morocco' || slug === 'turkey' ? {name:candidateSeaLabel(locale),path:p.prefix+'/services/sea-freight/'} : {name:c.europe,path:p.prefix+'/shipping-from-china-to-europe/'}),{name:p.name,path:candidatePath(slug,locale)}];
 }
 
 export function candidateSchema(slug: CandidateCountry, locale: CandidateLocale) {
  const p = candidateInfo(slug,locale);
- const c = isPortMarketCountry(slug)
-  ? {...portMarketCopy[slug][locale], serviceType:sharedCopy[locale].serviceType}
-  : candidateCopy(slug, locale);
+ const c = slug === 'egypt'
+  ? {...egyptCopy[locale === 'ar' ? 'ar' : 'en'], serviceType:candidateSeaLabel(locale)}
+  : isPortMarketCountry(slug)
+   ? {...portMarketCopy[slug][locale], serviceType:sharedCopy[locale].serviceType}
+   : candidateCopy(slug, locale);
  return {'@context':'https://schema.org','@graph':[
   {'@type':'WebPage','@id':p.url,url:p.url,name:p.title,description:p.description,inLanguage:p.language,breadcrumb:{'@id':p.url+'#breadcrumb'},mainEntity:{'@id':p.url+'#service'}},
   {'@type':'Service','@id':p.url+'#service',url:p.url,name:c.title,description:p.description,serviceType:c.serviceType,areaServed:{'@type':'Country',name:p.name,identifier:candidateData[slug].iso},provider:{'@type':'Organization','@id':origin+'/#heaven-born',name:locale==='zh'?COMPANY.freightZh:COMPANY.freightEn},mainEntityOfPage:{'@id':p.url}},

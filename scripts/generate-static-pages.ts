@@ -3,7 +3,7 @@ import { kitchenHeroItems } from '../src/features/commercial-kitchen/data/catalo
 import {partsMetadata} from '../src/features/electric-mobility/parts-i18n';
 import {customerFreightEndpoint,customerFreightPeriodActive,validateCustomerFreight} from '../src/features/freight/rates/public-feed.mjs';
 import CandidateContent from '../src/features/freight/candidate-markets/CandidateContent';
-import {candidateSlugs,isCandidate,candidateInfo,candidateLocale,candidateLocales} from '../src/features/freight/candidate-markets/model';
+import {candidateSlugs,isCandidate,candidateInfo,candidateLocale,candidateLocales,candidateLocalesFor} from '../src/features/freight/candidate-markets/model';
 import registeredBlogSchemas from '../src/data/blogReleaseSchemas.json';
 import lclClaimsSchema from '../src/data/lcl-claims-schema.json';
 import usbCableSchema from '../src/data/usb-cable-schema.json';
@@ -13,6 +13,7 @@ import polandPhoneCaseGpsrSchema from '../src/data/poland-phone-case-gpsr-schema
 import euPhoneCaseTrialSchema from '../src/data/eu-phone-case-trial-schema.json';
 import { addGulfRefrigerationSelection } from '../src/lib/gulfRefrigerationSelection';
 import SpanishInspectionScope from '../src/features/sourcing-services/SpanishInspectionScope';
+import { addEgyptFreightArticleLink } from '../src/lib/egyptFreightArticleLink';
 import { addSpanishCaseQuote } from '../src/lib/spanishCaseQuote';
 import { addLatinAmericaFreightTiming } from '../src/lib/latinAmericaFreightTiming';
 import { addAlibabaBuyingGuidance, alibabaArticleDescription, alibabaArticleSlug } from '../src/lib/alibabaArticleBuying';
@@ -806,7 +807,7 @@ const candidateRateRows = customerFreightPeriodActive()
  ? validateCustomerFreight(JSON.parse(fs.readFileSync(path.join('public',customerFreightEndpoint),'utf8'))).rows
  : [];
 const candidateStaticLanguages = candidateLocales.map(locale => locale==='zh'?'zh-cn':locale);
-for(const country of candidateSlugs){seoDataMatrix[`shipping-from-china-to-${country}`]=Object.fromEntries(candidateLocales.map(locale=>{const p=candidateInfo(country,locale);return [locale==='zh'?'zh-cn':locale,{title:p.title,desc:p.description,keywords:''}];}));}
+for(const country of candidateSlugs){seoDataMatrix[`shipping-from-china-to-${country}`]=Object.fromEntries(candidateLocalesFor(country).map(locale=>{const p=candidateInfo(country,locale);return [locale==='zh'?'zh-cn':locale,{title:p.title,desc:p.description,keywords:''}];}));}
 
 function buildCountrySeo(countrySlug: string, lang: string): SEOItem {
   const buyer=southConeChineseBuyer(countrySlug,lang==='zh-cn'?'zh':lang);
@@ -996,7 +997,8 @@ function injectSeoMeta(
     'sourcing-services/inspection-quality-control',
     'sourcing-services/consolidation-export',
   ]);
-  const alternateLanguages = isCandidate(relPath.replace('shipping-from-china-to-',''))?candidateStaticLanguages:relPath===inductionRelPath?overviewLanguages:relPath===hotCookingRelPath?['zh-cn']:relPath==='sourcing/electric-scooter-spare-parts-from-china'?overviewLanguages:relPath==='shipping-from-china-to-ecuador'?['en','zh-cn','es','ar','fr','ru','pt','tr']:relPath===ddpPath?['en','zh-cn','es','fr','ru','ar','pt','tr']:['sourcing/home-energy-storage-from-china','sourcing/electric-bicycles-from-china','sourcing/electric-tricycles-from-china','sourcing/electric-utility-vehicles-from-china','sourcing/portable-power-stations-from-china','sourcing/electric-scooters-from-china'].includes(relPath)?overviewLanguages:(['products','sourcing-services'].includes(relPath) || foodProcessingRoutes.includes('/'+relPath) || kitchenCategories.some(c=>c.path===`/${relPath}/`) || restaurantPackagePaths.includes('/'+relPath) || '/'+relPath===audioPath || ('/'+relPath===filmGuidePath || relPath.startsWith('screen-protectors/guides/') || relPath==='screen-protectors/videos') || '/'+relPath===refrigerationPath || buyerGuideForPath('/'+relPath)) ? overviewLanguages : relPath.startsWith('shipping-from-china-to-') ? ['en','zh-cn','ru','fr','es','ar','pt','tr'] : ['services/lcl-shipping-from-china','services/dangerous-goods-shipping-from-china','services/sea-freight',...modernizedFreightServicePaths].includes(relPath) ? ['en','zh-cn','ru','fr','es','ar','pt','tr'] : hasProductTranslation(`/${relPath}`, 'en') ? overviewLanguages : relPath.startsWith('blog/') || relPath.startsWith('sourcing/') || isEnglishShowcase
+  const countrySlug = relPath.replace('shipping-from-china-to-','');
+  const alternateLanguages = isCandidate(countrySlug)?candidateLocalesFor(countrySlug).map(locale => locale === 'zh' ? 'zh-cn' : locale):relPath===inductionRelPath?overviewLanguages:relPath===hotCookingRelPath?['zh-cn']:relPath==='sourcing/electric-scooter-spare-parts-from-china'?overviewLanguages:relPath==='shipping-from-china-to-ecuador'?['en','zh-cn','es','ar','fr','ru','pt','tr']:relPath===ddpPath?['en','zh-cn','es','fr','ru','ar','pt','tr']:['sourcing/home-energy-storage-from-china','sourcing/electric-bicycles-from-china','sourcing/electric-tricycles-from-china','sourcing/electric-utility-vehicles-from-china','sourcing/portable-power-stations-from-china','sourcing/electric-scooters-from-china'].includes(relPath)?overviewLanguages:(['products','sourcing-services'].includes(relPath) || foodProcessingRoutes.includes('/'+relPath) || kitchenCategories.some(c=>c.path===`/${relPath}/`) || restaurantPackagePaths.includes('/'+relPath) || '/'+relPath===audioPath || ('/'+relPath===filmGuidePath || relPath.startsWith('screen-protectors/guides/') || relPath==='screen-protectors/videos') || '/'+relPath===refrigerationPath || buyerGuideForPath('/'+relPath)) ? overviewLanguages : relPath.startsWith('shipping-from-china-to-') ? ['en','zh-cn','ru','fr','es','ar','pt','tr'] : ['services/lcl-shipping-from-china','services/dangerous-goods-shipping-from-china','services/sea-freight',...modernizedFreightServicePaths].includes(relPath) ? ['en','zh-cn','ru','fr','es','ar','pt','tr'] : hasProductTranslation(`/${relPath}`, 'en') ? overviewLanguages : relPath.startsWith('blog/') || relPath.startsWith('sourcing/') || isEnglishShowcase
     ? [lang]
     : ptTrLocalizedPages.has(relPath)
       ? ['en', 'zh-cn', 'ru', 'fr', 'es', 'ar', 'pt', 'tr']
@@ -1812,7 +1814,7 @@ function injectStaticRouteContent(
     const prefix = locale === 'en' || locale === 'id' || locale === 'pl' ? '' : `/${locale === 'zh' ? 'zh-cn' : locale}`;
     staticBody = renderToStaticMarkup(createElement(ArticleReadingContent, {
       post: article, language: locale,
-      articleHtml: { __html: addGulfRefrigerationSelection(post.slug, addSpanishCaseQuote(post.slug, addLatinAmericaFreightTiming(post.slug, addAlibabaBuyingGuidance(post.slug, addPrivacyBuyingLinks(post.slug, normalizeQuoteHtml(normalizeNotionLinks(post.content || ''))))))) },
+      articleHtml: { __html: addEgyptFreightArticleLink(post.slug, addGulfRefrigerationSelection(post.slug, addSpanishCaseQuote(post.slug, addLatinAmericaFreightTiming(post.slug, addAlibabaBuyingGuidance(post.slug, addPrivacyBuyingLinks(post.slug, normalizeQuoteHtml(normalizeNotionLinks(post.content || '')))))))) },
       primaryCta: buildPrimaryCta(article, prefix, ui),
       discovery: kitchenArticleDiscovery[post.slug || ''] || mobileArticleDiscovery[post.slug || ''],
     }));
@@ -2068,7 +2070,7 @@ function run() {
   }
 
   basePaths.push(...Object.keys(latinDoorMarkets).map(market=>({path:'shipping-from-china-to-'+market,priority:'0.8',changefreq:'monthly',languages:candidateStaticLanguages})));
-  basePaths.push(...candidateSlugs.map(country=>({path:`shipping-from-china-to-${country}`,priority:'0.8',changefreq:'monthly',languages:candidateStaticLanguages})));
+  basePaths.push(...candidateSlugs.map(country=>({path:`shipping-from-china-to-${country}`,priority:'0.8',changefreq:'monthly',languages:candidateLocalesFor(country).map(locale => locale === 'zh' ? 'zh-cn' : locale)})));
   const allPaths: Array<{ path: string; priority: string; changefreq: string; lastmod?: string; languages?: string[] }> = [...basePaths, ...countryPaths];
   blogPosts.forEach((post) => {
     if (post && (post.slug || post.id)) {

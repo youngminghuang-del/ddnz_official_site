@@ -1,0 +1,250 @@
+{
+  "zh": {
+    "nav": "本地经销商采购与补货",
+    "title": "从中国采购手机配件和商用餐厨设备",
+    "phoneTitle": "手机配件与消费电子批发",
+    "kitchenTitle": "酒店餐厅与商用餐厨设备采购",
+    "phoneLink": "手机壳与混款订货",
+    "kitchenLink": "商用餐厨设备选型",
+    "routesTitle": "按订单选择空运、拼箱或整柜",
+    "airTitle": "急件和样品",
+    "airBody": "优先核算不含电池的样品、小批量热销款或急用设备备件。含锂电池的配件请先申报，再核对承运人接收条件。",
+    "lclTitle": "多款补货与多厂集货",
+    "lclBody": "手机壳、保护膜、线材或少量设备可一起比较拼箱。提供逐箱体积、毛重和唛头，把集货、拆箱和提货费用算进来。",
+    "fclTitle": "批量设备与整柜补货",
+    "fclBody": "同批采购商用烤箱、制冷柜或多台设备时，按木箱尺寸、重量、能否叠放和卸货条件核对装柜与到仓费用。",
+    "quote": "询此方案",
+    "airCaption": "始发端货物准备示意",
+    "kenya": {
+      "phone": "内罗毕 CBD 的 Luthuli Avenue 聚集手机和电子商户。为当地档口从中国补手机壳、保护膜或线材时，先按机型和包装分组，再定空运急件还是拼箱补货。",
+      "kitchen": "内罗毕 Mombasa Road 沿线及 Enterprise Road 工业区有商用餐厨设备展厅。酒店餐厅项目采购烤箱、搅拌机和冷柜时，先核对铭牌、电源及包装尺寸，再比较蒙巴萨至内罗毕的运输段。",
+      "phoneAlt": "手机壳零售包装核对",
+      "kitchenAlt": "工厂核对不锈钢餐厨设备",
+      "airAlt": "始发端核对外箱与货物"
+    },
+    "tanzania": {
+      "phone": "达累斯萨拉姆 Kariakoo 的 Aggrey Street 与 Likoma Street 一带有手机配件和消费电子商户。为当地批发和转售补货时，逐厂核对 SKU、箱号、数量与货值。",
+      "kitchen": "Kariakoo 有餐厨和烘焙设备展厅，Mikocheni 工业区也可找到酒店餐饮设备经销商。中国采购商用制冷柜或烘焙设备时，按台提供包装尺寸、毛重及卸货工具，再报价到达累斯萨拉姆或内陆仓。",
+      "phoneAlt": "手机壳材质与款式样品",
+      "kitchenAlt": "商用制冷展示柜",
+      "airAlt": "始发端扫描外箱标签"
+    }
+  },
+  "en": {
+    "nav": "Local dealer sourcing",
+    "title": "Source phone accessories and commercial kitchen equipment from China",
+    "phoneTitle": "Wholesale phone accessories and consumer electronics",
+    "kitchenTitle": "Commercial kitchen and catering equipment sourcing",
+    "phoneLink": "Source mixed phone-case orders",
+    "kitchenLink": "Compare commercial kitchen equipment",
+    "routesTitle": "Choose air freight, LCL or FCL for your order",
+    "airTitle": "Urgent replenishment and samples",
+    "airBody": "Price samples, fast-moving small batches or urgent spares first. Declare lithium batteries before booking so the carrier can confirm acceptance.",
+    "lclTitle": "Mixed stock and supplier consolidation",
+    "lclBody": "Compare LCL for mixed cases, screen protectors, cables or a few machines. Send carton volumes, gross weights and marks, and include consolidation, deconsolidation and pickup fees.",
+    "fclTitle": "Bulk equipment and container loads",
+    "fclBody": "For several ovens, chillers or other machines, check crated dimensions, gross weight, stackability and unloading before quoting container loading and delivery.",
+    "quote": "Request this quote",
+    "airCaption": "Origin cargo preparation example",
+    "kenya": {
+      "phone": "Nairobi CBD’s Luthuli Avenue has phone and electronics shops. If you restock cases, screen protectors or cables from China for a local shop, group the order by model and packaging before comparing urgent air freight with routine LCL.",
+      "kitchen": "Commercial kitchen showrooms operate along Mombasa Road and around Enterprise Road in Nairobi’s Industrial Area. For ovens, mixers or chillers, check nameplates, power and packing sizes before comparing the Mombasa-to-Nairobi leg.",
+      "phoneAlt": "Phone case retail pack check",
+      "kitchenAlt": "Factory check of stainless catering equipment",
+      "airAlt": "Checking cartons at origin"
+    },
+    "tanzania": {
+      "phone": "Shops around Aggrey and Likoma streets in Kariakoo, Dar es Salaam, sell phone accessories and consumer electronics. For wholesale restocking from China, reconcile SKUs, carton marks, quantities and values by factory.",
+      "kitchen": "Kariakoo has kitchen and bakery equipment showrooms. Hospitality equipment dealers also operate in Mikocheni Industrial Area. For chillers or bakery machines from China, list each crate’s dimensions, weight and unloading requirements before pricing delivery in Dar es Salaam or inland.",
+      "phoneAlt": "Phone case finish samples",
+      "kitchenAlt": "Commercial refrigerated display cases",
+      "airAlt": "Scanning carton labels at origin"
+    }
+  },
+  "es": {
+    "nav": "Compras de distribuidores locales",
+    "title": "Compre accesorios móviles y equipos de cocina profesional en China",
+    "phoneTitle": "Venta mayorista de accesorios móviles y electrónica",
+    "kitchenTitle": "Compra de equipos de cocina profesional y catering",
+    "phoneLink": "Pedir fundas de varios modelos",
+    "kitchenLink": "Comparar equipos de cocina profesional",
+    "routesTitle": "Elija avión, LCL o FCL según el pedido",
+    "airTitle": "Reposición urgente y muestras",
+    "airBody": "Cotice muestras, lotes pequeños o repuestos urgentes. Declare las baterías de litio antes de reservar para confirmar su aceptación.",
+    "lclTitle": "Surtidos y consolidación de proveedores",
+    "lclBody": "Compare LCL para fundas, protectores, cables o unas pocas máquinas. Indique volumen, peso bruto y marcas por bulto, más gastos de consolidación, desconsolidación y retiro.",
+    "fclTitle": "Equipos y pedidos de contenedor completo",
+    "fclBody": "Para hornos, refrigeradores u otras máquinas, confirme embalaje, peso, posibilidad de apilar y descarga antes de cotizar la entrega.",
+    "quote": "Cotizar esta opción",
+    "airCaption": "Ejemplo de preparación en origen",
+    "kenya": {
+      "phone": "En Luthuli Avenue, en el centro de Nairobi, hay comercios de telefonía y electrónica. Para reponer fundas, protectores o cables desde China, agrupe por modelo y embalaje antes de comparar avión y LCL.",
+      "kitchen": "Hay salas de exposición de cocina profesional en Mombasa Road y cerca de Enterprise Road, en el área industrial de Nairobi. Para hornos, batidoras o refrigeradores, confirme placas, alimentación y medidas antes de cotizar Mombasa–Nairobi.",
+      "phoneAlt": "Revisión del embalaje de fundas",
+      "kitchenAlt": "Revisión en fábrica de equipos de acero inoxidable",
+      "airAlt": "Control de cajas en origen"
+    },
+    "tanzania": {
+      "phone": "En Aggrey y Likoma, en Kariakoo, Dar es Salaam, hay comercios de accesorios y electrónica. Para reponer desde China, coteje referencias, marcas de bulto, cantidades y valores por fábrica.",
+      "kitchen": "Kariakoo tiene exposiciones de cocina y panadería, y en el área industrial de Mikocheni hay distribuidores de hotelería. Para comprar equipos en China, indique medidas, peso y medios de descarga de cada caja antes de cotizar hasta Dar es Salaam o el interior.",
+      "phoneAlt": "Muestras de acabados de fundas",
+      "kitchenAlt": "Vitrinas refrigeradas comerciales",
+      "airAlt": "Escaneo de etiquetas de cajas en origen"
+    }
+  },
+  "fr": {
+    "nav": "Achats des distributeurs locaux",
+    "title": "Acheter en Chine des accessoires mobiles et du matériel de cuisine professionnelle",
+    "phoneTitle": "Accessoires mobiles et électronique grand public en gros",
+    "kitchenTitle": "Achats de matériel de cuisine et de restauration",
+    "phoneLink": "Commander des coques de différents modèles",
+    "kitchenLink": "Comparer le matériel de cuisine professionnelle",
+    "routesTitle": "Choisir entre avion, LCL et FCL",
+    "airTitle": "Réassort urgent et échantillons",
+    "airBody": "Chiffrez des échantillons, petits lots ou pièces urgentes. Déclarez les batteries au lithium avant de réserver pour vérifier leur acceptation.",
+    "lclTitle": "Assortiments et consolidation",
+    "lclBody": "Comparez le LCL pour des coques, protections, câbles ou quelques machines. Donnez volume, poids brut et marquage des colis, y compris les frais de groupage, dégroupage et retrait.",
+    "fclTitle": "Équipements en volume et conteneurs complets",
+    "fclBody": "Pour plusieurs fours ou armoires réfrigérées, vérifiez les dimensions des caisses, le poids, le gerbage et le déchargement avant le devis.",
+    "quote": "Demander ce devis",
+    "airCaption": "Exemple de préparation au départ",
+    "kenya": {
+      "phone": "Luthuli Avenue, dans le centre de Nairobi, regroupe des commerces de téléphonie et d’électronique. Pour un réassort chinois, triez coques, protections et câbles par modèle et emballage avant de comparer avion et LCL.",
+      "kitchen": "Des showrooms de cuisine professionnelle sont situés sur Mombasa Road et près d’Enterprise Road, dans la zone industrielle de Nairobi. Vérifiez plaques, alimentation et emballages des fours, batteurs ou armoires réfrigérées avant de chiffrer Mombasa–Nairobi.",
+      "phoneAlt": "Contrôle de l’emballage des coques",
+      "kitchenAlt": "Contrôle usine d’équipements inox",
+      "airAlt": "Contrôle des cartons au départ"
+    },
+    "tanzania": {
+      "phone": "Les rues Aggrey et Likoma, à Kariakoo, comptent des commerces d’accessoires mobiles et d’électronique. Pour un réassort depuis la Chine, rapprochez références, marques des colis, quantités et valeurs par usine.",
+      "kitchen": "Kariakoo compte des showrooms de cuisine et boulangerie. Des distributeurs pour l’hôtellerie sont aussi implantés dans la zone industrielle de Mikocheni. Pour des équipements chinois, indiquez poids, dimensions et moyens de déchargement par caisse avant de chiffrer Dar es Salaam ou l’intérieur.",
+      "phoneAlt": "Échantillons de finitions de coques",
+      "kitchenAlt": "Vitrines réfrigérées professionnelles",
+      "airAlt": "Lecture des étiquettes de cartons au départ"
+    }
+  },
+  "ru": {
+    "nav": "Закупки местных дилеров",
+    "title": "Закупка мобильных аксессуаров и кухонного оборудования в Китае",
+    "phoneTitle": "Мобильные аксессуары и электроника оптом",
+    "kitchenTitle": "Оборудование для гостиниц, ресторанов и общепита",
+    "phoneLink": "Чехлы для разных моделей",
+    "kitchenLink": "Подобрать кухонное оборудование",
+    "routesTitle": "Авиадоставка, сборный или полный контейнер",
+    "airTitle": "Срочное пополнение и образцы",
+    "airBody": "Запросите тариф на образцы, небольшие партии и срочные запчасти. О литиевых батареях сообщите до бронирования для проверки допуска.",
+    "lclTitle": "Смешанный заказ и консолидация",
+    "lclBody": "Сравните LCL для чехлов, защитных стёкол, кабелей или нескольких машин. Укажите объём, массу брутто и маркировку мест, учтите сбор, расконсолидацию и выдачу.",
+    "fclTitle": "Оптовые партии оборудования",
+    "fclBody": "Для нескольких печей, холодильников или машин проверьте габариты тары, вес, штабелирование и разгрузку перед расчётом контейнера и доставки.",
+    "quote": "Запросить расчёт",
+    "airCaption": "Пример подготовки груза в пункте отправления",
+    "kenya": {
+      "phone": "На Luthuli Avenue в центре Найроби работают магазины телефонов и электроники. Для пополнения из Китая сгруппируйте чехлы, стёкла и кабели по модели и упаковке и сравните авиа и LCL.",
+      "kitchen": "Выставочные залы кухонного оборудования есть на Mombasa Road и около Enterprise Road в промышленной зоне Найроби. Для печей, миксеров и холодильников проверьте шильдики, питание и упаковку перед расчётом участка Момбаса — Найроби.",
+      "phoneAlt": "Проверка розничной упаковки чехлов",
+      "kitchenAlt": "Заводская проверка оборудования из нержавеющей стали",
+      "airAlt": "Проверка коробок перед отправкой"
+    },
+    "tanzania": {
+      "phone": "На улицах Aggrey и Likoma в районе Кариакоо работают магазины мобильных аксессуаров и электроники. Для оптового пополнения из Китая сверяйте артикулы, маркировку мест, количество и стоимость по фабрикам.",
+      "kitchen": "В Кариакоо есть выставочные залы ресторанной и хлебопекарной техники, а в промышленном районе Микочени — дилеры гостиничного оборудования. Перед расчётом доставки в Дар-эс-Салам или вглубь страны укажите габариты, вес и способ разгрузки каждого ящика.",
+      "phoneAlt": "Образцы отделки чехлов",
+      "kitchenAlt": "Профессиональные холодильные витрины",
+      "airAlt": "Сканирование этикеток перед отправкой"
+    }
+  },
+  "ar": {
+    "nav": "مشتريات الموزّعين المحليين",
+    "title": "توريد إكسسوارات الهواتف ومعدات المطابخ التجارية من الصين",
+    "phoneTitle": "إكسسوارات الهواتف والإلكترونيات بالجملة",
+    "kitchenTitle": "توريد معدات المطاعم والفنادق",
+    "phoneLink": "اطلب أغطية لموديلات متعددة",
+    "kitchenLink": "قارن معدات المطابخ التجارية",
+    "routesTitle": "اختر الشحن الجوي أو البحري الجزئي أو الكامل",
+    "airTitle": "عينات وتجديد عاجل للمخزون",
+    "airBody": "اطلب تسعير عينات أو دفعات صغيرة أو قطع غيار عاجلة. صرّح ببطاريات الليثيوم قبل الحجز ليتحقق الناقل من قبولها.",
+    "lclTitle": "مخزون متنوع وتجميع من الموردين",
+    "lclBody": "قارن LCL للأغطية وواقيات الشاشة والكابلات أو لعدد قليل من الآلات. حدّد حجم ووزن وعلامة كل صندوق واحسب التجميع والفك والاستلام.",
+    "fclTitle": "معدات بالجملة وحاويات كاملة",
+    "fclBody": "لعدة أفران أو ثلاجات أو آلات، تحقّق من أبعاد الصناديق والوزن وإمكان الرص والتفريغ قبل تسعير الحاوية والتسليم.",
+    "quote": "اطلب عرضاً لهذا الخيار",
+    "airCaption": "مثال على تجهيز البضائع في بلد الإرسال",
+    "kenya": {
+      "phone": "توجد متاجر الهواتف والإلكترونيات في شارع لوثولي وسط نيروبي. عند تجديد المخزون من الصين، صنّف الأغطية والواقيات والكابلات حسب الطراز والتغليف قبل مقارنة الجو وLCL.",
+      "kitchen": "توجد معارض للمطابخ التجارية على طريق مومباسا وبالقرب من شارع إنتربرايز في منطقة نيروبي الصناعية. راجع لوحات البيانات والكهرباء وأبعاد التغليف قبل تسعير النقل من مومباسا إلى نيروبي.",
+      "phoneAlt": "فحص عبوات أغطية الهواتف",
+      "kitchenAlt": "فحص معدات مطابخ من الفولاذ في المصنع",
+      "airAlt": "مراجعة الصناديق عند الإرسال"
+    },
+    "tanzania": {
+      "phone": "تبيع متاجر شارعي أغري وليكوما في كارياكو بدار السلام إكسسوارات الهواتف والإلكترونيات. قبل تجديد المخزون بالجملة من الصين، طابق الأصناف وعلامات الصناديق والكميات والقيم لكل مصنع.",
+      "kitchen": "توجد معارض لمعدات المطابخ والمخابز في كارياكو، وموزّعو معدات الضيافة في منطقة ميكوتشيني الصناعية. لمعدات التبريد أو المخابز من الصين، حدّد أبعاد كل صندوق ووزنه واحتياجات التفريغ قبل التسعير.",
+      "phoneAlt": "عينات تشطيبات أغطية الهواتف",
+      "kitchenAlt": "خزائن عرض مبردة تجارية",
+      "airAlt": "مسح ملصقات الصناديق عند الإرسال"
+    }
+  },
+  "pt": {
+    "nav": "Compras de distribuidores locais",
+    "title": "Compre acessórios para celular e equipamentos de cozinha comercial da China",
+    "phoneTitle": "Acessórios para celular e eletrônicos no atacado",
+    "kitchenTitle": "Compra de equipamentos para restaurantes e hotéis",
+    "phoneLink": "Peça capas de vários modelos",
+    "kitchenLink": "Compare equipamentos de cozinha comercial",
+    "routesTitle": "Escolha aéreo, LCL ou FCL para o pedido",
+    "airTitle": "Reposição urgente e amostras",
+    "airBody": "Cote amostras, pequenos lotes ou peças urgentes. Declare baterias de lítio antes da reserva para confirmar a aceitação.",
+    "lclTitle": "Pedidos variados e consolidação",
+    "lclBody": "Compare LCL para capas, películas, cabos ou poucas máquinas. Informe cubagem, peso bruto e marcação dos volumes e inclua consolidação, desconsolidação e retirada.",
+    "fclTitle": "Equipamentos em volume e contêiner completo",
+    "fclBody": "Para vários fornos ou refrigeradores, confira dimensões das caixas, peso, empilhamento e descarga antes de cotar contêiner e entrega.",
+    "quote": "Cotar esta opção",
+    "airCaption": "Exemplo de preparação na origem",
+    "kenya": {
+      "phone": "A Luthuli Avenue, no centro de Nairóbi, reúne lojas de telefonia e eletrônicos. Ao repor capas, películas ou cabos da China, agrupe por modelo e embalagem antes de comparar aéreo e LCL.",
+      "kitchen": "Há showrooms de cozinha comercial na Mombasa Road e na região da Enterprise Road, na área industrial de Nairóbi. Confira placas, alimentação e embalagens antes de cotar o trecho Mombaça–Nairóbi.",
+      "phoneAlt": "Conferência da embalagem de capas",
+      "kitchenAlt": "Inspeção de equipamentos de aço inox em fábrica",
+      "airAlt": "Conferência de caixas na origem"
+    },
+    "tanzania": {
+      "phone": "Nas ruas Aggrey e Likoma, em Kariakoo, Dar es Salaam, há lojas de acessórios para celular e eletrônicos. Para reposição da China, confira referências, marcas nas caixas, quantidades e valores por fábrica.",
+      "kitchen": "Kariakoo tem showrooms de cozinha e panificação, e a área industrial de Mikocheni tem distribuidores para hotelaria. Informe dimensões, peso e forma de descarga de cada caixa antes de cotar para Dar es Salaam ou o interior.",
+      "phoneAlt": "Amostras de acabamento de capas",
+      "kitchenAlt": "Vitrines refrigeradas comerciais",
+      "airAlt": "Leitura de etiquetas de caixas na origem"
+    }
+  },
+  "tr": {
+    "nav": "Yerel bayiler için tedarik",
+    "title": "Çin’den telefon aksesuarı ve ticari mutfak ekipmanı tedariki",
+    "phoneTitle": "Toptan telefon aksesuarı ve tüketici elektroniği",
+    "kitchenTitle": "Otel ve restoran mutfak ekipmanı tedariki",
+    "phoneLink": "Farklı modellere uygun kılıf siparişi",
+    "kitchenLink": "Ticari mutfak ekipmanlarını karşılaştırın",
+    "routesTitle": "Siparişe göre hava, LCL veya FCL seçin",
+    "airTitle": "Acil stok takviyesi ve numuneler",
+    "airBody": "Numuneler, küçük partiler veya acil yedek parçalar için fiyat alın. Lityum pilleri rezervasyondan önce beyan edin ve taşıyıcıdan kabul koşullarını öğrenin.",
+    "lclTitle": "Karma stok ve tedarikçi birleştirme",
+    "lclBody": "Kılıf, ekran koruyucu, kablo veya az sayıda makine için LCL’yi karşılaştırın. Koli hacmi, brüt ağırlık ve işaretleri ile birleştirme, ayrıştırma ve alım giderlerini paylaşın.",
+    "fclTitle": "Toplu ekipman ve komple konteyner",
+    "fclBody": "Birden fazla fırın, soğutucu veya makine için sandık boyutlarını, ağırlığı, istiflemeyi ve boşaltmayı fiyat almadan önce kontrol edin.",
+    "quote": "Bu seçenek için teklif alın",
+    "airCaption": "Çıkışta yük hazırlığı örneği",
+    "kenya": {
+      "phone": "Nairobi merkezindeki Luthuli Avenue’da telefon ve elektronik mağazaları bulunur. Çin’den stok yenilerken kılıf, koruyucu ve kabloları model ve ambalaja göre ayırıp hava taşımacılığını LCL ile karşılaştırın.",
+      "kitchen": "Mombasa Road ve Nairobi sanayi bölgesindeki Enterprise Road çevresinde mutfak ekipmanı teşhir salonları vardır. Fırın, mikser ve soğutucular için Mombasa–Nairobi teklifi öncesi ürün levhası, güç ve ambalaj ölçülerini kontrol edin.",
+      "phoneAlt": "Telefon kılıfı perakende ambalaj kontrolü",
+      "kitchenAlt": "Fabrikada paslanmaz mutfak ekipmanı kontrolü",
+      "airAlt": "Çıkışta koli kontrolü"
+    },
+    "tanzania": {
+      "phone": "Darüsselam’ın Kariakoo semtinde Aggrey ve Likoma sokakları çevresinde telefon aksesuarı ve elektronik mağazaları bulunur. Çin’den toptan stok yenilerken ürün kodu, koli işareti, adet ve değerleri fabrika bazında eşleştirin.",
+      "kitchen": "Kariakoo’da mutfak ve fırıncılık teşhir salonları, Mikocheni sanayi bölgesinde otel ekipmanı bayileri vardır. Çin’den gelen her sandığın ölçülerini, ağırlığını ve boşaltma ihtiyacını Darüsselam ya da iç bölge teklifi öncesi bildirin.",
+      "phoneAlt": "Telefon kılıfı yüzey örnekleri",
+      "kitchenAlt": "Ticari soğutmalı teşhir dolapları",
+      "airAlt": "Çıkışta koli etiketi tarama"
+    }
+  }
+}

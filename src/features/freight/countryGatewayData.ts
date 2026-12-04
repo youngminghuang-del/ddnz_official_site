@@ -1,7 +1,10 @@
 import type { Language } from '../../i18n/translations';
 import { localizedPacificPort } from './locales/index.mjs';
 
+import { egyptCopy } from './candidate-markets/egyptCopy';
 import southAfricaCopy from './candidate-markets/southAfricaCopy.json';
+import eastAfricaCopy from './candidate-markets/eastAfricaCopy.json';
+import sharedCopy from './candidate-markets/sharedCopy.json';
 import {isPortMarketCountry, portMarketCopy} from './candidate-markets/portMarkets';
 
 type Port = readonly [name: string, chinese: string, longitude: number, latitude: number, lookup?: string];
@@ -87,9 +90,22 @@ export const countryGateways: Record<string, GatewayMap> = {
   ['Port Klang · Westports','巴生港 · 西港',101.295,2.935,'PORT KELANG WEST'],
   ['Port Klang · Northport','巴生港 · 北港',101.357222,3.037222,'PORT KELANG NORTH'],
  ]},
+ egypt: {id:'818', bounds:[28.7,28.8,33.2,32.1], ports:[
+  ['Alexandria','亚历山大港',29.87,31.19],
+  ['El Dekheila','代盖赫莱港',29.81,31.14],
+  ['Cairo','开罗',31.24,30.04],
+ ]},
  'south-africa': {id:'710', ports:[
   ['Durban','德班',31.03,-29.88],
   ['Johannesburg','约翰内斯堡',28.05,-26.20],
+ ]},
+ kenya: {id:'404', ports:[
+  ['Mombasa','蒙巴萨',39.64,-4.06],
+  ['Nairobi','内罗毕',36.82,-1.29],
+ ]},
+ tanzania: {id:'834', ports:[
+  ['Dar es Salaam','达累斯萨拉姆',39.29,-6.83],
+  ['Dodoma','多多马',35.75,-6.17],
  ]},
  singapore: {id:'702', bounds:[103.56,1.16,104.11,1.49], ports:[['Singapore','新加坡',103.776667,1.283333,'SINGAPORE']]},
  japan: {id:'392', ports:[['Tokyo','东京',139.78,35.62,'TOKYO']]},
@@ -206,6 +222,17 @@ export function countryGatewayLabels(country: string, locale: Language) {
    })),
   };
  }
+ if (country === 'egypt') {
+  const c = egyptCopy[locale === 'ar' ? 'ar' : 'en'];
+  return {
+   title: c.mapTitle,
+   note: c.mapNote,
+   ports: countryGateways[country].ports.map(([name, , longitude, latitude], i) => ({
+    name: c.places[i] ?? name,
+    coordinates: [longitude, latitude] as [number, number],
+   })),
+  };
+ }
  if (country === 'south-africa') {
   const c = southAfricaCopy[locale];
   return {
@@ -213,6 +240,17 @@ export function countryGatewayLabels(country: string, locale: Language) {
    note: c.mapNote,
    ports: countryGateways[country].ports.map(([, , longitude, latitude], i) => ({
     name: i === 0 ? c.durban : c.johannesburg,
+    coordinates: [longitude, latitude] as [number, number],
+   })),
+  };
+ }
+ if (country === 'kenya' || country === 'tanzania') {
+  const c = eastAfricaCopy[country][locale];
+  return {
+   title: sharedCopy[locale].arrivalLink,
+   note: c.summary,
+   ports: countryGateways[country].ports.map(([, , longitude, latitude], i) => ({
+    name: i === 0 ? c.port : c.inland,
     coordinates: [longitude, latitude] as [number, number],
    })),
   };

@@ -218,3 +218,19 @@
   .candidate-port-cards, .candidate-factory-panel { grid-template-columns: minmax(0, 1fr); }
   .candidate-factory-panel img { max-height: 15rem; }
 }
+
+
+.east-africa-air-intro {display:grid; grid-template-columns:minmax(0,1fr) minmax(13rem,19rem); gap:clamp(1.25rem,4vw,3rem); align-items:center;}
+.east-africa-air-intro figure {margin:0;}
+.east-africa-air-intro img {display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:.5rem;}
+.east-africa-air-intro figcaption {margin-block-start:.5rem; font-size:.875rem; color:#526278;}
+.east-africa-market-grid {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.25rem,4vw,3rem);}
+.east-africa-market-grid article {min-width:0;}
+.east-africa-market-grid img {display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:.5rem;}
+.east-africa-market-grid h3 {margin-block:1rem .5rem;}
+.east-africa-trade a svg {display:inline-block; vertical-align:middle; margin-inline-start:.25rem;}
+.east-africa-trade-routes-title {margin-block:clamp(2rem,5vw,4rem) 1rem;}
+@media (max-width:640px) {
+ .east-africa-air-intro,.east-africa-market-grid {grid-template-columns:minmax(0,1fr);}
+ .east-africa-air-intro figure {max-width:19rem;}
+}
