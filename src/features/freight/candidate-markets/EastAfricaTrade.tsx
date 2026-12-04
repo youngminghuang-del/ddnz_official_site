@@ -34,13 +34,19 @@ export function EastAfricaTrade({country, locale}: {country:EastAfricaCountry; l
   <h2 id="local-trade-title">{c.title}</h2>
   <div className="east-africa-market-grid">
    <article>
-    <img {...images.phone} alt={market.phoneAlt} loading="lazy" decoding="async"/>
+    <figure className="m-0">
+     <img {...images.phone} alt={market.phoneAlt} loading="lazy" decoding="async"/>
+     <figcaption className="mt-2 text-sm text-slate-600">{market.phoneAlt}</figcaption>
+    </figure>
     <h3>{c.phoneTitle}</h3>
     <p>{market.phone}</p>
     <a href={prefix+'/phone-cases/'}>{c.phoneLink} <ArrowRight size={16} className="candidate-direction" aria-hidden="true"/></a>
    </article>
    <article>
-    <img {...images.kitchen} alt={market.kitchenAlt} loading="lazy" decoding="async"/>
+    <figure className="m-0">
+     <img {...images.kitchen} alt={market.kitchenAlt} loading="lazy" decoding="async"/>
+     <figcaption className="mt-2 text-sm text-slate-600">{market.kitchenAlt}</figcaption>
+    </figure>
     <h3>{c.kitchenTitle}</h3>
     <p>{market.kitchen}</p>
     <a href={prefix+'/sourcing/commercial-kitchen-equipment-from-china/'}>{c.kitchenLink} <ArrowRight size={16} className="candidate-direction" aria-hidden="true"/></a>
