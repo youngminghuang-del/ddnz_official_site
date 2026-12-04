@@ -140,7 +140,16 @@ export default function RegionContent({ region, locale }: { region: RegionId; lo
           ? country.name[locale] : displayNames.of(countryIso[country.slug]) || country.name.en;
         const focus = handover?.text.focus[country.slug] ?? (locale === 'en' || locale === 'zh' || locale === 'es' ? country.focus[locale] : c.countryPrompt);
         return <a className="freight-country" key={country.slug} href={`${countryPrefix}/shipping-from-china-to-${country.slug}/`}><span className="font-mono text-[#8c7398]">{String(index + 1).padStart(2, '0')}</span><h3>{countryName}</h3><p>{focus}{englishGuideLabel && <small className="freight-english-guide">{englishGuideLabel}</small>}</p><span className="freight-arrow" aria-hidden="true">↗</span></a>;
-      })}</div>
+      })}
+      {region === 'central-america' && locale === 'es' && (
+        <a className="freight-country" href="/es/shipping-from-china-to-guatemala/">
+          <span className="font-mono text-[#8c7398]" aria-hidden="true">{String(data.countries.length + 1).padStart(2, '0')}</span>
+          <h3>Guatemala</h3>
+          <p>Compare el retiro en Puerto Quetzal con la entrega en una bodega de Ciudad de Guatemala.</p>
+          <span className="freight-arrow" aria-hidden="true">↗</span>
+        </a>
+      )}
+      </div>
     </section>
     {region==='latin-america' && <EcuadorRegionEntry locale={locale} prefix={prefix}/>}
     {handover ? <RegionHandoverPhotos handover={handover} /> : region === 'west-africa' ? <NigeriaMarketGuide locale={locale} compact /> : <section id={region === 'europe' ? 'europe-handover' : undefined} className="freight-region-evidence" aria-labelledby="region-evidence-heading"><div className="freight-wrap freight-section">

@@ -1,8 +1,11 @@
 import { ArrowRight } from 'lucide-react';
 import southAfricaCopy from './southAfricaCopy.json';
-import copy from './factoryHandoffCopy.json';
+import existingCopy from './factoryHandoffCopy.json';
+import usCopy from './usCopy.json';
 import eastAfricaCopy from './eastAfricaCopy.json';
 import { candidatePrefix, isEastAfrica, type StandardCandidateCountry, type CandidateLocale } from './model';
+
+const copy = {...existingCopy, 'united-states': usCopy};
 
 const servicePaths = {
  japan: '/sourcing-services/inspection-quality-control/',
@@ -13,6 +16,7 @@ const servicePaths = {
  thailand: '/services/sea-freight/',
  indonesia: '/sourcing-services/inspection-quality-control/',
  philippines: '/sourcing-services/consolidation-export/',
+ 'united-states': '/sourcing-services/consolidation-export/',
 };
 
 function hasFactoryHandoff(country: StandardCandidateCountry): country is keyof typeof servicePaths {
@@ -42,7 +46,8 @@ export function FactoryHandoff({country, locale}: {country: StandardCandidateCou
   </section>;
  }
  if (!hasFactoryHandoff(country)) return null;
- const content = copy[country][locale];
+ const localized = copy[country][locale];
+ const content = 'handoff' in localized ? localized.handoff : localized;
  const {title, steps, link} = content;
  return <section id="factory-handoff" className="candidate-factory-handoff" aria-labelledby="factory-handoff-title">
   <h3 id="factory-handoff-title">{title}</h3>
@@ -50,7 +55,7 @@ export function FactoryHandoff({country, locale}: {country: StandardCandidateCou
    <strong>{heading}</strong>
    <p>{body}</p>
   </li>)}</ol>
-  {'note' in content && <p>{content.note}</p>}
+  {'note' in content && typeof content.note === 'string' && <p>{content.note}</p>}
   <a href={candidatePrefix(locale)+servicePaths[country]}>
    {link}<ArrowRight className="candidate-direction" size={16} aria-hidden="true"/>
   </a>

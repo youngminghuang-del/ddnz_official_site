@@ -20,6 +20,12 @@ export function localizedFee(name,locale){const extra=localizedExtraFee(name,loc
 export function localizedCutoff(text,locale){const keys=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];const fmt=new Intl.DateTimeFormat(locale,{weekday:'short',timeZone:'UTC'});const days=Object.fromEntries(keys.map((k,i)=>[k,fmt.format(new Date(Date.UTC(2020,0,6+i)))]));return text.replace(/^cutting\/ETD[：:]\s*/,freightLocalizations[locale].extra.cutoff+': ').replace(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/g,k=>days[k]);}
 
 export const pacificPorts = {
+ 'LOS ANGELES': {en:'Los Angeles',zh:'洛杉矶',es:'Los Ángeles',fr:'Los Angeles',ru:'Лос-Анджелес',ar:'لوس أنجلوس',pt:'Los Angeles',tr:'Los Angeles'},
+ 'NEW YORK / NEW JERSEY': {en:'New York / New Jersey',zh:'纽约／新泽西',es:'Nueva York / Nueva Jersey',fr:'New York / New Jersey',ru:'Нью-Йорк / Нью-Джерси',ar:'نيويورك / نيوجيرسي',pt:'Nova York / Nova Jersey',tr:'New York / New Jersey'},
+ 'SAVANNAH': {en:'Savannah',zh:'萨凡纳',es:'Savannah',fr:'Savannah',ru:'Саванна',ar:'سافانا',pt:'Savannah',tr:'Savannah'},
+ 'HOUSTON': {en:'Houston',zh:'休斯敦',es:'Houston',fr:'Houston',ru:'Хьюстон',ar:'هيوستن',pt:'Houston',tr:'Houston'},
+ 'CHICAGO': {en:'Chicago',zh:'芝加哥',es:'Chicago',fr:'Chicago',ru:'Чикаго',ar:'شيكاغو',pt:'Chicago',tr:'Chicago'},
+ 'LONG BEACH': {en:'Long Beach',zh:'长滩',es:'Long Beach',fr:'Long Beach',ru:'Лонг-Бич',ar:'لونغ بيتش',pt:'Long Beach',tr:'Long Beach'},
  'LAEM CHABANG': {en:'Laem Chabang',zh:'林查班',es:'Laem Chabang',fr:'Laem Chabang',ru:'Лаемчабанг',ar:'ليم تشابانغ',pt:'Laem Chabang',tr:'Laem Chabang'},
  JAKARTA: {en:'Jakarta',zh:'雅加达',es:'Yakarta',fr:'Jakarta',ru:'Джакарта',ar:'جاكرتا',pt:'Jacarta',tr:'Cakarta'},
  MANILA: {en:'Manila',zh:'马尼拉',es:'Manila',fr:'Manille',ru:'Манила',ar:'مانيلا',pt:'Manila',tr:'Manila'},

@@ -6,7 +6,7 @@ import SeaQuoteGuideZh from './SeaQuoteGuideZh';
 import { FreightServiceBreadcrumb, FreightServiceIntro } from './FreightServiceIntro';
 import { seaServiceFrontCopy } from './seaServiceFrontCopy';
 import { FreightServicePhotos, seaCoverPhotoCopy } from './FreightServicePhotos';
-import {PacificCountryLinks} from './candidate-markets/CandidateRegionLinks';
+import {AfricanCountryLinks, PacificCountryLinks} from './candidate-markets/CandidateRegionLinks';
 import {DoorDeliveryLink} from './DoorDeliveryContent';
 import { useEffect } from 'react';
 import NewFreightEvidence from './NewFreightEvidence';
@@ -101,5 +101,11 @@ export default function SeaFreightContent({ locale }: { locale: FreightLocale })
     <section className="freight-destination-band" id="freight-destinations"><div className="freight-wrap freight-section"><p className="freight-kicker">04 / {t('下一站，哪里？', 'WHERE NEXT?', '¿PRÓXIMO DESTINO?')}</p><h2>{locale === "zh" && <FreightSectionMark icon={Route} />}{t('选市场，再定路线。', 'Choose the market. Then the route.', 'Primero el mercado. Después la ruta.')}</h2><div className="freight-destination-links">{Object.entries(regions).map(([id, region]) => <a key={id} href={`${prefix}/shipping-from-china-to-${id}/`}><span>{region.name[locale]}</span>{locale === 'zh' ? <span className="freight-market-action">查看路线 <ArrowUpRight size={18} aria-hidden="true" /></span> : <span aria-hidden="true">↗</span>}</a>)}</div><a className="freight-specialist-link" href={`${prefix}/services/dangerous-goods-shipping-from-china/`}>{t('危险品、锂电池等特殊货物 → 查看专项运输与装柜记录', 'Dangerous goods or lithium batteries → Specialist shipping and loading records', 'Mercancías peligrosas o baterías → Transporte especializado y registros')}</a></div></section>
     {locale === "zh" ? <SeaQuoteClosingZh quote={quote} /> :
     <section className="freight-wrap freight-section freight-close" id="rfq-form-section"><p className="freight-kicker">{t("先把细节确认清楚","LET’S GET THE DETAILS RIGHT","CONFIRMEMOS LOS DETALLES")}</p><h2>{t('把这票货，\n具体聊一聊。', 'Let’s talk about\nyour actual cargo.', 'Hablemos de\ntu carga concreta.')}</h2><p>{t('发来品名、包装尺寸、毛重、供应商地点与目的地。提货、装柜、到港还是到门，我们逐项确认。', 'Send product details, package dimensions, gross weight, supplier location and destination. We will clarify pickup, loading and port or door delivery scope.', 'Enviar producto, medidas, peso bruto, proveedor y destino. Revisaremos recogida, carga y entrega en puerto o domicilio.')}</p><a className="freight-cta" href={quote}>{t('提交货运需求', 'Discuss your shipment', 'Consultar un envío')} ↗</a><small>{t('DDNZ 协调采购与出口衔接 · 国际货运由华正邦泰执行', 'DDNZ coordinates sourcing and export handover · Freight executed by Heaven Born', 'DDNZ coordina compras y exportación · Transporte por Heaven Born')}</small></section>}
-  {locale === "zh" ? <CountryRouteCarouselZh /> : <PacificCountryLinks locale={locale} />}<DoorDeliveryLink locale={locale} context="services/sea-freight"/></main>;
+  {locale === "zh" ? <>
+   <CountryRouteCarouselZh/>
+   <section className="freight-wrap freight-section">
+    <AfricanCountryLinks locale={locale}/>
+    <a className="mt-4 inline-block underline underline-offset-4" href="/zh-cn/shipping-from-china-to-united-states/">美国海运与内陆交付 ↗</a>
+   </section>
+  </> : <PacificCountryLinks locale={locale} />}<DoorDeliveryLink locale={locale} context="services/sea-freight"/></main>;
 }

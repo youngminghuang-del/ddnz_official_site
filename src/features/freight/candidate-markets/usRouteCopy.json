@@ -1,0 +1,322 @@
+{
+  "zh": {
+    "eyebrow": "中国出运 · 美国交付",
+    "heading": "按卸货港和最终交付地选路线",
+    "ask": "询价 ·",
+    "comparison": "同一目的地，怎么比较直达和转船？",
+    "modes": [
+      [
+        "直达船",
+        "集装箱留在同一条船上，途中可能挂靠其他港口。把实际开船日、卸货码头和预计到港日放在一起比。"
+      ],
+      [
+        "转船",
+        "集装箱在中转港换船。请订舱方写明中转港、接驳船期，以及错过衔接时如何改配。"
+      ]
+    ],
+    "routes": {
+      "west": [
+        "美西",
+        "洛杉矶、长滩",
+        "华南或华东出运，可按洛杉矶和长滩的实际卸货码头分别询整柜价。到南加州仓库时，加上提柜、车架、卸货和还空。"
+      ],
+      "east": [
+        "美东",
+        "纽约／新泽西、萨凡纳",
+        "按最终邮编比较从纽约／新泽西或萨凡纳进港。先把船期、目的港提柜费及到仓公里数放在同一交付口径里比。"
+      ],
+      "gulf": [
+        "美湾",
+        "休斯敦",
+        "德州收货可先核休斯敦港。用实际卸货码头和收货邮编，核港杂、拖车安排和还空地点。"
+      ],
+      "inland": [
+        "内陆到仓",
+        "芝加哥示例",
+        "可比较美国到港后铁路转卡车，或港口直接拖车。分别询到内陆铁路站和到仓邮编，确认清关地点、提货责任及末段派送。"
+      ]
+    },
+    "preference": "询价船期偏好",
+    "compareBoth": "如有，比较直达和转船"
+  },
+  "en": {
+    "eyebrow": "China origin · U.S. delivery",
+    "heading": "Choose a discharge port and final handover",
+    "ask": "Quote ·",
+    "comparison": "How to compare direct and transshipment services",
+    "modes": [
+      [
+        "Direct sailing",
+        "The container stays on one vessel, which may call at other ports. Compare the actual departure, discharge terminal and arrival date."
+      ],
+      [
+        "Transshipment",
+        "The container changes vessels at an intermediate port. Ask for the transfer port, connecting sailing and the plan if the connection is missed."
+      ]
+    ],
+    "routes": {
+      "west": [
+        "West Coast",
+        "Los Angeles, Long Beach",
+        "Quote the two ports against their actual discharge terminals. For a Southern California warehouse, price pickup, chassis, unloading and empty return."
+      ],
+      "east": [
+        "East Coast",
+        "New York/New Jersey, Savannah",
+        "Compare New York/New Jersey or Savannah against the receiving ZIP code. Compare sailing, port pickup and warehouse delivery on the same scope."
+      ],
+      "gulf": [
+        "U.S. Gulf",
+        "Houston",
+        "For Texas cargo, check Houston using the proposed discharge terminal and receiving ZIP code. Confirm local charges, drayage and empty return."
+      ],
+      "inland": [
+        "Inland delivery",
+        "Chicago example",
+        "Compare rail plus local truck or truck from the port. Quote the inland rail ramp and warehouse ZIP separately, and confirm clearance location and each handover."
+      ]
+    },
+    "preference": "Sailing preference for quotes",
+    "compareBoth": "Compare both if available"
+  },
+  "es": {
+    "eyebrow": "Origen en China · Entrega en EE. UU.",
+    "heading": "Elija el puerto y el punto final de entrega",
+    "ask": "Cotizar ·",
+    "comparison": "Cómo comparar servicios directos y con transbordo",
+    "modes": [
+      [
+        "Servicio directo",
+        "El contenedor sigue en el mismo buque aunque haya escalas. Compare la salida, la terminal y la fecha de llegada."
+      ],
+      [
+        "Transbordo",
+        "El contenedor cambia de buque en un puerto intermedio. Solicite el puerto, la conexión y el plan si se pierde la salida."
+      ]
+    ],
+    "routes": {
+      "west": [
+        "Costa oeste",
+        "Los Ángeles, Long Beach",
+        "Cotice cada puerto con su terminal de descarga. Para un almacén en el sur de California, incluya recogida, chasis, descarga y devolución."
+      ],
+      "east": [
+        "Costa este",
+        "Nueva York/Nueva Jersey, Savannah",
+        "Compare ambos puertos según el código postal. Compare salida, recogida y entrega al almacén con el mismo alcance."
+      ],
+      "gulf": [
+        "Golfo de EE. UU.",
+        "Houston",
+        "Para Texas, consulte Houston. Indique la terminal y el código postal. Confirme gastos locales, acarreo y devolución."
+      ],
+      "inland": [
+        "Entrega interior",
+        "Ejemplo de Chicago",
+        "Compare tren con camión local o camión desde el puerto. Cotice por separado la terminal ferroviaria y el almacén e indique dónde se realizará el despacho."
+      ]
+    },
+    "preference": "Preferencia de servicio al cotizar",
+    "compareBoth": "Comparar ambas opciones si están disponibles"
+  },
+  "fr": {
+    "eyebrow": "Départ de Chine · Livraison aux États-Unis",
+    "heading": "Choisir le port et le point de livraison",
+    "ask": "Devis ·",
+    "comparison": "Comparer le direct et le transbordement",
+    "modes": [
+      [
+        "Service direct",
+        "Le conteneur reste sur le même navire, avec d’éventuelles escales. Comparez départ, terminal de déchargement et arrivée."
+      ],
+      [
+        "Transbordement",
+        "Le conteneur change de navire dans un port intermédiaire. Demandez le port, la correspondance et la solution prévue si elle est manquée."
+      ]
+    ],
+    "routes": {
+      "west": [
+        "Côte ouest",
+        "Los Angeles, Long Beach",
+        "Chiffrez chaque port selon son terminal. Pour un entrepôt en Californie du Sud, chiffrez l’enlèvement, le châssis, le déchargement et le retour du vide."
+      ],
+      "east": [
+        "Côte est",
+        "New York/New Jersey, Savannah",
+        "Comparez les deux ports selon le code postal. Comparez traversée, enlèvement et livraison à l’entrepôt à périmètre identique."
+      ],
+      "gulf": [
+        "Golfe des États-Unis",
+        "Houston",
+        "Pour le Texas, vérifiez Houston avec le terminal et le code postal. Confirmez les frais locaux, le camionnage et le retour du vide."
+      ],
+      "inland": [
+        "Livraison intérieure",
+        "Exemple de Chicago",
+        "Comparez rail puis camion ou camion depuis le port. Distinguez le terminal ferroviaire du prix jusqu’à l’entrepôt et précisez le lieu de dédouanement."
+      ]
+    },
+    "preference": "Préférence de service pour le devis",
+    "compareBoth": "Comparer les deux options si disponibles"
+  },
+  "ru": {
+    "eyebrow": "Отправление из Китая · Доставка в США",
+    "heading": "Выберите порт выгрузки и место передачи",
+    "ask": "Рассчитать ·",
+    "comparison": "Как сравнить прямой рейс и перегрузку",
+    "modes": [
+      [
+        "Прямой рейс",
+        "Контейнер остаётся на одном судне, которое может заходить в другие порты. Сверьте выход судна, терминал выгрузки и ожидаемое прибытие."
+      ],
+      [
+        "Перегрузка на другое судно",
+        "Контейнер меняет судно в промежуточном порту. Уточните порт, стыковочный рейс и план при пропуске стыковки."
+      ]
+    ],
+    "routes": {
+      "west": [
+        "Западное побережье",
+        "Лос-Анджелес, Лонг-Бич",
+        "Запросите отдельный расчёт для каждого терминала. При доставке на склад в Южной Калифорнии учтите вывоз, шасси, выгрузку и возврат контейнера."
+      ],
+      "east": [
+        "Восточное побережье",
+        "Нью-Йорк / Нью-Джерси, Саванна",
+        "Сравните два порта с учётом индекса склада. Сопоставьте рейсы, вывоз и доставку при одинаковом объёме услуг."
+      ],
+      "gulf": [
+        "Порты залива",
+        "Хьюстон",
+        "Для Техаса проверьте вариант через Хьюстон. Укажите терминал и ZIP-код, уточните сборы, вывоз и возврат контейнера."
+      ],
+      "inland": [
+        "Внутренняя доставка",
+        "Чикаго как пример",
+        "Сравните железную дорогу с местным автоплечом или прямой вывоз из порта. Разделите расчёты до станции и склада, уточните место таможенного оформления."
+      ]
+    },
+    "preference": "Предпочтение по рейсу для расчёта",
+    "compareBoth": "Сравнить оба варианта при наличии"
+  },
+  "ar": {
+    "eyebrow": "الانطلاق من الصين · التسليم في الولايات المتحدة",
+    "heading": "اختر ميناء التفريغ ونقطة التسليم",
+    "ask": "تسعير ·",
+    "comparison": "كيفية مقارنة الشحن المباشر وتبديل السفينة",
+    "modes": [
+      [
+        "إبحار مباشر",
+        "تبقى الحاوية على السفينة نفسها، وقد تتوقف السفينة في موانئ أخرى. قارن موعد المغادرة ومحطة التفريغ والوصول."
+      ],
+      [
+        "تبديل السفينة",
+        "تنتقل الحاوية إلى سفينة أخرى في ميناء وسيط. اطلب اسم الميناء والرحلة التالية وخطة التعامل مع فواتها."
+      ]
+    ],
+    "routes": {
+      "west": [
+        "الساحل الغربي",
+        "لوس أنجلوس، لونغ بيتش",
+        "اطلب سعراً منفصلاً لكل محطة تفريغ. عند التسليم في جنوب كاليفورنيا، تحقق من الاستلام والهيكل والتفريغ وإعادة الحاوية."
+      ],
+      "east": [
+        "الساحل الشرقي",
+        "نيويورك / نيوجيرسي، سافانا",
+        "قارن الميناءين وفق الرمز البريدي. قارن الإبحار والاستلام والتسليم إلى المستودع ضمن النطاق نفسه."
+      ],
+      "gulf": [
+        "الخليج الأمريكي",
+        "هيوستن",
+        "للشحن إلى تكساس، تحقق من هيوستن. حدد المحطة والرمز البريدي وراجع الرسوم والنقل وإعادة الحاوية."
+      ],
+      "inland": [
+        "التسليم الداخلي",
+        "شيكاغو مثالاً",
+        "قارن القطار مع شاحنة محلية أو شاحنة من الميناء. اطلب سعراً منفصلاً للمحطة الداخلية وللمستودع وأكد موقع التخليص."
+      ]
+    },
+    "preference": "تفضيل الإبحار لطلب السعر",
+    "compareBoth": "قارن الخيارين إذا توفرا"
+  },
+  "pt": {
+    "eyebrow": "Origem na China · Entrega nos EUA",
+    "heading": "Escolha o porto e o ponto de entrega",
+    "ask": "Cotar ·",
+    "comparison": "Como comparar serviço direto e transbordo",
+    "modes": [
+      [
+        "Serviço direto",
+        "O contêiner permanece no mesmo navio, que pode fazer escalas. Compare partida, terminal de descarga e chegada."
+      ],
+      [
+        "Transbordo",
+        "O contêiner é transferido para outro navio. Solicite porto, conexão e plano caso a conexão seja perdida."
+      ]
+    ],
+    "routes": {
+      "west": [
+        "Costa oeste",
+        "Los Angeles, Long Beach",
+        "Cote cada porto com seu terminal. Para armazém no sul da Califórnia, confira retirada, chassi, descarga e devolução."
+      ],
+      "east": [
+        "Costa leste",
+        "Nova York/Nova Jersey, Savannah",
+        "Compare os portos considerando o CEP. Compare embarque, retirada e entrega ao armazém com o mesmo escopo."
+      ],
+      "gulf": [
+        "Golfo dos EUA",
+        "Houston",
+        "Para o Texas, verifique Houston com o terminal e CEP reais. Confirme taxas locais, retirada e retorno do vazio."
+      ],
+      "inland": [
+        "Entrega no interior",
+        "Chicago como exemplo",
+        "Compare trem com caminhão local ou caminhão desde o porto. Separe a cotação até o terminal ferroviário e até o armazém e confirme o local do despacho."
+      ]
+    },
+    "preference": "Preferência de serviço para cotação",
+    "compareBoth": "Comparar as duas opções se disponíveis"
+  },
+  "tr": {
+    "eyebrow": "Çin çıkışlı · ABD teslim",
+    "heading": "Boşaltma limanını ve teslim noktasını seçin",
+    "ask": "Fiyat iste ·",
+    "comparison": "Doğrudan ve aktarmalı seferleri karşılaştırın",
+    "modes": [
+      [
+        "Doğrudan sefer",
+        "Konteyner aynı gemide kalır, gemi başka limanlara uğrayabilir. Kalkışı, boşaltma terminalini ve varışı karşılaştırın."
+      ],
+      [
+        "Aktarmalı sefer",
+        "Konteyner ara limanda gemi değiştirir. Aktarma limanını, bağlantı seferini ve bağlantı kaçarsa uygulanacak planı sorun."
+      ]
+    ],
+    "routes": {
+      "west": [
+        "Batı kıyısı",
+        "Los Angeles, Long Beach",
+        "Her limanı kendi boşaltma terminaliyle fiyatlandırın. Güney Kaliforniya’da depoya teslim için alım, şasi, boşaltma ve boş iadeyi kontrol edin."
+      ],
+      "east": [
+        "Doğu kıyısı",
+        "New York/New Jersey, Savannah",
+        "Depo posta koduna göre iki limanı karşılaştırın. Seferi, limandan alımı ve depoya teslimi aynı kapsamda değerlendirin."
+      ],
+      "gulf": [
+        "ABD Körfezi",
+        "Houston",
+        "Teksas için Houston’ı değerlendirin. Terminali ve posta kodunu belirtip yerel ücretleri, kara naklini ve boş iadeyi doğrulayın."
+      ],
+      "inland": [
+        "İç bölge teslimi",
+        "Chicago örneği",
+        "Tren ve yerel kamyonu limandan doğrudan kamyonla karşılaştırın. İç demiryolu terminali ile depo için ayrı fiyat isteyin ve gümrükleme yerini doğrulayın."
+      ]
+    },
+    "preference": "Teklif için sefer tercihi",
+    "compareBoth": "Varsa iki seçeneği karşılaştır"
+  }
+}

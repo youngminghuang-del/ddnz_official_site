@@ -5,6 +5,9 @@ import { originNamesEn } from '../rates/copy.mjs';
 import southAfricaCopy from './southAfricaCopy.json';
 import eastAfricaCopy from './eastAfricaCopy.json';
 import guide from './marketGuideCopy.json';
+import evidence from './usEvidenceCopy.json';
+import { UsFreightPhoto } from './UsFreightPhotos';
+import { UsFreightReference } from './UsFreightReference';
 import { candidateCopy, isEastAfrica, isSeaCandidate, seaCountryCopy, seaMarketBadges, type StandardCandidateCountry, type CandidateLocale } from './model';
 
 export const marketGuide = guide;
@@ -27,6 +30,7 @@ const ports = {
  thailand: pacificPorts['LAEM CHABANG'],
  indonesia: pacificPorts.JAKARTA,
  philippines: pacificPorts.MANILA,
+ 'united-states': pacificPorts['LOS ANGELES'],
  netherlands: { en:'Rotterdam', zh:'鹿特丹', es:'Róterdam', fr:'Rotterdam', ru:'Роттердам', ar:'روتردام', pt:'Roterdã', tr:'Rotterdam' },
  'united-kingdom': { en:'Southampton', zh:'南安普敦', es:'Southampton', fr:'Southampton', ru:'Саутгемптон', ar:'ساوثهامبتون', pt:'Southampton', tr:'Southampton' },
  france: { en:'Le Havre', zh:'勒阿弗尔', es:'Le Havre', fr:'Le Havre', ru:'Гавр', ar:'لوهافر', pt:'Le Havre', tr:'Le Havre' },
@@ -61,7 +65,7 @@ export function MarketRateOverview({ country, locale, rows }: {
  const originCodes = [...new Set(selected.map(row => row.origin))];
  const originLabels = originCodes.map(origin => origins[origin] || origin);
  return <section id="cost-transit" className="gulf-section candidate-market-guide" aria-labelledby="cost-transit-title">
-  <h2 id="cost-transit-title">{c.costTitle.replace('{port}', country === 'south-africa' ? southAfricaCopy[locale].durban : isEastAfrica(country) ? eastAfricaCopy[country][locale].port : ports[country][locale])}</h2>
+  <h2 id="cost-transit-title">{country === 'united-states' ? evidence[locale].title : c.costTitle.replace('{port}', country === 'south-africa' ? southAfricaCopy[locale].durban : isEastAfrica(country) ? eastAfricaCopy[country][locale].port : ports[country][locale])}</h2>
   {selected.length>0 && <>
    <div className="candidate-rate-summary">
     <div className="candidate-rate-transit">
@@ -85,6 +89,7 @@ export function MarketRateOverview({ country, locale, rows }: {
    </table>}
    <p>{c.scope}</p>
   </>}
+  {country === 'united-states' && <UsFreightReference locale={locale} />}
   <p>{c.other}</p>
  </section>;
 }
@@ -103,6 +108,7 @@ export function MarketImportRules({ country, locale }: {country: StandardCandida
     { icon:ReceiptText, badge:tax, title:rules.taxTitle, text:rules.taxBody },
     { icon:ShieldCheck, badge:check, title:rules.checkTitle, text:rules.checkBody },
    ]}/>
+   {country === 'united-states' && <UsFreightPhoto locale={locale} kind="customs"/>}
    {reference && <p><a href={reference.url} target="_blank" rel="noreferrer"><bdi>{reference.name}</bdi> <span aria-hidden="true">↗</span></a></p>}
   </section>;
  }
