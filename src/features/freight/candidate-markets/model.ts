@@ -1,6 +1,9 @@
 import { COMPANY } from '../../../config/companyIdentity';
+import { syriaCopy } from './syriaCopy';
 import { guatemalaCopy } from './guatemalaCopy';
 import { ugandaCopy } from './ugandaCopy';
+import { newZealandCopy } from './newZealandCopy';
+import { thailandDeliveryCopy } from './thailandDeliveryCopy';
 import { egyptCopy } from './egyptCopy';
 import { freightDestinationLanguages, navigationPrefixes, supportedNavigationLanguages } from '../../../lib/productLanguageRouting';
 import type { Language } from '../../../i18n/translations';
@@ -38,7 +41,7 @@ export const southeastAsiaCountrySlugs = ['vietnam', 'malaysia', 'singapore', 't
 export const pacificCandidateSlugs = [...pacificCountrySlugs, ...eastAsiaCountrySlugs, ...southeastAsiaCountrySlugs] as const;
 const seaCandidateSlugs = [...pacificCandidateSlugs, ...eastAfricaSlugs, 'south-africa', 'united-states'] as const;
 const standardCandidateSlugs = [...europeCandidateSlugs, ...seaCandidateSlugs] as const;
-export const candidateSlugs = [...standardCandidateSlugs, ...portMarketSlugs, 'egypt', 'guatemala', 'uganda'] as const;
+export const candidateSlugs = [...standardCandidateSlugs, ...portMarketSlugs, 'egypt', 'guatemala', 'uganda', 'new-zealand', 'syria'] as const;
 export type StandardCandidateCountry = typeof standardCandidateSlugs[number];
 type SeaCandidate = typeof seaCandidateSlugs[number];
 export const isSeaCandidate = (slug: string): slug is SeaCandidate => seaCandidateSlugs.includes(slug as SeaCandidate);
@@ -57,6 +60,10 @@ export function seaCountryCopy(country: SeaCandidate, locale: CandidateLocale) {
    documentText: c.importText,
    steps: [c.importText, c.taxBody, c.checkBody],
   };
+ }
+ if (country === 'thailand' && (locale === 'en' || locale === 'zh')) {
+  const {title, intro, summary, routeText} = thailandDeliveryCopy[locale];
+  return {...seaMarketCopy.thailand[locale], title, intro, summary, routeText};
  }
  if (!isEastAfrica(country)) return seaMarketCopy[country][locale];
  const c = eastAfricaCopy[country][locale];
@@ -90,7 +97,9 @@ export function candidateLocale(language: string): CandidateLocale | undefined {
 }
 export const candidatePath = (slug: CandidateCountry, locale: CandidateLocale) => `${candidatePrefix(locale)}/shipping-from-china-to-${slug}/`;
 export const candidateData = {
+ syria: {iso:'SY'},
  guatemala: {iso:'GT'},
+ 'new-zealand': {iso:'NZ'},
  uganda: {iso:'UG'},
  egypt: {iso:'EG'},
  netherlands: { iso: 'NL', gateway: 'Rotterdam', airport: 'AMS' },
@@ -171,12 +180,21 @@ export function candidateInfo(slug: CandidateCountry, locale: CandidateLocale) {
   const c = egyptCopy[locale === 'ar' ? 'ar' : 'en'];
   return {slug, locale, prefix:candidatePrefix(locale), name:c.name, url:origin+candidatePath(slug, locale), title:c.searchTitle+' | DDNZ', description:c.description, language:candidateLanguage(locale)};
  }
+ if (slug === 'new-zealand') {
+  const {name, searchTitle, description} = newZealandCopy[locale === 'zh' ? 'zh' : 'en'];
+  return {slug, locale, prefix:candidatePrefix(locale), name, url:origin+candidatePath(slug,locale), title:searchTitle+' | DDNZ', description, language:candidateLanguage(locale)};
+ }
+ if (slug === 'syria') {
+  const {name, searchTitle, description} = syriaCopy[locale === 'zh' ? 'zh' : 'en'];
+  return {slug, locale, prefix:candidatePrefix(locale), name, url:origin+candidatePath(slug,locale), title:searchTitle+' | DDNZ', description, language:candidateLanguage(locale)};
+ }
  if (slug === 'guatemala' || slug === 'uganda') {
   const {name, searchTitle, description} = slug === 'guatemala' ? guatemalaCopy : ugandaCopy[locale === 'zh' ? 'zh' : 'en'];
   return {slug, locale, prefix:candidatePrefix(locale), name, url:origin+candidatePath(slug,locale), title:searchTitle+' | DDNZ', description, language:candidateLanguage(locale)};
  }
  const {name,title,intro} = isPortMarketCountry(slug) ? portMarketCopy[slug][locale] : candidateCopy(slug, locale);
  const search = slug === 'united-states' ? [usCopy[locale].searchTitle, usCopy[locale].searchDescription]
+  : slug === 'thailand' && (locale === 'en' || locale === 'zh') ? [thailandDeliveryCopy[locale].searchTitle, thailandDeliveryCopy[locale].description]
   : isEastAfrica(slug) && (locale === 'en' || locale === 'zh') ? eastAfricaSearch[slug][locale]
   : [title, intro];
  return {slug, locale, prefix:candidatePrefix(locale), name, url:origin+candidatePath(slug,locale), title:search[0]+' | DDNZ', description:search[1], language:candidateLanguage(locale)};
@@ -185,19 +203,26 @@ export function candidateInfo(slug: CandidateCountry, locale: CandidateLocale) {
 export function candidateTrail(slug: CandidateCountry, locale: CandidateLocale) {
  const p = candidateInfo(slug,locale);
  const c = sharedCopy[locale];
+ if (slug === 'syria') return [
+  {name:c.home,path:p.prefix+'/'},
+  {name:locale === 'zh' ? '中东货运' : 'Middle East freight',path:p.prefix+'/shipping-from-china-to-middle-east/'},
+  {name:p.name,path:candidatePath(slug,locale)},
+ ];
  if (slug === 'guatemala') return [
   {name:c.home,path:p.prefix+'/'},
   {name:'América Central',path:p.prefix+'/shipping-from-china-to-central-america/'},
   {name:p.name,path:candidatePath(slug,locale)},
  ];
- return [{name:c.home,path:p.prefix+'/'},(isSeaCandidate(slug) || slug === 'uganda' || slug === 'egypt' || slug === 'morocco' || slug === 'turkey' ? {name:candidateSeaLabel(locale),path:p.prefix+'/services/sea-freight/'} : {name:c.europe,path:p.prefix+'/shipping-from-china-to-europe/'}),{name:p.name,path:candidatePath(slug,locale)}];
+ return [{name:c.home,path:p.prefix+'/'},(isSeaCandidate(slug) || slug === 'new-zealand' || slug === 'uganda' || slug === 'egypt' || slug === 'morocco' || slug === 'turkey' ? {name:candidateSeaLabel(locale),path:p.prefix+'/services/sea-freight/'} : {name:c.europe,path:p.prefix+'/shipping-from-china-to-europe/'}),{name:p.name,path:candidatePath(slug,locale)}];
 }
 
 export function candidateSchema(slug: CandidateCountry, locale: CandidateLocale) {
  const p = candidateInfo(slug,locale);
  const c = slug === 'egypt' ? {...egyptCopy[locale === 'ar' ? 'ar' : 'en'], serviceType:candidateSeaLabel(locale)}
   : slug === 'guatemala' ? {...guatemalaCopy, serviceType:candidateSeaLabel(locale)}
+  : slug === 'syria' ? syriaCopy[locale === 'zh' ? 'zh' : 'en']
   : slug === 'uganda' ? ugandaCopy[locale === 'zh' ? 'zh' : 'en']
+  : slug === 'new-zealand' ? newZealandCopy[locale === 'zh' ? 'zh' : 'en']
   : isPortMarketCountry(slug) ? {...portMarketCopy[slug][locale], serviceType:sharedCopy[locale].serviceType}
   : candidateCopy(slug, locale);
  return {'@context':'https://schema.org','@graph':[
