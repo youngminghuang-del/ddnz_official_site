@@ -71,6 +71,10 @@ function countryGuideLink(guide: CountryFreightGuide, language: 'zh' | 'en') {
 }
 const labelPositions: Record<BaseRegion,[number,number]> = {'middle-east':[740,390],'central-asia':[850,125],europe:[540,105],'north-america':[280,115],'latin-america':[285,495],africa:[550,475],oceania:[1010,565]};
 
+const middleEastBadgeOffsets: Record<string, [number, number]> = {
+ 'jebel-ali': [21, 29], jeddah: [-30, 43],
+};
+
 const badgeOffsets: Record<string, [number, number]> = {
   'jebel-ali': [-19, 27], khorgos: [-14, -25], rotterdam: [-40, 10], hamburg: [16, -33],
   'los-angeles': [-18, 27], vancouver: [-27, -26], callao: [-29, 15], santos: [27, 18],
@@ -129,7 +133,8 @@ export default function WorldFreightMap({ language, expanded = false }: { langua
       const [x, y] = project([...node.coordinates])!;
       const active = selected === 'all' || node.region === selected;
       const overviewBadge = selected === 'all' ? node.overviewBadge : undefined;
-      const [dx, dy] = expanded ? overviewBadge ?? node.badge ?? badgeOffsets[node.id] : [
+      const regionalBadge = selected === 'middle-east' ? middleEastBadgeOffsets[node.id] : undefined;
+      const [dx, dy] = expanded ? regionalBadge ?? overviewBadge ?? node.badge ?? badgeOffsets[node.id] : [
         node.id === 'sydney' ? 30 : node.id === 'melbourne' ? -30 : 0,
         node.id === 'sydney' ? -35 : node.id === 'melbourne' ? 35 : index % 2 === 0 ? 35 : -35,
       ];
