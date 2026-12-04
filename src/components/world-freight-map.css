@@ -11,3 +11,118 @@
 
 .world-freight-badge line{stroke:#b9a2ca;stroke-width:1}.world-freight-badge circle{fill:#fff;stroke:#c7b0d7;stroke-width:1}.world-freight-number{stroke:none}.world-freight-badge text{dominant-baseline:auto}
 @media(max-width:480px){.world-freight-badge circle{r:24px}.world-freight-number{font-size:28px}}
+
+.world-freight--refreshed { scroll-margin-top: 80px; }
+.world-freight--refreshed .world-freight-figure svg { border-color: #d5e1e7; border-radius: 8px; }
+.world-freight--refreshed .world-freight-water { fill: #e8f0f4; }
+.world-freight--refreshed .world-freight-land { fill: #f9faf8; stroke: #cddbe2; }
+.world-freight--refreshed .world-freight-china { fill: #d1bce2; stroke: #8963a5; stroke-width: 1; }
+.world-freight--refreshed .world-freight-line { stroke: #a9543e; stroke-width: 2.15; opacity: .78; }
+.world-freight--refreshed .world-freight-line-overview { stroke-width: 1.3; opacity: .44; }
+.world-freight--refreshed .world-freight-origin text {
+  fill: #44305b;
+  font-size: 17px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: #e8f0f4;
+  stroke-width: 4px;
+}
+.world-freight--refreshed .world-freight-muted { opacity: .28; }
+.world-freight--refreshed .world-freight-figure figcaption { color: #516979; }
+@media (max-width: 620px) {
+  .world-freight--refreshed .world-freight-origin text { font-size: 26px; }
+  .world-freight--refreshed .world-freight-badge circle { r: 20px; }
+  .world-freight--refreshed .world-freight-number { font-size: 24px; }
+}
+
+.world-freight--refreshed .world-freight-line-secondary { stroke-width: .85; opacity: .21; }
+.world-freight-expand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 8px 14px;
+  border: 1px solid #d9d0e2;
+  border-radius: 5px;
+  color: #553473;
+  background: #f7f3fa;
+  font-size: .82rem;
+  font-weight: 690;
+  cursor: pointer;
+}
+.world-freight-expand:hover { background: #f0e8f6; }
+
+.world-freight-recent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 22px;
+  margin-top: 19px;
+  padding-block: 4px;
+  border-block: 1px solid #e3e7ec;
+}
+.world-freight-recent h3 { color: #20354c; font-size: .9rem; font-weight: 740; }
+.world-freight-recent ul { display: flex; flex-wrap: wrap; column-gap: 16px; margin: 0; padding: 0; list-style: none; }
+.world-freight-recent a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  color: #643b82;
+  font-size: .85rem;
+  font-weight: 680;
+  text-underline-offset: 3px;
+}
+.world-freight-recent a:hover { text-decoration: underline; }
+.world-freight-recent svg { width: .95rem; height: .95rem; flex: none; }
+.world-freight-guide-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #e4e8eb;
+  border-radius: 10px;
+}
+.world-freight-guide-actions { display: flex; flex-wrap: wrap; column-gap: 13px; }
+.world-freight-guide-actions a { min-height: 44px; text-underline-offset: 3px; }
+.world-freight-guide-actions a:hover { text-decoration: underline; }
+@media (max-width: 480px) {
+  .world-freight-recent { column-gap: 12px; padding-top: 8px; }
+  .world-freight-guide-card { padding: 12px; }
+  .world-freight-guide-actions { row-gap: 0; }
+}
+
+.world-freight--refreshed .world-freight-line-current {
+  stroke: #a6513c;
+  stroke-width: 2;
+  opacity: .85;
+}
+.world-freight-map-link { cursor: pointer; }
+.world-freight-pin .world-freight-pin-hit {
+  fill: transparent;
+  stroke: none;
+  pointer-events: all;
+}
+.world-freight-map-link .world-freight-current-label {
+  fill: #4d286a;
+  font-size: 20px;
+  font-weight: 750;
+  stroke: #eef3f4;
+}
+.world-freight-map-link:hover .world-freight-current-label,
+.world-freight-map-link:focus-visible .world-freight-current-label {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.world-freight-map-link:hover .world-freight-badge circle,
+.world-freight-map-link:focus-visible .world-freight-badge circle {
+  stroke: #744692;
+  stroke-width: 2;
+}
+@media (max-width: 480px) {
+  .world-freight-map-link .world-freight-current-label { display: inline; font-size: 26px; }
+  .world-freight-pin .world-freight-pin-hit { r: 44px; }
+}

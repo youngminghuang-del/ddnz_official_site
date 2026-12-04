@@ -1,6 +1,8 @@
 import type { Language } from '../../i18n/translations';
 import { localizedPacificPort } from './locales/index.mjs';
 
+import { localizedCountryMarket } from './candidate-markets/country-locales';
+import { localizedFreightLabels } from './candidate-markets/country-locales/labels';
 import { egyptCopy } from './candidate-markets/egyptCopy';
 import southAfricaCopy from './candidate-markets/southAfricaCopy.json';
 import eastAfricaCopy from './candidate-markets/eastAfricaCopy.json';
@@ -265,6 +267,18 @@ export function countryGatewayLabels(country: string, locale: Language) {
    note,
    ports: inland.points.map(([name, longitude, latitude]) => ({
     name: inlandCities[name][locale], coordinates: [longitude, latitude] as [number, number],
+   })),
+  };
+ }
+ const localized = localizedCountryMarket(country, locale);
+ if (localized) {
+  const {mapTitle, mapNote} = localizedFreightLabels[locale];
+  return {
+   title: mapTitle,
+   note: mapNote,
+   ports: countryGateways[country].ports.map(([, , longitude, latitude], i) => ({
+    name: localized.copy.places[i],
+    coordinates: [longitude, latitude] as [number, number],
    })),
   };
  }

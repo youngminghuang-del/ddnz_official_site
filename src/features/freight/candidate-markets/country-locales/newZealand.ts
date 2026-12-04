@@ -1,0 +1,58 @@
+import type { CountryFreightLocales } from './types';
+
+export const newZealandLocales: CountryFreightLocales = {
+ fr: {
+  title:'Transport de Chine vers la Nouvelle-Zélande',
+  intro:'Comparez le fret maritime en groupage (LCL) et en conteneur complet (FCL) vers Auckland, Tauranga ou Lyttelton. Précisez si vous retirez la marchandise au terminal ou si vous souhaitez une livraison après dédouanement.',
+  places:['Auckland','Tauranga','Lyttelton'],
+  routes:[['Retrait au terminal d’Auckland','Indiquez le terminal ou le dépôt de dégroupage. Confirmez les conditions de mise à disposition et les délais de franchise.'],['Tauranga et transport intérieur','Précisez si la livraison s’arrête à Tauranga ou se poursuit par le rail jusqu’à MetroPort Auckland. Demandez un prix pour chaque tronçon.'],['Lyttelton et île du Sud','Précisez le point de retrait ou l’adresse finale près de Christchurch. Confirmez l’accès du camion et les moyens de déchargement.']],
+  costs:[['Groupage ou conteneur complet','Comparez des devis jusqu’au même point. Pour le LCL, demandez le minimum facturable et les frais de dégroupage. Pour le FCL, vérifiez les délais de franchise et la restitution du conteneur vide.'],['Frais en Nouvelle-Zélande','Faites préciser les frais de terminal, de contrôle, de stockage et de livraison. Le dédouanement ainsi que les droits et taxes doivent être identifiés sur le devis.']],
+  documents:[['Documents de base','Préparez la facture, la liste de colisage, le document de transport et les références de l’importateur. Confirmez avec le courtier les justificatifs propres au produit.'],['Biosécurité et emballages en bois','Vérifiez avec le MPI les exigences d’inspection et de propreté du conteneur. Si la norme NIMP 15 s’applique, contrôlez le traitement et le marquage des palettes ou caisses avant expédition.']],
+  questions:[['Tauranga convient-il à une livraison à Auckland ?','Comparez le passage par MetroPort avec un retrait à Auckland. Le devis doit préciser le lieu de mise à disposition et le coût du dernier kilomètre.']],
+ },
+ es: {
+  title:'Envíos desde China a Nueva Zelanda',
+  intro:'Compare el flete marítimo de carga consolidada (LCL) y de contenedor completo (FCL) a Auckland, Tauranga o Lyttelton. Indique si necesita retiro en terminal o entrega después del despacho aduanero.',
+  places:['Auckland','Tauranga','Lyttelton'],
+  routes:[['Retiro en terminal de Auckland','Identifique la terminal o el depósito de desconsolidación. Confirme cómo se libera la mercancía y los días libres en destino.'],['Tauranga y transporte interior','Indique si el trayecto termina en Tauranga o continúa por ferrocarril a MetroPort Auckland. Solicite el precio de cada tramo.'],['Lyttelton e Isla Sur','Indique el lugar de retiro o la dirección final en la zona de Christchurch. Confirme el acceso del camión y los medios para descargar.']],
+  costs:[['Carga consolidada o contenedor completo','Compare cotizaciones hasta el mismo punto. En LCL, revise el mínimo facturable y la desconsolidación. En FCL, revise los días libres y la devolución del contenedor vacío.'],['Gastos en Nueva Zelanda','Solicite por separado los gastos de terminal, inspección, almacenaje y entrega. La cotización debe identificar el despacho, los aranceles y los impuestos.']],
+  documents:[['Documentos básicos','Prepare la factura, la lista de empaque, el documento de transporte y los datos del importador. Verifique con su agente qué documentos exige el producto.'],['Bioseguridad y embalaje de madera','Confirme con el MPI los requisitos de inspección y limpieza del contenedor. Cuando corresponda la NIMF 15, compruebe el tratamiento y el marcado de palés o cajas antes de embarcar.']],
+  questions:[['¿Sirve Tauranga para entregar en Auckland?','Compare la ruta por MetroPort con el retiro en Auckland. La cotización debe indicar el punto de liberación y el costo de la entrega final.']],
+ },
+ ru: {
+  title:'Доставка грузов из Китая в Новую Зеландию',
+  intro:'Сравните морскую доставку сборного груза (LCL) и целого контейнера (FCL) через Окленд, Таурангу или Литтелтон. Укажите, нужен ли самовывоз с терминала или доставка после таможенного оформления.',
+  places:['Окленд','Тауранга','Литтелтон'],
+  routes:[['Самовывоз с терминала в Окленде','Укажите терминал или склад расконсолидации. Уточните условия выдачи и бесплатный период хранения.'],['Тауранга и внутренняя перевозка','Уточните, заканчивается ли маршрут в Тауранге или продолжается по железной дороге до MetroPort Auckland. Запросите цену каждого участка.'],['Литтелтон и Южный остров','Назовите место самовывоза или адрес в районе Крайстчерча. Проверьте подъезд для грузовика и условия разгрузки.']],
+  costs:[['Сборная отправка или целый контейнер','Сравнивайте предложения до одной точки. Для LCL уточняйте минимальный тариф и расконсолидацию, для FCL — бесплатный период и возврат порожнего контейнера.'],['Расходы в Новой Зеландии','Запросите разбивку расходов на терминал, досмотр, хранение и доставку. Отдельно уточните таможенное оформление, пошлины и налоги.']],
+  documents:[['Основные документы','Подготовьте инвойс, упаковочный лист, транспортный документ и реквизиты импортёра. Уточните у брокера, какие документы нужны для вашего товара.'],['Биобезопасность и деревянная тара','Уточните требования MPI к досмотру и чистоте контейнера. Если применяется МСФМ № 15, проверьте обработку и маркировку поддонов или ящиков до отправки.']],
+  questions:[['Подходит ли Тауранга для доставки в Окленд?','Сравните перевозку через MetroPort с самовывозом в Окленде. Запросите точку выдачи и стоимость доставки до адреса.']],
+ },
+ ar: {
+  title:'الشحن من الصين إلى نيوزيلندا',
+  intro:'قارن الشحن البحري المجمّع (LCL) وشحن الحاوية الكاملة (FCL) إلى أوكلاند أو تاورانغا أو ليتلتون. حدّد ما إذا كنت تريد الاستلام من المحطة أو التوصيل بعد التخليص الجمركي.',
+  places:['أوكلاند','تاورانغا','ليتلتون'],
+  routes:[['الاستلام من محطة أوكلاند','حدّد المحطة أو مستودع تفريغ الشحنات المجمّعة. تحقّق من شروط الاستلام وفترة السماح.'],['تاورانغا والنقل الداخلي','وضّح إن كانت الرحلة تنتهي في تاورانغا أو تستمر بالقطار إلى متروبورت أوكلاند. اطلب تسعير كل مرحلة على حدة.'],['ليتلتون والجزيرة الجنوبية','أرسل نقطة الاستلام أو العنوان النهائي قرب كرايستشيرش. تحقّق من إمكانية وصول الشاحنة وتوفّر معدات التفريغ.']],
+  costs:[['الشحن المجمّع أو الحاوية الكاملة','قارن الأسعار حتى نقطة التسليم نفسها. تحقّق من الحد الأدنى للرسوم وتفريغ الشحنة المجمّعة، أو من فترة السماح ومكان إعادة الحاوية الفارغة.'],['التكاليف في نيوزيلندا','اطلب بيان رسوم المحطة والفحص والتخزين والتوصيل. تحقّق من بنود التخليص الجمركي والرسوم والضرائب.']],
+  documents:[['المستندات الأساسية','جهّز الفاتورة وقائمة التعبئة ومستند النقل وبيانات المستورد. تحقّق مع المخلّص من المستندات اللازمة لسلعتك.'],['الأمن الحيوي والتغليف الخشبي','تحقّق لدى وزارة الصناعات الأولية (MPI) من متطلبات الفحص ونظافة الحاوية. عند انطباق المعيار الدولي رقم 15، تأكّد من معالجة الطبليات أو الصناديق الخشبية ووسمها قبل الشحن.']],
+  questions:[['هل تصلح تاورانغا لتسليم البضاعة في أوكلاند؟','قارن مسار متروبورت بالاستلام مباشرةً في أوكلاند. اطلب تحديد نقطة الاستلام وتكلفة التوصيل النهائي.']],
+ },
+ pt: {
+  title:'Transporte de cargas da China para a Nova Zelândia',
+  intro:'Compare o frete marítimo de carga consolidada (LCL) e contêiner completo (FCL) para Auckland, Tauranga ou Lyttelton. Indique se prefere retirar no terminal ou receber a carga após o desembaraço.',
+  places:['Auckland','Tauranga','Lyttelton'],
+  routes:[['Retirada no terminal em Auckland','Informe o terminal ou o recinto de desconsolidação. Confirme as condições de liberação e o prazo livre.'],['Tauranga e transporte interno','Informe se o percurso termina em Tauranga ou segue de trem para o MetroPort Auckland. Peça a cotação de cada trecho.'],['Lyttelton e Ilha Sul','Informe o ponto de retirada ou o endereço final na região de Christchurch. Confirme o acesso do caminhão e os recursos para descarga.']],
+  costs:[['Carga consolidada ou contêiner completo','Compare cotações até o mesmo ponto. Para LCL, verifique o mínimo cobrado e a desconsolidação. Para FCL, confira o prazo livre e a devolução do contêiner vazio.'],['Despesas na Nova Zelândia','Peça a discriminação dos custos de terminal, inspeção, armazenagem e entrega. Identifique também o desembaraço, os direitos aduaneiros e os tributos.']],
+  documents:[['Documentos essenciais','Separe a fatura, o romaneio, o documento de transporte e os dados do importador. Confirme com o despachante as exigências para o produto.'],['Biossegurança e embalagem de madeira','Consulte o MPI sobre os requisitos de inspeção e limpeza do contêiner. Se a NIMF 15 for aplicável, confira o tratamento e a marcação de paletes e caixas antes do embarque.']],
+  questions:[['Posso usar Tauranga para entregar em Auckland?','Compare a conexão via MetroPort com a retirada em Auckland. Confirme o ponto de liberação e o preço da entrega final.']],
+ },
+ tr: {
+  title:'Çin’den Yeni Zelanda’ya yük taşımacılığı',
+  intro:'Auckland, Tauranga ve Lyttelton için parsiyel (LCL) ve komple konteyner (FCL) deniz navlununu karşılaştırın. Yükü terminalden mi alacağınızı, yoksa gümrük sonrası adrese mi teslim istediğinizi belirtin.',
+  places:['Auckland','Tauranga','Lyttelton'],
+  routes:[['Auckland terminalinden teslim alma','Terminali ya da ayrıştırma deposunu belirtin. Yükün teslim koşullarını ve serbest süreyi teyit edin.'],['Tauranga ve iç taşıma','Yükün Tauranga’da mı teslim edileceğini, yoksa demiryoluyla MetroPort Auckland’a mı gideceğini belirtin. Her etap için ayrı fiyat isteyin.'],['Lyttelton ve Güney Adası','Teslim alma noktasını veya Christchurch çevresindeki nihai adresi bildirin. Kamyon erişimini ve boşaltma olanaklarını teyit edin.']],
+  costs:[['Parsiyel veya komple konteyner','Teklifleri aynı teslim noktasına kadar karşılaştırın. LCL için asgari ücret ve ayrıştırmayı, FCL için serbest süreyi ve boş konteyner iadesini sorun.'],['Yeni Zelanda’daki masraflar','Terminal, kontrol, depolama ve teslimat masraflarını kalem kalem isteyin. Gümrükleme, vergiler ve harçları da netleştirin.']],
+  documents:[['Temel belgeler','Faturayı, çeki listesini, taşıma belgesini ve ithalatçı bilgilerini hazırlayın. Ürüne özel belgeleri müşavirle doğrulayın.'],['Biyogüvenlik ve ahşap ambalaj','Konteyner temizliği ve kontrol koşullarını MPI ile teyit edin. ISPM 15 uygulanıyorsa palet ve ahşap sandıkların işlem ve işaretlerini sevkten önce kontrol edin.']],
+  questions:[['Auckland’a teslimat için Tauranga kullanılabilir mi?','MetroPort aktarmasını Auckland terminalinden teslimle karşılaştırın. Yükün alınacağı yeri ve nihai teslimat ücretini teyit edin.']],
+ },
+};
