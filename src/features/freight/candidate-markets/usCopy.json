@@ -1,0 +1,386 @@
+{
+  "en": {
+    "searchTitle": "Shipping from China to the USA | Port & Inland Quotes",
+    "searchDescription": "Compare China to USA sea freight by discharge port. Ask for Los Angeles, New York or Houston pickup, or rail and truck delivery inland.",
+    "ddpLink": "North America LCL DDP eligibility",
+    "name": "United States",
+    "title": "Shipping from China to the United States",
+    "intro": "Compare sea freight from China to the U.S. West Coast, East Coast or Gulf, and onward rail or truck delivery inland. Check the discharge port, handover point and any vessel transfer before comparing rates and transit.",
+    "summary": "Share the Chinese origin, container type and receiving ZIP code. Before loading, send the factory and stuffing details for ISF 10+2 to the importer or broker.",
+    "gatewayHeading": "From the discharge terminal to the final handover",
+    "gatewayText": "Confirm the port, terminal and carrier release. For inland freight, also confirm the rail ramp, customs location, handover responsibilities and local delivery.",
+    "inlandText": "Give the warehouse ZIP code, appointment window and unloading requirements. Confirm drayage, chassis, waiting time and empty return in the quote.",
+    "routeText": "Compare the loading port and vessel schedule on the same route. Confirm the actual departure and discharge terminal before booking.",
+    "documentText": "Match the invoice, packing list and bill of lading against the actual cargo. Verify manufacturer details, country of origin and HTS classification with the importer or broker.",
+    "door": "List terminal pickup, drayage, chassis, warehouse appointment, unloading and empty return. Quote customs brokerage and duties separately.",
+    "importHeading": "Identify the U.S. importer before loading",
+    "importText": "Confirm the Importer of Record and the party filing the Importer Security Filing (ISF). The ISF importer or its agent files with CBP.",
+    "steps": [
+      "Identify the U.S. importer, verify the bond and agree who will file ISF.",
+      "Send invoice, packing list, bill of lading details and factory data before the filer’s cutoff.",
+      "Confirm customs and carrier release before terminal pickup and delivery."
+    ],
+    "taxTitle": "Check HTS classification and the customs bond",
+    "taxBody": "Confirm classification, value and origin with the importer or broker. Check applicable duties and the required customs bond for the entry.",
+    "checkTitle": "Confirm release and terminal pickup",
+    "checkBody": "Arrange drayage after confirming customs and carrier release, the terminal appointment and empty return.",
+    "handoff": {
+      "title": "Which ISF 10+2 details should a Chinese factory pass to the U.S. filer?",
+      "steps": [
+        [
+          "Manufacturer and goods",
+          "Collect the actual manufacturer or supplier’s legal name and address, country of origin, product description and packing list. Have the filer confirm the HTS classification."
+        ],
+        [
+          "Stuffing location and consolidator",
+          "Record the actual stuffing address and the stuffer or consolidator’s name and address, including when multiple factories share a container."
+        ],
+        [
+          "Broker handoff",
+          "Send the worksheet and bill of lading details to the ISF importer or its agent before its cutoff. CBP generally requires the first eight ISF fields at least 24 hours before loading on the U.S.-bound vessel. Confirm the timing and any updates with the filer."
+        ]
+      ],
+      "link": "See factory consolidation and export coordination"
+    },
+    "freightQuestion": [
+      "Can I use a Los Angeles rate for a Long Beach delivery?",
+      "Ask for a separate quote if the booking discharges at Long Beach. Give the terminal, container type and receiving ZIP code so pickup and delivery can be priced correctly."
+    ]
+  },
+  "zh": {
+    "searchTitle": "中国到美国海运｜分港报价与内陆到仓",
+    "searchDescription": "比较中国到美国美西、美东和美湾海运报价。按洛杉矶、纽约或休斯敦等卸货港核价，再确认铁路接驳、卡车派送和收货邮编。",
+    "ddpLink": "查看北美拼箱 DDP 可询价条件",
+    "name": "美国",
+    "title": "中国到美国货运",
+    "intro": "比较中国到美国美西、美东和美湾的海运，或到港转铁路、卡车送往内陆。按卸货港、交付地点和是否转船核对报价及时效。",
+    "summary": "询价时提供中国起运地、柜型和收货邮编。装船前把 ISF 10+2 所需的工厂和装柜资料交给进口方或报关代理。",
+    "gatewayHeading": "从卸货码头到最终交付点",
+    "gatewayText": "先确认实际卸货港、码头和船公司放货。走内陆联运时，再确认铁路站、清关地点、交接责任和最后一程。",
+    "inlandText": "提供仓库邮编、预约时段和卸货要求。核对拖车、车架、等候和还空是否计入报价。",
+    "routeText": "比较船期时按起运港和船名核对，订舱前确认实际开船日与卸货码头。",
+    "documentText": "把商业发票、装箱单和提单与实货核对。向进口方或报关代理确认实际生产商、原产地和美国税号 HTS。",
+    "door": "分别列码头提柜、拖车、车架、预约、卸货和还空。报关服务费与进口关税单列。",
+    "importHeading": "装船前确认美国进口方",
+    "importText": "确认进口申报主体（Importer of Record）和负责 ISF 的一方。由 ISF 进口方或其代理向 CBP 申报。",
+    "steps": [
+      "确定美国进口方，核对海关保证金，并约定谁负责 ISF 申报。",
+      "按申报方截点交接发票、装箱单、提单信息和工厂资料。",
+      "确认海关及船公司放货后，安排提柜和送仓。"
+    ],
+    "taxTitle": "核对美国税号和海关保证金",
+    "taxBody": "请进口方或报关代理核对商品归类、申报价值和原产地，确认适用关税及这票所需的海关保证金。",
+    "checkTitle": "海关与船公司放货后再安排提柜",
+    "checkBody": "发车前确认海关和船公司的放货状态、码头预约及还空地点。",
+    "handoff": {
+      "title": "美国海运 ISF 10+2，需要中国工厂交接哪些资料？",
+      "steps": [
+        [
+          "实际生产商与货物",
+          "逐家收集实际生产商或供应商的法定名称和地址、产品原产地、品名和装箱单，请申报方确认 HTS。"
+        ],
+        [
+          "装柜地址与拼柜方",
+          "多家工厂合柜时，记录实际装柜地址，以及负责装柜或拼柜的企业名称和地址。"
+        ],
+        [
+          "交给进口方或代理",
+          "按对方截点交接资料表和提单信息。CBP 通常要求前八项在装上驶往美国的船舶至少 24 小时前申报，具体时间及后续更新与申报方确认。"
+        ]
+      ],
+      "link": "查看中国端集货与出口交接服务"
+    },
+    "freightQuestion": [
+      "洛杉矶的参考价可以用来估长滩吗？",
+      "提单卸货港为长滩时，请填实际码头、柜型及仓库邮编，单独核对海运、提柜和派送费用。"
+    ]
+  },
+  "es": {
+    "searchTitle": "Flete de China a EE. UU. | Puerto y entrega interior",
+    "searchDescription": "Compare el flete marítimo de China a EE. UU. Cotice recogida en Los Ángeles, Nueva York o Houston y entrega interior por tren o camión.",
+    "ddpLink": "Consultar condiciones de DDP LCL a Norteamérica",
+    "name": "Estados Unidos",
+    "title": "Envíos de China a Estados Unidos",
+    "intro": "Compare el flete de China a la costa oeste, la costa este o el golfo de EE. UU. y la entrega interior por tren o camión. Compare precios y plazos según el puerto, el punto de entrega y el transbordo.",
+    "summary": "Indique el origen en China, el contenedor y el código postal de destino. Envíe al importador o agente los datos de fábrica y llenado para el ISF 10+2 antes de cargar.",
+    "gatewayHeading": "De la terminal de descarga al punto de entrega",
+    "gatewayText": "Confirme puerto, terminal y liberación de la naviera. Para entregas interiores, confirme la terminal ferroviaria, el lugar de despacho y las entregas.",
+    "inlandText": "Proporcione código postal, cita y requisitos de descarga. Confirme el acarreo, el chasis, la espera y la devolución del contenedor vacío.",
+    "routeText": "Compare salidas para el mismo puerto de origen. Confirme el buque y la terminal al reservar.",
+    "documentText": "Coteje factura, lista de empaque y conocimiento de embarque con la carga. Revise el fabricante, el origen y la clasificación HTS con el importador o el agente.",
+    "door": "Desglose recogida, acarreo, chasis, cita, descarga y devolución. Separe el despacho y los aranceles.",
+    "importHeading": "Confirme el importador estadounidense antes de cargar",
+    "importText": "Identifique al importador registrado y al responsable del ISF. El importador responsable del ISF o su agente presenta la declaración ante CBP.",
+    "steps": [
+      "Identifique al importador y verifique la garantía y quién presenta el ISF.",
+      "Entregue factura, lista de empaque, datos del conocimiento y de fábrica antes del cierre del declarante.",
+      "Confirme la liberación antes del retiro y la entrega."
+    ],
+    "taxTitle": "Clasificación HTS y garantía aduanera",
+    "taxBody": "Verifique clasificación, valor y origen con el importador o agente. Confirme los aranceles aplicables y la garantía aduanera requerida.",
+    "checkTitle": "Liberación y recogida en terminal",
+    "checkBody": "Antes de enviar el camión, confirme la liberación por aduanas y naviera, la cita y la devolución del vacío.",
+    "handoff": {
+      "title": "Qué datos del ISF 10+2 debe entregar una fábrica china",
+      "steps": [
+        [
+          "Fabricante y mercancía",
+          "Reúna el nombre y la dirección legales del fabricante o proveedor real, el país de origen, la descripción y la lista de empaque. El declarante verifica el HTS."
+        ],
+        [
+          "Lugar de llenado y consolidador",
+          "Registre la dirección de llenado y el nombre y la dirección de la empresa que llena o consolida el contenedor, también si participan varias fábricas."
+        ],
+        [
+          "Entrega al declarante",
+          "Envíe los datos y el conocimiento al importador ISF o su agente antes de su cierre. CBP suele exigir los primeros ocho campos al menos 24 horas antes de cargar el buque rumbo a EE. UU. Confirme el plazo y las actualizaciones con el declarante."
+        ]
+      ],
+      "link": "Ver consolidación y exportación desde China"
+    },
+    "freightQuestion": [
+      "¿Puedo usar la referencia de Los Ángeles para Long Beach?",
+      "Cotice por separado si el conocimiento indica Long Beach. Indique terminal, tipo de contenedor y código postal del almacén."
+    ]
+  },
+  "fr": {
+    "searchTitle": "Fret Chine–États-Unis | Ports et livraison intérieure",
+    "searchDescription": "Comparez le fret maritime Chine–États-Unis par port de déchargement. Chiffrez le retrait à Los Angeles, New York ou Houston et l’acheminement intérieur.",
+    "ddpLink": "Vérifier les conditions du DDP LCL en Amérique du Nord",
+    "name": "États-Unis",
+    "title": "Transport de Chine vers les États-Unis",
+    "intro": "Comparez le fret de Chine vers les côtes ouest et est ou le golfe des États-Unis, puis l’acheminement intérieur par rail ou camion. Comparez coûts et délais selon le port, le lieu de remise et le transbordement.",
+    "summary": "Indiquez l’origine en Chine, le conteneur et le code postal. Transmettez à l’importateur ou au courtier les données d’usine et d’empotage pour l’ISF 10+2 avant chargement.",
+    "gatewayHeading": "Du terminal de déchargement au point de livraison",
+    "gatewayText": "Confirmez le port, le terminal et la libération par la compagnie. Pour l’acheminement intérieur, précisez le terminal ferroviaire, le dédouanement et les responsabilités.",
+    "inlandText": "Indiquez le code postal, le créneau et les moyens de déchargement. Vérifiez le camionnage, le châssis, l’attente et la restitution dans le devis.",
+    "routeText": "Comparez les départs au même port de chargement. Confirmez le navire et le terminal lors de la réservation.",
+    "documentText": "Rapprochez facture, liste de colisage et connaissement de la marchandise réelle. Vérifiez le fabricant, l’origine et le classement HTS avec l’importateur ou le courtier.",
+    "door": "Détaillez l’enlèvement, le camionnage, le châssis, le rendez-vous, le déchargement et le retour du vide. Chiffrez séparément le dédouanement et les droits.",
+    "importHeading": "Confirmer l’importateur américain avant le chargement",
+    "importText": "Identifiez l’importateur officiel et le responsable de l’ISF. L’importateur ISF ou son mandataire dépose la déclaration auprès de CBP.",
+    "steps": [
+      "Identifiez l’importateur et vérifiez la garantie ainsi que le déclarant ISF.",
+      "Transmettez la facture, le colisage, le connaissement et les données d’usine avant la clôture du déclarant.",
+      "Confirmez les mainlevées avant l’enlèvement et la livraison."
+    ],
+    "taxTitle": "Classement HTS et garantie douanière",
+    "taxBody": "Vérifiez avec l’importateur ou le courtier le classement, la valeur et l’origine. Confirmez les droits applicables et la garantie requise.",
+    "checkTitle": "Mainlevée et enlèvement au terminal",
+    "checkBody": "Avant d’envoyer le camion, confirmez la mainlevée douanière, la libération par la compagnie, le créneau et le retour du vide.",
+    "handoff": {
+      "title": "Quelles données ISF 10+2 demander à une usine chinoise ?",
+      "steps": [
+        [
+          "Fabricant et marchandises",
+          "Relevez le nom légal et l’adresse du fabricant ou fournisseur réel, le pays d’origine, la désignation et le colisage. Le déclarant vérifie le classement HTS."
+        ],
+        [
+          "Lieu d’empotage et groupeur",
+          "Indiquez l’adresse réelle d’empotage et les coordonnées du groupeur ou de l’empoteur, y compris si plusieurs usines partagent le conteneur."
+        ],
+        [
+          "Transmission au déclarant",
+          "Remettez les données et les références du connaissement à l’importateur ISF ou à son agent avant sa clôture. CBP demande généralement les huit premiers champs au moins 24 heures avant le chargement sur le navire à destination des États-Unis. Confirmez le délai et les mises à jour avec le déclarant."
+        ]
+      ],
+      "link": "Voir la consolidation et l’exportation depuis la Chine"
+    },
+    "freightQuestion": [
+      "Le tarif de référence de Los Angeles vaut-il pour Long Beach ?",
+      "Demandez un devis distinct si le connaissement indique Long Beach. Précisez le terminal, le conteneur et le code postal de l’entrepôt."
+    ]
+  },
+  "ru": {
+    "searchTitle": "Морской фрахт из Китая в США | Порты и доставка",
+    "searchDescription": "Сравните морской фрахт из Китая в США по портам. Запросите выдачу в Лос-Анджелесе, Нью-Йорке или Хьюстоне и доставку до склада.",
+    "ddpLink": "Условия сборной доставки DDP в Северную Америку",
+    "name": "США",
+    "title": "Доставка грузов из Китая в США",
+    "intro": "Сравните морские перевозки из Китая на западное и восточное побережья США или в порты залива, а также доставку вглубь страны по железной дороге или автотранспортом. Уточните порт выгрузки, место передачи и перегрузки.",
+    "summary": "Укажите место отправления в Китае, тип контейнера и ZIP-код. До погрузки передайте импортёру или брокеру сведения о фабрике и загрузке для ISF 10+2.",
+    "gatewayHeading": "От терминала выгрузки до места передачи",
+    "gatewayText": "Подтвердите порт, терминал и выпуск перевозчиком. Для внутренних маршрутов также уточните железнодорожный терминал, место оформления и ответственность за передачу.",
+    "inlandText": "Укажите индекс ZIP, время приёмки и условия выгрузки. Проверьте, входят ли тягач, шасси, ожидание и возврат контейнера.",
+    "routeText": "Сравнивайте рейсы из одного порта отправления. При бронировании уточните судно и терминал выгрузки.",
+    "documentText": "Сверьте инвойс, упаковочный лист и коносамент с грузом. Уточните производителя, происхождение и код HTS с импортёром или брокером.",
+    "door": "Укажите отдельно вывоз из терминала, доставку, шасси, приёмку, выгрузку и возврат порожнего контейнера. Оформление и пошлины вынесите отдельно.",
+    "importHeading": "Подтвердите импортёра в США до погрузки",
+    "importText": "Определите импортёра, ответственного за ввоз, и сторону, подающую ISF. Сведения в CBP направляет импортёр ISF или его агент.",
+    "steps": [
+      "Определите импортёра, проверьте гарантию и согласуйте, кто подаёт ISF.",
+      "Передайте инвойс, упаковочный лист, сведения коносамента и данные фабрики до срока, указанного декларантом.",
+      "Подтвердите выпуск до вывоза из порта и доставки."
+    ],
+    "taxTitle": "Код HTS и таможенная гарантия",
+    "taxBody": "Сверьте код, стоимость и происхождение с импортёром или брокером. Уточните применимые пошлины и требуемую гарантию.",
+    "checkTitle": "Выпуск и вывоз с терминала",
+    "checkBody": "Перед отправкой машины подтвердите выпуск таможней и перевозчиком, слот вывоза и место возврата контейнера.",
+    "handoff": {
+      "title": "Какие данные для ISF 10+2 запросить у китайской фабрики",
+      "steps": [
+        [
+          "Производитель и товар",
+          "Соберите юридическое название и адрес фактического производителя или поставщика, страну происхождения, описание товара и упаковочный лист. Код HTS подтверждает декларант."
+        ],
+        [
+          "Место загрузки и консолидатор",
+          "Запишите фактический адрес загрузки, название и адрес компании, которая загружает или консолидирует контейнер. Это касается и сборки от нескольких заводов."
+        ],
+        [
+          "Передача сведений",
+          "Передайте сведения и данные коносамента импортёру ISF или его агенту. Первые восемь полей CBP обычно требует не менее чем за 24 часа до погрузки на судно в США. Срок и обновления согласуйте с декларантом."
+        ]
+      ],
+      "link": "Консолидация и экспорт из Китая"
+    },
+    "freightQuestion": [
+      "Подходит ли ориентир для Лос-Анджелеса при выгрузке в Лонг-Бич?",
+      "При выгрузке в Лонг-Бич запросите отдельный расчёт. Укажите терминал, тип контейнера и индекс ZIP склада."
+    ]
+  },
+  "ar": {
+    "searchTitle": "الشحن من الصين إلى أمريكا | الموانئ والتسليم الداخلي",
+    "searchDescription": "قارن أسعار الشحن البحري من الصين إلى الولايات المتحدة حسب ميناء التفريغ. اطلب تسعير الاستلام في لوس أنجلوس أو نيويورك أو هيوستن والنقل الداخلي.",
+    "ddpLink": "تحقّق من شروط الشحن الجزئي DDP إلى أمريكا الشمالية",
+    "name": "الولايات المتحدة",
+    "title": "الشحن من الصين إلى الولايات المتحدة",
+    "intro": "قارن الشحن البحري من الصين إلى الساحل الغربي أو الشرقي أو موانئ الخليج الأمريكي، ثم التسليم الداخلي بالقطار أو الشاحنة. قارن السعر والمدة حسب ميناء التفريغ ونقطة التسليم وأي تبديل للسفينة.",
+    "summary": "حدد نقطة الانطلاق في الصين ونوع الحاوية والرمز البريدي. سلّم المستورد أو المخلّص بيانات المصنع والتعبئة لإقرار ISF 10+2 قبل التحميل.",
+    "gatewayHeading": "من محطة التفريغ إلى نقطة التسليم",
+    "gatewayText": "أكد الميناء والمحطة وإذن الناقل. للشحن الداخلي، حدد محطة القطار ومكان التخليص ومسؤوليات التسليم.",
+    "inlandText": "حدد الرمز البريدي وموعد الاستلام وطريقة التفريغ. تحقق من شمول النقل البري والهيكل والانتظار وإعادة الحاوية.",
+    "routeText": "قارن الرحلات من ميناء التحميل نفسه. تحقق من السفينة ومحطة التفريغ عند الحجز.",
+    "documentText": "طابق الفاتورة وقائمة التعبئة وبوليصة الشحن مع البضاعة. راجع اسم المصنع والمنشأ وتصنيف HTS مع المستورد أو المخلص.",
+    "door": "افصل الاستلام من المحطة والنقل البري والهيكل والموعد والتفريغ وإعادة الحاوية. اذكر التخليص والرسوم الجمركية كبنود مستقلة.",
+    "importHeading": "تأكيد المستورد الأمريكي قبل التحميل",
+    "importText": "حدد المستورد المسجل والطرف المسؤول عن تقديم ISF. يقدّم مستورد ISF أو وكيله الإقرار إلى الجمارك الأمريكية CBP.",
+    "steps": [
+      "حدد المستورد، وتحقق من الضمان ومن سيقدّم ISF.",
+      "سلّم الفاتورة وقائمة التعبئة وبيانات البوليصة والمصنع قبل الموعد الذي يحدده مقدّم الإقرار.",
+      "أكد الإفراج قبل الاستلام والتسليم."
+    ],
+    "taxTitle": "تصنيف HTS والضمان الجمركي",
+    "taxBody": "راجع التصنيف والقيمة والمنشأ مع المستورد أو المخلص. تحقق من الرسوم المطبقة والضمان المطلوب.",
+    "checkTitle": "الإفراج والاستلام من المحطة",
+    "checkBody": "قبل إرسال الشاحنة، تحقق من الإفراج الجمركي وإذن الناقل وموعد الاستلام وموقع إعادة الحاوية.",
+    "handoff": {
+      "title": "ما بيانات ISF 10+2 التي يطلبها المستورد من المصنع الصيني؟",
+      "steps": [
+        [
+          "المصنّع والبضاعة",
+          "اجمع الاسم القانوني والعنوان الفعلي للمصنّع أو المورد وبلد المنشأ ووصف البضاعة وقائمة التعبئة. يراجع مقدّم الإقرار تصنيف HTS."
+        ],
+        [
+          "مكان التعبئة والمجمّع",
+          "سجّل عنوان التعبئة الفعلي واسم وعنوان الجهة التي تعبئ أو تجمع الشحنة، بما في ذلك الشحن من عدة مصانع في حاوية واحدة."
+        ],
+        [
+          "تسليم البيانات",
+          "أرسل البيانات ومراجع البوليصة إلى مستورد ISF أو وكيله. تطلب CBP عادةً تقديم أول ثمانية حقول قبل 24 ساعة على الأقل من التحميل على السفينة المتجهة إلى الولايات المتحدة. أكد الموعد والتحديثات مع مقدّم الإقرار."
+        ]
+      ],
+      "link": "خدمات تجميع الشحنات والتصدير من الصين"
+    },
+    "freightQuestion": [
+      "هل ينطبق مرجع لوس أنجلوس على لونغ بيتش؟",
+      "اطلب عرضاً منفصلاً إذا كان التفريغ في لونغ بيتش. حدد المحطة ونوع الحاوية والرمز البريدي للمستودع."
+    ]
+  },
+  "pt": {
+    "searchTitle": "Frete China–EUA | Cotação por porto e entrega interna",
+    "searchDescription": "Compare o frete marítimo China–EUA por porto de descarga. Cote retirada em Los Angeles, Nova York ou Houston e entrega interna.",
+    "ddpLink": "Consultar condições de DDP LCL para a América do Norte",
+    "name": "Estados Unidos",
+    "title": "Transporte da China para os Estados Unidos",
+    "intro": "Compare o frete da China para a costa oeste, a costa leste ou o golfo dos EUA, além da entrega no interior por trem ou caminhão. Confira porto, ponto de entrega e transbordo ao comparar preço e prazo.",
+    "summary": "Informe a origem na China, o tipo de contêiner e o CEP. Envie ao importador ou despachante os dados da fábrica e da estufagem para o ISF 10+2 antes do embarque.",
+    "gatewayHeading": "Do terminal de descarga ao ponto de entrega",
+    "gatewayText": "Confirme porto, terminal e liberação da companhia. Para entrega no interior, confirme terminal ferroviário, local do despacho e responsabilidades na transferência.",
+    "inlandText": "Informe o CEP, o horário agendado e os requisitos de descarga. Confira transporte rodoviário, chassi, espera e devolução.",
+    "routeText": "Compare saídas do mesmo porto de origem. Confirme o navio e o terminal de descarga na reserva.",
+    "documentText": "Confira fatura, lista de volumes e conhecimento de embarque com a carga. Verifique fabricante, origem e classificação HTS com o importador ou despachante.",
+    "door": "Discrimine retirada do terminal, transporte, chassi, agendamento, descarga e devolução. Separe despacho e tributos.",
+    "importHeading": "Confirme o importador nos EUA antes do embarque",
+    "importText": "Identifique o importador registrado e o responsável pelo ISF. O importador responsável pelo ISF ou seu agente apresenta a declaração à CBP.",
+    "steps": [
+      "Identifique o importador, confirme a garantia e defina quem apresenta o ISF.",
+      "Envie a fatura, a lista de volumes, os dados do conhecimento e da fábrica antes do prazo do declarante.",
+      "Confirme as liberações antes da retirada e entrega."
+    ],
+    "taxTitle": "Classificação HTS e garantia aduaneira",
+    "taxBody": "Confirme classificação, valor e origem com o importador ou despachante. Verifique os tributos aplicáveis e a garantia exigida.",
+    "checkTitle": "Liberação e retirada do terminal",
+    "checkBody": "Confirme a liberação da alfândega e da companhia marítima, o agendamento e a devolução antes de enviar o caminhão.",
+    "handoff": {
+      "title": "Quais dados do ISF 10+2 pedir à fábrica chinesa?",
+      "steps": [
+        [
+          "Fabricante e mercadoria",
+          "Reúna nome legal e endereço do fabricante ou fornecedor real, país de origem, descrição e lista de volumes. O declarante confirma a classificação HTS."
+        ],
+        [
+          "Local da estufagem e consolidador",
+          "Registre o endereço real de estufagem e o nome e endereço da empresa responsável, inclusive quando várias fábricas compartilham o contêiner."
+        ],
+        [
+          "Envio ao declarante",
+          "Envie os dados e as referências do conhecimento ao importador ISF ou ao agente. A CBP geralmente exige os oito primeiros campos pelo menos 24 horas antes do carregamento no navio com destino aos EUA. Confirme prazos e atualizações com o declarante."
+        ]
+      ],
+      "link": "Veja a consolidação e exportação pela China"
+    },
+    "freightQuestion": [
+      "Posso usar o preço de Los Angeles para Long Beach?",
+      "Solicite outra cotação se a descarga for em Long Beach. Informe terminal, tipo de contêiner e CEP do armazém."
+    ]
+  },
+  "tr": {
+    "searchTitle": "Çin’den ABD’ye deniz navlunu | Liman ve iç teslimat",
+    "searchDescription": "Çin’den ABD’ye deniz navlununu varış limanına göre karşılaştırın. Los Angeles, New York veya Houston teslimi ile tren ve kamyon seçeneklerini fiyatlandırın.",
+    "ddpLink": "Kuzey Amerika LCL DDP koşullarını inceleyin",
+    "name": "ABD",
+    "title": "Çin’den ABD’ye yük taşımacılığı",
+    "intro": "Çin’den ABD’nin batı ve doğu kıyılarına veya Körfez limanlarına deniz taşımacılığını ve iç bölgelere tren ya da kamyonla teslimi karşılaştırın. Fiyat ve süreyi değerlendirirken limanı, teslim noktasını ve aktarmayı kontrol edin.",
+    "summary": "Çin’deki çıkış noktasını, konteyner tipini ve alıcının posta kodunu bildirin. Yüklemeden önce ISF 10+2 için fabrika ve konteyner yükleme bilgilerini ithalatçıya veya müşavire iletin.",
+    "gatewayHeading": "Boşaltma terminalinden teslim noktasına",
+    "gatewayText": "Limanı, terminali ve taşıyıcının teslim iznini doğrulayın. İç bölge taşımalarında demiryolu terminalini, gümrükleme yerini ve teslim sorumluluklarını da belirleyin.",
+    "inlandText": "Posta kodu, teslim randevusu ve boşaltma koşullarını bildirin. Kara nakli, şasi, bekleme ve boş iadenin fiyata dahil olup olmadığını kontrol edin.",
+    "routeText": "Aynı yükleme limanından çıkan seferleri karşılaştırın. Rezervasyonda gemiyi ve boşaltma terminalini doğrulayın.",
+    "documentText": "Fatura, çeki listesi ve konşimentoyu yükle karşılaştırın. Üreticiyi, menşei ve HTS sınıflandırmasını ithalatçı veya müşavirle doğrulayın.",
+    "door": "Terminalden alım, kara nakli, şasi, randevu, boşaltma ve boş iade kalemlerini ayrı yazın. Gümrükleme ve vergileri ayrıca gösterin.",
+    "importHeading": "Yüklemeden önce ABD’deki ithalatçıyı belirleyin",
+    "importText": "Kayıtlı ithalatçıyı ve ISF beyanını kimin vereceğini doğrulayın. Beyanı ISF ithalatçısı veya yetkili temsilcisi CBP’ye verir.",
+    "steps": [
+      "İthalatçıyı belirleyin, teminatı ve ISF beyanını kimin vereceğini doğrulayın.",
+      "Fatura, çeki listesi, konşimento bilgileri ve fabrika verilerini beyan sahibinin belirttiği sürede iletin.",
+      "Konteyneri almadan ve teslim etmeden önce izinleri doğrulayın."
+    ],
+    "taxTitle": "HTS sınıflandırması ve gümrük teminatı",
+    "taxBody": "Sınıflandırmayı, kıymeti ve menşei ithalatçı veya müşavirle kontrol edin. Uygulanacak vergileri ve gerekli teminatı doğrulayın.",
+    "checkTitle": "Teslim izni ve terminalden alım",
+    "checkBody": "Aracı göndermeden önce gümrük ve taşıyıcı teslim iznini, terminal randevusunu ve boş iade noktasını doğrulayın.",
+    "handoff": {
+      "title": "ISF 10+2 için Çin’deki fabrikadan hangi bilgiler istenir?",
+      "steps": [
+        [
+          "Üretici ve eşya",
+          "Gerçek üretici veya tedarikçinin ticari unvanını ve adresini, menşe ülkesini, ürün açıklamasını ve çeki listesini alın. HTS sınıflandırmasını beyan sahibi doğrular."
+        ],
+        [
+          "Yükleme yeri ve konsolidatör",
+          "Fiili konteyner yükleme adresini, yükleyen veya birleştiren firmanın adını ve adresini kaydedin. Birden fazla fabrika aynı konteyneri kullandığında da bu bilgileri alın."
+        ],
+        [
+          "Beyan sahibine teslim",
+          "Bilgileri ve konşimento kayıtlarını ISF ithalatçısına veya temsilcisine iletin. CBP genellikle ilk sekiz alanı ABD’ye giden gemiye yüklemeden en az 24 saat önce ister. Kesin süreyi ve güncellemeleri beyan sahibiyle doğrulayın."
+        ]
+      ],
+      "link": "Çin’de konsolidasyon ve ihracat hizmetlerini inceleyin"
+    },
+    "freightQuestion": [
+      "Los Angeles referans fiyatı Long Beach için geçerli mi?",
+      "Boşaltma Long Beach’teyse ayrı teklif isteyin. Terminali, konteyner tipini ve depo posta kodunu belirtin."
+    ]
+  }
+}

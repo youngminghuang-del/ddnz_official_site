@@ -41,6 +41,7 @@ async function fixture(t) {
   }
   // These model the actual finalizer, fallback, Vite copy, and Notion redirects.
   await put(root, 'dist/screen-protectors/brief/index.html', page('/screen-protectors/brief/', 'noindex, nofollow, noarchive'));
+  await put(root, 'dist/media-credits/us-freight/index.html', page('/media-credits/us-freight/', 'noindex'));
   await put(root, 'dist/404.html', page('/'));
   await put(root, 'public/yandex_d492e0480d36c2c1.html', verification);
   await put(root, 'dist/yandex_d492e0480d36c2c1.html', verification);
@@ -84,13 +85,14 @@ test('complete finished output passes API and CLI with exact artifact owners and
   const report = await auditDeploymentFiles({ projectRoot: root });
   assert.deepEqual(report.issues, []);
   assert.equal(report.ok, true);
-  assert.deepEqual(report.summary, { htmlFiles: publicRoutes.length + 9, sitemapPages: publicRoutes.length, explicitArtifacts: 9, failures: 0 });
+  assert.deepEqual(report.summary, { htmlFiles: publicRoutes.length + 10, sitemapPages: publicRoutes.length, explicitArtifacts: 10, failures: 0 });
   assert.deepEqual(report.inventory.filter(file => file.owner !== 'sitemap'), [
     { file: '404.html', owner: 'spa-fallback' },
     { file: 'ar/blog/saber-2025/index.html', owner: 'article-redirect' },
     { file: 'audio-speakers/index.html', owner: 'legacy-alias' },
     { file: 'blog/old-article/index.html', owner: 'article-redirect' },
     { file: 'commercial-kitchen/index.html', owner: 'legacy-alias' },
+    { file: 'media-credits/us-freight/index.html', owner: 'media-credits' },
     { file: 'mobile-accessories/index.html', owner: 'legacy-alias' },
     { file: 'outdoor-products/index.html', owner: 'legacy-alias' },
     { file: 'screen-protectors/brief/index.html', owner: 'noindex-brief' },
@@ -154,7 +156,7 @@ test('all 19 previously observed index copies fail deterministically, regardless
   assert.equal(first.status, 1);
   assert.equal(first.stderr, second.stderr);
   assert.match(first.stderr, /STRAY_INDEX_COPY.*"screen-protectors\/index 2\.html"/);
-  assert.equal(JSON.parse(first.stdout).htmlFiles, publicRoutes.length + 9 + 19);
+  assert.equal(JSON.parse(first.stdout).htmlFiles, publicRoutes.length + 10 + 19);
   assert.equal(await snapshot(root), before);
 });
 

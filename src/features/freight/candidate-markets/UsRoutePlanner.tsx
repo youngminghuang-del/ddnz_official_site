@@ -1,0 +1,64 @@
+import {useState} from 'react';
+import {ArrowRight, ArrowDown} from 'lucide-react';
+import {localizedPacificPort} from '../locales/index.mjs';
+import type {quoteLinkProps} from '../../../lib/quoteLinkPolicy.mjs';
+import type {CandidateLocale} from './model';
+import routeCopy from './usRouteCopy.json';
+
+const destinations = {
+ west: ['LOS ANGELES', 'LONG BEACH'],
+ east: ['NEW YORK / NEW JERSEY', 'SAVANNAH'],
+ gulf: ['HOUSTON'],
+ inland: ['CHICAGO'],
+} as const;
+const routes = ['west', 'east', 'gulf', 'inland'] as const;
+
+export function UsRouteNavigation({locale}: {locale: CandidateLocale}) {
+ const copy = routeCopy[locale];
+ return <nav className="candidate-us-route-navigation" aria-label={copy.heading}>
+  {routes.map(route => <a key={route} href={`#us-${route}`}>{copy.routes[route][0]} <ArrowDown size={13} aria-hidden="true"/></a>)}
+ </nav>;
+}
+
+export function UsRoutePlanner({locale, countryName, quoteFor}: {
+ locale: CandidateLocale;
+ countryName: string;
+ quoteFor: (destination: string, notes: string) => ReturnType<typeof quoteLinkProps>;
+}) {
+ const copy = routeCopy[locale];
+ const [preference, setPreference] = useState('both');
+ const preferenceLabel = preference === 'both' ? copy.compareBoth : copy.modes[Number(preference)][0];
+ return <section id="us-routes" className="gulf-section candidate-us-routes" aria-labelledby="us-routes-title">
+  <h2 id="us-routes-title">{copy.heading}</h2>
+  <label className="candidate-us-route-preference">
+   {copy.preference}
+   <select value={preference} onChange={event => setPreference(event.target.value)}>
+    <option value="both">{copy.compareBoth}</option>
+    {copy.modes.map(([title], index) => <option key={title} value={index}>{title}</option>)}
+   </select>
+  </label>
+  <div className="candidate-us-route-grid">
+   {routes.map(route => {
+    const [title, area, description] = copy.routes[route];
+    return <article key={route} id={`us-${route}`} aria-labelledby={`us-${route}-title`}>
+     <h3 id={`us-${route}-title`}>{title}</h3>
+     <p className="candidate-us-route-area">{area}</p>
+     <p>{description}</p>
+     <div className="candidate-us-route-actions">
+      {destinations[route].map(port => {
+       const name = localizedPacificPort(port, locale);
+       const quote = quoteFor(`${countryName} · ${name}`, `${title}\n${description}\n${copy.preference} – ${preferenceLabel}`);
+       return <a key={port} className="candidate-scenario-cta" data-us-route-quote={route} {...quote}>
+        <span>{copy.ask} <bdi>{name}</bdi></span><ArrowRight className="candidate-direction" size={16} aria-hidden="true"/>
+       </a>;
+      })}
+     </div>
+    </article>;
+   })}
+  </div>
+  <div className="candidate-us-sailing-comparison">
+   <h3>{copy.comparison}</h3>
+   <dl>{copy.modes.map(([title, description]) => <div key={title}><dt>{title}</dt><dd>{description}</dd></div>)}</dl>
+  </div>
+ </section>;
+}

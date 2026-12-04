@@ -1,4 +1,5 @@
 import { addGulfRefrigerationSelection } from '../lib/gulfRefrigerationSelection';
+import { addEgyptFreightArticleLink } from '../lib/egyptFreightArticleLink';
 import { addSpanishCaseQuote } from '../lib/spanishCaseQuote';
 import { addLatinAmericaFreightTiming } from '../lib/latinAmericaFreightTiming';
 import { addAlibabaBuyingGuidance, alibabaArticleDescription, alibabaArticleSlug } from '../lib/alibabaArticleBuying';
@@ -91,7 +92,7 @@ export default function BlogDetail() {
   // Keep the HTML prop stable across hash-navigation/context renders so native
   // form nodes, input values and their listeners are not replaced.
   const articleHtml = useMemo(() => ({
-    __html: addGulfRefrigerationSelection(post?.slug, addSpanishCaseQuote(post?.slug, addLatinAmericaFreightTiming(post?.slug, addAlibabaBuyingGuidance(post?.slug, addPrivacyBuyingLinks(post?.slug, normalizeQuoteHtml(normalizeNotionLinks(post?.content || ''))))))),
+    __html: addEgyptFreightArticleLink(post?.slug, addGulfRefrigerationSelection(post?.slug, addSpanishCaseQuote(post?.slug, addLatinAmericaFreightTiming(post?.slug, addAlibabaBuyingGuidance(post?.slug, addPrivacyBuyingLinks(post?.slug, normalizeQuoteHtml(normalizeNotionLinks(post?.content || '')))))))),
   }), [post?.content, post?.slug]);
 
   useEffect(() => {

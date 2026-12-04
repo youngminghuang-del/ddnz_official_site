@@ -224,6 +224,12 @@ export async function auditDeploymentFiles({ projectRoot = defaultProjectRoot, d
   // Vite copies this exact public verification file. No public/*.html wildcard.
   own(verificationFile, { kind: 'site-verification', reason: `public/${verificationFile}` });
 
+  const photoCreditsFile = 'media-credits/us-freight/index.html';
+  own(photoCreditsFile, {
+    kind: 'media-credits', reason: 'Attribution for U.S. freight page photographs',
+    target: photoCreditsFile, noindex: true,
+  });
+
   const redirectManifest = 'src/data/notionRedirects.json';
   try {
     const redirects = JSON.parse(await readFile(path.join(root, redirectManifest), 'utf8'));

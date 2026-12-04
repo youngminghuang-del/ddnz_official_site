@@ -1,9 +1,33 @@
 import southAfricaCopy from './southAfricaCopy.json';
-import {europeCandidateSlugs,pacificCountrySlugs,eastAsiaCountrySlugs,southeastAsiaCountrySlugs,candidatePath,candidateInfo,sharedCopy,type CandidateLocale} from './model';
+import {europeCandidateSlugs,pacificCountrySlugs,eastAsiaCountrySlugs,southeastAsiaCountrySlugs,candidatePath,candidateInfo,candidateLocalesFor,eastAfricaSlugs,sharedCopy,type CandidateLocale} from './model';
 const northernPortMarkets = ['belgium', 'poland', 'sweden'] as const;
 
 export function CandidateRegionLinks({locale}:{locale:CandidateLocale}) {
  return <div className="mt-8 border-t border-[#dedde1] py-6"><p>{sharedCopy[locale].moreDestinations}</p><div className="flex flex-wrap gap-6 mt-4">{[...europeCandidateSlugs, 'italy' as const, ...northernPortMarkets].map(slug=><a className="underline underline-offset-4" key={slug} href={candidatePath(slug,locale)}>{candidateInfo(slug,locale).name} ↗</a>)}</div></div>;
+}
+
+const usHeading = {
+ en:'Sea freight to the United States', zh:'美国海运',
+ es:'Flete marítimo a Estados Unidos', fr:'Fret maritime vers les États-Unis',
+ ru:'Морские перевозки в США', ar:'الشحن البحري إلى الولايات المتحدة',
+ pt:'Frete marítimo para os Estados Unidos', tr:'ABD’ye deniz taşımacılığı',
+};
+
+const africaHeading = {
+ en:'Sea freight to Africa', zh:'非洲海运',
+ es:'Flete marítimo a África', fr:'Fret maritime vers l’Afrique',
+ ru:'Морские перевозки в Африку', ar:'الشحن البحري إلى أفريقيا',
+ pt:'Frete marítimo para a África', tr:'Afrika’ya deniz taşımacılığı',
+};
+
+export function AfricanCountryLinks({locale}: {locale: CandidateLocale}) {
+ const countries = [...eastAfricaSlugs, 'egypt' as const].filter(country => candidateLocalesFor(country).includes(locale));
+ return <>
+  <h2 className="mt-8">{africaHeading[locale]}</h2>
+  <div className="mt-4 flex flex-wrap gap-6">
+   {countries.map(country => <a className="underline underline-offset-4" key={country} href={candidatePath(country,locale)}>{candidateInfo(country,locale).name} ↗</a>)}
+  </div>
+ </>;
 }
 
 const eastAsiaHeading = {
@@ -23,7 +47,9 @@ const southeastAsiaHeading = {
 export function PacificCountryLinks({locale}:{locale:CandidateLocale}) {
  const heading = {en:'Sea freight to Canada and Australia',zh:'加拿大与澳大利亚海运',es:'Flete marítimo a Canadá y Australia',fr:'Fret maritime vers le Canada et l’Australie',ru:'Морской фрахт в Канаду и Австралию',ar:'الشحن البحري إلى كندا وأستراليا',pt:'Frete marítimo para Canadá e Austrália',tr:'Kanada ve Avustralya’ya deniz taşımacılığı'}[locale];
  return <section className="freight-wrap freight-section">
-  <h2>{heading}</h2>
+  <h2>{usHeading[locale]}</h2>
+  <div className="mt-4"><a className="underline underline-offset-4" href={candidatePath('united-states',locale)}>{candidateInfo('united-states',locale).name} ↗</a></div>
+  <h2 className="mt-8">{heading}</h2>
   <div className="flex flex-wrap gap-6 mt-4">{pacificCountrySlugs.map(country=>
    <a className="underline underline-offset-4" key={country} href={candidatePath(country,locale)}>{candidateInfo(country,locale).name} ↗</a>
   )}</div>
@@ -35,6 +61,7 @@ export function PacificCountryLinks({locale}:{locale:CandidateLocale}) {
   <div className="flex flex-wrap gap-6 mt-4">{southeastAsiaCountrySlugs.map(country=>
    <a className="underline underline-offset-4" key={country} href={candidatePath(country,locale)}>{candidateInfo(country,locale).name} ↗</a>
   )}</div>
+  <AfricanCountryLinks locale={locale}/>
   <div className="mt-8 border-t border-[#dedde1] pt-6">
    <a className="underline underline-offset-4 me-6" href={candidatePath('italy',locale)}>{candidateInfo('italy',locale).name} ↗</a>
    {northernPortMarkets.map(country=><a className="underline underline-offset-4 me-6" key={country} href={candidatePath(country,locale)}>{candidateInfo(country,locale).name} ↗</a>)}

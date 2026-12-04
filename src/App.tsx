@@ -1,6 +1,6 @@
 import { cookingSelectionPages } from "./features/commercial-kitchen/data/cookingSelectionPages.mjs";
 import { inductionPages, zhHotCookingPage } from './features/commercial-kitchen/data/inductionPage.mjs';
-import {candidateLocales,candidatePath,candidateSlugs} from './features/freight/candidate-markets/model';
+import {candidateLocales,candidateLocalesFor,candidatePath,candidateSlugs} from './features/freight/candidate-markets/model';
 import {latinDoorMarkets,latinDoorPath,type LatinDoorMarket} from './features/freight/latinDoorMarket';
 import {isNewMarket} from './features/freight/new-markets/model';
 import './features/freight/market-preparation.css';
@@ -455,7 +455,7 @@ export default function App() {
           <RouteRecovery>
           <Suspense fallback={<RouteLoadingFallback />}>
           <Routes>
-            {candidateSlugs.flatMap(country => candidateLocales.map(locale => {
+            {candidateSlugs.flatMap(country => candidateLocalesFor(country).map(locale => {
               const path = candidatePath(country,locale);
               return <Route key={path} path={path} element={<CandidateFreightPage />} />;
             }))}

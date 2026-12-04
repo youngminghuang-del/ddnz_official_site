@@ -1,0 +1,282 @@
+{
+  "zh": {
+    "title": "美国各港运费与航程",
+    "lead": "2026 年第四季度运费参考。按实际卸货港比较航程，铁路站到站和到仓派送分别核算。",
+    "scope": "Drewry 为所标日期的市场指数，CSL 为该季度的 40HQ 样本。运价与航程可能对应不同起运港和班次。附加费、关税和到仓费用按票确认。",
+    "photoCredits": "图片署名",
+    "ocean": "船期样本",
+    "rail": "铁路站到站样本",
+    "price": "运费参考",
+    "days": "天",
+    "hours": "小时",
+    "unit": "每 40 英尺柜",
+    "origins": {
+      "yantian": "盐田",
+      "xiamen": "厦门",
+      "shanghai": "上海",
+      "losAngeles": "洛杉矶",
+      "newYork": "纽约",
+      "ningbo": "宁波"
+    },
+    "photos": {
+      "customs": [
+        "费城港口码头，CBP 官员与集装箱扫描车内的工作人员交谈。",
+        "2024 年费城帕克大道码头。美国海关使用扫描车进行进口集装箱非侵入式查验。"
+      ],
+      "terminal": [
+        "洛杉矶港岸桥在集装箱船与等待装柜的卡车之间作业。",
+        "洛杉矶港码头装卸作业，2021 年。"
+      ],
+      "rail": [
+        "长滩港集装箱由轨道龙门吊移向铁路车厢。",
+        "长滩港船铁接驳，约摄于 2005 至 2006 年。"
+      ]
+    },
+    "quarterRate": "整柜运费参考"
+  },
+  "en": {
+    "title": "U.S. freight rates and transit by destination",
+    "lead": "Q4 2026 freight benchmarks. Compare ocean transit by discharge port and check inland rail and warehouse delivery separately.",
+    "scope": "Drewry is a dated market index. CSL provides 40HQ samples from the quarter. Rate and transit examples may use different origins and sailings. Confirm surcharges, duties and warehouse delivery for your shipment.",
+    "photoCredits": "Photo credits",
+    "ocean": "Ocean schedule sample",
+    "rail": "Rail ramp-to-ramp sample",
+    "price": "Rate reference",
+    "days": "days",
+    "hours": "hours",
+    "unit": "per 40 ft",
+    "origins": {
+      "yantian": "Yantian",
+      "xiamen": "Xiamen",
+      "shanghai": "Shanghai",
+      "losAngeles": "Los Angeles",
+      "newYork": "New York",
+      "ningbo": "Ningbo"
+    },
+    "photos": {
+      "customs": [
+        "A CBP officer speaks to the crew of a container scanning truck at a Philadelphia terminal.",
+        "CBP non-intrusive inspection of import containers at Packer Avenue Marine Terminal, Philadelphia, 2024."
+      ],
+      "terminal": [
+        "Cranes work between a container ship and a waiting truck at the Port of Los Angeles.",
+        "Container handling at the Port of Los Angeles, 2021."
+      ],
+      "rail": [
+        "A gantry crane transfers a container to rail at the Port of Long Beach.",
+        "Ship-to-rail transfer at Long Beach, circa 2005–2006."
+      ]
+    },
+    "quarterRate": "Container rate reference"
+  },
+  "es": {
+    "title": "Flete y tránsito por destino en Estados Unidos",
+    "lead": "Referencias de flete del cuarto trimestre de 2026. Compare el tránsito por puerto de descarga y revise por separado el tren y la entrega al almacén.",
+    "scope": "Drewry es un índice fechado y CSL ofrece ejemplos trimestrales de 40HQ. Los precios y plazos pueden corresponder a distintos orígenes y salidas. Confirme recargos, aranceles y entrega al almacén para su envío.",
+    "photoCredits": "Créditos de las fotos",
+    "ocean": "Ejemplo de itinerario marítimo",
+    "rail": "Ejemplo de terminal a terminal ferroviaria",
+    "price": "Referencia de flete",
+    "days": "días",
+    "hours": "horas",
+    "unit": "por 40 pies",
+    "origins": {
+      "yantian": "Yantian",
+      "xiamen": "Xiamen",
+      "shanghai": "Shanghái",
+      "losAngeles": "Los Ángeles",
+      "newYork": "Nueva York",
+      "ningbo": "Ningbo"
+    },
+    "photos": {
+      "customs": [
+        "Un agente de CBP habla con la tripulación del camión de escaneo en Filadelfia.",
+        "Inspección no intrusiva de contenedores de importación por CBP en Packer Avenue, Filadelfia, 2024."
+      ],
+      "terminal": [
+        "Grúas operan entre un portacontenedores y un camión en Los Ángeles.",
+        "Manipulación de contenedores en el puerto de Los Ángeles, 2021."
+      ],
+      "rail": [
+        "Una grúa traslada un contenedor al ferrocarril en Long Beach.",
+        "Transferencia de buque a tren en Long Beach, hacia 2005–2006."
+      ]
+    },
+    "quarterRate": "Referencia de flete por contenedor"
+  },
+  "fr": {
+    "title": "Fret et délais par destination aux États-Unis",
+    "lead": "Repères de fret du quatrième trimestre 2026. Comparez les délais par port de déchargement et vérifiez séparément le rail et la livraison à l’entrepôt.",
+    "scope": "Drewry est un indice daté. CSL fournit des exemples trimestriels en 40HQ. Les tarifs et délais peuvent concerner des ports de départ et des traversées différents. Vérifiez les surcharges, les droits et la livraison à l’entrepôt pour votre envoi.",
+    "photoCredits": "Crédits photo",
+    "ocean": "Exemple de traversée",
+    "rail": "Exemple de terminal ferroviaire à terminal",
+    "price": "Référence tarifaire",
+    "days": "jours",
+    "hours": "heures",
+    "unit": "par 40 pieds",
+    "origins": {
+      "yantian": "Yantian",
+      "xiamen": "Xiamen",
+      "shanghai": "Shanghai",
+      "losAngeles": "Los Angeles",
+      "newYork": "New York",
+      "ningbo": "Ningbo"
+    },
+    "photos": {
+      "customs": [
+        "Un agent de CBP parle à l’équipe du camion de contrôle à Philadelphie.",
+        "Inspection non intrusive de conteneurs importés au terminal Packer Avenue, Philadelphie, 2024."
+      ],
+      "terminal": [
+        "Des grues manœuvrent entre un porte-conteneurs et un camion à Los Angeles.",
+        "Manutention de conteneurs au port de Los Angeles, 2021."
+      ],
+      "rail": [
+        "Un portique transfère un conteneur vers le rail à Long Beach.",
+        "Transfert navire-rail à Long Beach, vers 2005–2006."
+      ]
+    },
+    "quarterRate": "Référence de fret par conteneur"
+  },
+  "ru": {
+    "title": "Ставки и сроки по направлениям в США",
+    "lead": "Ориентиры по фрахту за IV квартал 2026 года. Сравните морские сроки по портам выгрузки. Железнодорожный участок и доставку до склада проверьте отдельно.",
+    "scope": "Drewry — индекс на указанную дату, CSL — примеры ставок за 40HQ за квартал. Ставки и сроки могут относиться к разным портам отправления и рейсам. Надбавки, пошлины и доставку до склада уточняйте для своей отправки.",
+    "photoCredits": "Авторы фотографий",
+    "ocean": "Пример морского рейса",
+    "rail": "Пример от станции до станции",
+    "price": "Ориентир по ставке",
+    "days": "дн.",
+    "hours": "ч",
+    "unit": "за 40 футов",
+    "origins": {
+      "yantian": "Яньтянь",
+      "xiamen": "Сямынь",
+      "shanghai": "Шанхай",
+      "losAngeles": "Лос-Анджелес",
+      "newYork": "Нью-Йорк",
+      "ningbo": "Нинбо"
+    },
+    "photos": {
+      "customs": [
+        "Сотрудник CBP беседует с экипажем автомобиля-сканера в Филадельфии.",
+        "Неинтрузивный досмотр импортных контейнеров на терминале Пакер-авеню, Филадельфия, 2024 год."
+      ],
+      "terminal": [
+        "Краны работают между контейнеровозом и грузовиком в Лос-Анджелесе.",
+        "Перегрузка контейнеров в порту Лос-Анджелеса, 2021 год."
+      ],
+      "rail": [
+        "Козловой кран перемещает контейнер к железнодорожным вагонам в Лонг-Бич.",
+        "Перевалка с судна на поезд в Лонг-Бич, приблизительно 2005–2006 годы."
+      ]
+    },
+    "quarterRate": "Ориентир по ставке за контейнер"
+  },
+  "ar": {
+    "title": "تكلفة الشحن ومدة النقل حسب الوجهة في الولايات المتحدة",
+    "lead": "أسعار شحن مرجعية للربع الرابع من 2026. قارن مدة الشحن حسب ميناء التفريغ، وراجع النقل بالقطار والتسليم إلى المستودع بشكل منفصل.",
+    "scope": "مؤشر Drewry مؤرخ، وتعرض CSL أمثلة لأسعار حاويات 40HQ خلال الربع. قد تختلف موانئ الانطلاق والرحلات بين أمثلة الأسعار والمدد. تحقق من الرسوم الإضافية والرسوم الجمركية والتسليم إلى المستودع لكل شحنة.",
+    "photoCredits": "حقوق الصور",
+    "ocean": "مثال لموعد إبحار",
+    "rail": "مثال للنقل بين محطتي قطار",
+    "price": "مرجع لتكلفة الشحن",
+    "days": "يوماً",
+    "hours": "ساعة",
+    "unit": "لحاوية 40 قدماً",
+    "origins": {
+      "yantian": "يانتيان",
+      "xiamen": "شيامن",
+      "shanghai": "شنغهاي",
+      "losAngeles": "لوس أنجلوس",
+      "newYork": "نيويورك",
+      "ningbo": "نينغبو"
+    },
+    "photos": {
+      "customs": [
+        "موظف في الجمارك الأمريكية يتحدث مع طاقم شاحنة المسح في فيلادلفيا.",
+        "فحص حاويات واردة دون فتحها في محطة باكر أفينيو، فيلادلفيا، 2024."
+      ],
+      "terminal": [
+        "رافعات تعمل بين سفينة حاويات وشاحنة في ميناء لوس أنجلوس.",
+        "مناولة الحاويات في ميناء لوس أنجلوس، 2021."
+      ],
+      "rail": [
+        "رافعة تنقل حاوية إلى القطار في ميناء لونغ بيتش.",
+        "نقل الحاويات من السفينة إلى القطار في لونغ بيتش، نحو 2005–2006."
+      ]
+    },
+    "quarterRate": "سعر مرجعي للحاوية"
+  },
+  "pt": {
+    "title": "Frete e trânsito por destino nos Estados Unidos",
+    "lead": "Referências de frete do quarto trimestre de 2026. Compare o trânsito pelo porto de descarga e verifique separadamente o trem e a entrega ao armazém.",
+    "scope": "Drewry é um índice com data. A CSL apresenta exemplos trimestrais para 40HQ. Preços e prazos podem vir de origens e embarques diferentes. Confirme sobretaxas, tributos e entrega ao armazém para o seu embarque.",
+    "photoCredits": "Créditos das fotos",
+    "ocean": "Exemplo de rota marítima",
+    "rail": "Exemplo de terminal ferroviário a terminal",
+    "price": "Referência de frete",
+    "days": "dias",
+    "hours": "horas",
+    "unit": "por 40 pés",
+    "origins": {
+      "yantian": "Yantian",
+      "xiamen": "Xiamen",
+      "shanghai": "Xangai",
+      "losAngeles": "Los Angeles",
+      "newYork": "Nova York",
+      "ningbo": "Ningbo"
+    },
+    "photos": {
+      "customs": [
+        "Um agente da CBP conversa com a equipe do caminhão de inspeção na Filadélfia.",
+        "Inspeção não intrusiva de contêineres importados no terminal Packer Avenue, Filadélfia, 2024."
+      ],
+      "terminal": [
+        "Guindastes trabalham entre um porta-contêineres e um caminhão em Los Angeles.",
+        "Movimentação de contêineres no porto de Los Angeles, 2021."
+      ],
+      "rail": [
+        "Um pórtico transfere um contêiner para o trem em Long Beach.",
+        "Transferência do navio para o trem em Long Beach, por volta de 2005–2006."
+      ]
+    },
+    "quarterRate": "Referência de frete por contêiner"
+  },
+  "tr": {
+    "title": "ABD varış noktalarına göre navlun ve süre",
+    "lead": "2026’nın 4. çeyreği için navlun referansları. Deniz süresini boşaltma limanına göre karşılaştırın. Demiryolunu ve depo teslimini ayrı değerlendirin.",
+    "scope": "Drewry tarihli bir piyasa endeksidir. CSL, çeyreğe ait 40HQ örnekleri sunar. Fiyat ve süre örnekleri farklı limanlara ve seferlere ait olabilir. Ek ücretleri, gümrük vergilerini ve depo teslimini gönderi bazında doğrulayın.",
+    "photoCredits": "Fotoğraf künyesi",
+    "ocean": "Örnek deniz seferi",
+    "rail": "Örnek demiryolu terminalden terminale süre",
+    "price": "Navlun referansı",
+    "days": "gün",
+    "hours": "saat",
+    "unit": "40 fit başına",
+    "origins": {
+      "yantian": "Yantian",
+      "xiamen": "Xiamen",
+      "shanghai": "Şanghay",
+      "losAngeles": "Los Angeles",
+      "newYork": "New York",
+      "ningbo": "Ningbo"
+    },
+    "photos": {
+      "customs": [
+        "Philadelphia’da bir CBP görevlisi tarama kamyonunun ekibiyle konuşuyor.",
+        "Philadelphia’daki Packer Avenue Terminali’nde ithal konteynerlerin açılmadan denetlenmesi, 2024."
+      ],
+      "terminal": [
+        "Los Angeles Limanı’nda gemi ile bekleyen kamyon arasında vinçler çalışıyor.",
+        "Los Angeles Limanı’nda konteyner elleçleme, 2021."
+      ],
+      "rail": [
+        "Long Beach’te bir portal vinç konteyneri demiryoluna aktarıyor.",
+        "Long Beach’te gemiden trene aktarma, yaklaşık 2005–2006."
+      ]
+    },
+    "quarterRate": "Konteyner başına navlun referansı"
+  }
+}

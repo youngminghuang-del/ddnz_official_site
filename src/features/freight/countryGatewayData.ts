@@ -1,7 +1,10 @@
 import type { Language } from '../../i18n/translations';
 import { localizedPacificPort } from './locales/index.mjs';
 
+import { egyptCopy } from './candidate-markets/egyptCopy';
 import southAfricaCopy from './candidate-markets/southAfricaCopy.json';
+import eastAfricaCopy from './candidate-markets/eastAfricaCopy.json';
+import sharedCopy from './candidate-markets/sharedCopy.json';
 import {isPortMarketCountry, portMarketCopy} from './candidate-markets/portMarkets';
 
 type Port = readonly [name: string, chinese: string, longitude: number, latitude: number, lookup?: string];
@@ -69,6 +72,15 @@ export const countryGateways: Record<string, GatewayMap> = {
   country, {id, bounds, ports:points.map(([name, longitude, latitude]) =>
    [inlandCities[name].en, inlandCities[name].zh, longitude, latitude] as const)},
  ])),
+ guatemala: {id:'320', bounds:[-92.4,13.35,-87.85,18.0], ports:[
+  ['Puerto Quetzal','克察尔港',-90.79,13.92],
+  ['Ciudad de Guatemala (entrega terrestre)','危地马拉城（陆运交付）',-90.51,14.63],
+ ]},
+ uganda: {id:'800', ports:[
+  ['Malaba border crossing','马拉巴口岸',34.273,0.635],
+  ['Kampala','坎帕拉',32.582,0.347],
+  ['Entebbe International Airport (EBB)','恩德培国际机场（EBB）',32.443,0.042],
+ ]},
  thailand: {id:'764', ports:[
   ['Laem Chabang','林查班',100.882,13.075,'LAEM CHABANG'],
   ['Siam Commercial Seaport','Siam Commercial Seaport（SSP）',100.877222,13.13],
@@ -87,13 +99,34 @@ export const countryGateways: Record<string, GatewayMap> = {
   ['Port Klang · Westports','巴生港 · 西港',101.295,2.935,'PORT KELANG WEST'],
   ['Port Klang · Northport','巴生港 · 北港',101.357222,3.037222,'PORT KELANG NORTH'],
  ]},
+ egypt: {id:'818', bounds:[28.7,28.8,33.2,32.1], ports:[
+  ['Alexandria','亚历山大港',29.87,31.19],
+  ['El Dekheila','代盖赫莱港',29.81,31.14],
+  ['Cairo','开罗',31.24,30.04],
+ ]},
  'south-africa': {id:'710', ports:[
   ['Durban','德班',31.03,-29.88],
   ['Johannesburg','约翰内斯堡',28.05,-26.20],
  ]},
+ kenya: {id:'404', ports:[
+  ['Mombasa','蒙巴萨',39.64,-4.06],
+  ['Nairobi','内罗毕',36.82,-1.29],
+ ]},
+ tanzania: {id:'834', ports:[
+  ['Dar es Salaam','达累斯萨拉姆',39.29,-6.83],
+  ['Dodoma','多多马',35.75,-6.17],
+ ]},
  singapore: {id:'702', bounds:[103.56,1.16,104.11,1.49], ports:[['Singapore','新加坡',103.776667,1.283333,'SINGAPORE']]},
  japan: {id:'392', ports:[['Tokyo','东京',139.78,35.62,'TOKYO']]},
  'south-korea': {id:'410', ports:[['Busan','釜山',129.03,35.10,'BUSAN']]},
+ 'united-states': {id:'840', bounds:[-127,23.5,-64,50.5], ports:[
+  ['Los Angeles','洛杉矶港',-118.263,33.73,'LOS ANGELES'],
+  ['Long Beach','长滩港',-118.20,33.755,'LONG BEACH'],
+  ['New York / New Jersey','纽约／新泽西港',-74.145,40.675,'NEW YORK / NEW JERSEY'],
+  ['Savannah','萨凡纳港',-81.143,32.111,'SAVANNAH'],
+  ['Houston','休斯敦港',-95.01,29.606,'HOUSTON'],
+  ['Chicago','芝加哥',-87.63,41.88,'CHICAGO'],
+ ]},
  canada: {id:'124', bounds:[-132,45,-114,53], ports:[['Vancouver','温哥华',-123.10,49.29,'VANCOUVER,CA']]},
  australia: {id:'036', ports:[['Sydney · Port Botany','悉尼 · 博塔尼港',151.218,-33.974]]},
  italy: {id:'380', bounds:[6.4,40.7,14.7,46.6], ports:[
@@ -185,6 +218,17 @@ const mapText: Record<Language, [string, string]> = {
  tr:['Varış limanları','Liman konumları yaklaşıktır. Terminali ve ücretleri her sevkiyat için doğrulayın.'],
 };
 
+const usMapText: Record<Language, [string, string]> = {
+ en:['Ports and inland delivery','Chicago marks an inland delivery example. Confirm the actual discharge terminal or rail ramp when quoting.'],
+ zh:['海港与内陆交付点','芝加哥是内陆交付示例。询价时确认实际卸货码头或铁路站。'],
+ es:['Puertos y entrega interior','Chicago es un ejemplo interior. Confirme la terminal de descarga o de tren al cotizar.'],
+ fr:['Ports et livraison intérieure','Chicago est un exemple intérieur. Confirmez le terminal maritime ou ferroviaire au devis.'],
+ ru:['Порты и внутренняя доставка','Чикаго — пример внутреннего пункта. Уточните терминал выгрузки или станцию при запросе цены.'],
+ ar:['الموانئ والتسليم الداخلي','شيكاغو مثال داخلي. أكد محطة التفريغ أو محطة القطار عند طلب السعر.'],
+ pt:['Portos e entrega no interior','Chicago é um exemplo de entrega interna. Confirme o terminal marítimo ou ferroviário na cotação.'],
+ tr:['Limanlar ve iç bölge teslimi','Chicago bir iç bölge örneğidir. Teklifte boşaltma ya da demiryolu terminalini doğrulayın.'],
+};
+
 export function countryGatewayLabels(country: string, locale: Language) {
  if (country === 'kazakhstan' && locale === 'ru') {
   return {
@@ -206,6 +250,17 @@ export function countryGatewayLabels(country: string, locale: Language) {
    })),
   };
  }
+ if (country === 'egypt') {
+  const c = egyptCopy[locale === 'ar' ? 'ar' : 'en'];
+  return {
+   title: c.mapTitle,
+   note: c.mapNote,
+   ports: countryGateways[country].ports.map(([name, , longitude, latitude], i) => ({
+    name: c.places[i] ?? name,
+    coordinates: [longitude, latitude] as [number, number],
+   })),
+  };
+ }
  if (country === 'south-africa') {
   const c = southAfricaCopy[locale];
   return {
@@ -217,7 +272,23 @@ export function countryGatewayLabels(country: string, locale: Language) {
    })),
   };
  }
- const [title, note] = mapText[locale];
+ if (country === 'kenya' || country === 'tanzania') {
+  const c = eastAfricaCopy[country][locale];
+  return {
+   title: sharedCopy[locale].arrivalLink,
+   note: c.summary,
+   ports: countryGateways[country].ports.map(([, , longitude, latitude], i) => ({
+    name: i === 0 ? c.port : c.inland,
+    coordinates: [longitude, latitude] as [number, number],
+   })),
+  };
+ }
+ const ugandaMapText = locale === 'zh'
+  ? ['口岸、交付城市与机场', '点位供地理参考。实际过境口岸、交接货站和收货地址按票确认。']
+  : ['Border, delivery city and airport', 'Locations are for planning. Confirm the crossing, handover depot and delivery address for the shipment.'];
+ const [title, note] = country === 'guatemala' && locale === 'es'
+  ? ['Puerto y ciudad de entrega', 'Ubicaciones de referencia. Confirme la terminal y la dirección de entrega al cotizar.']
+  : country === 'uganda' ? ugandaMapText : (country === 'united-states' ? usMapText : mapText)[locale];
  const ports = countryGateways[country].ports.map(([name, chinese, longitude, latitude, lookup], i) => ({
   name: isPortMarketCountry(country)
    ? portMarketCopy[country][locale].ports[i]

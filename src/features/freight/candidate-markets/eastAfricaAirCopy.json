@@ -1,0 +1,154 @@
+{
+  "zh": {
+    "nav": "空运",
+    "timeTitle": "空运时效怎么核",
+    "timeText": "用货好日期核对可订航班、是否中转和货站放货时间。到仓还要加清关和派送时间。",
+    "rateTitle": "空运费怎么报",
+    "rateText": "提供中国提货城市、品名、件数、每件包装尺寸、毛重和货好日期。运费通常按实重和体积重中较高者核算，机场操作、清关和派送分列。",
+    "quote": "询空运价格",
+    "service": "查看空运服务",
+    "kenya": {
+      "title": "中国到肯尼亚空运",
+      "intro": "比较中国到蒙巴萨海运、到内罗毕（NBO）空运，以及按仓库地址安排的到门配送。",
+      "body": "急用备件、样品或小批量货物可询内罗毕乔莫·肯雅塔国际机场（NBO）。让当地代理按空运单（AWB）确认货站、放行和内罗毕提货或送仓。"
+    },
+    "tanzania": {
+      "title": "中国到坦桑尼亚空运",
+      "intro": "比较中国到达累斯萨拉姆海运或空运（DAR），再按多多马等实际收货地址核算派送。",
+      "body": "急件可询达累斯萨拉姆朱利叶斯·尼雷尔国际机场（DAR）。确认空运单（AWB）后，由当地代理核对机场放行。多多马到仓另核机场提货、公路配送和收货预约。"
+    }
+  },
+  "en": {
+    "nav": "Air freight",
+    "timeTitle": "Check air transit time",
+    "timeText": "Use the cargo-ready date to check bookable flights, connections and terminal release. Add customs clearance and delivery time for a warehouse quote.",
+    "rateTitle": "Get an air freight rate",
+    "rateText": "Share the pickup city in China, goods, pieces, packed dimensions, gross weight and ready date. Air freight generally uses the higher of actual or volumetric weight. Check terminal handling, clearance and delivery separately.",
+    "quote": "Request an air freight quote",
+    "service": "See air freight services",
+    "kenya": {
+      "title": "Air freight from China to Kenya",
+      "intro": "Compare ocean freight from China to Mombasa, air freight to Nairobi (NBO), and door delivery based on your warehouse address.",
+      "body": "For urgent spares, samples or small batches, request air freight to Jomo Kenyatta International Airport (NBO). Have the local agent use the air waybill (AWB) to confirm the terminal, release and pickup or warehouse delivery in Nairobi."
+    },
+    "tanzania": {
+      "title": "Air freight from China to Tanzania",
+      "intro": "Compare ocean or air freight from China to Dar es Salaam (DAR for air), then price delivery to Dodoma or your actual receiving address.",
+      "body": "For urgent shipments, request air freight to Julius Nyerere International Airport (DAR). Have the local agent check airport release against the air waybill (AWB). Quote airport pickup, road delivery and the Dodoma warehouse appointment separately."
+    }
+  },
+  "es": {
+    "nav": "Carga aérea",
+    "timeTitle": "Compruebe el plazo aéreo",
+    "timeText": "Con la fecha de disponibilidad, confirme vuelos, conexiones y liberación en terminal. Sume despacho y entrega para el plazo hasta almacén.",
+    "rateTitle": "Calcule el flete aéreo",
+    "rateText": "Indique ciudad de retiro en China, mercancía, bultos, medidas embaladas, peso bruto y fecha. El flete suele utilizar el mayor peso entre real y volumétrico. Separe manejo, despacho y entrega.",
+    "quote": "Solicitar cotización aérea",
+    "service": "Ver el servicio de carga aérea",
+    "kenya": {
+      "title": "Carga aérea de China a Kenia",
+      "intro": "Compare el flete marítimo de China a Mombasa, la carga aérea a Nairobi (NBO) y la entrega según su dirección.",
+      "body": "Para repuestos urgentes, muestras o lotes pequeños, cotice hasta el aeropuerto Jomo Kenyatta (NBO). El agente debe comprobar terminal, liberación y retiro o entrega en Nairobi con la guía aérea (AWB)."
+    },
+    "tanzania": {
+      "title": "Carga aérea de China a Tanzania",
+      "intro": "Compare flete marítimo o aéreo de China a Dar es Salaam (DAR por avión) y cotice la entrega a Dodoma o a su dirección.",
+      "body": "Para envíos urgentes, cotice hasta el aeropuerto Julius Nyerere (DAR). El agente confirma la liberación con la guía aérea (AWB). Desglose retiro en aeropuerto, camión y cita en Dodoma."
+    }
+  },
+  "fr": {
+    "nav": "Fret aérien",
+    "timeTitle": "Vérifier le délai aérien",
+    "timeText": "À partir de la date de disponibilité, vérifiez les vols, correspondances et la mainlevée au terminal. Ajoutez dédouanement et livraison pour le délai à l’entrepôt.",
+    "rateTitle": "Chiffrer le fret aérien",
+    "rateText": "Indiquez la ville d’enlèvement en Chine, la marchandise, les colis, dimensions emballées, poids brut et date de disponibilité. Le fret retient généralement le plus élevé du poids réel et du poids volumétrique. Détaillez manutention, dédouanement et livraison.",
+    "quote": "Demander un devis aérien",
+    "service": "Voir le service de fret aérien",
+    "kenya": {
+      "title": "Fret aérien de la Chine vers le Kenya",
+      "intro": "Comparez le fret maritime de Chine à Mombasa, le fret aérien vers Nairobi (NBO) et la livraison selon l’adresse de votre entrepôt.",
+      "body": "Pour des pièces urgentes, des échantillons ou de petits lots, demandez un devis vers l’aéroport Jomo Kenyatta (NBO). Le représentant local vérifie le terminal, la mainlevée et le retrait ou la livraison à Nairobi à l’aide de la lettre de transport aérien (AWB)."
+    },
+    "tanzania": {
+      "title": "Fret aérien de la Chine vers la Tanzanie",
+      "intro": "Comparez le fret maritime ou aérien de Chine à Dar es Salaam (DAR par avion), puis chiffrez la livraison à Dodoma ou à votre adresse.",
+      "body": "Pour les envois urgents, demandez un devis vers l’aéroport Julius Nyerere (DAR). Le représentant vérifie la mainlevée avec la lettre de transport aérien (AWB). Chiffrez séparément l’enlèvement, la route et le rendez-vous à Dodoma."
+    }
+  },
+  "ru": {
+    "nav": "Авиаперевозка",
+    "timeTitle": "Как проверить сроки",
+    "timeText": "По дате готовности груза уточните рейсы, пересадки и выдачу на терминале. Для доставки на склад добавьте таможенное оформление и автодоставку.",
+    "rateTitle": "Как рассчитать авиатариф",
+    "rateText": "Укажите город забора в Китае, товар, число мест, габариты упаковки, массу брутто и дату готовности. Тариф обычно рассчитывают по большему из фактического и объёмного веса. Обработку, оформление и доставку считайте отдельно.",
+    "quote": "Запросить расчёт авиаперевозки",
+    "service": "Услуги авиаперевозки",
+    "kenya": {
+      "title": "Авиадоставка из Китая в Кению",
+      "intro": "Сравните морскую доставку из Китая до Момбасы, авиаперевозку до Найроби (NBO) и доставку по адресу склада.",
+      "body": "Для срочных запчастей, образцов или небольших партий запросите перевозку в аэропорт Джомо Кениаты (NBO). По авианакладной (AWB) агент уточнит терминал, выпуск, выдачу или доставку по Найроби."
+    },
+    "tanzania": {
+      "title": "Авиадоставка из Китая в Танзанию",
+      "intro": "Сравните морскую и авиадоставку из Китая до Дар-эс-Салама (DAR для авиаперевозки) и рассчитайте доставку по вашему адресу, в том числе в Додоме.",
+      "body": "Для срочных грузов запросите перевозку в аэропорт Джулиуса Ньерере (DAR). Агент проверит выпуск по авианакладной (AWB). Уточните отдельно вывоз из аэропорта, автодоставку и приёмку в Додоме."
+    }
+  },
+  "ar": {
+    "nav": "الشحن الجوي",
+    "timeTitle": "التحقق من المدة الجوية",
+    "timeText": "استخدم تاريخ الجاهزية للتحقق من الرحلات المتاحة والربط والإفراج في المحطة. أضف وقت التخليص والتسليم عند طلب سعر إلى المستودع.",
+    "rateTitle": "حساب سعر الشحن الجوي",
+    "rateText": "أرسل مدينة الاستلام في الصين ونوع البضاعة وعدد الطرود وأبعادها ووزنها الإجمالي وتاريخ الجاهزية. تُحسب الأجرة عادة على الأعلى من الوزن الفعلي والحجمي. افصل رسوم المناولة والتخليص والتسليم.",
+    "quote": "اطلب عرض شحن جوي",
+    "service": "اطّلع على خدمة الشحن الجوي",
+    "kenya": {
+      "title": "الشحن الجوي من الصين إلى كينيا",
+      "intro": "قارن الشحن البحري من الصين إلى مومباسا والجوي إلى نيروبي (NBO)، ثم اطلب تسعير التسليم إلى عنوان مستودعك.",
+      "body": "لقطع الغيار العاجلة أو العينات أو الشحنات الصغيرة، اطلب سعراً إلى مطار جومو كينياتا (NBO). اطلب من الوكيل مراجعة بوليصة الشحن الجوي (AWB) لتأكيد المحطة والإفراج والاستلام أو التسليم في نيروبي."
+    },
+    "tanzania": {
+      "title": "الشحن الجوي من الصين إلى تنزانيا",
+      "intro": "قارن الشحن البحري أو الجوي من الصين إلى دار السلام (DAR للشحن الجوي)، ثم اطلب تسعير التسليم إلى دودوما أو عنوان الاستلام الفعلي.",
+      "body": "للشحنات العاجلة، اطلب سعراً إلى مطار جوليوس نيريري (DAR). يراجع الوكيل الإفراج وفق بوليصة الشحن الجوي (AWB). افصل الاستلام من المطار والنقل البري وموعد المستودع في دودوما."
+    }
+  },
+  "pt": {
+    "nav": "Frete aéreo",
+    "timeTitle": "Confira o prazo aéreo",
+    "timeText": "Use a data de disponibilidade para verificar voos, conexões e liberação no terminal. Para entrega no armazém, some desembaraço e transporte final.",
+    "rateTitle": "Calcule o frete aéreo",
+    "rateText": "Informe cidade de coleta na China, mercadoria, volumes, dimensões embaladas, peso bruto e data. O frete costuma usar o maior entre peso real e volumétrico. Separe manuseio, desembaraço e entrega.",
+    "quote": "Solicitar cotação aérea",
+    "service": "Ver o serviço de frete aéreo",
+    "kenya": {
+      "title": "Frete aéreo da China para o Quênia",
+      "intro": "Compare o frete marítimo da China a Mombaça, o aéreo para Nairóbi (NBO) e a entrega conforme o endereço do seu armazém.",
+      "body": "Para peças urgentes, amostras ou lotes pequenos, cote até o aeroporto Jomo Kenyatta (NBO). O agente confere terminal, liberação e retirada ou entrega em Nairóbi com o conhecimento aéreo (AWB)."
+    },
+    "tanzania": {
+      "title": "Frete aéreo da China para a Tanzânia",
+      "intro": "Compare o frete marítimo ou aéreo da China a Dar es Salaam (DAR por via aérea) e cote a entrega a Dodoma ou ao endereço real.",
+      "body": "Para remessas urgentes, cote até o aeroporto Julius Nyerere (DAR). O agente verifica a liberação com o conhecimento aéreo (AWB). Separe retirada no aeroporto, transporte e agendamento em Dodoma."
+    }
+  },
+  "tr": {
+    "nav": "Hava kargo",
+    "timeTitle": "Hava taşıma süresini doğrulayın",
+    "timeText": "Yükün hazır olacağı tarihe göre uçuşu, aktarmayı ve terminal teslimini kontrol edin. Depoya teslim için gümrük ve son taşıma süresini ekleyin.",
+    "rateTitle": "Hava navlununu hesaplatın",
+    "rateText": "Çin’de alım şehrini, ürün türünü, koli sayısını, ambalaj ölçülerini, brüt ağırlığı ve hazır olma tarihini paylaşın. Ücret genellikle gerçek ve hacimsel ağırlıktan yüksek olana göre belirlenir. Elleçleme, gümrük ve teslimatı ayrı fiyatlandırın.",
+    "quote": "Hava kargo teklifi isteyin",
+    "service": "Hava kargo hizmetlerini inceleyin",
+    "kenya": {
+      "title": "Çin’den Kenya’ya hava kargo",
+      "intro": "Çin’den Mombasa’ya deniz, Nairobi’ye (NBO) hava taşımacılığını ve depo adresinize teslimi karşılaştırın.",
+      "body": "Acil yedek parça, numune veya küçük partiler için Jomo Kenyatta Havalimanı’na (NBO) teklif isteyin. Yerel müşavir hava konşimentosu (AWB) ile terminali, teslim onayını ve Nairobi’de alım veya teslimatı doğrulasın."
+    },
+    "tanzania": {
+      "title": "Çin’den Tanzanya’ya hava kargo",
+      "intro": "Çin’den Darüsselam’a deniz veya hava taşımacılığını (hava için DAR) karşılaştırın. Dodoma veya gerçek alıcı adresi için teslimatı fiyatlandırın.",
+      "body": "Acil gönderiler için Julius Nyerere Havalimanı’na (DAR) teklif isteyin. Yerel müşavir hava konşimentosu (AWB) ile teslim onayını kontrol etsin. Havalimanından alım, kara nakliyesi ve Dodoma depo randevusunu ayrı fiyatlandırın."
+    }
+  }
+}
