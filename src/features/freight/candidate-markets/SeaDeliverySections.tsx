@@ -14,7 +14,7 @@ export type SeaEvidencePhoto = {
   src: string;
   alt: string;
   caption: string;
-  credit?: {url: string; label: string};
+  credit?: {url: string; label: string; license?: {url: string; label: string}};
 };
 
 export function SeaDeliveryOptions({ options, prefix }: {
@@ -51,7 +51,9 @@ export function SeaEvidenceGallery({ photos }: {photos: readonly SeaEvidencePhot
         <figure className="m-0" key={src}>
           <img className="aspect-[4/3] w-full rounded-xl object-cover" src={src} alt={alt} loading="lazy" decoding="async"/>
           <figcaption className="mt-3 text-sm leading-relaxed text-slate-600">
-            {caption}{credit && <> <a className="underline underline-offset-4" href={credit.url}>{credit.label}</a></>}
+            {caption}{credit && <> <a className="underline underline-offset-4" href={credit.url}>{credit.label}</a>
+              {credit.license && <> · <a className="underline underline-offset-4" href={credit.license.url}>{credit.license.label}</a></>}
+            </>}
           </figcaption>
         </figure>
       ))}

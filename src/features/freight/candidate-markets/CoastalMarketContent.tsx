@@ -1,0 +1,93 @@
+import { Fragment } from 'react';
+import { ArrowDown } from 'lucide-react';
+import { CountryGatewayMap } from '../../../components/FreightRouteMap';
+import { coastalMarketCopy, type CoastalMarket } from './coastalMarketCopy';
+import { candidatePrefix, candidateTrail } from './model';
+import { SeaDeliveryOptions, SeaEvidenceGallery } from './SeaDeliverySections';
+
+const sections = ['quotation', 'cost-transit', 'preparation', 'route-photos'] as const;
+const labels = {
+  en: {
+    breadcrumb: 'Breadcrumb', nav: 'On this page', sections: ['Quote', 'Rates and routing', 'Booking checks', 'Photos'],
+    faq: 'Frequently asked questions', final: 'Send the details for a quote',
+    provider: 'Heaven Born International Freight (Guangzhou) Co., Ltd. assesses the shipment. DDNZ coordinates sourcing and handover in China.',
+  },
+  zh: {
+    breadcrumb: '面包屑导航', nav: '本页导览', sections: ['选择交付点', '费用与路线', '订舱核对', '现场图片'],
+    faq: '常见问题', final: '发来货物数据，核对报价',
+    provider: '广州华正邦泰国际货运代理有限公司（HB）评估运输范围，DDNZ 协调中国端采购与交接。',
+  },
+} as const;
+
+export default function CoastalMarketContent({ country, locale }: { country: CoastalMarket; locale: keyof typeof labels }) {
+  const copy = coastalMarketCopy[country][locale];
+  const label = labels[locale];
+  const prefix = candidatePrefix(locale);
+  const trail = candidateTrail(country, locale);
+
+  return (
+    <main id="main-content" className="country-editorial gulf-page candidate-freight" lang={locale === 'zh' ? 'zh-CN' : 'en'} data-country-cargo-planning={country}>
+      <div className="gulf-wrap">
+        <nav className="gulf-breadcrumb" aria-label={label.breadcrumb} data-freight-breadcrumb>
+          {trail.map((item, index) => (
+            <Fragment key={item.path}>
+              {index > 0 && <span aria-hidden="true"> / </span>}
+              {index === trail.length - 1 ? <span aria-current="page">{item.name}</span> : <a href={item.path}>{item.name}</a>}
+            </Fragment>
+          ))}
+        </nav>
+        <header className="gulf-hero">
+          <div className="gulf-hero-copy">
+            <h1>{copy.title}</h1>
+            <p className="gulf-lede">{copy.intro}</p>
+            <div className="gulf-actions">
+              <a className="gulf-cta" href="#quotation">{copy.ask} <ArrowDown size={17} aria-hidden="true"/></a>
+            </div>
+          </div>
+          <div className="candidate-hero-map">
+            <CountryGatewayMap country={country} locale={locale} destination={copy.name}/>
+          </div>
+        </header>
+        <nav className="gulf-chapters" aria-label={label.nav}>
+          {sections.map((id, index) => <a key={id} href={'#' + id}>{label.sections[index]}</a>)}
+        </nav>
+        <section id="quotation" className="gulf-section">
+          <h2>{copy.quoteHeading}</h2>
+          <SeaDeliveryOptions options={copy.options} prefix={prefix}/>
+          <p className="candidate-hero-detail">{copy.quoteNote}</p>
+        </section>
+        <section id="cost-transit" className="gulf-section">
+          <h2>{copy.planningHeading}</h2>
+          <div className="candidate-mode-grid">
+            {copy.planning.map(([title, text]) => <article key={title}><h3>{title}</h3><p>{text}</p></article>)}
+          </div>
+        </section>
+        <section id="preparation" className="gulf-section">
+          <h2>{copy.checksHeading}</h2>
+          <div className="candidate-document-flow">
+            {copy.checks.map(([title, text]) => <article key={title}><h3>{title}</h3><p>{text}</p></article>)}
+          </div>
+          <div className="candidate-related">
+            {copy.sources.map(([text, href]) => <a key={href} href={href}>{text} <span aria-hidden="true">↗</span></a>)}
+          </div>
+        </section>
+        <section id="route-photos" className="gulf-section">
+          <h2>{copy.photosHeading}</h2>
+          <SeaEvidenceGallery photos={copy.photos}/>
+        </section>
+        <section className="gulf-section candidate-market-guide">
+          <h2>{label.faq}</h2>
+          {copy.faq.map(([question, answer]) => (
+            <details key={question} className="candidate-scenario-details"><summary>{question}</summary><p>{answer}</p></details>
+          ))}
+        </section>
+        <section className="gulf-section candidate-final">
+          <h2>{label.final}</h2>
+          <p>{copy.final}</p>
+          <p data-freight-provider>{label.provider}</p>
+          <a className="gulf-cta" href="#quotation">{copy.ask} <ArrowDown size={17} aria-hidden="true"/></a>
+        </section>
+      </div>
+    </main>
+  );
+}

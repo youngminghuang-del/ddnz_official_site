@@ -56,6 +56,7 @@ export function supportedNavigationLanguages(path: string): Language[] {
   if (route === hotCookingPath) return ['zh'];
   if (route === '/shipping-from-china-to-egypt') return ['en', 'ar'];
   if (route === '/shipping-from-china-to-guatemala') return ['es'];
+  if (route === '/shipping-from-china-to-sri-lanka' || route === '/shipping-from-china-to-greece') return ['en', 'zh'];
   if (route === '/shipping-from-china-to-syria') return ['en', 'zh'];
   if (route === '/shipping-from-china-to-uganda' || route === '/shipping-from-china-to-new-zealand') return ['en', 'zh'];
   if(route==='/shipping-from-china-to-ecuador') return allNavigationLanguages;

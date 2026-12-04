@@ -3,7 +3,7 @@ import {europeCandidateSlugs,pacificCountrySlugs,eastAsiaCountrySlugs,southeastA
 const northernPortMarkets = ['belgium', 'poland', 'sweden'] as const;
 
 export function CandidateRegionLinks({locale}:{locale:CandidateLocale}) {
- return <div className="mt-8 border-t border-[#dedde1] py-6"><p>{sharedCopy[locale].moreDestinations}</p><div className="flex flex-wrap gap-6 mt-4">{[...europeCandidateSlugs, 'italy' as const, ...northernPortMarkets].map(slug=><a className="underline underline-offset-4" key={slug} href={candidatePath(slug,locale)}>{candidateInfo(slug,locale).name} ↗</a>)}</div></div>;
+ return <div className="mt-8 border-t border-[#dedde1] py-6"><p>{sharedCopy[locale].moreDestinations}</p><div className="flex flex-wrap gap-6 mt-4">{([...europeCandidateSlugs, 'italy', ...northernPortMarkets, 'greece'] as const).filter(slug => slug !== 'greece' || candidateLocalesFor(slug).includes(locale)).map(slug=><a className="underline underline-offset-4" key={slug} href={candidatePath(slug,locale)}>{candidateInfo(slug,locale).name} ↗</a>)}</div></div>;
 }
 
 const usHeading = {
@@ -63,6 +63,9 @@ export function PacificCountryLinks({locale}:{locale:CandidateLocale}) {
   <div className="flex flex-wrap gap-6 mt-4">{southeastAsiaCountrySlugs.map(country=>
    <a className="underline underline-offset-4" key={country} href={candidatePath(country,locale)}>{candidateInfo(country,locale).name} ↗</a>
   )}</div>
+  {locale === 'en' && <div className="mt-8">
+   <a className="underline underline-offset-4" href={candidatePath('sri-lanka',locale)}>Sri Lanka sea freight via Colombo ↗</a>
+  </div>}
   <AfricanCountryLinks locale={locale}/>
   <div className="mt-8 border-t border-[#dedde1] pt-6">
    <a className="underline underline-offset-4 me-6" href={candidatePath('italy',locale)}>{candidateInfo('italy',locale).name} ↗</a>
