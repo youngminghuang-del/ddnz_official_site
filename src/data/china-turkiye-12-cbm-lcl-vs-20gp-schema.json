@@ -1,0 +1,197 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-turkiye-12-cbm-lcl-vs-20gp/#webpage",
+      "name": "Çin’den Türkiye’ye 12 m³ yük: Parsiyel mi, 20’lik konteyner mi?",
+      "description": "Güney Çin’deki dört fabrikadan Türkiye’ye 12 m³ yük için parsiyel ve 20 GP tekliflerini karşılaştırın. Toplama, navlun ve depoya teslimi hesaplayın.",
+      "inLanguage": "tr",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/tr/blog/china-turkiye-12-cbm-lcl-vs-20gp/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/tr/blog/china-turkiye-12-cbm-lcl-vs-20gp/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/tr/blog/china-turkiye-12-cbm-lcl-vs-20gp/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/tr/blog/china-turkiye-12-cbm-lcl-vs-20gp/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Huang Matthew"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-turkiye-12-cbm-lcl-vs-20gp/#article",
+      "headline": "Çin’den Türkiye’ye 12 m³ yük: Parsiyel mi, 20’lik konteyner mi?",
+      "description": "Güney Çin’deki dört fabrikadan Türkiye’ye 12 m³ yük için parsiyel ve 20 GP tekliflerini karşılaştırın. Toplama, navlun ve depoya teslimi hesaplayın.",
+      "inLanguage": "tr",
+      "creativeWorkStatus": "Published",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/tr/blog/china-turkiye-12-cbm-lcl-vs-20gp/#webpage"
+      },
+      "citation": [
+        "https://www.dhl.com/au-en/home/global-forwarding/freight-forwarding-education-center/the-cost-drivers-of-lcl-rates.html",
+        "https://www.dhl.com/fr-en/home/global-forwarding/freight-forwarding-education-center/calculating-chargeable-weights.html",
+        "https://www.maersk.com/support/faqs/2023/10/09/cargo-weight-limit",
+        "https://www.maersk.com/local-information/europe/turkey/import"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/tr/blog/china-turkiye-12-cbm-lcl-vs-20gp/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/tr/blog/china-turkiye-12-cbm-lcl-vs-20gp/#image-warehouse"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/tr/blog/china-turkiye-12-cbm-lcl-vs-20gp/#image-loading"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/tr/blog/china-turkiye-12-cbm-lcl-vs-20gp/",
+      "datePublished": "2026-12-04T13:05:32+08:00",
+      "dateModified": "2026-12-04T13:05:32+08:00",
+      "author": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-turkiye-12-cbm-lcl-vs-20gp/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-turkiye-12-cbm-lcl-vs-20gp/shenzhen-yantian-container-terminal.webp",
+      "description": "Shenzhen’deki Yantian Konteyner Terminali ve konteyner sahasının havadan görünümü, 2015",
+      "width": 1920,
+      "height": 1080,
+      "creditText": "Gigel.atat",
+      "creator": {
+        "@type": "Person",
+        "name": "Gigel.atat"
+      },
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "acquireLicensePage": "https://commons.wikimedia.org/wiki/File:Yantian-port_from_above.jpg",
+      "copyrightNotice": "Gigel.atat",
+      "url": "https://www.ddnzglobal.com/images/posts/china-turkiye-12-cbm-lcl-vs-20gp/shenzhen-yantian-container-terminal.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-turkiye-12-cbm-lcl-vs-20gp/#image-warehouse",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-turkiye-12-cbm-lcl-vs-20gp/warehouse-palletized-cartons.webp",
+      "description": "Bir depoda paletler üzerinde gruplar halinde istiflenmiş karton kutular",
+      "width": 1440,
+      "height": 960,
+      "creditText": "Freek Wolsink / Pexels",
+      "creator": {
+        "@type": "Person",
+        "name": "Freek Wolsink"
+      },
+      "license": "https://www.pexels.com/license/",
+      "acquireLicensePage": "https://www.pexels.com/photo/industrial-warehouse-with-stacked-cardboard-boxes-34221998/",
+      "url": "https://www.ddnzglobal.com/images/posts/china-turkiye-12-cbm-lcl-vs-20gp/warehouse-palletized-cartons.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-turkiye-12-cbm-lcl-vs-20gp/#image-loading",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-turkiye-12-cbm-lcl-vs-20gp/forklift-loading-pallet-into-container.webp",
+      "description": "Depoda bir paleti açık konteynere yükleyen forklift",
+      "width": 1050,
+      "height": 1400,
+      "creditText": "Goterrestrial",
+      "creator": {
+        "@type": "Person",
+        "name": "Goterrestrial"
+      },
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "acquireLicensePage": "https://commons.wikimedia.org/wiki/File:Container_loading_with_forklift_at_warehouse_in_Thailand.jpg",
+      "copyrightNotice": "Goterrestrial",
+      "caption": "Konteynere palet yükleme örneği, Tayland’da çekilmiştir.",
+      "url": "https://www.ddnzglobal.com/images/posts/china-turkiye-12-cbm-lcl-vs-20gp/forklift-loading-pallet-into-container.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-turkiye-12-cbm-lcl-vs-20gp/#faq",
+      "inLanguage": "tr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "12 m³ yük her zaman parsiyel mi gönderilir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "İstiflenebilir yük için önce parsiyel fiyatı alın. Yük ağırsa, istiflenemiyorsa veya depoda sabit bir boşaltma günü varsa 20 GP’yi de aynı adrese fiyatlatın. İki teklifin depoya kadar toplamını ve teslim gününü karşılaştırın."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "12 m³ ve 4 tonluk yük parsiyelde nasıl hesaplanır?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Deniz navlunu teklifi 1:1 W/M esasını kullanıyorsa, 12 m³ ile 4 metrik tondan yüksek olan 12 üzerinden hesaplanır. Acenteye ölçümlerin nasıl yuvarlandığını ve terminal veya ambar kalemlerinin hangi birimden ücretlendirildiğini sorun."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Parsiyel depo teslimi ile konteyner depo teslimi aynı işi kapsar mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Parsiyelde depoya paletler gelir. Komple konteynerde depoya konteyner gelir ve boşaltma, araç beklemesi ile boş kutunun iadesi planlanır. İki teklifin kapsamını ve deponuzun kabul şartlarını birlikte kontrol edin."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-turkiye-12-cbm-lcl-vs-20gp/#decision-table",
+      "name": "İki teklif de İkitelli’deki aynı depoya kadar olsun",
+      "numberOfItems": 2,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Parsiyel (LCL)",
+          "description": "Dört fabrikadan toplama ambarına alım ve ambar kabulü, deniz navlununda W/M ve varsa asgari ücret · Konteyner açma, varış ambarı ve evrak masrafları, ambardan depoya araç · Paletlerin ambarda ayrılıp teslim edilebileceği gün",
+          "url": "https://www.ddnzglobal.com/tr/blog/china-turkiye-12-cbm-lcl-vs-20gp/#decision-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "20’lik komple konteyner (FCL)",
+          "description": "Dört fabrikanın yükünü dolum noktasına taşıma, konteyner dolumu ve 20 GP navlunu · Terminal masrafı, depoya çekici, araç beklemesi veya boşaltma ve boş konteyner iadesi · Terminalden alım, deponun konteyner kabul saati ve boş kutu teslim yeri",
+          "url": "https://www.ddnzglobal.com/tr/blog/china-turkiye-12-cbm-lcl-vs-20gp/#decision-2"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-turkiye-12-cbm-lcl-vs-20gp/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ddnzglobal.com/tr/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Çin’den Türkiye’ye 12 m³ yük: Parsiyel mi, 20’lik konteyner mi?",
+          "item": "https://www.ddnzglobal.com/tr/blog/china-turkiye-12-cbm-lcl-vs-20gp/"
+        }
+      ]
+    }
+  ]
+}

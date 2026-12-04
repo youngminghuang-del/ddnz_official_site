@@ -508,6 +508,25 @@
       ],
       "faq_count": 3,
       "item_list_count": 2
+    },
+    {
+      "slug": "china-turkiye-12-cbm-lcl-vs-20gp",
+      "canonical": "https://www.ddnzglobal.com/tr/blog/china-turkiye-12-cbm-lcl-vs-20gp/",
+      "language": "tr",
+      "notion_page_id": "42ceac33-2618-816b-a908-c007578e9723",
+      "release_file": "src/data/chinaTurkiye12CbmRelease.json",
+      "schema_file": "src/data/china-turkiye-12-cbm-lcl-vs-20gp-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/china-turkiye-12-cbm-lcl-vs-20gp/shenzhen-yantian-container-terminal.webp",
+      "images": [
+        "/images/posts/china-turkiye-12-cbm-lcl-vs-20gp/shenzhen-yantian-container-terminal.webp",
+        "/images/posts/china-turkiye-12-cbm-lcl-vs-20gp/warehouse-palletized-cartons.webp",
+        "/images/posts/china-turkiye-12-cbm-lcl-vs-20gp/forklift-loading-pallet-into-container.webp"
+      ],
+      "faq_count": 3,
+      "item_list_count": 2
     }
   ]
 }
