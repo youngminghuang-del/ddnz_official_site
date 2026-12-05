@@ -210,13 +210,30 @@ export async function auditDeploymentFiles({ projectRoot = defaultProjectRoot, d
     issue('INVALID_SITEMAP', 'sitemap.xml', error.message);
   }
 
-  // generate-static-pages.ts: four exact legacy showcase redirects, plus the
+  // generate-static-pages.ts: exact legacy redirects, plus the
   // root 404 SPA shell. Its fallback deliberately inherits homepage metadata;
   // noindex is NOT required for that exact artifact (the host supplies 404).
   for (const [from, to] of aliasTargets) own(`${from}/index.html`, {
-    kind: 'legacy-alias', reason: 'generate-static-pages.ts showcaseAliasRedirects',
+    kind: 'legacy-alias', reason: 'generate-static-pages.ts staticAliasRedirects',
     target: `${to}/index.html`, noindex: true, redirect: true,
   });
+  const legacyManifest = 'src/data/legacyIndexRedirects.json';
+  try {
+    const redirects = JSON.parse(await readFile(path.join(root, legacyManifest), 'utf8'));
+    if (!redirects || typeof redirects !== 'object' || Array.isArray(redirects)) throw new Error('Expected a JSON object.');
+    const pagePath = /^(?:\/[a-z\d-]+)+\/$/;
+    for (const [from, to] of Object.entries(redirects)) {
+      if (typeof to !== 'string' || !pagePath.test(from) || !pagePath.test(to) || from === to) {
+        issue('INVALID_REDIRECT_MANIFEST', legacyManifest, `Invalid same-origin redirect from ${JSON.stringify(from)}.`);
+        continue;
+      }
+      const file = sitemapLocationToFile(origin + from);
+      const target = sitemapLocationToFile(origin + to);
+      own(file, { kind: 'legacy-alias', reason: `${legacyManifest} ${from}`, target, noindex: true, redirect: true });
+    }
+  } catch (error) {
+    if (error.code !== 'ENOENT') issue('INVALID_REDIRECT_MANIFEST', legacyManifest, error.message);
+  }
   own('404.html', { kind: 'spa-fallback', reason: 'generate-static-pages.ts root fallback', target: 'index.html' });
   // The finalizer copies eight phone pages, with only this one omitted from the
   // sitemap. Its temporary overlay/manifest does not authorize extra dist HTML.

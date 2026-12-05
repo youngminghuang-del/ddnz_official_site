@@ -97,7 +97,7 @@ export default function RegionContent({ region, locale }: { region: RegionId; lo
   const countryPrefix = prefix;
   const englishGuideLabel = '';
   const name = regionDisplayName(region, locale);
-  const regionCountry = region === 'middle-east' ? 'syria' : region === 'central-america' ? 'guatemala' : undefined;
+  const regionCountry = region === 'middle-east' ? 'syria' : region === 'central-america' || region === 'latin-america' ? 'guatemala' : undefined;
   const regionCountryFocus = regionCountry && (localizedCountryMarket(regionCountry, locale)?.copy.intro
     ?? (regionCountry === 'guatemala'
       ? 'Compare el retiro en Puerto Quetzal con la entrega en una bodega de Ciudad de Guatemala.'

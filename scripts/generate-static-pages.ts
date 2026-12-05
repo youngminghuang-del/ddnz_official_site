@@ -31,6 +31,7 @@ import { freightServiceSchema } from '../src/features/freight/freightServiceSche
 import commercialIceMachineSchema from '../src/data/commercial-ice-machine-schema.json';
 import { inquiryPageSchema } from '../src/features/inquiry/schema.mjs';
 import {schemaCanonicalUrl} from '../src/lib/schemaGraph.mjs';
+import { legacyIndexRedirects } from '../src/lib/retiredRoutes.mjs';
 import commercialDishwasherSchema from '../src/data/commercial-dishwasher-schema.json';
 import commercialMixerSchema from '../src/data/commercial-mixer-schema.json';
 import kitchenSparePartsSchema from '../src/data/kitchen-spare-parts-schema.json';
@@ -2359,23 +2360,26 @@ Sitemap: https://www.ddnzglobal.com/sitemap.xml
   console.log('✅ Generated optimized robots.txt at public/robots.txt and dist/robots.txt');
 
   // GitHub Pages serves the SPA fallback with a 404 status for unknown paths.
-  // These short showcase URLs are kept as user-facing aliases in the React
-  // router, so give them real static redirect documents instead of relying on
-  // the 404 fallback. The canonical category URLs remain the only sitemap URLs.
-  const showcaseAliasRedirects = [
+  // Serve static fallbacks when an alias reaches GitHub Pages without an edge redirect.
+  const staticAliasRedirects = [
     { from: '/commercial-kitchen', to: '/sourcing/commercial-kitchen-equipment-from-china' },
     { from: '/audio-speakers', to: '/sourcing/audio-speakers-from-china' },
     { from: '/mobile-accessories', to: '/sourcing/mobile-accessories-from-china' },
     { from: '/outdoor-products', to: '/sourcing/outdoor-products-from-china' },
+    ...Object.entries(legacyIndexRedirects).map(([from, to]) => ({ from, to })),
   ];
-  showcaseAliasRedirects.forEach((redirect) => {
+  staticAliasRedirects.forEach((redirect) => {
     const sourceDir = path.join(distDir, redirect.from.replace(/^\/+/, ''));
+    const sourceFile = path.join(sourceDir, 'index.html');
+    if (Object.hasOwn(legacyIndexRedirects, redirect.from) && fs.existsSync(sourceFile)) {
+      throw new Error(`Legacy redirect would overwrite a generated page: ${redirect.from}`);
+    }
     fs.mkdirSync(sourceDir, { recursive: true });
     const targetUrl = `https://www.ddnzglobal.com${canonicalSitePath(redirect.to)}`;
     const redirectHtml = `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${targetUrl}"><meta http-equiv="refresh" content="0;url=${canonicalSitePath(redirect.to)}"><script>location.replace(${JSON.stringify(canonicalSitePath(redirect.to))}+location.search+location.hash)</script><title>Page moved</title></head><body><p>This page has moved to <a href="${targetUrl}">${targetUrl}</a>.</p></body></html>`;
-    fs.writeFileSync(path.join(sourceDir, 'index.html'), redirectHtml, 'utf-8');
+    fs.writeFileSync(sourceFile, redirectHtml, 'utf-8');
   });
-  console.log(`✅ Generated ${showcaseAliasRedirects.length} showcase alias redirect page(s).`);
+  console.log(`✅ Generated ${staticAliasRedirects.length} static alias redirect page(s).`);
 
   const redirectDataPath = path.resolve(process.cwd(), 'src/data/notionRedirects.json');
   if (fs.existsSync(redirectDataPath)) {

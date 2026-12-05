@@ -9,6 +9,17 @@ export { modernizedFreightServicePaths } from './modernServiceRoutes';
 export type { ModernFreightServicePath } from './modernServiceRoutes';
 type ModernServiceLocale = Language;
 
+const entebbeLinkLabel: Record<Language, string> = {
+  en: 'Air freight to Entebbe, Uganda (EBB)',
+  zh: '乌干达恩德培（EBB）空运',
+  fr: 'Fret aérien vers Entebbe, Ouganda (EBB)',
+  es: 'Carga aérea a Entebbe, Uganda (EBB)',
+  ru: 'Авиафрахт до Энтеббе, Уганда (EBB)',
+  ar: 'الشحن الجوي إلى عنتيبي، أوغندا (EBB)',
+  pt: 'Frete aéreo para Entebbe, Uganda (EBB)',
+  tr: 'Entebbe, Uganda (EBB) hava kargo',
+};
+
 type ServiceCopy = {
   title: string;
   tag: string;
@@ -239,6 +250,9 @@ export default function ModernFreightServiceContent({ path, language }: { path: 
       <div className="freight-service-ledger">
         {c.decisions.map(([title, body], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{body}</p></article>)}
       </div>
+      {path === 'services/air-freight' && <div className="freight-links mt-6">
+        <a href={`${prefix}/shipping-from-china-to-uganda/#quotation`}>{entebbeLinkLabel[language]} <span aria-hidden="true">↗</span></a>
+      </div>}
     </section>
 
     <section className="freight-dark" id="service-evidence"><div className="freight-wrap freight-section">

@@ -7,14 +7,18 @@ import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { auditDeploymentFiles, parseArguments, sitemapLocations, sitemapLocationToFile } from '../scripts/audit-deployment-files.mjs';
+import { legacyIndexRedirects } from '../src/lib/retiredRoutes.mjs';
 
 const script = fileURLToPath(new URL('../scripts/audit-deployment-files.mjs', import.meta.url));
 const origin = 'https://www.ddnzglobal.com';
 const verification = '<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"></head><body>Verification: d492e0480d36c2c1</body></html>\n';
 const categories = ['commercial-kitchen-equipment', 'audio-speakers', 'mobile-accessories', 'outdoor-products'];
 const aliases = ['commercial-kitchen', 'audio-speakers', 'mobile-accessories', 'outdoor-products'];
+const legacyAliases = Object.entries(legacyIndexRedirects);
+const artifactCount = 10 + legacyAliases.length;
 const publicRoutes = ['/', '/fr/', '/blog/new-article/', '/ar/blog/saber-2026/', '/blog/Case-Sensitive/', '/blog/café/',
   ...categories.map(category => `/sourcing/${category}-from-china/`),
+  ...new Set(Object.values(legacyIndexRedirects)),
   '/screen-protectors/', '/screen-protectors/compare/', '/screen-protectors/guides/',
   '/screen-protectors/guides/price-differences/', '/screen-protectors/guides/curved-glass/',
   '/screen-protectors/videos/', '/screen-protectors/calculator/'];
@@ -39,6 +43,8 @@ async function fixture(t) {
   for (const [index, alias] of aliases.entries()) {
     await put(root, `dist/${alias}/index.html`, moved(`/sourcing/${categories[index]}-from-china/`));
   }
+  for (const [from, to] of legacyAliases) await put(root, `dist${from}index.html`, moved(to));
+  await put(root, 'src/data/legacyIndexRedirects.json', JSON.stringify(legacyIndexRedirects));
   // These model the actual finalizer, fallback, Vite copy, and Notion redirects.
   await put(root, 'dist/screen-protectors/brief/index.html', page('/screen-protectors/brief/', 'noindex, nofollow, noarchive'));
   await put(root, 'dist/media-credits/us-freight/index.html', page('/media-credits/us-freight/', 'noindex'));
@@ -85,17 +91,22 @@ test('complete finished output passes API and CLI with exact artifact owners and
   const report = await auditDeploymentFiles({ projectRoot: root });
   assert.deepEqual(report.issues, []);
   assert.equal(report.ok, true);
-  assert.deepEqual(report.summary, { htmlFiles: publicRoutes.length + 10, sitemapPages: publicRoutes.length, explicitArtifacts: 10, failures: 0 });
+  assert.deepEqual(report.summary, { htmlFiles: publicRoutes.length + artifactCount, sitemapPages: publicRoutes.length, explicitArtifacts: artifactCount, failures: 0 });
   assert.deepEqual(report.inventory.filter(file => file.owner !== 'sitemap'), [
     { file: '404.html', owner: 'spa-fallback' },
     { file: 'ar/blog/saber-2025/index.html', owner: 'article-redirect' },
     { file: 'audio-speakers/index.html', owner: 'legacy-alias' },
+    { file: 'blog/index.html', owner: 'legacy-alias' },
     { file: 'blog/old-article/index.html', owner: 'article-redirect' },
     { file: 'commercial-kitchen/index.html', owner: 'legacy-alias' },
+    { file: 'es/blog/index.html', owner: 'legacy-alias' },
     { file: 'media-credits/us-freight/index.html', owner: 'media-credits' },
     { file: 'mobile-accessories/index.html', owner: 'legacy-alias' },
     { file: 'outdoor-products/index.html', owner: 'legacy-alias' },
+    { file: 'pt/pl/blog/import-phone-cases-poland-gpsr-traceability/index.html', owner: 'legacy-alias' },
     { file: 'screen-protectors/brief/index.html', owner: 'noindex-brief' },
+    { file: 'tr/blog/index.html', owner: 'legacy-alias' },
+    { file: 'tr/pl/blog/import-phone-cases-poland-gpsr-traceability/index.html', owner: 'legacy-alias' },
     { file: 'yandex_d492e0480d36c2c1.html', owner: 'site-verification' },
   ]);
   const result = cli(root);
@@ -156,7 +167,7 @@ test('all 19 previously observed index copies fail deterministically, regardless
   assert.equal(first.status, 1);
   assert.equal(first.stderr, second.stderr);
   assert.match(first.stderr, /STRAY_INDEX_COPY.*"screen-protectors\/index 2\.html"/);
-  assert.equal(JSON.parse(first.stdout).htmlFiles, publicRoutes.length + 10 + 19);
+  assert.equal(JSON.parse(first.stdout).htmlFiles, publicRoutes.length + artifactCount + 19);
   assert.equal(await snapshot(root), before);
 });
 
