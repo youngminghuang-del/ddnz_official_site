@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
-import { ArrowRight, ArrowUpRight, Check, PackageCheck, Ship } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Factory, PackageCheck, Ship } from 'lucide-react';
 import HomeFactoryGallery from '../product-positioning/HomeFactoryGallery';
-import { thaiFactoryCopy, thaiFreightImage, thaiFreightOptions, thaiRoutes } from './copy';
+import { thaiFactoryCopy, thaiFreightImage, thaiFreightOptions, thaiRoutes, thaiSearchCopy } from './copy';
 import './thai-preview.css';
 
 const path = (name: string) => name.replace(/\/?$/, '/');
@@ -17,21 +17,37 @@ function ThaiHome() {
       <div className="thai-wrap thai-hero-grid">
         <div className="thai-hero-text">
           <p className="thai-brand-line">กว่างโจว ประเทศจีน</p>
-          <h1>สั่งผลิตและซื้อส่งจากจีน</h1>
-          <p>สำหรับผู้นำเข้าและผู้จัดจำหน่ายในไทย เราประสานงานเรื่องตัวอย่าง สเปกสินค้า การผลิต การตรวจคุณภาพ และการส่งออก</p>
-          <div className="thai-actions"><Action href={quoteLink('products')}>ขอราคาสินค้า</Action><a href={thaiRoutes.freight}>ดูเส้นทางขนส่งมาไทย <ArrowUpRight size={16} /></a></div>
+          <h1>{thaiSearchCopy.home.heading}</h1>
+          <p>DDNZ Global ผลิตตามสเปกและขายส่งให้ผู้นำเข้าและผู้จัดจำหน่ายในไทย ตั้งแต่ยืนยันตัวอย่างและตรวจคุณภาพ ไปจนถึงส่งออกจากจีน</p>
+          <div className="thai-actions"><Action href={quoteLink('products')}>ขอราคา OEM หรือราคาส่ง</Action><a href={thaiRoutes.freight}>ขนส่งสินค้าจากจีนมาไทย <ArrowUpRight size={16} aria-hidden="true" /></a></div>
         </div>
         <figure className="thai-hero-image">
-          <img src="/media/home-factory-gallery/02-detail.webp" alt="ทีมงานเดินตรวจอุปกรณ์ในโรงงานผลิตอุปกรณ์ครัวเชิงพาณิชย์" decoding="async" fetchPriority="high" />
+          <img src="/media/home-factory-gallery/02-detail.webp" alt="ทีมงานเดินตรวจอุปกรณ์ในโรงงานผลิตอุปกรณ์ครัวร้านอาหาร" decoding="async" fetchPriority="high" />
           <figcaption>ทีมงานตรวจดูตู้และอุปกรณ์ในพื้นที่ผลิต</figcaption>
         </figure>
       </div>
     </header>
     <section className="thai-section thai-wrap thai-categories" aria-labelledby="thai-buy">
-      <h2 id="thai-buy">ซื้อส่งหรือส่งของจากจีน</h2>
-      <div className="thai-card-grid">
-        <article><PackageCheck aria-hidden="true" /><h3>อุปกรณ์ครัวเชิงพาณิชย์</h3><p>สอบถามรุ่น จำนวนสั่งขั้นต่ำ และสเปกสำหรับร้านอาหาร โรงแรม หรือการจัดจำหน่าย</p><a href={quoteLink('products')}>ขอราคาจากจีน <ArrowUpRight size={15} /></a></article>
-        <article><Ship aria-hidden="true" /><h3>ขนส่งจากจีนมาไทย</h3><p>มีผู้ขายแล้วก็สอบถามได้ เลือกรับที่ท่าเรือหรือขอประเมินการส่งถึงคลังและโรงงาน</p><a href={thaiRoutes.freight}>ดูทางเลือกขนส่ง <ArrowUpRight size={15} /></a></article>
+      <h2 id="thai-buy">บริการสำหรับผู้นำเข้าและผู้จัดจำหน่าย</h2>
+      <div className="thai-card-grid thai-home-options">
+        <article>
+          <Factory aria-hidden="true" />
+          <h3>สั่งผลิตสินค้า OEM จากจีน</h3>
+          <p>หากต้องการทำแบรนด์ของตัวเอง แจ้งสเปก ปริมาณ และแบบบรรจุภัณฑ์ เพื่อขอตัวอย่างและเช็กจำนวนสั่งขั้นต่ำ</p>
+          <a href={quoteLink('oem')}>สอบถามการผลิต OEM <ArrowUpRight size={15} aria-hidden="true" /></a>
+        </article>
+        <article>
+          <PackageCheck aria-hidden="true" />
+          <h3>ขายส่งอุปกรณ์ครัวร้านอาหาร</h3>
+          <p>ขอราคาเครื่องทำน้ำแข็ง ตู้แช่ และอุปกรณ์ครัวสแตนเลสจากจีนสำหรับร้านอาหาร โรงแรม หรือการจัดจำหน่าย</p>
+          <a href={quoteLink('products')}>ขอราคาส่งอุปกรณ์ครัว <ArrowUpRight size={15} aria-hidden="true" /></a>
+        </article>
+        <article>
+          <Ship aria-hidden="true" />
+          <h3>ขนส่งสินค้าจากจีนมาไทย</h3>
+          <p>หากมีซัพพลายเออร์แล้ว Heaven Born ประเมินค่าขนส่งทางเรือแบบเต็มตู้หรือไม่เต็มตู้ และการส่งถึงคลังตามรายละเอียดสินค้า</p>
+          <a href={thaiRoutes.freight}>ดูเส้นทางและขอราคาขนส่ง <ArrowUpRight size={15} aria-hidden="true" /></a>
+        </article>
       </div>
     </section>
     <HomeFactoryGallery language="th" localizedCopy={thaiFactoryCopy} />
@@ -52,10 +68,9 @@ function ThaiFreight() {
     <header className="thai-hero thai-freight-hero">
       <div className="thai-wrap thai-hero-grid">
         <div className="thai-hero-text">
-          <p className="thai-brand-line">จีน → ไทย</p>
-          <h1>ขนส่งทางทะเลจากจีนมาไทย</h1>
-          <p>เปรียบเทียบการขนส่งแบบเต็มตู้และไม่เต็มตู้ ระบุว่าจะรับสินค้าที่ท่าเรือแหลมฉบัง คลังในกรุงเทพฯ หรือโรงงานในชลบุรีและระยอง</p>
-          <Action href="#thai-freight-options">เลือกจุดรับสินค้า</Action>
+          <h1>{thaiSearchCopy.freight.heading}</h1>
+          <p>ขอราคาขนส่งแบบเต็มตู้ (FCL) หรือไม่เต็มตู้ (LCL) เลือกรับที่ท่าเรือแหลมฉบัง ส่งถึงคลังในกรุงเทพฯ หรือขอประเมินการส่งเครื่องจักรไปชลบุรีและระยอง</p>
+          <Action href="#thai-freight-options">ขอราคาตามจุดรับสินค้า</Action>
         </div>
         <figure className="thai-hero-image"><img src={thaiFreightImage} alt="ลังและพาเลตเตรียมส่งจากจีน" decoding="async" fetchPriority="high" /><figcaption>ตัวอย่างการเตรียมลังและพาเลตที่ต้นทางในจีน</figcaption></figure>
       </div>
@@ -80,7 +95,7 @@ function ThaiFreight() {
 function ThaiQuote() {
   const scenario = new URLSearchParams(window.location.search).get('scenario');
   const option = thaiFreightOptions.find(item => item.id === scenario);
-  const [kind, setKind] = useState(scenario === 'products' ? 'products' : 'freight');
+  const [kind, setKind] = useState(scenario === 'products' || scenario === 'oem' ? 'products' : 'freight');
   const [error, setError] = useState<{ field: string; message: string } | null>(null);
   const [received, setReceived] = useState(false);
 
@@ -122,6 +137,7 @@ function ThaiQuote() {
         <label><input type="radio" name="leadGoal" value="Freight Export" checked={kind === 'freight'} onChange={() => setKind('freight')} /> ขนส่งจากจีน</label>
         <label><input type="radio" name="leadGoal" value="Product Sourcing" checked={kind === 'products'} onChange={() => setKind('products')} /> ซื้อส่งหรือสั่งผลิต</label>
       </div></fieldset>
+      {kind === 'products' && scenario === 'oem' && <p className="thai-prefill">รายการที่เลือก <strong>สั่งผลิตสินค้า OEM จากจีน</strong></p>}
       {kind === 'freight' && option && <>
         <p className="thai-prefill" data-scenario={option.id}>จุดส่งมอบที่เลือก <strong>{option.place}</strong></p>
         <input type="hidden" name="Destination_Context" value={option.destination} />
@@ -132,7 +148,7 @@ function ThaiQuote() {
         {kind === 'freight' && <label>เมืองรับสินค้าในจีน<input name="Origin" placeholder="เช่น กว่างโจว" /></label>}
         <label>เมืองและรหัสไปรษณีย์ปลายทาง<input key={kind} name="Destination" {...fieldError('Destination')} defaultValue={kind === 'freight' ? (option?.place || 'ประเทศไทย') : 'ประเทศไทย'} required /></label>
       </div>
-      <label>{kind === 'freight' ? 'รายละเอียดสินค้า จำนวน ขนาดและน้ำหนัก' : 'ชื่อสินค้า รุ่นและจำนวนที่ต้องการ'}<textarea name="message" {...fieldError('message')} rows={4} required /></label>
+      <label>{kind === 'freight' ? 'รายละเอียดสินค้า จำนวน ขนาดและน้ำหนัก' : scenario === 'oem' ? 'ประเภทสินค้า สเปกและจำนวนสั่งผลิต' : 'ชื่อสินค้า รุ่นและจำนวนที่ต้องการ'}<textarea name="message" {...fieldError('message')} rows={4} required /></label>
       <label>ชื่อผู้ติดต่อ<input name="name" {...fieldError('name')} autoComplete="name" required /></label>
       <div className="thai-fields">
         <label>อีเมล<input name="email" type="email" autoComplete="email" {...fieldError('email')} /></label>
@@ -149,11 +165,16 @@ export default function ThaiPreview() {
   const page = path(window.location.pathname);
   const isFreight = page === thaiRoutes.freight;
   const isQuote = page === thaiRoutes.quote;
+  const searchCopy = isQuote ? thaiSearchCopy.quote : isFreight ? thaiSearchCopy.freight : thaiSearchCopy.home;
 
   useEffect(() => {
     document.documentElement.lang = 'th';
-    document.title = (isQuote ? 'ขอใบเสนอราคา' : isFreight ? 'ขนส่งทางทะเลจากจีนมาไทย' : 'สั่งผลิตและซื้อส่งจากจีน') + ' | DDNZ Global';
-  }, [isFreight, isQuote]);
+    document.title = searchCopy.title;
+    const description = document.head.querySelector<HTMLMetaElement>('meta[name="description"]') || document.createElement('meta');
+    description.name = 'description';
+    description.content = searchCopy.description;
+    if (!description.isConnected) document.head.append(description);
+  }, [searchCopy]);
 
   return <div className="thai-preview" lang="th">
     <a className="thai-skip" href="#thai-main">ข้ามไปยังเนื้อหาหลัก</a>

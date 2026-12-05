@@ -48,7 +48,7 @@
 .thai-card-grid article p, .thai-route-note, .thai-form-note, .thai-quote > header p { color: var(--thai-muted); }
 .thai-card-grid article p { margin-top: 7px; }
 .thai-card-grid article a { display: inline-flex; align-items: center; gap: 6px; font-weight: 730; min-height: 44px; color: var(--thai-accent) !important; }
-.thai-freight-options { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.thai-freight-options, .thai-home-options { grid-template-columns: repeat(3,minmax(0,1fr)); }
 .thai-route-note { margin-top: 16px !important; }
 .thai-freight-check { border-top: 1px solid var(--thai-border); }
 .thai-freight-check ul { list-style: disc; margin: 10px 0 20px; padding-inline-start: 23px; }
