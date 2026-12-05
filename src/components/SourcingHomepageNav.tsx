@@ -121,7 +121,11 @@ const destinationGroups = [
   { id: 'west-africa', countries: [['nigeria', 'NG'], ['ghana', 'GH'], ['ivory-coast','CI'], ['senegal','SN'], ['togo','TG'], ['benin','BJ']] },
   { id: 'latin-america', countries: [['mexico', 'MX'], ['brazil', 'BR'], ['argentina', 'AR'], ['peru', 'PE'], ['chile', 'CL']] },
   { id: 'central-america', countries: [['panama','PA'],['costa-rica','CR']] },
-  { id: 'europe', countries: [['spain','ES'],['germany','DE']] },
+  { id: 'europe', countries: [
+    ['spain', 'ES'], ['germany', 'DE'], ['france', 'FR'], ['italy', 'IT'],
+    ['portugal', 'PT'], ['united-kingdom', 'GB'], ['netherlands', 'NL'], ['belgium', 'BE'],
+    ['poland', 'PL'], ['sweden', 'SE'], ['greece', 'GR'], ['turkey', 'TR'],
+  ] },
   { id: 'central-africa', countries: [['cameroon','CM']] },
   { id: 'south-asia', countries: [['india', 'IN'], ['bangladesh', 'BD'], ['pakistan', 'PK']] },
 ] as const;
@@ -144,7 +148,13 @@ function DestinationRegions({ language, onNavigate }: { language: Language; onNa
         </button>
         <div id={panelId} hidden={!open} className="ms-3 mb-2 border-s border-slate-200 ps-2">
           {overview && <DropdownLink onNavigate={onNavigate} to={navigationPath(overview, language)}>{regionOverviewLabels[language]} ↗</DropdownLink>}
-          {group.countries.map(([slug, iso]) => <DropdownLink key={slug} onNavigate={onNavigate} to={navigationPath(`/shipping-from-china-to-${slug}`, language)}>{names.of(iso)}</DropdownLink>)}
+          <div className={group.id === 'europe' ? 'grid grid-cols-2 gap-x-1 [overflow-wrap:anywhere]' : undefined}>
+            {group.countries.map(([slug, iso]) => {
+              const path = `/shipping-from-china-to-${slug}`;
+              if (!supportedNavigationLanguages(path).includes(language)) return null;
+              return <DropdownLink key={slug} onNavigate={onNavigate} to={navigationPath(path, language)}>{names.of(iso)}</DropdownLink>;
+            })}
+          </div>
         </div>
       </div>;
     })}
