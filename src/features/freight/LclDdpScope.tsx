@@ -14,6 +14,9 @@ export function LclDdpQuote({ locale, className = 'freight-cta' }: { locale: Lan
     leadGoal: 'Freight Export',
     source: 'international_country',
     deliveryAssessment: '1',
+    ...((locale === 'zh' || locale === 'en') && {
+      freightRoute: '1', shipmentType: 'LCL', deliveryScope: 'door', deliveryTerms: 'DDP',
+    }),
     notes: copy.quoteNotes,
   });
 

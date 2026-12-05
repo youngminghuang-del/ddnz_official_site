@@ -1,4 +1,4 @@
-const crate = '/images/operations/equipment-crate-blocking-anonymized.webp';
+const crate = '/media/lcl-20260920/crates-and-pallets.webp';
 const container = '/images/operations/container-loading-forklift-wide-v1.webp';
 const consolidation = '/images/operations/warehouse-barcode-scan-candid-v1.webp';
 
@@ -14,6 +14,8 @@ export const thailandDeliveryCopy = {
     options: [
       {
         id: 'laem-chabang',
+        shipmentType: 'FCL',
+        deliveryScope: 'terminal',
         title: 'Full-container pickup at Laem Chabang',
         detail: 'For an importer with a local trucker, name the discharge terminal and confirm release instructions, free time and the empty-return depot. Ask which terminal charges your agent will pay locally.',
         destination: 'Thailand · Laem Chabang (THLCH), terminal pickup',
@@ -22,6 +24,8 @@ export const thailandDeliveryCopy = {
       },
       {
         id: 'bangkok',
+        shipmentType: 'LCL',
+        deliveryScope: 'warehouse',
         title: 'Consolidated cargo for a Bangkok warehouse',
         detail: 'Give the postcode, carton count and dimensions per SKU. Ask the consolidator to name the port and the deconsolidation depot, then separate depot release fees from delivery to your warehouse. A Bangkok address alone does not identify the arrival port.',
         destination: 'Thailand · Bangkok warehouse (LCL delivery)',
@@ -30,6 +34,7 @@ export const thailandDeliveryCopy = {
       },
       {
         id: 'eastern-factory',
+        deliveryScope: 'door',
         title: 'Equipment delivery to Chonburi or Rayong',
         detail: 'For a crated machine, send the heaviest crate’s weight and lifting points, gate clearance and unloading slot. Confirm whether the plant can take a container trailer or needs a truck transfer and hired lifting equipment.',
         destination: 'Thailand · Chonburi / Rayong factory via Laem Chabang',
@@ -39,7 +44,7 @@ export const thailandDeliveryCopy = {
     ],
     photoHeading: 'Packing, loading and consolidation checks',
     photos: [
-      {src: crate, alt: 'A crated load with blocking inside a container', caption: 'Equipment packing reference. Ask the factory to show the lifting points and identify the heaviest crate before pickup.'},
+      {src: crate, alt: 'Wooden crates with palletized cartons above them inside a shipping container', caption: 'Packing reference. Before pickup, confirm the heaviest crate’s weight, lifting points and whether the crates can be stacked.'},
       {src: container, alt: 'Cargo positioned inside a shipping container at its open doors', caption: 'Container-loading reference. Confirm whether there is room to unload at the Thai consignee’s site.'},
       {src: consolidation, alt: 'Worker scanning labels on cartons at a warehouse', caption: 'Consolidation reference. Match cartons to each supplier’s packing list before comparing Bangkok LCL delivery.'},
     ],
@@ -55,6 +60,8 @@ export const thailandDeliveryCopy = {
     options: [
       {
         id: 'laem-chabang',
+        shipmentType: 'FCL',
+        deliveryScope: 'terminal',
         title: '林查班整柜到港自提',
         detail: '已有报关代理和本地车队时，先核对具体卸货码头、放货方式和还空柜地点。请报价写明免堆免箱期限，以及港口哪些费用由代理另付。',
         destination: '泰国 · 林查班码头（THLCH，自提）',
@@ -63,6 +70,8 @@ export const thailandDeliveryCopy = {
       },
       {
         id: 'bangkok',
+        shipmentType: 'LCL',
+        deliveryScope: 'warehouse',
         title: '曼谷仓库拼箱补货',
         detail: '把收货邮编、逐款箱数和外箱尺寸发来。先问拼箱走哪个到港码头、在哪个仓拆箱、什么时候可提，再把拆箱放货和末段送仓分列。',
         destination: '泰国 · 曼谷仓库（拼箱到仓）',
@@ -71,6 +80,7 @@ export const thailandDeliveryCopy = {
       },
       {
         id: 'eastern-factory',
+        deliveryScope: 'door',
         title: '送设备到春武里或罗勇工厂',
         detail: '提供最重木箱的毛重、吊点、厂门净高和卸货时间。若工厂不能进集装箱拖车，请同时核小车换装与现场吊装，由谁安排吊车也要在报价中确认。',
         destination: '泰国 · 春武里／罗勇工厂（经林查班）',
@@ -80,7 +90,7 @@ export const thailandDeliveryCopy = {
     ],
     photoHeading: '木箱设备和多款补货如何备运',
     photos: [
-      {src: crate, alt: '柜内带木质固定结构的设备装运包装', caption: '设备木箱参考。报价前确认最重木箱和吊点。'},
+      {src: crate, alt: '集装箱内的木箱及其上方的托盘纸箱', caption: '木箱备运实拍参考。询价前确认最重木箱的毛重、吊点及能否堆叠。'},
       {src: container, alt: '从柜门看装载后的集装箱及货物', caption: '装柜实拍参考。同步核对目的地卸货空间和叉车条件。'},
       {src: consolidation, alt: '仓库工作人员扫描散货外箱标签', caption: '散货集货参考。装运前用箱唛对应各供应商的装箱单。'},
     ],

@@ -229,13 +229,17 @@ export default function ModernFreightServiceContent({ path, language }: { path: 
   const slug = path.split('/').at(-1) || 'freight-service';
   const quote = `${prefix}/get-a-quote/?leadGoal=Freight+Export&source=${slug.replaceAll('-', '_')}&notes=${encodeURIComponent(c.title)}`;
 
+  const airQuote = path === 'services/air-freight' && (language === 'en' || language === 'zh');
+  const primaryQuote = airQuote ? quote + '&freightRoute=1' : quote;
+  const primaryLabel = airQuote ? (language === 'zh' ? '按目的地询空运报价' : 'Get an air freight quote') : s.primary;
+
   return <main id="main-content" className="freight-editorial freight-next freight-service-modern" lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
     <header className="freight-cover freight-service-cover">
       <div className="freight-cover-copy">
         <p className="freight-kicker">DDNZ / HEAVEN BORN · {c.title}</p>
         <h1>{c.title}<br /><em>{c.tag}</em></h1>
         <p>{c.intro}</p>
-        <div className="freight-cover-actions"><a className="freight-cta" href={quote}>{s.primary} ↗</a><a href="#service-evidence">{s.secondary} <span aria-hidden="true">↓</span></a></div>
+        <div className="freight-cover-actions"><a className="freight-cta" href={primaryQuote}>{primaryLabel} ↗</a><a href="#service-evidence">{s.secondary} <span aria-hidden="true">↓</span></a></div>
         <div className="freight-cover-signature"><span>{s.signature}</span></div>
       </div>
       <figure className="freight-cover-image"><img src={media.hero} alt={heroCaption} fetchPriority="high" /><figcaption><span>{path === 'services/air-freight' ? c.title : s.fieldRecord} / 01</span>{heroCaption}</figcaption></figure>
@@ -276,6 +280,6 @@ export default function ModernFreightServiceContent({ path, language }: { path: 
       <div className="freight-service-process">{s.steps.map(([title, body], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{body}</p></article>)}</div>
     </div></section>
 
-    <section className="freight-wrap freight-section freight-close" id="rfq-form-section"><p className="freight-kicker">{s.closeKicker}</p><h2>{c.close}</h2><p>{c.intro}</p><a className="freight-cta" href={quote}>{s.primary} ↗</a><small>{s.signature}</small></section>
+    <section className="freight-wrap freight-section freight-close" id="rfq-form-section"><p className="freight-kicker">{s.closeKicker}</p><h2>{c.close}</h2><p>{c.intro}</p><a className="freight-cta" href={primaryQuote}>{primaryLabel} ↗</a><small>{s.signature}</small></section>
   <DoorDeliveryLink locale={locale} context={path}/></main>;
 }
