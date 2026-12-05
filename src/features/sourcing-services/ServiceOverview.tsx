@@ -23,7 +23,7 @@ const destinations = [
     '/sourcing-services/inspection-quality-control/',
     '/sourcing-services/consolidation-export/',
   ] },
-  { id: 'freight', Icon: Ship, photoSlots: [6, 7, 8, 9], paths: [
+  { id: 'freight', Icon: Ship, photoSlots: [6, 7, 8], paths: [
     '/get-a-quote/?leadGoal=Freight+Export&source=sourcing_services',
     '/services/lcl-shipping-from-china/',
     '/services/air-freight/',
@@ -82,23 +82,25 @@ export default function ServiceOverview({ language }: { language: Language }) {
             const [title, description, ...labels] = copy.cards[id];
             return (
               <article key={id} className="service-overview-card">
-                <Icon size={24} aria-hidden="true" />
-                <h3>{title}</h3>
-                <p>{description}</p>
-                <ul>
-                  {paths.map((path, linkIndex) => (
-                    <li key={path}>
-                      <a href={href(path)} onClick={() => recordServiceAction(id, 'service_cards', linkIndex)}>
-                        {labels[linkIndex]} <ArrowRight size={16} aria-hidden="true" />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+                <div className="service-overview-card-copy">
+                  <Icon size={24} aria-hidden="true" />
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                  <ul>
+                    {paths.map((path, linkIndex) => (
+                      <li key={path}>
+                        <a href={href(path)} onClick={() => recordServiceAction(id, 'service_cards', linkIndex)}>
+                          {labels[linkIndex]} <ArrowRight size={16} aria-hidden="true" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
                 <div className={`service-card-photos service-card-photos--${id}`}>
                   {photoSlots.map(index => (
                     <div className="service-card-photo-group" key={index}>
-                      {id === 'freight' && <p className="service-card-photo-label">{photoLabels[language].kind[index - 6]}</p>}
                       <ServicePhotoStrip ids={servicePhotoPlacement.services[index]} slot={`services-${index + 1}`} layout="compact" />
+                      {id === 'freight' && <p className="service-card-photo-label">{photoLabels[language].kind[index - 6]}</p>}
                     </div>
                   ))}
                 </div>

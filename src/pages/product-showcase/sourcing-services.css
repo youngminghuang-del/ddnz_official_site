@@ -176,7 +176,6 @@
   .ss-desktop-nav a { font-size: 11px; }
   .ss-section { padding-inline: 28px; }
   .ss-control-grid { grid-template-columns: repeat(4,1fr); }
-  .ss-control-grid article:nth-child(n+5) { min-height: 225px; }
   .ss-evidence-grid { grid-template-columns: 1fr 1fr; gap: 26px 14px; }
 }
 
@@ -267,9 +266,17 @@
 .ss-brief > .service-photo-strip { grid-area: media; margin-block-start: 0; }
 .ss-handoff .service-photo-strip { grid-column: 1 / -1; margin-block-start: 0; }
 .ss-handoff .service-photo-frame { max-block-size: 156px; }
-.ss-marketplace .service-photo-figure figcaption { color: inherit; }
 .ss-evidence-grid .service-photo-strip { margin-block-start: 0; }
 
 @media (max-width: 920px) {
   .ss-brief { grid-template-areas: "intro" "form" "media"; }
+}
+
+@media (max-width: 760px) {
+  .ss-control-grid .service-process-step {
+    display: grid;
+    min-height: 0;
+  }
+
+  .ss-control-grid .service-process-step h3 { margin-block-start: 10px; }
 }

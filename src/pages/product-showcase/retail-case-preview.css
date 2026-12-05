@@ -3,7 +3,7 @@
 .rc-media { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px; }
 .rc-media .service-photo-strip { margin-block-start: 0; }
 .rc-media .service-photo-frame { aspect-ratio: 4 / 3; }
-.rc-section > .service-photo-credit { margin-block: 10px 24px; color: var(--ss-muted); }
+.rc-media-note { margin-block: 10px 24px; color: var(--ss-muted); font-size: .875rem; }
 @media (max-width: 760px) {
   .rc-media { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .rc-media .service-photo-strip[data-photo-count="1"] { max-inline-size: 65%; }

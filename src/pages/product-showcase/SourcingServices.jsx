@@ -140,7 +140,7 @@ function Header({ menuOpen, setMenuOpen }) {
   );
 }
 
-function BuyerPath({ path, active, onSelect, index }) {
+function BuyerPath({ path, active, onSelect }) {
   const Icon = path.icon;
   return (
     <article className={`ss-path-card ${active ? "active" : ""}`}>
@@ -154,7 +154,6 @@ function BuyerPath({ path, active, onSelect, index }) {
       <ul>{path.points.map((point) => <li key={point}><Check size={15} />{point}</li>)}</ul>
       <div className="ss-path-brief"><ClipboardCheck size={17} /><span>{path.brief}</span></div>
       <button type="button" onClick={() => onSelect(path.id)}>Use this sourcing path <ArrowRight size={16} /></button>
-      <ServicePhotoStrip ids={servicePhotoPlacement.paths[index]} slot={`paths-${index + 1}`} />
     </article>
   );
 }
@@ -223,7 +222,7 @@ export function SourcingServices() {
             <p>The right control path depends on SKU depth, quantity per SKU, replenishment needs, customization and the cost of getting a decision wrong.</p>
           </div>
           <div className="ss-path-grid">
-            {BUYER_PATHS.map((path, index) => <BuyerPath path={path} index={index} active={buyerPath === path.id} onSelect={choosePath} key={path.id} />)}
+            {BUYER_PATHS.map((path) => <BuyerPath path={path} active={buyerPath === path.id} onSelect={choosePath} key={path.id} />)}
           </div>
           <aside className="ss-retail-example">
             <ShoppingBag size={23} />
@@ -250,7 +249,6 @@ export function SourcingServices() {
                 </div>
               ))}
             </div>
-            <ServicePhotoStrip ids={servicePhotoPlacement.comparison[0]} slot="comparison-1" layout="reference" />
             <p className="ss-fair-note"><ShieldCheck size={17} /> The issue is not where a supplier lead is found. The issue is whether the final decision is based on comparable inputs and accountable follow-up.</p>
           </div>
         </section>
@@ -265,10 +263,12 @@ export function SourcingServices() {
             </div>
             <div className="ss-control-grid">
               {CONTROL_STEPS.map(([number, title, copy, output], index) => (
-                <article key={number}>
-                  <div className="ss-control-top"><span>{number}</span>{index < CONTROL_STEPS.length - 1 && <ChevronRight size={18} />}</div>
-                  <h3>{title}</h3><p>{copy}</p>
-                  <ServicePhotoStrip ids={servicePhotoPlacement.process[index]} slot={`process-${index + 1}`} layout="compact" />
+                <article className="service-process-step" key={number}>
+                  <div className="service-process-copy">
+                    <div className="ss-control-top"><span>{number}</span>{index < CONTROL_STEPS.length - 1 && <ChevronRight size={18} />}</div>
+                    <h3>{title}</h3><p>{copy}</p>
+                  </div>
+                  <ServicePhotoStrip ids={servicePhotoPlacement.process[index]} slot={`process-${index + 1}`} layout="step" />
                   <div className="ss-step-output"><small>RETURNED RECORD</small><strong>{output}</strong></div>
                 </article>
               ))}

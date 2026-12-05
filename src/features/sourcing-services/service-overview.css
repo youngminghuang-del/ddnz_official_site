@@ -121,22 +121,25 @@
 }
 
 .service-overview-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(12px, 2vw, 24px);
+  border-block-start: 1px solid var(--ddnz-brand-line);
 }
 
 .service-overview-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: clamp(16px, 2vw, 24px);
-  border: 1px solid var(--ddnz-brand-line);
-  border-radius: var(--ddnz-card-radius);
-  background: var(--ddnz-surface-raised);
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  align-items: center;
+  column-gap: clamp(24px, 5vw, 74px);
+  row-gap: 18px;
+  padding-block: clamp(22px, 3vw, 42px);
+  border-block-end: 1px solid var(--ddnz-brand-line);
+  min-inline-size: 0;
 }
 
-.service-overview-card > svg {
+.service-overview-card-copy {
+  min-inline-size: 0;
+}
+
+.service-overview-card-copy > svg {
   color: var(--ddnz-brand-purple);
 }
 
@@ -164,7 +167,7 @@
   border-block-start: 1px solid var(--ddnz-brand-line);
 }
 
-.service-overview-card a {
+.service-overview-card-copy a {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -177,12 +180,12 @@
   text-underline-offset: 3px;
 }
 
-.service-overview-card a:hover {
+.service-overview-card-copy a:hover {
   color: var(--ddnz-brand-ink);
 }
 
 .service-overview-layout a svg,
-.service-overview-card a svg {
+.service-overview-card-copy a svg {
   flex: none;
 }
 
@@ -225,10 +228,6 @@
     padding-block: 26px;
   }
 
-  .service-overview-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .service-overview-actions {
     margin-block-start: 18px;
   }
@@ -268,10 +267,10 @@
   inline-size: 100%;
   block-size: auto;
   aspect-ratio: 16 / 10;
-  border: 1px solid var(--ddnz-brand-line);
-  border-radius: var(--ddnz-media-radius);
+  border-radius: 8px;
   background: var(--ddnz-surface-soft);
   object-fit: cover;
+  object-position: center var(--service-photo-focus, 50%);
 }
 
 .service-photo-figure--document .service-photo-frame {
@@ -279,38 +278,55 @@
   object-fit: contain;
 }
 
-.service-photo-figure figcaption {
-  margin-block-start: 5px;
-  color: var(--ddnz-brand-muted);
-  font-size: .72rem;
-  line-height: 1.4;
+.service-photo-enlarge {
+  position: relative;
+  display: block;
+  border-radius: 8px;
 }
 
-.service-photo-figure figcaption a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: .14em;
+.service-photo-enlarge > span {
+  position: absolute;
+  inset-inline-end: 5px;
+  inset-block-end: 5px;
+  display: grid;
+  place-items: center;
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: 6px;
+  color: var(--ddnz-brand-ink);
+  background: var(--ddnz-surface-raised);
 }
 
-.service-photo-credit {
-  margin-block: 10px 0;
-  font-size: .82rem;
-  line-height: 1.5;
+.service-photo-enlarge:hover > span {
+  color: white;
+  background: var(--ddnz-brand-purple);
 }
 
-.service-photo-credit a { text-decoration: underline; text-underline-offset: .14em; }
-
-.service-photo-strip--reference { max-inline-size: 440px; }
+.service-photo-strip--reference { max-inline-size: 420px; }
 .service-photo-strip--reference .service-photo-frame { aspect-ratio: 5 / 3; }
-.service-photo-strip--wide .service-photo-frame { max-block-size: 340px; }
+
+.service-photo-strip--inset {
+  max-inline-size: 280px;
+}
+
+.service-photo-strip--inset .service-photo-frame,
+.service-photo-strip--step .service-photo-frame {
+  aspect-ratio: 16 / 9;
+}
+
+.service-photo-strip--step {
+  max-inline-size: 350px;
+}
+
+[data-service-photo="09"] { --service-photo-focus: 20%; }
+.service-photo-strip--step [data-service-photo="11"] { --service-photo-focus: 40%; }
+.service-photo-strip--step [data-service-photo="14"] { --service-photo-focus: 38%; }
 
 .service-card-photos {
   display: grid;
-  gap: 12px;
-  inline-size: 100%;
-  margin-block-start: 20px;
-  padding-block-start: 16px;
-  border-block-start: 1px solid var(--ddnz-brand-line);
+  align-items: start;
+  gap: clamp(7px, 1.1vw, 14px);
+  min-inline-size: 0;
 }
 
 .service-card-photos--wholesale,
@@ -318,50 +334,67 @@
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 }
 
-.service-card-photos--existing_order,
-.service-card-photos--freight {
+.service-card-photos--existing_order {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.service-card-photo-group { min-inline-size: 0; }
-.service-card-photo-group .service-photo-strip { margin: 0; }
-
-.service-card-photo-group .service-card-photo-label {
-  margin-block-end: 6px;
-  font-size: .85rem;
-  font-weight: 700;
+.service-card-photos--freight {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.service-overview-card .service-card-photos a {
-  display: inline;
-  min-block-size: 0;
-  padding: 0;
-  font-weight: inherit;
+.service-card-photo-group { min-inline-size: 0; }
+
+.service-card-photo-group .service-photo-strip {
+  gap: clamp(6px, .9vw, 10px);
+  margin: 0;
+}
+
+.service-card-photo-group .service-photo-frame {
+  aspect-ratio: 4 / 3;
+}
+
+.service-card-photo-group .service-card-photo-label {
+  margin-block-start: 8px;
+  color: var(--ddnz-brand-ink);
+  font-size: .875rem;
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .service-card-photos--existing_order .service-photo-frame {
-  object-fit: contain;
+  aspect-ratio: 16 / 9;
 }
 
-.service-card-photos--freight [data-photo-count="1"] .service-photo-frame {
-  max-block-size: 92px;
-  object-fit: contain;
-}
+.service-card-photos--existing_order [data-service-photo="22"] { --service-photo-focus: 39%; }
+.service-card-photos--supplier_search [data-service-photo="49"] { --service-photo-focus: 42%; }
+.service-card-photos--freight [data-service-photo="34"] { --service-photo-focus: 62%; }
 
-.service-detail-photo .service-photo-strip {
-  margin-block-start: 0;
-}
+@media (max-width: 760px) {
+  .service-overview-card {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 25px;
+  }
 
-.service-detail-photo .service-photo-frame {
-  border: 0;
-  border-end-start-radius: 0;
-  border-end-end-radius: 0;
-}
-
-.about-checks .service-photo-strip { width: 100%; }
-
-@media (max-width: 640px) {
   .service-photo-strip { gap: 7px; }
-  .service-photo-strip--compact .service-photo-frame { aspect-ratio: 4 / 3; }
-  .service-card-photos--freight [data-photo-count="1"] .service-photo-frame { max-block-size: 70px; }
+  .service-photo-strip--inset { max-inline-size: 192px; }
+
+  .service-process-step {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(76px, 25vw, 112px);
+    align-items: start;
+    gap: 10px 16px;
+  }
+
+  .service-process-step .service-photo-strip--step {
+    margin-block-start: 2px;
+  }
+
+  .service-process-step .service-photo-frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .service-process-step > .ss-step-output {
+    grid-column: 1 / -1;
+  }
 }
