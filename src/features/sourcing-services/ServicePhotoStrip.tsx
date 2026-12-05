@@ -21,7 +21,7 @@ export default function ServicePhotoStrip({ ids, slot, layout = 'standard' }: {
   const sizes = {
     compact: '(max-width: 640px) 44vw, (max-width: 1000px) 23vw, 320px',
     step: '(max-width: 760px) 112px, (max-width: 1024px) 24vw, 350px',
-    inset: '(max-width: 640px) 192px, 280px',
+    inset: '(max-width: 760px) 192px, 280px',
     reference: '(max-width: 640px) 84vw, 420px',
     standard: ids.length > 1
       ? '(max-width: 640px) 46vw, (max-width: 1080px) 30vw, 440px'
