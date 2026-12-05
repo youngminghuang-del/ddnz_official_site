@@ -2361,12 +2361,16 @@ Sitemap: https://www.ddnzglobal.com/sitemap.xml
 
   // GitHub Pages serves the SPA fallback with a 404 status for unknown paths.
   // Serve static fallbacks when an alias reaches GitHub Pages without an edge redirect.
+  // The offline PR preview can omit articles supplied by the live CMS sync.
+  const legacyAliases = Object.entries(legacyIndexRedirects)
+    .filter(([, to]) => process.env.npm_lifecycle_event !== 'build:preview'
+      || xml.includes(`<loc>https://www.ddnzglobal.com${to}</loc>`));
   const staticAliasRedirects = [
     { from: '/commercial-kitchen', to: '/sourcing/commercial-kitchen-equipment-from-china' },
     { from: '/audio-speakers', to: '/sourcing/audio-speakers-from-china' },
     { from: '/mobile-accessories', to: '/sourcing/mobile-accessories-from-china' },
     { from: '/outdoor-products', to: '/sourcing/outdoor-products-from-china' },
-    ...Object.entries(legacyIndexRedirects).map(([from, to]) => ({ from, to })),
+    ...legacyAliases.map(([from, to]) => ({ from, to })),
   ];
   staticAliasRedirects.forEach((redirect) => {
     const sourceDir = path.join(distDir, redirect.from.replace(/^\/+/, ''));

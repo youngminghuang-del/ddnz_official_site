@@ -229,6 +229,7 @@ export async function auditDeploymentFiles({ projectRoot = defaultProjectRoot, d
       }
       const file = sitemapLocationToFile(origin + from);
       const target = sitemapLocationToFile(origin + to);
+      if (process.env.npm_lifecycle_event === 'build:preview' && !sitemapFiles.has(target)) continue;
       own(file, { kind: 'legacy-alias', reason: `${legacyManifest} ${from}`, target, noindex: true, redirect: true });
     }
   } catch (error) {

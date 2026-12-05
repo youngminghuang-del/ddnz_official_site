@@ -74,8 +74,8 @@ async function snapshot(root) {
   return hash.digest('hex');
 }
 
-function cli(root, extra = []) {
-  const result = spawnSync(process.execPath, [script, '--project-root', root, ...extra], { cwd: os.tmpdir(), encoding: 'utf8', timeout: 10000 });
+function cli(root, extra = [], env = process.env) {
+  const result = spawnSync(process.execPath, [script, '--project-root', root, ...extra], { cwd: os.tmpdir(), encoding: 'utf8', timeout: 10000, env });
   assert.ifError(result.error);
   return result;
 }
@@ -114,6 +114,19 @@ test('complete finished output passes API and CLI with exact artifact owners and
   assert.equal(JSON.parse(result.stdout).ok, true);
   assert.equal(result.stderr, '');
   assert.equal(await snapshot(root), before);
+});
+
+test('offline previews omit aliases to absent CMS articles and production requires them', async t => {
+  const root = await fixture(t);
+  const target = '/pl/blog/import-phone-cases-poland-gpsr-traceability/';
+  const sources = legacyAliases.filter(([, to]) => to === target).map(([from]) => from);
+  await put(root, 'dist/sitemap.xml', sitemap(publicRoutes.filter(route => route !== target).map(route => origin + route)));
+  await Promise.all([target, ...sources].map(route => fs.rm(path.join(root, `dist${route}index.html`))));
+  assert.equal(cli(root, [], { ...process.env, npm_lifecycle_event: 'build:preview' }).status, 0);
+  const production = await auditDeploymentFiles({ projectRoot: root });
+  for (const route of sources) hasIssue(production, 'MISSING_HTML', `${route.slice(1)}index.html`);
+  await put(root, `dist${sources[0]}index.html`, moved(target));
+  assert.equal(cli(root, [], { ...process.env, npm_lifecycle_event: 'build:preview' }).status, 1);
 });
 
 test('literal and escaped HTML attribute ampersands pass for the actual fallback and brief shapes', async t => {
