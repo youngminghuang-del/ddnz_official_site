@@ -1,12 +1,11 @@
 import SourcingLocations from '../../features/sourcing-locations/SourcingLocations';
 import SourcingTrust from '../../features/company-identity/SourcingTrust';
-import { entryKeywords } from '../../features/search-intent/entry-keywords.mjs';
+import ServiceOverview from '../../features/sourcing-services/ServiceOverview';
 import BuyerDecisionContent from '../../features/search-intent/BuyerDecisionContent';
 import RetailCasePreview from "./RetailCasePreview";
 import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
-  Boxes,
   Check,
   CheckCircle2,
   ChevronRight,
@@ -15,14 +14,11 @@ import {
   Globe2,
   Layers3,
   Menu,
-  PackageCheck,
   Plane,
-  SearchCheck,
   ShieldCheck,
   Ship,
   ShoppingBag,
   Store,
-  Truck,
   Users,
   X,
 } from "lucide-react";
@@ -155,65 +151,6 @@ function Header({ menuOpen, setMenuOpen }) {
   );
 }
 
-function ControlDesk() {
-  return (
-    <div className="ss-control-desk" aria-label="Example China-side sourcing control file">
-      <div className="ss-desk-head">
-        <div><span className="ss-status-dot" /><strong>EXAMPLE CHINA-SIDE CONTROL FILE</strong></div>
-        <small>Representative retail brief</small>
-      </div>
-      <div className="ss-desk-brief">
-        <span><ShoppingBag size={18} /></span>
-        <div><small>BUYER BRIEF</small><strong>Mixed phone-case range</strong><p>Lower quantity per SKU · multiple colorways · air replenishment</p></div>
-        <small className="ss-brief-basis">INPUT BASIS</small>
-      </div>
-      <div className="ss-desk-grid">
-        <article>
-          <small>01 · COMPARE</small>
-          <strong>Quote variables aligned</strong>
-          <ul className="ss-record-list">
-            <li><Check size={12} />Material &amp; device fit</li>
-            <li><Check size={12} />MOQ by color</li>
-            <li><Check size={12} />Retail-pack inclusions</li>
-          </ul>
-        </article>
-        <article>
-          <small>02 · APPROVE</small>
-          <strong>Sample acceptance record</strong>
-          <ul className="ss-record-list">
-            <li><Check size={12} />Reference image</li>
-            <li><Check size={12} />Material &amp; color</li>
-            <li><Check size={12} />Fit &amp; feature checks</li>
-          </ul>
-        </article>
-        <article>
-          <small>03 · FOLLOW</small>
-          <strong>Milestones returned</strong>
-          <ol className="ss-stage-list">
-            <li><i />Pre-production</li>
-            <li><i />In-line review</li>
-            <li><i />Final review</li>
-          </ol>
-        </article>
-        <article>
-          <small>04 · RELEASE</small>
-          <strong>Release file</strong>
-          <div className="ss-release-items">
-            <span><ClipboardCheck size={13} />QC findings</span>
-            <span><Boxes size={13} />SKU quantities</span>
-            <span><PackageCheck size={13} />Pack-out</span>
-            <span><Truck size={13} />Freight handoff</span>
-          </div>
-        </article>
-      </div>
-      <div className="ss-desk-return">
-        <ShieldCheck size={18} />
-        <div><strong>Expected buyer record</strong><span>Comparison</span><span>Approval</span><span>QC</span><span>Handoff</span></div>
-      </div>
-    </div>
-  );
-}
-
 function BuyerPath({ path, active, onSelect }) {
   const Icon = path.icon;
   return (
@@ -288,36 +225,7 @@ export function SourcingServices() {
       <SourcingHomepageNav />
 
       <main id="main">
-        <section className="ss-hero" aria-labelledby="ss-title">
-          <div className="ss-hero-copy">
-            <p className="ss-kicker">MANUFACTURING · OEM/ODM · EXPORT SUPPORT</p>
-            <h1 id="ss-title">{entryKeywords.en.servicesTitle}</h1>
-            <p>{entryKeywords.en.servicesIntro}</p>
-            <div className="ss-hero-actions">
-              <a className="ss-primary" href="/get-a-quote/?leadGoal=Product+Sourcing&source=services_product">Get a wholesale quote <ArrowRight size={17} /></a>
-              <button className="ss-text-button" type="button" onClick={() => scrollTo("paths")}>Existing supplier support <ArrowRight size={16} /></button>
-            </div>
-            <p>
-              <a href="/sourcing-services/supplier-search/">Compare suppliers</a>
-              {' · '}<a href="/sourcing-services/inspection-quality-control/">Arrange quality inspection</a>
-              {' · '}<a href="/sourcing-services/consolidation-export/">Consolidate orders for export</a>
-            </p>
-            <div className="ss-proof-row" aria-label="DDNZ sourcing service principles">
-              <span><Boxes size={20} /><b>Mixed-SKU</b><small>retail flexibility</small></span>
-              <span><SearchCheck size={20} /><b>Comparable</b><small>supplier offers</small></span>
-              <span><FileCheck2 size={20} /><b>Recorded</b><small>approval evidence</small></span>
-              <span><PackageCheck size={20} /><b>Accountable</b><small>release handoff</small></span>
-            </div>
-          </div>
-          <ControlDesk />
-        </section>
-
-        <section className="ss-principle-strip" aria-label="Service positioning">
-          <span><SearchCheck size={18} /> Marketplaces can help discovery</span>
-          <span><ShieldCheck size={18} /> Verification comes before commitment</span>
-          <span><ClipboardCheck size={18} /> Approvals stay tied to the order</span>
-          <span><Globe2 size={18} /> Destination needs enter the brief early</span>
-        </section>
+        <ServiceOverview language="en" />
 
         <section className="ss-section ss-paths" id="paths" aria-labelledby="paths-title">
           <div className="ss-split-heading">
@@ -447,7 +355,7 @@ export function SourcingServices() {
 
         <section className="ss-handoff" aria-label="Sourcing and freight handoff">
           <div><Globe2 size={24} /><p><strong>DDNZ structures the China-side sourcing file</strong><span>Supplier comparison, approvals, production evidence and release coordination</span></p></div>
-          <div><Plane size={21} /><Ship size={21} /><p><strong>Freight begins after sourcing release</strong><span>Air, sea or mixed-mode requirements are captured in the brief</span></p></div>
+          <div><Plane size={21} /><Ship size={21} /><p><strong>Heaven Born handles international freight</strong><span>Request transport for an existing order or arrange freight alongside DDNZ sourcing.</span></p></div>
         </section>
       <SourcingTrust/>
       <BuyerDecisionContent page="sourcing-services" />

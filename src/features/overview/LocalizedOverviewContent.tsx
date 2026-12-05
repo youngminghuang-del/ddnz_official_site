@@ -1,4 +1,4 @@
-import {supplyPositioning} from '../product-positioning/ProductSupply';
+import ServiceOverview from '../sourcing-services/ServiceOverview';
 import PortablePowerEntry from '../portable-power-catalogue/PortablePowerEntry';
 import ElectricBicyclesEntry from '../electric-bicycles/ElectricBicyclesEntry';
 import HomeStorageEntry from '../home-storage/HomeStorageEntry';
@@ -43,13 +43,13 @@ export default function LocalizedOverviewContent({kind,locale}: {kind:OverviewKi
     return <a className="font-bold text-purple-800 underline underline-offset-4" href={href} hrefLang={english?'en':locale==='zh'?'zh-CN':locale}>{label}{english?` · ${u.english}`:''} <span aria-hidden="true">↗</span></a>;
   };
   return <main id="main-content" lang={locale==='zh'?'zh-CN':locale} dir={locale==='ar'?'rtl':'ltr'} className="ddnz-home ddnz-overview ddnz-page bg-[var(--ddnz-surface)] text-[var(--ddnz-ink)]">
-    <header className="ddnz-ribbon-surface relative overflow-hidden border-b ddnz-line text-[var(--ddnz-ink)]"><div className="relative z-10 mx-auto max-w-7xl px-6 py-12 lg:py-20">
-      <nav aria-label={u.home} className="mb-7 flex flex-wrap gap-4 text-sm"><a href={`${prefix}/`}>{u.home}</a><a href={`${prefix}/${product?'sourcing-services':'products'}/`}>{product?u.services:u.categories}</a></nav>
-      <p className="mb-4 text-sm font-bold tracking-widest text-purple-800">DDNZ GLOBAL · {product?u.categories:u.services}</p>
-      <h1 className="max-w-5xl text-[clamp(2rem,4.4vw,3.5rem)] font-bold leading-tight">{product?c.productsTitle:c.servicesTitle}</h1>
-      <p className="mt-6 max-w-4xl text-lg leading-8 text-slate-600">{product?c.productsIntro:c.servicesIntro}</p>
-      <div className="mt-8 flex flex-wrap gap-5">{!product&&<a className="inline-flex min-h-11 items-center rounded-lg bg-[var(--ddnz-coral)] px-5 py-3 font-bold text-white" href={`${prefix}/get-a-quote/?leadGoal=Product+Sourcing&source=services_product`}>{supplyPositioning[locale].primary}</a>}<a href={product?'#categories':'#paths'} className="inline-flex min-h-11 items-center rounded-lg border ddnz-line bg-white/80 px-5 py-3 font-bold text-purple-900">{product?u.categories:u.path}</a>{product&&<a href="#rfq" className="inline-flex min-h-11 items-center rounded-lg bg-[var(--ddnz-coral)] px-5 py-3 font-bold text-white">{u.quote}</a>}</div>
-    </div></header>
+    {product ? <header className="ddnz-ribbon-surface relative overflow-hidden border-b ddnz-line text-[var(--ddnz-ink)]"><div className="relative z-10 mx-auto max-w-7xl px-6 py-12 lg:py-20">
+      <nav aria-label={u.home} className="mb-7 flex flex-wrap gap-4 text-sm"><a href={`${prefix}/`}>{u.home}</a><a href={`${prefix}/sourcing-services/`}>{u.services}</a></nav>
+      <p className="mb-4 text-sm font-bold tracking-widest text-purple-800">DDNZ GLOBAL · {u.categories}</p>
+      <h1 className="max-w-5xl text-[clamp(2rem,4.4vw,3.5rem)] font-bold leading-tight">{c.productsTitle}</h1>
+      <p className="mt-6 max-w-4xl text-lg leading-8 text-slate-600">{c.productsIntro}</p>
+      <div className="mt-8 flex flex-wrap gap-5"><a href="#categories" className="inline-flex min-h-11 items-center rounded-lg border ddnz-line bg-white/80 px-5 py-3 font-bold text-purple-900">{u.categories}</a><a href="#rfq" className="inline-flex min-h-11 items-center rounded-lg bg-[var(--ddnz-coral)] px-5 py-3 font-bold text-white">{u.quote}</a></div>
+    </div></header> : <ServiceOverview language={locale} />}
     <div className="mx-auto max-w-7xl space-y-16 px-6 py-16">
       {product && locale==='zh' && <><PortablePowerEntry zh/><ElectricBicyclesEntry zh/><HomeStorageEntry zh/><ScooterCatalogueEntry zh/></>}
       {product ? <>
