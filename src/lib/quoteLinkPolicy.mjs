@@ -34,7 +34,10 @@ export function sanitizeQuoteContext(input) {
 export function quoteLinkProps(value, prop = 'href') {
   if (value && typeof value === 'object' && typeof value.pathname === 'string') {
     const result = quoteLinkProps(value.pathname + (value.search || '') + (value.hash || ''), prop);
-    if (!quoteUrl(value.pathname)) return { [prop]: value };
+    if (!quoteUrl(value.pathname)) {
+      const pathname = repairedInternalHref(value.pathname, baseUrl());
+      return { [prop]: pathname === value.pathname ? value : { ...value, pathname } };
+    }
     const target = new URL(result[prop], baseUrl());
     return { ...result, [prop]: { ...value, pathname: target.pathname, search: '', hash: target.hash } };
   }

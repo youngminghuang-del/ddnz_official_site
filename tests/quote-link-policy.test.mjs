@@ -51,6 +51,19 @@ test('React Router path objects retain hashes while removing quote queries',()=>
  assert.deepEqual(result.to,{pathname:'/fr/get-a-quote/',search:'',hash:'#brief'});
  assert.equal(JSON.parse(result['data-quote-context']).leadGoal,'Product Sourcing');
 });
+test('canonical site links and legacy aliases retain query and fragment', () => {
+ const source = '/ru/shipping-from-china-to-peru?mode=lcl&origin=shanghai#routes';
+ const target = '/ru/shipping-from-china-to-peru/?mode=lcl&origin=shanghai#routes';
+ assert.deepEqual(quoteLinkProps(source), { href: target });
+ assert.equal(normalizeQuoteHtml(`<a href="${source.replace('&', '&amp;')}">Peru</a>`), `<a href="${target.replace('&', '&amp;')}">Peru</a>`);
+ assert.deepEqual(quoteLinkProps({ pathname: '/es', search: '?ref=nav', hash: '#contact' }, 'to'), {
+  to: { pathname: '/es/', search: '?ref=nav', hash: '#contact' },
+ });
+ assert.deepEqual(quoteLinkProps('/es/blog?ref=archive#posts'), { href: '/es/insights/?ref=archive#posts' });
+ for (const href of ['../es', '/shipping-from-china-to-unknown', 'https://example.com/es']) {
+  assert.deepEqual(quoteLinkProps(href), { href });
+ }
+});
 test('same-tab handoff works when both browser storage APIs are blocked',()=>{
  const previous=window;
  const blocked={getItem(){throw Error('blocked')},setItem(){throw Error('blocked')},removeItem(){throw Error('blocked')}};

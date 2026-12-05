@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { localizableProductPaths, productContentLanguages, localizedProductPath, productAlternates } from '../src/lib/productLocalization.mjs';
+import { legacyIndexRedirects } from '../src/lib/retiredRoutes.mjs';
 
 const projectRoot = process.cwd();
 const distDir = path.join(projectRoot, 'dist');
@@ -11,11 +12,12 @@ const expectedLocalizedFaqQuestion = {
   pt: 'Como encontrar e verificar um fornecedor confiável na China antes de pagar o sinal?',
   tr: 'Kapora ödemeden önce güvenilir bir Çin tedarikçisini nasıl bulup doğrularım?',
 };
-const expectedShowcaseRedirects = new Map([
+const expectedStaticRedirects = new Map([
   ['commercial-kitchen', '/sourcing/commercial-kitchen-equipment-from-china/'],
   ['audio-speakers', '/sourcing/audio-speakers-from-china/'],
   ['mobile-accessories', '/sourcing/mobile-accessories-from-china/'],
   ['outdoor-products', '/sourcing/outdoor-products-from-china/'],
+  ...Object.entries(legacyIndexRedirects).map(([from, to]) => [from.slice(1, -1), to]),
 ]);
 const localizedProductRoutes = localizableProductPaths.flatMap(route => productContentLanguages.map(locale => localizedProductPath(route, locale)));
 const requiredStaticH1Paths = new Set(['/fr/', '/ru/insights/', ...localizedProductRoutes]);
@@ -147,15 +149,23 @@ for (const absoluteUrl of urls) {
   }
 }
 
-for (const [sourcePath, targetPath] of expectedShowcaseRedirects) {
+let redirectPagesChecked = 0;
+for (const [sourcePath, targetPath] of expectedStaticRedirects) {
   const htmlPath = path.join(distDir, sourcePath, 'index.html');
+  const targetUrl = `https://www.ddnzglobal.com${targetPath}`;
+  const targetInSitemap = urls.includes(targetUrl);
+  const offlineCmsTarget = process.env.npm_lifecycle_event === 'build:preview'
+    && Object.hasOwn(legacyIndexRedirects, `/${sourcePath}/`) && !targetInSitemap;
+  if (offlineCmsTarget && !fs.existsSync(htmlPath)) continue;
+  redirectPagesChecked++;
   if (!fs.existsSync(htmlPath)) {
-    failures.push(`Showcase alias redirect missing: /${sourcePath}`);
+    failures.push(`Static alias redirect missing: /${sourcePath}`);
     continue;
   }
 
   const html = read(htmlPath);
-  const targetUrl = `https://www.ddnzglobal.com${targetPath}`;
+  if (urls.includes(`https://www.ddnzglobal.com/${sourcePath}/`)) failures.push(`Redirect source appears in sitemap: /${sourcePath}/`);
+  if (!targetInSitemap) failures.push(`Redirect target is absent from sitemap: ${targetPath}`);
   const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1];
   const robots = html.match(/<meta\s+name="robots"\s+content="([^"]+)"/i)?.[1];
   const refresh = html.match(/<meta\s+http-equiv="refresh"\s+content="([^"]+)"/i)?.[1];
@@ -170,7 +180,7 @@ for (const [sourcePath, targetPath] of expectedShowcaseRedirects) {
 const summary = {
   sitemapUrls: urls.length,
   htmlPagesChecked: urls.length,
-  redirectPagesChecked: expectedShowcaseRedirects.size,
+  redirectPagesChecked,
   failures: failures.length,
   notices: notices.length,
 };

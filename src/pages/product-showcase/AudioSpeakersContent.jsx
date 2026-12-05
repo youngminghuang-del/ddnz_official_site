@@ -331,6 +331,7 @@ export function AudioSpeakersContent() {
             <p className="as-kicker">SAMPLE &amp; APPROVAL CONTROL</p>
             <h2 id="sample-title">Listening matters. A repeatable record matters more.</h2>
             <p>A buyer can like a sample and still receive a different cabinet, battery, microphone set or pack. The approval path keeps the commercial sample tied to the exact order baseline and its open items.</p>
+            <p>Comparing low-price offers for an African market? Use the <a className="font-semibold underline underline-offset-4" href="/blog/cheap-speakers-china-african-trader-verification/">speaker supplier and sample verification guide</a> before ordering.</p>
             <div className="as-sample-output"><FileCheck2 size={20} /><p><small>BUYER RECORD RETURNED</small><strong>Sample checklist · annotated evidence · open-item log · approval status</strong></p></div>
           </div>
           <div className="as-sample-steps">
