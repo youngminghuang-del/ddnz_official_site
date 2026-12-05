@@ -27,6 +27,7 @@ import { buildAttributedWhatsAppUrl, readAttribution } from '../lib/attribution'
 import { canonicalSitePath } from '../lib/notionArticleRouting';
 import { buildQuoteHref } from '../lib/quoteLinks';
 import { trackEvent } from '../lib/utils';
+import HomeFactoryGallery from '../features/product-positioning/HomeFactoryGallery';
 
 const categories = [
   {
@@ -282,7 +283,7 @@ export default function HomeV2Preview({ embedded = false, beforeFinal }: HomeV2P
           </div>
         </section> : null}
 
-        <section id="preview-accountability" className="border-b border-slate-200 bg-[#f8f9fa] py-16 sm:py-20 lg:py-24">
+        {embedded ? <HomeFactoryGallery language={language} /> : <section id="preview-accountability" className="border-b border-slate-200 bg-[#f8f9fa] py-16 sm:py-20 lg:py-24">
           <div className="mx-auto grid max-w-7xl gap-9 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-14 lg:px-8">
             <div>
               <p className="text-xs font-black uppercase tracking-[0.18em] text-[var(--ddnz-coral-strong)]">{copy.accountability.eyebrow}</p>
@@ -302,7 +303,7 @@ export default function HomeV2Preview({ embedded = false, beforeFinal }: HomeV2P
               </figcaption>
             </figure>
           </div>
-        </section>
+        </section>}
 
         <section id="preview-process" className="border-b border-slate-200 bg-[#fffefb] py-14 sm:py-16 lg:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
