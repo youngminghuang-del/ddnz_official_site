@@ -12,6 +12,8 @@ import {audioCategoryPaths} from './features/audio/category-routes.mjs';
 import { BrowserRouter as Router, Navigate, Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ComponentType } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
+import { includesThaiPreview, isThaiPreviewEnabled } from './features/thai-preview/availability';
+import { thaiRoutes } from './features/thai-preview/routes.mjs';
 const CandidateFreightPage = preparablePage(() => import('./features/freight/candidate-markets/CandidatePage'));
 const Home = lazy(() => import('./pages/Home'));
 const NewMarketFreightPage = preparablePage(() => import('./features/freight/new-markets/NewMarketFreightPage'));
@@ -479,11 +481,11 @@ export function preparePrerenderedRoute(pathname: string) {
   return freightEntryPage(route)?.prepare();
 }
 
-const ThaiPreview = import.meta.env.DEV ? lazy(() => import('./features/thai-preview/ThaiPreview')) : null;
-const thaiPreviewPaths = new Set(['/th', '/th/shipping-from-china-to-thailand', '/th/get-a-quote']);
+const ThaiPreview = includesThaiPreview ? lazy(() => import('./features/thai-preview/ThaiPreview')) : null;
+const thaiPreviewPaths = new Set(Object.values(thaiRoutes));
 
 export default function App() {
-  if (ThaiPreview && typeof window !== 'undefined' && thaiPreviewPaths.has(window.location.pathname.replace(/\/$/, ''))) {
+  if (ThaiPreview && typeof window !== 'undefined' && isThaiPreviewEnabled() && thaiPreviewPaths.has(window.location.pathname.replace(/\/?$/, '/'))) {
     return <Suspense fallback={<p lang="th">กำลังโหลด…</p>}><ThaiPreview /></Suspense>;
   }
   return (

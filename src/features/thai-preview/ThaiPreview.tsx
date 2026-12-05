@@ -1,7 +1,8 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { ArrowRight, ArrowUpRight, Check, Factory, PackageCheck, Ship } from 'lucide-react';
 import HomeFactoryGallery from '../product-positioning/HomeFactoryGallery';
-import { thaiFactoryCopy, thaiFreightImage, thaiFreightOptions, thaiRoutes, thaiSearchCopy } from './copy';
+import { thaiFactoryCopy, thaiFreightImage, thaiFreightOptions, thaiSearchCopy } from './copy';
+import { thaiRoutes } from './routes.mjs';
 import './thai-preview.css';
 
 const path = (name: string) => name.replace(/\/?$/, '/');
@@ -165,6 +166,7 @@ export default function ThaiPreview() {
   const page = path(window.location.pathname);
   const isFreight = page === thaiRoutes.freight;
   const isQuote = page === thaiRoutes.quote;
+  const chinesePath = isQuote ? '/zh-cn/get-a-quote/' : isFreight ? '/zh-cn/shipping-from-china-to-thailand/' : '/zh-cn/';
   const searchCopy = isQuote ? thaiSearchCopy.quote : isFreight ? thaiSearchCopy.freight : thaiSearchCopy.home;
 
   useEffect(() => {
@@ -183,7 +185,7 @@ export default function ThaiPreview() {
       <nav aria-label="เมนูหลัก">
         <a href={thaiRoutes.freight} aria-current={isFreight ? 'page' : undefined}>ขนส่งมาไทย</a>
         <a href={thaiRoutes.quote} aria-current={isQuote ? 'page' : undefined}>ขอราคา</a>
-        <a href="/zh-cn/" hrefLang="zh-CN" lang="zh-CN" aria-label="中文首页">中文</a>
+        <a href={chinesePath} hrefLang="zh-CN" lang="zh-CN">中文</a>
       </nav>
     </div></header>
     <main id="thai-main">{isFreight ? <ThaiFreight /> : isQuote ? <ThaiQuote /> : <ThaiHome />}</main>

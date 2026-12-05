@@ -23,12 +23,6 @@ export const thaiFactoryCopy: FactoryCopy = {
   },
 };
 
-export const thaiRoutes = {
-  home: '/th/',
-  freight: '/th/shipping-from-china-to-thailand/',
-  quote: '/th/get-a-quote/',
-} as const;
-
 export const thaiSearchCopy = {
   home: {
     heading: 'รับผลิต OEM และขายส่งจากจีน',

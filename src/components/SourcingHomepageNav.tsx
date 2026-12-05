@@ -28,6 +28,8 @@ import { kitchenCategoryNavigation } from '../config/kitchenCategoryNavigation';
 import { outdoorCategoryNavigation } from '../config/outdoorCategoryNavigation';
 import { outdoorNavigationCurrent } from '../features/outdoor-sourcing/navigation.mjs';
 import { siteNavigation } from '../config/siteNavigation';
+import { isThaiPreviewEnabled } from '../features/thai-preview/availability';
+import { thaiPreviewDestination, thaiRoutes } from '../features/thai-preview/routes.mjs';
 
 const languageLabels: Record<Language, string> = {
   en: 'EN',
@@ -270,7 +272,10 @@ export default function SourcingHomepageNav({
   const isHomeRoute = normalizedPath === (prefix || '/');
   const isProcessPage = /\/how-we-work\/?$/.test(location.pathname);
   const isHomePage = isHomeRoute;
-  const showThaiPreview = import.meta.env.DEV && isHomePage && (language === 'zh' || language === 'en');
+  const thaiHref = isThaiPreviewEnabled() ? thaiPreviewDestination(splitNavigationPath(location.pathname).pathname) : undefined;
+  const thaiLabel = thaiHref === thaiRoutes.home && !isHomePage
+    ? language === 'zh' ? 'ไทย · 泰语首页' : language === 'en' ? 'ไทย · Thai homepage' : 'ไทย · หน้าแรก'
+    : 'ไทย';
 
   const closeDesktopDropdown = () => setOpenDropdown(null);
   const toggleDesktopDropdown = (id: DesktopDropdownId) => {
@@ -519,7 +524,7 @@ export default function SourcingHomepageNav({
                 {languageNames[item]}
               </a>
             ))}
-            {showThaiPreview && <a href="/th/" lang="th" hrefLang="th" data-native-navigation className="block w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-[var(--ddnz-purple-soft)]">ไทย</a>}
+            {thaiHref && <a href={thaiHref} lang="th" hrefLang="th" data-native-navigation className="block w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-[var(--ddnz-purple-soft)]">{thaiLabel}</a>}
           </Dropdown>
           <Link
             to={quoteHref}
@@ -551,7 +556,7 @@ export default function SourcingHomepageNav({
               {languageOptions.map(item => <a key={item} href={languageHref(item)} lang={item === 'zh' ? 'zh-CN' : item} dir={item === 'ar' ? 'rtl' : 'ltr'} aria-current={item === language ? 'page' : undefined}
                 onClick={event => { if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) { event.preventDefault(); void switchLanguage(item); } }}
                 className="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)] aria-[current=page]:bg-[var(--ddnz-purple-soft)] aria-[current=page]:text-[var(--ddnz-purple-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)]">{languageNames[item]}</a>)}
-              {showThaiPreview && <a href="/th/" lang="th" hrefLang="th" data-native-navigation className="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)]">ไทย</a>}
+              {thaiHref && <a href={thaiHref} lang="th" hrefLang="th" data-native-navigation className="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)]">{thaiLabel}</a>}
             </div>}
           </div>
         <button ref={mobileTriggerRef} type="button" className={`grid h-11 w-11 place-items-center rounded-lg text-[var(--ddnz-ink)] hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)] ${mobileVisibility}`} aria-label={mobileOpen ? labels.closeMenu : labels.openMenu} aria-controls="mobile-navigation" aria-expanded={mobileOpen} onClick={() => { setMobileLanguageOpen(false); closeDesktopDropdown(); setMobileOpen((value) => !value); }}>
