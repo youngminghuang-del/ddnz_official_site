@@ -1,5 +1,8 @@
 import { useLanguage } from '../../contexts/LanguageContext';
 import { navigationPath } from '../../lib/productLanguageRouting';
+import ServicePhotoStrip from '../sourcing-services/ServicePhotoStrip';
+import { servicePhotoPlacement } from '../sourcing-services/servicePhotoSelection';
+import { photoLabels } from '../sourcing-services/servicePhotoCopy';
 import { locationCopy } from './copy';
 import './sourcing-locations.css';
 
@@ -20,5 +23,15 @@ export default function SourcingLocations() {
         <p>{body}</p>
       </li>)}
     </ul>
+    <div className="sourcing-location-photos">
+      <div>
+        <h3>{photoLabels[language].mobile}</h3>
+        <ServicePhotoStrip ids={servicePhotoPlacement.locations[0]} slot="locations-1" />
+      </div>
+      <div>
+        <h3>{photoLabels[language].kitchen}</h3>
+        <ServicePhotoStrip ids={servicePhotoPlacement.locations[1]} slot="locations-2" />
+      </div>
+    </div>
   </section>;
 }

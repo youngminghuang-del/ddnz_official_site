@@ -1,6 +1,8 @@
 import SourcingLocations from '../../features/sourcing-locations/SourcingLocations';
 import SourcingTrust from '../../features/company-identity/SourcingTrust';
 import ServiceOverview from '../../features/sourcing-services/ServiceOverview';
+import ServicePhotoStrip from '../../features/sourcing-services/ServicePhotoStrip';
+import { servicePhotoPlacement } from '../../features/sourcing-services/servicePhotoSelection';
 import BuyerDecisionContent from '../../features/search-intent/BuyerDecisionContent';
 import RetailCasePreview from "./RetailCasePreview";
 import { useEffect, useMemo, useState } from "react";
@@ -16,7 +18,6 @@ import {
   Menu,
   Plane,
   ShieldCheck,
-  Ship,
   ShoppingBag,
   Store,
   Users,
@@ -84,33 +85,21 @@ const EVIDENCE = [
     number: "01",
     title: "Factory & supplier review",
     copy: "Identity, role, production fit and open questions returned as a sourcing record.",
-    image: "/images/product-showcase/kitchen/kitchen-factory-inspection-sanitized.webp",
-    alt: "Sanitized factory inspection scene used as supplier review evidence",
-    position: "50% 52%",
   },
   {
     number: "02",
     title: "Sample & specification lock",
     copy: "The selected reference, material, color and key acceptance points stay connected.",
-    image: "/images/product-showcase/mobile/custom-material-case-v1.webp",
-    alt: "Phone case material and color samples used for approval review",
-    position: "50% 50%",
   },
   {
     number: "03",
     title: "Production & quality evidence",
     copy: "Order-specific production checks make issues visible before the release decision.",
-    image: "/images/product-showcase/mobile/phone-case-machine-proof-v1.webp",
-    alt: "Phone case production machine used as production evidence",
-    position: "50% 50%",
   },
   {
     number: "04",
     title: "Pack-out review",
     copy: "Retail pack, quantities, markings and carton readiness are recorded together.",
-    image: "/images/product-showcase/mobile/phone-case-packout-proof-v2.webp",
-    alt: "Retail phone case packaging used for pack-out review",
-    position: "50% 50%",
   },
 ];
 
@@ -151,7 +140,7 @@ function Header({ menuOpen, setMenuOpen }) {
   );
 }
 
-function BuyerPath({ path, active, onSelect }) {
+function BuyerPath({ path, active, onSelect, index }) {
   const Icon = path.icon;
   return (
     <article className={`ss-path-card ${active ? "active" : ""}`}>
@@ -165,6 +154,7 @@ function BuyerPath({ path, active, onSelect }) {
       <ul>{path.points.map((point) => <li key={point}><Check size={15} />{point}</li>)}</ul>
       <div className="ss-path-brief"><ClipboardCheck size={17} /><span>{path.brief}</span></div>
       <button type="button" onClick={() => onSelect(path.id)}>Use this sourcing path <ArrowRight size={16} /></button>
+      <ServicePhotoStrip ids={servicePhotoPlacement.paths[index]} slot={`paths-${index + 1}`} />
     </article>
   );
 }
@@ -233,7 +223,7 @@ export function SourcingServices() {
             <p>The right control path depends on SKU depth, quantity per SKU, replenishment needs, customization and the cost of getting a decision wrong.</p>
           </div>
           <div className="ss-path-grid">
-            {BUYER_PATHS.map((path) => <BuyerPath path={path} active={buyerPath === path.id} onSelect={choosePath} key={path.id} />)}
+            {BUYER_PATHS.map((path, index) => <BuyerPath path={path} index={index} active={buyerPath === path.id} onSelect={choosePath} key={path.id} />)}
           </div>
           <aside className="ss-retail-example">
             <ShoppingBag size={23} />
@@ -260,6 +250,7 @@ export function SourcingServices() {
                 </div>
               ))}
             </div>
+            <ServicePhotoStrip ids={servicePhotoPlacement.comparison[0]} slot="comparison-1" layout="reference" />
             <p className="ss-fair-note"><ShieldCheck size={17} /> The issue is not where a supplier lead is found. The issue is whether the final decision is based on comparable inputs and accountable follow-up.</p>
           </div>
         </section>
@@ -277,6 +268,7 @@ export function SourcingServices() {
                 <article key={number}>
                   <div className="ss-control-top"><span>{number}</span>{index < CONTROL_STEPS.length - 1 && <ChevronRight size={18} />}</div>
                   <h3>{title}</h3><p>{copy}</p>
+                  <ServicePhotoStrip ids={servicePhotoPlacement.process[index]} slot={`process-${index + 1}`} layout="compact" />
                   <div className="ss-step-output"><small>RETURNED RECORD</small><strong>{output}</strong></div>
                 </article>
               ))}
@@ -291,9 +283,9 @@ export function SourcingServices() {
             <p>Evidence depth changes by product and order. The principle stays the same: each record should support a real buyer decision.</p>
           </div>
           <div className="ss-evidence-grid">
-            {EVIDENCE.map((item) => (
+            {EVIDENCE.map((item, index) => (
               <article key={item.number}>
-                <figure><img src={item.image} alt={item.alt} style={{ objectPosition: item.position }} loading="lazy" /><figcaption>{item.number}</figcaption></figure>
+                <ServicePhotoStrip ids={servicePhotoPlacement.enEvidence[index]} slot={`en-evidence-${index + 1}`} />
                 <h3>{item.title}</h3><p>{item.copy}</p>
               </article>
             ))}
@@ -351,11 +343,12 @@ export function SourcingServices() {
               <button className="ss-text-button" type="button" onClick={() => setSubmitted(false)}>Edit request</button>
             </div>
           )}
+          <ServicePhotoStrip ids={servicePhotoPlacement.brief[0]} slot="brief-1" layout="reference" />
         </section>
 
         <section className="ss-handoff" aria-label="Sourcing and freight handoff">
-          <div><Globe2 size={24} /><p><strong>DDNZ structures the China-side sourcing file</strong><span>Supplier comparison, approvals, production evidence and release coordination</span></p></div>
-          <div><Plane size={21} /><Ship size={21} /><p><strong>Heaven Born handles international freight</strong><span>Request transport for an existing order or arrange freight alongside DDNZ sourcing.</span></p></div>
+          <div><Globe2 size={24} /><p><strong>DDNZ structures the China-side sourcing file</strong><span>Supplier comparison, approvals, production evidence and release coordination</span></p><ServicePhotoStrip ids={servicePhotoPlacement.enHandoff[0]} slot="en-handoff-1" layout="compact" /></div>
+          <div><Plane size={21} /><p><strong>Heaven Born handles international freight</strong><span>Request transport for an existing order or arrange freight alongside DDNZ sourcing.</span></p><ServicePhotoStrip ids={servicePhotoPlacement.enHandoff[1]} slot="en-handoff-2" layout="compact" /></div>
         </section>
       <SourcingTrust/>
       <BuyerDecisionContent page="sourcing-services" />

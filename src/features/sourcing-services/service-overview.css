@@ -122,7 +122,7 @@
 
 .service-overview-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(12px, 2vw, 24px);
 }
 
@@ -205,12 +205,6 @@
   letter-spacing: normal;
 }
 
-@media (max-width: 1170px) {
-  .service-overview-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 850px) {
   .service-overview-layout {
     grid-template-columns: minmax(0, 1fr);
@@ -249,4 +243,125 @@
     height: 100%;
     aspect-ratio: 4 / 3;
   }
+}
+
+.service-photo-strip {
+  --photo-columns: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--photo-columns), minmax(0, 1fr));
+  align-items: start;
+  gap: 10px;
+  min-inline-size: 0;
+  margin-block: 16px 0;
+}
+
+.service-photo-strip[data-photo-count="2"] { --photo-columns: 2; }
+.service-photo-strip[data-photo-count="3"] { --photo-columns: 3; }
+
+.service-photo-figure {
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.service-photo-frame {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--ddnz-brand-line);
+  border-radius: var(--ddnz-media-radius);
+  background: var(--ddnz-surface-soft);
+  object-fit: cover;
+}
+
+.service-photo-figure--document .service-photo-frame {
+  padding: 6px;
+  object-fit: contain;
+}
+
+.service-photo-figure figcaption {
+  margin-block-start: 5px;
+  color: var(--ddnz-brand-muted);
+  font-size: .72rem;
+  line-height: 1.4;
+}
+
+.service-photo-figure figcaption a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .14em;
+}
+
+.service-photo-credit {
+  margin-block: 10px 0;
+  font-size: .82rem;
+  line-height: 1.5;
+}
+
+.service-photo-credit a { text-decoration: underline; text-underline-offset: .14em; }
+
+.service-photo-strip--reference { max-inline-size: 440px; }
+.service-photo-strip--reference .service-photo-frame { aspect-ratio: 5 / 3; }
+.service-photo-strip--wide .service-photo-frame { max-block-size: 340px; }
+
+.service-card-photos {
+  display: grid;
+  gap: 12px;
+  inline-size: 100%;
+  margin-block-start: 20px;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--ddnz-brand-line);
+}
+
+.service-card-photos--wholesale,
+.service-card-photos--supplier_search {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.service-card-photos--existing_order,
+.service-card-photos--freight {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.service-card-photo-group { min-inline-size: 0; }
+.service-card-photo-group .service-photo-strip { margin: 0; }
+
+.service-card-photo-group .service-card-photo-label {
+  margin-block-end: 6px;
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.service-overview-card .service-card-photos a {
+  display: inline;
+  min-block-size: 0;
+  padding: 0;
+  font-weight: inherit;
+}
+
+.service-card-photos--existing_order .service-photo-frame {
+  object-fit: contain;
+}
+
+.service-card-photos--freight [data-photo-count="1"] .service-photo-frame {
+  max-block-size: 92px;
+  object-fit: contain;
+}
+
+.service-detail-photo .service-photo-strip {
+  margin-block-start: 0;
+}
+
+.service-detail-photo .service-photo-frame {
+  border: 0;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.about-checks .service-photo-strip { width: 100%; }
+
+@media (max-width: 640px) {
+  .service-photo-strip { gap: 7px; }
+  .service-photo-strip--compact .service-photo-frame { aspect-ratio: 4 / 3; }
+  .service-card-photos--freight [data-photo-count="1"] .service-photo-frame { max-block-size: 70px; }
 }

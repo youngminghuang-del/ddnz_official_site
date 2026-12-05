@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import ServicePhotoStrip, { servicePhotoDescription } from '../features/sourcing-services/ServicePhotoStrip';
+import { servicePhotoPlacement, servicePhotos } from '../features/sourcing-services/servicePhotoSelection';
 import './service-motion.css';
 import { useLanguage } from '../contexts/LanguageContext';
 import type { Language } from '../i18n/translations';
@@ -70,8 +72,16 @@ export function FieldReveal() {
     update(); window.addEventListener('scroll', schedule, { passive: true }); window.addEventListener('resize', schedule);
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule); };
   }, []);
+  const loadingId = servicePhotoPlacement.enExport[1][0];
+  const loading = servicePhotos[loadingId];
   return <section ref={root} className="fm-reveal" aria-label={t.revealAria}>
-    <figure><img src="/media/freight-20260918/mixed-cargo-loading.jpg" alt={t.revealAlt} loading="lazy" /><figcaption><small>{t.revealKicker}</small><h2>{t.revealTitle}</h2><p>{t.revealBody}</p><a href="#retail-case">{t.revealLink} ↗</a></figcaption></figure>
+    <figure data-service-photo-slot="en-export-2">
+      <img src={loading.src} srcSet={loading.srcSet} sizes="(max-width: 760px) 94vw, 850px"
+        alt={servicePhotoDescription(loadingId, language)} width={loading.width} height={loading.height}
+        loading="lazy" decoding="async" data-service-photo={loadingId} />
+      <figcaption><small>{t.revealKicker}</small><h2>{t.revealTitle}</h2><p>{t.revealBody}</p><a href="#retail-case">{t.revealLink} ↗</a></figcaption>
+    </figure>
+    <ServicePhotoStrip ids={servicePhotoPlacement.enExport[0]} slot="en-export-1" />
   </section>;
 }
 export function FieldGallery() {
