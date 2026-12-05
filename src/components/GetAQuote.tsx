@@ -1,4 +1,5 @@
 import {freightLocales,freightLocalizations} from '../features/freight/locales/index.mjs';
+import FreightRouteDetails, { deliveryScopes, freightRouteCopy, shipmentTypes, type DeliveryScope, type ShipmentType } from '../features/freight/FreightRouteDetails';
 import DoorDeliveryAssessment from '../features/freight/DoorDeliveryAssessment';
 import {emptyDeliveryAssessment,deliveryAssessmentSummary,deliveryMessage} from '../features/freight/deliveryAssessment.mjs';
 import { freightRoles } from '../features/freight/freightRoles';
@@ -396,8 +397,16 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
   const utmCampaign = attribution.utm_campaign || '';
   const utmContent = attribution.utm_content || '';
 
-  // Funnel Step State: 1 to 4
-  const [step, setStep] = useState(1);
+  const routeContext = isQuotePage && (language === 'en' || language === 'zh') && attributionParams.get('freightRoute') === '1';
+  const routeCopy = freightRouteCopy(language);
+  const [shipmentType, setShipmentType] = useState<ShipmentType>(() =>
+    routeContext ? shipmentTypes.find(type => type === attributionParams.get('shipmentType')) || '' : '');
+  const [deliveryScope, setDeliveryScope] = useState<DeliveryScope>(() =>
+    routeContext ? deliveryScopes.find(scope => scope === attributionParams.get('deliveryScope')) || '' : '');
+  const [containerSize, setContainerSize] = useState('');
+
+  // Open at the route step when the originating page already supplied the mode.
+  const [step, setStep] = useState(routeContext ? 2 : 1);
   const [direction, setDirection] = useState(1); // 1 = forward, -1 = backward
   const lifecycleRef = useRef({ started: false, submitted: false, lastStep: 1, service: 'Sea' });
   const successTrackedRef = useRef(false);
@@ -428,7 +437,7 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
   }, [attributionParams]);
 
   useEffect(() => {
-    if (!origin) {
+    if (!origin && !routeContext) {
       setOrigin(language === 'zh' ? '广州' : 'Guangzhou');
     }
   }, [language]);
@@ -503,9 +512,19 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
   }, [attributionParams]);
   const deliveryLocale=freightLocales.includes(language);
   const [deliveryEnabled,setDeliveryEnabled]=useState(attributionParams.get('deliveryAssessment')==='1');
-  const [deliveryValues,setDeliveryValues]=useState<Record<string,string>>(emptyDeliveryAssessment);
-  useEffect(()=>{setDeliveryEnabled(attributionParams.get('deliveryAssessment')==='1');setDeliveryValues(emptyDeliveryAssessment());},[attributionParams]);
-  const deliveryBrief=deliveryLocale&&deliveryEnabled?deliveryAssessmentSummary(deliveryValues,language):'';
+  const ddpEntry = routeContext && attributionParams.get('deliveryTerms') === 'DDP';
+  const [deliveryValues, setDeliveryValues] = useState<Record<string,string>>(() => ({
+    ...emptyDeliveryAssessment(),
+    terms: ddpEntry ? 'DDP' : '',
+  }));
+  useEffect(() => {
+    setDeliveryEnabled(attributionParams.get('deliveryAssessment') === '1');
+    setDeliveryValues({ ...emptyDeliveryAssessment(), terms: ddpEntry ? 'DDP' : '' });
+  }, [attributionParams, ddpEntry]);
+  const ddpRequested = routeContext && deliveryEnabled && deliveryValues.terms === 'DDP';
+  const postcodeInRoute = routeContext && (deliveryScope === 'door' || deliveryScope === 'warehouse');
+  const routeIncomplete = routeContext ? !destination.trim() || !origin.trim() : !destination;
+  const deliveryBrief = deliveryLocale && deliveryEnabled ? deliveryAssessmentSummary(deliveryValues, language) : '';
   const [detailsOpen, setDetailsOpen] = useState(Boolean(attributionParams.get('notes')));
   useEffect(() => { setDetailsOpen(Boolean(attributionParams.get('notes'))); }, [attributionParams]);
   const [contactError, setContactError] = useState(false);
@@ -644,9 +663,33 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
     });
   }, [state.errors, isQuotePage, selectedService]);
 
+  const originShortcuts = (
+    <div className="flex flex-wrap gap-2.5">
+      {popularOriginOptions.map((o) => {
+        const oName = language === 'zh' ? o.nameZh : o.nameEn;
+        const isSelected = origin === oName;
+        return (
+          <button
+            key={o.code}
+            type="button"
+            onClick={() => setOrigin(oName)}
+            className={`px-4 py-2 min-h-11 rounded-xl text-xs font-bold border transition-all flex items-center gap-1.5 ${
+              isSelected
+                ? 'border-[#0b4f8a] bg-sky-50 text-[#0b4f8a] ring-2 ring-sky-100'
+                : 'border-slate-200 bg-white hover:border-[#0b4f8a] text-slate-700 hover:bg-slate-50'
+            }`}
+          >
+            <span className="text-sm">{o.flag}</span>
+            <span>{oName}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+
   // Navigate forward with sliding transition
   const nextStep = () => {
-    if (step < 4 && (step !== 3 || cargoValid)) {
+    if (step < 4 && (step !== 2 || !routeIncomplete) && (step !== 3 || cargoValid)) {
       markQuoteStarted();
       setDirection(1);
       setStep(step + 1);
@@ -663,12 +706,37 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
 
   const handleServiceSelect = (service: 'Sea' | 'Land' | 'Air' | 'Warehouse') => {
     markQuoteStarted(service);
+    if (routeContext && service !== selectedService) {
+      setShipmentType('');
+      setContainerSize('');
+      setDeliveryScope('');
+      setDeliveryEnabled(false);
+      setDeliveryValues(emptyDeliveryAssessment());
+      if (notes === attributionParams.get('notes')) setNotes('');
+    }
     setSelectedService(service);
     // Tactile delay before auto-advancing to step 2 for unmatched friction-free UX!
     setTimeout(() => {
       setDirection(1);
       setStep(2);
     }, 450);
+  };
+
+  const changeShipmentType = (type: ShipmentType) => {
+    setShipmentType(type);
+    if (type !== 'FCL') setContainerSize('');
+    if (ddpRequested && type !== 'LCL') {
+      setDeliveryValues(values => ({ ...values, terms: '' }));
+      if (notes === attributionParams.get('notes')) setNotes('');
+    }
+  };
+
+  const changeDeliveryScope = (scope: DeliveryScope) => {
+    setDeliveryScope(scope);
+    if (!scope || scope === 'terminal') {
+      setDeliveryValues(values => ({ ...values, postcode: '', terms: ddpRequested ? '' : values.terms }));
+      if (ddpRequested && notes === attributionParams.get('notes')) setNotes('');
+    }
   };
 
   const handleCountrySelect = (countryName: string) => {
@@ -678,6 +746,9 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
 
   const resetFunnel = () => {
     resetFormspree();
+    setShipmentType('');
+    setContainerSize('');
+    setDeliveryScope('');
     setStep(1);
     setDestination('');
     setOrigin('');
@@ -766,7 +837,7 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
           )}
           <div className="h-1 w-12 bg-[#d97706] mx-auto rounded-full mb-6" />
           <p className="text-slate-500 text-base md:text-lg max-w-2xl mx-auto leading-relaxed mb-6 font-medium">
-            {ft('step1Desc')}
+            {routeContext ? routeCopy.intro : ft('step1Desc')}
           </p>
           <div className="flex items-center justify-center gap-2 text-[var(--hb-amber)] font-bold text-xs bg-amber-50/70 w-fit mx-auto px-4 py-2 rounded-full border border-amber-100/60 shadow-sm">
             <Info className="w-3.5 h-3.5 shrink-0" />
@@ -927,10 +998,16 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
                             {ft('step2Title')}
                           </h3>
                           <p className="text-sm text-slate-500 mb-6 font-medium">
-                            {ft('step2Desc')}
+                            {routeContext ? routeCopy.intro : ft('step2Desc')}
                           </p>
 
                           <div className="space-y-5">
+                            {routeContext && <FreightRouteDetails
+                              language={language} mode={selectedService} shipment={shipmentType}
+                              scope={deliveryScope} container={containerSize} ddp={ddpRequested}
+                              onChangeMode={prevStep} onShipmentChange={changeShipmentType}
+                              onScopeChange={changeDeliveryScope} onContainerChange={setContainerSize}
+                            />}
                             {/* Origin (Selectable and Custom Typeable) */}
                             <div>
                               <label htmlFor="funnel-origin" className="block text-xs font-black text-slate-400 uppercase tracking-widest mb-2">
@@ -952,38 +1029,26 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
                               </div>
                             </div>
 
-                            {/* Popular Origin Tags */}
-                            <div>
-                              <span className="block text-xs font-black text-slate-400 uppercase tracking-widest mb-3">
-                                {ft('popularOrigins')}
-                              </span>
-                              <div className="flex flex-wrap gap-2.5">
-                                {popularOriginOptions.map((o) => {
-                                  const oName = language === 'zh' ? o.nameZh : o.nameEn;
-                                  const isSelected = origin === oName;
-                                  return (
-                                    <button
-                                      key={o.code}
-                                      type="button"
-                                      onClick={() => setOrigin(oName)}
-                                      className={`px-4 py-2 min-h-11 rounded-xl text-xs font-bold border transition-all flex items-center gap-1.5 ${
-                                        isSelected
-                                          ? 'border-[#0b4f8a] bg-sky-50 text-[#0b4f8a] ring-2 ring-sky-100'
-                                          : 'border-slate-200 bg-white hover:border-[#0b4f8a] text-slate-700 hover:bg-slate-50'
-                                      }`}
-                                    >
-                                      <span className="text-sm">{o.flag}</span>
-                                      <span>{oName}</span>
-                                    </button>
-                                  );
-                                })}
+                            {routeContext ? (
+                              <details className="rounded-lg border border-slate-200 px-3">
+                                <summary className="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-semibold text-sky-800">
+                                  <ChevronRight size={15} aria-hidden="true" />{ft('popularOrigins')}
+                                </summary>
+                                <div className="pb-3">{originShortcuts}</div>
+                              </details>
+                            ) : (
+                              <div>
+                                <span className="block text-xs font-black text-slate-400 uppercase tracking-widest mb-3">
+                                  {ft('popularOrigins')}
+                                </span>
+                                {originShortcuts}
                               </div>
-                            </div>
+                            )}
 
                             {/* Destination */}
                             <div>
                               <label htmlFor="funnel-destination" className="block text-xs font-black text-slate-400 uppercase tracking-widest mb-2">
-                                {ft('destination')} *
+                                {routeContext ? (ddpRequested ? routeCopy.ddpDestination : routeCopy.country) : ft('destination')} *
                               </label>
                               <div className="relative">
                                 <span className="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
@@ -1015,6 +1080,18 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
                                 )}
                               </div>
                             </div>
+
+                            {postcodeInRoute && <div>
+                              <label htmlFor="quote-delivery-postcode" className="mb-2 block text-sm font-bold text-slate-700">
+                                {routeCopy.postcode} <span className="font-normal">{routeCopy.optional}</span>
+                              </label>
+                              <input id="quote-delivery-postcode" autoComplete="shipping postal-code" dir="ltr" maxLength={20}
+                                value={deliveryValues.postcode} aria-describedby="quote-postcode-help"
+                                onChange={event => setDeliveryValues(values => ({ ...values, postcode: event.target.value }))}
+                                className="min-h-12 w-full rounded-xl border border-slate-300 px-4 text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-700"
+                              />
+                              <p id="quote-postcode-help" className="mt-1.5 text-sm text-slate-600">{routeCopy.postcodeHelp}</p>
+                            </div>}
 
                             {/* Popular Country Tags */}
                             <div>
@@ -1076,7 +1153,7 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
                             </div>)}
                           </div>
                           <button type="button" onClick={() => { setWeight(''); setVolume(''); }} className="mt-4 min-h-11 self-start rounded-lg border border-slate-300 px-4 py-2 text-start text-sm font-semibold text-[var(--ddnz-purple-strong)] hover:bg-[var(--ddnz-purple-soft)]">{cargoCopy.clear}</button>
-                          {deliveryLocale&&<DoorDeliveryAssessment locale={language} enabled={deliveryEnabled} value={deliveryValues} onToggle={setDeliveryEnabled} onChange={setDeliveryValues}/>}
+                          {deliveryLocale&&<DoorDeliveryAssessment locale={language} enabled={deliveryEnabled} value={deliveryValues} onToggle={setDeliveryEnabled} onChange={setDeliveryValues} postcodeInRoute={postcodeInRoute}/>}
                         </div>
                       )}
 
@@ -1116,6 +1193,16 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
                               </div>
                             </div>
 
+                            {routeContext && <div className="w-full min-w-0 text-sm text-slate-700" data-freight-route-review>
+                              <p className="break-words">{[
+                                ddpRequested ? routeCopy.ddp : shipmentType && routeCopy.shipmentLabels[shipmentType],
+                                containerSize && (containerSize === 'Other' ? routeCopy.other : containerSize),
+                                deliveryScope && routeCopy.scopeLabels[deliveryScope],
+                                postcodeInRoute && deliveryValues.postcode.trim() && routeCopy.postcode + ' · ' + deliveryValues.postcode.trim(),
+                              ].filter(Boolean).join(' / ')}</p>
+                              <button type="button" onClick={() => { setDirection(-1); setStep(2); }}
+                                className="min-h-11 font-semibold text-sky-800 underline underline-offset-4">{routeCopy.editRoute}</button>
+                            </div>}
                             {/* Notes and the customer delivery brief together form the existing message field. */}
                             <div className="w-full min-w-0 text-sm text-slate-700" data-quote-notes-review>
                               <strong>{readiness.notes}</strong>
@@ -1141,6 +1228,13 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
                             <input type="hidden" name="Selected_Service" value={selectedService} />
                             <input type="hidden" name="Origin" value={origin} />
                             <input type="hidden" name="Destination" value={destination} />
+                            {routeContext && <>
+                              {shipmentType && <input type="hidden" name="Shipment_Type" value={shipmentType} />}
+                              {containerSize && <input type="hidden" name="Container_Size" value={containerSize} />}
+                              {deliveryScope && <input type="hidden" name="Delivery_Scope" value={deliveryScope} />}
+                              {postcodeInRoute && deliveryValues.postcode.trim() && <input type="hidden" name="Delivery_Postcode" value={deliveryValues.postcode.trim()} />}
+                              {deliveryEnabled && deliveryValues.terms && <input type="hidden" name="Requested_Delivery_Terms" value={deliveryValues.terms} />}
+                            </>}
                             <input type="hidden" name="Estimated_Weight_KG" value={cargoMeasurement(weight, 'KG').value} />
                             <input type="hidden" name="Estimated_Volume_CBM" value={cargoMeasurement(volume, 'CBM').value} />
                             <input type="hidden" name="Weight_Status" value={cargoMeasurement(weight, 'KG').status} />
@@ -1319,10 +1413,10 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
                       {step < 4 && (
                         <button
                           type="button"
-                          disabled={(step === 2 && !destination) || (step === 3 && !cargoValid)}
+                          disabled={(step === 2 && routeIncomplete) || (step === 3 && !cargoValid)}
                           onClick={nextStep}
                           className={`px-6 py-2.5 min-h-11 rounded-xl font-extrabold text-xs flex items-center gap-1.5 transition-all cursor-pointer ${
-                            ((step === 2 && !destination) || (step === 3 && !cargoValid))
+                            ((step === 2 && routeIncomplete) || (step === 3 && !cargoValid))
                               ? 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
                               : 'bg-[#0b4f8a] text-white hover:bg-[#082f55] shadow-sm hover:shadow-md'
                           }`}

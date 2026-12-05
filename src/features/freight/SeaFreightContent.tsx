@@ -29,7 +29,9 @@ export default function SeaFreightContent({ locale }: { locale: FreightLocale })
   const front = seaServiceFrontCopy[locale];
   const cover = seaCoverPhotoCopy(locale);
   const quote = `${prefix}/get-a-quote/?leadGoal=Freight+Export&source=sea_freight_fieldwork`+
-    (locale === 'zh' ? '&notes='+encodeURIComponent('请报价中国出口整柜海运。按起运港、目的港、货好日和所需箱型比较直航与中转，并分列中国端、海运和目的港费用。') : '');
+    (locale === 'zh' || locale === 'en' ? '&freightRoute=1&shipmentType=FCL&notes='+encodeURIComponent(locale === 'zh'
+      ? '请按起运港、目的港、货好日和箱型比较直航与中转，并分列中国端、海运和目的港费用。'
+      : 'Please compare direct and transshipment sailings for the origin, destination, cargo-ready date and container size, with origin, ocean and destination charges itemised.') : '');
   const chapters = locale === 'zh' ? [
     { href: '#fcl-quote-guide', label: '核对整柜运费', icon: ReceiptText },
     { href: '#fcl-container-guide', label: '比较 20GP、40GP 和 40HQ', icon: Container },

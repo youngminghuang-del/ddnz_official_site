@@ -2,6 +2,10 @@
 // Free destination text belongs in the local brief, never in an enum or href.
 export const QUOTE_ENUMS = Object.freeze({
   "deliveryAssessment": ["1"],
+  "freightRoute": ["1"],
+  "shipmentType": ["FCL", "LCL"],
+  "deliveryScope": ["terminal", "warehouse", "door"],
+  "deliveryTerms": ["DDP"],
   "leadGoal": [
     "Freight Export",
     "Freight Only",

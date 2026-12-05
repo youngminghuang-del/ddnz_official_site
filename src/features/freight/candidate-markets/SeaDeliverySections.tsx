@@ -4,6 +4,8 @@ import { quoteLinkProps } from '../../../lib/quoteLinkPolicy.mjs';
 export type SeaDeliveryOption = {
   id: string;
   source?: 'air_freight';
+  shipmentType?: 'FCL' | 'LCL';
+  deliveryScope?: 'terminal' | 'warehouse' | 'door';
   title: string;
   detail: string;
   destination: string;
@@ -24,11 +26,14 @@ export function SeaDeliveryOptions({ options, prefix }: {
 }) {
   return (
     <div className="candidate-mode-grid">
-      {options.map(({id, title, detail, destination, notes, action, source = 'international_country'}) => {
+      {options.map(({id, title, detail, destination, notes, action, shipmentType, deliveryScope, source = 'international_country'}) => {
         const context = new URLSearchParams({
           leadGoal: 'Freight Export',
           source,
           destinationText: destination,
+          ...((shipmentType || deliveryScope) && { freightRoute: '1' }),
+          ...(shipmentType && { shipmentType }),
+          ...(deliveryScope && { deliveryScope }),
           notes,
         });
         return (

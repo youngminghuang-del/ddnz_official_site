@@ -31,11 +31,17 @@ export function QuoteScenarios({country,locale}: {country:StandardCandidateCount
  const door = decision?.door ?? c.door;
  const clearance = decision?.clearance ?? c.clearance;
  const doorNotes = decision ? [decision.doorIntro, ...doorRows.map(([label, body]) => `${label}: ${body}`)].join('\n') : doorScope;
- const quote = (scenario: string, notes: string, scope: 'port' | 'door' = 'port') => quoteLinkProps(
+ const quote = (scenario: string, notes: string, scope: 'port' | 'door' | 'clearance' = 'port') => quoteLinkProps(
   `${candidatePrefix(locale)}/get-a-quote/?${new URLSearchParams({
    leadGoal: 'Freight Export',
    source: 'international_country',
-   destinationText: candidateQuoteDestination(country,locale,page.name,scope),
+   destinationText: country === 'thailand' && scope === 'door' && (locale === 'zh' || locale === 'en')
+    ? page.name
+    : candidateQuoteDestination(country,locale,page.name,scope === 'door' ? 'door' : 'port'),
+   ...(country === 'thailand' && scope !== 'clearance' && (locale === 'zh' || locale === 'en') && {
+    freightRoute: '1',
+    deliveryScope: scope === 'door' ? 'door' : 'terminal',
+   }),
    notes: `${scenario}\n${notes}`,
   })}`);
  return <section id="quotation" className="gulf-section candidate-scenarios" aria-labelledby="quote-scenario-title">
@@ -67,7 +73,7 @@ export function QuoteScenarios({country,locale}: {country:StandardCandidateCount
      <summary>{decision?.clearanceDetails ?? c.clearanceDetails}</summary>
      <ol>{clearanceSteps.map(step => <li key={step}>{step}</li>)}</ol>
     </details>
-    <a className="candidate-scenario-cta" {...quote(clearance,clearanceSteps[0])}>{decision?.clearanceQuote ?? c.clearanceQuote}<ArrowRight className="candidate-direction" size={16} aria-hidden="true"/></a>
+    <a className="candidate-scenario-cta" {...quote(clearance,clearanceSteps[0],'clearance')}>{decision?.clearanceQuote ?? c.clearanceQuote}<ArrowRight className="candidate-direction" size={16} aria-hidden="true"/></a>
    </article>
   </div>
  </section>;
