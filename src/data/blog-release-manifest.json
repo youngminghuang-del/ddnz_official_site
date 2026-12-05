@@ -545,6 +545,28 @@
       ],
       "faq_count": 3,
       "item_list_count": 2
+    },
+    {
+      "slug": "china-ambarli-lcl-one-or-separate-hbl",
+      "canonical": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-one-or-separate-hbl/",
+      "language": "tr",
+      "notion_page_id": "42deac33-2618-810d-be46-f692ca37ea3d",
+      "release_file": "src/data/chinaAmbarliHblRelease.json",
+      "schema_file": "src/data/china-ambarli-lcl-one-or-separate-hbl-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/china-ambarli-lcl-one-or-separate-hbl/kitchenware-lcl-consolidation-cover.webp",
+      "images": [
+        "/images/posts/china-ambarli-lcl-one-or-separate-hbl/kitchenware-lcl-consolidation-cover.webp",
+        "/images/posts/china-ambarli-lcl-one-or-separate-hbl/boxed-cargo-in-warehouse.webp",
+        "/images/posts/china-ambarli-lcl-one-or-separate-hbl/carton-and-shipping-checklist.webp",
+        "/images/posts/china-ambarli-lcl-one-or-separate-hbl/calculator-for-lcl-quote.webp",
+        "/images/posts/china-ambarli-lcl-one-or-separate-hbl/ambarli-port-quay-2007.webp",
+        "/images/posts/china-ambarli-lcl-one-or-separate-hbl/measuring-shipping-carton-for-a-quote.webp"
+      ],
+      "faq_count": 3,
+      "item_list_count": 2
     }
   ]
 }

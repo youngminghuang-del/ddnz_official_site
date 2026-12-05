@@ -1,0 +1,252 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-one-or-separate-hbl/#webpage",
+      "name": "Çin’den Ambarlı’ya parsiyel yük: Tek konşimento mu, ayrı konşimentolar mı?",
+      "description": "Güney Çin’de dört fabrikanın Ambarlı parsiyel yükü için tek veya ayrı HBL’yi karşılaştırın. Konşimento başı ücretleri ve ayrı teslim şartlarını teyit edin.",
+      "inLanguage": "tr",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-one-or-separate-hbl/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-one-or-separate-hbl/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-one-or-separate-hbl/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-one-or-separate-hbl/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Huang Matthew"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-one-or-separate-hbl/#article",
+      "headline": "Çin’den Ambarlı’ya parsiyel yük: Tek konşimento mu, ayrı konşimentolar mı?",
+      "description": "Güney Çin’de dört fabrikanın Ambarlı parsiyel yükü için tek veya ayrı HBL’yi karşılaştırın. Konşimento başı ücretleri ve ayrı teslim şartlarını teyit edin.",
+      "inLanguage": "tr",
+      "creativeWorkStatus": "Published",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-one-or-separate-hbl/#webpage"
+      },
+      "citation": [
+        "https://unttc.org/sites/unttc/files/2022-06/Training%20Manual%20on%20Operational%20Aspects%20of%20Multimodal%20Transport.pdf#page=45",
+        "https://www.dhl.com/tr-en/home/global-forwarding/freight-forwarding-education-center/the-cost-drivers-of-lcl-rates.html",
+        "https://ticaret.gov.tr/gumruk-islemleri/sikca-sorulan-sorular/ticari/ithalat",
+        "https://www.msc.com/local-information/europe/turkiye",
+        "https://marport.com.tr/hizmetler",
+        "https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1573_2022e.pdf?la=en#page=6",
+        "https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/0739_2022e#page=9",
+        "https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/2096_2022e.pdf?la=en#page=4",
+        "https://trade.gov.tr/customs-formalities/frequently-asked-questions/tariff"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-one-or-separate-hbl/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-one-or-separate-hbl/#image-cargo"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-one-or-separate-hbl/#image-documents"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-one-or-separate-hbl/#image-billing"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-one-or-separate-hbl/#image-port"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-one-or-separate-hbl/#image-quote"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-one-or-separate-hbl/",
+      "datePublished": "2026-12-05T11:11:30+08:00",
+      "dateModified": "2026-12-05T11:11:30+08:00",
+      "author": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-one-or-separate-hbl/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-ambarli-lcl-one-or-separate-hbl/kitchenware-lcl-consolidation-cover.webp",
+      "description": "Depo tezgâhında paslanmaz çelik evye, dökme demir tava, PP tabaklar ve vakumlu termos",
+      "width": 1600,
+      "height": 901,
+      "digitalSourceType": {
+        "@type": "IPTCDigitalSourceEnumeration",
+        "@id": "https://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+      },
+      "url": "https://www.ddnzglobal.com/images/posts/china-ambarli-lcl-one-or-separate-hbl/kitchenware-lcl-consolidation-cover.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-one-or-separate-hbl/#image-cargo",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-ambarli-lcl-one-or-separate-hbl/boxed-cargo-in-warehouse.webp",
+      "description": "Depo koridorunun iki yanında raflara yerleştirilmiş karton kutular",
+      "width": 1440,
+      "height": 810,
+      "creditText": "Handi Boyz LLC",
+      "creator": {
+        "@type": "Person",
+        "name": "Handi Boyz LLC"
+      },
+      "license": "https://www.pexels.com/license/",
+      "acquireLicensePage": "https://www.pexels.com/photo/stacks-of-cardboard-boxes-5775099/",
+      "url": "https://www.ddnzglobal.com/images/posts/china-ambarli-lcl-one-or-separate-hbl/boxed-cargo-in-warehouse.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-one-or-separate-hbl/#image-documents",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-ambarli-lcl-one-or-separate-hbl/carton-and-shipping-checklist.webp",
+      "description": "Bir karton kutu üzerinde tutulan sevkiyat kontrol listesi",
+      "width": 960,
+      "height": 1440,
+      "creditText": "Tima Miroshnichenko",
+      "creator": {
+        "@type": "Person",
+        "name": "Tima Miroshnichenko"
+      },
+      "license": "https://www.pexels.com/license/",
+      "acquireLicensePage": "https://www.pexels.com/photo/clipboard-with-data-on-top-of-box-6170102/",
+      "url": "https://www.ddnzglobal.com/images/posts/china-ambarli-lcl-one-or-separate-hbl/carton-and-shipping-checklist.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-one-or-separate-hbl/#image-billing",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-ambarli-lcl-one-or-separate-hbl/calculator-for-lcl-quote.webp",
+      "description": "Masadaki hesap makinesi, kalem ve hesap dökümü",
+      "width": 1200,
+      "height": 800,
+      "creditText": "Bia Limova",
+      "creator": {
+        "@type": "Person",
+        "name": "Bia Limova"
+      },
+      "license": "https://www.pexels.com/license/",
+      "acquireLicensePage": "https://www.pexels.com/photo/office-desk-with-calculator-and-financial-report-33175669/",
+      "url": "https://www.ddnzglobal.com/images/posts/china-ambarli-lcl-one-or-separate-hbl/calculator-for-lcl-quote.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-one-or-separate-hbl/#image-port",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-ambarli-lcl-one-or-separate-hbl/ambarli-port-quay-2007.webp",
+      "description": "Ambarlı Limanı’nda rıhtımdaki gemiler ve konteyner sahası, 2007",
+      "width": 1440,
+      "height": 1080,
+      "creditText": "---=XEON=---",
+      "creator": {
+        "@type": "Person",
+        "name": "---=XEON=---"
+      },
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "acquireLicensePage": "https://commons.wikimedia.org/wiki/File:In_Port_Of_Ambarli_-_panoramio.jpg",
+      "copyrightNotice": "---=XEON=---",
+      "caption": "Ambarlı Limanı, 2007 arşiv fotoğrafı.",
+      "url": "https://www.ddnzglobal.com/images/posts/china-ambarli-lcl-one-or-separate-hbl/ambarli-port-quay-2007.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-one-or-separate-hbl/#image-quote",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-ambarli-lcl-one-or-separate-hbl/measuring-shipping-carton-for-a-quote.webp",
+      "description": "Platform terazisindeki kolinin dış ölçüsünün şerit metreyle alınması",
+      "width": 1200,
+      "height": 676,
+      "digitalSourceType": {
+        "@type": "IPTCDigitalSourceEnumeration",
+        "@id": "https://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+      },
+      "url": "https://www.ddnzglobal.com/images/posts/china-ambarli-lcl-one-or-separate-hbl/measuring-shipping-carton-for-a-quote.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-one-or-separate-hbl/#faq",
+      "inLanguage": "tr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Dört fatura varsa dört HBL mi gerekir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Belge adedi, taşıma ve beyan düzenine göre belirlenir. Dört fatura ile çeki listelerini Çin’deki organizatöre verin. Tek HBL taslağını varış acentesine ve gümrük müşavirine göstererek kabulünü teyit edin."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "İki HBL çıkarsa Ambarlı masraflarının hepsi ikiye mi katlanır?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yalnız HBL başına uygulanan sabit kalemler iki kez çıkabilir. W/M, asgari bedel, ardiye ve ambar kalemleri için hesap birimini ve her HBL’ye ayrı uygulanıp uygulanmadığını sorun."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bir HBL beklerken diğerinin kolilerini alabilir miyim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ayrı acente teslim onayı, gümrükten çıkış ve ambar teslimi mümkünse alabilirsiniz. Konteyner henüz ayrıştırılmadıysa veya ortak bir bekletme varsa teslim gecikebilir. Varış acentesinden HBL numarası bazında teyit isteyin."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-one-or-separate-hbl/#decision-table",
+      "name": "Aynı 100 koli için bir ve iki HBL’yi fiyatlatın",
+      "numberOfItems": 2,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Tek HBL, 100 koli",
+          "description": "HBL başına kalemlerin adedi, W/M hesabı, asgari ücret, KDV ve fatura kesen taraf · 100 kolinin evrakı aynı dosyada işlenebiliyor mu? Dongguan evrakı beklerse 82 koli için ayrı teslim mümkün mü?",
+          "url": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-one-or-separate-hbl/#decision-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "İki HBL, 82 + 18 koli",
+          "description": "Her HBL’nin ayrı toplamı, tekrarlanan kalemler, varsa ayrı asgari ücret ve ambar ücreti · Her HBL için ayrı teslim onayı ve ambar çıkışı yapılabiliyor mu? Ortak konteynerdeki bir bekletme iki partiyi de etkiler mi?",
+          "url": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-one-or-separate-hbl/#decision-2"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-one-or-separate-hbl/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ddnzglobal.com/tr/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Çin’den Ambarlı’ya parsiyel yük: Tek konşimento mu, ayrı konşimentolar mı?",
+          "item": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-one-or-separate-hbl/"
+        }
+      ]
+    }
+  ]
+}
