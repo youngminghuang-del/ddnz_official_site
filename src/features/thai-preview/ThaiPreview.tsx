@@ -81,20 +81,34 @@ function ThaiQuote() {
   const scenario = new URLSearchParams(window.location.search).get('scenario');
   const option = thaiFreightOptions.find(item => item.id === scenario);
   const [kind, setKind] = useState(scenario === 'products' ? 'products' : 'freight');
-  const [error, setError] = useState('');
+  const [error, setError] = useState<{ field: string; message: string } | null>(null);
   const [received, setReceived] = useState(false);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const fields = new FormData(event.currentTarget);
-    if (![fields.get('email'), fields.get('phone')].some(value => typeof value === 'string' && value.trim())) {
-      setError('กรุณากรอกอีเมลหรือหมายเลขโทรศัพท์อย่างน้อยหนึ่งช่อง');
-      event.currentTarget.querySelector<HTMLInputElement>('[name="email"]')?.focus();
+    const form = event.currentTarget;
+    const fields = new FormData(form);
+    const filled = (name: string) => String(fields.get(name) || '').trim();
+    const issue = ([
+      ['Destination', !filled('Destination'), 'กรุณาระบุปลายทาง'],
+      ['message', !filled('message'), 'กรุณากรอกรายละเอียดสินค้า'],
+      ['name', !filled('name'), 'กรุณากรอกชื่อผู้ติดต่อ'],
+      ['email', !filled('email') && !filled('phone'), 'กรุณากรอกอีเมลหรือหมายเลขโทรศัพท์อย่างน้อยหนึ่งช่อง'],
+      ['email', form.querySelector<HTMLInputElement>('[name="email"]')?.validity.typeMismatch, 'กรุณากรอกอีเมลให้ถูกต้อง'],
+    ] as const).find(([, invalid]) => invalid);
+    if (issue) {
+      const [field, , message] = issue;
+      setError({ field, message });
+      form.querySelector<HTMLElement>(`[name="${field}"]`)?.focus();
       return;
     }
-    setError('');
+    setError(null);
     setReceived(true);
   }
+
+  const fieldError = (field: string) => error?.field === field
+    ? { 'aria-invalid': true, 'aria-describedby': 'thai-quote-error' }
+    : {};
 
   return <div className="thai-section thai-wrap thai-quote">
     <header>
@@ -103,7 +117,7 @@ function ThaiQuote() {
     </header>
     {received ? <section className="thai-confirmation" role="status" aria-live="polite">
       <Check aria-hidden="true" /><h2>กรอกข้อมูลครบแล้ว</h2><p>นี่เป็นการทดสอบแบบฟอร์ม ข้อมูลยังไม่ได้ส่งให้ทีมงาน</p><button className="thai-button" onClick={() => setReceived(false)}>ทดลองกรอกอีกครั้ง</button>
-    </section> : <form className="thai-form" onSubmit={submit}>
+    </section> : <form className="thai-form" onSubmit={submit} noValidate>
       <fieldset><legend>ต้องการขอราคาเรื่องใด</legend><div className="thai-choice">
         <label><input type="radio" name="leadGoal" value="Freight Export" checked={kind === 'freight'} onChange={() => setKind('freight')} /> ขนส่งจากจีน</label>
         <label><input type="radio" name="leadGoal" value="Product Sourcing" checked={kind === 'products'} onChange={() => setKind('products')} /> ซื้อส่งหรือสั่งผลิต</label>
@@ -116,15 +130,15 @@ function ThaiQuote() {
       </>}
       <div className="thai-fields">
         {kind === 'freight' && <label>เมืองรับสินค้าในจีน<input name="Origin" placeholder="เช่น กว่างโจว" /></label>}
-        <label>เมืองและรหัสไปรษณีย์ปลายทาง<input key={kind} name="Destination" defaultValue={kind === 'freight' ? (option?.place || 'ประเทศไทย') : 'ประเทศไทย'} required /></label>
+        <label>เมืองและรหัสไปรษณีย์ปลายทาง<input key={kind} name="Destination" {...fieldError('Destination')} defaultValue={kind === 'freight' ? (option?.place || 'ประเทศไทย') : 'ประเทศไทย'} required /></label>
       </div>
-      <label>{kind === 'freight' ? 'รายละเอียดสินค้า จำนวน ขนาดและน้ำหนัก' : 'ชื่อสินค้า รุ่นและจำนวนที่ต้องการ'}<textarea name="message" rows={4} required /></label>
-      <label>ชื่อผู้ติดต่อ<input name="name" autoComplete="name" required /></label>
+      <label>{kind === 'freight' ? 'รายละเอียดสินค้า จำนวน ขนาดและน้ำหนัก' : 'ชื่อสินค้า รุ่นและจำนวนที่ต้องการ'}<textarea name="message" {...fieldError('message')} rows={4} required /></label>
+      <label>ชื่อผู้ติดต่อ<input name="name" {...fieldError('name')} autoComplete="name" required /></label>
       <div className="thai-fields">
-        <label>อีเมล<input name="email" type="email" autoComplete="email" aria-invalid={!!error} aria-describedby={error ? 'thai-contact-error' : undefined} /></label>
+        <label>อีเมล<input name="email" type="email" autoComplete="email" {...fieldError('email')} /></label>
         <label>โทรศัพท์ / WhatsApp<input name="phone" type="tel" autoComplete="tel" /></label>
       </div>
-      {error && <p className="thai-error" id="thai-contact-error" role="alert">{error}</p>}
+      {error && <p className="thai-error" id="thai-quote-error" role="alert">{error.message}</p>}
       <p className="thai-form-note">กรอกอีเมลหรือโทรศัพท์อย่างน้อยหนึ่งช่อง</p>
       <button className="thai-button" type="submit">ทดลองส่งแบบฟอร์ม <ArrowRight size={17} aria-hidden="true" /></button>
     </form>}

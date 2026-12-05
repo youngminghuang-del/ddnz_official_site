@@ -3,7 +3,7 @@ import { quoteLinkProps } from '../../../lib/quoteLinkPolicy.mjs';
 
 export type SeaDeliveryOption = {
   id: string;
-  source?: 'air_freight';
+  source?: 'air_freight' | 'portugal_freight';
   shipmentType?: 'FCL' | 'LCL';
   deliveryScope?: 'terminal' | 'warehouse' | 'door';
   title: string;

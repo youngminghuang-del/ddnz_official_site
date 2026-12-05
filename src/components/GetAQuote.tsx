@@ -397,7 +397,9 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
   const utmCampaign = attribution.utm_campaign || '';
   const utmContent = attribution.utm_content || '';
 
-  const routeContext = isQuotePage && (language === 'en' || language === 'zh') && attributionParams.get('freightRoute') === '1';
+  const supportsRouteContext = language === 'en' || language === 'zh'
+    || (language === 'pt' && attributionParams.get('source') === 'portugal_freight');
+  const routeContext = isQuotePage && supportsRouteContext && attributionParams.get('freightRoute') === '1';
   const routeCopy = freightRouteCopy(language);
   const [shipmentType, setShipmentType] = useState<ShipmentType>(() =>
     routeContext ? shipmentTypes.find(type => type === attributionParams.get('shipmentType')) || '' : '');
