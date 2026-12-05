@@ -1,5 +1,3 @@
-import centralAfricaCopy from '../features/freight/centralAfricaCopy.json';
-import marketRegions from '../features/freight/marketRegions.json';
 import { freightRoles } from '../features/freight/freightRoles';
 import DdnzBrand from './DdnzBrand';
 import serviceNavigationLabels from '../config/serviceNavigationLabels.json';
@@ -27,6 +25,9 @@ import { aboutCopy } from '../features/company-identity/aboutCopy';
 import { COMPANY, companyName } from '../config/companyIdentity';
 import { siteFooterCopy } from './site-footer/locales';
 import { siteNavigation } from '../config/siteNavigation';
+import { freightServiceLinks, freightServiceNavigationLabels } from '../config/freightNavigation';
+import { foodNavigationLabels } from '../config/foodCategoryNavigation';
+import FreightDestinationDirectory from './FreightDestinationDirectory';
 import './site-footer/site-footer.css';
 
 type FooterProps = { quotePath?: string; footerId?: string; pageKey?: string; description?: string; tagline?: string; pageLinks?: {href: string; label: string}[]; note?: string };
@@ -45,6 +46,8 @@ export default function Footer({ quotePath, footerId, pageKey = 'site', descript
   const quoteHref = quotePath ? localizedPath(quotePath) : buildQuoteHref({ intent: 'Product Sourcing', language, source: 'footer_primary' });
   const handleContactClick = (method: string) => trackEvent(method + '_click', { cta_location: 'footer', showcase_page: pageKey });
   const productLinks = [
+    { label: supply.catalogue, to: localizedPath('/products/') },
+    { label: foodNavigationLabels[language], to: localizedPath('/sourcing/food-processing-machinery-from-china/') },
     {label:utilityVehicleCopies[language].nav,to:localizedPath('/sourcing/electric-utility-vehicles-from-china')},
     {label:tricycleCopies[language].nav,to:localizedPath('/sourcing/electric-tricycles-from-china')},
     ...[{index:2,path:'/sourcing/portable-power-stations-from-china',en:'Portable power stations',zh:'便携电源'},{index:4,path:'/sourcing/electric-bicycles-from-china',en:'Electric bicycles',zh:'电动单车'},{index:3,path:'/sourcing/home-energy-storage-from-china',en:'Home storage batteries',zh:'家庭储能电池'},{index:5,path:'/sourcing/electric-scooters-from-china',en:'Electric scooters',zh:'电动滑板车'}].map(item=>({label:roleExtras[language]?.products[item.index][0]||(language==='zh'?item.zh:item.en),to:localizedPath(item.path)})),
@@ -55,15 +58,9 @@ export default function Footer({ quotePath, footerId, pageKey = 'site', descript
     screenProtectorNavigation(language),
     ...[outdoorOverviewNavigation(language), outdoorCategoryNavigation(language)[3]].map(item => ({ ...item, to: localizedPath(item.to) })),
   ];
-  const marketLinks = [
-    ...(language === 'pt' ? [{ label: 'Frete da China para o Brasil', to: localizedPath('/shipping-from-china-to-brazil') }] : []),
-    { label: copy.middleEast, to: localizedPath('/shipping-from-china-to-middle-east') },
-    { label: copy.centralAsia, to: localizedPath('/shipping-from-china-to-central-asia') },
-    { label: copy.westAfrica, to: localizedPath('/shipping-from-china-to-west-africa') },
-    { label: copy.latinAmerica, to: localizedPath('/shipping-from-china-to-latin-america') },
-    { label: centralAfricaCopy[language].name, to: localizedPath("/shipping-from-china-to-central-africa") },
-    ...(['central-america','europe'] as const).map(reg=>({label:marketRegions[reg][language].name,to:localizedPath('/shipping-from-china-to-'+reg)})),
-  ];
+  const footerFreightServices = freightServiceLinks(language).filter(item => item.inFooter);
+  const freightQuoteHref = buildQuoteHref({ intent: 'Freight Export', language, source: 'footer_primary' });
+  const freightNavigationLabels = freightServiceNavigationLabels[language];
   const serviceCopy = serviceNavigationLabels[language];
   const serviceLinks = [
     { label: serviceCopy.overview, to: localizedPath(siteNavigation.sourcingServices[0]) },
@@ -75,7 +72,6 @@ export default function Footer({ quotePath, footerId, pageKey = 'site', descript
   const navigationGroups = [
     { key: 'products', title: copy.categories, links: productLinks },
     { key: 'services', title: serviceCopy.heading, links: serviceLinks },
-    { key: 'markets', title: copy.markets, links: marketLinks },
   ];
   const contextualLinks = language === 'en' ? pageLinks.filter(link => link.href !== '/screen-protectors') : [];
   return (
@@ -97,7 +93,7 @@ export default function Footer({ quotePath, footerId, pageKey = 'site', descript
             <p className="ddnz-footer__eyebrow">{copy.official}</p>
             <h2 id={id + '-contact'}>{copy.talk}</h2>
             <div className="ddnz-footer__direct">
-              <span className="flex items-center gap-3"><Mail size={19} aria-hidden="true"/><span data-contact-email="partnership@ddnzglobal.com">partnership<span>@</span>ddnzglobal.com</span></span>
+              <a href="mailto:partnership@ddnzglobal.com" data-analytics-tracked="true" onClick={() => handleContactClick('email')}><Mail size={19} aria-hidden="true"/><span data-contact-email="partnership@ddnzglobal.com">partnership@ddnzglobal.com</span></a>
               <a href="tel:+862036546132" data-analytics-tracked="true" onClick={() => handleContactClick('phone')}><Phone size={19} aria-hidden="true"/><bdi>{language === 'zh' ? '020 3654 6132' : '+86 20 3654 6132'}</bdi></a>
               <a href={SOCIAL_CHANNELS.whatsapp.publicUrl} target="_blank" rel="noopener noreferrer" data-analytics-tracked="true" onClick={() => handleContactClick('whatsapp')}><MessageCircle size={19} aria-hidden="true"/><span>WhatsApp <bdi>{SOCIAL_CHANNELS.whatsapp.handle}</bdi></span></a>
             </div>
@@ -121,8 +117,21 @@ export default function Footer({ quotePath, footerId, pageKey = 'site', descript
               </nav>
             </details>
           ))}
+          <details className="ddnz-footer__group ddnz-footer__destinations">
+            <summary id={id + '-destinations'}>{copy.markets}<ChevronDown size={17} aria-hidden="true" /></summary>
+            <nav aria-labelledby={id + '-destinations'}>
+              {language === 'pt' && <Link className="inline-flex min-h-11 items-center px-3 font-semibold" to={localizedPath('/shipping-from-china-to-brazil/')}>Frete da China para o Brasil</Link>}
+              <FreightDestinationDirectory language={language} />
+            </nav>
+          </details>
           <details className="ddnz-footer__group ddnz-footer__operations">
-            <summary>{copy.freight}<ChevronDown size={17} aria-hidden="true" /></summary>
+            <summary id={id + '-freight-services'}>{freightNavigationLabels.heading}<ChevronDown size={17} aria-hidden="true" /></summary>
+            <nav aria-labelledby={id + '-freight-services'}>
+              <ul>
+                {footerFreightServices.map(({ to, label }) => <li key={to}><Link to={to}>{label}</Link></li>)}
+                <li><Link to={freightQuoteHref}>{freightNavigationLabels.quote}</Link></li>
+              </ul>
+            </nav>
             <p>{language === 'zh' ? COMPANY.freightZh : COMPANY.freightEn}</p><p>{copy.hbLabel}</p>
             <address><MapPin size={15} aria-hidden="true"/><span>{t('footer.hq')} · {t('footer.hk')}</span></address>
             <p><Clock3 size={15} aria-hidden="true"/>{copy.hours}</p>
