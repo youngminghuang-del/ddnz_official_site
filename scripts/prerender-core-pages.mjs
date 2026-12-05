@@ -4,8 +4,9 @@ import os from 'node:os';
 import { build } from 'esbuild';
 import { createRequire } from 'node:module';
 const root=process.cwd(), dist=path.join(root,'dist');
+const inspectionRoute = /^\/(?:(?:zh-cn|ru|fr|es|ar|pt|tr)\/)?sourcing-services\/inspection-quality-control\/$/;
 const routes=[...fs.readFileSync(path.join(dist,'sitemap.xml'),'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname)
- .filter(p=>/\/sourcing\/electric-scooter-spare-parts-from-china\/$/.test(p)||/^\/(?:(?:zh-cn|ru|fr|es|ar|pt|tr)\/)?sourcing\/(?:electric-utility-vehicles|electric-tricycles|electric-scooters|electric-bicycles|home-energy-storage|portable-power-stations)-from-china\/$/.test(p)||/^\/(?:(?:zh-cn|ru|fr|es|ar|pt|tr)\/)?(?:(?:about|insights|how-we-work|products|sourcing-services|get-a-quote)\/)?$/.test(p)||['/sourcing/electric-scooter-spare-parts-from-china/','/zh-cn/sourcing/electric-scooter-spare-parts-from-china/','/screen-protectors/compare/','/products/','/sourcing-services/','/sourcing/mobile-accessories-from-china/','/fr/sourcing/mobile-accessories-from-china/'].includes(p));
+ .filter(p=>inspectionRoute.test(p)||/\/sourcing\/electric-scooter-spare-parts-from-china\/$/.test(p)||/^\/(?:(?:zh-cn|ru|fr|es|ar|pt|tr)\/)?sourcing\/(?:electric-utility-vehicles|electric-tricycles|electric-scooters|electric-bicycles|home-energy-storage|portable-power-stations)-from-china\/$/.test(p)||/^\/(?:(?:zh-cn|ru|fr|es|ar|pt|tr)\/)?(?:(?:about|insights|how-we-work|products|sourcing-services|get-a-quote)\/)?$/.test(p)||['/sourcing/electric-scooter-spare-parts-from-china/','/zh-cn/sourcing/electric-scooter-spare-parts-from-china/','/screen-protectors/compare/','/products/','/sourcing-services/','/sourcing/mobile-accessories-from-china/','/fr/sourcing/mobile-accessories-from-china/'].includes(p));
 const temporary=fs.mkdtempSync(path.join(os.tmpdir(),'ddnz-core-ssr-'));
 try {
  const bundle=path.join(temporary,'renderer.cjs');
@@ -41,6 +42,24 @@ try {
   if (/^\/(?:(?:zh-cn|ru|fr|es|ar|pt|tr)\/)?sourcing-services\/$/.test(route)) cssPrefixes.push('SourcingLocations-');
   for(const css of fs.readdirSync(path.join(dist,'assets')).filter(f=>f.endsWith('.css')&&cssPrefixes.some(prefix=>f.startsWith(prefix)))){
    if(!output.includes(`/assets/${css}`))output=output.replace('</head>',`<link rel="stylesheet" href="/assets/${css}"></head>`);
+  }
+  if (inspectionRoute.test(route)) {
+   const manifest = JSON.parse(fs.readFileSync(path.join(dist, '.vite/manifest.json'), 'utf8'));
+   const sheets = new Set();
+   const visited = new Set();
+   function collectStyles(key) {
+    if (visited.has(key)) return;
+    visited.add(key);
+    const chunk = manifest[key];
+    if (!chunk) throw new Error(`Inspection style entry not found: ${key}`);
+    for (const incoming of chunk.imports ?? []) collectStyles(incoming);
+    for (const file of chunk.css ?? []) sheets.add(file);
+   }
+   collectStyles('src/pages/SourcingServicePage.tsx');
+   if (![...sheets].some(sheet => sheet.includes('SourcingServicePage-'))) throw new Error('Inspection page styles are missing');
+   for (const css of sheets) {
+    if (!output.includes('/' + css)) output = output.replace('</head>', `<link rel="stylesheet" href="/${css}"></head>`);
+   }
   }
   outputs.push([file,output]);
  }
