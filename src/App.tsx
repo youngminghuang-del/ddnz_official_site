@@ -1,7 +1,7 @@
 import { cookingSelectionPages } from "./features/commercial-kitchen/data/cookingSelectionPages.mjs";
 import { inductionPages, zhHotCookingPage } from './features/commercial-kitchen/data/inductionPage.mjs';
-import {candidateLocales,candidateLocalesFor,candidatePath,candidateSlugs} from './features/freight/candidate-markets/model';
-import {latinDoorMarkets,latinDoorPath,type LatinDoorMarket} from './features/freight/latinDoorMarket';
+import {candidateLocales,candidateLocalesFor,candidatePath,candidateSlugs,isCandidate} from './features/freight/candidate-markets/model';
+import {isLatinDoorMarket,latinDoorMarkets,latinDoorPath,type LatinDoorMarket} from './features/freight/latinDoorMarket';
 import {isNewMarket} from './features/freight/new-markets/model';
 import './features/freight/market-preparation.css';
 import {coffeePath} from './features/coffee/data.mjs';
@@ -12,14 +12,14 @@ import {audioCategoryPaths} from './features/audio/category-routes.mjs';
 import { BrowserRouter as Router, Navigate, Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ComponentType } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
-const CandidateFreightPage = lazy(() => import('./features/freight/candidate-markets/CandidatePage'));
+const CandidateFreightPage = preparablePage(() => import('./features/freight/candidate-markets/CandidatePage'));
 const Home = lazy(() => import('./pages/Home'));
-const NewMarketFreightPage = lazy(() => import('./features/freight/new-markets/NewMarketFreightPage'));
-const EcuadorFreightPage = lazy(() => import('./features/freight/EcuadorFreightPage'));
+const NewMarketFreightPage = preparablePage(() => import('./features/freight/new-markets/NewMarketFreightPage'));
+const EcuadorFreightPage = preparablePage(() => import('./features/freight/EcuadorFreightPage'));
 
 import InternalPageNavigation from './components/InternalPageNavigation';
 import CookieConsent from './components/CookieConsent';
-const FreightReleasePage = lazy(() => import('./pages/FreightReleasePage'));
+const FreightReleasePage = preparablePage(() => import('./pages/FreightReleasePage'));
 import {merchandisingPaths} from './features/refrigeration/merchandisingRoutes.mjs';
 import { kitchenCategoryPaths, kitchenPackagePath, kitchenPackageScenarioPaths } from './features/commercial-kitchen/routes.mjs';
 import { buyerGuidePaths, overviewContentLanguages, productContentLanguages, localizedProductPath, isLocalizedProductPath, productRouteParts } from './lib/productLocalization.mjs';
@@ -29,22 +29,22 @@ import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
 import { captureAnalyticsPageContext, initializeAnalyticsConsent, trackEvent, trackPageView } from './lib/analytics';
 import { isQuoteEntry } from './lib/quoteEntry';
 import { readAttribution, rememberAttribution } from './lib/attribution';
-import { englishProductPaths, englishProductRedirect, isEnglishProductPath, navigationPrefixes, navigationState, resolveNavigationLanguage, routeHashId, routeScrollAction, scrollPositionKey } from './lib/productLanguageRouting';
+import { englishProductPaths, englishProductRedirect, isEnglishProductPath, navigationPrefixes, navigationState, resolveNavigationLanguage, routeHashId, routeScrollAction, scrollPositionKey, splitNavigationPath } from './lib/productLanguageRouting';
 import { modernizedFreightServicePaths } from './features/freight/modernServiceRoutes';
 
 const BlogDetail = lazy(() => import('./pages/BlogDetail'));
 const InsightsHub = lazy(() => import('./pages/InsightsHub'));
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
-const FreightRegionPage = lazy(() => import('./pages/FreightRegionPage'));
-const CentralAsiaOverviewPage = lazy(() => import('./pages/CentralAsiaOverviewPage'));
-const UaeFreightPage = lazy(() => import('./pages/UaeFreightPage'));
-const NigeriaFreightPage = lazy(() => import('./pages/NigeriaFreightPage'));
-const MexicoFreightPage = lazy(() => import('./pages/MexicoFreightPage'));
-const GhanaFreightPage = lazy(() => import('./pages/GhanaFreightPage'));
-const ShippingMiddleEast = lazy(() => import('./pages/shipping-from-china-to-middle-east'));
-const ShippingCentralAsia = lazy(() => import('./pages/shipping-from-china-to-central-asia'));
-const ShippingWestAfrica = lazy(() => import('./pages/shipping-from-china-to-west-africa'));
-const ShippingLatinAmerica = lazy(() => import('./pages/shipping-from-china-to-latin-america'));
+const FreightRegionPage = preparablePage(() => import('./pages/FreightRegionPage'));
+const CentralAsiaOverviewPage = preparablePage(() => import('./pages/CentralAsiaOverviewPage'));
+const UaeFreightPage = preparablePage(() => import('./pages/UaeFreightPage'));
+const NigeriaFreightPage = preparablePage(() => import('./pages/NigeriaFreightPage'));
+const MexicoFreightPage = preparablePage(() => import('./pages/MexicoFreightPage'));
+const GhanaFreightPage = preparablePage(() => import('./pages/GhanaFreightPage'));
+const ShippingMiddleEast = preparablePage(() => import('./pages/shipping-from-china-to-middle-east'));
+const ShippingCentralAsia = preparablePage(() => import('./pages/shipping-from-china-to-central-asia'));
+const ShippingWestAfrica = preparablePage(() => import('./pages/shipping-from-china-to-west-africa'));
+const ShippingLatinAmerica = preparablePage(() => import('./pages/shipping-from-china-to-latin-america'));
 const GetAQuotePage = lazy(() => import('./pages/get-a-quote'));
 const loadScreenProtectorPage = () => import('./features/screen-protectors/ScreenProtectorPage');
 let ScreenProtectorPage: ComponentType = lazy(loadScreenProtectorPage);
@@ -83,7 +83,7 @@ const RefrigerationEquipment = lazy(() => import('./pages/product-showcase/Refri
 const loadMobileAccessories = () => import('./features/mobile-sourcing/MobileSourcingPage');
 let MobileAccessories: ComponentType = lazy(loadMobileAccessories);
 import { mobilePaths } from './features/mobile-sourcing/routes.mjs';
-import { shippingCountries as SHIPPING_COUNTRIES, sourcingCategories as SOURCING_CATEGORIES } from './config/siteNavigation';
+import { shippingCountries as SHIPPING_COUNTRIES, sourcingCategories as SOURCING_CATEGORIES, siteNavigation } from './config/siteNavigation';
 const LocalizedFilmGuidePage = lazy(() => import('./features/film-guide/FilmGuidePage'));
 const LocalizedRefrigerationPage = lazy(() => import('./features/refrigeration/RefrigerationPage'));
 const CoffeePage = lazy(() => import('./features/coffee/CoffeePage'));
@@ -92,41 +92,80 @@ const LocalizedAudioPage = lazy(() => import('./features/audio/AudioPage'));
 const AudioSpeakers = lazy(() => import('./pages/product-showcase/AudioSpeakers'));
 const OutdoorProducts = lazy(() => import('./features/outdoor-sourcing/OutdoorPage'));
 
-const InternationalCountryPage = lazy(() => import('./pages/InternationalCountryPage'));
-const BrazilCountryPage = lazy(() => import('./features/freight/BrazilCountryPage'));
-const BrazilPortuguesePage = lazy(() => import('./pages/BrazilPortuguesePage'));
+const InternationalCountryPage = preparablePage(() => import('./pages/InternationalCountryPage'));
+const BrazilCountryPage = preparablePage(() => import('./features/freight/BrazilCountryPage'));
+const BrazilPortuguesePage = preparablePage(() => import('./pages/BrazilPortuguesePage'));
 
-const UsedGoodsPage = lazy(() => import('./features/freight/UsedGoodsPage'));
-const MarketFreightPage = lazy(() => import('./features/freight/MarketFreightPage'));
-const GulfFreightPage = lazy(() => import('./features/freight/GulfFreightPage'));
+const UsedGoodsPage = preparablePage(() => import('./features/freight/UsedGoodsPage'));
+const MarketFreightPage = preparablePage(() => import('./features/freight/MarketFreightPage'));
+const GulfFreightPage = preparablePage(() => import('./features/freight/GulfFreightPage'));
+
+function preparablePage(load: () => Promise<{ default: ComponentType }>) {
+  const LazyPage = lazy(load);
+  let loadedPage: ComponentType | undefined;
+  function Page() {
+    const Component = loadedPage ?? LazyPage;
+    return <Component />;
+  }
+  return Object.assign(Page, {
+    prepare: async () => {
+      loadedPage = (await load()).default;
+    },
+  });
+}
+
+function countryShippingPage(pathname: string) {
+  const { locale, pathname: basePath } = splitNavigationPath(pathname.toLowerCase());
+  const country = basePath.replace('/shipping-from-china-to-', '');
+
+  if (isNewMarket(country)) return NewMarketFreightPage;
+  if (locale === 'pt' || locale === 'tr') {
+    if (['ghana', 'india', 'bangladesh', 'pakistan'].includes(country)) return UsedGoodsPage;
+    if (['nigeria', 'peru'].includes(country)) return MarketFreightPage;
+    if (['qatar', 'oman'].includes(country)) return GulfFreightPage;
+    return locale === 'pt' && country === 'brazil' ? BrazilPortuguesePage : InternationalCountryPage;
+  }
+  if (country==='brazil' && /^\/(?:zh-cn\/)?shipping-from-china-to-brazil\/?$/.test(pathname)) return BrazilCountryPage;
+  if (['ghana','india','bangladesh','pakistan'].includes(country)) return UsedGoodsPage;
+  if (/^\/(?:(?:zh-cn|es|fr|pt|tr|ru|ar)\/)?shipping-from-china-to-(nigeria|peru)\/?$/.test(pathname)) return MarketFreightPage;
+  if (['qatar', 'oman'].includes(country)) return GulfFreightPage;
+  if (country === 'uae' && !/^\/(ar|fr|ru|pt|tr)\//.test(pathname)) return UaeFreightPage;
+  if (country === 'nigeria' && !/^\/(ar|fr|ru|pt|tr)\//.test(pathname)) return NigeriaFreightPage;
+  if (country === 'mexico' && !/^\/(ar|fr|ru|pt|tr)\//.test(pathname)) return MexicoFreightPage;
+  if (country === 'ghana' && !/^\/(ar|fr|ru|pt|tr)\//.test(pathname)) return GhanaFreightPage;
+  if (['saudi-arabia', 'uae', 'kuwait', 'qatar', 'oman', 'bahrain'].includes(country)) {
+    return ShippingMiddleEast;
+  }
+  if (['russia', 'kazakhstan', 'uzbekistan', 'kyrgyzstan', 'tajikistan', 'turkmenistan'].includes(country)) {
+    return ShippingCentralAsia;
+  }
+  if (['nigeria', 'ghana'].includes(country)) {
+    return ShippingWestAfrica;
+  }
+  if (['mexico', 'brazil', 'argentina', 'peru', 'chile'].includes(country)) {
+    return ShippingLatinAmerica;
+  }
+
+}
 
 function CountryShippingRoute() {
-  const location = useLocation();
-  const normalizedCountry = location.pathname.split('/').filter(Boolean).at(-1)?.replace('shipping-from-china-to-', '').toLowerCase() || '';
+  const { pathname } = useLocation();
+  const Page = countryShippingPage(pathname);
+  return Page ? <Page /> : <Navigate to="/" replace />;
+}
 
-  if (isNewMarket(normalizedCountry)) return <NewMarketFreightPage />;
-  if (normalizedCountry==='brazil' && /^\/(?:zh-cn\/)?shipping-from-china-to-brazil\/?$/.test(location.pathname)) return <BrazilCountryPage />;
-  if (['ghana','india','bangladesh','pakistan'].includes(normalizedCountry)) return <UsedGoodsPage />;
-  if (/^\/(?:(?:zh-cn|es|fr|pt|tr|ru|ar)\/)?shipping-from-china-to-(nigeria|peru)\/?$/.test(location.pathname)) return <MarketFreightPage />;
-  if (['qatar', 'oman'].includes(normalizedCountry)) return <GulfFreightPage />;
-  if (normalizedCountry === 'uae' && !/^\/(ar|fr|ru|pt|tr)\//.test(location.pathname)) return <UaeFreightPage />;
-  if (normalizedCountry === 'nigeria' && !/^\/(ar|fr|ru|pt|tr)\//.test(location.pathname)) return <NigeriaFreightPage />;
-  if (normalizedCountry === 'mexico' && !/^\/(ar|fr|ru|pt|tr)\//.test(location.pathname)) return <MexicoFreightPage />;
-  if (normalizedCountry === 'ghana' && !/^\/(ar|fr|ru|pt|tr)\//.test(location.pathname)) return <GhanaFreightPage />;
-  if (['saudi-arabia', 'uae', 'kuwait', 'qatar', 'oman', 'bahrain'].includes(normalizedCountry)) {
-    return <ShippingMiddleEast />;
+function freightEntryPage(pathname: string) {
+  const { locale = 'en', pathname: basePath } = splitNavigationPath(pathname.toLowerCase());
+  if (basePath === '/services/ddp-shipping-from-china' || siteNavigation.freightServices.some(path => path === basePath)) {
+    return FreightReleasePage;
   }
-  if (['russia', 'kazakhstan', 'uzbekistan', 'kyrgyzstan', 'tajikistan', 'turkmenistan'].includes(normalizedCountry)) {
-    return <ShippingCentralAsia />;
-  }
-  if (['nigeria', 'ghana'].includes(normalizedCountry)) {
-    return <ShippingWestAfrica />;
-  }
-  if (['mexico', 'brazil', 'argentina', 'peru', 'chile'].includes(normalizedCountry)) {
-    return <ShippingLatinAmerica />;
-  }
-
-  return <Navigate to="/" replace />;
+  if (basePath === '/shipping-from-china-to-central-asia') return CentralAsiaOverviewPage;
+  if (siteNavigation.freightRegions.some(path => path === basePath)) return FreightRegionPage;
+  const country = basePath.match(/^\/shipping-from-china-to-([^/]+)$/)?.[1];
+  if (!country) return;
+  if (isCandidate(country) && candidateLocalesFor(country).includes(locale)) return CandidateFreightPage;
+  if (isLatinDoorMarket(country)) return EcuadorFreightPage;
+  if (SHIPPING_COUNTRIES.some(slug => slug === country)) return countryShippingPage(pathname);
 }
 
 function EnglishSourcingCategoryRedirect({ slug }: { slug: string }) {
@@ -437,6 +476,7 @@ export function preparePrerenderedRoute(pathname: string) {
       route === '/fr/sourcing/mobile-accessories-from-china') {
     return loadMobileAccessories().then(module => { MobileAccessories = module.default; });
   }
+  return freightEntryPage(route)?.prepare();
 }
 
 const ThaiPreview = import.meta.env.DEV ? lazy(() => import('./features/thai-preview/ThaiPreview')) : null;
@@ -694,7 +734,7 @@ export default function App() {
 <Route path="/pt/shipping-from-china-to-central-africa" element={<FreightRegionPage />} /><Route path="/pt/shipping-from-china-to-central-america" element={<FreightRegionPage />} /><Route path="/pt/shipping-from-china-to-europe" element={<FreightRegionPage />} />
             <Route path="/pt/shipping-from-china-to-latin-america" element={<FreightRegionPage />} />
             {SHIPPING_COUNTRIES.map((country) => (
-              <Route key={`pt-${country}`} path={`/pt/shipping-from-china-to-${country}`} element={isNewMarket(country) ? <NewMarketFreightPage /> : ['ghana','india','bangladesh','pakistan'].includes(country) ? <UsedGoodsPage /> : ['nigeria','peru'].includes(country) ? <MarketFreightPage /> : ['qatar','oman'].includes(country) ? <GulfFreightPage /> : country === 'brazil' ? <BrazilPortuguesePage /> : <InternationalCountryPage />} />
+              <Route key={`pt-${country}`} path={`/pt/shipping-from-china-to-${country}`} element={<CountryShippingRoute />} />
             ))}
             <Route path="/pt/get-a-quote" element={<GetAQuotePage />} />
             <Route path="/pt/products" element={<LocalizedOverviewPage kind="products" />} />
@@ -722,7 +762,7 @@ export default function App() {
 <Route path="/tr/shipping-from-china-to-central-africa" element={<FreightRegionPage />} /><Route path="/tr/shipping-from-china-to-central-america" element={<FreightRegionPage />} /><Route path="/tr/shipping-from-china-to-europe" element={<FreightRegionPage />} />
             <Route path="/tr/shipping-from-china-to-latin-america" element={<FreightRegionPage />} />
             {SHIPPING_COUNTRIES.map((country) => (
-              <Route key={`tr-${country}`} path={`/tr/shipping-from-china-to-${country}`} element={isNewMarket(country) ? <NewMarketFreightPage /> : ['ghana','india','bangladesh','pakistan'].includes(country) ? <UsedGoodsPage /> : ['nigeria','peru'].includes(country) ? <MarketFreightPage /> : ['qatar','oman'].includes(country) ? <GulfFreightPage /> : <InternationalCountryPage />} />
+              <Route key={`tr-${country}`} path={`/tr/shipping-from-china-to-${country}`} element={<CountryShippingRoute />} />
             ))}
             <Route path="/tr/get-a-quote" element={<GetAQuotePage />} />
             <Route path="/tr/products" element={<LocalizedOverviewPage kind="products" />} />

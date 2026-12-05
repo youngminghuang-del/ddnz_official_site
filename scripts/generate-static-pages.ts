@@ -1626,6 +1626,7 @@ function injectStaticRouteContent(
   htmlContent: string,
   lang: string,
   relPath: string,
+  freightServiceStyles: string,
   post?: Record<string, any>,
 ) {
   if(lang==='en' && '/'+relPath+'/'===smallKitchenPath) return htmlContent.replace('<div id="root"></div>',`<div id="root">${renderToStaticMarkup(createElement(SmallKitchenPlanningContent,{locale:'en'}))}</div>`);
@@ -1714,11 +1715,8 @@ function injectStaticRouteContent(
   if (relPath===ddpPath || freightReleasePaths.includes(relPath) || modernizedFreightServicePaths.some(path => path === relPath)) {
     const language = (lang === 'zh-cn' ? 'zh' : lang) as Language;
     const body = renderToStaticMarkup(createElement(FreightReleaseContent, {path: relPath, language}));
-    const sheets = ['freight.css'];
-    if (body.includes('freight-service-front')) sheets.push('gulf-stories.css', 'freight-service-front.css');
-    const css = sheets.map(file => fs.readFileSync(path.resolve('src/features/freight', file), 'utf8')).join('\n');
     const schema = JSON.stringify(freightServiceSchema(relPath, language, freightReleaseMetadata(relPath, language))).replace(/</g, '\\u003c');
-    return htmlContent.replace(/<script id="schema-jsonld-static-page"[^>]*>[\s\S]*?<\/script>/g, '').replace('</head>', '<style>'+css+'</style><script id="schema-jsonld-static-page" type="application/ld+json">'+schema+'</script></head>').replace('<div id="root"></div>', '<div id="root" dir="'+(lang === 'ar' ? 'rtl' : 'ltr')+'">'+body+'</div>');
+    return htmlContent.replace(/<script id="schema-jsonld-static-page"[^>]*>[\s\S]*?<\/script>/g, '').replace('</head>', freightServiceStyles+'<script id="schema-jsonld-static-page" type="application/ld+json">'+schema+'</script></head>').replace('<div id="root"></div>', '<div id="root" dir="'+(lang === 'ar' ? 'rtl' : 'ltr')+'">'+body+'</div>');
   }
   if (relPath === 'services/dangerous-goods-shipping-from-china' || (relPath === 'services/sea-freight' && ['ru','fr','ar','pt','tr'].includes(lang))) {
     const content = relPath === 'services/sea-freight'
@@ -1989,6 +1987,10 @@ function run() {
     string, { file: string; name?: string; imports?: string[]; css?: string[] }
   >;
 
+  const serviceStyles = manifest['src/pages/FreightReleasePage.tsx']?.css;
+  if (!serviceStyles?.length) throw new Error('Missing initial freight service styles');
+  const freightServiceStyles = serviceStyles.map(file => `<link rel="stylesheet" href="/${file}">`).join('');
+
   const basePaths = [
     ...Object.keys(merchandisingPages).map(path => ({path:path.slice(1),priority:'0.8',changefreq:'monthly',languages:overviewLanguages})),
     {path:'sourcing/electric-utility-vehicles-from-china',priority:'0.8',changefreq:'monthly',languages:overviewLanguages},
@@ -2248,7 +2250,7 @@ function run() {
       }
 
       const localizedHtml = injectSeoMeta(originalHtml, lang, entry.path, seo, articleHreflang);
-      const crawlableHtml = injectStaticRouteContent(localizedHtml, lang, entry.path, routePost);
+      const crawlableHtml = injectStaticRouteContent(localizedHtml, lang, entry.path, freightServiceStyles, routePost);
       const targetFilePath = path.join(targetDir, 'index.html');
       const mobileHub = entry.path === 'sourcing/mobile-accessories-from-china' && (lang === 'en' || lang === 'fr');
       if (mobileHub) {

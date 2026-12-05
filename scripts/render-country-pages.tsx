@@ -46,6 +46,26 @@ import ScreenProtectorPage from '../src/features/screen-protectors/ScreenProtect
 import ProductsIndex from '../src/pages/product-showcase/ProductsIndex';
 import SourcingServices from '../src/pages/product-showcase/SourcingServices';
 import { getLocalizedHomeFaqs } from '../src/data/homeFaqData';
+import { splitNavigationPath } from '../src/lib/productLanguageRouting';
+
+export function renderFreightShell(route: string, body: string) {
+  const language = splitNavigationPath(route).locale ?? 'en';
+  const slot = '<div data-freight-content-slot=""></div>';
+  const shell = renderToStaticMarkup(
+    <MemoryRouter initialEntries={[route]}>
+      <LanguageProvider initialLanguage={language}>
+        <div className="ddnz-home min-h-screen" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+          <SourcingHomepageNav showFreightExecutor />
+          <div data-freight-content-slot="" />
+          <Footer />
+        </div>
+      </LanguageProvider>
+    </MemoryRouter>,
+  );
+  if (!shell.includes(slot)) throw new Error(`Missing freight content slot: ${route}`);
+  return shell.replace(slot, () => body);
+}
+
 
 export function renderCorePage(route: string) {
   const match=route.match(/^\/(zh-cn|ru|fr|es|ar|pt|tr)(?=\/|$)/);
