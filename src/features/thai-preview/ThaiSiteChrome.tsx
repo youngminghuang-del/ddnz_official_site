@@ -129,7 +129,7 @@ export function ThaiSiteFooter({ page }: { page: string }) {
             <summary>ขนส่งจากจีนมาไทย<ChevronDown size={17} aria-hidden="true" /></summary>
             <nav aria-label="ขนส่งจากจีนมาไทย"><ul>
               <li><a href={thaiRoutes.freight}>เส้นทางขนส่งมายังประเทศไทย</a></li>
-              <li><a href={thaiRoutes.freight + '#quotation'}>เปรียบเทียบจุดส่งมอบ</a></li>
+              <li><a href={thaiRoutes.freight + '#arrival'}>เปรียบเทียบจุดส่งมอบ</a></li>
             </ul></nav>
           </details>
         </div>

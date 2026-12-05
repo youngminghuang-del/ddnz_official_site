@@ -1,10 +1,11 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { ArrowRight, ArrowUpRight, Check, Factory, PackageCheck, Ship } from 'lucide-react';
 import HomeFactoryGallery from '../product-positioning/HomeFactoryGallery';
-import { thaiFactoryCopy, thaiFreightOptions, thaiSearchCopy } from './copy';
+import { thaiFactoryCopy, thaiFreightOptions, thaiFreightScenarios, thaiSearchCopy } from './copy';
 import { thaiRoutes } from './routes.mjs';
 import { ThaiSiteFooter, ThaiSiteHeader } from './ThaiSiteChrome';
 import ThaiFreightPage from './ThaiFreightPage';
+import { thaiFreightReference } from './ThaiFreightRates';
 import './thai-preview.css';
 
 const path = (name: string) => name.replace(/\/?$/, '/');
@@ -67,8 +68,10 @@ function ThaiHome() {
 }
 
 function ThaiQuote() {
-  const scenario = new URLSearchParams(window.location.search).get('scenario');
-  const option = thaiFreightOptions.find(item => item.id === scenario);
+  const params = new URLSearchParams(window.location.search);
+  const scenario = params.get('scenario');
+  const option = [...thaiFreightOptions, ...thaiFreightScenarios].find(item => item.id === scenario);
+  const rate = thaiFreightReference(params);
   const [kind, setKind] = useState(scenario === 'products' || scenario === 'oem' ? 'products' : 'freight');
   const [error, setError] = useState<{ field: string; message: string } | null>(null);
   const [received, setReceived] = useState(false);
@@ -112,6 +115,11 @@ function ThaiQuote() {
         <label><input type="radio" name="leadGoal" value="Product Sourcing" checked={kind === 'products'} onChange={() => setKind('products')} /> ซื้อส่งหรือสั่งผลิต</label>
       </div></fieldset>
       {kind === 'products' && scenario === 'oem' && <p className="thai-prefill">รายการที่เลือก <strong>สั่งผลิตสินค้า OEM จากจีน</strong></p>}
+      {kind === 'freight' && rate && <p className="thai-prefill" data-scenario="fcl-reference">
+        เส้นทางที่เลือก <strong>{[rate.origin, rate.destination].filter(Boolean).join(' → ')}</strong>
+        {rate.container && <> · <bdi>{rate.container}</bdi></>}
+        {rate.row && <> · <bdi>{rate.row}</bdi></>}
+      </p>}
       {kind === 'freight' && option && <>
         <p className="thai-prefill" data-scenario={option.id}>จุดส่งมอบที่เลือก <strong>{option.place}</strong></p>
         <input type="hidden" name="Destination_Context" value={option.destination} />
@@ -119,8 +127,8 @@ function ThaiQuote() {
         <input type="hidden" name="Delivery_Scope" value={option.scope} />
       </>}
       <div className="thai-fields">
-        {kind === 'freight' && <label>เมืองรับสินค้าในจีน<input name="Origin" placeholder="เช่น กว่างโจว" /></label>}
-        <label>เมืองและรหัสไปรษณีย์ปลายทาง<input key={kind} name="Destination" {...fieldError('Destination')} defaultValue={kind === 'freight' ? (option?.place || 'ประเทศไทย') : 'ประเทศไทย'} required /></label>
+        {kind === 'freight' && <label>เมืองรับสินค้าในจีน<input name="Origin" placeholder="เช่น กว่างโจว" defaultValue={rate?.origin} /></label>}
+        <label>เมืองและรหัสไปรษณีย์ปลายทาง<input key={kind} name="Destination" {...fieldError('Destination')} defaultValue={kind === 'freight' ? (rate?.destination || option?.place || 'ประเทศไทย') : 'ประเทศไทย'} required /></label>
       </div>
       <label>{kind === 'freight' ? 'รายละเอียดสินค้า จำนวน ขนาดและน้ำหนัก' : scenario === 'oem' ? 'ประเภทสินค้า สเปกและจำนวนสั่งผลิต' : 'ชื่อสินค้า รุ่นและจำนวนที่ต้องการ'}<textarea name="message" {...fieldError('message')} rows={4} required /></label>
       <label>ชื่อผู้ติดต่อ<input name="name" {...fieldError('name')} autoComplete="name" required /></label>

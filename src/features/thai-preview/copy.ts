@@ -60,3 +60,21 @@ export const thaiFreightOptions = [
     detail: 'แจ้งน้ำหนักและขนาดลัง ทางเข้ารถ จุดลงสินค้า และอุปกรณ์ยกที่ผู้รับเตรียมไว้ เพื่อประเมินการส่งถึงโรงงาน',
   },
 ] as const;
+
+export const thaiFreightScenarios = [
+  {
+    id: 'port', type: '', scope: 'terminal', destination: 'Thailand · terminal pickup',
+    place: 'ขนส่งทางเรือแบบท่าเรือถึงท่าเรือ',
+    detail: 'ระบุท่าเรือต้นทาง ขนาดตู้ และวันที่สินค้าพร้อม เพื่อเปรียบเทียบเรือตรงและเที่ยวที่มีการถ่ายลำ',
+  },
+  {
+    id: 'door', type: '', scope: 'door', destination: 'Thailand · door delivery',
+    place: 'ส่งถึงคลังหรือโรงงาน',
+    detail: 'ระบุรหัสไปรษณีย์ ทางเข้ารถ และอุปกรณ์ลงสินค้า เพื่อแยกค่ารับสินค้า ค่าขนส่ง ค่าผ่านพิธีการ และค่ารถส่งถึงที่',
+  },
+  {
+    id: 'clearance', type: '', scope: '', destination: 'Thailand · import customs review',
+    place: 'ตรวจสอบพิธีการศุลกากรในไทย',
+    detail: 'ระบุผู้นำเข้า รายละเอียดสินค้า พิกัดศุลกากรที่ทราบ และใบอนุญาตที่มี เพื่อให้ทีมตรวจขอบเขตที่ต้องดำเนินการ',
+  },
+] as const;
