@@ -1,5 +1,6 @@
 import ServiceOverview from '../sourcing-services/ServiceOverview';
 import ServicePhotoStrip from '../sourcing-services/ServicePhotoStrip';
+import ServiceProcessList from '../sourcing-services/ServiceProcessList';
 import { servicePhotoPlacement } from '../sourcing-services/servicePhotoSelection';
 import PortablePowerEntry from '../portable-power-catalogue/PortablePowerEntry';
 import ElectricBicyclesEntry from '../electric-bicycles/ElectricBicyclesEntry';
@@ -73,19 +74,20 @@ export default function LocalizedOverviewContent({kind,locale}: {kind:OverviewKi
         <section id="marketplace" aria-labelledby="overview-market"><h2 id="overview-market" className="text-3xl font-bold">{u.market}</h2><p className="my-5 max-w-4xl leading-7">{c.marketIntro}</p><div className="overflow-x-auto"><table className="w-full min-w-[38rem] border-collapse text-start text-sm leading-7"><thead className="bg-slate-900 text-white"><tr>{u.columns.map(text=><th scope="col" className="p-4 text-start" key={text}>{text}</th>)}</tr></thead><tbody>{c.marketRows.map(([title,a,b])=><tr className="border-b ddnz-line bg-white" key={title}><th scope="row" className="p-4 text-start">{title}</th><td className="p-4">{a}</td><td className="p-4">{b}</td></tr>)}</tbody></table></div></section>
       </>}
       {!product && <SourcingLocations />}
-      <section id="control" aria-labelledby="overview-control">
+      <section id="control" className={product ? undefined : 'service-process'} aria-labelledby="overview-control">
         <h2 id="overview-control" className="text-3xl font-bold">{u.control}</h2>
-        <ol className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {c.steps.map(([title, body], i) => <li className={product ? card : `${card} service-process-step`} key={title}>
-            <div className="service-process-copy">
-              <p className="text-sm font-bold text-purple-700">0{i + 1}</p>
-              <h3 className="mt-3 text-xl font-bold">{title}</h3>
-              <p className="mt-3 leading-7">{body}</p>
-            </div>
-            {!product && <ServicePhotoStrip ids={servicePhotoPlacement.process[i]} slot={`process-${i + 1}`} layout="step" />}
-          </li>)}
-        </ol>
-        <a className="mt-6 inline-block font-bold text-purple-800 underline" href={`${prefix}/how-we-work/`}>{u.process}</a>
+        {product ? (
+          <ol className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {c.steps.map(([title, body], i) => <li className={card} key={title}>
+              <div className="service-process-copy">
+                <p className="text-sm font-bold text-purple-700">0{i + 1}</p>
+                <h3 className="mt-3 text-xl font-bold">{title}</h3>
+                <p className="mt-3 leading-7">{body}</p>
+              </div>
+            </li>)}
+          </ol>
+        ) : <ServiceProcessList steps={c.steps.map(([title, summary]) => ({ title, summary }))} />}
+        <a className={product ? 'mt-6 inline-block font-bold text-purple-800 underline' : 'service-process-link'} href={`${prefix}/how-we-work/`}>{u.process}</a>
       </section>
       <section id="services" aria-labelledby="overview-services"><h2 id="overview-services" className="text-3xl font-bold">{u.services}</h2><div className="mt-8 grid gap-6 lg:grid-cols-3">{services.map((id,i)=>{const s=serviceCopy[id][locale];const photos=servicePhotoPlacement.details[i];return <article className="overflow-hidden ddnz-radius-card border ddnz-line bg-white" key={id}>{product && <img src={serviceImages[i]} alt={s.eyebrow} loading="lazy" width="1200" height="800" className="aspect-[3/2] w-full object-cover"/>}<div className="space-y-4 p-6"><h3 className="text-xl font-bold">{s.title}</h3><p className="leading-7">{s.intro}</p>{!product && photos.length > 0 && <ServicePhotoStrip ids={photos} slot={`details-${i + 1}`} layout="inset" />}{!product&&<><h4 className="font-bold">{s.useTitle}</h4><ul className="list-disc space-y-2 ps-5 leading-7">{s.useCases.map(text=><li key={text}>{text}</li>)}</ul><h4 className="font-bold">{s.outputTitle}</h4><ul className="list-disc space-y-2 ps-5 leading-7">{s.outputs.map(text=><li key={text}>{text}</li>)}</ul><h4 className="font-bold">{s.boundaryTitle}</h4><p className="text-sm leading-7">{s.boundary}</p></>}<a className={`inline-block font-bold text-purple-800 underline ${!product && id==='supplier-search' ? 'max-sm:inline-flex max-sm:min-h-11 max-sm:items-center' : ''}`} href={`${prefix}/sourcing-services/${id}/`}>{u.details}</a></div></article>;})}</div></section>
       <section aria-labelledby="overview-faq"><h2 id="overview-faq" className="text-3xl font-bold">{u.faq}</h2><div className="mt-8 grid gap-5 md:grid-cols-2">{c.faqs.map(([question,answer])=><article className={card} key={question}><h3 className="text-xl font-bold">{question}</h3><p className="mt-4 leading-7">{answer}</p></article>)}</div></section>

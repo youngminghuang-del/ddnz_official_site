@@ -14,13 +14,12 @@ export function servicePhotoDescription(id: ServicePhotoId, language: Language) 
 export default function ServicePhotoStrip({ ids, slot, layout = 'standard' }: {
   ids: readonly ServicePhotoId[];
   slot: string;
-  layout?: 'standard' | 'compact' | 'reference' | 'step' | 'inset';
+  layout?: 'standard' | 'compact' | 'reference' | 'inset';
 }) {
   const { language } = useLanguage();
   const labels = photoLabels[language];
   const sizes = {
     compact: '(max-width: 640px) 44vw, (max-width: 1000px) 23vw, 320px',
-    step: '(max-width: 760px) 112px, (max-width: 1024px) 24vw, 350px',
     inset: '(max-width: 760px) 192px, 280px',
     reference: '(max-width: 640px) 84vw, 420px',
     standard: ids.length > 1

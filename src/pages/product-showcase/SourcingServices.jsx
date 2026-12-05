@@ -2,6 +2,7 @@ import SourcingLocations from '../../features/sourcing-locations/SourcingLocatio
 import SourcingTrust from '../../features/company-identity/SourcingTrust';
 import ServiceOverview from '../../features/sourcing-services/ServiceOverview';
 import ServicePhotoStrip from '../../features/sourcing-services/ServicePhotoStrip';
+import ServiceProcessList from '../../features/sourcing-services/ServiceProcessList';
 import { servicePhotoPlacement } from '../../features/sourcing-services/servicePhotoSelection';
 import BuyerDecisionContent from '../../features/search-intent/BuyerDecisionContent';
 import RetailCasePreview from "./RetailCasePreview";
@@ -10,7 +11,6 @@ import {
   ArrowRight,
   Check,
   CheckCircle2,
-  ChevronRight,
   ClipboardCheck,
   FileCheck2,
   Globe2,
@@ -71,14 +71,14 @@ const COMPARISON_ROWS = [
 ];
 
 const CONTROL_STEPS = [
-  ["01", "Buyer brief", "Products, SKU mix, quantities, destination and buying stage.", "Requirement matrix"],
-  ["02", "Supplier verification", "Identity, capability, commercial fit and production role.", "Supplier review note"],
-  ["03", "Comparable offers", "Specifications, inclusions, MOQ and assumptions aligned.", "Comparable offer table"],
-  ["04", "Sample approval", "Reference, model, finish and acceptance points recorded.", "Approval record"],
-  ["05", "Production follow-up", "Milestones, changes, open items and corrective actions tracked.", "Milestone & exception log"],
-  ["06", "QC & pack-out", "Order-specific checks, quantities, labels and packing evidence.", "QC & pack-out file"],
-  ["07", "Export handoff", "Release status, documents and freight requirements coordinated.", "Release & freight handoff"],
-];
+  ["Buyer brief", "Products, SKU mix, quantities, destination and buying stage.", "Requirement matrix"],
+  ["Supplier verification", "Identity, capability, commercial fit and production role.", "Supplier review note"],
+  ["Comparable offers", "Specifications, inclusions, MOQ and assumptions aligned.", "Comparable offer table"],
+  ["Sample approval", "Reference, model, finish and acceptance points recorded.", "Approval record"],
+  ["Production follow-up", "Milestones, changes, open items and corrective actions tracked.", "Milestone & exception log"],
+  ["QC & pack-out", "Order-specific checks, quantities, labels and packing evidence.", "QC & pack-out file"],
+  ["Export handoff", "Release status, documents and freight requirements coordinated.", "Release & freight handoff"],
+].map(([title, summary, record]) => ({ title, summary, record }));
 
 const EVIDENCE = [
   {
@@ -255,24 +255,13 @@ export function SourcingServices() {
 
         <SourcingLocations />
 
-        <section className="ss-control" id="control" aria-labelledby="control-title">
+        <section className="ss-control service-process" id="control" aria-labelledby="control-title">
           <div className="ss-section">
             <div className="ss-control-heading">
               <div><p className="ss-kicker">THE DDNZ CONTROL PATH</p><h2 id="control-title">Seven gates between a product idea and a release decision.</h2></div>
               <p>The buyer keeps the commercial decision. DDNZ structures the China-side information, evidence and follow-up needed to make that decision.</p>
             </div>
-            <div className="ss-control-grid">
-              {CONTROL_STEPS.map(([number, title, copy, output], index) => (
-                <article className="service-process-step" key={number}>
-                  <div className="service-process-copy">
-                    <div className="ss-control-top"><span>{number}</span>{index < CONTROL_STEPS.length - 1 && <ChevronRight size={18} />}</div>
-                    <h3>{title}</h3><p>{copy}</p>
-                  </div>
-                  <ServicePhotoStrip ids={servicePhotoPlacement.process[index]} slot={`process-${index + 1}`} layout="step" />
-                  <div className="ss-step-output"><small>RETURNED RECORD</small><strong>{output}</strong></div>
-                </article>
-              ))}
-            </div>
+            <ServiceProcessList steps={CONTROL_STEPS} recordLabel="RETURNED RECORD" />
             <div className="ss-control-output"><FileCheck2 size={22} /><p><strong>Control output</strong><span>A sourcing file that records assumptions, approvals, exceptions and release status—rather than relying on chat history alone.</span></p></div>
           </div>
         </section>

@@ -309,18 +309,101 @@
   max-inline-size: 280px;
 }
 
-.service-photo-strip--inset .service-photo-frame,
-.service-photo-strip--step .service-photo-frame {
+.service-photo-strip--inset .service-photo-frame {
   aspect-ratio: 16 / 9;
 }
 
-.service-photo-strip--step {
-  max-inline-size: 350px;
+[data-service-photo="09"] { --service-photo-focus: 20%; }
+
+.service-process {
+  scroll-margin-block-start: calc(var(--ddnz-header-height, 84px) + 16px);
 }
 
-[data-service-photo="09"] { --service-photo-focus: 20%; }
-.service-photo-strip--step [data-service-photo="11"] { --service-photo-focus: 40%; }
-.service-photo-strip--step [data-service-photo="14"] { --service-photo-focus: 38%; }
+.service-process-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 22px;
+  margin-block: 18px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service-process-step {
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  min-inline-size: 0;
+  padding-block: 9px;
+  border-block-start: 1px solid var(--ddnz-brand-line);
+}
+
+.service-process-number {
+  margin-block-start: 2px;
+  color: var(--ddnz-brand-purple);
+  font-size: .8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.service-process-copy h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.service-process-copy p {
+  margin: 2px 0 0;
+  color: var(--ddnz-brand-muted);
+  font-size: .9375rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.service-process-record {
+  margin-block: 6px 0;
+  color: var(--ddnz-brand-muted);
+  font-size: .8125rem;
+  line-height: 1.4;
+}
+
+.service-process-record dt {
+  font-size: .6875rem;
+  letter-spacing: .03em;
+}
+
+.service-process-record dd {
+  margin: 0;
+  color: var(--ddnz-brand-ink);
+  font-weight: 650;
+}
+
+.service-process-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  margin-block-start: 8px;
+  color: var(--ddnz-brand-purple);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.service-process-link:focus-visible {
+  outline: 2px solid var(--ddnz-brand-purple);
+  outline-offset: 3px;
+}
+
+@media (min-width: 640px) {
+  .service-process-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-process-step { padding-block: 12px; }
+}
+
+@media (min-width: 1024px) {
+  .service-process-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 
 .service-card-photos {
   display: grid;
@@ -378,23 +461,4 @@
 
   .service-photo-strip { gap: 7px; }
   .service-photo-strip--inset { max-inline-size: 192px; }
-
-  .service-process-step {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(76px, 25vw, 112px);
-    align-items: start;
-    gap: 10px 16px;
-  }
-
-  .service-process-step .service-photo-strip--step {
-    margin-block-start: 2px;
-  }
-
-  .service-process-step .service-photo-frame {
-    aspect-ratio: 4 / 3;
-  }
-
-  .service-process-step > .ss-step-output {
-    grid-column: 1 / -1;
-  }
 }
