@@ -1,6 +1,8 @@
 import type { SeaDeliveryOption, SeaEvidencePhoto } from './SeaDeliverySections';
 
-export const coastalMarketSlugs = ['sri-lanka', 'greece'] as const;
+import { portugalCopy } from './portugalCopy';
+
+export const coastalMarketSlugs = ['sri-lanka', 'greece', 'portugal'] as const;
 export type CoastalMarket = typeof coastalMarketSlugs[number];
 
 export function isCoastalMarket(slug: string): slug is CoastalMarket {
@@ -50,6 +52,7 @@ const piraeusPortPhoto = {
 };
 
 export const coastalMarketCopy = {
+  portugal: portugalCopy,
   'sri-lanka': {
     en: {
       name: 'Sri Lanka',
@@ -219,3 +222,8 @@ export const coastalMarketCopy = {
     },
   },
 } as const satisfies Record<CoastalMarket, Record<'en'|'zh', MarketCopy>>;
+
+export function getCoastalMarketCopy(country: CoastalMarket, locale: string): MarketCopy {
+  if (country === 'portugal' && locale === 'pt') return coastalMarketCopy.portugal.pt;
+  return coastalMarketCopy[country][locale === 'zh' ? 'zh' : 'en'];
+}

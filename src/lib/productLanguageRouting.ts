@@ -54,6 +54,7 @@ export function isNavigationLanguage(value: unknown): value is Language {
 export function supportedNavigationLanguages(path: string): Language[] {
   const route = splitNavigationPath(path).pathname;
   if (route === hotCookingPath) return ['zh'];
+  if (route === '/shipping-from-china-to-portugal') return ['en', 'zh', 'pt'];
   if (route === '/shipping-from-china-to-sri-lanka' || route === '/shipping-from-china-to-greece') return ['en', 'zh'];
   if(route==='/shipping-from-china-to-ecuador') return allNavigationLanguages;
   if(route==='/services/ddp-shipping-from-china') return allNavigationLanguages;

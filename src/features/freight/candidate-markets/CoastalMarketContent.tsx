@@ -1,12 +1,17 @@
 import { Fragment } from 'react';
 import { ArrowDown } from 'lucide-react';
 import { CountryGatewayMap } from '../../../components/FreightRouteMap';
-import { coastalMarketCopy, type CoastalMarket } from './coastalMarketCopy';
+import { getCoastalMarketCopy, type CoastalMarket } from './coastalMarketCopy';
 import { candidatePrefix, candidateTrail } from './model';
 import { SeaDeliveryOptions, SeaEvidenceGallery } from './SeaDeliverySections';
 
 const sections = ['quotation', 'cost-transit', 'preparation', 'route-photos'] as const;
 const labels = {
+  pt: {
+    breadcrumb: 'Percurso de navegação', nav: 'Nesta página', sections: ['Cotação', 'Custos e itinerário', 'Confirmar antes do embarque', 'Fotografias'],
+    faq: 'Perguntas frequentes', final: 'Envie os dados para obter uma cotação',
+    provider: 'A Heaven Born avalia o transporte internacional. A DDNZ coordena a compra e a entrega da mercadoria na China.',
+  },
   en: {
     breadcrumb: 'Breadcrumb', nav: 'On this page', sections: ['Quote', 'Rates and routing', 'Booking checks', 'Photos'],
     faq: 'Frequently asked questions', final: 'Send the details for a quote',
@@ -20,13 +25,13 @@ const labels = {
 } as const;
 
 export default function CoastalMarketContent({ country, locale }: { country: CoastalMarket; locale: keyof typeof labels }) {
-  const copy = coastalMarketCopy[country][locale];
+  const copy = getCoastalMarketCopy(country, locale);
   const label = labels[locale];
   const prefix = candidatePrefix(locale);
   const trail = candidateTrail(country, locale);
 
   return (
-    <main id="main-content" className="country-editorial gulf-page candidate-freight" lang={locale === 'zh' ? 'zh-CN' : 'en'} data-country-cargo-planning={country}>
+    <main id="main-content" className="country-editorial gulf-page candidate-freight" lang={locale === 'zh' ? 'zh-CN' : locale} data-country-cargo-planning={country}>
       <div className="gulf-wrap">
         <nav className="gulf-breadcrumb" aria-label={label.breadcrumb} data-freight-breadcrumb>
           {trail.map((item, index) => (

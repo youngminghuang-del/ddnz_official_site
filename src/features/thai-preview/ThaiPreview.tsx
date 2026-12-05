@@ -1,0 +1,157 @@
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { ArrowRight, ArrowUpRight, Check, PackageCheck, Ship } from 'lucide-react';
+import HomeFactoryGallery from '../product-positioning/HomeFactoryGallery';
+import { thaiFactoryCopy, thaiFreightImage, thaiFreightOptions, thaiRoutes } from './copy';
+import './thai-preview.css';
+
+const path = (name: string) => name.replace(/\/?$/, '/');
+const quoteLink = (scenario = '') => scenario ? thaiRoutes.quote + '?scenario=' + encodeURIComponent(scenario) : thaiRoutes.quote;
+
+function Action({ href, children }: { href: string; children: ReactNode }) {
+  return <a className="thai-button" href={href}>{children}<ArrowRight size={17} aria-hidden="true" /></a>;
+}
+
+function ThaiHome() {
+  return <>
+    <header className="thai-hero">
+      <div className="thai-wrap thai-hero-grid">
+        <div className="thai-hero-text">
+          <p className="thai-brand-line">กว่างโจว ประเทศจีน</p>
+          <h1>สั่งผลิตและซื้อส่งจากจีน</h1>
+          <p>สำหรับผู้นำเข้าและผู้จัดจำหน่ายในไทย เราประสานงานเรื่องตัวอย่าง สเปกสินค้า การผลิต การตรวจคุณภาพ และการส่งออก</p>
+          <div className="thai-actions"><Action href={quoteLink('products')}>ขอราคาสินค้า</Action><a href={thaiRoutes.freight}>ดูเส้นทางขนส่งมาไทย <ArrowUpRight size={16} /></a></div>
+        </div>
+        <figure className="thai-hero-image">
+          <img src="/media/home-factory-gallery/02-detail.webp" alt="ทีมงานเดินตรวจอุปกรณ์ในโรงงานผลิตอุปกรณ์ครัวเชิงพาณิชย์" decoding="async" fetchPriority="high" />
+          <figcaption>ทีมงานตรวจดูตู้และอุปกรณ์ในพื้นที่ผลิต</figcaption>
+        </figure>
+      </div>
+    </header>
+    <section className="thai-section thai-wrap thai-categories" aria-labelledby="thai-buy">
+      <h2 id="thai-buy">ซื้อส่งหรือส่งของจากจีน</h2>
+      <div className="thai-card-grid">
+        <article><PackageCheck aria-hidden="true" /><h3>อุปกรณ์ครัวเชิงพาณิชย์</h3><p>สอบถามรุ่น จำนวนสั่งขั้นต่ำ และสเปกสำหรับร้านอาหาร โรงแรม หรือการจัดจำหน่าย</p><a href={quoteLink('products')}>ขอราคาจากจีน <ArrowUpRight size={15} /></a></article>
+        <article><Ship aria-hidden="true" /><h3>ขนส่งจากจีนมาไทย</h3><p>มีผู้ขายแล้วก็สอบถามได้ เลือกรับที่ท่าเรือหรือขอประเมินการส่งถึงคลังและโรงงาน</p><a href={thaiRoutes.freight}>ดูทางเลือกขนส่ง <ArrowUpRight size={15} /></a></article>
+      </div>
+    </section>
+    <HomeFactoryGallery language="th" localizedCopy={thaiFactoryCopy} />
+    <section id="preview-process" className="thai-section thai-wrap" aria-labelledby="thai-process">
+      <h2 id="thai-process">จากขอราคาถึงส่งสินค้า</h2>
+      <ol className="thai-steps">
+        <li><strong>ยืนยันสเปกและตัวอย่าง</strong><p>ระบุรุ่น จำนวน และข้อกำหนดด้านบรรจุภัณฑ์</p></li>
+        <li><strong>ติดตามการผลิตและตรวจสินค้า</strong><p>ตรวจสินค้าและข้อมูลบรรจุก่อนส่งออก</p></li>
+        <li><strong>ประสานการส่งออก</strong><p>ตกลงจุดส่งมอบและตรวจเอกสารสำหรับผู้รับปลายทาง</p></li>
+      </ol>
+      <Action href={quoteLink('products')}>แจ้งความต้องการของคุณ</Action>
+    </section>
+  </>;
+}
+
+function ThaiFreight() {
+  return <>
+    <header className="thai-hero thai-freight-hero">
+      <div className="thai-wrap thai-hero-grid">
+        <div className="thai-hero-text">
+          <p className="thai-brand-line">จีน → ไทย</p>
+          <h1>ขนส่งทางทะเลจากจีนมาไทย</h1>
+          <p>เปรียบเทียบการขนส่งแบบเต็มตู้และไม่เต็มตู้ ระบุว่าจะรับสินค้าที่ท่าเรือแหลมฉบัง คลังในกรุงเทพฯ หรือโรงงานในชลบุรีและระยอง</p>
+          <Action href="#thai-freight-options">เลือกจุดรับสินค้า</Action>
+        </div>
+        <figure className="thai-hero-image"><img src={thaiFreightImage} alt="ลังและพาเลตเตรียมส่งจากจีน" decoding="async" fetchPriority="high" /><figcaption>ตัวอย่างการเตรียมลังและพาเลตที่ต้นทางในจีน</figcaption></figure>
+      </div>
+    </header>
+    <section id="thai-freight-options" className="thai-section thai-wrap">
+      <h2>ขอราคาตามจุดส่งมอบ</h2>
+      <div className="thai-card-grid thai-freight-options">
+        {thaiFreightOptions.map(option => <article key={option.id}>
+          <h3>{option.place}</h3><p>{option.detail}</p><a href={quoteLink(option.id)}>ขอราคาสำหรับจุดนี้ <ArrowUpRight size={15} /></a>
+        </article>)}
+      </div>
+      <p className="thai-route-note">DDNZ ประสานงานรับสินค้าและส่งออกในจีน ส่วน Heaven Born ประเมินเส้นทาง ขอบเขตบริการ และค่าใช้จ่ายตามรายละเอียดของแต่ละเที่ยว</p>
+    </section>
+    <section className="thai-section thai-wrap thai-freight-check">
+      <h2>ข้อมูลที่ควรเตรียม</h2>
+      <ul><li>เมืองรับสินค้าในจีน วันที่สินค้าพร้อม และจำนวนผู้ขาย</li><li>จำนวนชิ้น ขนาด น้ำหนัก และประเภทสินค้า</li><li>จุดส่งมอบในไทย รหัสไปรษณีย์ และข้อจำกัดในการลงสินค้า หากต้องการส่งถึงที่</li></ul>
+      <Action href={quoteLink()}>แจ้งข้อมูลเพื่อขอราคา</Action>
+    </section>
+  </>;
+}
+
+function ThaiQuote() {
+  const scenario = new URLSearchParams(window.location.search).get('scenario');
+  const option = thaiFreightOptions.find(item => item.id === scenario);
+  const [kind, setKind] = useState(scenario === 'products' ? 'products' : 'freight');
+  const [error, setError] = useState('');
+  const [received, setReceived] = useState(false);
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    if (![fields.get('email'), fields.get('phone')].some(value => typeof value === 'string' && value.trim())) {
+      setError('กรุณากรอกอีเมลหรือหมายเลขโทรศัพท์อย่างน้อยหนึ่งช่อง');
+      event.currentTarget.querySelector<HTMLInputElement>('[name="email"]')?.focus();
+      return;
+    }
+    setError('');
+    setReceived(true);
+  }
+
+  return <div className="thai-section thai-wrap thai-quote">
+    <header>
+      <h1>ขอใบเสนอราคา</h1>
+      <p>แจ้งข้อมูลสินค้าและปลายทาง เพื่อให้ทีมประเมินรุ่นสินค้า การขนส่ง หรือจุดส่งมอบ</p>
+    </header>
+    {received ? <section className="thai-confirmation" role="status" aria-live="polite">
+      <Check aria-hidden="true" /><h2>กรอกข้อมูลครบแล้ว</h2><p>นี่เป็นการทดสอบแบบฟอร์ม ข้อมูลยังไม่ได้ส่งให้ทีมงาน</p><button className="thai-button" onClick={() => setReceived(false)}>ทดลองกรอกอีกครั้ง</button>
+    </section> : <form className="thai-form" onSubmit={submit}>
+      <fieldset><legend>ต้องการขอราคาเรื่องใด</legend><div className="thai-choice">
+        <label><input type="radio" name="leadGoal" value="Freight Export" checked={kind === 'freight'} onChange={() => setKind('freight')} /> ขนส่งจากจีน</label>
+        <label><input type="radio" name="leadGoal" value="Product Sourcing" checked={kind === 'products'} onChange={() => setKind('products')} /> ซื้อส่งหรือสั่งผลิต</label>
+      </div></fieldset>
+      {kind === 'freight' && option && <>
+        <p className="thai-prefill" data-scenario={option.id}>จุดส่งมอบที่เลือก <strong>{option.place}</strong></p>
+        <input type="hidden" name="Destination_Context" value={option.destination} />
+        <input type="hidden" name="Shipment_Type" value={option.type} />
+        <input type="hidden" name="Delivery_Scope" value={option.scope} />
+      </>}
+      <div className="thai-fields">
+        {kind === 'freight' && <label>เมืองรับสินค้าในจีน<input name="Origin" placeholder="เช่น กว่างโจว" /></label>}
+        <label>เมืองและรหัสไปรษณีย์ปลายทาง<input key={kind} name="Destination" defaultValue={kind === 'freight' ? (option?.place || 'ประเทศไทย') : 'ประเทศไทย'} required /></label>
+      </div>
+      <label>{kind === 'freight' ? 'รายละเอียดสินค้า จำนวน ขนาดและน้ำหนัก' : 'ชื่อสินค้า รุ่นและจำนวนที่ต้องการ'}<textarea name="message" rows={4} required /></label>
+      <label>ชื่อผู้ติดต่อ<input name="name" autoComplete="name" required /></label>
+      <div className="thai-fields">
+        <label>อีเมล<input name="email" type="email" autoComplete="email" aria-invalid={!!error} aria-describedby={error ? 'thai-contact-error' : undefined} /></label>
+        <label>โทรศัพท์ / WhatsApp<input name="phone" type="tel" autoComplete="tel" /></label>
+      </div>
+      {error && <p className="thai-error" id="thai-contact-error" role="alert">{error}</p>}
+      <p className="thai-form-note">กรอกอีเมลหรือโทรศัพท์อย่างน้อยหนึ่งช่อง</p>
+      <button className="thai-button" type="submit">ทดลองส่งแบบฟอร์ม <ArrowRight size={17} aria-hidden="true" /></button>
+    </form>}
+  </div>;
+}
+
+export default function ThaiPreview() {
+  const page = path(window.location.pathname);
+  const isFreight = page === thaiRoutes.freight;
+  const isQuote = page === thaiRoutes.quote;
+
+  useEffect(() => {
+    document.documentElement.lang = 'th';
+    document.title = (isQuote ? 'ขอใบเสนอราคา' : isFreight ? 'ขนส่งทางทะเลจากจีนมาไทย' : 'สั่งผลิตและซื้อส่งจากจีน') + ' | DDNZ Global';
+  }, [isFreight, isQuote]);
+
+  return <div className="thai-preview" lang="th">
+    <a className="thai-skip" href="#thai-main">ข้ามไปยังเนื้อหาหลัก</a>
+    <header className="thai-header"><div className="thai-wrap">
+      <a href={thaiRoutes.home} className="thai-logo" aria-label="DDNZ Global · หน้าแรก"><img src="/images/brand/ddnz-global-mark-v1.png" alt="" width="34" height="30" /><strong>DDNZ Global</strong></a>
+      <nav aria-label="เมนูหลัก">
+        <a href={thaiRoutes.freight} aria-current={isFreight ? 'page' : undefined}>ขนส่งมาไทย</a>
+        <a href={thaiRoutes.quote} aria-current={isQuote ? 'page' : undefined}>ขอราคา</a>
+        <a href="/zh-cn/" hrefLang="zh-CN" lang="zh-CN" aria-label="中文首页">中文</a>
+      </nav>
+    </div></header>
+    <main id="thai-main">{isFreight ? <ThaiFreight /> : isQuote ? <ThaiQuote /> : <ThaiHome />}</main>
+    <footer className="thai-footer"><div className="thai-wrap"><strong>DDNZ Global</strong><span>กว่างโจว ประเทศจีน</span><a href={thaiRoutes.home}>กลับหน้าแรก</a></div></footer>
+  </div>;
+}

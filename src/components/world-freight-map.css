@@ -126,3 +126,9 @@
   .world-freight-map-link .world-freight-current-label { display: inline; font-size: 26px; }
   .world-freight-pin .world-freight-pin-hit { r: 44px; }
 }
+
+@media (max-width: 640px) {
+  #home-freight-map svg[data-map-region="europe"] .world-freight-city {
+    display: none;
+  }
+}

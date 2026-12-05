@@ -41,7 +41,7 @@ export default function CandidateContent({country,locale,initialRates=[]}:{count
  if (localized) return <LocalizedCountryFreightContent country={country} locale={locale} market={localized}/>;
  if (country === 'egypt') return <EgyptFreightContent locale={locale === 'ar' ? 'ar' : 'en'}/>;
  if (country === 'guatemala') return <GuatemalaFreightContent/>;
- if (isCoastalMarket(country)) return <CoastalMarketContent country={country} locale={locale === 'zh' ? 'zh' : 'en'}/>;
+ if (isCoastalMarket(country)) return <CoastalMarketContent country={country} locale={locale === 'zh' || locale === 'pt' ? locale : 'en'}/>;
  if (country === 'syria') return <SyriaFreightContent locale={locale === 'zh' ? 'zh' : 'en'}/>;
  if (country === 'uganda') return <UgandaFreightContent locale={locale === 'zh' ? 'zh' : 'en'}/>;
  if (country === 'new-zealand') return <NewZealandFreightContent locale={locale === 'zh' ? 'zh' : 'en'}/>;

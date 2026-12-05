@@ -175,6 +175,10 @@ export const countryGateways: Record<string, GatewayMap> = {
  ]},
  netherlands: {id:'528', ports:[['Rotterdam','鹿特丹',4.14,51.95]]},
  'united-kingdom': {id:'826', ports:[['Southampton','南安普敦',-1.44,50.91]]},
+ portugal: {id:'620', bounds:[-10,36.7,-6,42.5], ports:[
+  ['Sines','锡尼什',-8.875,37.95],
+  ['Leixões','雷克索斯',-8.712,41.183],
+ ]},
  france: {id:'250', bounds:[-5.4,41.2,9.8,51.5], ports:[['Le Havre','勒阿弗尔',0.16,49.48]]},
  spain: {id:'724', bounds:[-10,35.4,4.5,44.2], ports:[
   ['Valencia','瓦伦西亚',-0.32,39.44],

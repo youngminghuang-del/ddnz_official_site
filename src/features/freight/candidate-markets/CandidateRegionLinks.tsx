@@ -3,7 +3,7 @@ import {europeCandidateSlugs,pacificCountrySlugs,eastAsiaCountrySlugs,southeastA
 const northernPortMarkets = ['belgium', 'poland', 'sweden'] as const;
 
 export function CandidateRegionLinks({locale}:{locale:CandidateLocale}) {
- return <div className="mt-8 border-t border-[#dedde1] py-6"><p>{sharedCopy[locale].moreDestinations}</p><div className="flex flex-wrap gap-6 mt-4">{([...europeCandidateSlugs, 'italy', ...northernPortMarkets, 'greece'] as const).filter(slug => slug !== 'greece' || candidateLocalesFor(slug).includes(locale)).map(slug=><a className="underline underline-offset-4" key={slug} href={candidatePath(slug,locale)}>{candidateInfo(slug,locale).name} ↗</a>)}</div></div>;
+ return <div className="mt-8 border-t border-[#dedde1] py-6"><p>{sharedCopy[locale].moreDestinations}</p><div className="flex flex-wrap gap-6 mt-4">{([...europeCandidateSlugs, 'italy', 'portugal', ...northernPortMarkets, 'greece'] as const).filter(slug => candidateLocalesFor(slug).includes(locale)).map(slug=><a className="underline underline-offset-4" key={slug} href={candidatePath(slug,locale)}>{candidateInfo(slug,locale).name} ↗</a>)}</div></div>;
 }
 
 const usHeading = {

@@ -439,7 +439,13 @@ export function preparePrerenderedRoute(pathname: string) {
   }
 }
 
+const ThaiPreview = import.meta.env.DEV ? lazy(() => import('./features/thai-preview/ThaiPreview')) : null;
+const thaiPreviewPaths = new Set(['/th', '/th/shipping-from-china-to-thailand', '/th/get-a-quote']);
+
 export default function App() {
+  if (ThaiPreview && typeof window !== 'undefined' && thaiPreviewPaths.has(window.location.pathname.replace(/\/$/, ''))) {
+    return <Suspense fallback={<p lang="th">กำลังโหลด…</p>}><ThaiPreview /></Suspense>;
+  }
   return (
     <HelmetProvider>
       <LanguageProvider>

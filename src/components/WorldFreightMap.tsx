@@ -75,6 +75,11 @@ const middleEastBadgeOffsets: Record<string, [number, number]> = {
  'jebel-ali': [21, 29], jeddah: [-30, 43],
 };
 
+const europeBadgeOffsets: Record<string, [number, number]> = {
+  southampton: [-89, -44], rotterdam: [-51, -16], hamburg: [14, -49], gdansk: [67, -24],
+  'le-havre': [-77, 19], genoa: [25, 45], sines: [-54, 44], ambarli: [56, 8],
+};
+
 const badgeOffsets: Record<string, [number, number]> = {
   'jebel-ali': [-19, 27], khorgos: [-14, -25], rotterdam: [-40, 10], hamburg: [16, -33],
   'los-angeles': [-18, 27], vancouver: [-27, -26], callao: [-29, 15], santos: [27, 18],
@@ -109,7 +114,7 @@ export default function WorldFreightMap({ language, expanded = false }: { langua
    {(['all',...regionOptions] as const).map(region=><button type="button" key={region} aria-pressed={selected===region} onClick={()=>setSelected(region)}>{region==='all'?copy.allRegions:regionLabel(region)}</button>)}
   </div>
   <figure className="world-freight-figure">
-   <svg viewBox={`0 0 1120 ${height}`} role={expanded ? 'group' : 'img'} aria-labelledby="world-freight-title world-freight-desc" direction="ltr">
+   <svg data-map-region={selected} viewBox={`0 0 1120 ${height}`} role={expanded ? 'group' : 'img'} aria-labelledby="world-freight-title world-freight-desc" direction="ltr">
     <title id="world-freight-title">{copy.title} — {selected==='all'?copy.allRegions:regionLabel(selected)}</title><desc id="world-freight-desc">{copy.scopeNote}</desc>
     <defs><clipPath id={clipId}><rect width="1120" height={height} rx="12"/></clipPath></defs>
     <g clipPath={`url(#${clipId})`}>
@@ -133,7 +138,7 @@ export default function WorldFreightMap({ language, expanded = false }: { langua
       const [x, y] = project([...node.coordinates])!;
       const active = selected === 'all' || node.region === selected;
       const overviewBadge = selected === 'all' ? node.overviewBadge : undefined;
-      const regionalBadge = selected === 'middle-east' ? middleEastBadgeOffsets[node.id] : undefined;
+      const regionalBadge = selected === 'europe' ? europeBadgeOffsets[node.id] : selected === 'middle-east' ? middleEastBadgeOffsets[node.id] : undefined;
       const [dx, dy] = expanded ? regionalBadge ?? overviewBadge ?? node.badge ?? badgeOffsets[node.id] : [
         node.id === 'sydney' ? 30 : node.id === 'melbourne' ? -30 : 0,
         node.id === 'sydney' ? -35 : node.id === 'melbourne' ? 35 : index % 2 === 0 ? 35 : -35,

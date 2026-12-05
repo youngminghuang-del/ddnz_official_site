@@ -1,0 +1,89 @@
+.thai-preview {
+  --thai-ink: #152842;
+  --thai-muted: #526274;
+  --thai-border: #dbe3e9;
+  --thai-accent: #a83822;
+  color: var(--thai-ink);
+  background: #fff;
+  font-family: "Noto Sans Thai", "Thonburi", "Leelawadee UI", system-ui, sans-serif;
+  line-height: 1.65;
+}
+.thai-preview :is(h1,h2,h3,p,figure) { margin: 0; }
+.thai-preview :is(h1,h2,h3) { font-weight: 750; }
+.thai-preview h1 { font-size: clamp(2.15rem, 5vw, 4.4rem); line-height: 1.22; }
+.thai-preview h2 { font-size: clamp(1.6rem, 3.2vw, 2.5rem); line-height: 1.36; }
+.thai-preview h3 { font-size: 1.17rem; line-height: 1.5; }
+.thai-preview :is(a,button,input,textarea):focus-visible { outline: 3px solid #976030; outline-offset: 3px; }
+.thai-preview a:not(.thai-button):not(.thai-logo) { text-decoration: none; }
+.thai-preview :is(a:not(.thai-button),button) { color: inherit; }
+.thai-preview a svg { display: inline-block; flex-shrink: 0; vertical-align: middle; }
+.thai-preview section[id] { scroll-margin-top: 70px; }
+.thai-wrap { width: min(1260px,100%); padding-inline: clamp(16px,4vw,46px); margin-inline: auto; }
+.thai-header { border-bottom: 1px solid var(--thai-border); background: #fff; }
+.thai-header .thai-wrap, .thai-footer .thai-wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 16px; }
+.thai-header .thai-wrap { min-height: 74px; }
+.thai-header nav { display: flex; align-items: center; gap: clamp(3px,2.2vw,25px); }
+.thai-header nav a { min-height: 44px; display: inline-flex; align-items: center; padding-inline: 6px; font-size: .92rem; white-space: nowrap; }
+.thai-header nav a[aria-current] { color: var(--thai-accent); font-weight: 750; }
+.thai-logo { display: inline-flex; min-height: 44px; align-items: center; gap: 4px; font-size: .93rem; white-space: nowrap; }
+.thai-logo img { width: 32px; height: auto; object-fit: contain; display: block; }
+.thai-skip { position: fixed; inset: 8px auto auto 8px; z-index: 10; transform: translateY(-160%); padding: 8px 13px; background: #fff; }
+.thai-skip:focus { transform: translateY(0); }
+.thai-hero { background: #f4f6f8; border-bottom: 1px solid var(--thai-border); }
+.thai-hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: clamp(22px,5vw,76px); padding-block: clamp(28px,6vw,90px); }
+.thai-hero-text { display: grid; justify-items: start; gap: 15px; }
+.thai-brand-line { color: #48566d; font-size: .84rem; font-weight: 740; }
+.thai-hero-text > p:not(.thai-brand-line) { color: var(--thai-muted); font-size: 1.05rem; max-width: 52ch; }
+.thai-actions { display: flex; align-items: center; gap: 6px 18px; flex-wrap: wrap; }
+.thai-actions > a:not(.thai-button) { min-height: 44px; display: inline-flex; align-items: center; gap: 5px; font-weight: 700; }
+.thai-button { color: white !important; background: var(--thai-accent); display: inline-flex; gap: 8px; justify-content: center; align-items: center; min-height: 46px; padding: 8px 16px; border: 0; border-radius: 5px; font-weight: 740; text-decoration: none; cursor: pointer; }
+.thai-button:hover { background: #862b17; }
+.thai-hero-image img { width: 100%; aspect-ratio: 1.43; object-fit: cover; border-radius: 7px; display: block; background: #dce4ea; }
+.thai-hero-image figcaption { margin-top: 8px; color: var(--thai-muted); font-size: .86rem; }
+.thai-section { padding-block: clamp(35px,5vw,72px); }
+.thai-categories { padding-block-end: clamp(28px,4vw,56px); }
+.thai-card-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(12px,2vw,24px); margin-top: 18px; }
+.thai-card-grid article { border: 1px solid var(--thai-border); padding: clamp(14px,2.1vw,26px); border-radius: 7px; min-width: 0; }
+.thai-card-grid article > svg { margin-bottom: 6px; color: var(--thai-accent); }
+.thai-card-grid article p, .thai-route-note, .thai-form-note, .thai-quote > header p { color: var(--thai-muted); }
+.thai-card-grid article p { margin-top: 7px; }
+.thai-card-grid article a { display: inline-flex; align-items: center; gap: 6px; font-weight: 730; min-height: 44px; color: var(--thai-accent) !important; }
+.thai-freight-options { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.thai-route-note { margin-top: 16px !important; }
+.thai-freight-check { border-top: 1px solid var(--thai-border); }
+.thai-freight-check ul { list-style: disc; margin: 10px 0 20px; padding-inline-start: 23px; }
+.thai-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; list-style: none; margin: 18px 0 23px; padding: 0; }
+.thai-steps li { border-top: 1px solid var(--thai-border); padding-top: 12px; }
+.thai-steps p { color: var(--thai-muted); }
+.thai-quote { max-width: 800px; }
+.thai-quote > header { margin-bottom: 22px; }
+.thai-quote > header p { margin-top: 7px; }
+.thai-form { display: grid; gap: 16px; }
+.thai-form fieldset { border: 0; padding: 0; min-width: 0; }
+.thai-form label, .thai-form legend { font-weight: 700; }
+.thai-form label:not(.thai-choice label) { display: grid; gap: 4px; }
+.thai-form :is(input:not([type=radio]),textarea) { width: 100%; min-height: 46px; font: inherit; font-weight: 500; border: 1px solid #a9b7c5; border-radius: 5px; padding: 7px 10px; color: inherit; }
+.thai-choice, .thai-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.thai-choice label { display: flex; align-items: center; gap: 6px; padding: 6px 9px; border: 1px solid #a9b7c5; min-height: 44px; border-radius: 5px; }
+.thai-choice label:has(input:checked) { border-color: var(--thai-accent); background: #fff3ec; }
+.thai-choice input { accent-color: var(--thai-accent); }
+.thai-prefill,.thai-confirmation { border-radius: 6px; border: 1px solid #cadbd5; background: #f3faf7; padding: 12px; }
+.thai-prefill strong { margin-inline-start: 6px; }
+.thai-error { color: #a7261c; font-weight: 700; }
+.thai-confirmation { padding: 18px; }
+.thai-confirmation p { margin: 6px 0 14px; }
+.thai-form > .thai-button { justify-self: start; }
+.thai-footer { background: #f4f6f8; border-top: 1px solid var(--thai-border); padding: 16px 0; color: var(--thai-muted); }
+.thai-footer a { min-height: 44px; display: inline-flex; align-items: center; }
+.thai-preview .home-factory-gallery__intro h2 { letter-spacing: normal; }
+.thai-preview .home-factory-gallery__intro p { margin-block-start: 6px; }
+.thai-preview .home-factory-gallery__grid figcaption p { margin-block-start: 3px; }
+@media(max-width: 700px) {
+  .thai-hero-grid,.thai-freight-options,.thai-card-grid,.thai-steps { grid-template-columns: 1fr; }
+  .thai-hero-image img { aspect-ratio: 1.7; }
+}
+@media(max-width: 480px) {
+  .thai-fields { grid-template-columns: 1fr; }
+  .thai-header .thai-wrap { min-height: 62px; gap: 4px; }
+  .thai-header nav a { font-size: .84rem; padding-inline: 5px; }
+}
