@@ -40,3 +40,29 @@ test('48 service graphs describe visible localized copy without invented prices,
   assert.equal('offers' in service,false); assert.equal('areaServed' in service,false);
  }
 });
+
+test('Chinese sea freight provides six sourced container examples and one geographically grouped country directory', () => {
+ const html = renderToStaticMarkup(<FreightReleaseContent path="services/sea-freight" language="zh" />);
+ const guide = html.match(/id="fcl-container-guide"[\s\S]*?<\/section>/)?.[0];
+ const destinations = html.match(/id="country-sea-routes"[\s\S]*?<\/section>/)?.[0];
+ assert.ok(guide);
+ assert.ok(destinations);
+ assert.equal((guide.match(/hapag-lloyd\.com/g) ?? []).length, 6);
+ assert.match(guide, /框架柜[\s\S]*?开放式货台/);
+ for (const [label, countries] of [
+  ['北美',['canada','united-states']],
+  ['大洋洲',['australia','new-zealand']],
+  ['南亚',['sri-lanka']],
+  ['欧洲',['turkey']],
+  ['非洲',['egypt','morocco','kenya','tanzania','uganda','south-africa']],
+ ] as const) {
+  const region = [...destinations.matchAll(/<details\b[^>]*>([\s\S]*?)<\/details>/g)].find(([, body]) => body.includes(`>${label}<`))?.[1];
+  assert.ok(region, label);
+  for (const slug of countries) {
+   const href = `href="/zh-cn/shipping-from-china-to-${slug}/"`;
+   assert.ok(region.includes(href), `${label}: ${slug}`);
+   assert.equal(destinations.split(href).length, 2);
+  }
+ }
+ assert.doesNotMatch(html, /<h2[^>]*>非洲海运<\/h2>/);
+});
