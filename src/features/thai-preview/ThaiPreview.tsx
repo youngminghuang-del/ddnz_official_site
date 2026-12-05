@@ -1,8 +1,10 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { ArrowRight, ArrowUpRight, Check, Factory, PackageCheck, Ship } from 'lucide-react';
 import HomeFactoryGallery from '../product-positioning/HomeFactoryGallery';
-import { thaiFactoryCopy, thaiFreightImage, thaiFreightOptions, thaiSearchCopy } from './copy';
+import { thaiFactoryCopy, thaiFreightOptions, thaiSearchCopy } from './copy';
 import { thaiRoutes } from './routes.mjs';
+import { ThaiSiteFooter, ThaiSiteHeader } from './ThaiSiteChrome';
+import ThaiFreightPage from './ThaiFreightPage';
 import './thai-preview.css';
 
 const path = (name: string) => name.replace(/\/?$/, '/');
@@ -60,35 +62,6 @@ function ThaiHome() {
         <li><strong>ประสานการส่งออก</strong><p>ตกลงจุดส่งมอบและตรวจเอกสารสำหรับผู้รับปลายทาง</p></li>
       </ol>
       <Action href={quoteLink('products')}>แจ้งความต้องการของคุณ</Action>
-    </section>
-  </>;
-}
-
-function ThaiFreight() {
-  return <>
-    <header className="thai-hero thai-freight-hero">
-      <div className="thai-wrap thai-hero-grid">
-        <div className="thai-hero-text">
-          <h1>{thaiSearchCopy.freight.heading}</h1>
-          <p>ขอราคาขนส่งแบบเต็มตู้ (FCL) หรือไม่เต็มตู้ (LCL) เลือกรับที่ท่าเรือแหลมฉบัง ส่งถึงคลังในกรุงเทพฯ หรือขอประเมินการส่งเครื่องจักรไปชลบุรีและระยอง</p>
-          <Action href="#thai-freight-options">ขอราคาตามจุดรับสินค้า</Action>
-        </div>
-        <figure className="thai-hero-image"><img src={thaiFreightImage} alt="ลังและพาเลตเตรียมส่งจากจีน" decoding="async" fetchPriority="high" /><figcaption>ตัวอย่างการเตรียมลังและพาเลตที่ต้นทางในจีน</figcaption></figure>
-      </div>
-    </header>
-    <section id="thai-freight-options" className="thai-section thai-wrap">
-      <h2>ขอราคาตามจุดส่งมอบ</h2>
-      <div className="thai-card-grid thai-freight-options">
-        {thaiFreightOptions.map(option => <article key={option.id}>
-          <h3>{option.place}</h3><p>{option.detail}</p><a href={quoteLink(option.id)}>ขอราคาสำหรับจุดนี้ <ArrowUpRight size={15} /></a>
-        </article>)}
-      </div>
-      <p className="thai-route-note">DDNZ ประสานงานรับสินค้าและส่งออกในจีน ส่วน Heaven Born ประเมินเส้นทาง ขอบเขตบริการ และค่าใช้จ่ายตามรายละเอียดของแต่ละเที่ยว</p>
-    </section>
-    <section className="thai-section thai-wrap thai-freight-check">
-      <h2>ข้อมูลที่ควรเตรียม</h2>
-      <ul><li>เมืองรับสินค้าในจีน วันที่สินค้าพร้อม และจำนวนผู้ขาย</li><li>จำนวนชิ้น ขนาด น้ำหนัก และประเภทสินค้า</li><li>จุดส่งมอบในไทย รหัสไปรษณีย์ และข้อจำกัดในการลงสินค้า หากต้องการส่งถึงที่</li></ul>
-      <Action href={quoteLink()}>แจ้งข้อมูลเพื่อขอราคา</Action>
     </section>
   </>;
 }
@@ -166,7 +139,6 @@ export default function ThaiPreview() {
   const page = path(window.location.pathname);
   const isFreight = page === thaiRoutes.freight;
   const isQuote = page === thaiRoutes.quote;
-  const chinesePath = isQuote ? '/zh-cn/get-a-quote/' : isFreight ? '/zh-cn/shipping-from-china-to-thailand/' : '/zh-cn/';
   const searchCopy = isQuote ? thaiSearchCopy.quote : isFreight ? thaiSearchCopy.freight : thaiSearchCopy.home;
 
   useEffect(() => {
@@ -178,17 +150,10 @@ export default function ThaiPreview() {
     if (!description.isConnected) document.head.append(description);
   }, [searchCopy]);
 
-  return <div className="thai-preview" lang="th">
-    <a className="thai-skip" href="#thai-main">ข้ามไปยังเนื้อหาหลัก</a>
-    <header className="thai-header"><div className="thai-wrap">
-      <a href={thaiRoutes.home} className="thai-logo" aria-label="DDNZ Global · หน้าแรก"><img src="/images/brand/ddnz-global-mark-v1.png" alt="" width="34" height="30" /><strong>DDNZ Global</strong></a>
-      <nav aria-label="เมนูหลัก">
-        <a href={thaiRoutes.freight} aria-current={isFreight ? 'page' : undefined}>ขนส่งมาไทย</a>
-        <a href={thaiRoutes.quote} aria-current={isQuote ? 'page' : undefined}>ขอราคา</a>
-        <a href={chinesePath} hrefLang="zh-CN" lang="zh-CN">中文</a>
-      </nav>
-    </div></header>
-    <main id="thai-main">{isFreight ? <ThaiFreight /> : isQuote ? <ThaiQuote /> : <ThaiHome />}</main>
-    <footer className="thai-footer"><div className="thai-wrap"><strong>DDNZ Global</strong><span>กว่างโจว ประเทศจีน</span><a href={thaiRoutes.home}>กลับหน้าแรก</a></div></footer>
+  return <div className="ddnz-home thai-site" lang="th">
+    <a className="ddnz-skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
+    <ThaiSiteHeader page={page} />
+    {isFreight ? <ThaiFreightPage /> : <main id="main-content" className="thai-preview">{isQuote ? <ThaiQuote /> : <ThaiHome />}</main>}
+    <ThaiSiteFooter page={page} />
   </div>;
 }

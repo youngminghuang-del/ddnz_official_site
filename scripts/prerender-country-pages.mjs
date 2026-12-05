@@ -3,6 +3,7 @@ import path from 'node:path';
 import { build } from 'esbuild';
 import { createRequire } from 'node:module';
 import os from 'node:os';
+import { freightShellStyles } from './lib/site-shell-styles.mjs';
 import { freightFooterPattern, freightHeaderPattern, freightPageStylesheetPattern, freightStaticRoutes } from './lib/freight-static-routes.mjs';
 
 const root = process.cwd();
@@ -13,11 +14,7 @@ const assets = fs.readdirSync(path.join(dist, 'assets'));
 const countryStyles = assets.filter(file => /^(freight|gulf-stories|market-stories)-.*\.css$/.test(file));
 const legacyStyles = assets.filter(file => /^GulfFreightPage-.*\.css$/.test(file));
 const manifest = JSON.parse(fs.readFileSync(path.join(dist, '.vite/manifest.json'), 'utf8'));
-const shellStyles = ['SourcingHomepageNav', 'Footer'].flatMap(name => {
-  const styles = Object.values(manifest).find(chunk => chunk.name === name)?.css;
-  if (!styles?.length) throw new Error(`Missing freight shell styles for ${name}`);
-  return styles.map(file => `/${file}`);
-});
+const shellStyles = freightShellStyles(manifest, dist).map(file => `/${file}`);
 const stylesheet = (html, href) => html.includes(`href="${href}"`)
   ? html : html.replace('</head>', `<link rel="stylesheet" href="${href}"></head>`);
 const staticRoot = /(<div id="root"[^>]*>)([\s\S]*)(<\/div>\s*<\/body>)/;

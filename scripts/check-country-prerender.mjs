@@ -2,15 +2,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { freightFooterPattern, freightHeaderPattern, freightPageStylesheetPattern, freightStaticRoutes } from './lib/freight-static-routes.mjs';
+import { freightShellStyles } from './lib/site-shell-styles.mjs';
 import { QUOTE_ENUMS } from '../src/lib/quoteLinkEnums.mjs';
 const root=path.resolve(process.argv[2] || 'dist');
 const routes=freightStaticRoutes(fs.readFileSync(path.join(root,'sitemap.xml'),'utf8'));
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'.vite/manifest.json'),'utf8'));
-const shellStyles=['SourcingHomepageNav','Footer'].flatMap(name=>{
- const css=Object.values(manifest).find(chunk=>chunk.name===name)?.css;
- assert(css?.length,`Missing freight shell styles for ${name}`);
- return css;
-});
+const shellStyles=freightShellStyles(manifest,root);
 const chineseQuoteStyles = {
  '/zh-cn/services/sea-freight/': ['freight-hero-visual.css','freight-intent-guide.css','freight-destinations.css'],
  '/zh-cn/services/ddp-shipping-from-china/': ['freight-hero-visual.css','freight-intent-guide.css'],

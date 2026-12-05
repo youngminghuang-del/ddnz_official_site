@@ -253,7 +253,22 @@ const usMapText: Record<Language, [string, string]> = {
  tr:['Limanlar ve iç bölge teslimi','Chicago bir iç bölge örneğidir. Teklifte boşaltma ya da demiryolu terminalini doğrulayın.'],
 };
 
-export function countryGatewayLabels(country: string, locale: Language) {
+export function countryGatewayLabels(country: string, language: Language | 'th') {
+ if (country === 'thailand' && language === 'th') {
+  const names: Record<string, string> = {
+   'Laem Chabang': 'ท่าเรือแหลมฉบัง',
+   'Siam Commercial Seaport': 'ท่าเรือสยามคอมเมอร์เชียล (SSP)',
+   'KLN Seaport': 'ท่าเรือ KLN (Kerry)',
+  };
+  return {
+   title: 'ท่าเรือและจุดรับสินค้า',
+   note: 'โปรดยืนยันท่าเรือและท่าเทียบเรือที่ใช้จริงตามใบจองเรือ',
+   ports: countryGateways.thailand.ports.map(([name, , longitude, latitude]) => ({
+    name: names[name] ?? name, coordinates: [longitude, latitude] as [number, number],
+   })),
+  };
+ }
+ const locale = language === 'th' ? 'en' : language;
  if (country === 'kazakhstan' && locale === 'ru') {
   return {
    title: 'Погранпереходы и города доставки',

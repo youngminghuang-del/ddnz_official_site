@@ -6,7 +6,7 @@ import tricycleCopies from '../features/electric-tricycles/locales.json';
 import {supplyPositioning,roleExtras} from '../features/product-positioning/ProductSupply';
 import {splitNavigationPath} from '../lib/productLanguageRouting';
 import CrawlableLanguageLinks from './CrawlableLanguageLinks';
-import { useId, useState } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { ArrowRight, ChevronDown, Clock3, QrCode, Instagram, Linkedin, Mail, MapPin, MessageCircle, Music2, Phone, Share2 } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import LegalModal, { LegalType } from './LegalModal';
@@ -33,6 +33,29 @@ import './site-footer/site-footer.css';
 type FooterProps = { quotePath?: string; footerId?: string; pageKey?: string; description?: string; tagline?: string; pageLinks?: {href: string; label: string}[]; note?: string };
 const socialIcons = { linkedin: Linkedin, facebook: Share2, instagram: Instagram, tiktok: Music2, whatsapp: MessageCircle };
 
+
+export function SiteFooterFrame({ language, direction = 'ltr', id, children }: {
+  language: string; direction?: 'ltr' | 'rtl'; id?: string; children: ReactNode;
+}) {
+  return <footer lang={language} id={id} className="showcase-contact-footer ddnz-footer" dir={direction} data-site-footer="unified">{children}</footer>;
+}
+
+export function SiteFooterContacts({ phone, socialLabel, onContactClick }: {
+  phone: string; socialLabel: string; onContactClick?: (method: string) => void;
+}) {
+  return <>
+            <div className="ddnz-footer__direct">
+              <a href="mailto:partnership@ddnzglobal.com" data-analytics-tracked="true" onClick={() => onContactClick?.('email')}><Mail size={19} aria-hidden="true"/><span data-contact-email="partnership@ddnzglobal.com">partnership@ddnzglobal.com</span></a>
+              <a href="tel:+862036546132" data-analytics-tracked="true" onClick={() => onContactClick?.('phone')}><Phone size={19} aria-hidden="true"/><bdi>{phone}</bdi></a>
+              <a href={SOCIAL_CHANNELS.whatsapp.publicUrl} target="_blank" rel="noopener noreferrer" data-analytics-tracked="true" onClick={() => onContactClick?.('whatsapp')}><MessageCircle size={19} aria-hidden="true"/><span>WhatsApp <bdi>{SOCIAL_CHANNELS.whatsapp.handle}</bdi></span></a>
+            </div>
+            <nav className="ddnz-footer__socials" aria-label={socialLabel}>
+              {PUBLIC_SOCIAL_CHANNELS.filter(c => c.platform !== 'whatsapp').map(channel => { const Icon = socialIcons[channel.platform]; return (
+                <a key={channel.platform} href={channel.publicUrl} target="_blank" rel="noopener noreferrer" aria-label={channel.label + ': ' + channel.handle} data-analytics-tracked="true" onClick={() => onContactClick?.(channel.platform)}><Icon size={17} aria-hidden="true"/>{channel.label}</a>
+              ); })}
+            </nav>
+  </>;
+}
 
 export default function Footer({ quotePath, footerId, pageKey = 'site', description, tagline, pageLinks = [], note }: FooterProps = {}) {
   const [legalType, setLegalType] = useState<LegalType>(null);
@@ -75,7 +98,7 @@ export default function Footer({ quotePath, footerId, pageKey = 'site', descript
   ];
   const contextualLinks = language === 'en' ? pageLinks.filter(link => link.href !== '/screen-protectors') : [];
   return (
-    <footer lang={language === 'zh' ? 'zh-CN' : language} id={footerId} className="showcase-contact-footer ddnz-footer" dir={language === 'ar' ? 'rtl' : 'ltr'} data-site-footer="unified">
+    <SiteFooterFrame language={language === 'zh' ? 'zh-CN' : language} id={footerId} direction={language === 'ar' ? 'rtl' : 'ltr'}>
       <div className="ddnz-footer__inner">
         <div className="ddnz-footer__top">
           <section className="ddnz-footer__brand">
@@ -92,16 +115,8 @@ export default function Footer({ quotePath, footerId, pageKey = 'site', descript
           <section className="ddnz-footer__contact" aria-labelledby={id + '-contact'}>
             <p className="ddnz-footer__eyebrow">{copy.official}</p>
             <h2 id={id + '-contact'}>{copy.talk}</h2>
-            <div className="ddnz-footer__direct">
-              <a href="mailto:partnership@ddnzglobal.com" data-analytics-tracked="true" onClick={() => handleContactClick('email')}><Mail size={19} aria-hidden="true"/><span data-contact-email="partnership@ddnzglobal.com">partnership@ddnzglobal.com</span></a>
-              <a href="tel:+862036546132" data-analytics-tracked="true" onClick={() => handleContactClick('phone')}><Phone size={19} aria-hidden="true"/><bdi>{language === 'zh' ? '020 3654 6132' : '+86 20 3654 6132'}</bdi></a>
-              <a href={SOCIAL_CHANNELS.whatsapp.publicUrl} target="_blank" rel="noopener noreferrer" data-analytics-tracked="true" onClick={() => handleContactClick('whatsapp')}><MessageCircle size={19} aria-hidden="true"/><span>WhatsApp <bdi>{SOCIAL_CHANNELS.whatsapp.handle}</bdi></span></a>
-            </div>
-            <nav className="ddnz-footer__socials" aria-label={copy.socialLabel}>
-              {PUBLIC_SOCIAL_CHANNELS.filter(c => c.platform !== 'whatsapp').map(channel => { const Icon = socialIcons[channel.platform]; return (
-                <a key={channel.platform} href={channel.publicUrl} target="_blank" rel="noopener noreferrer" aria-label={channel.label + ': ' + channel.handle} data-analytics-tracked="true" onClick={() => handleContactClick(channel.platform)}><Icon size={17} aria-hidden="true"/>{channel.label}</a>
-              ); })}
-            </nav>
+            <SiteFooterContacts phone={language === 'zh' ? '020 3654 6132' : '+86 20 3654 6132'}
+              socialLabel={copy.socialLabel} onContactClick={handleContactClick} />
             <details className="ddnz-footer__qr">
               <summary><QrCode size={17} aria-hidden="true" />{contactQrCopy[language].heading}<ChevronDown size={16} aria-hidden="true" /></summary>
               <ContactQrCodes tone="light" location={'footer_' + pageKey} />
@@ -151,6 +166,6 @@ export default function Footer({ quotePath, footerId, pageKey = 'site', descript
       </div>
       <LegalModal type={legalType} onClose={() => setLegalType(null)} />
     <CrawlableLanguageLinks />
-    </footer>
+    </SiteFooterFrame>
   );
 }

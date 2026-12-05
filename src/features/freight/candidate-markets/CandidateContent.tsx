@@ -1,3 +1,4 @@
+import CountryFreightHero from './CountryFreightHero';
 import LocalizedCountryFreightContent from './LocalizedCountryFreightContent';
 import { localizedCountryMarket } from './country-locales';
 import EgyptFreightContent from './EgyptFreightContent';
@@ -69,8 +70,7 @@ export default function CandidateContent({country,locale,initialRates=[]}:{count
  return <main id="main-content" className="country-editorial gulf-page candidate-freight" lang={p.language} dir={locale==='ar'?'rtl':'ltr'} data-country-cargo-planning={country}>
   <div className="gulf-wrap">
    <nav className="gulf-breadcrumb" aria-label={c.breadcrumb} data-freight-breadcrumb>{breadcrumb.map((b,n)=><Fragment key={b.path}>{n>0&&<span aria-hidden="true"> / </span>}{n===breadcrumb.length-1?<span aria-current="page">{b.name}</span>:<a href={b.path}>{b.name}</a>}</Fragment>)}</nav>
-   <header className="gulf-hero">
-    <div className="gulf-hero-copy" data-whatsapp-clear={isUs || undefined}>
+   <CountryFreightHero clearWhatsApp={isUs} map={<CountryGatewayMap country={country} locale={locale} destination={p.name}/>}>
      <p className="gulf-eyebrow">{isUs ? usRouteCopy[locale].eyebrow : `${sea ? p.name : c.europe} · ${m.gateway.toUpperCase()}`}</p>
      <h1>{c.title}</h1>
      <p className="gulf-lede">{isUs || thailandLocale ? c.intro : p.description}</p>
@@ -80,9 +80,7 @@ export default function CandidateContent({country,locale,initialRates=[]}:{count
       {!isUs && <a className="gulf-secondary" href="#arrival">{c.arrivalLink} ↓</a>}
      </div>
      {isUs && <UsRouteNavigation locale={locale}/>}
-    </div>
-    <div className="candidate-hero-map" data-whatsapp-clear={isUs || undefined}><CountryGatewayMap country={country} locale={locale} destination={p.name}/></div>
-   </header>
+   </CountryFreightHero>
    <nav className="gulf-chapters" aria-label={c.onPage}><a href="#quotation">{decision?.quoteNav ?? scenarioCopy[locale].title}</a><a href="#cost-transit">{marketGuide[locale].costNav}</a><a href="#routes">{c.routes}</a>{isSouthAfrica && <><a href="#air-freight">{tradeCopy[locale].air.nav}</a><a href="#local-trade">{tradeCopy[locale].nav}</a></>}{eastAfrica && <><a href="#air-freight">{eastAfricaAirCopy[locale].nav}</a><a href="#local-trade">{eastAfricaTradeCopy[locale].nav}</a></>}<a href="#import-rules">{marketGuide[locale].rulesNav}</a><a href="#preparation">{decision?.documentNav ?? c.documents}</a><a href="#arrival">{c.arrival}</a></nav>
    {isUs && <UsRoutePlanner locale={locale} countryName={p.name} quoteFor={quoteFor}/>}
    <QuoteScenarios country={country} locale={locale}/>

@@ -1,3 +1,4 @@
+import { FreightExecutorRibbon, SiteHeaderFrame } from './SiteHeaderFrame';
 import { freightRoles } from '../features/freight/freightRoles';
 import DdnzBrand from './DdnzBrand';
 import serviceNavigationLabels from '../config/serviceNavigationLabels.json';
@@ -14,7 +15,7 @@ import { freightServiceLinks, freightServiceNavigationLabels } from '../config/f
 import FreightDestinationDirectory from './FreightDestinationDirectory';
 import { buildQuoteHref } from '../lib/quoteLinks';
 import ProductLanguageNotice from './ProductLanguageNotice';
-import { allNavigationLanguages, isEnglishProductPath, navigationPath, navigationPrefixes, navigationState, splitNavigationPath, supportedNavigationLanguages } from '../lib/productLanguageRouting';
+import { allNavigationLanguages, isEnglishProductPath, navigationPath, navigationPrefixes, navigationState, siteLanguageNames, splitNavigationPath, supportedNavigationLanguages } from '../lib/productLanguageRouting';
 import { appendAttribution } from '../lib/attribution';
 import { trackEvent } from '../lib/utils';
 import {
@@ -29,7 +30,7 @@ import { outdoorCategoryNavigation } from '../config/outdoorCategoryNavigation';
 import { outdoorNavigationCurrent } from '../features/outdoor-sourcing/navigation.mjs';
 import { siteNavigation } from '../config/siteNavigation';
 import { isThaiPreviewEnabled } from '../features/thai-preview/availability';
-import { thaiPreviewDestination, thaiRoutes } from '../features/thai-preview/routes.mjs';
+import { thaiPreviewDestination } from '../features/thai-preview/routes.mjs';
 
 const languageLabels: Record<Language, string> = {
   en: 'EN',
@@ -42,7 +43,6 @@ const languageLabels: Record<Language, string> = {
   tr: 'TR',
 };
 
-const languageNames: Record<Language, string> = { en: 'English', zh: '中文', ru: 'Русский', fr: 'Français', es: 'Español', ar: 'العربية', pt: 'Português', tr: 'Türkçe' };
 const languagePrompts: Record<Language, string> = { en: 'Choose language', zh: '选择语言', ru: 'Выбрать язык', fr: 'Choisir la langue', es: 'Elegir idioma', ar: 'اختر اللغة', pt: 'Escolher idioma', tr: 'Dil seçin' };
 
 const navLabels: Record<Language, {
@@ -273,9 +273,6 @@ export default function SourcingHomepageNav({
   const isProcessPage = /\/how-we-work\/?$/.test(location.pathname);
   const isHomePage = isHomeRoute;
   const thaiHref = isThaiPreviewEnabled() ? thaiPreviewDestination(splitNavigationPath(location.pathname).pathname) : undefined;
-  const thaiLabel = thaiHref === thaiRoutes.home && !isHomePage
-    ? language === 'zh' ? 'ไทย · 泰语首页' : language === 'en' ? 'ไทย · Thai homepage' : 'ไทย · หน้าแรก'
-    : 'ไทย';
 
   const closeDesktopDropdown = () => setOpenDropdown(null);
   const toggleDesktopDropdown = (id: DesktopDropdownId) => {
@@ -434,7 +431,7 @@ export default function SourcingHomepageNav({
 
   return (
     <>
-    <header lang={language === 'zh' ? 'zh-CN' : language} dir={language === 'ar' ? 'rtl' : 'ltr'} data-mobile-open={mobileOpen || undefined} ref={headerRef} className="ddnz-home sticky top-0 z-50 border-b border-slate-200/90 bg-white/96 backdrop-blur-xl">
+    <SiteHeaderFrame language={language === 'zh' ? 'zh-CN' : language} direction={language === 'ar' ? 'rtl' : 'ltr'} mobileOpen={mobileOpen} headerRef={headerRef}>
       <div ref={collapsedHeaderRef}>
       <div className="mx-auto flex h-[82px] max-w-[1536px] items-center justify-between gap-2 px-4 sm:px-8 lg:px-7 2xl:gap-6 2xl:px-12">
         <Link
@@ -521,10 +518,10 @@ export default function SourcingHomepageNav({
           >
             {languageOptions.map((item) => (
               <a key={item} href={languageHref(item)} onClick={(event) => { if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) { event.preventDefault(); void switchLanguage(item); } }} lang={item === 'zh' ? 'zh-CN' : item} aria-current={item === language ? 'page' : undefined} className="block w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-[var(--ddnz-purple-soft)] hover:text-[var(--ddnz-purple-strong)] rtl:text-right">
-                {languageNames[item]}
+                {siteLanguageNames[item]}
               </a>
             ))}
-            {thaiHref && <a href={thaiHref} lang="th" hrefLang="th" data-native-navigation className="block w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-[var(--ddnz-purple-soft)]">{thaiLabel}</a>}
+            {thaiHref && <a href={thaiHref} lang="th" hrefLang="th" data-native-navigation className="block w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-[var(--ddnz-purple-soft)]">ไทย</a>}
           </Dropdown>
           <Link
             to={quoteHref}
@@ -555,8 +552,8 @@ export default function SourcingHomepageNav({
             {mobileLanguageOpen && <div id="mobile-language-menu" className="absolute end-0 top-full z-50 mt-3 grid max-h-[calc(100dvh-100px)] w-64 max-w-[calc(100vw-2rem)] grid-cols-2 gap-1 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2 shadow-xl" aria-label={languagePrompts[language]}>
               {languageOptions.map(item => <a key={item} href={languageHref(item)} lang={item === 'zh' ? 'zh-CN' : item} dir={item === 'ar' ? 'rtl' : 'ltr'} aria-current={item === language ? 'page' : undefined}
                 onClick={event => { if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) { event.preventDefault(); void switchLanguage(item); } }}
-                className="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)] aria-[current=page]:bg-[var(--ddnz-purple-soft)] aria-[current=page]:text-[var(--ddnz-purple-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)]">{languageNames[item]}</a>)}
-              {thaiHref && <a href={thaiHref} lang="th" hrefLang="th" data-native-navigation className="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)]">{thaiLabel}</a>}
+                className="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)] aria-[current=page]:bg-[var(--ddnz-purple-soft)] aria-[current=page]:text-[var(--ddnz-purple-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)]">{siteLanguageNames[item]}</a>)}
+              {thaiHref && <a href={thaiHref} lang="th" hrefLang="th" data-native-navigation className="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)]">ไทย</a>}
             </div>}
           </div>
         <button ref={mobileTriggerRef} type="button" className={`grid h-11 w-11 place-items-center rounded-lg text-[var(--ddnz-ink)] hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)] ${mobileVisibility}`} aria-label={mobileOpen ? labels.closeMenu : labels.openMenu} aria-controls="mobile-navigation" aria-expanded={mobileOpen} onClick={() => { setMobileLanguageOpen(false); closeDesktopDropdown(); setMobileOpen((value) => !value); }}>
@@ -565,29 +562,7 @@ export default function SourcingHomepageNav({
         </div>
       </div>
 
-      {showFreightExecutor ? (
-        <div
-          className="relative overflow-hidden border-t border-white/10 bg-[var(--ddnz-ink)] text-white"
-          aria-label={freightRoles[language].badge}
-        >
-          <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,var(--ddnz-purple),var(--ddnz-coral))]" aria-hidden="true" />
-          <div className="mx-auto flex min-h-9 max-w-[1536px] items-center justify-center gap-2.5 px-5 py-1.5 text-center sm:px-8 lg:px-12">
-            <span className="grid h-6 w-10 shrink-0 place-items-center rounded-[4px] bg-white/95 p-1" aria-hidden="true">
-              <img
-                src="/images/brand/heaven-born-wing-logo-v1.png"
-                alt=""
-                width="420"
-                height="295"
-                className="h-full w-auto"
-              />
-            </span>
-            <span className="text-[11px] font-semibold leading-4 tracking-[0.025em] text-slate-200 sm:text-xs">
-              <span className="md:hidden">{freightRoles[language].badge}</span>
-              <span className="hidden md:inline">{freightRoles[language].badge}</span>
-            </span>
-          </div>
-        </div>
-      ) : null}
+      {showFreightExecutor && <FreightExecutorRibbon label={freightRoles[language].badge} />}
 
       </div>
       {mobileOpen ? (
@@ -642,7 +617,7 @@ export default function SourcingHomepageNav({
           </div>
         </nav>
       ) : null}
-    </header>
+    </SiteHeaderFrame>
     {englishProduct && <ProductLanguageNotice />}
     </>
   );

@@ -8,5 +8,9 @@ export function thaiPreviewDestination(pathname) {
   const route = pathname.replace(/\/+$/, '');
   if (route === '/shipping-from-china-to-thailand') return thaiRoutes.freight;
   if (route === '/get-a-quote') return thaiRoutes.quote;
-  return thaiRoutes.home;
+  if (!route) return thaiRoutes.home;
+}
+
+export function thaiPreviewBasePath(pathname) {
+  return pathname.replace(/^\/th(?=\/|$)/, '').replace(/\/+$/, '') || '/';
 }

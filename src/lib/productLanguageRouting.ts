@@ -10,6 +10,10 @@ export const navigationPrefixes: Record<Language, string> = {
   en: '', zh: '/zh-cn', ru: '/ru', fr: '/fr', es: '/es', ar: '/ar', pt: '/pt', tr: '/tr',
 };
 
+export const siteLanguageNames: Record<Language, string> = {
+  en: 'English', zh: '中文', ru: 'Русский', fr: 'Français', es: 'Español', ar: 'العربية', pt: 'Português', tr: 'Türkçe',
+};
+
 export const allNavigationLanguages = Object.keys(navigationPrefixes) as Language[];
 export const freightDestinationLanguages: Language[] = [...allNavigationLanguages];
 const fullyLocalizedFreightServicePaths = new Set([

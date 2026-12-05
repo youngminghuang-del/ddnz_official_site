@@ -20,9 +20,10 @@ export type SeaEvidencePhoto = {
   credit?: {url: string; label: string; license?: {url: string; label: string}};
 };
 
-export function SeaDeliveryOptions({ options, prefix }: {
+export function SeaDeliveryOptions({ options, prefix, quoteHref }: {
   options: readonly SeaDeliveryOption[];
   prefix: string;
+  quoteHref?: (id: string) => string;
 }) {
   return (
     <div className="candidate-mode-grid">
@@ -40,7 +41,7 @@ export function SeaDeliveryOptions({ options, prefix }: {
           <article key={id}>
             <h3>{title}</h3>
             <p>{detail}</p>
-            <a className="candidate-scenario-cta" data-sea-delivery-quote={id} {...quoteLinkProps(prefix + '/get-a-quote/?' + context)}>
+            <a className="candidate-scenario-cta" data-sea-delivery-quote={id} {...(quoteHref ? { href: quoteHref(id) } : quoteLinkProps(prefix + '/get-a-quote/?' + context))}>
               {action} <ArrowUpRight size={17} aria-hidden="true"/>
             </a>
           </article>

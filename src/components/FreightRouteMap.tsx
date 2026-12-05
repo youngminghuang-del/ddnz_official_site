@@ -350,7 +350,7 @@ function portLabels(points: Coordinate[]): Coordinate[] {
 }
 
 export function CountryGatewayMap({ country, locale, destination, showDestinationHeading = true }: {
-  country: string; locale: Language; destination: string; showDestinationHeading?: boolean;
+  country: string; locale: Language | 'th'; destination: string; showDestinationHeading?: boolean;
 }) {
   const data = countryGateways[country];
   if (!data) return null;

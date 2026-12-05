@@ -1,3 +1,4 @@
+import { navigationStyles } from './lib/site-shell-styles.mjs';
 import { southConeChineseBuyer } from '../src/features/freight/southConeChineseBuyer';
 import { kitchenHeroItems } from '../src/features/commercial-kitchen/data/catalogueNavigation.mjs';
 import {partsMetadata} from '../src/features/electric-mobility/parts-i18n';
@@ -1987,6 +1988,7 @@ function run() {
     string, { file: string; name?: string; imports?: string[]; css?: string[] }
   >;
 
+  const navigation = navigationStyles(manifest, distDir);
   const serviceStyles = manifest['src/pages/FreightReleasePage.tsx']?.css;
   if (!serviceStyles?.length) throw new Error('Missing initial freight service styles');
   const freightServiceStyles = serviceStyles.map(file => `<link rel="stylesheet" href="/${file}">`).join('');
@@ -2256,18 +2258,13 @@ function run() {
       if (mobileHub) {
         const routeEntry = 'src/features/mobile-sourcing/MobileSourcingPage.tsx';
         const route = manifest[routeEntry];
-        const navigation = route?.imports?.map(key => manifest[key])
-          .find(chunk => chunk?.name === 'SourcingHomepageNav' || chunk?.css?.some(file =>
-            fs.readFileSync(path.join(distDir, file), 'utf8').includes('.ddnz-brand{--brand-width:')));
-        if (!route?.file || !navigation?.css?.length) {
-          throw new Error(`Missing route bundle or navigation stylesheet in Vite manifest: ${routeEntry}`);
-        }
+        if (!route?.file) throw new Error(`Missing route bundle in Vite manifest: ${routeEntry}`);
         const links = [
           `<link rel="modulepreload" crossorigin href="/${route.file}">`,
-          ...navigation.css.map(file => `<link rel="preload" as="style" crossorigin href="/${file}">`),
+          ...navigation.map(file => `<link rel="preload" as="style" crossorigin href="/${file}">`),
         ];
         // Match the interactive layout before the route stylesheets arrive.
-        const files = new Set([...navigation.css, ...(route.css || [])]);
+        const files = new Set([...navigation, ...(route.css || [])]);
         const styles = [...files].map(file => fs.readFileSync(path.join(distDir, file), 'utf-8'));
         links.push(`<style>${styles.join('\n')}</style>`);
         fs.writeFileSync(targetFilePath, crawlableHtml.replace('</head>', `${links.join('\n')}\n</head>`), 'utf-8');

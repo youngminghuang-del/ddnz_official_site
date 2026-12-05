@@ -60,5 +60,3 @@ export const thaiFreightOptions = [
     detail: 'แจ้งน้ำหนักและขนาดลัง ทางเข้ารถ จุดลงสินค้า และอุปกรณ์ยกที่ผู้รับเตรียมไว้ เพื่อประเมินการส่งถึงโรงงาน',
   },
 ] as const;
-
-export const thaiFreightImage = '/media/lcl-20260920/crates-and-pallets.webp';

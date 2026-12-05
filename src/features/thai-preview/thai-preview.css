@@ -1,3 +1,8 @@
+.thai-site {
+  font-family: "Noto Sans Thai", "Thonburi", "Leelawadee UI", system-ui, sans-serif;
+}
+.thai-site .thai-country-freight :is(h1,h2) { letter-spacing: normal; }
+.thai-country-freight #arrival { scroll-margin-top: 8.5rem; }
 .thai-preview {
   --thai-ink: #152842;
   --thai-muted: #526274;
@@ -19,16 +24,6 @@
 .thai-preview a svg { display: inline-block; flex-shrink: 0; vertical-align: middle; }
 .thai-preview section[id] { scroll-margin-top: 70px; }
 .thai-wrap { width: min(1260px,100%); padding-inline: clamp(16px,4vw,46px); margin-inline: auto; }
-.thai-header { border-bottom: 1px solid var(--thai-border); background: #fff; }
-.thai-header .thai-wrap, .thai-footer .thai-wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 16px; }
-.thai-header .thai-wrap { min-height: 74px; }
-.thai-header nav { display: flex; align-items: center; gap: clamp(3px,2.2vw,25px); }
-.thai-header nav a { min-height: 44px; display: inline-flex; align-items: center; padding-inline: 6px; font-size: .92rem; white-space: nowrap; }
-.thai-header nav a[aria-current] { color: var(--thai-accent); font-weight: 750; }
-.thai-logo { display: inline-flex; min-height: 44px; align-items: center; gap: 4px; font-size: .93rem; white-space: nowrap; }
-.thai-logo img { width: 32px; height: auto; object-fit: contain; display: block; }
-.thai-skip { position: fixed; inset: 8px auto auto 8px; z-index: 10; transform: translateY(-160%); padding: 8px 13px; background: #fff; }
-.thai-skip:focus { transform: translateY(0); }
 .thai-hero { background: #f4f6f8; border-bottom: 1px solid var(--thai-border); }
 .thai-hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: clamp(22px,5vw,76px); padding-block: clamp(28px,6vw,90px); }
 .thai-hero-text { display: grid; justify-items: start; gap: 15px; }
@@ -45,13 +40,10 @@
 .thai-card-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(12px,2vw,24px); margin-top: 18px; }
 .thai-card-grid article { border: 1px solid var(--thai-border); padding: clamp(14px,2.1vw,26px); border-radius: 7px; min-width: 0; }
 .thai-card-grid article > svg { margin-bottom: 6px; color: var(--thai-accent); }
-.thai-card-grid article p, .thai-route-note, .thai-form-note, .thai-quote > header p { color: var(--thai-muted); }
+.thai-card-grid article p, .thai-form-note, .thai-quote > header p { color: var(--thai-muted); }
 .thai-card-grid article p { margin-top: 7px; }
 .thai-card-grid article a { display: inline-flex; align-items: center; gap: 6px; font-weight: 730; min-height: 44px; color: var(--thai-accent) !important; }
-.thai-freight-options, .thai-home-options { grid-template-columns: repeat(3,minmax(0,1fr)); }
-.thai-route-note { margin-top: 16px !important; }
-.thai-freight-check { border-top: 1px solid var(--thai-border); }
-.thai-freight-check ul { list-style: disc; margin: 10px 0 20px; padding-inline-start: 23px; }
+.thai-home-options { grid-template-columns: repeat(3,minmax(0,1fr)); }
 .thai-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; list-style: none; margin: 18px 0 23px; padding: 0; }
 .thai-steps li { border-top: 1px solid var(--thai-border); padding-top: 12px; }
 .thai-steps p { color: var(--thai-muted); }
@@ -73,17 +65,13 @@
 .thai-confirmation { padding: 18px; }
 .thai-confirmation p { margin: 6px 0 14px; }
 .thai-form > .thai-button { justify-self: start; }
-.thai-footer { background: #f4f6f8; border-top: 1px solid var(--thai-border); padding: 16px 0; color: var(--thai-muted); }
-.thai-footer a { min-height: 44px; display: inline-flex; align-items: center; }
 .thai-preview .home-factory-gallery__intro h2 { letter-spacing: normal; }
 .thai-preview .home-factory-gallery__intro p { margin-block-start: 6px; }
 .thai-preview .home-factory-gallery__grid figcaption p { margin-block-start: 3px; }
 @media(max-width: 700px) {
-  .thai-hero-grid,.thai-freight-options,.thai-card-grid,.thai-steps { grid-template-columns: 1fr; }
+  .thai-hero-grid,.thai-card-grid,.thai-steps { grid-template-columns: 1fr; }
   .thai-hero-image img { aspect-ratio: 1.7; }
 }
 @media(max-width: 480px) {
   .thai-fields { grid-template-columns: 1fr; }
-  .thai-header .thai-wrap { min-height: 62px; gap: 4px; }
-  .thai-header nav a { font-size: .84rem; padding-inline: 5px; }
 }
