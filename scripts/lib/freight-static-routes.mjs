@@ -20,3 +20,7 @@ export function freightStaticRoutes(sitemap) {
 
 export const freightHeaderPattern = /<header\b[^>]*class="ddnz-home\s[^"]*"[^>]*>/;
 export const freightFooterPattern = /<footer\b[^>]*data-site-footer="unified"[^>]*>/;
+
+// React emits these links ahead of each rendered fragment. Keep them outside
+// the React root so the initial render can reuse the existing head resources.
+export const freightPageStylesheetPattern = /<link rel="stylesheet" href="(\/media\/freight-20260918\/[^"/]+\.css)" data-precedence="freight-intent"\/?>/g;

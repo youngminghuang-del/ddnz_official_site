@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import { freightFooterPattern, freightHeaderPattern, freightStaticRoutes } from './lib/freight-static-routes.mjs';
+import { freightFooterPattern, freightHeaderPattern, freightPageStylesheetPattern, freightStaticRoutes } from './lib/freight-static-routes.mjs';
 import { QUOTE_ENUMS } from '../src/lib/quoteLinkEnums.mjs';
 const root=path.resolve(process.argv[2] || 'dist');
 const routes=freightStaticRoutes(fs.readFileSync(path.join(root,'sitemap.xml'),'utf8'));
@@ -11,6 +11,10 @@ const shellStyles=['SourcingHomepageNav','Footer'].flatMap(name=>{
  assert(css?.length,`Missing freight shell styles for ${name}`);
  return css;
 });
+const chineseQuoteStyles = {
+ '/zh-cn/services/sea-freight/': ['freight-hero-visual.css','freight-intent-guide.css','freight-destinations.css'],
+ '/zh-cn/services/ddp-shipping-from-china/': ['freight-hero-visual.css','freight-intent-guide.css'],
+};
 let rendered=0;
 for(const route of routes){
  const html=fs.readFileSync(path.join(root,route,'index.html'),'utf8');
@@ -27,8 +31,18 @@ for(const route of routes){
  }
  assert.equal((html.match(/<h1\b/g)||[]).length,1,`${route}: one H1 required`);
  const serviceStyles=route.includes('/services/') ? manifest['src/pages/FreightReleasePage.tsx'].css : [];
+ const headEnd=html.indexOf('</head>');
+ const head=html.slice(0,headEnd);
  for(const css of [...shellStyles,...serviceStyles]){
-  assert(html.slice(0,html.indexOf('</head>')).includes(`href="/${css}"`),`${route}: missing initial shell stylesheet ${css}`);
+  assert(head.includes(`href="/${css}"`),`${route}: missing initial shell stylesheet ${css}`);
+ }
+ assert.equal([...html.slice(headEnd).matchAll(freightPageStylesheetPattern)].length,0,`${route}: stylesheet inside the React root`);
+ const pageStyles=[...head.matchAll(freightPageStylesheetPattern)].map(([,href])=>href);
+ for(const css of chineseQuoteStyles[route] ?? []){
+  assert.equal(pageStyles.filter(href=>href.endsWith(`/${css}`)).length,1,`${route}: missing or repeated page stylesheet ${css}`);
+ }
+ for(const href of pageStyles){
+  assert(fs.existsSync(path.join(root,href)),`${route}: missing stylesheet asset ${href}`);
  }
  assert.equal((html.match(/data-crawlable-languages="true"/g)||[]).length,1,`${route}: one language navigation required`);
  if(!html.includes('data-country-prerender="true"'))continue;

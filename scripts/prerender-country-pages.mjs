@@ -3,7 +3,7 @@ import path from 'node:path';
 import { build } from 'esbuild';
 import { createRequire } from 'node:module';
 import os from 'node:os';
-import { freightFooterPattern, freightHeaderPattern, freightStaticRoutes } from './lib/freight-static-routes.mjs';
+import { freightFooterPattern, freightHeaderPattern, freightPageStylesheetPattern, freightStaticRoutes } from './lib/freight-static-routes.mjs';
 
 const root = process.cwd();
 const dist = path.join(root, 'dist');
@@ -56,7 +56,14 @@ try {
     if (isCountry) {
       for (const css of [...countryStyles, ...(needsBody ? legacyStyles : [])]) html = stylesheet(html, `/assets/${css}`);
     }
-    outputs.push([file, html]);
+    const headEnd = html.indexOf('</head>');
+    const head = html.slice(0, headEnd);
+    const pageStyles = new Set();
+    const body = html.slice(headEnd).replace(freightPageStylesheetPattern, link => {
+      if (!head.includes(link)) pageStyles.add(link);
+      return '';
+    });
+    outputs.push([file, head + [...pageStyles].join('') + body]);
   }
   for (const [file, output] of outputs) fs.writeFileSync(file, output);
   console.log(`Freight pre-render: ${rendered} legacy country bodies and ${wrapped} new shared shells across ${routes.length} routes.`);
