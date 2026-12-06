@@ -76,7 +76,7 @@ export function VietnameseSiteHeader({ path }: { path: string }) {
               <a className={linkClass} href={quotePath}>Yêu cầu báo giá</a>
             </nav>
           </details>
-          <a className={actionClass + ' hidden xl:inline-flex'} href={quotePath}>Yêu cầu báo giá</a>
+          <a className={actionClass + ' vi-site-header-quote'} href={quotePath}>Yêu cầu báo giá</a>
         </div>
       </div>
       {(path.startsWith('/vi/services/') || path.startsWith('/vi/shipping-from-china-to-')) &&

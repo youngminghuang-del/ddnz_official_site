@@ -49,6 +49,8 @@
   outline-offset: 3px;
 }
 
+.vi-site-header .vi-site-header-quote { display: none; }
+
 .vi-site-menu > summary {
   display: flex;
   align-items: center;
@@ -86,6 +88,11 @@
   .vi-site-pair { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 }
 
+@media (min-width: 1280px) {
+  .vi-site-header .vi-site-header-quote { display: inline-flex; }
+}
+
 @media (max-width: 420px) {
-  .vi-site-header > a { max-width: 8rem; }
+  .vi-site-header > a { max-width: 8rem; min-width: 0; }
+  .vi-site-header > a img { max-width: 100%; }
 }

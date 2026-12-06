@@ -46,7 +46,7 @@ function PreviewMeta({ path }: { path: string }) {
   const parent = country || [route.lcl,route.air,route.ddp].some(item=>item===path) ? route.sea
     : [route.supplier,route.inspection,route.consolidation].some(item=>item===path) ? route.sourcing : '';
   const crumbs = page ? vietnameseSiteBreadcrumbs(path).map(crumb=>[crumb.name,crumb.path]) : [['Trang chủ', route.home], ...(parent ? [[vietnameseLabels[parent],parent]] : []),
-    ...(path===route.home ? [] : [[calculator?'Tính chi phí kính cường lực':vietnameseLabels[path],path]])];
+    ...(path===route.home ? [] : [[country ? 'Việt Nam' : calculator ? 'Tính chi phí kính cường lực' : vietnameseLabels[path], path]])];
   const schema = {
     '@context':'https://schema.org', '@graph':[
       { '@type':quote ? 'ContactPage' : country ? 'Service' : page?.kind ?? 'WebPage', name:title, description,
