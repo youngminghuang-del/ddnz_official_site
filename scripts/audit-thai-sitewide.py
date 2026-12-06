@@ -321,7 +321,10 @@ def main():
     production = sitemap(args.production_sitemap)
     index = sitemap(args.candidate / "sitemap.xml")
     all_groups = production_groups(production)
-    groups = {route: group for route, group in all_groups.items() if len(group["members"]) > 1}
+    groups = {
+        route: group for route, group in all_groups.items()
+        if len(group["members"]) > 1 and group["family"] != "articles"
+    }
     excluded = {route: group for route, group in all_groups.items() if route not in groups}
     issues, handoffs, inbound = audit(args.candidate, production, groups, index)
     args.output.mkdir(parents=True, exist_ok=True)
@@ -339,7 +342,10 @@ def main():
         "production_urls": len(production),
         "production_groups": len(all_groups),
         "scope_groups": len(groups),
-        "excluded_single_language_articles": sum(group["family"] == "articles" for group in excluded.values()),
+        "excluded_blog_articles": sum(len(group["members"]) for group in excluded.values() if group["family"] == "articles"),
+        "excluded_single_language_articles": sum(
+            group["family"] == "articles" and len(group["members"]) == 1 for group in excluded.values()
+        ),
         "excluded_single_language_pages": sorted(group["source"] for group in excluded.values() if group["family"] != "articles"),
         "thai_in_candidate": sum(route in index for route in groups),
         "groups_by_family": counts,
