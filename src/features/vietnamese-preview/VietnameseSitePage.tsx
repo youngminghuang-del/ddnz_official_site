@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, ChevronDown } from 'lucide-react';
+import { ArrowRight, ChevronDown, Menu } from 'lucide-react';
 import DdnzBrand from '../../components/DdnzBrand';
 import { SiteFooterContacts, SiteFooterFrame } from '../../components/Footer';
 import { FreightExecutorRibbon, SiteHeaderFrame } from '../../components/SiteHeaderFrame';
@@ -65,12 +65,12 @@ export function VietnameseSiteHeader({ path }: { path: string }) {
           {siteLinks.map(([label, href]) => <a className={linkClass} href={href} key={href} aria-current={href === path ? 'page' : undefined}>{label}</a>)}
         </nav>
         <div className="flex shrink-0 items-center gap-1">
-          <details className="vi-site-menu">
+          <details className="vi-site-menu" name="vi-site-header-menu">
             <summary>Tiếng Việt <ChevronDown size={15} aria-hidden="true" /></summary>
             <nav aria-label="Ngôn ngữ của trang" className="vi-site-panel"><LanguageLinks path={path} /></nav>
           </details>
-          <details className="vi-site-menu xl:hidden">
-            <summary>Mục lục <ChevronDown size={15} aria-hidden="true" /></summary>
+          <details className="vi-site-menu vi-site-navigation xl:hidden" name="vi-site-header-menu">
+            <summary aria-label="Menu chính"><span>Mục lục</span><Menu size={18} aria-hidden="true" /></summary>
             <nav className="vi-site-panel" aria-label="Điều hướng trên điện thoại">
               {siteLinks.map(([label, href]) => <a className={linkClass} href={href} key={href} aria-current={href === path ? 'page' : undefined}>{label}</a>)}
               <a className={linkClass} href={quotePath}>Yêu cầu báo giá</a>

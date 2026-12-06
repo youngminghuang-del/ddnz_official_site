@@ -104,3 +104,12 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
+@media (max-width: 359px) {
+  .vi-site-navigation > summary {
+    min-width: 2.75rem;
+    justify-content: center;
+  }
+
+  .vi-site-navigation > summary span { display: none; }
+}
