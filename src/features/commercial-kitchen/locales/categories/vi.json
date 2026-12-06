@@ -1,0 +1,44 @@
+{
+  "ui": {
+    "price": "Giá tham khảo của nhà cung cấp",
+    "reference": "Số lượng áp dụng",
+    "request": "Hỏi giá theo số lượng và nơi nhận",
+    "priceNote": "Giá tham khảo áp dụng theo số lượng ghi bên cạnh. Tách cước và thuế, rồi chốt giá, hàng sẵn, điện và quy cách kiện trong báo giá.",
+    "flat": "Mặt phẳng",
+    "output": "Sản lượng mỗi ngày",
+    "volume": "Dung tích bồn",
+    "tanks": "Số bồn",
+    "plate": "Kích thước mặt bếp",
+    "surface": "Bề mặt",
+    "select": "Chọn mẫu để hỏi giá",
+    "english": "Tiếng Anh",
+    "reading": "Bài hướng dẫn mua hàng"
+  },
+  "titles": [
+    "Mua máy làm đá thương mại từ Trung Quốc",
+    "Mua bếp chiên điện thương mại từ Trung Quốc",
+    "Mua bếp điện mặt phẳng thương mại từ Trung Quốc"
+  ],
+  "intros": [
+    "So đá viên, đá bán nguyệt và đá hạt theo sản lượng, thùng chứa và chỗ lắp cho nhà hàng, quán cà phê và khách sạn.",
+    "So bồn đơn hoặc bồn đôi từ 4 đến 11 L mỗi bồn và mẫu 8 L có van xả. Kiểm mặt bàn, thực đơn và nguồn điện trước khi hỏi giá.",
+    "So mặt bếp dày 8, 12 và 16 mm, diện tích nấu và một đến bốn nhóm điều khiển trước khi hỏi giá theo số lượng và nơi nhận."
+  ],
+  "notes": [
+    [
+      "Sản lượng 100 kg/24 giờ là công suất công bố. Tính sức chứa riêng theo lượng dùng giờ cao điểm.",
+      "Gửi nhiệt độ phòng và nước cấp. Xin kết quả trong điều kiện tương đương nơi lắp, nhất là bếp nóng.",
+      "Các bản 55, 80 và 100 kg/24 giờ cùng ghi kích thước 448 × 400 × 798 mm. Chốt thùng chứa, linh kiện, khe thoát gió, đầu nước và loại đá."
+    ],
+    [
+      "ZH-101V rộng 280 mm với một bồn 10 L. ZH-102V rộng 570 mm với hai bồn, mỗi bồn 10 L. Kiểm giỏ và điều khiển nhiệt riêng.",
+      "Đối chiếu dung tích bồn với mực dầu, cỡ giỏ, khối lượng mỗi mẻ và thời gian dầu nóng lại.",
+      "Giá tham chiếu bồn đơn áp dụng 10 máy, bồn đôi áp dụng một máy. Hỏi lại theo số thực, rồi kiểm đường xả, vệ sinh, thermostat, thanh nhiệt, giỏ, phụ tùng và nguồn điện."
+    ],
+    [
+      "ZH-818 có mặt nấu 548 × 350 mm, ZH-820 có mặt 728 × 400 mm. Cả hai mặt phẳng dày 8 mm. Ghi riêng nếu cần mặt rãnh hoặc kết hợp.",
+      "Kích thước máy lần lượt 550 × 430 × 220 mm và 730 × 470 × 220 mm. Kiểm khoảng lắp, chỗ hứng dầu và không gian vệ sinh.",
+      "Công suất lần lượt 3 kW và 4,4 kW. So theo loại mặt, mức phục hồi nhiệt, điều khiển và nguồn điện. ZH-818 có giá tham khảo, ZH-820 báo giá theo cấu hình và số lượng."
+    ]
+  ]
+}

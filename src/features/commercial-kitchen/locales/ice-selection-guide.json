@@ -163,5 +163,42 @@
       "ยืนยันแรงดัน ความถี่ เฟส และจุดต่อ รุ่นประกอบแยกให้ตรวจหัว ถัง และข้อต่อในใบเสนอราคา"
     ],
     "quote": "เพิ่มสเปกหน้างานในคำขอราคา"
+  },
+  "vi": {
+    "heading": "Chọn máy theo dạng đá và cách dùng",
+    "cube": [
+      "Máy đá viên liền thùng",
+      "Phù hợp quầy cà phê và đồ uống hằng ngày."
+    ],
+    "crescent": [
+      "Đá bán nguyệt",
+      "Thử kích thước viên với ly thực tế."
+    ],
+    "granular": [
+      "Đá hạt",
+      "Thử mẫu cho quầy trưng bày lạnh và phục vụ món."
+    ],
+    "split": [
+      "Máy đá viên đầu rời",
+      "Dùng khi cần lượng lớn. Chốt cả đầu máy và thùng."
+    ],
+    "daily": "Sản lượng định mức mỗi ngày",
+    "storage": "Sức chứa đá",
+    "pending": "Cần xác nhận",
+    "outputNote": "Sản lượng (kg/24 giờ) đo lượng đá làm ra. Sức chứa (kg) đo lượng đá cất trong thùng. So sản lượng ở cùng nhiệt độ phòng và nước vào, rồi chọn thùng theo giờ cao điểm.",
+    "installation": "Kiểm nơi lắp máy",
+    "connections": [
+      "Nước cấp và thoát nước",
+      "Xác nhận nguồn nước, nhiệt độ nước vào và điểm thoát."
+    ],
+    "space": [
+      "Khoảng lắp và thông gió",
+      "Đo chỗ đặt máy, đầu nối, khe gió và lối bảo dưỡng."
+    ],
+    "electric": [
+      "Nguồn điện và thùng đá",
+      "Chốt điện áp, tần số, pha và cách đấu. Với mẫu đầu rời, xác nhận đầu máy, thùng và đầu nối trong báo giá."
+    ],
+    "quote": "Thêm điều kiện lắp vào yêu cầu"
   }
 }

@@ -8,6 +8,8 @@ import { filmHeroConfig } from './catalogue-hero.mjs';
 import {renderPrivacy28Showcase, privacyPageCopy} from './privacy28-showcase.mjs';
 import {privacyCopy} from '../mobile-sourcing/privacy28.mjs';
 import { renderLocalizedEntry } from '../buyer-entry/localized.mjs';
+import {navigateQuoteContext,quoteLinkProps} from '../../lib/quoteLinkPolicy.mjs';
+import {vietnameseHomeLink} from '../vietnamese-preview/homeLocale';
 import {localizedProductPath} from '../../lib/productLocalization.mjs';
 import { renderPrivacy001 } from './privacy001.mjs';
 import { readMixedDraft, saveMixedDraft, replaceFilms, filmSelection, mixedBriefPath } from '../mobile-sourcing/mixed-storage.mjs';
@@ -29,7 +31,11 @@ export default function LocalizedScreenProtectorContent({ locale, page = 'home',
   const originalCopy = phoneCopy(locale);
   const lang=locale==='zh-cn'?'zh':locale;
   const newCopy=privacyPageCopy[lang];
-  const copy = lang === 'th' ? originalCopy : {...originalCopy,intro:newCopy[1],compareIntro:['es', 'pt'].includes(lang) ? originalCopy.compareIntro : newCopy[1],explore:newCopy[2],productsTitle:newCopy[3],heroCaption:privacyCopy[lang][1],imageAlt:privacyCopy[lang][1]};
+  const copy = ['th','vi'].includes(lang) ? originalCopy : {...originalCopy,intro:newCopy[1],compareIntro:['es', 'pt'].includes(lang) ? originalCopy.compareIntro : newCopy[1],explore:newCopy[2],productsTitle:newCopy[3],heroCaption:privacyCopy[lang][1],imageAlt:privacyCopy[lang][1]};
+  const isVietnamese = lang === 'vi';
+  const mixedLink = isVietnamese ? vietnameseHomeLink('/sourcing/mobile-accessories-from-china/#buying-brief') : {href:mixedBriefPath(locale)};
+  const guideLink = path => isVietnamese ? vietnameseHomeLink(path) : {href:localizedProductPath(path,locale)};
+  const manualQuote = destination => isVietnamese ? quoteLinkProps(localizedQuoteHref(locale,destination,{attached:false})) : {href:localizedQuoteHref(locale,destination,{attached:false})};
   const reportAction = createScreenProtectorActionReporter(onAction);
   localizedPhonePath(locale, page); // Validate both SSR props before rendering.
   const [draft, setDraft] = useState(emptyPhoneDraft);
@@ -82,7 +88,12 @@ export default function LocalizedScreenProtectorContent({ locale, page = 'home',
     let saved;
     try { saveMixedDraft(window.sessionStorage,replaceFilms(readMixedDraft(window.sessionStorage),draft,locale)); saved={ok:true}; } catch { saved = { ok: false }; }
     if (!saved.ok) { setStorageFailed(true); return; }
-    const href = mixedBriefPath(locale);
+    const quoteUrl = isVietnamese ? new URL(localizedQuoteHref(locale,result.state.destination),'https://www.ddnzglobal.com') : null;
+    if (quoteUrl) {
+      quoteUrl.searchParams.set('overviewBrief',brief);
+      quoteUrl.searchParams.set('subcategory',copy.section);
+    }
+    const href = quoteUrl ? navigateQuoteContext(quoteUrl.pathname+quoteUrl.search) : mixedBriefPath(locale);
     reportAction('continue_inquiry');
     if (onNavigate) onNavigate(href); else window.location.assign(href);
   }
@@ -96,9 +107,9 @@ export default function LocalizedScreenProtectorContent({ locale, page = 'home',
     <nav className="phone-local-nav" aria-label={copy.navigation}>
       <a href={localizedPhonePath(locale)} aria-current={page === 'home' ? 'page' : undefined}>{copy.section}</a>
       <a href={localizedPhonePath(locale, 'compare')} aria-current={page === 'compare' ? 'page' : undefined}>{copy.compare}</a>
-      <a href="#phone-inquiry">{copy.prepare}</a><a href={mixedBriefPath(locale)}>{copyFor(mixedCopy.title,locale)}</a>
+      <a href="#phone-inquiry">{copy.prepare}</a><a {...mixedLink}>{isVietnamese?'Yêu cầu mua phụ kiện'+(mixedLink.hrefLang==='en'?' · Tiếng Anh':''):copyFor(mixedCopy.title,locale)}</a>
     </nav>
-    <main id={lang==='th'?'main-content':undefined}>
+    <main id={['th','vi'].includes(lang)?'main-content':undefined}>
       {lang==='th' ? <ThaiBreadcrumbs route={page==='compare'?thaiRoutes.filmCompare:thaiRoutes.film} className="breadcrumbs"/> : <nav className="breadcrumbs" aria-label={copy.breadcrumb}><ol>
         <li><a href={`/${locale==='zh'?'zh-cn':locale}/`}>{copy.home}</a></li>
         <li>{page === 'home' ? <span aria-current="page">{copy.section}</span> : <a href={localizedPhonePath(locale)}>{copy.section}</a>}</li>
@@ -171,14 +182,14 @@ export default function LocalizedScreenProtectorContent({ locale, page = 'home',
           <label htmlFor="phone-brief">{copy.briefLabel}</label><textarea id="phone-brief" ref={briefRef} readOnly value={brief} rows={12} dir={copy.direction} />
           <p className="small">{copy.priceScope}</p>
           <div className="actions"><button className="button primary" type="button" onClick={continueInquiry}>{copy.continue}</button><button className="button secondary" type="button" onClick={copyBrief}>{copy.copy}</button><button className="text-link" type="button" onClick={() => { setReviewing(false); document.getElementById('phone-destination')?.focus(); }}>{copy.edit}</button></div>
-          {storageFailed && <a className="text-link" href={localizedQuoteHref(locale, draft.destination, { attached: false })}>{copy.manual}</a>}
+          {storageFailed && <a className="text-link" {...manualQuote(draft.destination)}>{copy.manual}</a>}
         </section>}
-        <noscript><p>{copy.noScript} <a href={localizedQuoteHref(locale, '', { attached: false })}>{copy.manual}</a></p></noscript>
+        <noscript><p>{copy.noScript} <a {...manualQuote('')}>{copy.manual}</a></p></noscript>
       </section>
       <aside className="phone-local-resources" aria-labelledby="phone-resources-title"><h2 id="phone-resources-title">{copy.resources}</h2><ul>
-        <li><a href={localizedProductPath('/screen-protectors/guides',locale)}>{lang==='th'?'คู่มือสั่งฟิล์มกันรอย':copy.guidesEnglish}</a></li>
-        <li><a href={localizedProductPath('/screen-protectors/videos',locale)}>{lang==='th'?'วิดีโอขั้นตอนการผลิต':copy.videosEnglish}</a></li>
-        <li><a href={localizedProductPath('/screen-protectors/calculator',locale)}>{lang==='th'?'คำนวณต้นทุนถึงคลังอิสตันบูล':copy.calculatorEnglish}</a></li>
+        <li><a {...guideLink('/screen-protectors/guides')}>{lang==='th'?'คู่มือสั่งฟิล์มกันรอย':copy.guidesEnglish}</a></li>
+        <li><a {...guideLink('/screen-protectors/videos')}>{lang==='th'?'วิดีโอขั้นตอนการผลิต':copy.videosEnglish}</a></li>
+        <li><a {...guideLink('/screen-protectors/calculator')}>{lang==='th'?'คำนวณต้นทุนถึงคลังอิสตันบูล':copy.calculatorEnglish}</a></li>
       </ul><p>{copy.istanbul}</p></aside>
     </main>
   </div>;

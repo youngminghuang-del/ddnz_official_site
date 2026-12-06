@@ -52,5 +52,11 @@
     "single": "ใช้กับจุดทอดเดียว ตรวจขนาดตะกร้าและหน้าโต๊ะ",
     "twin": "ทอดสองชุดพร้อมกัน เทียบความจุต่ออ่างและระบบไฟ",
     "drain": "รุ่น 8 L พร้อมวาล์วถ่ายน้ำมัน ตรวจพื้นที่วางภาชนะรอง"
+  },
+  "vi": {
+    "title": "Chọn bếp chiên theo kiểu bồn",
+    "single": "Cho một trạm chiên. So kích thước giỏ và chiều rộng mặt bàn.",
+    "twin": "Chiên hai mẻ cùng lúc. So dung tích từng bồn và nguồn điện.",
+    "drain": "Bản 8 L có van xả. Đo chỗ đặt thùng thu dầu."
   }
 }

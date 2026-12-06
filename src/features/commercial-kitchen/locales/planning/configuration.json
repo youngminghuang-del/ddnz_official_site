@@ -358,5 +358,45 @@
       "จัดจุดเตรียมเย็น ปรุง และล้างให้ตรงเมนูและผังที่วัดจริง",
       "ระบุรุ่น จำนวน ระบบไฟ อะไหล่ กล่อง และเอกสารปลายทางเพื่อขอราคาที่เทียบกันได้"
     ]
+  },
+  "vi": {
+    "title": "Chọn cấu hình theo nơi lắp",
+    "intro": "Cấu hình điện theo mẫu. Ghi yêu cầu lắp đặt rồi xác nhận thiết bị và hồ sơ chứng nhận trong báo giá.",
+    "standard": "Cấu hình điện yêu cầu",
+    "options": [
+      "Cần xác nhận",
+      "Cấu hình châu Âu",
+      "Cấu hình Hoa Kỳ",
+      "Yêu cầu riêng tại điểm lắp"
+    ],
+    "electrical": "Điện áp, tần số, pha và phích cắm",
+    "electricalHint": "Ghi yêu cầu tại điểm lắp hoặc cho biết đang chờ xác nhận.",
+    "documents": "Chứng nhận hoặc hồ sơ cần có",
+    "documentsHint": "Ghi hồ sơ bên mua hoặc nhập khẩu yêu cầu. Xác nhận hồ sơ theo mẫu chọn.",
+    "model": "Mẫu và số lượng",
+    "destination": "Quốc gia và thành phố nhận",
+    "needs": "Điều kiện dùng và phạm vi đóng gói",
+    "next": "Kiểm yêu cầu cấu hình",
+    "review": "Kiểm yêu cầu rồi thêm thông tin liên hệ tại bước tiếp theo.",
+    "compare": "So thông số danh mục",
+    "headers": [
+      "Mẫu",
+      "Sản lượng định mức / 24 giờ",
+      "Kích thước ngoài",
+      "Sức chứa, kiểu đá và điều kiện thử"
+    ],
+    "pending": "Xác nhận theo mẫu",
+    "note": "Tách sản lượng khỏi sức chứa. Chốt cỡ đá, thùng, giải nhiệt, sản lượng theo nhiệt độ phòng và nước cấp, cùng cấu hình điện.",
+    "scenarios": "Chọn mô hình sử dụng",
+    "sceneNames": [
+      "Cà phê và đồ uống",
+      "Quán ăn và nhà hàng",
+      "Bán sỉ và phân phối"
+    ],
+    "sceneTexts": [
+      "Bố trí đá, tủ lạnh sữa và thiết bị trưng bày theo đơn giờ cao điểm và chỗ quầy.",
+      "Bố trí sơ chế lạnh, nấu và rửa theo thực đơn và mặt bằng.",
+      "Ghi mẫu, số lượng, điện, phụ tùng, kiện và hồ sơ nơi nhận để so báo giá."
+    ]
   }
 }

@@ -128,12 +128,12 @@ export function MerchandisingContent({path, locale = 'en', breadcrumbs}:{path:ke
   </main>;
 }
 
-export function RefrigerationMerchandising({locale = 'en'}:{locale?:MerchandisingLocale}) {
+export function RefrigerationMerchandising({locale = 'en'}:{locale?:MerchandisingContentLocale}) {
   const t = merchandisingCopy[locale];
   return <section id="display-merchandising" className="scroll-mt-28">
     <h2 className="text-3xl font-bold">{t.displayHeading}</h2>
     <div className="mt-5 grid gap-4 sm:grid-cols-2">
-      {Object.values(merchandisingPages).map(page => <a className="ddnz-control flex items-center gap-4 border border-slate-200 bg-white p-4" key={page.path} href={localizedProductPath(page.path, locale)}>
+      {Object.values(merchandisingPages).map(page => <a className="ddnz-control flex items-center gap-4 border border-slate-200 bg-white p-4" key={page.path} {...productLink(page.path, locale)}>
         <img className="h-20 w-24 shrink-0 object-contain" src={page.hero} alt="" width="128" height="104" loading="lazy" />
         <span><strong className="text-lg text-purple-800">{t[page.label]} <span aria-hidden="true">{locale === 'ar' ? '↖' : '↗'}</span></strong><span className="mt-1 block text-sm leading-6">{page.path === bakeryDisplayPath ? t.bakeryTeaser : t.railTeaser}</span></span>
       </a>)}

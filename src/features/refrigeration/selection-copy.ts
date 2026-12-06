@@ -1,4 +1,7 @@
+import {selectionVietnamese} from './refrigeration-vi';
+
 export const selectionCopy = {
+  vi: selectionVietnamese,
   th: {
     heading: 'เลือกตู้ตามลำดับงานในร้าน',
     intro: 'แยกตู้เก็บวัตถุดิบ โต๊ะเตรียม และตู้โชว์หน้าร้าน แล้วเทียบความจุ อุณหภูมิ และขนาดในกลุ่มเดียวกัน',

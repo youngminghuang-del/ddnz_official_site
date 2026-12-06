@@ -21,5 +21,34 @@
     "intro": "Xem ví dụ cho sáu mô hình. Dựa vào luồng làm việc, diện tích và hệ thống điện nước để chọn mẫu và số lượng.",
     "request": ["Yêu cầu báo giá theo từng thiết bị", "Gửi thực đơn, diện tích, lượng đơn giờ cao điểm, điện nước và nơi nhận.", "Chuẩn bị yêu cầu mua hàng"],
     "scope": "Bộ thiết bị bếp công nghiệp theo thực đơn, mặt bằng và phạm vi giao hàng"
+  },
+  "refrigeration": {
+    "title": "Chọn thiết bị lạnh theo khu sử dụng",
+    "intro": "Chia theo nơi cất hàng, chế biến, trưng bày và làm đá để so mẫu cùng công việc.",
+    "names": [
+      "Tủ mát đứng",
+      "Tủ đông đứng",
+      "Bàn lạnh sơ chế",
+      "Tủ trưng bày cửa kính",
+      "Máy làm đá"
+    ],
+    "texts": [
+      "Đo dung tích và khoảng cửa cho kho nguyên liệu hằng ngày.",
+      "Chốt mức đông, dung tích và chu kỳ xả đá.",
+      "Kiểm chiều cao, khay, chiều sâu và khoảng thoát gió.",
+      "Đối chiếu kệ, cửa, đèn và thời gian hồi nhiệt sau khi mở cửa.",
+      "So sản lượng giờ cao điểm và thùng chứa theo nhiệt độ thực tế."
+    ],
+    "request": ["So thiết bị lạnh theo thông số tại chỗ", "Gửi loại hàng, nhiệt độ, dung tích, số lượng, kích thước chỗ đặt và nơi nhận.", "Chuẩn bị yêu cầu báo giá"],
+    "scope": "Tủ mát, tủ đông, bàn lạnh, tủ trưng bày hoặc máy làm đá từ Trung Quốc"
+  },
+  "films": {
+    "title":"Chọn kính theo cách sử dụng",
+    "intro":"Đối chiếu kính trong, kính chống nhìn trộm và dụng cụ hỗ trợ dán theo mẫu điện thoại của cửa hàng.",
+    "names":["Kính trong","Kính chống nhìn trộm","Kính có khung dán"],
+    "texts":["Ưu tiên độ trong. Kiểm độ phủ và hở ốp trên đúng mẫu máy.","Thử góc nhìn bên và độ sáng. Kiểm cảm ứng và đầu đọc vân tay.","Xác nhận khung, bộ vệ sinh, màng bóc và hướng dẫn đi cùng."],
+    "edges":["Chọn mép và kiểm cách dán","Đối chiếu độ cong mép và yêu cầu về keo trên mẫu trước khi đặt lô.","Đọc hướng dẫn kính cong","Xem video sản xuất"],
+    "request":["Hỏi giá theo mẫu điện thoại","Gửi mã máy, số lượng mỗi mã, hiệu ứng, khung dán và nơi nhận.","Chuẩn bị yêu cầu báo giá"],
+    "scope":"Kính cường lực theo mẫu điện thoại, kiểu kính, bộ dán và số lượng"
   }
 }

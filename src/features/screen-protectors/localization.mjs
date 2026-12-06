@@ -50,7 +50,7 @@ export function parsePhoneQuantity(locale, value) {
   phoneCopy(locale);
   if (typeof value === 'number') return Number.isSafeInteger(value) ? value : NaN;
   let text = String(value ?? '').trim().replace(/[๐-๙]/g, char => String(char.charCodeAt(0) - 0x0e50)).replace(/[٠-٩]/g, char => String(char.charCodeAt(0) - 0x660)).replace(/[۰-۹]/g, char => String(char.charCodeAt(0) - 0x6f0));
-  const grouped = ['es','pt','tr'].includes(locale) ? /^\d{1,3}(?:\.\d{3})+$/ : ['fr','ru'].includes(locale)?/^\d{1,3}(?:[ \u00a0\u202f]\d{3})+$/:/^\d{1,3}(?:٬\d{3})+$|^\d{1,3}(?:,\d{3})+$/;
+  const grouped = ['es','pt','tr','vi'].includes(locale) ? /^\d{1,3}(?:\.\d{3})+$/ : ['fr','ru'].includes(locale)?/^\d{1,3}(?:[ \u00a0\u202f]\d{3})+$/:/^\d{1,3}(?:٬\d{3})+$|^\d{1,3}(?:,\d{3})+$/;
   if (grouped.test(text)) text = text.replace(/[.٬, \u00a0\u202f]/g, '');
   return /^\d+$/.test(text) && Number.isSafeInteger(Number(text)) ? Number(text) : NaN;
 }
@@ -125,7 +125,7 @@ export function localizedInquiryBrief(locale, result) {
 export function localizedQuoteHref(locale, destination = '', { attached = true } = {}) {
   phoneCopy(locale);
   const params = new URLSearchParams({ leadGoal: 'Product Sourcing', industry: 'Mobile Accessories', subcategory: 'Screen protectors', source: attached ? LOCALIZED_INQUIRY_SOURCE : 'screen_protector_localized_manual', phoneLocale: locale });
-  if (destination.trim()) params.set('dest', destination.trim());
+  if (destination.trim()) params.set(locale==='vi'?'destinationText':'dest', destination.trim());
   return `/${locale==='zh'?'zh-cn':locale}/get-a-quote/?${params}`;
 }
 export function validateLocalizedHandoff(value, now = Date.now()) {
