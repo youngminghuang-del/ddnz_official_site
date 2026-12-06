@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState, type FormEvent } from 'react';
+import { Fragment, useEffect, useRef, useState, type ComponentProps, type FormEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { BrowserRouter } from 'react-router-dom';
 import { LanguageProvider } from '../../contexts/LanguageContext';
@@ -15,6 +15,10 @@ import FilmGuideContent from '../film-guide/FilmGuideContent';
 import { filmGuideKind, filmGuideText } from '../film-guide/copy';
 import LocalizedFoodContent from '../food-processing/LocalizedFoodContent';
 import { localizedFoodPage, localizedFoodSchema } from '../food-processing/localization';
+import { MerchandisingContent, merchandisingMetadata } from '../refrigeration/MerchandisingContent';
+import { merchandisingPages } from '../refrigeration/merchandisingModels.mjs';
+import { bakeryDisplayPath, ingredientRailPath } from '../refrigeration/merchandisingRoutes.mjs';
+import { vietnameseMerchandising } from '../refrigeration/merchandising-vi';
 import '../food-processing/food-processing.css';
 import { getLocalizedHomeFaqs } from '../../data/homeFaqData';
 import { vietnameseHomeMeta } from './homeCopy';
@@ -29,7 +33,8 @@ import VietnameseSitePage, { VietnameseSiteHeader, VietnameseSiteFooter, vietnam
 import { sitePages } from './sitePages';
 import VietnameseCountryPage, { vietnamCountryFaq } from './VietnameseCountryPage';
 import VietnameseCorePages, { vietnameseLabels, vietnamesePageCopy } from './VietnameseCorePages';
-import { vietnameseRoutes as route, vietnameseFoodRoutes, vietnameseFilmGuideRoutes, vietnameseFreightMarketRoutes, vietnameseCoastalMarketRoutes, vietnamesePortMarketRoutes, vietnameseRouteFor } from './routes.mjs';
+import { vietnameseRoutes as route, vietnameseFoodRoutes, vietnameseMerchandisingRoutes, vietnameseFilmGuideRoutes, vietnameseFreightMarketRoutes, vietnameseCoastalMarketRoutes, vietnamesePortMarketRoutes, vietnameseRouteFor } from './routes.mjs';
+import { vietnameseHomePath } from './homeLocale';
 import { vietnamesePortMarkets } from './portMarkets';
 import '../freight/freight.css';
 import '../freight/gulf-stories.css';
@@ -63,6 +68,14 @@ function foodForPath(path: string) {
   return vietnameseFoodRoutes.includes(path) ? localizedFoodPage(path.slice(3, -1), 'vi') : null;
 }
 
+function merchandisingForPath(path: string) {
+  if (!vietnameseMerchandisingRoutes.includes(path)) return null;
+  const key = path.slice(3,-1);
+  if (key !== bakeryDisplayPath && key !== ingredientRailPath) return null;
+  const page = merchandisingPages[key];
+  return { key: key as ComponentProps<typeof MerchandisingContent>['path'], page, title: vietnameseMerchandising[page.heading], description: merchandisingMetadata(key,'vi').description };
+}
+
 const breadcrumbsLabel = 'Đường dẫn';
 function ViCatalogueBreadcrumbs({ items, path, className }: { items: string[][]; path: string; className: string }) {
   return <nav className={className} aria-label={breadcrumbsLabel}>
@@ -75,6 +88,7 @@ function ViCatalogueBreadcrumbs({ items, path, className }: { items: string[][];
 
 const guideCrumbs = (path: string, title: string) => [
   ['Trang chủ', route.home],
+  ['Kính cường lực điện thoại', vietnameseHomePath('/screen-protectors/')],
   ...(path === vietnameseFilmGuideRoutes[0] ? [] : [['Hướng dẫn mua kính cường lực', vietnameseFilmGuideRoutes[0]]]),
   [title, path],
 ];
@@ -84,6 +98,13 @@ const foodCrumbs = (path: string, title: string) => [
   ['Sản phẩm và OEM', route.products],
   ...(path === vietnameseFoodRoutes[0] ? [] : [['Danh mục máy chế biến thực phẩm', vietnameseFoodRoutes[0]]]),
   [title, path],
+];
+
+const merchandisingCrumbs = (path: string, label: string) => [
+  ['Trang chủ', route.home],
+  ['Sản phẩm và OEM', route.products],
+  [vietnameseMerchandising.refrigeration, vietnameseHomePath('/refrigeration-equipment/')],
+  [label, path],
 ];
 
 function PreviewMeta({ path }: { path: string }) {
@@ -100,10 +121,11 @@ function PreviewMeta({ path }: { path: string }) {
     : null;
   const destination = market?.destination ?? (country ? 'Việt Nam' : null);
   const food = foodForPath(path);
+  const merchandising = merchandisingForPath(path);
   const guide = vietnameseFilmGuideRoutes.includes(path) ? filmGuideText('vi', filmGuideKind(path)) : null;
   const page = sitePages[path];
-  const title = market?.title ?? (guide ? guide.title : food ? food.title : homepage ? vietnameseHomeMeta.heading : country ? freightTitle : quote ? quoteTitle : calculator ? vietnameseCalculatorMeta.title.replace(' | DDNZ', '') : (page ?? vietnamesePageCopy[path]).title);
-  const description = market?.description ?? (guide ? guide.intro : food ? food.intro : homepage ? vietnameseHomeMeta.description : country ? freightDescription : quote ? 'Chuẩn bị yêu cầu mua hàng, kiểm hàng hoặc vận chuyển từ Trung Quốc bằng tiếng Việt.' : calculator ? vietnameseCalculatorMeta.description : (page ?? vietnamesePageCopy[path]).description);
+  const title = market?.title ?? merchandising?.title ?? (guide ? guide.title : food ? food.title : homepage ? vietnameseHomeMeta.heading : country ? freightTitle : quote ? quoteTitle : calculator ? vietnameseCalculatorMeta.title.replace(' | DDNZ', '') : (page ?? vietnamesePageCopy[path]).title);
+  const description = market?.description ?? merchandising?.description ?? (guide ? guide.intro : food ? food.intro : homepage ? vietnameseHomeMeta.description : country ? freightDescription : quote ? 'Chuẩn bị yêu cầu mua hàng, kiểm hàng hoặc vận chuyển từ Trung Quốc bằng tiếng Việt.' : calculator ? vietnameseCalculatorMeta.description : (page ?? vietnamesePageCopy[path]).description);
   useEffect(() => {
     document.documentElement.lang = 'vi';
     document.documentElement.dir = 'ltr';
@@ -122,16 +144,19 @@ function PreviewMeta({ path }: { path: string }) {
   }, [title, description]);
   const parent = country || [route.lcl,route.air,route.ddp].some(item=>item===path) ? route.sea
     : [route.supplier,route.inspection,route.consolidation].some(item=>item===path) ? route.sourcing : '';
-  const crumbs = market ? vietnameseFreightTrail(market.country, market.destination).map(item=>[item.name,item.path]) : guide ? guideCrumbs(path, guide.title) : food ? foodCrumbs(path, food.title) : page ? vietnameseSiteBreadcrumbs(path).map(crumb=>[crumb.name,crumb.path]) : [['Trang chủ', route.home], ...(parent ? [[vietnameseLabels[parent],parent]] : []),
+  const crumbs = market ? vietnameseFreightTrail(market.country, market.destination).map(item=>[item.name,item.path]) : merchandising ? merchandisingCrumbs(path,vietnameseMerchandising[merchandising.page.label]) : guide ? guideCrumbs(path, guide.title) : food ? foodCrumbs(path, food.title) : page ? vietnameseSiteBreadcrumbs(path).map(crumb=>[crumb.name,crumb.path]) : [['Trang chủ', route.home], ...(parent ? [[vietnameseLabels[parent],parent]] : []),
     ...(path===route.home ? [] : [[country ? 'Việt Nam' : calculator ? 'Tính chi phí kính cường lực' : vietnameseLabels[path], path]])];
   const schema = {
     '@context':'https://schema.org', '@graph':[
-      { '@type':quote ? 'ContactPage' : destination ? 'Service' : food ? 'CollectionPage' : page?.kind ?? 'WebPage', name:title, description,
+      { '@type':quote ? 'ContactPage' : destination ? 'Service' : food || merchandising ? 'CollectionPage' : page?.kind ?? 'WebPage', name:title, description,
         url:site+path, inLanguage:'vi', ...(destination && {
           areaServed: destination, provider:{'@type':'Organization',name:'Heaven Born'},
         }) },
       ...(crumbs.length ? [{ '@type':'BreadcrumbList', itemListElement:crumbs.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item:site+item})) }] : []),
       ...(food ? localizedFoodSchema(food, 'vi')['@graph'].filter(item=>item['@type']==='ItemList') : []),
+      ...(merchandising ? [{ '@type':'ItemList', '@id':site+path+'#models', itemListElement:merchandising.page.groups.flatMap(group=>[...group.models]).map((model,index)=>({
+        '@type':'ListItem', position:index+1, name:model.code, url:site+path+'#'+model.code.toLowerCase(),
+      })) }] : []),
       ...(homepage ? [{ '@type':'FAQPage', mainEntity:getLocalizedHomeFaqs('vi').map(({ question, answer }) =>
         ({ '@type':'Question', name:question, acceptedAnswer:{ '@type':'Answer', text:answer } })) }] : []),
       ...(market?.faq?.length ? [{'@type':'FAQPage',mainEntity:market.faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}] : []),
@@ -230,6 +255,12 @@ export default function VietnameseFreightPreview() {
   const coastal = coastalForPath(path);
   const port = portForPath(path);
   const food = foodForPath(path);
+  const merchandising = merchandisingForPath(path);
+  const freightDestinations = path === route.sea ? [
+    ...vietnameseFreightMarketRoutes.map(href => [href,marketForPath(href)?.market.name ?? ''] as const),
+    ...vietnameseCoastalMarketRoutes.map(href => [href,coastalForPath(href)?.copy.name ?? ''] as const),
+    ...vietnamesePortMarketRoutes.map(href => [href,portForPath(href)?.copy.name ?? ''] as const),
+  ].filter(([,name]) => name).sort((a,b) => a[1].localeCompare(b[1],'vi')) : undefined;
   const guide = vietnameseFilmGuideRoutes.includes(path) ? filmGuideText('vi', filmGuideKind(path)) : null;
   return <div className="ddnz-home vi-freight" lang="vi">
     <PreviewMeta path={path} /><VietnameseSiteHeader path={path} />
@@ -241,6 +272,9 @@ export default function VietnameseFreightPreview() {
       : freightMarket ? <LocalizedCountryFreightContent key={path} locale="vi" {...freightMarket} />
       : coastal ? <CoastalMarketContent key={path} country={coastal.country} locale="vi" />
       : port ? <PortMarketContent key={path} country={port.country} locale="vi" />
+      : merchandising ? <MerchandisingContent key={path} path={merchandising.key} locale="vi" breadcrumbs={
+        <ViCatalogueBreadcrumbs items={merchandisingCrumbs(path,vietnameseMerchandising[merchandising.page.label])} className="text-sm" path={path}/>
+      } />
       : food ? <LocalizedFoodContent key={path} page={food} locale="vi" breadcrumbs={
         <ViCatalogueBreadcrumbs items={foodCrumbs(path, food.title)} className="fp-breadcrumb" path={path}/>
       } />
@@ -250,7 +284,7 @@ export default function VietnameseFreightPreview() {
         <nav className="gulf-breadcrumb" aria-label="Đường dẫn"><a href={route.home}>Trang chủ</a>
           <span aria-hidden="true"> / </span><span aria-current="page">Tính chi phí kính cường lực</span>
         </nav>
-      } /> : sitePages[path] ? <VietnameseSitePage path={path} /> : <VietnameseCorePages path={path} />}
+      } /> : sitePages[path] ? <VietnameseSitePage path={path} /> : <VietnameseCorePages path={path} freightDestinations={freightDestinations} />}
     <VietnameseSiteFooter path={path} />
   </div>;
 }

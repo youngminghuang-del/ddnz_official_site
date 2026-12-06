@@ -57,7 +57,7 @@ export const vietnameseLabels: Record<string,string> = {
  [route.ddp]:'Giao tận nơi DDP',[route.insights]:'Kiến thức',[route.country]:'Tuyến Việt Nam',[route.quote]:'Yêu cầu báo giá',
 };
 const freightServices = new Set<string>([route.sea, route.lcl, route.air, route.ddp]);
-export default function VietnameseCorePages({path}:{path:string}) {
+export default function VietnameseCorePages({path,freightDestinations}:{path:string;freightDestinations?:readonly (readonly [string,string])[]}) {
  const copy=vietnamesePageCopy[path];
  const intent = freightServices.has(path) ? 'Freight Export' : path===route.inspection || path===route.consolidation ? inspection : sourcing;
  const breadcrumbParent=freightServices.has(path)&&path!==route.sea ? route.sea : [route.supplier,route.inspection,route.consolidation].some(x=>x===path) ? route.sourcing : undefined;
@@ -75,5 +75,9 @@ export default function VietnameseCorePages({path}:{path:string}) {
     {copy.sections.map(([title,body],i)=>{ const Icon=[PackageSearch,ClipboardList,freightServices.has(path)?Ship:Truck][i];return <article key={title}><Icon size={23} aria-hidden="true"/><h2>{title}</h2><p>{body}</p></article>; })}
    </section>}
    <nav className="gulf-section vi-core-links" aria-label="Nội dung liên quan">{links.map(link=><a key={link} href={link}>{vietnameseLabels[link]} <ArrowRight size={15} aria-hidden="true"/></a>)}</nav>
+   {freightDestinations?.length ? <section className="gulf-section" aria-labelledby="vi-sea-destinations">
+     <h2 id="vi-sea-destinations">Chọn quốc gia nhận hàng</h2>
+     <ul className="vi-core-links">{freightDestinations.map(([href,name]) => <li key={href}><a href={href}>{name} <ArrowRight size={15} aria-hidden="true"/></a></li>)}</ul>
+   </section> : null}
  </div></main>;
 }

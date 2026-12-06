@@ -1,4 +1,5 @@
 import { foodProcessingRoutes } from '../food-processing/pages.mjs';
+import { merchandisingPaths } from '../refrigeration/merchandisingRoutes.mjs';
 import { thaiRoutes } from '../thai-preview/routes.mjs';
 
 const base = path => path.replace(/\/+$/, '') || '/';
@@ -24,6 +25,7 @@ export const vietnameseRoutes = {
   consolidation: '/vi/sourcing-services/consolidation-export/',
 };
 export const vietnameseFoodRoutes = foodProcessingRoutes.map(path => '/vi' + path + '/');
+export const vietnameseMerchandisingRoutes = merchandisingPaths.map(path => '/vi' + path + '/');
 export const vietnameseFilmGuideRoutes = [
  '/vi/screen-protectors/guides/',
  '/vi/screen-protectors/guides/price-differences/',
@@ -36,7 +38,7 @@ export const vietnameseCoastalMarketRoutes = ['sri-lanka','greece','portugal']
  .map(country => '/vi/shipping-from-china-to-' + country + '/');
 export const vietnamesePortMarketRoutes = ['italy','morocco','belgium','poland','sweden','turkey']
  .map(country => '/vi/shipping-from-china-to-' + country + '/');
-export const vietnameseImplementedRoutes = new Set([...Object.values(vietnameseRoutes), ...vietnameseFoodRoutes, ...vietnameseFilmGuideRoutes, ...vietnameseFreightMarketRoutes, ...vietnameseCoastalMarketRoutes, ...vietnamesePortMarketRoutes]);
+export const vietnameseImplementedRoutes = new Set([...Object.values(vietnameseRoutes), ...vietnameseFoodRoutes, ...vietnameseMerchandisingRoutes, ...vietnameseFilmGuideRoutes, ...vietnameseFreightMarketRoutes, ...vietnameseCoastalMarketRoutes, ...vietnamesePortMarketRoutes]);
 export const vietnamesePlannedRoutes = new Set(Object.values(thaiRoutes).map(path => path.replace(/^\/th\//, '/vi/')));
 vietnamesePlannedRoutes.add('/vi/shipping-from-china-to-portugal/');
 
