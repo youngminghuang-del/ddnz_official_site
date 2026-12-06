@@ -1,3 +1,12 @@
+import LocalizedPowerPage from '../portable-power-catalogue/LocalizedPowerPage';
+import LocalizedCoolingContent from '../outdoor-sourcing/LocalizedCoolingContent.jsx';
+import InductionCookingContent from '../commercial-kitchen/InductionCookingContent';
+import CookingSelectionContent from '../commercial-kitchen/CookingSelectionContent';
+import { useSharedKitchenList } from '../commercial-kitchen/components/SharedKitchenList';
+import LocalizedCategoryContent from '../commercial-kitchen/LocalizedCategoryContent';
+import RefrigerationContent from '../refrigeration/RefrigerationContent';
+import { MerchandisingContent } from '../refrigeration/MerchandisingContent';
+import { thaiPreviewBasePath } from './routes.mjs';
 import { isNewMarket } from '../freight/new-markets/model';
 import NewMarketContent from '../freight/new-markets/NewMarketContent';
 import CoffeeContent from '../coffee/CoffeeContent';
@@ -48,14 +57,29 @@ import '../commercial-kitchen/styles/kitchen.css';
 import '../commercial-kitchen/styles/localized-kitchen.css';
 import '../freight/market-preparation.css';
 import '../freight/gulf-stories.css';
+import '../refrigeration/catalogue.css';
+import '../commercial-kitchen/styles/induction-catalogue.css';
+import '../commercial-kitchen/styles/category.css';
+import '../commercial-kitchen/components/shared-kitchen-list.css';
+import '../outdoor-sourcing/outdoor.css';
+import '../outdoor-sourcing/ac.css';
+import '../outdoor-sourcing/fridge.css';
+import '../outdoor-sourcing/cooling-localized.css';
+import '../portable-power-catalogue/portable-power-catalogue.css';
 import './thai-preview.css';
+
+function ThaiCooking({group}:{group?:'steam'|'noodle'|'round'}) {
+  const {add,count,status}=useSharedKitchenList('th');
+  return group ? <CookingSelectionContent group={group} locale="th" onAdd={add} count={count} status={status} />
+    : <InductionCookingContent locale="th" onAdd={add} count={count} status={status} />;
+}
 
 const path = (name: string) => name.replace(/\/?$/, '/');
 
 export default function ThaiPreview({ pathname }: { pathname?: string } = {}) {
   const location = useLocation();
   const page = path(pathname ?? location.pathname);
-  const { kind: serviceKind, freightService, meta: searchCopy, food, audioIndex, buyer, packageRoute, packageSlug } = thaiPageIdentity(page);
+  const { kind: serviceKind, freightService, meta: searchCopy, food, audioIndex, buyer, packageRoute, packageSlug, merchPage, kitchenCategory, cookingGroup, cooling } = thaiPageIdentity(page);
   const destination = page.match(/^\/th\/shipping-from-china-to-([^/]+)\/$/)?.[1] ?? '';
   const isFreight = page === thaiRoutes.freight;
   const [privacy, setPrivacy] = useState(false);
@@ -76,7 +100,13 @@ export default function ThaiPreview({ pathname }: { pathname?: string } = {}) {
     <ThaiPageSchema route={page} />
     <ThaiSiteHeader page={page} />
     {page === thaiRoutes.audio ? <AudioContent locale="th" />
+      : page === thaiRoutes.portablePower ? <LocalizedPowerPage language="th" />
+      : cooling ? <LocalizedCoolingContent locale="th" kind={cooling.kind} />
       : audioIndex >= 0 ? <AudioCategoryContent index={audioIndex} locale="th" />
+      : page === thaiRoutes.refrigeration ? <RefrigerationContent locale="th" />
+      : page === thaiRoutes.induction || cookingGroup ? <ThaiCooking key={page} group={cookingGroup} />
+      : kitchenCategory ? <LocalizedCategoryContent key={page} category={kitchenCategory} locale="th" />
+      : merchPage ? <MerchandisingContent path={thaiPreviewBasePath(page)} locale="th" />
       : page === thaiRoutes.coffee ? <CoffeeContent locale="th" />
       : page === thaiRoutes.kitchen ? <LocalizedKitchenContent locale="th" activeAnchor={location.hash} />
       : packageRoute ? <LocalizedPackageContent key={packageRoute} locale="th" slug={packageSlug} />

@@ -1,5 +1,18 @@
+import powerCatalogue from '../portable-power-catalogue/catalogue.json';
+import powerCopy from '../portable-power-catalogue/th.json';
+import {acProducts} from '../outdoor-sourcing/ac-catalog.mjs';
+import {fridgeProducts} from '../outdoor-sourcing/fridge-catalog.mjs';
+import coolingCopy from '../outdoor-sourcing/locales/th.json';
 import { buyerGuideForPath, buyerLocales, buyerMeta, buyerGroupPath } from '../buyer-guides/data.mjs';
 import { thaiNewMarketCopy } from '../freight/new-markets/thaiCopy';
+import { getInductionPage, inductionPageSchema } from '../commercial-kitchen/data/inductionPage.mjs';
+import { cookingSelectionGroup, getCookingSelectionPage, cookingSelectionSchema } from '../commercial-kitchen/data/cookingSelectionPages.mjs';
+import { categoryMeta as kitchenCategoryMeta, translatedCategorySchema } from '../commercial-kitchen/categoryLocalization';
+import { kitchenCategories } from '../commercial-kitchen/data/categories.mjs';
+import { merchandisingMetadata } from '../refrigeration/MerchandisingContent';
+import { merchandisingPages } from '../refrigeration/merchandisingModels.mjs';
+import { refrigerationMeta, refrigerationCopy } from '../refrigeration/copy';
+import refrigerationMerchandisingCopy from '../refrigeration/merchandising-copy.json';
 import { coffeeMeta, coffeeCopy } from '../coffee/data.mjs';
 import { getLocalizedKitchenMetadata } from '../commercial-kitchen/data/localization.mjs';
 import { packageMeta, packageCopy } from '../commercial-kitchen/packageLocalization';
@@ -76,6 +89,10 @@ const countries = {
 };
 
 const equipmentPages = {
+  [thaiRoutes.portablePower]: {
+    copy: powerCopy,
+    models: powerCatalogue.map((model, index) => [model.code, powerCopy.names[index]]),
+  },
   [thaiRoutes.bicycles]: {
     copy: bicycleCopy.th,
     models: bicycleCatalogue.map((model, index) => [model.code, bicycleCopy.th.names[index]]),
@@ -83,6 +100,21 @@ const equipmentPages = {
   [thaiRoutes.homeStorage]: {
     copy: storageCopy.th,
     models: storageCatalogue.map((model, index) => [model.code, storageCopy.th.products[index][0]]),
+  },
+};
+
+const coolingPages = {
+  [thaiRoutes.portableAc]: {
+    kind: 'ac', crumb: coolingCopy.ac,
+    title: coolingCopy.acTitle + ' | DDNZ',
+    description: 'เทียบแอร์พกพาสำหรับเต็นท์และรถบ้าน SOG-1, SOG-2, IOG-1+ เลือกไฟ 110/220 V และโหมดเย็นหรือเย็น–ร้อน เริ่ม 20 เครื่องต่อสเปก',
+    models: acProducts,
+  },
+  [thaiRoutes.portableFridge]: {
+    kind: 'fridge', crumb: coolingCopy.fridge,
+    title: coolingCopy.fridgeTitle + ' | DDNZ',
+    description: 'เปรียบเทียบตู้เย็นรถยนต์ 12/24 V แบบคอมเพรสเซอร์ 15–100 ลิตร รุ่นสองช่อง รุ่นอะลูมิเนียม และราคา UOG-30 ตามจำนวนสั่ง',
+    models: fridgeProducts,
   },
 };
 
@@ -105,6 +137,7 @@ export function thaiPageIdentity(route: string) {
   const freightCopy = freightService ? thaiModernFreightCopy[freightService] : undefined;
   const country = countries[route];
   const equipment = equipmentPages[route];
+  const cooling = coolingPages[route];
   const food = route.startsWith(thaiFoodRoot) ? localizedFoodPage(thaiPreviewBasePath(route), 'th') : null;
   const audioIndex = categoryIndex(route);
   const audio = route === thaiRoutes.audio
@@ -115,24 +148,32 @@ export function thaiPageIdentity(route: string) {
   const packageSlug = packageRoute && route !== thaiKitchenPackageRoot ? packageRoute.split('/').at(-1) : undefined;
   const kitchen = route === thaiRoutes.kitchen ? getLocalizedKitchenMetadata('th') : undefined;
   const coffee = route === thaiRoutes.coffee ? coffeeMeta('th') : undefined;
+  const materialPath = thaiPreviewBasePath(route);
+  const merchPage = Object.hasOwn(merchandisingPages,materialPath) ? merchandisingPages[materialPath] : undefined;
+  const refrigeration = route === thaiRoutes.refrigeration ? refrigerationMeta('th') : merchPage ? merchandisingMetadata(materialPath,'th') : undefined;
+  const kitchenCategory = kitchenCategories.find(category => category.path === materialPath + '/');
+  const categorySearch = kitchenCategory ? kitchenCategoryMeta(kitchenCategory, 'th') : undefined;
+  const cookingGroup = cookingSelectionGroup(materialPath);
+  const cooking = route === thaiRoutes.induction ? getInductionPage('th') : cookingGroup ? getCookingSelectionPage(cookingGroup,'th') : undefined;
   const buyer = buyerGuideForPath(route);
   const buyerCopy = buyer && buyerLocales.th.guides[buyer.id];
   const buyerParent = buyer && thaiPreviewDestination(buyerGroupPath(buyer.group));
-  const crumb = service?.breadcrumb ?? freightCopy?.title ?? special?.crumb ?? country?.title ?? food?.title ?? equipment?.copy.heading ?? audio?.crumb ?? buyerCopy?.card ?? packageSearch?.title.split(' | ')[0] ?? (kitchen ? 'อุปกรณ์ครัวเชิงพาณิชย์' : coffee ? coffeeCopy('th').nav : content.crumb);
-  const meta = service ?? (freightCopy ? { title: freightCopy.title + ' | DDNZ Global', description: freightCopy.intro } : special ?? (country ? { title: country.searchTitle, description: country.description } : food ? localizedFoodMeta(food, 'th') : equipment ? { title: equipment.copy.title, description: equipment.copy.summary } : audio ?? (buyer ? buyerMeta(buyer, 'th') : packageSearch ?? kitchen ?? coffee ?? content.meta)));
+  const crumb = service?.breadcrumb ?? freightCopy?.title ?? special?.crumb ?? country?.title ?? food?.title ?? equipment?.copy.heading ?? cooling?.crumb ?? audio?.crumb ?? buyerCopy?.card ?? cooking?.title.split(' | ')[0] ?? categorySearch?.title.split(' | ')[0] ?? packageSearch?.title.split(' | ')[0] ?? (refrigeration ? (merchPage ? refrigerationMerchandisingCopy.th[merchPage.label] : refrigerationCopy.th.title) : kitchen ? 'อุปกรณ์ครัวเชิงพาณิชย์' : coffee ? coffeeCopy('th').nav : content.crumb);
+  const meta = service ?? (freightCopy ? { title: freightCopy.title + ' | DDNZ Global', description: freightCopy.intro } : special ?? (country ? { title: country.searchTitle, description: country.description } : food ? localizedFoodMeta(food, 'th') : equipment ? { title: equipment.copy.title, description: equipment.copy.summary } : cooling ?? audio ?? (buyer ? buyerMeta(buyer, 'th') : packageSearch ?? kitchen ?? coffee ?? refrigeration ?? categorySearch ?? cooking ?? content.meta)));
   const items = route === thaiRoutes.home ? [] : [
     { name: labels.home, path: thaiRoutes.home },
     ...(kind ? [{ name: labels.sourcing, path: thaiRoutes.sourcing }] : []),
-    ...(food || equipment || audio || packageRoute || kitchen || coffee ? [{ name: labels.products, path: thaiRoutes.products }] : []),
+    ...(food || equipment || cooling || audio || packageRoute || kitchen || coffee || refrigeration || kitchenCategory || cooking ? [{ name: labels.products, path: thaiRoutes.products }] : []),
     ...(food && food.kind !== 'hub' ? [{ name: foodLocales.th.ui.catalogueTitle, path: thaiFoodRoot }] : []),
-    ...(coffee ? [{ name:'อุปกรณ์ครัวเชิงพาณิชย์', path:thaiRoutes.kitchen }] : []),
+    ...(merchPage ? [{name:refrigerationMerchandisingCopy.th.refrigeration,path:thaiRoutes.refrigeration}] : []),
+    ...(coffee || kitchenCategory || cooking ? [{ name:'อุปกรณ์ครัวเชิงพาณิชย์', path:thaiRoutes.kitchen }] : []),
     ...(packageSlug ? [{ name:packageCopy.th.ui.title, path:thaiKitchenPackageRoot }] : []),
     ...(buyer ? [{ name: buyerParent ? buyerLocales.th[buyer.group] : labels.products, path: buyerParent || thaiRoutes.products }] : []),
     ...(audioIndex >= 0 ? [{ name: categoryCopy.th.ui[0], path: thaiRoutes.audio }] : []),
     ...(route === thaiRoutes.ddp || country ? [{ name: 'ขนส่งทางเรือ', path: thaiRoutes.sea }] : []),
     { name: crumb, path: route },
   ];
-  return { meta, crumb, items, kind, freightService, food, equipment, audio, audioIndex, buyer, packageRoute, packageSlug, kitchen, coffee };
+  return { meta, crumb, items, kind, freightService, food, equipment, cooling, audio, audioIndex, buyer, packageRoute, packageSlug, kitchen, coffee, merchPage, kitchenCategory, cooking, cookingGroup };
 }
 
 export function ThaiBreadcrumbs({ route, className }: {
@@ -151,13 +192,13 @@ export function ThaiBreadcrumbs({ route, className }: {
 }
 
 export function ThaiPageSchema({ route }: { route: string }) {
-  const { meta, crumb, items, kind, freightService, food, equipment, audio, audioIndex, packageRoute, kitchen, coffee } = thaiPageIdentity(route);
+  const { meta, crumb, items, kind, freightService, food, equipment, cooling, audio, audioIndex, packageRoute, kitchen, coffee, merchPage, kitchenCategory, cooking, cookingGroup } = thaiPageIdentity(route);
   const url = ARTICLE_SITE_URL + route;
   const country = route === thaiRoutes.freight ? 'ประเทศไทย' : countries[route]?.name;
   const isFreightService = Boolean(country || freightService || specialize[route]);
   const isService = Boolean(kind || isFreightService);
   const page = {
-    '@type': route === thaiRoutes.quote ? 'ContactPage' : route === thaiRoutes.insights || food || equipment || audio || packageRoute || kitchen ? 'CollectionPage' : route === thaiRoutes.about ? 'AboutPage' : 'WebPage',
+    '@type': route === thaiRoutes.quote ? 'ContactPage' : route === thaiRoutes.insights || food || equipment || cooling || audio || packageRoute || kitchen || coffee || merchPage || kitchenCategory || cooking || route===thaiRoutes.refrigeration ? 'CollectionPage' : route === thaiRoutes.about ? 'AboutPage' : 'WebPage',
     '@id': url + '#webpage',
     url,
     name: meta.title,
@@ -188,6 +229,23 @@ export function ThaiPageSchema({ route }: { route: string }) {
     } : audioCategorySchema(audioIndex, 'th')['@graph'].find(item => item['@type'] === 'ItemList');
     if (catalogue) graph.push({ ...catalogue, '@id': url + '#models' });
   }
+  if (cooking) {
+    const pageSchema = cookingGroup ? cookingSelectionSchema(cookingGroup,'th')['@graph'][0] : inductionPageSchema('th')['@graph'][0];
+    const models = 'mainEntity' in pageSchema && pageSchema.mainEntity;
+    if (models) graph.push({...models,'@id':url+'#models'});
+  }
+  if (kitchenCategory) {
+    const models = translatedCategorySchema(kitchenCategory,'th').mainEntity;
+    if (models) graph.push({...models,'@id':url+'#models'});
+  }
+  if (merchPage) graph.push({
+    '@type':'ItemList',
+    '@id':url + '#models',
+    itemListElement:merchPage.groups.flatMap(group=>group.models).map((model,index)=>({
+      '@type':'ListItem', position:index+1, name:model.code,
+      url:url+'#'+model.code.toLowerCase(),
+    })),
+  });
   if (coffee) graph.push({
     '@type':'ItemList',
     '@id':url + '#models',
@@ -199,6 +257,15 @@ export function ThaiPageSchema({ route }: { route: string }) {
     if (catalogue.mainEntity) graph.push({ ...catalogue.mainEntity, '@id': url + '#models' });
     if (faq) graph.push(faq);
   }
+  if (cooling) graph.push({
+    '@type': 'ItemList',
+    '@id': url + '#models',
+    name: cooling.crumb,
+    itemListElement: cooling.models.map((model, index) => ({
+      '@type': 'ListItem', position: index + 1, name: model.model,
+      url: url + '#' + cooling.kind + '-' + model.id,
+    })),
+  });
   if (equipment) graph.push({
     '@type': 'ItemList',
     '@id': url + '#models',

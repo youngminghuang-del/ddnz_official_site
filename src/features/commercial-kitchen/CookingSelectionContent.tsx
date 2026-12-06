@@ -1,3 +1,4 @@
+import { ThaiBreadcrumbs } from '../thai-preview/pageIdentity';
 import { SharedKitchenListBar } from './components/SharedKitchenList';
 import InductionCatalogue from './components/InductionCatalogue';
 import { cookingSelectionBreadcrumb, cookingSelections } from './data/cookingSelectionPages.mjs';
@@ -31,10 +32,10 @@ export default function CookingSelectionContent({ group, locale, onAdd, count = 
   const installationId = id + '-installation';
   return <main id="main-content" className={`ddnz-kitchen kitchen-brand induction-page ${id}-page`}
     lang={locale === 'zh' ? 'zh-CN' : locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
-    <nav className="kitchen-breadcrumb wrap" aria-label={navigationCopy[locale].labels[4]}><ol>
+    {locale==='th'?<ThaiBreadcrumbs route={breadcrumb.at(-1)[1]} className="kitchen-breadcrumb wrap" />:<nav className="kitchen-breadcrumb wrap" aria-label={navigationCopy[locale].labels[4]}><ol>
       {breadcrumb.slice(0, -1).map(([name, path]) => <li key={path}><a href={path}>{name}</a></li>)}
       <li aria-current="page">{text.label}</li>
-    </ol></nav>
+    </ol></nav>}
     <section className="section wrap induction-intro-section">
       <div className="induction-intro-copy">
         <h1>{text.heading}</h1>

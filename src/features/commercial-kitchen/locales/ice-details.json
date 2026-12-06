@@ -142,5 +142,23 @@
     "heightNote": "Yükseklik: tabloda 832 mm, görselde ayaklar dahil 890–925 mm belirtiliyor. Kurulum yüksekliğini siparişten önce teyit edin.",
     "enlarge": "Ürün görselini büyüt",
     "close": "Görseli kapat"
+  },
+  "th": {
+    "details": "โครงสร้างและการติดตั้ง",
+    "panel": "แผงด้านหน้า",
+    "stainless": "สเตนเลส",
+    "plastic": "พลาสติกพ่นสี",
+    "display": "ไฟและหน้าจอ",
+    "blue": "ไฟสีน้ำเงิน",
+    "lcdBlue": "LCD ขนาดใหญ่และไฟ LED สีน้ำเงิน",
+    "power": "กำลังไฟตามสเปก",
+    "storage": "ความจุถังน้ำแข็ง",
+    "weight": "น้ำหนักเครื่อง",
+    "cycle": "รอบทำน้ำแข็งตามสเปก",
+    "construction": "โครงสร้าง",
+    "split": "หัวและถังแยก",
+    "heightNote": "ตารางระบุ 832 mm ภาพระบุ 890–925 mm เมื่อรวมขา ให้ยืนยันความสูงจริงก่อนติดตั้ง",
+    "enlarge": "ขยายภาพสินค้า",
+    "close": "ปิดภาพ"
   }
 }

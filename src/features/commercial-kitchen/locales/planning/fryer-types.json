@@ -46,5 +46,11 @@
     "single": "Tek kızartma istasyonu için. Sepet ölçüsünü ve kullanılabilir tezgâh genişliğini kontrol edin.",
     "twin": "İki partiyi aynı anda kızartmak için. Hazne başına kapasiteyi ve elektrik beslemesini kontrol edin.",
     "drain": "Yağ tahliye vanalı 8 L seçenek. Yağ toplama kabı için yeterli yer olup olmadığını kontrol edin."
+  },
+  "th": {
+    "title": "เลือกเตาทอดตามจำนวนอ่าง",
+    "single": "ใช้กับจุดทอดเดียว ตรวจขนาดตะกร้าและหน้าโต๊ะ",
+    "twin": "ทอดสองชุดพร้อมกัน เทียบความจุต่ออ่างและระบบไฟ",
+    "drain": "รุ่น 8 L พร้อมวาล์วถ่ายน้ำมัน ตรวจพื้นที่วางภาชนะรอง"
   }
 }

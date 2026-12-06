@@ -7,6 +7,7 @@ import ServiceOverview from '../sourcing-services/ServiceOverview';
 import ServicePhotoStrip from '../sourcing-services/ServicePhotoStrip';
 import ServiceProcessList from '../sourcing-services/ServiceProcessList';
 import { servicePhotoPlacement } from '../sourcing-services/servicePhotoSelection';
+import thaiCoolingCopy from '../outdoor-sourcing/locales/th.json';
 import PortablePowerEntry from '../portable-power-catalogue/PortablePowerEntry';
 import ElectricBicyclesEntry from '../electric-bicycles/ElectricBicyclesEntry';
 import HomeStorageEntry from '../home-storage/HomeStorageEntry';
@@ -68,7 +69,12 @@ export default function LocalizedOverviewContent({kind,locale}: {kind:OverviewKi
           {categories.map((category,i)=><article key={category.id} id={category.id} className="overflow-hidden ddnz-radius-card border ddnz-line bg-white">
             <img src={category.image} alt={c.categories[i][0]} width="1200" height="800" className="aspect-[3/2] w-full bg-white object-contain" loading="lazy"/>
             <div className="space-y-4 p-6"><h3 className="text-2xl font-bold">{c.categories[i][0]}</h3><p className="leading-7">{c.categories[i][1]}</p><p className="text-sm leading-7 text-slate-600">{c.categories[i][2]}</p><div className="ddnz-control ddnz-surface-soft p-4"><strong>{u.variables}</strong><p className="mt-2 leading-7">{c.categories[i][3]}</p></div>
-            <div className="flex flex-wrap gap-4">{detailLink(category.path)}{category.extra&&detailLink(category.extra,u.compare)}</div><button type="button" className={button} onClick={()=>pick(i)}>{u.scope}</button></div>
+            <div className="flex flex-wrap gap-4">{detailLink(category.path)}{category.extra&&detailLink(category.extra,u.compare)}
+              {locale==='th' && category.id==='outdoor-products' && <>
+                {detailLink('/sourcing/portable-air-conditioners-from-china/',thaiCoolingCopy.ac)}
+                {detailLink('/sourcing/portable-compressor-fridges-from-china/',thaiCoolingCopy.fridge)}
+              </>}
+            </div><button type="button" className={button} onClick={()=>pick(i)}>{u.scope}</button></div>
           </article>)}
           <article className={`${card} flex flex-col justify-center`}><h3 className="text-2xl font-bold">{u.other}</h3><p className="my-5 leading-7">{u.formIntro}</p><button type="button" className={button} onClick={()=>pick(-1)}>{u.quote}</button></article>
         </div></section>

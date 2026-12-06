@@ -304,6 +304,8 @@ def audit(candidate_root, production, groups, index):
                         english_handoffs.add((thai, href, lang or "unspecified"))
     inbound = {}
     for thai in sorted(set(groups) & set(index)):
+        if not contextual_inbound[thai]:
+            issues.append((thai, "missing contextual inbound link from a Thai page"))
         inbound[thai] = {
             "other_language_switches": sorted(source_switches[thai]),
             "thai_contextual_sources": sorted(contextual_inbound[thai]),

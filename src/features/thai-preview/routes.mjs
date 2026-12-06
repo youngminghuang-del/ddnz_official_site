@@ -1,5 +1,6 @@
+import { merchandisingPaths } from '../refrigeration/merchandisingRoutes.mjs';
 import newMarkets from '../freight/new-markets/markets.json' with {type:'json'};
-import { kitchenPackagePath, kitchenPackageScenarioPaths } from '../commercial-kitchen/routes.mjs';
+import { inductionCookingPath, steamCabinetPath, noodleCookerPath, soupBunCookerPath, kitchenCategoryPaths, kitchenPackagePath, kitchenPackageScenarioPaths } from '../commercial-kitchen/routes.mjs';
 import { buyerGuidePaths } from '../buyer-guides/routes.mjs';
 import { audioCategoryPaths, audioCategoryRoot } from '../audio/category-routes.mjs';
 import { foodProcessingRoutes } from '../food-processing/pages.mjs';
@@ -46,10 +47,18 @@ export const thaiRoutes = {
   sourcing: '/th/sourcing-services/',
   products: '/th/products/',
   kitchen: '/th/sourcing/commercial-kitchen-equipment-from-china/',
+  induction: '/th'+inductionCookingPath+'/',
+  ...Object.fromEntries([steamCabinetPath,noodleCookerPath,soupBunCookerPath].map(path => [path,'/th'+path+'/'])),
   coffee: '/th/sourcing/commercial-coffee-machines-from-china/',
+  portablePower: '/th/sourcing/portable-power-stations-from-china/',
+  portableAc: '/th/sourcing/portable-air-conditioners-from-china/',
+  portableFridge: '/th/sourcing/portable-compressor-fridges-from-china/',
+  refrigeration: '/th/refrigeration-equipment/',
+  ...Object.fromEntries(merchandisingPaths.map(path => [path,'/th'+path+'/'])),
   audio: '/th' + audioCategoryRoot + '/',
   ...thaiAudioRoutes,
   ...thaiKitchenPackageRoutes,
+  ...Object.fromEntries(kitchenCategoryPaths.map(path => [path, '/th'+path+'/'])),
   ...Object.fromEntries(buyerGuidePaths.map(path => [path, '/th' + path + '/'])),
   bicycles: '/th/sourcing/electric-bicycles-from-china/',
   homeStorage: '/th/sourcing/home-energy-storage-from-china/',

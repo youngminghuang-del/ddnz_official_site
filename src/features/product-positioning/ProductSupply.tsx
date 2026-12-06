@@ -35,15 +35,16 @@ export function ProductSupplyRange(){
  const thai = useThaiHomepage();
  const c=thai ? thaiSupply : supplyPositioning[language];
  const localPath=(path:string,englishOnly=false)=>thai ? thaiHomePath(path) : englishOnly?path:navigationPath(path,language);
+ const targetLanguage=(href:string,englishOnly=false)=>thai?(href.startsWith('/th/')?'th':'en'):englishOnly?'en':undefined;
  return <section id="product-categories" className="supply-range" aria-labelledby="supply-range-heading"><div className="supply-inner">
-  <div className="supply-range-heading"><div><p className="supply-eyebrow">DDNZ GLOBAL</p><h2 id="supply-range-heading">{c.range}</h2><p>{c.rangeIntro}</p></div><a href={localPath('/products/')} hrefLang={thai ? 'th' : undefined}>{c.catalogue} →</a></div>
+  <div className="supply-range-heading"><div><p className="supply-eyebrow">DDNZ GLOBAL</p><h2 id="supply-range-heading">{c.range}</h2><p>{c.rangeIntro}</p></div><a href={localPath('/products/')} hrefLang={targetLanguage(localPath('/products/'))}>{c.catalogue} →</a></div>
   <div className="supply-product-grid">{products.map((p,index)=>{
    const text=thai ? thaiSupply.products[index] : language==='en'||language==='zh'?p[language]:roleExtras[language]!.products[index],Icon=p.icon||BatteryCharging;
    const href=p.path?localPath(p.path,p.englishOnly):buildQuoteHref({intent:'Product Sourcing',language,source:'home_product_'+p.id,subcategory:p.en[0]});
    return <article key={p.id} id={`range-${p.id}`} className="supply-product-card">
-    <a className="supply-product-visual" href={href} hrefLang={thai || p.englishOnly?'en':undefined} aria-label={text[0]}>{p.image?<img src={p.image} alt={text[0]} width="800" height="500" loading="lazy"/>:<div className="supply-category-illustration" aria-hidden="true"><Icon strokeWidth={1.25}/></div>}</a>
-    <div className="supply-product-body"><h3><a href={href} hrefLang={thai || p.englishOnly?'en':undefined}>{text[0]} <span aria-hidden="true">↗</span></a></h3><p>{text[1]}</p>
-     {p.links?<div className="supply-category-links">{p.links.map(link=><a key={link.path} href={localPath(link.path)} hrefLang={thai ? 'en' : undefined}>{thai ? thaiSupply.links[productLinkLabels.indexOf(link.en)] : language==='en'||language==='zh'?link[language]:roleExtras[language]!.links[productLinkLabels.indexOf(link.en)]} ↗</a>)}</div>:<a className="supply-category-action" href={href} hrefLang={thai || p.englishOnly?'en':undefined}>{thai ? thaiSupply.explore : language==='zh'?'查看产品':language==='en'?'Explore products':roleExtras[language]!.explore} ↗</a>}
+    <a className="supply-product-visual" href={href} hrefLang={targetLanguage(href,p.englishOnly)} aria-label={text[0]}>{p.image?<img src={p.image} alt={text[0]} width="800" height="500" loading="lazy"/>:<div className="supply-category-illustration" aria-hidden="true"><Icon strokeWidth={1.25}/></div>}</a>
+    <div className="supply-product-body"><h3><a href={href} hrefLang={targetLanguage(href,p.englishOnly)}>{text[0]} <span aria-hidden="true">↗</span></a></h3><p>{text[1]}</p>
+     {p.links?<div className="supply-category-links">{p.links.map(link=><a key={link.path} href={localPath(link.path)} hrefLang={targetLanguage(localPath(link.path))}>{thai ? thaiSupply.links[productLinkLabels.indexOf(link.en)] : language==='en'||language==='zh'?link[language]:roleExtras[language]!.links[productLinkLabels.indexOf(link.en)]} ↗</a>)}</div>:<a className="supply-category-action" href={href} hrefLang={targetLanguage(href,p.englishOnly)}>{thai ? thaiSupply.explore : language==='zh'?'查看产品':language==='en'?'Explore products':roleExtras[language]!.explore} ↗</a>}
     </div>
    </article>;
   })}</div>

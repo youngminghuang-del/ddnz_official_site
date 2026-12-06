@@ -201,7 +201,7 @@ export default function LocalizedKitchenContent({ locale, activeAnchor = '', ini
               <img src={item.image} alt="" width="64" height="48" decoding="async"/>
               <div><strong>{purchaseLabels[index]}</strong></div><span aria-hidden="true">{index === 0 ? '↓' : locale === 'ar' ? '↖' : '↗'}</span>
             </a>)}
-          </nav><div className="markets">{Object.values(t.countries).map(country => <span key={country}>{country}</span>)}</div><GulfKitchenEntry locale={locale} href={chinese ? chineseProjectPlanningHref : undefined}/></div>
+          </nav>{locale==='th' && <a className="text-link" href={thaiRoutes.induction}>ดูแค็ตตาล็อกเตาแม่เหล็กไฟฟ้าเชิงพาณิชย์ ↗</a>}<div className="markets">{Object.values(t.countries).map(country => <span key={country}>{country}</span>)}</div><GulfKitchenEntry locale={locale} href={chinese ? chineseProjectPlanningHref : undefined}/></div>
         <CatalogueHeroMedia src="/commercial-kitchen-media/kitchen-hero.webp" alt={u.heroAlt} scene language={locale} items={['ice-49-studio-v2.png','ZH-8A.webp','juice-1200.webp'].map((image,i)=>({src:'/commercial-kitchen-media/'+image,label:kitchenHeroLabels[locale==='zh-cn'?'zh':locale][i],href:'#commercial-kitchen-equipment'}))}/>
  </section>
       <section className="section wrap" id="commercial-kitchen-equipment" tabIndex={-1} aria-labelledby="localized-catalog-title">

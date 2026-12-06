@@ -1,5 +1,6 @@
 import {iceUseModels} from './data/iceUseModels.mjs';
 import {additionalCookingModels} from './data/additionalCookingModels.mjs';
+import th from './locales/categories/th.json';
 import zh from './locales/categories/zh.json';
 import es from './locales/categories/es.json';
 import ar from './locales/categories/ar.json';
@@ -9,7 +10,7 @@ import pt from './locales/categories/pt.json';
 import tr from './locales/categories/tr.json';
 import {kitchenCategories,categoryProducts} from './data/categories.mjs';
 import {foodPrefix,foodLanguages} from '../food-processing/localization';
-export const categoryCopy={zh,es,ar,ru,fr,pt,tr};
+export const categoryCopy={zh,es,ar,ru,fr,pt,tr,th};
 export type CategoryLocale=keyof typeof categoryCopy;
 export const categoryAlternates=(path:string)=>foodLanguages.map(hrefLang=>({hrefLang,href:`https://www.ddnzglobal.com${foodPrefix(hrefLang)}${path}`}));
 export function categoryMeta(category:any,locale:CategoryLocale){const i=kitchenCategories.indexOf(category),c=categoryCopy[locale];return {title:`${c.titles[i]} | DDNZ`,description:c.intros[i]};}
