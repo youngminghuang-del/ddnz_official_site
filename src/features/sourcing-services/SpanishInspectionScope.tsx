@@ -5,7 +5,7 @@ export default function SpanishInspectionScope({ quoteHref }: { quoteHref: strin
       <div className="mt-5 grid gap-4 md:grid-cols-2">
         <article className="flex flex-col rounded-xl border border-slate-200 p-5">
           <h3 className="text-xl font-bold">Inspección de producto</h3>
-          <p className="mt-2">Durante la producción o antes del embarque, revisa un lote según el alcance acordado. El informe documenta cantidades, defectos, pruebas funcionales y empaque con fotos cuando corresponda.</p>
+          <p className="mt-2">Durante la producción o antes del embarque, revisamos el lote según el alcance acordado. El informe documenta las cantidades verificadas, los defectos observados, las pruebas funcionales y el estado del embalaje, con fotos cuando corresponda.</p>
           <figure className="mt-auto pt-4">
             <img
               src="/images/posts/cairo-mixed-phone-cases-screen-protectors-packing/open-cartons-content-check.webp"
@@ -21,7 +21,7 @@ export default function SpanishInspectionScope({ quoteHref }: { quoteHref: strin
         </article>
         <article className="flex flex-col rounded-xl border border-slate-200 p-5">
           <h3 className="text-xl font-bold">Auditoría de fábrica</h3>
-          <p className="mt-2">Antes de aprobar una planta, define qué procesos, equipos y controles deben comprobarse. El informe recoge los registros revisados, las observaciones de la visita y los puntos pendientes.</p>
+          <p className="mt-2">Antes de aprobar una fábrica, defina qué procesos, equipos y controles deben comprobarse. El informe recoge los registros revisados, las observaciones de la visita y los puntos pendientes.</p>
           <figure className="mt-auto pt-4">
             <img
               src="/images/product-showcase/kitchen/kitchen-factory-inspection-sanitized.webp"

@@ -228,8 +228,8 @@ const LOCALIZED_COPY: Record<Language, Partial<InquiryCopy>> = {
     successTitle: 'تم استلام الموجز', successText: 'تم تحويل الطلب إلى فريق DDNZ في الصين. سنراجع النطاق قبل طلب المعلومات الناقصة.', successNext: 'للطلب العاجل يمكن المتابعة عبر واتساب.', whatsapp: 'المتابعة عبر واتساب',
   },
   pt: {
-    badgeSourcing: 'Brief de sourcing DDNZ', badgeExisting: 'Brief de inspeção e consolidação DDNZ',
-    headlineSourcing: 'Conte-nos o que você precisa comprar na China', headlineExisting: 'Coloque seus pedidos sob uma equipe responsável na China',
+    badgeSourcing: 'Cotação de compra · DDNZ', badgeExisting: 'Inspeção e consolidação · DDNZ',
+    headlineSourcing: 'Conte-nos o que você precisa comprar na China', headlineExisting: 'Solicite inspeção ou consolidação na China',
     introSourcing: 'Informe o produto, destino e objetivo do pedido. Avaliaremos fornecedores, especificações e a rota de exportação.', introExisting: 'Descreva o que já foi pedido e a situação atual. Definiremos inspeção, acompanhamento, consolidação e exportação.',
     trustOrigin: 'Equipe de controle em Guangzhou', trustReply: 'Análise em 1 dia útil', trustPrivacy: 'Suas informações são privadas',
     stepLabel: 'Etapa', scopeStep: 'Produto', readinessStep: 'Preparação', contactStep: 'Contato',
@@ -237,10 +237,10 @@ const LOCALIZED_COPY: Record<Language, Partial<InquiryCopy>> = {
     category: 'Categoria do produto', destination: 'Mercado de destino', destinationPlaceholder: 'País ou mercado principal', productSourcing: 'Produto ou especificação', productExisting: 'Resumo dos pedidos',
     servicesTitleSourcing: 'Que apoio você precisa na China?', servicesTitleExisting: 'Quais serviços você precisa?', servicesHint: 'Selecione todas as opções necessárias.', readinessTitleSourcing: 'Volume esperado', readinessTitleExisting: 'Situação atual do pedido',
     timeline: 'Prazo desejado', timelinePlaceholder: 'Selecione um prazo', timelineFast: 'Em até 30 dias', timelineQuarter: '1–3 meses', timelinePlanning: 'Planejando / comparando', timelineFlexible: 'Ainda não sei',
-    contactTitle: 'Onde devemos enviar a análise?', contactDesc: 'Informe seu nome e uma forma de contato. Confirmaremos depois os detalhes que faltarem.', name: 'Nome / empresa', namePlaceholder: 'Seu nome ou empresa', email: 'E-mail comercial', phone: 'Telefone / WhatsApp', notes: 'Outras informações (opcional)', contactHint: 'E-mail ou telefone / WhatsApp—um é suficiente.',
-    back: 'Voltar', continue: 'Continuar', submitSourcing: 'Enviar brief de sourcing', submitExisting: 'Enviar brief de inspeção', submitting: 'Enviando…',
+    contactTitle: 'Onde devemos enviar a análise?', contactDesc: 'Informe seu nome e uma forma de contato. Confirmaremos depois os detalhes que faltarem.', name: 'Nome / empresa', namePlaceholder: 'Seu nome ou empresa', email: 'E-mail comercial', phone: 'Telefone / WhatsApp', notes: 'Outras informações (opcional)', contactHint: 'Informe pelo menos um contato: e-mail, telefone ou WhatsApp.',
+    back: 'Voltar', continue: 'Continuar', submitSourcing: 'Enviar solicitação de cotação', submitExisting: 'Enviar solicitação de inspeção', submitting: 'Enviando…',
     scopeError: 'Selecione uma categoria, descreva o produto ou pedido e informe o mercado.', servicesError: 'Selecione pelo menos um serviço e uma opção de preparação.', contactError: 'Informe seu nome e e-mail ou telefone / WhatsApp.', emailError: 'Informe um e-mail válido.',
-    successTitle: 'Brief recebido', successText: 'Sua solicitação foi encaminhada à equipe DDNZ na China. Avaliaremos o escopo antes de pedir informações adicionais.', successNext: 'Para um pedido urgente, continue pelo WhatsApp.', whatsapp: 'Continuar no WhatsApp',
+    successTitle: 'Solicitação recebida', successText: 'Sua solicitação foi encaminhada à equipe DDNZ na China. Avaliaremos o escopo antes de pedir informações adicionais.', successNext: 'Para um pedido urgente, continue pelo WhatsApp.', whatsapp: 'Continuar no WhatsApp',
   },
   tr: {
     badgeSourcing: 'DDNZ tedarik talebi', badgeExisting: 'DDNZ denetim ve konsolidasyon talebi',
@@ -277,7 +277,7 @@ const SERVICE_LABELS: Record<Language, { sourcing: Array<[string, string]>; exis
   fr: { sourcing: [['Sélection fournisseurs', 'Recherche et présélection des usines'], ['Échantillons & specs', 'Coordination et contrôle des spécifications'], ['Comparaison des prix', 'Offres comparables et revue commerciale'], ['Sourcing + export', 'Coordination jusqu’à la livraison groupée']], existing: [['Suivi fournisseur', 'Production et préparation'], ['Inspection sur site', 'Checklist QC, photos et rapport'], ['Consolidation', 'Collecte auprès de plusieurs fournisseurs'], ['Export & fret', 'Documents, réservation et livraison']] },
   es: { sourcing: [['Selección de proveedores', 'Búsqueda y evaluación inicial'], ['Muestras y especificaciones', 'Coordinación y comprobación'], ['Comparación de precios', 'Cotizaciones comparables y revisión'], ['Compra + exportación', 'Coordinación hasta la entrega consolidada']], existing: [['Seguimiento de proveedor', 'Producción y preparación'], ['Inspección en origen', 'Checklist, fotos e informe'], ['Consolidación', 'Recogida de varios proveedores'], ['Exportación y transporte', 'Documentos, reserva y entrega']] },
   ar: { sourcing: [['قائمة الموردين', 'البحث والفحص الأولي للمصانع'], ['العينات والمواصفات', 'تنسيق العينات وفحص المواصفات'], ['مقارنة الأسعار', 'عروض قابلة للمقارنة ومراجعة تجارية'], ['التوريد والتصدير', 'التنسيق حتى التسليم المجمع']], existing: [['متابعة المورد', 'الإنتاج والجاهزية'], ['فحص في الموقع', 'قائمة جودة وصور وتقرير'], ['تجميع الطلبات', 'جمع البضائع من عدة موردين'], ['التصدير والشحن', 'المستندات والحجز والتسليم']] },
-  pt: { sourcing: [['Seleção de fornecedores', 'Busca e avaliação inicial de fábricas'], ['Amostras e especificações', 'Coordenação de amostras e conferência'], ['Comparação de preços', 'Cotações comparáveis e análise comercial'], ['Sourcing + exportação', 'Coordenação até a entrega consolidada']], existing: [['Acompanhamento do fornecedor', 'Produção e preparação'], ['Inspeção no local', 'Checklist de qualidade, fotos e relatório'], ['Consolidação de pedidos', 'Coleta em vários fornecedores'], ['Exportação e transporte', 'Documentos, reserva e entrega']] },
+  pt: { sourcing: [['Seleção de fornecedores', 'Busca e avaliação inicial de fábricas'], ['Amostras e especificações', 'Coordenação de amostras e conferência'], ['Comparação de preços', 'Cotações comparáveis e análise comercial'], ['Compras e exportação', 'Coordenação até a entrega consolidada']], existing: [['Acompanhamento do fornecedor', 'Produção e preparação'], ['Inspeção no local', 'Checklist de qualidade, fotos e relatório'], ['Consolidação de pedidos', 'Coleta em vários fornecedores'], ['Exportação e transporte', 'Documentos, reserva e entrega']] },
   tr: { sourcing: [['Tedarikçi kısa listesi', 'Arama ve ilk fabrika taraması'], ['Numune ve özellikler', 'Numune koordinasyonu ve kontroller'], ['Fiyat karşılaştırması', 'Karşılaştırılabilir teklifler ve ticari inceleme'], ['Tam tedarik + ihracat', 'Tedarikçiden konsolide teslimata koordinasyon']], existing: [['Tedarikçi takibi', 'Üretim ve hazırlık koordinasyonu'], ['Yerinde denetim', 'Kalite listesi, fotoğraf ve rapor'], ['Sipariş konsolidasyonu', 'Birden fazla tedarikçiden toplama'], ['İhracat ve nakliye', 'Belgeler, rezervasyon ve teslimat']] },
 };
 
@@ -288,7 +288,7 @@ const READINESS_LABELS: Record<Language, { sourcing: string[]; existing: string[
   fr: { sourcing: ['Échantillon / essai', 'Petite commande mixte', 'Commande en gros / conteneur', 'Conseil sur la quantité'], existing: ['Pas encore commandé', 'En production', 'Prêt pour inspection', 'Prêt à collecter'] },
   es: { sourcing: ['Muestra / pedido de prueba', 'Pedido mixto pequeño', 'Pedido a granel / contenedor', 'Necesito orientación'], existing: ['Aún no pedido', 'En producción', 'Listo para inspección', 'Listo para recogida'] },
   ar: { sourcing: ['عينة / طلب تجريبي', 'طلب مختلط صغير', 'طلب بالجملة / حاوية', 'أحتاج نصيحة للكمية'], existing: ['لم يتم الطلب بعد', 'قيد الإنتاج', 'جاهز للفحص', 'جاهز للاستلام'] },
-  pt: { sourcing: ['Amostra / pedido teste', 'Pedido misto pequeno', 'Pedido a granel / contêiner', 'Preciso de orientação de quantidade'], existing: ['Ainda não comprado', 'Em produção', 'Pronto para inspeção', 'Pronto para coleta'] },
+  pt: { sourcing: ['Amostra ou pedido de teste', 'Pedido misto pequeno', 'Pedido em volume ou contêiner completo', 'Preciso de orientação de quantidade'], existing: ['Ainda não comprado', 'Em produção', 'Pronto para inspeção', 'Pronto para coleta'] },
   tr: { sourcing: ['Numune / deneme siparişi', 'Küçük karma sipariş', 'Toplu / konteyner siparişi', 'Miktar önerisi gerekli'], existing: ['Henüz sipariş verilmedi', 'Üretimde', 'Denetime hazır', 'Teslim almaya hazır'] },
 };
 
@@ -750,7 +750,9 @@ export default function TradeSupportInquiry() {
                       <p className="-mt-1 text-xs font-semibold text-slate-500">{copy.contactHint}</p>
                       <div><label htmlFor="trade-notes" className="text-sm font-bold text-[var(--ddnz-ink)]">{copy.notes}</label><textarea id="trade-notes" name="message" rows={3} value={notes} onChange={(event) => setNotes(event.target.value)} className="mt-2 w-full resize-y rounded-xl border border-slate-200 px-4 py-3 text-base outline-none focus:border-[var(--ddnz-purple)] focus:ring-2 focus:ring-[var(--ddnz-purple)]/15" placeholder={copy.notesPlaceholder} /></div>
                     </div>
-                    <ValidationError errors={formState.errors} className="mt-3 text-sm text-red-600" />
+                    {language === 'pt' ? formState.errors && (
+                      <p role="alert" className="mt-3 text-sm text-red-600">Não foi possível enviar a solicitação. Confira os dados de contato e tente novamente.</p>
+                    ) : <ValidationError errors={formState.errors} className="mt-3 text-sm text-red-600" />}
                   </div>
                 ) : null}
 

@@ -23,6 +23,9 @@ const documentExamplesLink: Record<NewMarketLocale, string> = {
 export default function NewMarketContent({country,locale}:{country:NewMarket;locale:NewMarketLocale}){
  const c=marketCopy(locale),m=marketInfo(country),meta=newMarketMetadata(country,locale),prefix=marketPrefix(locale),region=m.region==='latin-america'?c.latin:m.region==='west-africa'?c.west:m.region==='central-africa'?c.central:marketRegions[m.region as keyof typeof marketRegions][locale].name;
  const handover=getMarketHandover(country,locale);
+ const [quoteLabel, arrivalLabel] = country === 'spain' && locale === 'es'
+   ? ['Pedir presupuesto', 'Recogida y entrega en destino']
+   : [c.quote, c.arrival];
  const quoteFor=(destinationText:string,notes:string)=>quoteLinkProps(`${prefix}/get-a-quote/?${new URLSearchParams({leadGoal:'Freight Export',source:'international_country',destinationText,notes})}`);
  const quote=quoteFor(`${meta.name} · ${m.port}`,handover?.quoteNotes??`${c.boundary}\n${m.notes[locale]}`);
  const isEurope = country === 'spain' || country === 'germany';
@@ -37,8 +40,8 @@ export default function NewMarketContent({country,locale}:{country:NewMarket;loc
        <h1>{meta.title}</h1>
        <p className="gulf-lede">{handover?.subtitle ?? meta.description}</p>
        <div className="gulf-actions">
-        <a className="gulf-cta" {...quote}>{c.quote} ↗</a>
-        <a className="gulf-secondary" href={`#${country}-arrival`}>{c.arrival} ↓</a>
+        <a className="gulf-cta" {...quote}>{quoteLabel} ↗</a>
+        <a className="gulf-secondary" href={`#${country}-arrival`}>{arrivalLabel} ↓</a>
        </div>
       </div>
       <div className="europe-country-visual market-country-visual">
@@ -48,8 +51,8 @@ export default function NewMarketContent({country,locale}:{country:NewMarket;loc
      <nav className="gulf-chapters" aria-label={c.heading}>
       <a href={`#${country}-transit`}>{c.compare}</a>
       <a href={`#${country}-preparation`}>{c.brief}</a>
-      <a href={`#${country}-arrival`}>{c.arrival}</a>
-      <a href={`#${country}-quote`}>{c.quote}</a>
+      <a href={`#${country}-arrival`}>{arrivalLabel}</a>
+      <a href={`#${country}-quote`}>{quoteLabel}</a>
      </nav>
      <div id={`${country}-transit`}>
       <CountryTransitPlanner country={country} locale={locale} />

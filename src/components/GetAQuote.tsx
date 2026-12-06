@@ -303,17 +303,17 @@ const funnelTranslations: Record<string, Record<string, string>> = {
     mode: 'وسيلة النقل', industry: 'القطاع / فئة المنتج', cargoDesc: 'تفاصيل ومتطلبات الشحنة', submitting: 'جارٍ إرسال الطلب...', successHeading: 'تم إرسال الطلب بنجاح!', successText: 'تم استلام طلبكم. سيستخدم فريقنا بيانات الاتصال المقدمة لتأكيد المسار والشحنة والخدمات المطلوبة.', sendAnother: 'إرسال طلب آخر'
   },
   pt: {
-    funnelLabel: 'Fluxo da consulta',
+    funnelLabel: 'Cotação de frete',
     stepProgress: 'Etapa {step} de 4',
-    step1Title: 'Escolha o modo de transporte', step1Desc: 'Selecione o canal; prepararemos a rota e o preço adequados',
+    step1Title: 'Escolha a modalidade de transporte', step1Desc: 'Selecione como pretende enviar a carga para cotarmos a rota',
     step2Title: 'Origem e destino', step2Desc: 'Informe origem e destino para avaliarmos transporte e desembaraço',
     step3Title: 'Peso e volume estimados', step3Desc: 'Use os controles ou escolha uma carga predefinida',
     step4Title: 'Receba sua cotação personalizada', step4Desc: 'Informe seu nome e um contato por e-mail ou telefone / WhatsApp',
     origin: 'Porto / cidade de origem', originPlaceholder: 'Digite ou selecione a origem, por exemplo Guangzhou ou Shenzhen...', popularOrigins: 'Origens frequentes',
     destination: 'Porto / país de destino', destinationPlaceholder: 'Digite o país de destino...', popularDests: 'Destinos frequentes',
-    weight: 'Peso estimado (KG)', volume: 'Volume estimado (CBM)', presetLabel: 'Cargas predefinidas',
+    weight: 'Peso estimado (KG)', volume: 'Volume estimado (m³)', presetLabel: 'Cargas predefinidas',
     presetSmall: 'Amostra / pacote expresso (<100 kg)', presetMedium: 'Carga LCL / paletizada (100–1500 kg)', presetLarge: 'Contêiner FCL / carga comercial (>1500 kg)',
-    back: 'Voltar', next: 'Próxima etapa', submitQuote: 'Receber cotação e rota',
+    back: 'Voltar', next: 'Próxima etapa', submitQuote: 'Solicitar cotação de frete',
     summaryTitle: 'Resumo da solicitação', summaryMode: 'Modo de transporte', summaryRoute: 'Detalhes da rota', summaryCargo: 'Dimensão da carga',
     phonePlaceholder: 'Telefone / WhatsApp (alternativa ao e-mail)', namePlaceholder: 'Nome / empresa (obrigatório)', emailPlaceholder: 'E-mail corporativo (alternativa ao telefone)', notesPlaceholder: 'Opcional: produto, bateria, embalagem e outros requisitos.',
     contactHint: 'Informe e-mail ou telefone / WhatsApp', contactRequired: 'Informe e-mail ou telefone / WhatsApp', optionalDetails: 'Adicionar detalhes da carga (opcional)',
@@ -547,7 +547,7 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
     fr: { before: 'Estimation', accent: 'logistique', after: 'depuis la Chine' },
     es: { before: 'Solicite una', accent: 'estimación de exportación', after: 'desde China' },
     ar: { before: 'اطلب', accent: 'تقديراً للتصدير', after: 'من الصين' },
-    pt: { before: 'Solicite uma', accent: 'estimativa de exportação', after: 'a partir da China' },
+    pt: { before: 'Solicite uma', accent: 'cotação de frete', after: 'da China' },
     tr: { before: 'Çin ihracatı için', accent: 'ön maliyet', after: 'hesabı alın' },
   };
   const quoteHeadline = headlineCopy[language] || headlineCopy.en;
@@ -1259,7 +1259,7 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
                                   className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#0b4f8a] focus:ring-2 focus:ring-sky-100 outline-none transition-all placeholder-slate-400 font-bold text-base"
                                   placeholder={ft('namePlaceholder')}
                                 />
-                                <ValidationError prefix="Name" field="name" errors={state.errors} className="text-red-500 text-xs mt-1" />
+                                {language !== 'pt' && <ValidationError prefix="Name" field="name" errors={state.errors} className="text-red-500 text-xs mt-1" />}
                               </div>
 
                               {/* Contact Email */}
@@ -1283,7 +1283,7 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
                                   }`}
                                   placeholder={ft('emailPlaceholder')}
                                 />
-                                <ValidationError prefix="Email" field="email" errors={state.errors} className="text-red-500 text-xs mt-1" />
+                                {language !== 'pt' && <ValidationError prefix="Email" field="email" errors={state.errors} className="text-red-500 text-xs mt-1" />}
                               </div>
 
                               {/* Phone / WeChat / WhatsApp */}
@@ -1307,7 +1307,7 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
                                   }`}
                                   placeholder={ft('phonePlaceholder')}
                                 />
-                                <ValidationError prefix="Phone" field="phone" errors={state.errors} className="text-red-500 text-xs mt-1" />
+                                {language !== 'pt' && <ValidationError prefix="Phone" field="phone" errors={state.errors} className="text-red-500 text-xs mt-1" />}
                               </div>
 
                             </div>
@@ -1364,7 +1364,9 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
                             </details>
 
                             <p className="text-xs leading-relaxed text-slate-500">{readiness.next}</p>
-                            <ValidationError errors={state.errors} className="text-sm font-semibold text-red-700" />
+                            {language === 'pt' ? state.errors && (
+                              <p role="alert" className="text-sm font-semibold text-red-700">Não foi possível enviar o pedido de cotação. Confira o contato informado e tente novamente.</p>
+                            ) : <ValidationError errors={state.errors} className="text-sm font-semibold text-red-700" />}
 
                             {/* Live Submission Button */}
                             <div className="pt-2">

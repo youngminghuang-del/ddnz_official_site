@@ -11,6 +11,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 
 import { inquiryPageSchema, replaceInquirySchema } from '../features/inquiry/schema.mjs';
 import IntentChoice, { intentCopy } from '../features/inquiry/IntentChoice';
+import { portugueseInquiryMetadata } from '../features/inquiry/copy.mjs';
 import { inquiryIntent } from '../features/inquiry/intent.mjs';
 import { saveQuoteContext, clearQuoteContext, quoteParamsForLocation } from '../lib/quoteLinkPolicy.mjs';
 
@@ -67,17 +68,19 @@ export default function GetAQuotePage() {
     fr: { title: 'Brief sourcing, inspection et consolidation en Chine | DDNZ Global', description: 'Envoyez votre besoin de sourcing, inspection ou consolidation à notre équipe de Guangzhou.' },
     es: { title: 'Solicitud de compra, inspección y consolidación en China | DDNZ Global', description: 'Envíe su solicitud de compra, inspección o consolidación al equipo de DDNZ Global en Guangzhou.' },
     ar: { title: 'طلب التوريد والفحص والتجميع في الصين | DDNZ Global', description: 'أرسل طلب التوريد أو الفحص أو التجميع إلى فريق DDNZ Global في قوانغتشو.' },
-    pt: { title: leadGoal === 'Product Sourcing' ? 'Briefing de sourcing na China | DDNZ Global' : 'Briefing de inspeção e consolidação na China | DDNZ Global', description: 'Envie seu briefing de sourcing, inspeção ou consolidação para a equipe da DDNZ Global em Guangzhou.' },
+    pt: { title: leadGoal === 'Product Sourcing' ? 'Cotação de compra no atacado da China | DDNZ Global' : 'Solicitar inspeção e consolidação na China | DDNZ Global', description: 'Envie os dados do produto ou do pedido à equipe da DDNZ em Guangzhou para avaliar fornecedores, inspeção ou consolidação.' },
     tr: { title: leadGoal === 'Product Sourcing' ? 'Çin ürün tedarik özeti | DDNZ Global' : 'Çin denetim ve konsolidasyon özeti | DDNZ Global', description: 'Tedarik, denetim veya konsolidasyon özetinizi Guangzhou’daki DDNZ Global ekibine gönderin.' },
   }[language];
 
   if(leadGoal==='Product Sourcing')Object.assign(tradeSeo,{title:supplyPositioning[language].primary+' | DDNZ Global',description:supplyPositioning[language].description});
 
+  const choiceSeo = language === 'pt' ? portugueseInquiryMetadata : { title: `${intentCopy[language][0]} | DDNZ Global`, description: intentCopy[language][1] };
+
   return (
     <div className={`${isTradeSupport ? 'bg-[#fffdf9]' : 'bg-slate-50'} ddnz-home min-h-screen overflow-x-hidden font-sans text-slate-900`}>
       <SEO
-        title={!leadGoal ? `${intentCopy[language][0]} | DDNZ Global` : isTradeSupport ? tradeSeo.title : freightSeoTitle}
-        description={!leadGoal ? intentCopy[language][1] : isTradeSupport ? tradeSeo.description : freightSeoDesc}
+        title={!leadGoal ? choiceSeo.title : isTradeSupport ? tradeSeo.title : freightSeoTitle}
+        description={!leadGoal ? choiceSeo.description : isTradeSupport ? tradeSeo.description : freightSeoDesc}
         canonicalPath={location.pathname}
       />
       <SourcingHomepageNav showFreightExecutor={!!leadGoal && !isTradeSupport} />

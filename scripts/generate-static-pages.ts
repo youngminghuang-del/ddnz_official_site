@@ -30,6 +30,7 @@ import {ddpPath,doorDeliveryMetadata} from '../src/features/freight/DoorDelivery
 import { freightServiceSchema } from '../src/features/freight/freightServiceSchema';
 import commercialIceMachineSchema from '../src/data/commercial-ice-machine-schema.json';
 import { inquiryPageSchema } from '../src/features/inquiry/schema.mjs';
+import { portugueseInquiryMetadata } from '../src/features/inquiry/copy.mjs';
 import {schemaCanonicalUrl} from '../src/lib/schemaGraph.mjs';
 import { legacyIndexRedirects } from '../src/lib/retiredRoutes.mjs';
 import commercialDishwasherSchema from '../src/data/commercial-dishwasher-schema.json';
@@ -627,9 +628,9 @@ const seoDataMatrix: Record<string, Record<string, SEOItem>> = {
       keywords: 'عرض توريد من الصين, طلب فحص الصين, عرض شحن الصين, تجميع الشحنات'
     },
     pt: {
-      title: 'Solicite suporte de sourcing, inspeção ou frete | DDNZ',
-      desc: 'Envie dados do produto, fornecedor, destino ou carga para avaliar sourcing, inspeção, consolidação ou frete internacional da China.',
-      keywords: 'solicitação de sourcing China, cotação de inspeção, consolidação China, cotação de frete China'
+      title: portugueseInquiryMetadata.title,
+      desc: portugueseInquiryMetadata.description,
+      keywords: 'cotação de produtos da China, busca de fornecedores, inspeção na China, cotação de frete da China'
     },
     tr: {
       title: 'Çin tedarik, denetim veya navlun desteği talep edin | DDNZ',
@@ -716,7 +717,7 @@ const seoDataMatrix: Record<string, Record<string, SEOItem>> = {
     'zh-cn': { title: '中国验货与质量控制 | DDNZ Global', desc: '依据约定型号、数量和验货清单协调中国现场检查，提供可追溯的照片、功能、标签与包装证据。', keywords: '中国验货, 中国质量控制, 出货前验货, 供应商质检', image: '/images/operations/warehouse-quality-inspection-candid-v1.webp' },
     ru: { title: 'Инспекция и контроль качества в Китае | DDNZ', desc: 'Организуйте инспекцию товара в Китае по согласованной модели, количеству и чек-листу.', keywords: 'инспекция товара Китай, контроль качества, предотгрузочная инспекция', image: '/images/operations/warehouse-quality-inspection-candid-v1.webp' },
     fr: { title: 'Inspection et contrôle qualité en Chine | DDNZ', desc: 'Coordonnez l’inspection en Chine selon le modèle, la quantité et la checklist convenus.', keywords: 'inspection produit Chine, contrôle qualité Chine, inspection avant expédition', image: '/images/operations/warehouse-quality-inspection-candid-v1.webp' },
-    es: { title: 'Inspección y control de calidad en China | DDNZ', desc: 'Coordine la inspección en China según el modelo, la cantidad y la lista acordados.', keywords: 'inspección producto China, control calidad China, inspección preembarque', image: '/images/operations/warehouse-quality-inspection-candid-v1.webp' },
+    es: { title: 'Inspección y control de calidad en China | DDNZ', desc: 'Inspección de calidad en China durante la producción o antes del embarque. Acuerde el muestreo, las pruebas y el informe con fotos por lote.', keywords: 'inspección producto China, control calidad China, inspección preembarque', image: '/images/operations/warehouse-quality-inspection-candid-v1.webp' },
     ar: { title: 'الفحص ومراقبة الجودة في الصين | DDNZ', desc: 'نسق فحص المنتجات في الصين وفق النموذج والكمية وقائمة الفحص المتفق عليها.', keywords: 'فحص المنتجات الصين, مراقبة الجودة الصين, فحص ما قبل الشحن', image: '/images/operations/warehouse-quality-inspection-candid-v1.webp' },
     pt: { title: 'Inspeção e controle de qualidade na China | DDNZ', desc: 'Coordene a inspeção na China conforme o modelo, a quantidade e a lista de verificação acordados.', keywords: 'inspeção de produto China, controle de qualidade China, inspeção pré-embarque', image: '/images/operations/warehouse-quality-inspection-candid-v1.webp' },
     tr: { title: 'Çin’de denetim ve kalite kontrol | DDNZ', desc: 'Ürün denetimini kararlaştırılan model, adet ve kontrol listesine göre Çin’de koordine edin.', keywords: 'Çin ürün denetimi, Çin kalite kontrol, sevkiyat öncesi denetim', image: '/images/operations/warehouse-quality-inspection-candid-v1.webp' },

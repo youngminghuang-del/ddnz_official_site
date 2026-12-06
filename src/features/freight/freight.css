@@ -794,3 +794,9 @@
 #central-asia-route-map .freight-route-rail-northeast { stroke: #14766e; }
 .freight-central-map-legend .mongolia { border-color: #2458a1; }
 .freight-central-map-legend .northeast { border-color: #14766e; }
+
+@media (max-width: 420px) {
+  .freight-transit .latin-transit-table {
+    position: relative;
+  }
+}

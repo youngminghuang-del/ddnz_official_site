@@ -82,3 +82,16 @@
 @media(max-width:760px){.ms-factory-sourcing{grid-template-columns:1fr}.ms-range-nav{gap:16px}.ms-range-nav a{font-size:14px}}
 
 .ms-range-nav-label{flex-basis:100%;font-size:13px;font-weight:600;color:#78358c}.ms-selection-group>.ms-section-head{align-items:center}.ms-selection-group>.ms-section-head .ms-actions{margin:0;flex-wrap:wrap}
+
+@media (max-width: 420px) {
+  .ms-calc-inputs .ms-field {
+    min-inline-size: 0;
+    overflow: clip;
+    overflow-clip-margin: 4px;
+  }
+
+  .ms-calc-inputs .ms-field select {
+    max-inline-size: 100%;
+    text-overflow: ellipsis;
+  }
+}
