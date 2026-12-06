@@ -1,0 +1,242 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-gemlik-40hq-empty-container-cutoff/#webpage",
+      "name": "Çin’den Gemlik’e tek 40 HC: Dongguan yükü bir gün gecikirse boş konteyneri alalım mı?",
+      "description": "Dört Güney Çin fabrikasının yüküyle Yantian–Gemlik 40 HC planı. Boş konteyner alma, SI, VGM ve terminal giriş saatlerinden geriye doğru hesaplayın.",
+      "inLanguage": "tr",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/tr/blog/china-gemlik-40hq-empty-container-cutoff/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/tr/blog/china-gemlik-40hq-empty-container-cutoff/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/tr/blog/china-gemlik-40hq-empty-container-cutoff/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/tr/blog/china-gemlik-40hq-empty-container-cutoff/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Huang Matthew"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-gemlik-40hq-empty-container-cutoff/#article",
+      "headline": "Çin’den Gemlik’e tek 40 HC: Dongguan yükü bir gün gecikirse boş konteyneri alalım mı?",
+      "description": "Dört Güney Çin fabrikasının yüküyle Yantian–Gemlik 40 HC planı. Boş konteyner alma, SI, VGM ve terminal giriş saatlerinden geriye doğru hesaplayın.",
+      "inLanguage": "tr",
+      "creativeWorkStatus": "Published",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/tr/blog/china-gemlik-40hq-empty-container-cutoff/#webpage"
+      },
+      "citation": [
+        "https://www.hapag-lloyd.com/content/dam/website/downloads/pdf/GOMT20261130.PDF",
+        "https://www.hapag-lloyd.com/content/dam/website/downloads/pdf/2026_02_20_CustomerAdvisory-Container_Requirement.pdf",
+        "https://www.hapag-lloyd.com/en/services-information/offices-localinfo/east-asia/china/local-info/local-documents-china.html",
+        "https://www.maersk.com/zh-cn/support/faqs/how-can-i-find-out-the-vessel-cut-off-time",
+        "https://www.imo.org/en/ourwork/safety/pages/verification-of-the-gross-mass.aspx",
+        "https://www.hapag-lloyd.com/en/online-business/book/booking.html",
+        "https://www.hapag-lloyd.com/content/dam/website/downloads/pdf/China_local_charges_service_fess_Nov2026v2.pdf",
+        "https://www.borusanport.com/tr/hizmetlerimiz/konteyner"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/tr/blog/china-gemlik-40hq-empty-container-cutoff/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/tr/blog/china-gemlik-40hq-empty-container-cutoff/#image-cutoffs"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/tr/blog/china-gemlik-40hq-empty-container-cutoff/#image-timeline"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/tr/blog/china-gemlik-40hq-empty-container-cutoff/#image-rebook"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/tr/blog/china-gemlik-40hq-empty-container-cutoff/#image-quote"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/tr/blog/china-gemlik-40hq-empty-container-cutoff/",
+      "datePublished": "2026-12-06T13:37:02+08:00",
+      "dateModified": "2026-12-06T13:37:02+08:00",
+      "author": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-gemlik-40hq-empty-container-cutoff/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-gemlik-40hq-empty-container-cutoff/one-40hq-gemlik-marked-cartons.webp",
+      "description": "Gemlik sevkiyatı için işaretlenmiş dört paletin önünde, kapıları açık magenta renkli bir ONE konteyneri",
+      "width": 1600,
+      "height": 900,
+      "digitalSourceType": {
+        "@type": "IPTCDigitalSourceEnumeration",
+        "@id": "https://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+      },
+      "url": "https://www.ddnzglobal.com/images/posts/china-gemlik-40hq-empty-container-cutoff/one-40hq-gemlik-marked-cartons.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-gemlik-40hq-empty-container-cutoff/#image-cutoffs",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-gemlik-40hq-empty-container-cutoff/checking-booking-cutoffs.webp",
+      "description": "Bir lojistik görevlisi, basılı rezervasyon bilgilerini ekrandaki takvimle karşılaştırıyor",
+      "width": 1280,
+      "height": 720,
+      "digitalSourceType": {
+        "@type": "IPTCDigitalSourceEnumeration",
+        "@id": "https://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+      },
+      "url": "https://www.ddnzglobal.com/images/posts/china-gemlik-40hq-empty-container-cutoff/checking-booking-cutoffs.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-gemlik-40hq-empty-container-cutoff/#image-timeline",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-gemlik-40hq-empty-container-cutoff/container-truck-weighbridge.webp",
+      "description": "Bir konteyner kamyonu lojistik sahasındaki araç kantarında",
+      "width": 1280,
+      "height": 720,
+      "digitalSourceType": {
+        "@type": "IPTCDigitalSourceEnumeration",
+        "@id": "https://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+      },
+      "url": "https://www.ddnzglobal.com/images/posts/china-gemlik-40hq-empty-container-cutoff/container-truck-weighbridge.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-gemlik-40hq-empty-container-cutoff/#image-rebook",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-gemlik-40hq-empty-container-cutoff/empty-chassis-waiting-at-depot.webp",
+      "description": "Boş konteyner şasili bir çekici, depo girişindeki bariyerin önünde bekliyor",
+      "width": 1280,
+      "height": 720,
+      "digitalSourceType": {
+        "@type": "IPTCDigitalSourceEnumeration",
+        "@id": "https://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+      },
+      "url": "https://www.ddnzglobal.com/images/posts/china-gemlik-40hq-empty-container-cutoff/empty-chassis-waiting-at-depot.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-gemlik-40hq-empty-container-cutoff/#image-quote",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-gemlik-40hq-empty-container-cutoff/checking-marked-cartons-and-packing-list.webp",
+      "description": "Bir görevli, sevkiyat işaretleri bulunan kolilerin yanında kontrol listesini gözden geçiriyor",
+      "width": 1280,
+      "height": 720,
+      "digitalSourceType": {
+        "@type": "IPTCDigitalSourceEnumeration",
+        "@id": "https://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+      },
+      "url": "https://www.ddnzglobal.com/images/posts/china-gemlik-40hq-empty-container-cutoff/checking-marked-cartons-and-packing-list.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-gemlik-40hq-empty-container-cutoff/#faq",
+      "inLanguage": "tr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Boş konteyner alma onayı geldiyse hemen ekipmanı çekebilir miyim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Önce depoda uygun konteyner var mı ve araç randevusu kaçta diye sorun. Son alım saatini ve konteyner çıktıktan sonra ücretin nasıl hesaplanacağını da öğrenin. Son partinin varış saati belli değilse rezervasyonu yapan taraftan ve araç firmasından, şoförü göndermek için en geç kaça kadar bekleyebileceğinizi yazmalarını isteyin."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Dongguan bir gün gecikirse SI süresini de kaçırır mıyız?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Önce konşimento için gereken bilgiler hazır mı diye bakın. Mal tanımı ve adetler kesinleştiyse hangi bilgileri hemen iletebileceğinizi, eksik kalanları en geç ne zaman bildirebileceğinizi taşıyıcıya sorun. VGM için rezervasyondaki ayrı son saat geçerli."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Son saati kaçırdıysak konteyneri yine Yantian’a gönderebilir miyiz?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Elinizde sadece eski rezervasyon teyidi varsa şoförü bekletin. Rezervasyonu yapan taraftan ve terminalden konteynerin hangi sefere, hangi giriş izniyle alınacağını ve VGM’nin kayda geçip geçmediğini yazılı isteyin. Sefer değişecekse güncel rezervasyon, boş konteyner alma ve terminal giriş talimatlarını kullanın."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-gemlik-40hq-empty-container-cutoff/#timeline-table",
+      "name": "Son kabul saatinden geriye doğru planlayın",
+      "numberOfItems": 5,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Dolu konteynerin terminale son girişi",
+          "description": "11 Aralık Cuma 12.00 · İlk plan perşembe 18.00’e kadar giriş yapmak. Terminalin kabul saatini, araç randevusunu ve gümrük işlemlerini sorun. Konteyner girdikten sonra giriş kaydına bakın.",
+          "url": "https://www.ddnzglobal.com/tr/blog/china-gemlik-40hq-empty-container-cutoff/#timeline-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "VGM son saati",
+          "description": "10 Aralık Perşembe 15.00 · Ağırlığı doğrulayıp bildirin ve kayda geçtiğini kontrol edin. Terminal geçerli VGM istiyorsa bildirimi girişten önce tamamlayın.",
+          "url": "https://www.ddnzglobal.com/tr/blog/china-gemlik-40hq-empty-container-cutoff/#timeline-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Dört partinin depoya varması gereken son saat",
+          "description": "10 Aralık Perşembe 09.30 · 15.00’ten 4 saat 30 dakika iş süresi ve 1 saat pay çıkarın. Dongguan’ın 10.00’da gelmesi bu hesabı yarım saat aşıyor.",
+          "url": "https://www.ddnzglobal.com/tr/blog/china-gemlik-40hq-empty-container-cutoff/#timeline-3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Boş konteyneri alma kararı",
+          "description": "9 Aralık Çarşamba 15.00 · Şoför konteyneri 16.00’da alacak. Saat 15.00’te yetişecek bir plan yoksa aracı bekletin ve sefer değişikliği isteyin.",
+          "url": "https://www.ddnzglobal.com/tr/blog/china-gemlik-40hq-empty-container-cutoff/#timeline-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Konşimento talimatı (SI) son saati",
+          "description": "9 Aralık Çarşamba 12.00 · Gecikmeyi öğrenir öğrenmez bilgilerin öğlene yetişip yetişmeyeceğine bakın. Eksik varsa taşıyıcıdan sabah yazılı yanıt isteyin.",
+          "url": "https://www.ddnzglobal.com/tr/blog/china-gemlik-40hq-empty-container-cutoff/#timeline-5"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-gemlik-40hq-empty-container-cutoff/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ddnzglobal.com/tr/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Çin’den Gemlik’e tek 40 HC: Dongguan yükü bir gün gecikirse boş konteyneri alalım mı?",
+          "item": "https://www.ddnzglobal.com/tr/blog/china-gemlik-40hq-empty-container-cutoff/"
+        }
+      ]
+    }
+  ]
+}
