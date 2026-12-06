@@ -14,8 +14,16 @@ test('configuration requests retain exact electrical and document requirements i
   assert.ok(brief.includes(copy[locale].options[2]));
   const html=renderToStaticMarkup(<EquipmentConfiguration locale={locale}/>);
   const prefix=locale==='en'?'':locale==='zh'?'/zh-cn':'/'+locale;
-  assert.ok(html.includes(`${prefix}/get-a-quote/?`));
-  assert.ok(html.includes('overviewBrief='));
+  if (locale === 'vi') {
+   assert.ok(html.includes('href="/vi/get-a-quote/"'));
+   const encoded = html.match(/data-quote-context="([^"]+)"/)?.[1];
+   const context = JSON.parse(encoded?.replaceAll('&quot;', '"') || '{}');
+   assert.equal(context.source,'ice_configuration');
+   assert.ok(context.overviewBrief.includes(copy.vi.electrical));
+  } else {
+   assert.ok(html.includes(`${prefix}/get-a-quote/?`));
+   assert.ok(html.includes('overviewBrief='));
+  }
   assert.ok(html.includes('dir="rtl"')=== (locale==='ar'));
  }
 });

@@ -89,7 +89,7 @@ export default function LocalizedScreenProtectorContent({ locale, page = 'home',
     let saved;
     try { saveMixedDraft(window.sessionStorage,replaceFilms(readMixedDraft(window.sessionStorage),draft,locale)); saved={ok:true}; } catch { saved = { ok: false }; }
     if (!saved.ok) { setStorageFailed(true); return; }
-    const quoteUrl = isVietnamese ? new URL(localizedQuoteHref(locale,result.state.destination),'https://www.ddnzglobal.com') : null;
+    const quoteUrl = isVietnamese && !hubPath.startsWith('/vi/') ? new URL(localizedQuoteHref(locale,result.state.destination),'https://www.ddnzglobal.com') : null;
     if (quoteUrl) {
       quoteUrl.searchParams.set('overviewBrief',brief);
       quoteUrl.searchParams.set('subcategory',copy.section);

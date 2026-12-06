@@ -64,6 +64,7 @@ export const QUOTE_ENUMS = Object.freeze({
     "international_country",
     "portugal_freight",
     "land_door_delivery",
+    "ice_configuration",
     "ice_sd_catalogue",
     "ice_shape_catalogue",
     "induction_catalogue",

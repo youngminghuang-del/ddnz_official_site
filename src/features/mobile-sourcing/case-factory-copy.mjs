@@ -1,3 +1,5 @@
+import {vietnameseCaseFactory} from './vi-factory.mjs';
+
 export const caseFactoryCopy = {
  eyebrow: 'DDNZ / PHONE CASE MANUFACTURING & EXPORT',
  heading: 'Phone case manufacturing & wholesale from China.',
@@ -6,6 +8,7 @@ export const caseFactoryCopy = {
 };
 
 export const caseFactoryCopies = {
+ vi:vietnameseCaseFactory,
  th:{
   eyebrow:'DDNZ · ผลิตเคสและส่งออกจากจีน',heading:'สั่งเคสมือถือจากจีน ราคาขายส่งและงาน OEM',
   intro:'เลือกเคสมือถือจากโรงงานในจีน แยกแบบ รุ่นมือถือ สี และจำนวน DDNZ ระบุงานผลิตเอง รายการจัดหาเสริม และแพ็กเกจในใบเสนอราคา',

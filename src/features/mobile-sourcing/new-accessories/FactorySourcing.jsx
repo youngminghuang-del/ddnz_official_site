@@ -1,7 +1,7 @@
 import React from 'react';
 import {copyFor} from '../catalog.mjs';
 import {accessoryCopy} from './copy.mjs';
-import {localizedProductPath} from '../../../lib/productLocalization.mjs';
+import {mobileProductPath} from '../navigation.mjs';
 export default function FactorySourcing({locale}){
  const c=k=>copyFor(accessoryCopy[k],locale);
  if(locale==='en')return <section className="ms-section" id="factory-sourcing">
@@ -24,8 +24,8 @@ export default function FactorySourcing({locale}){
   </div>
   <div>
    {['Audio','Style','Gear'].map(k=><details key={k}><summary>{c('factory'+k+'Title')}</summary><p>{c('factory'+k)}</p></details>)}
-   <a href={localizedProductPath('/sourcing-services/supplier-search',locale)}>{c('factoryLink')} →</a>
-   <a href={localizedProductPath('/sourcing-services/inspection-quality-control',locale)}>{c('qualityLink')} →</a>
+   <a href={mobileProductPath('/sourcing-services/supplier-search',locale)}>{c('factoryLink')} →</a>
+   <a href={mobileProductPath('/sourcing-services/inspection-quality-control',locale)}>{c('qualityLink')} →</a>
   </div>
  </section>;
 }

@@ -50,5 +50,14 @@
     "edges":["Chọn mép và kiểm cách dán","Đối chiếu độ cong mép và yêu cầu về keo trên mẫu trước khi đặt lô.","Đọc hướng dẫn kính cong","Xem video sản xuất"],
     "request":["Hỏi giá theo mẫu điện thoại","Gửi mã máy, số lượng mỗi mã, hiệu ứng, khung dán và nơi nhận.","Chuẩn bị yêu cầu báo giá"],
     "scope":"Kính cường lực theo mẫu điện thoại, kiểu kính, bộ dán và số lượng"
+  },
+  "cases": {
+    "title":"Chọn ốp theo vật liệu và dạng vỏ",
+    "intro":"Chọn bề mặt và kết cấu theo cách dùng của khách trước khi hỏi giá mỗi mẫu máy.",
+    "names":["Ốp silicone","Ốp trong","Ốp lưới PC","Ốp gập PU và TPU"],
+    "texts":["Kiểm cấu tạo lớp, lót, phản hồi nút và nam châm.","Thử mặt lưng, mép và độ vừa trên mẫu. Hỏi thử ngả vàng theo yêu cầu.","Kiểm khe camera, mép lưới và độ cứng. Xác nhận kết quả tản nhiệt nếu cần.","So bề mặt PU, khay TPU, cơ cấu đóng và chỗ để thẻ."],
+    "links":["ốp silicone có lót","ốp trong","ốp lưới PC","ốp ví gập","ốp PU vân dệt"],
+    "request":["Hỏi mẫu hoặc kiểu khác","Gửi tên và mã máy, kiểu ốp, màu, số lượng từng dòng, logo, bao bì và nơi nhận.","Chuẩn bị yêu cầu báo giá"],
+    "scope":"Ốp điện thoại theo mẫu máy, vật liệu, kiểu, màu, hộp và số lượng"
   }
 }

@@ -1,3 +1,4 @@
+import vietnameseText from './vi-text.json' with {type:'json'};
 import thaiText from './thai-text.json' with {type:'json'};
 import {translatedText,localeCode} from '../site-localization/translate.mjs';
 import { powerProducts } from './power-products.mjs';
@@ -59,7 +60,7 @@ export const mobileProducts=[
 ];
 for(const [id,update] of Object.entries(alibabaUpdates)){const existing=mobileProducts.find(p=>p.id===id);if(existing)Object.assign(existing,update);else mobileProducts.push(update);}
 export const productById=id=>mobileProducts.find(p=>p.id===id);
-export const copyFor=(map,locale='en')=>map?.[localeCode(locale)]??(locale==='th' && Object.hasOwn(thaiText,map?.en)?thaiText[map.en]:translatedText(map?.en??'',locale));
+export const copyFor=(map,locale='en')=>map?.[localeCode(locale)]??(locale==='th' && Object.hasOwn(thaiText,map?.en)?thaiText[map.en]:locale==='vi' && Object.hasOwn(vietnameseText,map?.en)?vietnameseText[map.en]:translatedText(map?.en??'',locale));
 export function referencePrice(product,qty){
  if(!Number.isInteger(qty)||qty<1||qty>1000000||!product?.tiers)return null;
  return [...product.tiers].reverse().find(([min])=>qty>=min)?.[1]??null;
