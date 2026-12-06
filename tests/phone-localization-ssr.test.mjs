@@ -128,3 +128,19 @@ test('missing localized attachments recover via the current-language comparison 
   assert.match(missingLocale,/href="\/es\/screen-protectors\/compare\/#phone-inquiry"/);
   assert.doesNotMatch(missingLocale,/calculator|Return to the planner/);
 });
+
+test('Vietnamese selection survives the query-free handoff to the Vietnamese inquiry', async () => {
+  const { quoteLinkProps } = await import('../src/lib/quoteLinkPolicy.mjs');
+  const store = new Map();
+  const storage = { getItem: key => store.get(key), setItem: (key, value) => store.set(key, value) };
+  const destination = 'Việt Nam';
+  const draft = { rows: [{ product: '001', model: 'iPhone 16', qty: '1.000' }], destination, notes: '' };
+  const now = Date.now();
+  assert.ok(saveLocalizedHandoff(storage, 'vi', draft, now).ok);
+  const props = quoteLinkProps(localizedQuoteHref('vi', destination));
+  assert.equal(props.href, '/vi/get-a-quote/');
+  const context = JSON.parse(props['data-quote-context']);
+  assert.equal(context.phoneLocale, 'vi');
+  assert.equal(context.destinationText, destination);
+  assert.equal(readHandoff(storage, new URLSearchParams(context).toString(), now, 'vi')?.summary.pieces, 1000);
+});

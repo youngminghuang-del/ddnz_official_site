@@ -10,7 +10,7 @@ import {productAlternates,localizedProductPath} from '../src/lib/productLocaliza
 import BuyerDecisionContent from '../src/features/search-intent/BuyerDecisionContent.jsx';
 import OriginDestinationOpportunities from '../src/features/freight/OriginDestinationOpportunities';
 const languages=['zh','ru','fr','pt','tr','es','ar'];
-const calculatorLocaleCount = process.env.VITE_DDNZ_THAI_RELEASE === '1' ? 9 : 8;
+const calculatorLocaleCount = 8 + Number(process.env.VITE_DDNZ_THAI_RELEASE === '1') + Number(process.env.VITE_DDNZ_VIETNAMESE_RELEASE === '1');
 const tokens=(s:string)=>[...s.matchAll(/\{(\w+)\}/g)].map(m=>m[1]).sort();
 for(const lang of languages){
  test(`${lang}: complete templates, static calculator, valid language cluster`,()=>{
