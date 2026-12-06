@@ -1,5 +1,6 @@
-import { Fragment } from 'react';
+import { Fragment, useState } from 'react';
 import { ArrowDown } from 'lucide-react';
+import { vietnameseHomePath } from '../../vietnamese-preview/homeLocale';
 import { CountryGatewayMap } from '../../../components/FreightRouteMap';
 import { candidateLanguage, candidatePrefix, candidateTrail, sharedCopy, type CandidateCountry, type CandidateLocale } from './model';
 import { localizedCountryMarket, localizedFreightPhotos, syriaTransitReference } from './country-locales';
@@ -21,22 +22,63 @@ function FreightReferences({links}: {links: readonly (readonly [string, string, 
  );
 }
 
+const vietnameseLabels = {
+  quote: 'Yêu cầu báo giá', cost: 'Cước và thời gian theo chặng',
+  photos: 'Hình ảnh cảng và bàn giao', faq: 'Câu hỏi thường gặp',
+  unloadVideo: 'Xem video dỡ hàng tại Uganda',
+  photoText: {
+    consolidation: 'Gom và đối chiếu kiện từ các nhà cung cấp tại Trung Quốc.',
+    scan: 'Kiểm mã kiện và packing list tại kho đầu Trung Quốc.',
+    load: 'Ảnh tham chiếu khi đưa hàng vào container ở đầu đi.',
+    receiving: 'Kiểm đếm khi nhập kho. Đây là ảnh tham chiếu thao tác.',
+    crate: 'Gỗ chèn bảo vệ thiết bị tại đầu đi. Xác nhận vật liệu đóng kiện theo lô.',
+    uganda: 'Cảnh nhận hàng tại Uganda từ video mở container và dỡ kiện.',
+    auckland: 'Cầu cảng Fergusson tại Auckland, New Zealand. Ảnh năm 2007.',
+    latakia: 'Cảng Latakia, Syria. Ảnh năm 2008, dùng nhận diện địa điểm.',
+  },
+};
+
+const vietnameseCommon = {
+  breadcrumb: 'Đường dẫn', documents: 'Chứng từ và chuẩn bị trước khi gửi',
+  onPage: 'Nội dung tuyến vận chuyển', routeHeading: 'Chọn nơi nhận hàng và phạm vi báo giá',
+  shipmentHeading: 'Gửi thông tin lô hàng để đối chiếu tuyến',
+  shipmentBody: 'Nêu thành phố lấy hàng, ngày hàng sẵn sàng, mã hoặc tên hàng, số kiện, kích thước, trọng lượng và điểm nhận.',
+  providerBody: 'DDNZ phối hợp chuẩn bị và bàn giao xuất khẩu. Heaven Born xác nhận phạm vi và điều kiện vận chuyển theo từng lô.',
+};
+
+export function vietnameseFreightTrail(country: CandidateCountry, name: string) {
+  const original = candidateTrail(country, 'en');
+  const labels: Record<string, string> = {
+    '/services/sea-freight/': 'Vận tải biển',
+    '/shipping-from-china-to-central-america/': 'Vận chuyển đến Trung Mỹ',
+    '/shipping-from-china-to-middle-east/': 'Vận chuyển đến Trung Đông',
+  };
+  return [
+    { name: 'Trang chủ', path: '/vi/' },
+    ...original.slice(1, -1).map(item=>({ name: labels[item.path] ?? item.name, path: vietnameseHomePath(item.path) })),
+    { name, path: vietnameseHomePath('/shipping-from-china-to-' + country + '/') },
+  ];
+}
+
 export default function LocalizedCountryFreightContent({country, locale, market}: {
  country: CandidateCountry;
- locale: CandidateLocale;
+ locale: CandidateLocale | 'vi';
  market: NonNullable<ReturnType<typeof localizedCountryMarket>>;
 }) {
  const {copy, name, routes, photos, sources} = market;
- const labels = localizedFreightLabels[locale];
- const common = sharedCopy[locale];
- const prefix = candidatePrefix(locale);
- const trail = candidateTrail(country, locale);
+ const vi = locale === 'vi';
+ const labels = vi ? vietnameseLabels : localizedFreightLabels[locale];
+ const common = vi ? vietnameseCommon : sharedCopy[locale];
+ const prefix = vi ? '/vi' : candidatePrefix(locale);
+ const trail = vi ? vietnameseFreightTrail(country, name) : candidateTrail(country, locale);
+ const [active,setActive] = useState('quotation');
  const chapters = [
   ['quotation', labels.quote],
   ['cost-transit', labels.cost],
   ['preparation', common.documents],
   ['route-photos', labels.photos],
  ];
+ const doors = ['cairo','guatemala-city','kampala-door','damascus','lyttelton'];
  const options = copy.routes.map(([title, detail], index) => {
   const {id, places, source} = routes[index];
   return {
@@ -48,7 +90,7 @@ export default function LocalizedCountryFreightContent({country, locale, market}
  });
 
  return (
-  <main id="main-content" className="country-editorial gulf-page candidate-freight" lang={candidateLanguage(locale)} dir={locale === 'ar' ? 'rtl' : 'ltr'} data-country-cargo-planning={country}>
+  <main id="main-content" className="country-editorial gulf-page candidate-freight" lang={vi ? 'vi' : candidateLanguage(locale)} dir={locale === 'ar' ? 'rtl' : 'ltr'} data-country-cargo-planning={country}>
    <div className="gulf-wrap">
     <nav className="gulf-breadcrumb" aria-label={common.breadcrumb} data-freight-breadcrumb>
      {trail.map(({name: label, path}, index) => (
@@ -66,8 +108,10 @@ export default function LocalizedCountryFreightContent({country, locale, market}
      </div>
      <div className="candidate-hero-map"><CountryGatewayMap country={country} locale={locale} destination={name}/></div>
     </header>
-    <nav className="gulf-chapters" aria-label={common.onPage}>
-     {chapters.map(([id, label]) => <a key={id} href={'#' + id}>{label}</a>)}
+    <nav className={vi ? 'gulf-chapters vi-numbered-chapters' : 'gulf-chapters'} aria-label={common.onPage}>
+     {chapters.map(([id, label], index) => <a key={id} href={'#' + id}
+      aria-current={vi && active === id ? 'location' : undefined} onClick={vi ? () => setActive(id) : undefined}>
+      {vi && <span aria-hidden="true">0{index + 1} · </span>}{label}</a>)}
     </nav>
     <section id="quotation" className="gulf-section">
      <h2>{common.routeHeading}</h2>
@@ -89,7 +133,15 @@ export default function LocalizedCountryFreightContent({country, locale, market}
     </section>
     <section id="route-photos" className="gulf-section">
      <h2>{labels.photos}</h2>
-     <SeaEvidenceGallery photos={photos.map(key => ({...localizedFreightPhotos[key], alt:labels.photoText[key], caption:labels.photoText[key]}))}/>
+     <SeaEvidenceGallery photos={photos.map(key => {
+       const photo = localizedFreightPhotos[key];
+       const credit = vi && key === 'auckland'
+         ? {url:'https://commons.wikimedia.org/wiki/File:Ports_of_Auckland_Fergusson_Wharf.jpg', label:'Ingolfson · Phạm vi công cộng · Thu nhỏ, chuyển sang WebP'}
+         : vi && key === 'latakia'
+         ? {url:'https://commons.wikimedia.org/wiki/File:Latakia_harbour.jpg', label:'فادي شاهين · Phạm vi công cộng · Thu nhỏ, chuyển sang WebP'}
+         : 'credit' in photo ? photo.credit : undefined;
+       return {...photo, credit, alt:labels.photoText[key], caption:labels.photoText[key]};
+      })}/>
      {country === 'uganda' && <a className="gulf-secondary mt-6" href={prefix + '/services/sea-freight/#destination-records'}>{labels.unloadVideo} <span aria-hidden="true">↗</span></a>}
     </section>
     {copy.questions && <section className="gulf-section candidate-market-guide">

@@ -1,0 +1,13 @@
+{
+  "view": "Xem {name}",
+  "larger": "Xem mẫu lớn hơn {name}",
+  "vegetables": {
+    "title": "Chọn máy theo công đoạn sơ chế rau củ",
+    "intro": "Gửi nguyên liệu, lượng cần xử lý và kích thước thành phẩm để đối chiếu máy với quy trình tại bếp hoặc xưởng.",
+    "names": ["Gọt vỏ củ","Thái lát và bào sợi","Băm rau củ"],
+    "texts": ["Kiểm kích cỡ củ, lượng mỗi mẻ, cấp nước và thoát nước.","Chọn bộ lưỡi theo dạng lát hoặc sợi và kích thước cần đạt.","Thử nguyên liệu để xác nhận lượng mỗi mẻ và độ đồng đều."],
+    "set": ["Ghép ba công đoạn","Chốt bộ lưỡi, thiết bị rửa, bàn và chỗ chuyển nguyên liệu giữa các máy.","Xem bộ sơ chế rau củ"],
+    "request": ["Yêu cầu báo giá máy sơ chế","Nêu loại rau củ, lượng mỗi mẻ, điện áp và thành phẩm cần đạt.","Gửi yêu cầu báo giá"],
+    "scope": "Máy sơ chế rau củ"
+  }
+}

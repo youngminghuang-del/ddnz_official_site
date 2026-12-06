@@ -1,3 +1,4 @@
+import { vietnameseFreightMarketCopy } from '../../../vietnamese-preview/freightMarkets';
 import type { Language } from '../../../../i18n/translations';
 import { beirutSchedule, syriaPhotoSource, syriaSources } from '../syriaCopy';
 import { egyptLocales } from './egypt';
@@ -81,10 +82,11 @@ const countryLocales: Readonly<Record<string, CountryLocaleConfig>> = {
  },
 };
 
-export function localizedCountryMarket(country: string, locale: Language) {
+export function localizedCountryMarket(country: string, locale: Language | 'vi') {
  const market = countryLocales[country];
- const copy = market?.copy[locale];
+ const copy = locale === 'vi' ? vietnameseFreightMarketCopy[country] : market?.copy[locale];
  if (!copy) return undefined;
+ if (!market) return undefined;
  const language = locale === 'zh' ? 'zh-CN' : locale;
  const name = new Intl.DisplayNames(language, {type:'region'}).of(market.iso) ?? market.iso;
  return {copy, name, routes:market.routes, photos:market.photos, sources:market.sources};

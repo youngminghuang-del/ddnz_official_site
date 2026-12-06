@@ -1,6 +1,9 @@
 import {useRef} from 'react';
 import modelDetails from './modelDetails.json';
-import copies from './locales/model-details.json';
+import base from './locales/model-details.json';
+import vi from './locales/model-details-vi.json';
+
+const copies = { ...base, vi };
 
 type Locale = keyof typeof copies;
 export function FoodModelFacts({id,locale='en'}:{id:string;locale?:Locale}) {

@@ -287,7 +287,23 @@ export function countryGatewayLabels(country: string, language: Language | 'th' 
    })),
   };
  }
- const locale = (language === 'th' || language === 'vi') ? 'en' : language;
+ if (language === 'vi') {
+  const names: Record<string, readonly string[]> = {
+   egypt: ['Cảng Alexandria', 'Cảng El Dekheila', 'Cairo'],
+   guatemala: ['Cảng Puerto Quetzal', 'Thành phố Guatemala (giao đường bộ)'],
+   'new-zealand': ['Cảng Auckland', 'Cảng Tauranga', 'Cảng Lyttelton'],
+   syria: ['Cảng Latakia', 'Cảng Tartus', 'Damascus (giao đường bộ)'],
+   uganda: ['Cửa khẩu Malaba', 'Kampala', 'Sân bay quốc tế Entebbe (EBB)'],
+  };
+  return {
+   title: country === 'uganda' ? 'Cửa khẩu, thành phố nhận và sân bay' : 'Cảng và điểm giao hàng',
+   note: 'Vị trí gần đúng để tham khảo. Xác nhận bến và nơi bàn giao theo từng lô.',
+   ports: countryGateways[country].ports.map(([name, , longitude, latitude], index) => ({
+    name: names[country]?.[index] ?? name, coordinates: [longitude, latitude] as [number, number],
+   })),
+  };
+ }
+ const locale = language === 'th' ? 'en' : language;
  if (country === 'kazakhstan' && locale === 'ru') {
   return {
    title: 'Погранпереходы и города доставки',

@@ -4,6 +4,14 @@ import { BrowserRouter } from 'react-router-dom';
 import { LanguageProvider } from '../../contexts/LanguageContext';
 import HomepageMain from '../../pages/HomepageMain';
 import HomepageSections from '../../pages/HomepageSections';
+import LocalizedCountryFreightContent, { vietnameseFreightTrail } from '../freight/candidate-markets/LocalizedCountryFreightContent';
+import { localizedCountryMarket } from '../freight/candidate-markets/country-locales';
+import type { CandidateCountry } from '../freight/candidate-markets/model';
+import FilmGuideContent from '../film-guide/FilmGuideContent';
+import { filmGuideKind, filmGuideText } from '../film-guide/copy';
+import LocalizedFoodContent from '../food-processing/LocalizedFoodContent';
+import { localizedFoodPage, localizedFoodSchema } from '../food-processing/localization';
+import '../food-processing/food-processing.css';
 import { getLocalizedHomeFaqs } from '../../data/homeFaqData';
 import { vietnameseHomeMeta } from './homeCopy';
 import { VietnameseHomepageScope } from './homeLocale';
@@ -17,7 +25,7 @@ import VietnameseSitePage, { VietnameseSiteHeader, VietnameseSiteFooter, vietnam
 import { sitePages } from './sitePages';
 import VietnameseCountryPage, { vietnamCountryFaq } from './VietnameseCountryPage';
 import VietnameseCorePages, { vietnameseLabels, vietnamesePageCopy } from './VietnameseCorePages';
-import { vietnameseRoutes as route, vietnameseRouteFor } from './routes.mjs';
+import { vietnameseRoutes as route, vietnameseFoodRoutes, vietnameseFilmGuideRoutes, vietnameseFreightMarketRoutes, vietnameseRouteFor } from './routes.mjs';
 import '../freight/freight.css';
 import '../freight/gulf-stories.css';
 import '../freight/candidate-markets/candidate.css';
@@ -27,14 +35,51 @@ import { freightDescription, freightTitle, modes, quotePath, scopes } from './co
 const quoteTitle = 'Yêu cầu báo giá vận chuyển Trung Quốc – Việt Nam';
 const site = 'https://www.ddnzglobal.com';
 
+function marketForPath(path: string) {
+  if (!vietnameseFreightMarketRoutes.includes(path)) return null;
+  const country = path.slice('/vi/shipping-from-china-to-'.length, -1) as CandidateCountry;
+  const market = localizedCountryMarket(country, 'vi');
+  return market ? { country, market } : null;
+}
+
+function foodForPath(path: string) {
+  return vietnameseFoodRoutes.includes(path) ? localizedFoodPage(path.slice(3, -1), 'vi') : null;
+}
+
+const breadcrumbsLabel = 'Đường dẫn';
+function ViCatalogueBreadcrumbs({ items, path, className }: { items: string[][]; path: string; className: string }) {
+  return <nav className={className} aria-label={breadcrumbsLabel}>
+    {items.map(([label, href], index) => <Fragment key={href}>
+      {index > 0 && <span aria-hidden="true"> / </span>}
+      {href === path ? <span aria-current="page">{label}</span> : <a href={href}>{label}</a>}
+    </Fragment>)}
+  </nav>;
+}
+
+const guideCrumbs = (path: string, title: string) => [
+  ['Trang chủ', route.home],
+  ...(path === vietnameseFilmGuideRoutes[0] ? [] : [['Hướng dẫn mua kính cường lực', vietnameseFilmGuideRoutes[0]]]),
+  [title, path],
+];
+
+const foodCrumbs = (path: string, title: string) => [
+  ['Trang chủ', route.home],
+  ['Sản phẩm và OEM', route.products],
+  ...(path === vietnameseFoodRoutes[0] ? [] : [['Danh mục máy chế biến thực phẩm', vietnameseFoodRoutes[0]]]),
+  [title, path],
+];
+
 function PreviewMeta({ path }: { path: string }) {
   const country = path === route.country;
   const quote = path === route.quote;
   const calculator = path === route.filmCalculator;
   const homepage = path === route.home;
+  const freightMarket = marketForPath(path);
+  const food = foodForPath(path);
+  const guide = vietnameseFilmGuideRoutes.includes(path) ? filmGuideText('vi', filmGuideKind(path)) : null;
   const page = sitePages[path];
-  const title = homepage ? vietnameseHomeMeta.heading : country ? freightTitle : quote ? quoteTitle : calculator ? vietnameseCalculatorMeta.title.replace(' | DDNZ', '') : (page ?? vietnamesePageCopy[path]).title;
-  const description = homepage ? vietnameseHomeMeta.description : country ? freightDescription : quote ? 'Chuẩn bị yêu cầu mua hàng, kiểm hàng hoặc vận chuyển từ Trung Quốc bằng tiếng Việt.' : calculator ? vietnameseCalculatorMeta.description : (page ?? vietnamesePageCopy[path]).description;
+  const title = freightMarket ? freightMarket.market.copy.title : guide ? guide.title : food ? food.title : homepage ? vietnameseHomeMeta.heading : country ? freightTitle : quote ? quoteTitle : calculator ? vietnameseCalculatorMeta.title.replace(' | DDNZ', '') : (page ?? vietnamesePageCopy[path]).title;
+  const description = freightMarket ? freightMarket.market.copy.intro : guide ? guide.intro : food ? food.intro : homepage ? vietnameseHomeMeta.description : country ? freightDescription : quote ? 'Chuẩn bị yêu cầu mua hàng, kiểm hàng hoặc vận chuyển từ Trung Quốc bằng tiếng Việt.' : calculator ? vietnameseCalculatorMeta.description : (page ?? vietnamesePageCopy[path]).description;
   useEffect(() => {
     document.documentElement.lang = 'vi';
     document.documentElement.dir = 'ltr';
@@ -53,15 +98,19 @@ function PreviewMeta({ path }: { path: string }) {
   }, [title, description]);
   const parent = country || [route.lcl,route.air,route.ddp].some(item=>item===path) ? route.sea
     : [route.supplier,route.inspection,route.consolidation].some(item=>item===path) ? route.sourcing : '';
-  const crumbs = page ? vietnameseSiteBreadcrumbs(path).map(crumb=>[crumb.name,crumb.path]) : [['Trang chủ', route.home], ...(parent ? [[vietnameseLabels[parent],parent]] : []),
+  const crumbs = freightMarket ? vietnameseFreightTrail(freightMarket.country, freightMarket.market.name).map(item=>[item.name,item.path]) : guide ? guideCrumbs(path, guide.title) : food ? foodCrumbs(path, food.title) : page ? vietnameseSiteBreadcrumbs(path).map(crumb=>[crumb.name,crumb.path]) : [['Trang chủ', route.home], ...(parent ? [[vietnameseLabels[parent],parent]] : []),
     ...(path===route.home ? [] : [[country ? 'Việt Nam' : calculator ? 'Tính chi phí kính cường lực' : vietnameseLabels[path], path]])];
   const schema = {
     '@context':'https://schema.org', '@graph':[
-      { '@type':quote ? 'ContactPage' : country ? 'Service' : page?.kind ?? 'WebPage', name:title, description,
-        url:site+path, inLanguage:'vi', ...(country && { areaServed:'Vietnam', provider:{'@type':'Organization',name:'Heaven Born'} }) },
+      { '@type':quote ? 'ContactPage' : country || freightMarket ? 'Service' : food ? 'CollectionPage' : page?.kind ?? 'WebPage', name:title, description,
+        url:site+path, inLanguage:'vi', ...((country || freightMarket) && {
+          areaServed: freightMarket?.market.name ?? 'Việt Nam', provider:{'@type':'Organization',name:'Heaven Born'},
+        }) },
       ...(crumbs.length ? [{ '@type':'BreadcrumbList', itemListElement:crumbs.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item:site+item})) }] : []),
+      ...(food ? localizedFoodSchema(food, 'vi')['@graph'].filter(item=>item['@type']==='ItemList') : []),
       ...(homepage ? [{ '@type':'FAQPage', mainEntity:getLocalizedHomeFaqs('vi').map(({ question, answer }) =>
         ({ '@type':'Question', name:question, acceptedAnswer:{ '@type':'Answer', text:answer } })) }] : []),
+      ...(freightMarket?.market.copy.questions?.length ? [{'@type':'FAQPage',mainEntity:freightMarket.market.copy.questions.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}] : []),
       ...(country ? [{'@type':'FAQPage',mainEntity:vietnamCountryFaq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}] : []),
     ],
   };
@@ -70,7 +119,9 @@ function PreviewMeta({ path }: { path: string }) {
 
 function QuotePage() {
   const params = quoteParamsForLocation(location.search, quotePath);
-  const initialMode = modes.find(mode=>mode.id===(params.get('shipmentType')?.toLowerCase() || (params.get('freightPreference')==='Air' ? 'air' : '')));
+  const equipmentPlan = ['food_processing', 'food_processing_standing_grinders', 'film_guide'].includes(params.get('source') ?? '')
+    ? params.get('overviewBrief') : null;
+  const initialMode = modes.find(mode=>mode.id===(params.get('shipmentType')?.toLowerCase() || ((params.get('freightPreference')==='Air' || params.get('source')==='air_freight') ? 'air' : '')));
   const initialScope = params.get('deliveryScope')==='door' ? 'door' : params.get('deliveryScope')==='terminal' ? 'port' : '';
   const intents = [
     ['Freight Export','Vận chuyển hàng'],
@@ -107,6 +158,7 @@ function QuotePage() {
       ['Nơi lấy hàng', value('origin')], ['Nơi nhận hàng', value('destination')],
       ['Mô tả hàng', value('cargo')], ['Số kiện', value('packages')], ['Trọng lượng (kg)', value('weight')],
       ['Thể tích (m³)', value('volume')], ['Ngày hàng sẵn sàng', value('ready')],
+      ['Chi tiết đính kèm', intent === 'Product Sourcing' ? equipmentPlan ?? '' : ''],
       ['Kế hoạch kính cường lực',intent === 'Product Sourcing' ? filmPlan?.brief ?? '' : ''],
       ['Số lượng theo mã',value('quantity')], ['Người liên hệ', value('contact')], ['Email', value('email')], ['Điện thoại', value('phone')], ['Ghi chú', value('notes')],
     ];
@@ -116,6 +168,10 @@ function QuotePage() {
     <nav className="gulf-breadcrumb" aria-label="Đường dẫn"><a href={route.home}>Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Yêu cầu báo giá</span></nav>
     <section className="gulf-section vi-freight-quote"><h1>{freight ? quoteTitle : 'Yêu cầu báo giá mua hàng hoặc dịch vụ tại Trung Quốc'}</h1><p>Nhập thông tin để kiểm tra nội dung yêu cầu. Biểu mẫu này là bản xem trước trên thiết bị của bạn.</p>
       <fieldset className="vi-intent"><legend>Bạn cần hỗ trợ gì?</legend>{intents.map(([id,label])=><button key={id} type="button" aria-pressed={intent===id} onClick={()=>{setIntent(id);setSummary([])}}>{label}</button>)}</fieldset>
+      {equipmentPlan && intent === 'Product Sourcing' && <details className="vi-freight-summary" open>
+        <summary>Chi tiết đã chọn từ trang trước</summary>
+        <pre className="whitespace-pre-wrap break-words">{equipmentPlan}</pre>
+      </details>}
       {filmPlan && intent === 'Product Sourcing' && <details className="vi-freight-summary">
         <summary>Kế hoạch kính cường lực đã đính kèm</summary>
         <pre className="whitespace-pre-wrap break-words">{filmPlan.brief}</pre>
@@ -145,6 +201,9 @@ function QuotePage() {
 
 export default function VietnameseFreightPreview() {
   const path = vietnameseRouteFor(location.pathname) ?? route.home;
+  const freightMarket = marketForPath(path);
+  const food = foodForPath(path);
+  const guide = vietnameseFilmGuideRoutes.includes(path) ? filmGuideText('vi', filmGuideKind(path)) : null;
   return <div className="ddnz-home vi-freight" lang="vi">
     <PreviewMeta path={path} /><VietnameseSiteHeader path={path} />
     {path === route.home ? <BrowserRouter><LanguageProvider initialLanguage="en" syncBrowser={false}>
@@ -152,7 +211,13 @@ export default function VietnameseFreightPreview() {
         <HomepageMain><HomepageSections /></HomepageMain>
       </VietnameseHomepageScope.Provider>
     </LanguageProvider></BrowserRouter> : path === route.quote ? <QuotePage /> : path === route.country ? <VietnameseCountryPage />
-      : path === route.filmCalculator ? <LocalizedCalculator locale="vi" breadcrumbs={
+      : freightMarket ? <LocalizedCountryFreightContent key={path} locale="vi" {...freightMarket} />
+      : food ? <LocalizedFoodContent key={path} page={food} locale="vi" breadcrumbs={
+        <ViCatalogueBreadcrumbs items={foodCrumbs(path, food.title)} className="fp-breadcrumb" path={path}/>
+      } />
+      : guide ? <FilmGuideContent key={path} kind={filmGuideKind(path)} locale="vi" breadcrumbs={
+        <ViCatalogueBreadcrumbs items={guideCrumbs(path, guide.title)} className="gulf-breadcrumb" path={path}/>
+      } /> : path === route.filmCalculator ? <LocalizedCalculator locale="vi" breadcrumbs={
         <nav className="gulf-breadcrumb" aria-label="Đường dẫn"><a href={route.home}>Trang chủ</a>
           <span aria-hidden="true"> / </span><span aria-current="page">Tính chi phí kính cường lực</span>
         </nav>

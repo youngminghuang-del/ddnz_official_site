@@ -1,3 +1,4 @@
+import { foodProcessingRoutes } from '../food-processing/pages.mjs';
 import { thaiRoutes } from '../thai-preview/routes.mjs';
 
 const base = path => path.replace(/\/+$/, '') || '/';
@@ -22,7 +23,16 @@ export const vietnameseRoutes = {
   inspection: '/vi/sourcing-services/inspection-quality-control/',
   consolidation: '/vi/sourcing-services/consolidation-export/',
 };
-const implemented = new Set(Object.values(vietnameseRoutes));
+export const vietnameseFoodRoutes = foodProcessingRoutes.map(path => '/vi' + path + '/');
+export const vietnameseFilmGuideRoutes = [
+ '/vi/screen-protectors/guides/',
+ '/vi/screen-protectors/guides/price-differences/',
+ '/vi/screen-protectors/guides/curved-glass/',
+ '/vi/screen-protectors/videos/',
+];
+export const vietnameseFreightMarketRoutes = ['egypt','guatemala','uganda','new-zealand','syria']
+ .map(country => '/vi/shipping-from-china-to-' + country + '/');
+export const vietnameseImplementedRoutes = new Set([...Object.values(vietnameseRoutes), ...vietnameseFoodRoutes, ...vietnameseFilmGuideRoutes, ...vietnameseFreightMarketRoutes]);
 export const vietnamesePlannedRoutes = new Set(Object.values(thaiRoutes).map(path => path.replace(/^\/th\//, '/vi/')));
 vietnamesePlannedRoutes.add('/vi/shipping-from-china-to-portugal/');
 
@@ -34,5 +44,5 @@ export function isVietnamesePreviewEnabled() {
 export function vietnameseRouteFor(path) {
   const normalized = base(path).replace(/^\/(?:vi|zh-cn|th|es|ar|ru|fr|pt|tr)(?=\/|$)/, '') || '/';
   const candidate = normalized === '/' ? '/vi/' : '/vi' + normalized + '/';
-  return implemented.has(candidate) ? candidate : undefined;
+  return vietnameseImplementedRoutes.has(candidate) ? candidate : undefined;
 }

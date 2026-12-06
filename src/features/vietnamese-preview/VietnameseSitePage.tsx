@@ -7,7 +7,7 @@ import { articleRoutePath, normalizeArticleLocale } from '../../lib/notionArticl
 import { navigationPath, siteLanguageNames, supportedNavigationLanguages } from '../../lib/productLanguageRouting';
 import { thaiPreviewDestination } from '../thai-preview/routes.mjs';
 import articleData from '../../data/notionBlogData.json';
-import { vietnameseRoutes } from './routes.mjs';
+import { vietnameseRouteFor, vietnameseRoutes } from './routes.mjs';
 import { vietnameseQuoteProps } from './quoteContext';
 import {
   aboutPath, airPath, categories, fbaPath, seaPath, specialCargoPath, warehousePath, consolidationPath, homePath, insightsPath,
@@ -156,7 +156,10 @@ function ProductCategories() {
           <div className="flex flex-wrap gap-x-5">
             {category.id === 'mobile-accessories' &&
               <a className={linkClass} href={vietnameseRoutes.filmCalculator}>Tính chi phí kính cường lực</a>}
-            {category.links.map(([label, href]) => <a className={linkClass} key={href} href={href} hrefLang="en">{label} (tiếng Anh)</a>)}
+            {category.links.map(([label, href]) => {
+              const localized = vietnameseRouteFor(href);
+              return <a className={linkClass} key={href} href={localized ?? href} hrefLang={localized ? 'vi' : 'en'}>{label}{localized ? '' : ' (tiếng Anh)'}</a>;
+            })}
           </div>
           <a className={actionClass} {...vietnameseQuoteProps({ source: 'products_index', intent: 'Product Sourcing', productScope: category.title })}>Hỏi giá nhóm hàng này <ArrowRight size={18} aria-hidden="true" /></a>
         </div>
