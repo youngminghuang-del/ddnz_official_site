@@ -1,3 +1,4 @@
+import { useThaiHomepage } from '../features/thai-preview/homeLocale';
 import { latestHomepagePosts } from '../lib/homepageArticles';
 import { ArrowRight, CalendarDays } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -15,6 +16,13 @@ type InterfaceCopy = {
 };
 
 const copy: Record<string, InterfaceCopy> = {
+  th: {
+    title: 'ความรู้เรื่องการนำเข้าและการค้าระหว่างประเทศ',
+    subtitle: 'ติดตามบทความเกี่ยวกับการจัดซื้อจากจีน ค่าขนส่ง และเอกสารการนำเข้า บทความด้านล่างเป็นภาษาอังกฤษ',
+    latest: 'บทความล่าสุด',
+    read: 'อ่านบทความภาษาอังกฤษ',
+    viewAll: 'ดูบทความภาษาอังกฤษทั้งหมด',
+  },
   en: {
     title: 'Trade knowledge, kept current',
     subtitle: 'Recent guidance on freight, sourcing, compliance and changing international markets.',
@@ -96,7 +104,8 @@ const prefixByLanguage: Record<string, string> = {
 
 export default function Insights() {
   const { language } = useLanguage();
-  const content = copy[language] || copy.en;
+  const thai = useThaiHomepage();
+  const content = copy[thai ? 'th' : language] || copy.en;
   const prefix = prefixByLanguage[language] || '';
   const posts = notionBlogPosts as BlogPost[];
 
@@ -121,8 +130,8 @@ export default function Insights() {
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
-          <article className="overflow-hidden rounded-2xl border border-slate-200 bg-[#F5F8FC] lg:col-span-7">
-            <Link to={blogPath(featuredPost)} className="block aspect-[16/9] overflow-hidden bg-slate-100">
+          <article lang={thai ? 'en' : undefined} className="overflow-hidden rounded-2xl border border-slate-200 bg-[#F5F8FC] lg:col-span-7">
+            <Link to={blogPath(featuredPost)} reloadDocument={thai} hrefLang={thai ? 'en' : undefined} className="block aspect-[16/9] overflow-hidden bg-slate-100">
               <img
                 src={featuredPost.listingThumbnailUrl || featuredPost.thumbnailUrl}
                 srcSet={featuredPost.listingThumbnailSrcSet}
@@ -138,7 +147,7 @@ export default function Insights() {
             </Link>
             <div className="p-6 sm:p-8">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-bold text-slate-500">
-                <span className="text-[#D85F0B]">{content.latest}</span>
+                <span className="text-[#D85F0B]">{thai ? <span lang="th">{content.latest}</span> : content.latest}</span>
                 <span>{languageNames[normalizeArticleLocale(featuredPost.language)] || normalizeArticleLocale(featuredPost.language)}</span>
                 <span className="inline-flex items-center gap-1.5">
                   <CalendarDays className="h-4 w-4" aria-hidden="true" />
@@ -146,16 +155,16 @@ export default function Insights() {
                 </span>
               </div>
               <h3 className="mt-5 text-2xl font-black leading-tight tracking-[-0.025em] text-[#0B1F3A] md:text-3xl">
-                <Link to={blogPath(featuredPost)}>{featuredPost.title}</Link>
+                <Link to={blogPath(featuredPost)} reloadDocument={thai} hrefLang={thai ? 'en' : undefined}>{featuredPost.title}</Link>
               </h3>
               <p className="mt-4 line-clamp-3 text-sm font-medium leading-6 text-slate-600 md:text-base md:leading-7">
                 {featuredPost.summary}
               </p>
               <Link
-                to={blogPath(featuredPost)}
+                to={blogPath(featuredPost)} reloadDocument={thai} hrefLang={thai ? 'en' : undefined}
                 className="mt-6 inline-flex items-center gap-2 text-sm font-black text-[#0B4F8A] transition-colors hover:text-[#D85F0B]"
               >
-                {content.read}
+                {thai ? <span lang="th">{content.read}</span> : content.read}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
@@ -163,8 +172,8 @@ export default function Insights() {
 
           <div className="lg:col-span-5">
             {secondaryPosts.map((post) => (
-              <article key={post.id} className="grid grid-cols-[108px_1fr] gap-4 border-b border-slate-200 py-5 first:pt-0 last:border-b-0 sm:grid-cols-[140px_1fr]">
-                <Link to={blogPath(post)} className="block aspect-[4/3] overflow-hidden rounded-xl bg-slate-100">
+              <article key={post.id} lang={thai ? 'en' : undefined} className="grid grid-cols-[108px_1fr] gap-4 border-b border-slate-200 py-5 first:pt-0 last:border-b-0 sm:grid-cols-[140px_1fr]">
+                <Link to={blogPath(post)} reloadDocument={thai} hrefLang={thai ? 'en' : undefined} className="block aspect-[4/3] overflow-hidden rounded-xl bg-slate-100">
                   <img
                     src={post.listingThumbnailUrl || post.thumbnailUrl}
                     srcSet={post.listingThumbnailSrcSet}
@@ -184,7 +193,7 @@ export default function Insights() {
                     <span>{post.date}</span>
                   </div>
                   <h3 className="mt-2 line-clamp-3 text-base font-black leading-snug text-[#0B1F3A] sm:text-lg">
-                    <Link to={blogPath(post)}>{post.title}</Link>
+                    <Link to={blogPath(post)} reloadDocument={thai} hrefLang={thai ? 'en' : undefined}>{post.title}</Link>
                   </h3>
                 </div>
               </article>
@@ -192,6 +201,7 @@ export default function Insights() {
 
             <Link
               to={canonicalSitePath(`${prefix}/insights`)}
+              reloadDocument={thai} hrefLang={thai ? 'en' : undefined}
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#0B4F8A] px-6 py-3 text-sm font-black text-white transition-colors hover:bg-[#083E6D] active:scale-[0.98]"
             >
               {content.viewAll}

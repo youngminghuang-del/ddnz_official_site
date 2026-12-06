@@ -1,7 +1,7 @@
 .thai-site {
   font-family: "Noto Sans Thai", "Thonburi", "Leelawadee UI", system-ui, sans-serif;
 }
-.thai-site .thai-country-freight :is(h1,h2) { letter-spacing: normal; }
+.thai-site :is(.thai-home, .thai-country-freight) :is(h1,h2,h3) { letter-spacing: normal; }
 .thai-country-freight #arrival { scroll-margin-top: 8.5rem; }
 .thai-preview {
   --thai-ink: #152842;
@@ -24,29 +24,10 @@
 .thai-preview a svg { display: inline-block; flex-shrink: 0; vertical-align: middle; }
 .thai-preview section[id] { scroll-margin-top: 70px; }
 .thai-wrap { width: min(1260px,100%); padding-inline: clamp(16px,4vw,46px); margin-inline: auto; }
-.thai-hero { background: #f4f6f8; border-bottom: 1px solid var(--thai-border); }
-.thai-hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: clamp(22px,5vw,76px); padding-block: clamp(28px,6vw,90px); }
-.thai-hero-text { display: grid; justify-items: start; gap: 15px; }
-.thai-brand-line { color: #48566d; font-size: .84rem; font-weight: 740; }
-.thai-hero-text > p:not(.thai-brand-line) { color: var(--thai-muted); font-size: 1.05rem; max-width: 52ch; }
-.thai-actions { display: flex; align-items: center; gap: 6px 18px; flex-wrap: wrap; }
-.thai-actions > a:not(.thai-button) { min-height: 44px; display: inline-flex; align-items: center; gap: 5px; font-weight: 700; }
 .thai-button { color: white !important; background: var(--thai-accent); display: inline-flex; gap: 8px; justify-content: center; align-items: center; min-height: 46px; padding: 8px 16px; border: 0; border-radius: 5px; font-weight: 740; text-decoration: none; cursor: pointer; }
 .thai-button:hover { background: #862b17; }
-.thai-hero-image img { width: 100%; aspect-ratio: 1.43; object-fit: cover; border-radius: 7px; display: block; background: #dce4ea; }
-.thai-hero-image figcaption { margin-top: 8px; color: var(--thai-muted); font-size: .86rem; }
 .thai-section { padding-block: clamp(35px,5vw,72px); }
-.thai-categories { padding-block-end: clamp(28px,4vw,56px); }
-.thai-card-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(12px,2vw,24px); margin-top: 18px; }
-.thai-card-grid article { border: 1px solid var(--thai-border); padding: clamp(14px,2.1vw,26px); border-radius: 7px; min-width: 0; }
-.thai-card-grid article > svg { margin-bottom: 6px; color: var(--thai-accent); }
-.thai-card-grid article p, .thai-form-note, .thai-quote > header p { color: var(--thai-muted); }
-.thai-card-grid article p { margin-top: 7px; }
-.thai-card-grid article a { display: inline-flex; align-items: center; gap: 6px; font-weight: 730; min-height: 44px; color: var(--thai-accent) !important; }
-.thai-home-options { grid-template-columns: repeat(3,minmax(0,1fr)); }
-.thai-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; list-style: none; margin: 18px 0 23px; padding: 0; }
-.thai-steps li { border-top: 1px solid var(--thai-border); padding-top: 12px; }
-.thai-steps p { color: var(--thai-muted); }
+.thai-form-note, .thai-quote > header p { color: var(--thai-muted); }
 .thai-quote { max-width: 800px; }
 .thai-quote > header { margin-bottom: 22px; }
 .thai-quote > header p { margin-top: 7px; }
@@ -56,6 +37,7 @@
 .thai-form label:not(.thai-choice label) { display: grid; gap: 4px; }
 .thai-form :is(input:not([type=radio]),textarea) { width: 100%; min-height: 46px; font: inherit; font-weight: 500; border: 1px solid #a9b7c5; border-radius: 5px; padding: 7px 10px; color: inherit; }
 .thai-choice, .thai-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.thai-choice label:last-child { grid-column: 1 / -1; }
 .thai-choice label { display: flex; align-items: center; gap: 6px; padding: 6px 9px; border: 1px solid #a9b7c5; min-height: 44px; border-radius: 5px; }
 .thai-choice label:has(input:checked) { border-color: var(--thai-accent); background: #fff3ec; }
 .thai-choice input { accent-color: var(--thai-accent); }
@@ -65,13 +47,6 @@
 .thai-confirmation { padding: 18px; }
 .thai-confirmation p { margin: 6px 0 14px; }
 .thai-form > .thai-button { justify-self: start; }
-.thai-preview .home-factory-gallery__intro h2 { letter-spacing: normal; }
-.thai-preview .home-factory-gallery__intro p { margin-block-start: 6px; }
-.thai-preview .home-factory-gallery__grid figcaption p { margin-block-start: 3px; }
-@media(max-width: 700px) {
-  .thai-hero-grid,.thai-card-grid,.thai-steps { grid-template-columns: 1fr; }
-  .thai-hero-image img { aspect-ratio: 1.7; }
-}
 @media(max-width: 480px) {
   .thai-fields { grid-template-columns: 1fr; }
 }

@@ -13,20 +13,23 @@ const routes=[...fs.readFileSync(path.join(dist,'sitemap.xml'),'utf8').matchAll(
 const thaiRelease = process.env.VITE_DDNZ_THAI_RELEASE === '1';
 const thaiPaths = new Set(thaiRelease ? Object.values(thaiRoutes) : []);
 const thaiEntry = 'src/features/thai-preview/ThaiPreview.tsx';
-const thaiStyles = new Set();
-if (thaiRelease) {
+function entryStyles(entries) {
+ const styles = new Set();
  const visited = new Set();
- function collectStyles(key) {
+ function visit(key) {
   if (visited.has(key)) return;
   visited.add(key);
   const chunk = manifest[key];
-  if (!chunk) throw new Error(`Missing Thai page dependency: ${key}`);
-  for (const dependency of chunk.imports || []) collectStyles(dependency);
-  for (const file of chunk.css || []) thaiStyles.add(file);
+  if (!chunk) throw new Error(`Missing homepage dependency: ${key}`);
+  for (const dependency of chunk.imports || []) visit(dependency);
+  for (const file of chunk.css || []) styles.add(file);
  }
- collectStyles(thaiEntry);
- for (const route of thaiPaths) routes.push(route);
+ for (const entry of entries) visit(entry);
+ return styles;
 }
+const homeStyles = entryStyles(['src/pages/Home.tsx', 'src/pages/HomepageSections.tsx']);
+const thaiStyles = thaiRelease ? entryStyles([thaiEntry]) : new Set();
+for (const route of thaiPaths) routes.push(route);
 const temporary=fs.mkdtempSync(path.join(os.tmpdir(),'ddnz-core-ssr-'));
 try {
  const bundle=path.join(temporary,'renderer.cjs');
@@ -41,12 +44,12 @@ try {
   const rootPattern=/<div id="root"(?: data-core-prerender="true")?>[\s\S]*<\/div>(?=\s*<\/body>)/;
   if(!rootPattern.test(html))throw new Error(`Core root not found: ${route}`);
   let output=html.replace(rootPattern,`<div id="root" data-core-prerender="true">${body}</div>`);
-  if (thai) {
-   const resources = [
-    ...[...thaiStyles].filter(file => !output.includes(`href="/${file}"`))
-     .map(file => `<link rel="stylesheet" href="/${file}">`),
-    `<link rel="modulepreload" crossorigin href="/${manifest[thaiEntry].file}">`,
-   ];
+  const homepage = /^\/(?:(?:zh-cn|ru|fr|es|ar|pt|tr)\/)?$/.test(route);
+  if (thai || homepage) {
+   const resources = [...(thai ? thaiStyles : homeStyles)]
+    .filter(file => !output.includes(`href="/${file}"`))
+    .map(file => `<link rel="stylesheet" href="/${file}">`);
+   if (thai) resources.push(`<link rel="modulepreload" crossorigin href="/${manifest[thaiEntry].file}">`);
    output=output.replace('</head>', () => resources.join('\n') + '</head>');
   }
   if (route === '/products/') {

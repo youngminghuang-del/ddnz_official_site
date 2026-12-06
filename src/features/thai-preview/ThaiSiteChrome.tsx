@@ -11,8 +11,9 @@ const freightRole = 'DDNZ · ผลิตและส่งออก | HB · ใ
 const quoteLabel = 'ขอใบเสนอราคา';
 const siteLinks = [
   { href: thaiRoutes.home, label: 'หน้าแรก' },
-  { href: thaiRoutes.home + '#thai-buy', label: 'สั่งผลิตและซื้อส่ง' },
+  { href: thaiRoutes.home + '#product-categories', label: 'สินค้าและ OEM' },
   { href: thaiRoutes.home + '#preview-process', label: 'ขั้นตอนการทำงาน' },
+  { href: thaiRoutes.home + '#home-freight', label: 'บริการขนส่ง' },
   { href: thaiRoutes.freight, label: 'ขนส่งจากจีนมาไทย' },
 ];
 
@@ -121,7 +122,7 @@ export function ThaiSiteFooter({ page }: { page: string }) {
           <details className="ddnz-footer__group">
             <summary>สั่งผลิตและซื้อส่ง<ChevronDown size={17} aria-hidden="true" /></summary>
             <nav aria-label="สั่งผลิตและซื้อส่ง"><ul>
-              <li><a href={thaiRoutes.home + '#thai-buy'}>บริการสำหรับผู้นำเข้า</a></li>
+              <li><a href={thaiRoutes.home + '#product-categories'}>กลุ่มสินค้าหลักจากโรงงานจีน</a></li>
               <li><a href={thaiRoutes.home + '#preview-process'}>ขั้นตอนตั้งแต่ผลิตจนถึงส่งออก</a></li>
             </ul></nav>
           </details>

@@ -29,6 +29,21 @@ for(const route of routes){
 }
 const thaiCount = routes.filter(route => Object.values(thaiRoutes).includes(route)).length;
 assert.equal(count, 115 + thaiCount, 'Expected the existing core pages and enabled Thai pages');
+if (routes.includes(thaiRoutes.home)) {
+ const homepageSignature = (route) => {
+  const html = fs.readFileSync(path.join(root, route, 'index.html'), 'utf8');
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+  assert(main, `${route}: missing homepage main content`);
+  return {
+   sections: Array.from(main.matchAll(/<section\b[^>]*\sid="([^"]+)"/g), match => match[1]),
+   headings: Array.from(main.matchAll(/<h[12]\b/g), match => match[0]),
+   gallery: Array.from(main.matchAll(/<figure\b[^>]*\sdata-photo-id="([^"]+)"/g), match => match[1]),
+  };
+ };
+ assert.deepEqual(homepageSignature(thaiRoutes.home), homepageSignature('/zh-cn/'),
+  'Thai homepage uses the published homepage sections and factory gallery');
+}
+
 for(const route of ['','/zh-cn','/ar','/es','/fr','/ru','/pt','/tr'].map(p=>p+'/sourcing/electric-scooter-spare-parts-from-china/')){
  const html=fs.readFileSync(path.join(root,route,'index.html'),'utf8');
  assert.equal((html.match(/class="sp-card"/g)||[]).length,17,`${route}: pictured parts catalogue`);

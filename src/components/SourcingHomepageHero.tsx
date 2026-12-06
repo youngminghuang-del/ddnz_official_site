@@ -1,3 +1,6 @@
+import { thaiDestinations, thaiHomePath, thaiIndustries, useThaiHomepage } from '../features/thai-preview/homeLocale';
+import { thaiHeroCopy, thaiSupply } from '../features/thai-preview/homeCopy';
+import { thaiSearchCopy } from '../features/thai-preview/copy';
 import {ProductSupplyRange,supplyPositioning,roleExtras,productSelectorCopy} from '../features/product-positioning/ProductSupply';
 import { navigateQuoteContext } from '../lib/quoteLinkPolicy.mjs';
 import { homeSourcingLabel } from '../data/homeSourcingLabel.mjs';
@@ -161,14 +164,20 @@ const heroWhatsappMessages: Record<Language, string> = {
 export default function SourcingHomepageHero() {
   const { language } = useLanguage();
   const navigate = useNavigate();
+  const thai = useThaiHomepage();
   const productLed = true;
-  const supply = supplyPositioning[language];
+  const supply = thai ? thaiSupply : supplyPositioning[language];
   const selector=productSelectorCopy[language];
-  const copy={...HOME_COPY[language],primary:supply.primary,whatsapp:supply.whatsapp,support:supply.support,formTitle:selector.title,body:selector.body,sourcing:selector.sourcing,sourcingDesc:selector.sourcingDesc,existing:selector.existing,existingDesc:selector.existingDesc};
-  const intro = { ...HERO_INTRO[language], headline: positioning[language].homeHeading, body: positioning[language].homeDescription };
+  const standardCopy={...HOME_COPY[language],primary:supply.primary,whatsapp:supply.whatsapp,support:supply.support,formTitle:selector.title,body:selector.body,sourcing:selector.sourcing,sourcingDesc:selector.sourcingDesc,existing:selector.existing,existingDesc:selector.existingDesc};
+  const copy = thai ? { ...standardCopy, ...thaiHeroCopy,
+    kitchen: thaiIndustries['Commercial Kitchen Equipment'], mobile: thaiIndustries['Mobile Accessories'],
+    audio: thaiIndustries['Audio & Speakers'], outdoor: thaiIndustries['Outdoor Products'],
+  } : standardCopy;
+  const intro = thai ? { headline: thaiSearchCopy.home.heading, body: thaiSearchCopy.home.description }
+    : { ...HERO_INTRO[language], headline: positioning[language].homeHeading, body: positioning[language].homeDescription };
   const [intent, setIntent] = useState<Intent>('sourcing');
   const [category, setCategory] = useState<Category>('Commercial Kitchen Equipment');
-  const [market, setMarket] = useState('');
+  const [market, setMarket] = useState(thai ? 'Thailand' : '');
   const attribution = readAttribution();
   const whatsappUrl = buildAttributedWhatsAppUrl(supply?.whatsappMessage || heroWhatsappMessages[language], attribution);
 
@@ -186,9 +195,10 @@ export default function SourcingHomepageHero() {
       source: 'homepage_sourcing_selector',
     });
     if (market) params.set('dest', market);
-    const url = appendAttribution(`${canonicalSitePath(`${PREFIX[language]}/get-a-quote`)}?${params.toString()}`, attribution);
+    const url = appendAttribution(`${(thai ? thaiHomePath('/get-a-quote/') : canonicalSitePath(`${PREFIX[language]}/get-a-quote`))}?${params.toString()}`, attribution);
     trackEvent('homepage_intent_submit', { intent: nextIntent, industry: nextCategory, destination: market || 'not_selected' });
-    navigate(navigateQuoteContext(url));
+    if (thai) window.location.assign(url);
+    else navigate(navigateQuoteContext(url));
   };
 
   const intents: Array<{ id: Intent; label: string; description: string }> = [
@@ -246,19 +256,19 @@ export default function SourcingHomepageHero() {
           <div className="home-intro-copy">
             <p className="home-intro-kicker"><span>DDNZ GLOBAL</span>{supply?<em>{supply.eyebrow}</em>:<><b>×</b><span>HEAVEN BORN</span><em>{homeSourcingLabel[language]}</em></>}</p>
             <h1 id="homepage-sourcing-title">{intro.headline}</h1>
-            <p className="home-intro-summary">{intro.body}</p>{productLed&&<ul className="home-product-points">{(roleExtras[language]?.points||(language==='zh'?['工贸一体','OEM/ODM定制','质量控制与出口']:['Manufacturing & export','OEM/ODM production','Quality at the source'])).map(point=><li key={point}>{point}</li>)}</ul>}
+            <p className="home-intro-summary">{intro.body}</p>{productLed&&<ul className="home-product-points">{(thai ? thaiHeroCopy.points : roleExtras[language]?.points||(language==='zh'?['工贸一体','OEM/ODM定制','质量控制与出口']:['Manufacturing & export','OEM/ODM production','Quality at the source'])).map(point=><li key={point}>{point}</li>)}</ul>}
             <div className="home-intro-actions">
               <button type="button" onClick={() => scrollToBrief('sourcing')} className="ddnz-button ddnz-button-primary">
                 {copy.primary}<ArrowRight className="h-5 w-5" aria-hidden="true" />
               </button>
-              <>{supply?<a href={navigationPath('/products/',language)} className="ddnz-button ddnz-button-secondary">{supply.catalogue}</a>:<button type="button" onClick={() => goToQuote('freight')} className="ddnz-button ddnz-button-secondary">{copy.freight}</button>}</>
+              <>{supply?<a href={thai ? thaiHomePath('/products/') : navigationPath('/products/',language)} hrefLang={thai ? 'en' : undefined} className="ddnz-button ddnz-button-secondary">{supply.catalogue}{thai ? ' (อังกฤษ)' : ''}</a>:<button type="button" onClick={() => goToQuote('freight')} className="ddnz-button ddnz-button-secondary">{copy.freight}</button>}</>
             </div>
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" data-analytics-tracked="true" onClick={() => trackEvent('whatsapp_click', { cta_location: 'homepage_hero' })} className="home-intro-whatsapp">
               <MessageCircle className="h-5 w-5" aria-hidden="true" />{copy.whatsapp}<ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
           <figure className="home-intro-photo">
-            <img src="/images/operations/ddnz-team-cutout-20260914.webp" alt={roleExtras[language]?.imageAlt||(language==='zh'?'广州产品与出口团队':'Product and export team in Guangzhou')} width="1254" height="1254" fetchPriority="high" decoding="async" />
+            <img src="/images/operations/ddnz-team-cutout-20260914.webp" alt={thai ? thaiHeroCopy.imageAlt : roleExtras[language]?.imageAlt||(language==='zh'?'广州产品与出口团队':'Product and export team in Guangzhou')} width="1254" height="1254" fetchPriority="high" decoding="async" />
           </figure>
         </div>
         <div className="home-intro-support">
@@ -331,12 +341,12 @@ export default function SourcingHomepageHero() {
               <label htmlFor="destination-market" className="mt-3 block text-[13px] font-semibold text-[#26364d]">{copy.market}</label>
               <select id="destination-market" value={market} onChange={(event) => setMarket(event.target.value)} className="mt-1.5 min-h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-[#26364d] outline-none transition focus:border-[var(--ddnz-purple)] focus:ring-2 focus:ring-[var(--ddnz-purple)]/20">
                 <option value="">{copy.marketPlaceholder}</option>
-                {destinations.map((destination) => <option key={destination} value={destination}>{destinationLabels[language][destination]}</option>)}
+                {(thai ? ['Thailand', ...destinations] : destinations).map((destination) => <option key={destination} value={destination}>{thai ? thaiDestinations[destination] : destinationLabels[language][destination]}</option>)}
               </select>
               </div>
               <div>
               <button type="submit" className="mt-3 inline-flex min-h-[48px] w-full items-center justify-center gap-3 rounded-lg bg-[var(--ddnz-action)] px-5 text-[16px] font-bold text-white shadow-sm transition-colors hover:bg-[var(--ddnz-coral-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)] focus-visible:ring-offset-2">
-                {intent === 'existing' && productLed ? selector.existingCta : intent === 'freight' ? copy.freight : copy.primary}<ArrowRight className="h-5 w-5" aria-hidden="true" />
+                {intent === 'existing' && productLed ? (thai ? thaiHeroCopy.existingCta : selector.existingCta) : intent === 'freight' ? copy.freight : copy.primary}<ArrowRight className="h-5 w-5" aria-hidden="true" />
               </button>
               </div>
               </div>

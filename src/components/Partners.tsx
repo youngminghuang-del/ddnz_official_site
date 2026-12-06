@@ -1,3 +1,5 @@
+import { thaiFaqCategories, thaiFaqUi } from '../features/thai-preview/homeCopy';
+import { thaiHomePath, useThaiHomepage } from '../features/thai-preview/homeLocale';
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -161,13 +163,15 @@ function localizePath(path: string, language: Language) {
 
 export default function Partners() {
   const { language } = useLanguage();
-  const currentLang = language || 'en';
+  const thai = useThaiHomepage();
+  const currentLang = thai ? 'th' : language;
+  const label = (key: keyof typeof sectionCopy) => thai ? thaiFaqUi[key] : sectionCopy[key][language];
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<'all' | HomeFaqCategory>('all');
   const [openId, setOpenId] = useState<number | null>(null);
   const sourcingBriefHref = buildQuoteHref({
     intent: 'Product Sourcing',
-    language,
+    language: currentLang,
     source: 'homepage_faq_bottom',
   });
 
@@ -183,10 +187,10 @@ export default function Partners() {
   }, [currentLang, searchQuery, selectedCategory]);
 
   const getItemHref = (item: HomeFaqItem) => {
-    if (item.target.kind === 'path') return localizePath(item.target.path, currentLang);
+    if (item.target.kind === 'path') return thai ? thaiHomePath(item.target.path) : localizePath(item.target.path, language);
     return buildQuoteHref({
       intent: item.target.intent,
-      language,
+      language: currentLang,
       industry: item.target.industry,
       source: `homepage_faq_${item.id}`,
     });
@@ -209,13 +213,13 @@ export default function Partners() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <header className="mx-auto max-w-4xl text-center">
           <p className="text-[11px] font-black uppercase tracking-[0.22em] text-[var(--ddnz-purple-strong)]">
-            {sectionCopy.eyebrow[currentLang]}
+            {label('eyebrow')}
           </p>
           <h2 id="faq-title" className="mt-4 text-3xl font-black tracking-[-0.035em] text-[var(--ddnz-ink)] md:text-5xl">
-            {sectionCopy.title[currentLang]}
+            {label('title')}
           </h2>
           <p id="faq-subtitle" className="mx-auto mt-5 max-w-3xl text-sm font-medium leading-7 text-slate-600 md:text-base">
-            {sectionCopy.subtitle[currentLang]}
+            {label('subtitle')}
           </p>
         </header>
 
@@ -235,8 +239,8 @@ export default function Partners() {
                   setOpenId(null);
                 }
               }}
-              aria-label={sectionCopy.searchPlaceholder[currentLang]}
-              placeholder={sectionCopy.searchPlaceholder[currentLang]}
+              aria-label={label('searchPlaceholder')}
+              placeholder={label('searchPlaceholder')}
               className="min-h-11 w-full border-none bg-transparent pe-3 text-sm font-semibold text-slate-800 outline-none placeholder:font-medium placeholder:text-slate-400 focus-visible:ring-0 md:text-base"
             />
             {searchQuery && (
@@ -244,7 +248,7 @@ export default function Partners() {
                 id="faq-search-clear"
                 type="button"
                 onClick={() => setSearchQuery('')}
-                aria-label={sectionCopy.resetSearch[currentLang]}
+                aria-label={label('resetSearch')}
                 className="me-1 grid min-h-11 min-w-11 place-items-center rounded-xl text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -252,7 +256,7 @@ export default function Partners() {
             )}
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-2" aria-label="FAQ categories">
+          <div className="flex flex-wrap items-center justify-center gap-2" aria-label={thai ? 'หมวดคำถาม' : 'FAQ categories'}>
             {(Object.keys(categoryLabels) as Array<'all' | HomeFaqCategory>).map((category) => {
               const active = selectedCategory === category;
               return (
@@ -271,7 +275,7 @@ export default function Partners() {
                       : 'border-slate-200 bg-white text-slate-600 hover:border-[var(--ddnz-purple)] hover:text-[var(--ddnz-purple-strong)]'
                   }`}
                 >
-                  {categoryLabels[category][currentLang]}
+                  {thai ? thaiFaqCategories[category] : categoryLabels[category][language]}
                 </button>
               );
             })}
@@ -351,6 +355,8 @@ export default function Partners() {
                               </p>
                               <Link
                                 to={getItemHref(item)}
+                                reloadDocument={thai}
+                                hrefLang={thai && !getItemHref(item).startsWith('/th/') ? 'en' : undefined}
                                 data-analytics-tracked="true"
                                 onClick={() => trackEvent('faq_answer_cta_click', {
                                   faq_id: item.id,
@@ -378,7 +384,7 @@ export default function Partners() {
               >
                 <HelpCircle className="mx-auto h-11 w-11 text-slate-300" aria-hidden="true" />
                 <p className="mx-auto mt-4 max-w-lg text-sm font-semibold leading-6 text-slate-500">
-                  {sectionCopy.noResults[currentLang]}
+                  {label('noResults')}
                 </p>
                 <button
                   id="faq-reset-btn"
@@ -386,7 +392,7 @@ export default function Partners() {
                   onClick={resetFilters}
                   className="mt-5 min-h-11 rounded-xl bg-[var(--ddnz-purple)] px-5 py-2.5 text-sm font-black text-white transition hover:bg-[var(--ddnz-purple-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)] focus-visible:ring-offset-2"
                 >
-                  {sectionCopy.resetSearch[currentLang]}
+                  {label('resetSearch')}
                 </button>
               </motion.div>
             )}
@@ -403,17 +409,18 @@ export default function Partners() {
           <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,#763c9c,#c94f2f,#f28a55)]" />
           <div className="relative flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="max-w-2xl">
-              <h3 className="text-xl font-black tracking-[-0.025em] md:text-2xl">{sectionCopy.ctaTitle[currentLang]}</h3>
-              <p className="mt-3 text-sm font-medium leading-6 text-slate-300">{sectionCopy.ctaDesc[currentLang]}</p>
+              <h3 className="text-xl font-black tracking-[-0.025em] md:text-2xl">{label('ctaTitle')}</h3>
+              <p className="mt-3 text-sm font-medium leading-6 text-slate-300">{label('ctaDesc')}</p>
             </div>
             <Link
               id="faq-contact-btn"
               to={sourcingBriefHref}
+              reloadDocument={thai}
               data-analytics-tracked="true"
               onClick={() => trackEvent('faq_cta_click', { location: 'homepage_faq_section', lead_goal: 'Product Sourcing' })}
               className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--ddnz-coral)] px-6 py-3 text-sm font-black text-white shadow-lg shadow-black/15 transition hover:-translate-y-0.5 hover:bg-[var(--ddnz-coral-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ddnz-ink)] md:w-auto"
             >
-              {sectionCopy.ctaButton[currentLang]}
+              {label('ctaButton')}
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

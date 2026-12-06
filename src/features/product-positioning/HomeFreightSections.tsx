@@ -1,3 +1,5 @@
+import { thaiRoutes } from '../thai-preview/routes.mjs';
+import { useThaiHomepage } from '../thai-preview/homeLocale';
 import type { Language } from '../../i18n/translations';
 import HomeOneTeamBridge from '../../components/HomeOneTeamBridge';
 import WorldFreightMap from '../../components/WorldFreightMap';
@@ -8,23 +10,29 @@ import { HomeFreightPhotoBook } from './HomeFreightPhotoBook';
 import './home-freight.css';
 
 const routes = [
-  { icon: Ship, heading: ['Ocean freight', '海运'], links: [
-    { path: '/services/sea-freight/', name: ['Full container (FCL)', '海运整柜 FCL'], detail: ['Book a container for your shipment', '整票货物单独订柜'] },
-    { path: '/services/lcl-shipping-from-china/', name: ['Shared container (LCL)', '海运拼箱 LCL'], detail: ['Ship cartons, pallets or crates', '纸箱、托盘或木箱共享柜位'] },
+  { icon: Ship, heading: ['Ocean freight', '海运', 'ขนส่งทางเรือ'], links: [
+    { path: '/services/sea-freight/', name: ['Full container (FCL)', '海运整柜 FCL', 'ขนส่งเต็มตู้ (FCL)'], detail: ['Book a container for your shipment', '整票货物单独订柜', 'จองตู้สำหรับสินค้าของคุณ'] },
+    { path: '/services/lcl-shipping-from-china/', name: ['Shared container (LCL)', '海运拼箱 LCL', 'ขนส่งแบบไม่เต็มตู้ (LCL)'], detail: ['Ship cartons, pallets or crates', '纸箱、托盘或木箱共享柜位', 'แชร์พื้นที่ตู้สำหรับกล่อง พาเลต หรือลังไม้'] },
   ] },
-  { icon: Plane, heading: ['Air freight', '空运'], links: [
-    { path: '/services/air-freight/', name: ['Air freight from China', '中国出口空运'], detail: ['Check flight options and chargeable weight', '核对航班方案与计费重量'] },
+  { icon: Plane, heading: ['Air freight', '空运', 'ขนส่งทางอากาศ'], links: [
+    { path: '/services/air-freight/', name: ['Air freight from China', '中国出口空运', 'ส่งสินค้าทางอากาศจากจีน'], detail: ['Check flight options and chargeable weight', '核对航班方案与计费重量', 'ตรวจเที่ยวบินและน้ำหนักที่ใช้คิดค่าขนส่ง'] },
   ] },
-  { icon: TrainFront, heading: ['Rail freight', '铁路'], links: [
-    { path: '/shipping-from-china-to-europe/#central-asia-road-rail', name: ['China–Europe rail', '中欧铁路'], detail: ['Rail routes to European terminals', '发往欧洲铁路站点'] },
-    { path: '/shipping-from-china-to-central-asia/#central-asia-road-rail', name: ['China–Central Asia rail', '中亚铁路'], detail: ['Rail routes and onward delivery options', '核对中亚铁路及后段接驳'] },
+  { icon: TrainFront, heading: ['Rail freight', '铁路', 'ขนส่งทางรถไฟ'], links: [
+    { path: '/shipping-from-china-to-europe/#central-asia-road-rail', name: ['China–Europe rail', '中欧铁路', 'รถไฟจีน–ยุโรป'], detail: ['Rail routes to European terminals', '发往欧洲铁路站点', 'ส่งไปยังสถานีปลายทางในยุโรป'] },
+    { path: '/shipping-from-china-to-central-asia/#central-asia-road-rail', name: ['China–Central Asia rail', '中亚铁路', 'รถไฟจีน–เอเชียกลาง'], detail: ['Rail routes and onward delivery options', '核对中亚铁路及后段接驳', 'ตรวจเส้นทางรถไฟและการขนส่งต่อ'] },
   ] },
-  { icon: Truck, heading: ['Door delivery', '到门'], links: [
-    { path: '/services/ddp-shipping-from-china/', name: ['LCL with DDP delivery', '海运拼箱 DDP 到门'], detail: ['Check eligibility for your cargo and address', '按货物与收货地址确认承运条件'] },
+  { icon: Truck, heading: ['Door delivery', '到门', 'ส่งถึงที่'], links: [
+    { path: '/services/ddp-shipping-from-china/', name: ['LCL with DDP delivery', '海运拼箱 DDP 到门', 'ส่งทางเรือแบบไม่เต็มตู้ถึงที่ (DDP)'], detail: ['Check eligibility for your cargo and address', '按货物与收货地址确认承运条件', 'ประเมินตามสินค้าและที่อยู่ปลายทาง'] },
   ] },
 ] as const;
 
 const copy = {
+  th: {
+    title: 'ขนส่งสินค้าจากจีน',
+    lead: 'มีซัพพลายเออร์อยู่แล้วก็ขอราคาได้ เลือกวิธีขนส่งตามปริมาณสินค้า วันที่พร้อมส่ง และปลายทาง',
+    quote: 'ขอราคาขนส่ง',
+    roles: 'DDNZ ประสานการรวมสินค้าและส่งมอบที่จีน ส่วน Heaven Born ดูแลการขนส่งระหว่างประเทศ',
+  },
   en: {
     title: 'Freight from China',
     lead: 'Already have a supplier, or shipping a DDNZ order? Explore options by cargo size, ready date and destination.',
@@ -41,7 +49,7 @@ const copy = {
 
 function HomeFreightServices({ language }: { language: keyof typeof copy }) {
   const text = copy[language];
-  const index = language === 'zh' ? 1 : 0;
+  const index = language === 'th' ? 2 : language === 'zh' ? 1 : 0;
   const quote = buildQuoteHref({ intent: 'Freight Export', language, source: 'homepage_v2_freight' });
 
   return (
@@ -59,7 +67,7 @@ function HomeFreightServices({ language }: { language: keyof typeof copy }) {
               <ul>
                 {links.map(({ path, name, detail }) => (
                   <li key={path}>
-                    <a href={navigationPath(path, language)}>
+                    <a href={navigationPath(path, language === 'th' ? 'en' : language)} hrefLang={language === 'th' ? 'en' : undefined}>
                       <span><strong>{name[index]}</strong><small>{detail[index]}</small></span>
                       <ArrowUpRight size={16} strokeWidth={1.65} aria-hidden="true" />
                     </a>
@@ -68,6 +76,13 @@ function HomeFreightServices({ language }: { language: keyof typeof copy }) {
               </ul>
             </div>
           ))}
+          {language === 'th' && <div className="home-freight-group">
+            <h3><Ship size={18} strokeWidth={1.6} aria-hidden="true" />เส้นทางไทย</h3>
+            <ul><li><a href={thaiRoutes.freight}>
+              <span><strong>ขนส่งสินค้าจากจีนมาไทย</strong><small>ดูเส้นทาง ค่าขนส่งอ้างอิง และจุดรับสินค้าที่แหลมฉบัง</small></span>
+              <ArrowUpRight size={16} strokeWidth={1.65} aria-hidden="true" />
+            </a></li></ul>
+          </div>}
         </div>
         <HomeFreightPhotoBook language={language} />
       </div>
@@ -80,12 +95,13 @@ function HomeFreightServices({ language }: { language: keyof typeof copy }) {
 }
 
 export function HomeFreightSections({ language }: {language: Language}) {
-  const hasServiceList = language === 'en' || language === 'zh';
+  const thai = useThaiHomepage();
+  const serviceLanguage = thai ? 'th' : language === 'en' || language === 'zh' ? language : undefined;
   return (
     <>
-      <HomeOneTeamBridge hideFreight={hasServiceList} />
-      {hasServiceList && <HomeFreightServices language={language} />}
-      <WorldFreightMap language={language} expanded={hasServiceList} />
+      <HomeOneTeamBridge hideFreight={Boolean(serviceLanguage)} />
+      {serviceLanguage && <HomeFreightServices language={serviceLanguage} />}
+      <WorldFreightMap language={thai ? 'th' : language} expanded={Boolean(serviceLanguage)} />
     </>
   );
 }

@@ -487,7 +487,7 @@ const thaiPreviewPaths = new Set(Object.values(thaiRoutes));
 
 export default function App() {
   if (ThaiPreview && typeof window !== 'undefined' && isThaiPreviewEnabled() && thaiPreviewPaths.has(window.location.pathname.replace(/\/?$/, '/'))) {
-    return <Suspense fallback={<p lang="th">กำลังโหลด…</p>}><ThaiPreview /></Suspense>;
+    return <Suspense fallback={<p lang="th">กำลังโหลด…</p>}><Router><LanguageProvider initialLanguage="en" syncBrowser={false}><ThaiPreview /></LanguageProvider></Router></Suspense>;
   }
   return (
     <HelmetProvider>

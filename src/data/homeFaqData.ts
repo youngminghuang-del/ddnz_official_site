@@ -1,7 +1,8 @@
+import { thaiHomeFaq } from '../features/thai-preview/homeFaqCopy';
 import roleLocales from '../features/product-positioning/locales.json';
-export type HomeFaqLanguage = 'zh' | 'en' | 'ru' | 'fr' | 'es' | 'ar' | 'pt' | 'tr';
+export type HomeFaqLanguage = 'zh' | 'en' | 'ru' | 'fr' | 'es' | 'ar' | 'pt' | 'tr' | 'th';
 
-type BaseHomeFaqLanguage = Exclude<HomeFaqLanguage, 'pt' | 'tr'>;
+type BaseHomeFaqLanguage = Exclude<HomeFaqLanguage, 'pt' | 'tr' | 'th'>;
 
 export type HomeFaqCategory = 'sourcing' | 'shipping' | 'products' | 'quality' | 'compliance';
 
@@ -435,6 +436,7 @@ export function getLocalizedHomeFaqText(
   field: 'question' | 'answer' | 'cta',
   language: HomeFaqLanguage,
 ) {
+  if (language === 'th') return thaiHomeFaq[item.id]?.[field] ?? item[field].en;
   if (language === 'pt' || language === 'tr') {
     return supplementalFaqCopy[item.id]?.[field][language] || item[field].en;
   }
