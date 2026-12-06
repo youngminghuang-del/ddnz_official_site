@@ -16,7 +16,7 @@ const distDir = path.join(previewRoot, 'dist');
 await cp(path.join(projectRoot, 'dist'), distDir, { recursive: true, errorOnExist: true, force: false });
 const staged = await auditDeploymentFiles({ projectRoot, distDir });
 if (!staged.ok) throw new Error(`Preview staging failed its inventory audit: ${JSON.stringify(staged.issues)}`);
-const withThai = process.env.VITE_DDNZ_THAI_PREVIEW === '1';
+const withThai = process.env.VITE_DDNZ_THAI_PREVIEW === '1' && process.env.VITE_DDNZ_THAI_RELEASE !== '1';
 if (withThai) {
   const vite = JSON.parse(await readFile(path.join(distDir, '.vite/manifest.json'), 'utf8'));
   const entry = vite['index.html'];

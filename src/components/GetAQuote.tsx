@@ -1,3 +1,4 @@
+import { DDNZ_INQUIRY_FORM } from '../config/inquiryForm';
 import {freightLocales,freightLocalizations} from '../features/freight/locales/index.mjs';
 import FreightRouteDetails, { deliveryScopes, freightRouteCopy, shipmentTypes, type DeliveryScope, type ShipmentType } from '../features/freight/FreightRouteDetails';
 import DoorDeliveryAssessment from '../features/freight/DoorDeliveryAssessment';
@@ -366,7 +367,7 @@ interface GetAQuoteProps {
 }
 
 export default function GetAQuote({ presetDestination, presetService, hideLandRecommendation = false }: GetAQuoteProps = {}) {
-  const [state, handleSubmit, resetFormspree] = useForm("mdabvqbd");
+  const [state, handleSubmit, resetFormspree] = useForm(DDNZ_INQUIRY_FORM);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const quoteSectionRef = useRef<HTMLElement>(null);
   useEffect(() => {

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import { thaiRoutes } from '../src/features/thai-preview/routes.mjs';
 import { buyerQuestions } from '../src/features/search-intent/buyer-questions.mjs';
 const root=path.resolve(process.argv[2] || 'dist');
 const routes=[...fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
@@ -26,7 +27,8 @@ for(const route of routes){
  }
  if(route.endsWith('/insights/'))assert(html.includes('/blog/'),`${route}: article discovery missing`);
 }
-assert.equal(count,115,'Expected existing core pages plus eight scooter spare-parts catalogues');
+const thaiCount = routes.filter(route => Object.values(thaiRoutes).includes(route)).length;
+assert.equal(count, 115 + thaiCount, 'Expected the existing core pages and enabled Thai pages');
 for(const route of ['','/zh-cn','/ar','/es','/fr','/ru','/pt','/tr'].map(p=>p+'/sourcing/electric-scooter-spare-parts-from-china/')){
  const html=fs.readFileSync(path.join(root,route,'index.html'),'utf8');
  assert.equal((html.match(/class="sp-card"/g)||[]).length,17,`${route}: pictured parts catalogue`);

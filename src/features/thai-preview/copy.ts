@@ -43,19 +43,19 @@ export const thaiSearchCopy = {
 export const thaiFreightOptions = [
   {
     id: 'laem-chabang', type: 'FCL', scope: 'terminal',
-    destination: 'Thailand · Laem Chabang (THLCH)',
+    destination: 'Thailand · Laem Chabang (THLCH)', city: 'แหลมฉบัง',
     place: 'ส่งเต็มตู้ (FCL) รับที่ท่าเรือแหลมฉบัง',
     detail: 'แจ้งขนาดตู้และผู้รับสินค้าในไทย ให้ผู้ขนส่งยืนยันท่าเทียบเรือ ค่าท่า จำนวนวันใช้ตู้ฟรี และจุดคืนตู้เปล่าแยกกัน',
   },
   {
     id: 'bangkok', type: 'LCL', scope: 'warehouse',
-    destination: 'Thailand · Bangkok warehouse',
+    destination: 'Thailand · Bangkok warehouse', city: 'กรุงเทพฯ',
     place: 'ส่งไม่เต็มตู้ (LCL) ถึงคลังในกรุงเทพฯ',
     detail: 'แจ้งจำนวนกล่อง ขนาด น้ำหนัก และรหัสไปรษณีย์ปลายทาง เพื่อแยกค่าดำเนินการที่คลังแยกสินค้าออกจากค่ารถส่งถึงคลังของคุณ',
   },
   {
     id: 'eastern-thailand', type: '', scope: 'warehouse',
-    destination: 'Thailand · Chonburi / Rayong',
+    destination: 'Thailand · Chonburi / Rayong', city: 'ชลบุรี / ระยอง',
     place: 'ส่งเครื่องจักรไปชลบุรีหรือระยอง',
     detail: 'แจ้งน้ำหนักและขนาดลัง ทางเข้ารถ จุดลงสินค้า และอุปกรณ์ยกที่ผู้รับเตรียมไว้ เพื่อประเมินการส่งถึงโรงงาน',
   },

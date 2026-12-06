@@ -1,3 +1,4 @@
+import { DDNZ_INQUIRY_FORM } from '../config/inquiryForm';
 import InquirySourceFields from '../features/inquiry/InquirySourceFields';
 import {roleExtras,productSelectorCopy} from '../features/product-positioning/ProductSupply';
 import {getLocalizedHomeFaqs} from '../data/homeFaqData';
@@ -311,7 +312,7 @@ const PRODUCT_EXAMPLES: Partial<Record<Language, [string, string]>> = {
 export default function TradeSupportInquiry() {
   const { language } = useLanguage();
   const location = useLocation();
-  const [formState, formspreeSubmit] = useForm('mdabvqbd');
+  const [formState, formspreeSubmit] = useForm(DDNZ_INQUIRY_FORM);
   const copy = { ...EN_COPY, ...LOCALIZED_COPY[language] };
   copy.badgeSourcing=roleExtras[language]?.quoteStep[0]||(language==='zh'?'产品批发与OEM报价':'Wholesale & OEM product quotation');
   copy.headlineSourcing=productSelectorCopy[language].title;

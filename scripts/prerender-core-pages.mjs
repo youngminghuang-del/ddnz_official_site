@@ -3,25 +3,52 @@ import path from 'node:path';
 import os from 'node:os';
 import { build } from 'esbuild';
 import { createRequire } from 'node:module';
+import { thaiRoutes } from '../src/features/thai-preview/routes.mjs';
 import { navigationStyles } from './lib/site-shell-styles.mjs';
 const root=process.cwd(), dist=path.join(root,'dist');
 const manifest=JSON.parse(fs.readFileSync(path.join(dist,'.vite/manifest.json'),'utf8'));
 const navigation=navigationStyles(manifest,dist);
 const routes=[...fs.readFileSync(path.join(dist,'sitemap.xml'),'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname)
  .filter(p=>/\/sourcing\/electric-scooter-spare-parts-from-china\/$/.test(p)||/^\/(?:(?:zh-cn|ru|fr|es|ar|pt|tr)\/)?sourcing\/(?:electric-utility-vehicles|electric-tricycles|electric-scooters|electric-bicycles|home-energy-storage|portable-power-stations)-from-china\/$/.test(p)||/^\/(?:(?:zh-cn|ru|fr|es|ar|pt|tr)\/)?(?:(?:about|insights|how-we-work|products|sourcing-services|get-a-quote)\/)?$/.test(p)||['/sourcing/electric-scooter-spare-parts-from-china/','/zh-cn/sourcing/electric-scooter-spare-parts-from-china/','/screen-protectors/compare/','/products/','/sourcing-services/','/sourcing/mobile-accessories-from-china/','/fr/sourcing/mobile-accessories-from-china/'].includes(p));
+const thaiRelease = process.env.VITE_DDNZ_THAI_RELEASE === '1';
+const thaiPaths = new Set(thaiRelease ? Object.values(thaiRoutes) : []);
+const thaiEntry = 'src/features/thai-preview/ThaiPreview.tsx';
+const thaiStyles = new Set();
+if (thaiRelease) {
+ const visited = new Set();
+ function collectStyles(key) {
+  if (visited.has(key)) return;
+  visited.add(key);
+  const chunk = manifest[key];
+  if (!chunk) throw new Error(`Missing Thai page dependency: ${key}`);
+  for (const dependency of chunk.imports || []) collectStyles(dependency);
+  for (const file of chunk.css || []) thaiStyles.add(file);
+ }
+ collectStyles(thaiEntry);
+ for (const route of thaiPaths) routes.push(route);
+}
 const temporary=fs.mkdtempSync(path.join(os.tmpdir(),'ddnz-core-ssr-'));
 try {
  const bundle=path.join(temporary,'renderer.cjs');
- await build({entryPoints:[path.join(root,'scripts/render-country-pages.tsx')],outfile:bundle,bundle:true,platform:'node',format:'cjs',jsx:'automatic',loader:{'.css':'empty'},define:{'import.meta.env':JSON.stringify({DEV:false,PROD:true,MODE:'production',BASE_URL:'/'})},logLevel:'warning'});
- const {renderCorePage}=createRequire(import.meta.url)(bundle);
+ await build({entryPoints:[path.join(root,'scripts/render-country-pages.tsx')],outfile:bundle,bundle:true,platform:'node',format:'cjs',jsx:'automatic',loader:{'.css':'empty'},define:{'import.meta.env':JSON.stringify({DEV:false,PROD:true,MODE:'production',BASE_URL:'/',VITE_DDNZ_THAI_RELEASE:process.env.VITE_DDNZ_THAI_RELEASE})},logLevel:'warning'});
+ const {renderCorePage,renderThaiPage}=createRequire(import.meta.url)(bundle);
  const outputs=[];
  for(const route of routes){
   const file=path.join(dist,route,'index.html'), html=fs.readFileSync(file,'utf8');
-  const body=renderCorePage(route).replace(/opacity:0(?=[;" ])/g,'opacity:1');
+  const thai = thaiPaths.has(route);
+  const body=(thai ? renderThaiPage(route) : renderCorePage(route)).replace(/opacity:0(?=[;" ])/g,'opacity:1');
   if((body.match(/<h1\b/g)||[]).length!==1)throw new Error(`Core H1 count: ${route}`);
   const rootPattern=/<div id="root"(?: data-core-prerender="true")?>[\s\S]*<\/div>(?=\s*<\/body>)/;
   if(!rootPattern.test(html))throw new Error(`Core root not found: ${route}`);
   let output=html.replace(rootPattern,`<div id="root" data-core-prerender="true">${body}</div>`);
+  if (thai) {
+   const resources = [
+    ...[...thaiStyles].filter(file => !output.includes(`href="/${file}"`))
+     .map(file => `<link rel="stylesheet" href="/${file}">`),
+    `<link rel="modulepreload" crossorigin href="/${manifest[thaiEntry].file}">`,
+   ];
+   output=output.replace('</head>', () => resources.join('\n') + '</head>');
+  }
   if (route === '/products/') {
    const styles=navigation.map(file=>fs.readFileSync(path.join(dist,file),'utf8')).join('\n');
    output=output.replace('</head>',()=>`<style data-prerender-navigation>${styles}</style></head>`);

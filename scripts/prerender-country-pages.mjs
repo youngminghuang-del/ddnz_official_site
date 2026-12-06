@@ -21,7 +21,7 @@ const staticRoot = /(<div id="root"[^>]*>)([\s\S]*)(<\/div>\s*<\/body>)/;
 const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'ddnz-country-ssr-'));
 try {
   const bundle = path.join(temporary, 'renderer.cjs');
-  await build({ entryPoints: [path.join(root, 'scripts/render-country-pages.tsx')], outfile: bundle, bundle: true, platform: 'node', format: 'cjs', jsx: 'automatic', loader: { '.css': 'empty' }, define: { 'import.meta.env': JSON.stringify({ DEV: false, PROD: true, MODE: 'production', BASE_URL: '/' }) }, logLevel: 'warning' });
+  await build({ entryPoints: [path.join(root, 'scripts/render-country-pages.tsx')], outfile: bundle, bundle: true, platform: 'node', format: 'cjs', jsx: 'automatic', loader: { '.css': 'empty' }, define: { 'import.meta.env': JSON.stringify({ DEV: false, PROD: true, MODE: 'production', BASE_URL: '/', VITE_DDNZ_THAI_RELEASE: process.env.VITE_DDNZ_THAI_RELEASE }) }, logLevel: 'warning' });
   const { renderCountryPage, renderFreightShell } = createRequire(import.meta.url)(bundle);
   const outputs = [];
   let rendered = 0;

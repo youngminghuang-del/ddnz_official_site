@@ -1,3 +1,4 @@
+import ThaiPreview from '../src/features/thai-preview/ThaiPreview';
 import EcuadorFreightPage from '../src/features/freight/EcuadorFreightPage';
 import ElectricUtilityVehiclesPage from '../src/features/electric-utility-vehicles/ElectricUtilityVehiclesPage';
 import ElectricTricyclesPage from '../src/features/electric-tricycles/ElectricTricyclesPage';
@@ -66,6 +67,10 @@ export function renderFreightShell(route: string, body: string) {
   return shell.replace(slot, () => body);
 }
 
+
+export function renderThaiPage(route: string) {
+  return renderToStaticMarkup(<ThaiPreview pathname={route} liveInquiry />);
+}
 
 export function renderCorePage(route: string) {
   const match=route.match(/^\/(zh-cn|ru|fr|es|ar|pt|tr)(?=\/|$)/);

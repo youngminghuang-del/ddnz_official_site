@@ -1,3 +1,5 @@
+import { thaiPreviewBasePath, thaiPreviewDestination, thaiRoutes } from '../src/features/thai-preview/routes.mjs';
+import { thaiSearchCopy } from '../src/features/thai-preview/copy';
 import { navigationStyles } from './lib/site-shell-styles.mjs';
 import { southConeChineseBuyer } from '../src/features/freight/southConeChineseBuyer';
 import { kitchenHeroItems } from '../src/features/commercial-kitchen/data/catalogueNavigation.mjs';
@@ -161,6 +163,7 @@ import { getLocalizedHomeFaqs, type HomeFaqLanguage } from '../src/data/homeFaqD
 import {
   articleAbsoluteUrl,
   canonicalSitePath,
+  canonicalSiteUrl,
   findArticleByRoute,
   getArticleHreflangSet,
   localizedSiteUrl,
@@ -877,6 +880,13 @@ for (const [locale, copy] of Object.entries(positioning)) {
 const sourceHtmlPath = path.join(distDir, 'index.html');
 
 // Helper to replace or inject tags securely in the HTML string
+const thaiRelease = process.env.VITE_DDNZ_THAI_RELEASE === '1';
+
+function thaiAlternate(relPath: string) {
+  const thaiPath = thaiRelease ? thaiPreviewDestination('/' + relPath) : undefined;
+  return thaiPath ? { hrefLang: 'th', href: canonicalSiteUrl(thaiPath) } : undefined;
+}
+
 function injectSeoMeta(
   htmlContent: string,
   lang: string,
@@ -884,13 +894,14 @@ function injectSeoMeta(
   seo: SEOItem,
   articleHreflang?: ArticleHreflangSet,
 ): string {
-  const freightInfo=freightPageInfo('/'+relPath,lang);
+  const freightInfo=lang==='th' ? undefined : freightPageInfo('/'+relPath,lang);
   if(freightInfo) seo={...seo,title:freightInfo.title,desc:freightInfo.description};
   let output = htmlContent;
 
   // 1. Update <html lang="..."> attribute
   const htmlLangMap: Record<string, string> = {
     'en': 'en',
+    'th': 'th',
     'zh-cn': 'zh-CN',
     'ru': 'ru',
     'fr': 'fr',
@@ -945,7 +956,7 @@ function injectSeoMeta(
   const optimizeDesc = (descStr: string, langCode: string) => {
     const cleanDesc = descStr.trim();
     const maxLength = langCode === 'zh' || langCode === 'zh-cn' ? 78 : 155;
-    if (cleanDesc.length <= maxLength) return cleanDesc;
+    if (langCode === 'th' || cleanDesc.length <= maxLength) return cleanDesc;
     const candidate = cleanDesc.slice(0, maxLength - 1);
     const lastSpace = candidate.lastIndexOf(' ');
     const completeText = lastSpace > maxLength * 0.72 ? candidate.slice(0, lastSpace) : candidate;
@@ -975,7 +986,9 @@ function injectSeoMeta(
   if (seo.dateModified) output = setOgMetaTag(output, 'article:modified_time', seo.dateModified);
 
   // 3. Set Canonical Link
-  const canonicalUrl = localizedSiteUrl(lang, relPath);
+  const thai = thaiAlternate(relPath);
+  const canonicalUrl = lang === 'th' && thai ? thai.href : localizedSiteUrl(lang, relPath);
+  if (lang === 'th') output = setOgMetaTag(output, 'og:locale', 'th_TH');
   output = setOgMetaTag(output, 'og:url', canonicalUrl);
   output = setOgMetaTag(output, 'twitter:url', canonicalUrl);
   const canonRegex = /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i;
@@ -1005,10 +1018,11 @@ function injectSeoMeta(
     : ptTrLocalizedPages.has(relPath)
       ? ['en', 'zh-cn', 'ru', 'fr', 'es', 'ar', 'pt', 'tr']
       : ['en', 'zh-cn', 'ru', 'fr', 'es', 'ar'];
-  const alternates = articleHreflang?.alternates || alternateLanguages.map((code) => ({
+  const alternates: Array<{ hrefLang: string; href: string }> = articleHreflang?.alternates || alternateLanguages.map((code) => ({
     hrefLang: code === 'pt' && relPath === 'shipping-from-china-to-brazil' ? 'pt-BR' : normalizeArticleLocale(code),
     href: localizedSiteUrl(code, relPath),
   }));
+  if (thai) alternates.push(thai);
   const defaultUrl = articleHreflang?.xDefaultUrl
     || localizedSiteUrl(alternateLanguages.includes('en') ? 'en' : lang, relPath);
   const newHreflangTags = `
@@ -1023,6 +1037,22 @@ ${alternates.map((alternate) => `    <link rel="alternate" hreflang="${alternate
 
   // Inject the new page-specific ones before </head>
   output = output.replace(/<\/head>/i, `${newHreflangTags}</head>`);
+
+  if (lang === 'th') {
+    const type = relPath === 'get-a-quote' ? 'ContactPage' : 'WebPage';
+    const schema = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': type,
+      '@id': canonicalUrl + '#webpage',
+      url: canonicalUrl,
+      name: seo.title,
+      description: optimizedDesc,
+      inLanguage: 'th',
+      isPartOf: { '@id': 'https://www.ddnzglobal.com/#website' },
+    }).replace(/</g, '\\u003c');
+    return output.replace('</head>', () => `<script id="schema-jsonld-static-page" type="application/ld+json">${schema}</script>
+</head>`);
+  }
 
   // 5. Add crawlable route-level structured data to the static HTML. React
   // enhances this after hydration, but search engines should not need to run
@@ -2090,10 +2120,30 @@ function run() {
   });
 
   const languages = ['en', 'zh-cn', 'ru', 'fr', 'es', 'ar'] as const;
+  if (thaiRelease) {
+    for (const route of Object.values(thaiRoutes)) {
+      const base = thaiPreviewBasePath(route).slice(1);
+      const matches = allPaths.filter(entry => entry.path === base);
+      if (matches.length !== 1) throw new Error(`Expected a single language group for ${route}`);
+      const entry = matches[0];
+      entry.languages = [...(entry.languages || languages), 'th'];
+    }
+  }
 
   // Now, pre-render EVERY path for EVERY language!
   allPaths.forEach((entry) => {
     (entry.languages || languages).forEach((lang) => {
+      if (lang === 'th') {
+        const thai = thaiPreviewDestination('/' + entry.path);
+        if (!thai) throw new Error(`No Thai content for ${entry.path}`);
+        const copy = thaiSearchCopy[thai === thaiRoutes.home ? 'home' : thai === thaiRoutes.freight ? 'freight' : 'quote'];
+        const target = path.join(distDir, thai);
+        fs.mkdirSync(target, { recursive: true });
+        fs.writeFileSync(path.join(target, 'index.html'), injectSeoMeta(originalHtml, lang, entry.path, {
+          title: copy.title, desc: copy.description, keywords: '',
+        }), 'utf-8');
+        return;
+      }
       // Find or build the SEO metadata
       let seo: SEOItem | undefined = seoDataMatrix[entry.path]?.[lang];
       const merchandisingPath = ('/' + entry.path) as keyof typeof merchandisingPages;
@@ -2300,12 +2350,15 @@ function run() {
       const postSlugOrId = entry.path.startsWith('blog/') ? entry.path.replace('blog/', '') : '';
       const routePost = postSlugOrId ? findArticleByRoute(blogPosts, lang, postSlugOrId) : undefined;
       const articleHreflang = routePost ? getArticleHreflangSet(routePost, blogPosts) : undefined;
-      const loc = routePost ? articleAbsoluteUrl(routePost) : localizedSiteUrl(lang, entry.path);
+      const thai = thaiAlternate(entry.path);
+      const loc = routePost ? articleAbsoluteUrl(routePost) : lang === 'th' && thai ? thai.href : localizedSiteUrl(lang, entry.path);
       const alternateLanguages = entry.path===inductionRelPath?overviewLanguages:entry.path===hotCookingRelPath?['zh-cn']:entry.path==='sourcing/electric-scooter-spare-parts-from-china'?overviewLanguages:entry.path===ddpPath?['en','zh-cn','es','fr','ru','ar','pt','tr']:['sourcing/home-energy-storage-from-china','sourcing/electric-bicycles-from-china','sourcing/electric-tricycles-from-china','sourcing/electric-utility-vehicles-from-china','sourcing/portable-power-stations-from-china','sourcing/electric-scooters-from-china'].includes(entry.path)?overviewLanguages:(['products','sourcing-services'].includes(entry.path) || foodProcessingRoutes.includes('/'+entry.path) || kitchenCategories.some(c=>c.path===`/${entry.path}/`) || restaurantPackagePaths.includes('/'+entry.path) || '/'+entry.path===audioPath || ('/'+entry.path===filmGuidePath || entry.path.startsWith('screen-protectors/guides/') || entry.path==='screen-protectors/videos') || '/'+entry.path===refrigerationPath || buyerGuideForPath('/'+entry.path)) ? overviewLanguages : hasProductTranslation(`/${entry.path}`, 'en') ? overviewLanguages : entry.path.startsWith('blog/') ? [lang] : (entry.languages || languages);
-      const alternates = articleHreflang?.alternates || alternateLanguages.map((code) => ({
+      const alternates: Array<{ hrefLang: string; href: string }> = articleHreflang?.alternates || alternateLanguages.filter(code => code !== 'th').map((code) => ({
         hrefLang: code === 'pt' && entry.path === 'shipping-from-china-to-brazil' ? 'pt-BR' : normalizeArticleLocale(code),
         href: localizedSiteUrl(code, entry.path),
       }));
+
+      if (thai) alternates.push(thai);
 
       // Determine priority: localized subpages can have slightly lower priority or same
       const priorityVal = lang === 'en' ? entry.priority : (parseFloat(entry.priority) - 0.1).toFixed(1);

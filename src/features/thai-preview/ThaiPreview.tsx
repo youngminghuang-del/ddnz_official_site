@@ -1,4 +1,8 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useSubmit } from '@formspree/react';
+import { DDNZ_INQUIRY_FORM } from '../../config/inquiryForm';
+import { ARTICLE_SITE_URL } from '../../lib/notionArticleRouting';
+import { includesThaiRelease } from './availability';
 import { ArrowRight, ArrowUpRight, Check, Factory, PackageCheck, Ship } from 'lucide-react';
 import HomeFactoryGallery from '../product-positioning/HomeFactoryGallery';
 import { thaiFactoryCopy, thaiFreightOptions, thaiFreightScenarios, thaiSearchCopy } from './copy';
@@ -67,17 +71,25 @@ function ThaiHome() {
   </>;
 }
 
-function ThaiQuote() {
-  const params = new URLSearchParams(window.location.search);
+function ThaiQuote({ search, liveInquiry }: { search: string; liveInquiry: boolean }) {
+  const params = new URLSearchParams(search);
   const scenario = params.get('scenario');
-  const option = [...thaiFreightOptions, ...thaiFreightScenarios].find(item => item.id === scenario);
+  const deliveryOption = thaiFreightOptions.find(item => item.id === scenario);
+  const option = deliveryOption ?? thaiFreightScenarios.find(item => item.id === scenario);
   const rate = thaiFreightReference(params);
   const [kind, setKind] = useState(scenario === 'products' || scenario === 'oem' ? 'products' : 'freight');
   const [error, setError] = useState<{ field: string; message: string } | null>(null);
   const [received, setReceived] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [deliveryError, setDeliveryError] = useState(false);
+  const sending = useRef(false);
+  const submitInquiry = useSubmit(DDNZ_INQUIRY_FORM);
+  useEffect(() => setReady(true), []);
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!ready || sending.current) return;
     const form = event.currentTarget;
     const fields = new FormData(form);
     const filled = (name: string) => String(fields.get(name) || '').trim();
@@ -95,7 +107,35 @@ function ThaiQuote() {
       return;
     }
     setError(null);
-    setReceived(true);
+    if (!liveInquiry) {
+      setReceived(true);
+      return;
+    }
+    fields.set('Lead_Goal', filled('leadGoal'));
+    fields.delete('leadGoal');
+    fields.set('Lead_Source', 'thai_quote');
+    fields.set('Language', 'th');
+    if (kind === 'products') fields.set('Product_or_Order_Details', filled('message'));
+    if (kind === 'freight' && rate?.container) {
+      fields.set('Shipment_Type', 'FCL');
+      fields.set('Container_Size', rate.container);
+    }
+    if (kind === 'freight' && rate?.row) fields.set('Freight_Rate_Reference', rate.row);
+    if (kind === 'freight' && option) fields.set('Quote_Scenario', option.id);
+    if (kind === 'products' && scenario === 'oem') fields.set('Quote_Scenario', 'oem');
+    sending.current = true;
+    setSubmitting(true);
+    setDeliveryError(false);
+    try {
+      const result = await submitInquiry(fields);
+      if (result.kind === 'success') setReceived(true);
+      else setDeliveryError(true);
+    } catch {
+      setDeliveryError(true);
+    } finally {
+      sending.current = false;
+      setSubmitting(false);
+    }
   }
 
   const fieldError = (field: string) => error?.field === field
@@ -108,11 +148,14 @@ function ThaiQuote() {
       <p>แจ้งข้อมูลสินค้าและปลายทาง เพื่อให้ทีมประเมินรุ่นสินค้า การขนส่ง หรือจุดส่งมอบ</p>
     </header>
     {received ? <section className="thai-confirmation" role="status" aria-live="polite">
-      <Check aria-hidden="true" /><h2>กรอกข้อมูลครบแล้ว</h2><p>นี่เป็นการทดสอบแบบฟอร์ม ข้อมูลยังไม่ได้ส่งให้ทีมงาน</p><button className="thai-button" onClick={() => setReceived(false)}>ทดลองกรอกอีกครั้ง</button>
-    </section> : <form className="thai-form" onSubmit={submit} noValidate>
+      <Check aria-hidden="true" />
+      <h2>{liveInquiry ? 'ส่งคำขอใบเสนอราคาแล้ว' : 'กรอกข้อมูลครบแล้ว'}</h2>
+      <p>{liveInquiry ? 'ทีมงานจะติดต่อกลับทางอีเมลหรือหมายเลขโทรศัพท์ที่คุณแจ้งไว้' : 'นี่เป็นการทดสอบแบบฟอร์ม ข้อมูลยังไม่ได้ส่งให้ทีมงาน'}</p>
+      <button className="thai-button" onClick={() => setReceived(false)}>{liveInquiry ? 'ส่งคำขอใหม่' : 'ทดลองกรอกอีกครั้ง'}</button>
+    </section> : <form className="thai-form" method="post" onSubmit={submit} noValidate aria-busy={submitting}>
       <fieldset><legend>ต้องการขอราคาเรื่องใด</legend><div className="thai-choice">
         <label><input type="radio" name="leadGoal" value="Freight Export" checked={kind === 'freight'} onChange={() => setKind('freight')} /> ขนส่งจากจีน</label>
-        <label><input type="radio" name="leadGoal" value="Product Sourcing" checked={kind === 'products'} onChange={() => setKind('products')} /> ซื้อส่งหรือสั่งผลิต</label>
+        <label><input type="radio" name="leadGoal" value="Product Sourcing" checked={kind === 'products'} onChange={() => setKind('products')} /> สั่งผลิตหรือซื้อราคาส่ง</label>
       </div></fieldset>
       {kind === 'products' && scenario === 'oem' && <p className="thai-prefill">รายการที่เลือก <strong>สั่งผลิตสินค้า OEM จากจีน</strong></p>}
       {kind === 'freight' && rate && <p className="thai-prefill" data-scenario="fcl-reference">
@@ -128,7 +171,7 @@ function ThaiQuote() {
       </>}
       <div className="thai-fields">
         {kind === 'freight' && <label>เมืองรับสินค้าในจีน<input name="Origin" placeholder="เช่น กว่างโจว" defaultValue={rate?.origin} /></label>}
-        <label>เมืองและรหัสไปรษณีย์ปลายทาง<input key={kind} name="Destination" {...fieldError('Destination')} defaultValue={kind === 'freight' ? (rate?.destination || option?.place || 'ประเทศไทย') : 'ประเทศไทย'} required /></label>
+        <label>เมืองและรหัสไปรษณีย์ปลายทาง<input key={kind} name="Destination" {...fieldError('Destination')} defaultValue={kind === 'freight' ? (rate?.destination || deliveryOption?.city || 'ประเทศไทย') : 'ประเทศไทย'} required /></label>
       </div>
       <label>{kind === 'freight' ? 'รายละเอียดสินค้า จำนวน ขนาดและน้ำหนัก' : scenario === 'oem' ? 'ประเภทสินค้า สเปกและจำนวนสั่งผลิต' : 'ชื่อสินค้า รุ่นและจำนวนที่ต้องการ'}<textarea name="message" {...fieldError('message')} rows={4} required /></label>
       <label>ชื่อผู้ติดต่อ<input name="name" {...fieldError('name')} autoComplete="name" required /></label>
@@ -137,14 +180,22 @@ function ThaiQuote() {
         <label>โทรศัพท์ / WhatsApp<input name="phone" type="tel" autoComplete="tel" /></label>
       </div>
       {error && <p className="thai-error" id="thai-quote-error" role="alert">{error.message}</p>}
+      {deliveryError && <p className="thai-error" role="alert">ส่งคำขอไม่สำเร็จ กรุณาลองอีกครั้ง</p>}
       <p className="thai-form-note">กรอกอีเมลหรือโทรศัพท์อย่างน้อยหนึ่งช่อง</p>
-      <button className="thai-button" type="submit">ทดลองส่งแบบฟอร์ม <ArrowRight size={17} aria-hidden="true" /></button>
+      <button className="thai-button" type="submit" disabled={!ready || submitting}>
+        {submitting ? 'กำลังส่ง…' : liveInquiry ? 'ส่งคำขอใบเสนอราคา' : 'ทดลองส่งแบบฟอร์ม'}
+        <ArrowRight size={17} aria-hidden="true" />
+      </button>
     </form>}
   </div>;
 }
 
-export default function ThaiPreview() {
-  const page = path(window.location.pathname);
+export default function ThaiPreview({
+  pathname = window.location.pathname,
+  search = typeof window === 'undefined' ? '' : window.location.search,
+  liveInquiry = includesThaiRelease && typeof window !== 'undefined' && window.location.origin === ARTICLE_SITE_URL,
+}: { pathname?: string; search?: string; liveInquiry?: boolean } = {}) {
+  const page = path(pathname);
   const isFreight = page === thaiRoutes.freight;
   const isQuote = page === thaiRoutes.quote;
   const searchCopy = isQuote ? thaiSearchCopy.quote : isFreight ? thaiSearchCopy.freight : thaiSearchCopy.home;
@@ -161,7 +212,7 @@ export default function ThaiPreview() {
   return <div className="ddnz-home thai-site" lang="th">
     <a className="ddnz-skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
     <ThaiSiteHeader page={page} />
-    {isFreight ? <ThaiFreightPage /> : <main id="main-content" className="thai-preview">{isQuote ? <ThaiQuote /> : <ThaiHome />}</main>}
+    {isFreight ? <ThaiFreightPage /> : <main id="main-content" className="thai-preview">{isQuote ? <ThaiQuote search={search} liveInquiry={liveInquiry} /> : <ThaiHome />}</main>}
     <ThaiSiteFooter page={page} />
   </div>;
 }

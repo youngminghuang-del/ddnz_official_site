@@ -1,13 +1,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { localizableProductPaths, productContentLanguages, localizedProductPath, productAlternates } from '../src/lib/productLocalization.mjs';
+import { thaiPreviewBasePath, thaiRoutes } from '../src/features/thai-preview/routes.mjs';
 import { legacyIndexRedirects } from '../src/lib/retiredRoutes.mjs';
 
 const projectRoot = process.cwd();
 const distDir = path.join(projectRoot, 'dist');
 const sitemapPath = path.join(distDir, 'sitemap.xml');
-const localePrefixes = ['zh-cn', 'ru', 'fr', 'es', 'ar', 'pt', 'tr', 'id', 'pl'];
-const expectedLanguage = { 'zh-cn': 'zh-CN', ru: 'ru', fr: 'fr', es: 'es', ar: 'ar', pt: 'pt', tr: 'tr', id: 'id', pl: 'pl' };
+const localePrefixes = ['zh-cn', 'ru', 'fr', 'es', 'ar', 'pt', 'tr', 'id', 'pl', 'th'];
+const expectedLanguage = { 'zh-cn': 'zh-CN', ru: 'ru', fr: 'fr', es: 'es', ar: 'ar', pt: 'pt', tr: 'tr', id: 'id', pl: 'pl', th: 'th' };
 const expectedLocalizedFaqQuestion = {
   pt: 'Como encontrar e verificar um fornecedor confiável na China antes de pagar o sinal?',
   tr: 'Kapora ödemeden önce güvenilir bir Çin tedarikçisini nasıl bulup doğrularım?',
@@ -20,7 +21,7 @@ const expectedStaticRedirects = new Map([
   ...Object.entries(legacyIndexRedirects).map(([from, to]) => [from.slice(1, -1), to]),
 ]);
 const localizedProductRoutes = localizableProductPaths.flatMap(route => productContentLanguages.map(locale => localizedProductPath(route, locale)));
-const requiredStaticH1Paths = new Set(['/fr/', '/ru/insights/', ...localizedProductRoutes]);
+const requiredStaticH1Paths = new Set(['/fr/', '/ru/insights/', ...localizedProductRoutes, ...Object.values(thaiRoutes)]);
 const englishOnlyScreenProtectorPaths = new Set();
 
 const failures = [];
@@ -43,6 +44,26 @@ if (!fs.existsSync(sitemapPath)) {
 const sitemap = read(sitemapPath);
 const urls = matchAll(sitemap, /<loc>([^<]+)<\/loc>/g);
 const sitemapAlternates = matchAll(sitemap, /<xhtml:link\s+[^>]*href="([^"]+)"\s*\/>/g);
+const thaiRelease = process.env.VITE_DDNZ_THAI_RELEASE === '1';
+const thaiAlternates = new Map();
+for (const thaiPath of Object.values(thaiRoutes)) {
+  const base = thaiPreviewBasePath(thaiPath);
+  const cluster = Object.fromEntries(['en', 'zh-cn', 'ru', 'fr', 'es', 'ar', 'pt', 'tr', 'th'].map(language => {
+    const prefix = language === 'en' ? '' : '/' + language;
+    const pathname = base === '/' ? prefix + '/' : prefix + base + '/';
+    return [language, 'https://www.ddnzglobal.com' + pathname];
+  }));
+  if (!thaiRelease) {
+    if (urls.includes(cluster.th)) failures.push(`${thaiPath}: Thai route present in the default sitemap`);
+    continue;
+  }
+  cluster['x-default'] = cluster.en;
+  for (const url of Object.values(cluster)) {
+    if (!urls.includes(url)) failures.push(`${url}: missing from the Thai language group sitemap`);
+    thaiAlternates.set(url, cluster);
+  }
+}
+
 const duplicateUrls = urls.filter((url, index) => urls.indexOf(url) !== index);
 
 if (duplicateUrls.length) failures.push(`Duplicate sitemap URLs: ${[...new Set(duplicateUrls)].join(', ')}`);
@@ -79,6 +100,16 @@ for (const absoluteUrl of urls) {
 
   const alternates = [...html.matchAll(/<link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]+)"\s*\/?>(?:\s*)/gi)]
     .map((match) => ({ language: match[1], href: match[2] }));
+  const thaiCluster = thaiAlternates.get(absoluteUrl);
+  if (thaiCluster) {
+    for (const [language, href] of Object.entries(thaiCluster)) {
+      if (!alternates.some(item => item.language === language && item.href === href)) {
+        failures.push(`${url.pathname}: missing reciprocal ${language} alternate ${href}`);
+      }
+    }
+  } else if (alternates.some(item => item.language === 'th')) {
+    failures.push(`${url.pathname}: Thai alternate has no equivalent Thai page`);
+  }
   const duplicateLanguages = alternates
     .map((alternate) => alternate.language)
     .filter((language, index, all) => all.indexOf(language) !== index);

@@ -468,6 +468,7 @@ function GlobalConversionTracker() {
 // Keep the generated HTML in place until the initial route can render synchronously.
 export function preparePrerenderedRoute(pathname: string) {
   const route = pathname.replace(/\/+$/, '');
+  if (ThaiPreview && thaiPreviewPaths.has(route + '/')) return ThaiPreview.prepare();
   if (route === '/screen-protectors/compare') {
     return loadScreenProtectorPage().then(module => { ScreenProtectorPage = module.default; });
   }
@@ -481,7 +482,7 @@ export function preparePrerenderedRoute(pathname: string) {
   return freightEntryPage(route)?.prepare();
 }
 
-const ThaiPreview = includesThaiPreview ? lazy(() => import('./features/thai-preview/ThaiPreview')) : null;
+const ThaiPreview = includesThaiPreview ? preparablePage(() => import('./features/thai-preview/ThaiPreview')) : null;
 const thaiPreviewPaths = new Set(Object.values(thaiRoutes));
 
 export default function App() {
