@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { vietnameseHomePath } from '../vietnamese-preview/homeLocale';
+import { vietnameseKitchenModelNames } from './restaurant-project-vi.mjs';
 import { thaiKitchenModelNames } from './restaurant-project-th.mjs';
 import launch from '../commercial-kitchen/data/launch.mjs';
 import products from '../commercial-kitchen/data/products.mjs';
@@ -11,7 +13,13 @@ const thaiAssortments = [
   { name:'ชุดเริ่มต้นอุปกรณ์แช่เย็นและเครื่องดื่ม', description:'เครื่องทำน้ำแข็งสองระดับกำลังผลิต ตู้เย็น โต๊ะเตรียมอาหาร และเครื่องสกัดน้ำผลไม้' }
 ];
 
+const vietnameseAssortments = [
+ {name:'Bộ thiết bị nấu để bàn cho lô đầu',description:'Bếp một hộc, hai hộc và mặt phẳng để thử bán.'},
+ {name:'Bộ thiết bị lạnh và đồ uống',description:'Hai mức máy làm đá cùng tủ mát, bàn sơ chế và máy ép.'},
+];
+
 export const dealerStarterCopy = {
+  vi:['Lập đơn đầu tiên','Điều chỉnh lượng theo khách. Nhập 0 để bỏ mã.','Số lượng','Số lượng cho','Đưa bộ này vào yêu cầu','Số ban đầu để lập kế hoạch. Xác nhận mức tối thiểu, cỡ kiện, cân, phụ tùng, thời gian bổ sung và bảo hành theo mẫu.','Xem giá tham khảo và tính biên lợi nhuận theo CNY','Lập bộ đầu tiên','Xóa bộ đã chọn','Bộ thiết bị đã chọn'],
   th: ['จัดชุดอุปกรณ์ล็อตแรก', 'ปรับจำนวนตามลูกค้าของคุณ ใส่ 0 หากยังไม่ต้องการรุ่นนั้น', 'จำนวน', 'จำนวนรุ่น', 'ใช้ชุดนี้ขอราคา', 'จำนวนเริ่มต้นใช้วางแผน โปรดยืนยันขั้นต่ำ ขนาดกล่อง น้ำหนักรวม อะไหล่ ระยะเวลาเติมสินค้า และประกันแยกตามรุ่น', 'ดูราคาอ้างอิงและคำนวณกำไรขั้นต้นเป็น CNY', 'จัดชุดล็อตแรก', 'ล้างรายการที่เลือก', 'ชุดอุปกรณ์ที่เลือก'],
   en: ['Build your first order', 'Adjust quantities to fit your customer mix. Use zero to leave an item out.', 'Qty', 'Quantity for', 'Use this starter order', 'Starter quantities are editable examples. Ask for each model’s confirmed minimum, packing dimensions and gross weight, spare-parts pack, replenishment lead time and warranty terms.', 'Check dated retail references and estimate landed margin', 'Build a starter order', 'Remove starter order', 'Starter order'],
   es: ['Prepare su primer pedido', 'Ajuste las cantidades a sus clientes. Use cero para excluir un modelo.', 'Cant.', 'Cantidad de', 'Usar este pedido inicial', 'Las cantidades son orientativas. Confirme el mínimo por modelo, las medidas y el peso bruto del embalaje, los repuestos, el plazo de reposición y la garantía.', 'Consultar referencias de venta y estimar el margen', 'Preparar un pedido inicial', 'Quitar el pedido inicial', 'Pedido inicial'],
@@ -25,9 +33,10 @@ export const dealerStarterCopy = {
 
 export default function DealerStarterPlans({ locale, onSelect }) {
   const [title, intro, quantity, quantityFor, usePlan, scope, margin] = dealerStarterCopy[locale];
-  const catalogue = localizedProductPath('/sourcing/commercial-kitchen-equipment-from-china', locale);
-  const localizedProducts = locale === 'th' ? products.map(product => ({ ...product, name: thaiKitchenModelNames[product.id] ?? product.name })) : locale === 'en' ? products : getLocalizedKitchenProducts(locale);
-  const assortments = locale === 'th' ? launch.assortments.map((plan,index) => ({...plan,...thaiAssortments[index]})) : locale === 'en' ? launch.assortments : getLocalizedKitchenAssortments(locale);
+  const catalogue = locale==='vi'?vietnameseHomePath('/sourcing/commercial-kitchen-equipment-from-china/'):localizedProductPath('/sourcing/commercial-kitchen-equipment-from-china', locale);
+  const localNames = locale==='vi'?vietnameseKitchenModelNames:locale==='th'?thaiKitchenModelNames:null;
+  const localizedProducts = localNames ? products.map(product => ({ ...product, name: localNames[product.id] ?? product.name })) : locale === 'en' ? products : getLocalizedKitchenProducts(locale);
+  const assortments = locale === 'th' || locale === 'vi' ? launch.assortments.map((plan,index) => ({...plan,...(locale==='vi'?vietnameseAssortments:thaiAssortments)[index]})) : locale === 'en' ? launch.assortments : getLocalizedKitchenAssortments(locale);
   const plans = assortments.map(plan => ({
     ...plan,
     items: plan.items.map(item => ({ ...item, product: localizedProducts.find(product => product.id === item.productId) })),

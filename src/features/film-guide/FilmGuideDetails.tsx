@@ -1,9 +1,9 @@
 import React from 'react';
-import {filmGuideCopy,type FilmGuideLocale,type FilmGuideKind} from './copy';
+import {filmGuideCopyFor,type FilmGuideContentLocale,type FilmGuideKind} from './copy';
 const clips=['001-place-9s','titan-install-12s','001-view-6s','factory-fixture-15s','factory-rack-12s','factory-transfer-12s'];
 const posters=['001-place-poster','titan-install-poster','001-view-poster','factory-fixture-poster','factory-rack-poster','factory-transfer-poster'];
-export default function FilmGuideDetails({locale,kind}:{locale:FilmGuideLocale;kind:FilmGuideKind}){
- const d=filmGuideCopy[locale].details,prices=kind==='price-differences';
+export default function FilmGuideDetails({locale,kind}:{locale:FilmGuideContentLocale;kind:FilmGuideKind}){
+ const d=filmGuideCopyFor(locale).details,prices=kind==='price-differences';
  const sections=prices?d.factors:d.processes;
  return <><section className="grid gap-6 md:grid-cols-2">{!prices&&d.shapes.map(([title,body],i)=><article className="rounded-xl border bg-white p-6" key={title}><svg viewBox="0 0 360 160" role="img" aria-label={title} className="w-full"><path d={i===0?'M40 93 Q40 70 63 70 H297 Q320 70 320 93 V100 H40Z':'M40 112 Q43 67 91 67 H269 Q317 67 320 112 L302 118 Q300 85 265 85 H95 Q60 85 58 118Z'} fill="#e4d8f7" stroke="#7e22ce" strokeWidth="3"/></svg><h2 className="text-xl font-bold">{title}</h2><p className="mt-4 leading-7">{body}</p></article>)}{!prices&&<p className="md:col-span-2">{d.notes[2]}</p>}{sections.map(([title,body])=><article className="rounded-xl border bg-white p-6" key={title}><h2 className="text-xl font-bold">{title}</h2><p className="mt-4 leading-7">{body}</p></article>)}</section>
  {prices&&<section className="grid gap-6 md:grid-cols-2">{['001-kit-photo.jpg','titan-kit.jpg'].map((asset,i)=><figure className="rounded-xl bg-white p-5" key={asset}><img src={`/screen-protector-media/assets/${asset}`} alt={d.notes[5+i]} width="1200" height="800" loading="lazy" className="aspect-video w-full object-contain"/><figcaption className="mt-4 leading-7">{d.notes[5+i]}</figcaption></figure>)}</section>}

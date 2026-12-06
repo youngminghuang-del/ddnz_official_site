@@ -1,3 +1,5 @@
+import { viFreightCargo, viFreightReadiness, viFreightSummary, viFreightWizard, viQuotePreview } from '../features/inquiry/viQuoteCopy';
+import { vietnameseDestinationNames } from '../features/vietnamese-preview/homeLocale';
 import { thaiFreightCargo, thaiFreightReadiness, thaiFreightSummary, thaiFreightWizard, thaiQuotePreview } from '../features/inquiry/thaiQuoteCopy';
 import { thaiDestinations } from '../features/thai-preview/homeLocale';
 import { DDNZ_INQUIRY_FORM } from '../config/inquiryForm';
@@ -46,6 +48,7 @@ declare const __LOCAL_CANDIDATE__: boolean;
 // Multi-language translation map for the interactive funnel
 const funnelTranslations: Record<string, Record<string, string>> = {
   th: thaiFreightWizard,
+  vi: viFreightWizard,
   zh: {
     funnelLabel: '询价流程',
     stepProgress: '第 {step} 步，共 4 步',
@@ -363,9 +366,11 @@ const popularOriginOptions = [
   { code: 'YW', nameZh: '义乌', nameEn: 'Yiwu', flag: '🇨🇳' }
 ];
 
+const viOriginNames: Record<string, string> = { GZ: 'Quảng Châu', SZ: 'Thâm Quyến', NB: 'Ninh Ba', SH: 'Thượng Hải', QD: 'Thanh Đảo', YW: 'Nghĩa Ô' };
 const thaiOriginNames: Record<string, string> = {
   GZ: 'กว่างโจว', SZ: 'เซินเจิ้น', NB: 'หนิงโป', SH: 'เซี่ยงไฮ้', QD: 'ชิงเต่า', YW: 'อี้อู',
 };
+const viCountryNames = new Intl.DisplayNames(['vi'], { type: 'region' });
 const thaiCountryNames = new Intl.DisplayNames(['th'], { type: 'region' });
 const thaiPopularDestinations = [
   { code: 'TH', nameZh: '泰国', nameEn: 'Thailand', flag: '🇹🇭' },
@@ -373,7 +378,7 @@ const thaiPopularDestinations = [
 ];
 
 interface GetAQuoteProps {
-  locale?: 'th';
+  locale?: 'th' | 'vi';
   context?: URLSearchParams;
   presetDestination?: string;
   hideLandRecommendation?: boolean;
@@ -399,7 +404,8 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
   const [isLocalPreview, setIsLocalPreview] = useState(typeof __LOCAL_CANDIDATE__ !== 'undefined' && __LOCAL_CANDIDATE__);
   useEffect(() => { if (!isProductionHost(currentHostname())) setIsLocalPreview(true); }, []);
   const thai = language === 'th';
-  const previewCopy = thai ? thaiQuotePreview : localPreviewCopy[language];
+  const vietnamese = language === 'vi';
+  const previewCopy = thai ? thaiQuotePreview : vietnamese ? viQuotePreview : localPreviewCopy[language];
   const [localPayload, setLocalPayload] = useState<Record<string, FormDataEntryValue> | null>(null);
   const isQuotePage = location.pathname.includes('get-a-quote');
   const attributionParams = useMemo(() => context ?? quoteParamsForLocation(location.search, location.pathname), [context, location.search, location.pathname, location.key]);
@@ -416,15 +422,15 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
 
   const supportsRouteContext = language === 'en' || language === 'zh'
     || (language === 'pt' && attributionParams.get('source') === 'portugal_freight');
-  const providedRoute = isQuotePage && (thai || supportsRouteContext) && attributionParams.get('freightRoute') === '1';
-  const routeContext = providedRoute || (thai && isQuotePage);
+  const providedRoute = isQuotePage && (thai || vietnamese || supportsRouteContext) && attributionParams.get('freightRoute') === '1';
+  const routeContext = providedRoute || ((thai || vietnamese) && isQuotePage);
   const routeCopy = freightRouteCopy(language);
   const [shipmentType, setShipmentType] = useState<ShipmentType>(() =>
     routeContext ? shipmentTypes.find(type => type === attributionParams.get('shipmentType')) || '' : '');
   const [deliveryScope, setDeliveryScope] = useState<DeliveryScope>(() =>
     routeContext ? deliveryScopes.find(scope => scope === attributionParams.get('deliveryScope')) || '' : '');
   const [containerSize, setContainerSize] = useState<string>(() =>
-    thai && providedRoute ? containerSizes.find(size => size === attributionParams.get('container')) ?? '' : '');
+    (thai || vietnamese) && providedRoute ? containerSizes.find(size => size === attributionParams.get('container')) ?? '' : '');
 
   // Open at the route step when the originating page already supplied the mode.
   const [step, setStep] = useState(providedRoute ? 2 : 1);
@@ -467,8 +473,9 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
   useEffect(() => {
     const params = attributionParams;
     const destParam = params.get('dest') || params.get('country') || params.get('destinationText');
-    if (destParam && language === 'th') {
-      setDestination((thaiDestinations[destParam] ?? destParam).slice(0, 160));
+    if (destParam && (thai || vietnamese)) {
+      const names = thai ? thaiDestinations : vietnameseDestinationNames;
+      setDestination((names[destParam] ?? destParam).slice(0, 160));
       setIsParamFilled(true);
     } else if (destParam) {
       if (destParam === 'Saudi-Arabia' || destParam === 'Saudi_Arabia' || destParam === 'saudi-arabia' || destParam === 'Middle-East') {
@@ -520,9 +527,9 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
   }, [language, attributionParams]);
   const [weight, setWeight] = useState('');
   const [volume, setVolume] = useState('');
-  const cargoCopy = thai ? thaiFreightCargo : quoteCargoCopy[language];
-  const readiness = thai ? thaiFreightReadiness : quoteReadinessCopy[language];
-  const summaryCopy = thai ? thaiFreightSummary : quoteSummaryCopy[language];
+  const cargoCopy = thai ? thaiFreightCargo : vietnamese ? viFreightCargo : quoteCargoCopy[language];
+  const readiness = thai ? thaiFreightReadiness : vietnamese ? viFreightReadiness : quoteReadinessCopy[language];
+  const summaryCopy = thai ? thaiFreightSummary : vietnamese ? viFreightSummary : quoteSummaryCopy[language];
   const cargoValid = isValidCargoMeasurement(weight) && isValidCargoMeasurement(volume);
 
   // Step 4 Details
@@ -535,7 +542,7 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
   useEffect(() => {
     setNotes(attributionParams.get('notes')?.slice(0, 8000) || '');
   }, [attributionParams]);
-  const deliveryLocale=thai || freightLocales.includes(language);
+  const deliveryLocale=thai || vietnamese || freightLocales.includes(language);
   const [deliveryEnabled,setDeliveryEnabled]=useState(attributionParams.get('deliveryAssessment')==='1');
   const ddpEntry = routeContext && attributionParams.get('deliveryTerms') === 'DDP';
   const [deliveryValues, setDeliveryValues] = useState<Record<string,string>>(() => ({
@@ -566,6 +573,7 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
     return funnelTranslations[lang]?.[key] || funnelTranslations['en']?.[key] || key;
   };
   const headlineCopy: Record<string, { before: string; accent: string; after: string }> = {
+    vi: { before: 'Yêu cầu báo giá', accent: 'vận chuyển hàng', after: 'từ Trung Quốc' },
     th: { before: 'ขอราคา', accent: 'ขนส่งสินค้าจากจีน', after: '' },
     en: { before: 'Request a', accent: 'China Export', after: 'Estimate' },
     zh: { before: '获取', accent: '中国出口物流', after: '初步方案' },
@@ -578,6 +586,7 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
   };
   const quoteHeadline = headlineCopy[language] || headlineCopy.en;
   const destinationPrefillCopy: Record<string, string> = {
+    vi: 'Điểm giao được lấy từ lộ trình đã chọn. Bạn có thể chỉnh sửa.',
     th: 'ปลายทางมาจากเส้นทางที่เลือก สามารถแก้ไขได้',
     en: 'Destination automatically selected and highlighted based on your route',
     zh: '根据您浏览的航线已为您自动预选和高亮目的地',
@@ -693,7 +702,7 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
   const originShortcuts = (
     <div className="flex flex-wrap gap-2.5">
       {popularOriginOptions.map((o) => {
-        const oName = thai ? thaiOriginNames[o.code] : language === 'zh' ? o.nameZh : o.nameEn;
+        const oName = thai ? thaiOriginNames[o.code] : vietnamese ? viOriginNames[o.code] : language === 'zh' ? o.nameZh : o.nameEn;
         const isSelected = origin === oName;
         return (
           <button
@@ -839,7 +848,7 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
             className="inline-flex items-center gap-2 bg-sky-100 text-sky-800 font-extrabold tracking-wider text-xs uppercase px-4 py-2 rounded-full mb-4 border border-sky-200"
           >
             <Sparkles className="w-3.5 h-3.5 text-[var(--hb-amber)]" />
-            {thai ? 'ประเมินค่าขนส่งและเส้นทาง' : t('get_a_quote.estimatorTitle')}
+            {thai ? 'ประเมินค่าขนส่งและเส้นทาง' : vietnamese ? 'Báo giá cước và lộ trình vận chuyển' : t('get_a_quote.estimatorTitle')}
           </motion.div>
           {isQuotePage ? (
             <motion.h1
@@ -868,7 +877,7 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
           </p>
           <div className="flex items-center justify-center gap-2 text-[var(--hb-amber)] font-bold text-xs bg-amber-50/70 w-fit mx-auto px-4 py-2 rounded-full border border-amber-100/60 shadow-sm">
             <Info className="w-3.5 h-3.5 shrink-0" />
-            {thai ? 'Heaven Born ประเมินเส้นทางและให้บริการขนส่งระหว่างประเทศตามที่ตกลง' : freightRoles[language].description}
+            {thai ? 'Heaven Born ประเมินเส้นทางและให้บริการขนส่งระหว่างประเทศตามที่ตกลง' : vietnamese ? 'Heaven Born đánh giá lộ trình và tổ chức vận chuyển quốc tế theo phạm vi đã thống nhất.' : freightRoles[language].description}
           </div>
         </div>
 
@@ -1127,7 +1136,7 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
                               </span>
                               <div className="flex flex-wrap gap-2.5">
                                 {(thai ? thaiPopularDestinations : popularDestinationOptions).map((c) => {
-                                  const cName = thai ? thaiCountryNames.of(c.code) || c.nameEn : language === 'zh' ? c.nameZh : c.nameEn;
+                                  const cName = thai ? thaiCountryNames.of(c.code) || c.nameEn : vietnamese ? viCountryNames.of(c.code) || c.nameEn : language === 'zh' ? c.nameZh : c.nameEn;
                                   const isSelected = destination === cName;
                                   return (
                                     <button
@@ -1211,7 +1220,7 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
                                 </span>
                                 <ArrowRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
                                 <span className="bg-white border border-slate-200 px-2.5 py-1 rounded-lg flex items-center gap-1 shadow-sm">
-                                  <Globe className="w-3.5 h-3.5 text-sky-700" aria-hidden="true" /> {language === 'zh' && destination === 'Qatar' ? '卡塔尔' : language === 'zh' && destination === 'Oman' ? '阿曼' : destination || (thai ? 'รอยืนยันปลายทาง' : 'Global Dest.')}
+                                  <Globe className="w-3.5 h-3.5 text-sky-700" aria-hidden="true" /> {language === 'zh' && destination === 'Qatar' ? '卡塔尔' : language === 'zh' && destination === 'Oman' ? '阿曼' : destination || (thai ? 'รอยืนยันปลายทาง' : vietnamese ? 'Chờ xác nhận điểm giao' : 'Global Dest.')}
                                 </span>
                                 <ArrowRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
                                 <span className="bg-white border border-slate-200 px-2.5 py-1 rounded-lg flex items-center gap-1 shadow-sm text-amber-700 min-w-0 break-words">
@@ -1266,7 +1275,7 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
                             <input type="hidden" name="Estimated_Volume_CBM" value={cargoMeasurement(volume, 'CBM').value} />
                             <input type="hidden" name="Weight_Status" value={cargoMeasurement(weight, 'KG').status} />
                             <input type="hidden" name="Volume_Status" value={cargoMeasurement(volume, 'CBM').status} />
-                            {thai && <>
+                            {(thai || vietnamese) && <>
                               <input type="hidden" name="Language" value={language} />
                               {attributionParams.get('scenario') && <input type="hidden" name="Quote_Scenario" value={attributionParams.get('scenario') ?? ''} />}
                               {attributionParams.get('reference') && <input type="hidden" name="Freight_Rate_Reference" value={attributionParams.get('reference') ?? ''} />}
@@ -1291,7 +1300,7 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
                                   className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#0b4f8a] focus:ring-2 focus:ring-sky-100 outline-none transition-all placeholder-slate-400 font-bold text-base"
                                   placeholder={ft('namePlaceholder')}
                                 />
-                                {language !== 'pt' && <ValidationError prefix="Name" field="name" errors={state.errors} className="text-red-500 text-xs mt-1" />}
+                                {language !== 'pt' && !vietnamese && <ValidationError prefix="Name" field="name" errors={state.errors} className="text-red-500 text-xs mt-1" />}
                               </div>
 
                               {/* Contact Email */}
@@ -1315,7 +1324,7 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
                                   }`}
                                   placeholder={ft('emailPlaceholder')}
                                 />
-                                {language !== 'pt' && <ValidationError prefix="Email" field="email" errors={state.errors} className="text-red-500 text-xs mt-1" />}
+                                {language !== 'pt' && !vietnamese && <ValidationError prefix="Email" field="email" errors={state.errors} className="text-red-500 text-xs mt-1" />}
                               </div>
 
                               {/* Phone / WeChat / WhatsApp */}
@@ -1339,7 +1348,7 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
                                   }`}
                                   placeholder={ft('phonePlaceholder')}
                                 />
-                                {language !== 'pt' && <ValidationError prefix="Phone" field="phone" errors={state.errors} className="text-red-500 text-xs mt-1" />}
+                                {language !== 'pt' && !vietnamese && <ValidationError prefix="Phone" field="phone" errors={state.errors} className="text-red-500 text-xs mt-1" />}
                               </div>
 
                             </div>
@@ -1396,8 +1405,8 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
                             </details>
 
                             <p className="text-xs leading-relaxed text-slate-500">{readiness.next}</p>
-                            {language === 'pt' ? state.errors && (
-                              <p role="alert" className="text-sm font-semibold text-red-700">Não foi possível enviar o pedido de cotação. Confira o contato informado e tente novamente.</p>
+                            {language === 'pt' || vietnamese ? state.errors && (
+                              <p role="alert" className="text-sm font-semibold text-red-700">{vietnamese ? viQuotePreview.sendError : 'Não foi possível enviar o pedido de cotação. Confira o contato informado e tente novamente.'}</p>
                             ) : <ValidationError errors={state.errors} className="text-sm font-semibold text-red-700" />}
 
                             {/* Live Submission Button */}

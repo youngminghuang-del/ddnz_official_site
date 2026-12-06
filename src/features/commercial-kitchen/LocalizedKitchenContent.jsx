@@ -1,3 +1,4 @@
+import {vietnameseHomeLink} from '../vietnamese-preview/homeLocale';
 import { ThaiBreadcrumbs } from '../thai-preview/pageIdentity';
 import { thaiRoutes } from '../thai-preview/routes.mjs';
 import KitchenRetailReferences from './components/KitchenRetailReferences';
@@ -32,6 +33,7 @@ import { IsolatedText } from './components/LocalizedKitchenText.jsx';
 // Optional initial state is useful for isolated rendering; the browser restores the shared list after hydration.
 export default function LocalizedKitchenContent({ locale, activeAnchor = '', initialList = {}, initialCompared = [], initialForm = {}, onAction = (_action, _detail = undefined) => {} }) {
   const t = kitchenCopy(locale), u = t.ui;
+  const vi=locale==='vi';
   const chinese = locale === 'zh' || locale === 'zh-cn';
   const flow = purchaseFlow[locale === 'zh-cn' ? 'zh' : locale];
   const purchaseLabels = [flow.individual, flow.dealer, flow.project];
@@ -190,14 +192,14 @@ export default function LocalizedKitchenContent({ locale, activeAnchor = '', ini
       <SeriesEntry family="coffee" locale={locale}/>{chinese ? <a href="#kitchen-induction-range">热厨设备</a> : <><InductionEntry locale={locale}/><InductionEntry locale={locale} group="multi"/><InductionEntry locale={locale} group="steam"/><InductionEntry locale={locale} group="noodle"/><InductionEntry locale={locale} group="round"/><InductionEntry locale={locale} group="large"/></>}<a href="#commercial-kitchen-assortments">{u.assortments}</a>{chinese ? <a href={chineseDealerPriceHref()}>{t.margin.nav}</a> : <><a href="#commercial-kitchen-benchmarks">{u.prices}</a><a href="#commercial-kitchen-margin">{t.margin.nav}</a></>}
       <a href="#commercial-kitchen-guide">{u.guide}</a><a className="kitchen-subnav-list" href="#commercial-kitchen-list">{u.list} <bdi dir="ltr">{localNumber(count, locale)}</bdi></a>
     </nav>
-    <main id={locale==='th'?'main-content':'commercial-kitchen-top'}>
-      {locale==='th' && <span id="commercial-kitchen-top" />}
+    <main id={locale==='th'||vi?'main-content':'commercial-kitchen-top'}>
+      {(locale==='th'||vi) && <span id="commercial-kitchen-top" />}
       {locale==='th' ? <ThaiBreadcrumbs route={thaiRoutes.kitchen} className="kitchen-breadcrumb wrap" /> :
       <nav className="kitchen-breadcrumb wrap" aria-label={u.breadcrumb}><ol><li><a href={`/${locale === 'zh' ? 'zh-cn' : locale}/`}>{u.home}</a></li><li aria-current="page">{u.pageLabel}</li></ol></nav>}
       <section className="hero wrap catalogue-hero">
         <div className="hero-copy"><p className="eyebrow">{u.audience}</p><h1>{u.heading}<br/><em>{u.emphasis}</em></h1><p className="hero-description"><IsolatedText>{[u.intro, flow.intro].filter(Boolean).join(' ')}</IsolatedText></p>
           <nav className="kitchen-purchase-paths kitchen-purchase-illustrated" aria-label={flow.nav}>
-            {kitchenPurchasePaths.map((item, index) => <a key={item.href} href={index === 0 ? item.href : localizedProductPath(item.href, locale)}>
+            {kitchenPurchasePaths.map((item, index) => <a key={item.href} {...(index===0?{href:item.href}:vi?vietnameseHomeLink(item.href):{href:localizedProductPath(item.href,locale)})}>
               <img src={item.image} alt="" width="64" height="48" decoding="async"/>
               <div><strong>{purchaseLabels[index]}</strong></div><span aria-hidden="true">{index === 0 ? '↓' : locale === 'ar' ? '↖' : '↗'}</span>
             </a>)}

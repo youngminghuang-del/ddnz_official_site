@@ -1,6 +1,6 @@
 import React from 'react';
 import { shenzhenCopy } from './shenzhen-copy.mjs';
-import { localizedProductPath } from '../../lib/productLocalization.mjs';
+import {mobileProductPath} from './navigation.mjs';
 import { navigationPath } from '../../lib/productLanguageRouting';
 
 export default function ShenzhenSourcing({ locale = 'en' }) {
@@ -15,9 +15,9 @@ export default function ShenzhenSourcing({ locale = 'en' }) {
    <figure><img src="/images/product-showcase/mobile/phone-case-packout-proof-v2.webp" alt={c[6]} width="1200" height="817" loading="lazy" decoding="async"/><figcaption>{c[6]}</figcaption></figure>
   </div>
   <nav className="ms-shenzhen-links" aria-label={c[0]}>
-   <a href={localizedProductPath('/phone-cases',locale)}>{c[7]} <span aria-hidden="true">→</span></a>
-   <a href={localizedProductPath('/screen-protectors',locale)}>{c[8]} <span aria-hidden="true">→</span></a>
-   <a href={locale==='th'?localizedProductPath('/sourcing-services/inspection-quality-control/',locale):navigationPath('/sourcing-services/inspection-quality-control/',locale)}>{c[9]} <span aria-hidden="true">→</span></a>
+   <a href={mobileProductPath('/phone-cases',locale)}>{c[7]} <span aria-hidden="true">→</span></a>
+   <a href={mobileProductPath('/screen-protectors',locale)}>{c[8]} <span aria-hidden="true">→</span></a>
+   <a href={['th','vi'].includes(locale)?mobileProductPath('/sourcing-services/inspection-quality-control/',locale):navigationPath('/sourcing-services/inspection-quality-control/',locale)}>{c[9]} <span aria-hidden="true">→</span></a>
   </nav>
  </section>;
 }

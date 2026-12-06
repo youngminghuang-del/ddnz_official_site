@@ -9,6 +9,8 @@ import ar from './locales/ar.json' with { type: 'json' };
 import { buyerGuidePaths, localizedProductPath, productRouteParts } from '../../lib/productLocalization.mjs';
 
 import th from './locales/th.mjs';
+import vi from './locales/vi.mjs';
+import { vietnameseRouteFor } from '../vietnamese-preview/routes.mjs';
 
 export const buyerLocales = { en, es, ar, zh, ru, fr, pt, tr, th };
 export const buyerGuides = [
@@ -19,13 +21,14 @@ export const buyerGuides = [
 ];
 export const buyerGroupPath = group => group === 'kitchen' ? '/sourcing/commercial-kitchen-equipment-from-china' : '/screen-protectors';
 export function buyerGuideForPath(path) { return buyerGuides.find(guide => guide.path === productRouteParts(path).path); }
-export function buyerLocale(locale) { locale = locale === 'zh-cn' ? 'zh' : locale; return Object.hasOwn(buyerLocales, locale) ? locale : 'en'; }
+export const buyerCopyFor = locale => locale==='vi'?vi:buyerLocales[buyerLocale(locale)];
+export function buyerLocale(locale) { locale = locale === 'zh-cn' ? 'zh' : locale; return locale==='vi'||Object.hasOwn(buyerLocales, locale) ? locale : 'en'; }
 export function buyerMeta(guide, locale = 'en') {
-  const copy = buyerLocales[buyerLocale(locale)].guides[guide.id];
-  return { title: copy.title, description: copy.description, image: guide.image, path: localizedProductPath(guide.path, locale) };
+  const copy = buyerCopyFor(locale).guides[guide.id];
+  return { title: copy.title, description: copy.description, image: guide.image, path: locale==='vi' ? vietnameseRouteFor(guide.path) : localizedProductPath(guide.path, locale) };
 }
 export function buyerSchema(guide, locale = 'en') {
-  const copy = buyerLocales[buyerLocale(locale)];
+  const copy = buyerCopyFor(locale);
   const meta = buyerMeta(guide, locale);
   const origin = 'https://www.ddnzglobal.com';
   const url = origin + meta.path;
@@ -48,7 +51,7 @@ export function validateBuyerBrief(guide, input) {
   return errors;
 }
 export function buildBuyerPayload(guide, locale, input, starter = '') {
-  const copy = buyerLocales[buyerLocale(locale)];
+  const copy = buyerCopyFor(locale);
   const page = copy.guides[guide.id];
   const f = copy.form;
   return {

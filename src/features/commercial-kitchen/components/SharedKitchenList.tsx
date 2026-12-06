@@ -1,3 +1,4 @@
+import { vietnameseHomePath } from '../../vietnamese-preview/homeLocale';
 import { useEffect, useState } from 'react';
 import products from '../data/products.mjs';
 import { addItems, cleanList } from '../data/model.mjs';
@@ -6,11 +7,11 @@ import { kitchenListHref } from '../data/inductionPage.mjs';
 import { localizedProductPath } from '../../../lib/productLocalization.mjs';
 
 export function sharedKitchenListHref(locale = 'en') {
-  return localizedProductPath(kitchenListHref, locale === 'zh-cn' ? 'zh' : locale);
+  return locale==='vi' ? vietnameseHomePath(kitchenListHref) : localizedProductPath(kitchenListHref, locale === 'zh-cn' ? 'zh' : locale);
 }
 
 export function useSharedKitchenList(locale = 'en') {
-  const copy = locale === 'en' ? null : kitchenCopy(locale).ui;
+  const copy = locale === 'en' ? null : locale==='vi' ? {added:'Đã thêm vào danh sách thiết bị.',storageUnavailable:'Chưa lưu được. Bạn có thể hỏi giá theo mẫu.'} : kitchenCopy(locale).ui;
   const [count, setCount] = useState(0);
   const [status, setStatus] = useState('');
 
@@ -59,9 +60,9 @@ export function useSharedKitchenList(locale = 'en') {
 }
 
 export function SharedKitchenListBar({ count, status, locale = 'en' }: { count: number; status: string; locale?: string }) {
-  const label = locale === 'en' ? 'Your equipment list' : kitchenCopy(locale).ui.list;
+  const label = locale === 'en' ? 'Your equipment list' : locale==='vi' ? 'Danh sách thiết bị' : kitchenCopy(locale).ui.list;
   return <aside className="shared-kitchen-list-bar" aria-label={label}>
-    <a href={sharedKitchenListHref(locale)}>{label} <bdi>({locale === 'en' ? count : localNumber(count, locale)})</bdi> <span aria-hidden="true">{locale === 'ar' ? '↖' : '↗'}</span></a>
+    <a href={sharedKitchenListHref(locale)}>{label} <bdi>({locale==='vi'?new Intl.NumberFormat('vi').format(count):locale==='en'?count:localNumber(count,locale)})</bdi> <span aria-hidden="true">{locale === 'ar' ? '↖' : '↗'}</span></a>
     <span role="status">{status}</span>
   </aside>;
 }

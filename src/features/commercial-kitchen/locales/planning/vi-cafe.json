@@ -1,0 +1,46 @@
+{
+  "eyebrow": "CÀ PHÊ VÀ MÓN NHẸ",
+  "title": "Bố trí quầy cà phê theo luồng phục vụ",
+  "intro": "Chọn bộ thiết bị quán cà phê từ Trung Quốc theo thực đơn, lượng khách giờ cao điểm và mặt bằng. Gộp máy pha espresso, máy xay, máy đá, tủ mát dưới quầy và tủ bánh vào một hồ sơ để DDNZ điều phối kiểm tra cấu hình, lấy báo giá và chuẩn bị xuất hàng.",
+  "cta": "Lập yêu cầu mua thiết bị quán",
+  "explore": "Xem bố trí và thiết bị",
+  "gallery": "Xem quầy từ sáu góc làm việc",
+  "galleryIntro": "Xem vị trí quầy trước, quầy sau và các thiết bị. Mở từng ảnh để nhìn chi tiết.",
+  "tabs": ["Phối cảnh 3D", "Mặt bằng", "Luồng làm việc", "Trạm espresso", "Mặt đứng quầy sau", "Bố trí thiết bị"],
+  "captions": ["Phối cảnh quầy trước và quầy sau", "Vị trí quầy, chỗ rửa và đường đi bên trong", "Khu phục vụ cà phê, trưng bày và thao tác quầy sau", "Máy pha, máy xay, chỗ để cốc và tủ mát dưới quầy", "Sắp xếp thiết bị để bàn và tủ dưới quầy", "Bố trí cho cà phê, đồ uống lạnh, món nhẹ và bánh"],
+  "note": "Ảnh giữ số đo, đường kích thước và bố trí gốc. Chú thích trong ảnh có bản tiếng Anh. Đo tại chỗ để đối chiếu các số mờ hoặc không thống nhất trước khi đặt mua hay gia công.",
+  "zonesTitle": "Bố trí thiết bị theo từng khâu phục vụ",
+  "zones": [
+    ["Pha espresso và trả đồ", "Đặt máy pha, máy xay, hộp gõ bã, vòi tráng cốc và chỗ cất cốc quanh vị trí pha chế. Tính số họng pha, máy xay và đường lấy sữa theo số đơn giờ cao điểm."],
+    ["Nước đá và bảo quản lạnh", "Kiểm tra riêng sản lượng đá, sức chứa và cách lấy đá. Chọn nhiệt độ giữ sữa, đông nguyên liệu và chứa đá theo từng việc, chừa thông gió và đường bảo trì."],
+    ["Món nhẹ, trưng bày và thanh toán", "Kiểm tra thực đơn cần hâm, nướng hay sơ chế trước khi chọn lò và bàn. Chọn nhiệt độ tủ bánh theo món, bố trí điểm tính tiền ngoài mặt bàn sơ chế."],
+    ["Rửa, tiếp nguyên liệu và quầy sau", "Xác định công việc của chậu, vòi tráng cốc và máy rửa rồi bố trí xử lý nước, cấp thoát nước và điện. Kiểm tra đường trả đồ bẩn, tiếp hàng và lối nhân viên."]
+  ],
+  "scheduleTitle": "Danh sách thiết bị để nhà cung cấp báo giá",
+  "headers": ["Nhóm thiết bị", "Thông tin chọn mẫu", "Phạm vi báo giá"],
+  "rows": [
+    ["Máy pha espresso và máy xay", "Thực đơn, số cốc mỗi giờ cao điểm, số họng, điện và cấp nước", "Mẫu máy, số máy xay, bộ lọc và phụ kiện đấu nối"],
+    ["Máy làm đá và thùng chứa", "Dạng đá, nhiệt độ phòng và nước cấp, sản lượng ngày và sức chứa", "Máy, thùng hoặc hộc đá và phụ kiện thoát nước"],
+    ["Tủ mát và tủ đông dưới quầy", "Nhiệt độ thực phẩm, dung tích, hướng mở cửa và lối bảo trì", "Dải nhiệt, kích thước, mặt bàn và đóng kiện xuất khẩu"],
+    ["Tủ bánh lạnh", "Loại bánh, nhiệt độ giữ, góc trưng bày và lối tiếp bánh", "Kích thước, khay, đèn và kiện hàng"],
+    ["Lò nhỏ và bàn sơ chế", "Công đoạn theo thực đơn, cỡ khay, nguồn điện và thông gió", "Thiết bị, bàn và phụ kiện cần có"],
+    ["Khu rửa và quầy gia công", "Vị trí chậu và vòi tráng, lượng đồ cần rửa và kích thước thực", "Vật liệu, lỗ khoét, đầu nối và trách nhiệm lắp đặt"]
+  ],
+  "procureTitle": "Chốt thiết bị và quầy làm theo kích thước trước khi đặt",
+  "procure": "DDNZ có thể đối chiếu mẫu máy, kích thước, vật liệu, tiến độ và đóng gói từ nhiều xưởng theo một danh sách. Kiểm tra bản vẽ và lỗ khoét trước khi gia công, sau đó theo dõi sản xuất, kiểm hàng và gom xuất. Phạm vi thực hiện theo báo giá đã chốt.",
+  "briefTitle": "Bắt đầu từ thực đơn và mặt bằng đã đo",
+  "brief": "Gửi nơi nhận, kích thước quầy, thực đơn, số cốc mỗi giờ cao điểm, nguồn điện và thiết bị đã có. Tách phần máy, gia công quầy và cước để kiểm tra cả các đầu nối còn thiếu.",
+  "destination": "Quốc gia hoặc thành phố nhận hàng",
+  "requirements": "Thực đơn, kích thước, nhu cầu giờ cao điểm và điện nước",
+  "next": "Tiếp tục với yêu cầu này",
+  "review": "Kiểm tra nội dung và thêm thông tin liên hệ ở trang sau.",
+  "related": "Thiết bị và dịch vụ liên quan",
+  "links": ["So sánh máy làm đá công nghiệp", "Xem thiết bị lạnh thương mại", "Kiểm tra chất lượng hàng"],
+  "boundary": "Đối chiếu mẫu máy, kích thước, tải, đầu cấp nước và khoảng trống lắp đặt với mặt bằng đã đo và tài liệu nhà sản xuất. Nhờ đơn vị địa phương kiểm tra việc lắp đặt và hồ sơ chấp thuận.",
+  "parent": "Bộ thiết bị bếp nhà hàng",
+  "industry": "Thiết bị quầy cà phê",
+  "meta": {
+    "title": "Bố trí quầy cà phê và bộ thiết bị từ Trung Quốc | DDNZ",
+    "description": "Xem mặt bằng quầy, trạm espresso, máy làm đá và tủ lạnh. Lập một yêu cầu đặt mua thiết bị quán cà phê theo giờ cao điểm và mặt bằng."
+  }
+}

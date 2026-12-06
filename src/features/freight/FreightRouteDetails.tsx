@@ -1,3 +1,4 @@
+import { viFreightRoute } from '../inquiry/viQuoteCopy';
 import { thaiFreightRoute } from '../inquiry/thaiQuoteCopy';
 import type { FreightQuoteService } from '../../lib/freightQuoteService';
 
@@ -78,7 +79,7 @@ const copy = {
 };
 
 export function freightRouteCopy(language: string) {
-  return language === 'th' ? thaiFreightRoute : copy[language === 'zh' || language === 'pt' ? language : 'en'];
+  return language === 'th' ? thaiFreightRoute : language === 'vi' ? viFreightRoute : copy[language === 'zh' || language === 'pt' ? language : 'en'];
 }
 
 type RouteDetailsProps = {

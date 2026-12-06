@@ -13,7 +13,19 @@ const thaiForm = {
   ['ต้องการหลักฐาน','ยังไม่ได้ขอหลักฐาน'],['ผู้รับลงสินค้าเองได้','ต้องการให้ประเมินการลงสินค้า'],
  ],
 };
-export function deliveryAssessmentCopy(locale){return locale==='th'?thaiForm:freightLocalizations[locale]?.form;}
+const vietnameseForm = {
+ checkbox: 'Đánh giá thủ tục nhập khẩu, thuế hoặc giao tận nơi (nếu cần)',
+ help: 'Có thể để trống mục chưa biết. Heaven Born sẽ dùng dữ liệu này để đánh giá phạm vi và chi phí.',
+ unknown: 'Chờ xác nhận', placeholder: 'Nhập nếu biết', edit: 'Sửa yêu cầu giao tận nơi',
+ header: 'Thông tin đánh giá phương án giao tận nơi',
+ fields: ['Điều kiện giao hàng', 'Mã bưu chính', 'Địa chỉ hoặc thành phố giao', 'Trị giá hàng', 'Đồng tiền', 'Mã HS (nếu có)', 'Bố trí bên nhập khẩu', 'Chứng từ nộp thuế', 'Dỡ hàng tại điểm giao'],
+ options: [
+  ['DDP', 'DAP', 'So sánh các phương án'], ['USD', 'CNY', 'Đồng tiền khác (ghi trong ghi chú)'],
+  ['Bên mua có thể bố trí', 'Bên bán có thể bố trí', 'Cần hỗ trợ đánh giá'],
+  ['Cần chứng từ', 'Chưa yêu cầu'], ['Bên nhận tự dỡ hàng', 'Cần đánh giá phương án dỡ hàng'],
+ ],
+};
+export function deliveryAssessmentCopy(locale){return locale==='th'?thaiForm:locale==='vi'?vietnameseForm:freightLocalizations[locale]?.form;}
 
 export const deliveryFields={en:{terms:'Requested delivery arrangement',postcode:'Destination postcode',address:'Delivery address / city',value:'Cargo value',currency:'Value currency',hs:'HS code (if known)',importer:'Importer arrangements',taxEvidence:'Tax-payment evidence',unloading:'Unloading arrangements'},zh:{terms:'拟评估交付方式',postcode:'目的地邮编',address:'收货地址 / 城市',value:'货值',currency:'货值币种',hs:'HS编码（如已知）',importer:'进口主体安排',taxEvidence:'缴税凭证要求',unloading:'卸货安排'}};
 export function emptyDeliveryAssessment(){return Object.fromEntries(Object.keys(deliveryFields.en).map(k=>[k,'']));}
@@ -26,6 +38,6 @@ export function deliveryAssessmentSummary(value,locale='en'){
 export function deliveryMessage(notes,brief){return brief?[notes,brief].filter(Boolean).join('\n\n'):notes;}
 
 const optionGroups=['terms','currency','importer','taxEvidence','unloading'];
-for(const locale of [...Object.keys(freightLocalizations),'th'])deliveryFields[locale]=Object.fromEntries(Object.keys(deliveryFields.en).map((key,i)=>[key,deliveryAssessmentCopy(locale).fields[i]]));
+for(const locale of [...Object.keys(freightLocalizations),'th','vi'])deliveryFields[locale]=Object.fromEntries(Object.keys(deliveryFields.en).map((key,i)=>[key,deliveryAssessmentCopy(locale).fields[i]]));
 export function localizedDeliveryValue(key,value,locale){const local=deliveryAssessmentCopy(locale);if(!local||!deliveryOptions[key])return value;const index=deliveryOptions[key].findIndex(o=>o.includes(value));return index<0?value:local.options[optionGroups.indexOf(key)][index];}
 export function deliveryChoiceLabel(key,index,locale){return deliveryAssessmentCopy(locale)?.options[optionGroups.indexOf(key)][index]||deliveryOptions[key][index][locale==='zh'?1:0];}

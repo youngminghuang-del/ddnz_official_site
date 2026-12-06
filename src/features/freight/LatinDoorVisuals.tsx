@@ -3,10 +3,13 @@ import visualCopy from './latinDoorVisualCopy.json';
 import type {EcuadorLocale} from './ecuadorCopy';
 
 type EcuadorPhoto = 'measurement' | 'consolidation';
-export function EcuadorProcessPhoto({kind,locale}: {kind:EcuadorPhoto;locale:EcuadorLocale | 'th'}) {
+export function EcuadorProcessPhoto({kind,locale}: {kind:EcuadorPhoto;locale:EcuadorLocale | 'th' | 'vi'}) {
   const labels=locale==='th'?{
     measurement:'วัดขนาดลังเครื่องจักรก่อนรับสินค้า',measurementCaption:'ตรวจขนาดและน้ำหนักหลังบรรจุแล้วส่งข้อมูลให้ผู้จัดรถและจองตู้',
     consolidation:'รวมสินค้าจากหลายโรงงานก่อนส่งออก',consolidationCaption:'เทียบรุ่น ขนาด และน้ำหนักบนบัญชีรวมก่อนปิดตู้',
+  }:locale==='vi'?{
+    measurement:'Đo kiện máy trước khi lấy',measurementCaption:'Kiểm kích thước và trọng lượng sau đóng rồi gửi cho bên đặt xe và container.',
+    consolidation:'Gom hàng nhiều xưởng trước khi xuất',consolidationCaption:'So mã, kích thước và trọng lượng trên bảng gom trước khi niêm phong.',
   }:visualCopy[locale];
   const src='/images/freight/ecuador/'+kind;
   return <figure className="ecuador-process-photo">

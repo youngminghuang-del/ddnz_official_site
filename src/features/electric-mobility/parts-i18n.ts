@@ -1,9 +1,10 @@
+import { vietnameseScooterParts } from './parts-vi';
 import { scooterPartsThai } from './parts-th';
 import translations from './parts-locales.json';
 import type {Language} from '../../i18n/translations';
 import type products from './parts-catalogue.json';
-type PartsLocale = Language | 'th';
-const localizedParts = {...translations,th:scooterPartsThai};
+export type PartsLocale = Language | 'th' | 'vi';
+const localizedParts = {...translations,th:scooterPartsThai,vi:vietnameseScooterParts};
 export const partsLanguages:Language[]=['en','zh','ar','es','fr','ru','pt','tr'];
 export const partsPrefix=(language:PartsLocale)=>language==='en'?'':language==='zh'?'/zh-cn':'/'+language;
 export const partsLanguage=(pathname:string):Language=>pathname.startsWith('/zh-cn/')?'zh':partsLanguages.find(l=>l!=='en'&&l!=='zh'&&pathname.startsWith('/'+l+'/'))||'en';

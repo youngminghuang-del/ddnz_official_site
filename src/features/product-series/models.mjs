@@ -1,4 +1,5 @@
 import copy from './copy.json' with {type:'json'};
+import vi from './vi.json' with {type:'json'};
 export const seriesModels = [
  {id:'coffee-fr-e139',model:'FR-E139',groups:'1',family:'coffee',index:0,power:'2000 W',voltage:'220–240 V',pressure:'9 bar',water:'plumbed',size:'370 × 530 × 410 mm',net:'23 kg',image:'fr-e139',sourceId:'1601619013038'},
  {id:'coffee-g3200d',model:'G3200D',groups:'1',family:'coffee',index:1,power:'1500 W',voltage:'220–240 V · 50/60 Hz',pressure:'15 bar',water:'1.7 L',boilers:'550 ml + 1 L',net:'17 kg',image:'g3200d',sourceId:'1600258033313'},
@@ -14,7 +15,7 @@ export const seriesModels = [
  {id:'speaker-tg117',model:'TG117',family:'speaker',segment:'portable',index:11,power:'5–10 W',bluetooth:'5.0',ports:'Bluetooth',packing:'150 × 80 × 80 mm',gross:'0.45 kg',brandingPreview:true,image:'/images/product-series/tg117-gallery-1-logo-v2.webp',sourceId:'1601693402223'},
  {id:'speaker-sp18',model:'SP18',microphone:'yes',charging:'1–3 h',battery:'500–1000 mAh',family:'speaker',segment:'portable',index:12,power:'5–10 W',bluetooth:'5.4',voltage:'DC 5 V',packing:'120 × 90 × 50 mm',gross:'0.11 kg',image:'/images/product-series/sp18-gallery-1.webp',sourceId:'1601645360462'}
 ].map(m=>({...m,image:m.image.startsWith('/')?m.image:`/images/product-series/${m.image}.webp`,panel:m.panel?`/images/product-series/${m.panel}.webp`:undefined}));
-export function seriesCopy(locale='en'){return copy[locale==='zh-cn'?'zh':locale]||copy.en;}
+export function seriesCopy(locale='en'){return locale==='vi'?vi:copy[locale==='zh-cn'?'zh':locale]||copy.en;}
 export function seriesSpecs(model,locale='en'){
  const c=seriesCopy(locale);
  return ['power','bluetooth','voltage','groups','temperature','preinfusion','pressure','water','boilers','display','drivers','battery','microphone','charging','ports','adapter','size','net','gross','packing'].filter(key=>model[key]).map(key=>({key,label:c.fields[key],value:model[key]==='yes'?c.yes:model[key]==='plumbed'?c.plumbed:model[key].replace('tweeters',c.tweeters)}));

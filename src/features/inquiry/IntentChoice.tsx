@@ -2,7 +2,7 @@ import { useLanguage } from '../../contexts/LanguageContext';
 import { intentCopy } from './copy.mjs';
 export { intentCopy } from './copy.mjs';
 const goals = ['Product Sourcing', 'Supplier Inspection & Consolidation', 'Freight Export'];
-export default function IntentChoice({ onChoose, locale }: { onChoose: (goal: string) => void; locale?: 'th' }) {
+export default function IntentChoice({ onChoose, locale }: { onChoose: (goal: string) => void; locale?: 'th' | 'vi' }) {
  const { language } = useLanguage(); const c = intentCopy[locale ?? language];
  return <section id="get-a-quote" dir={language === 'ar' ? 'rtl' : undefined} className="mx-auto max-w-6xl px-5 pb-20 pt-12 sm:pt-20" aria-labelledby="inquiry-intent-title">
   <p className="text-sm font-bold uppercase tracking-widest text-purple-800">DDNZ Global</p>

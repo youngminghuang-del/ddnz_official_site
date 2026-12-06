@@ -6,14 +6,14 @@ import './home-factory-gallery.css';
 
 const media = '/media/home-factory-gallery/';
 
-type GalleryProps = { language: Language; localizedCopy?: never } | { language: 'th'; localizedCopy: FactoryCopy };
+type GalleryProps = { language: Language; localizedCopy?: never } | { language: 'th' | 'vi'; localizedCopy: FactoryCopy };
 
 export default function HomeFactoryGallery({ language, localizedCopy }: GalleryProps) {
   const section = useRef<HTMLElement>(null);
   const zoom = useRef<HTMLDialogElement>(null);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const [active, setActive] = useState<number | null>(null);
-  const copy = language === 'th' ? localizedCopy : factoryGalleryCopy[language];
+  const copy = language === 'th' || language === 'vi' ? localizedCopy : factoryGalleryCopy[language];
   const rtl = language === 'ar';
   const number = new Intl.NumberFormat(rtl ? 'ar-u-nu-arab' : language);
   const current = active === null ? null : photos[active];

@@ -1,0 +1,85 @@
+{
+  "title": "Mua sỉ kính cường lực từ Trung Quốc: hướng dẫn kiểm thông số",
+  "intro": "Trước khi đặt kính cường lực, kiểm loại kính, keo, bao bì và độ vừa theo từng mẫu điện thoại. Xem hướng dẫn về chênh lệch giá và kính cong, sau đó chọn các điểm cần xác nhận để đưa vào yêu cầu báo giá.",
+  "labels": ["Danh sách kiểm trước khi mua","Yêu cầu đã chọn","Chọn các mục cần xác nhận","Hướng dẫn mua hàng chi tiết"],
+  "cards": [
+    ["Vì sao giá sỉ kính cường lực chênh nhau?","So sánh sáu nhóm thông số, đồ đi kèm trong hộp và công đoạn dán."],
+    ["Kính 2.5D và 3D: hình dạng, gia công và độ vừa","Phân biệt hình dạng tấm kính, công đoạn sản xuất và độ vừa trên máy. Xem các đoạn phim tại xưởng."]
+  ],
+  "checks": [
+    "Xác nhận loại kính, độ dày thành phẩm và cách gia cường của mặt hàng báo giá.",
+    "Gửi quy trình làm viền hoặc vùng cong và bản vẽ theo mẫu điện thoại đã chọn.",
+    "Xác nhận độ trong, chống nhìn trộm và lớp phủ, kèm phương pháp, điều kiện, số lô và số mẫu thử.",
+    "Xác nhận cấu trúc keo, vùng phủ, cách dán và các điều kiện sử dụng.",
+    "Liệt kê đồ trong hộp bán lẻ, dụng cụ vệ sinh và bộ hỗ trợ dán theo từng miếng.",
+    "Xác nhận độ đồng đều giữa mẫu và lô, tiêu chí nghiệm thu và cách xử lý hàng lỗi.",
+    "Xác nhận mẫu máy có hàng, độ phủ, viền đen và vị trí các lỗ cắt.",
+    "Kiểm tra khoảng hở giữa viền kính và ốp sẽ dùng.",
+    "Thử cảm ứng và vân tay trên đúng mẫu điện thoại.",
+    "Mô tả công đoạn tạo hình, gia công CNC, ăn mòn hóa học hoặc bơm keo đã áp dụng.",
+    "Gửi mẫu đúng máy và cách kiểm bọt khí, viền trắng hoặc bong mép."
+  ],
+  "details": {
+    "heads": [
+      "Hướng dẫn mua hàng chi tiết",
+      "Mua kính cường lực từ Trung Quốc: vì sao giá sỉ khác nhau?",
+      "Đối chiếu báo giá theo cùng thông số, số lượng từng mẫu máy và điều kiện giao hàng. Kiểm tra sáu nhóm dưới đây trước khi chốt mặt hàng hoặc xin mẫu.",
+      "Mua kính 2.5D và 3D từ Trung Quốc: hình dạng, gia công và độ vừa",
+      "Kiểm mặt cắt kính và thử trên đúng mẫu điện thoại để xác định quy cách, độ bền và độ vừa của kính.",
+      "Công đoạn sản xuất và video thực tế"
+    ],
+    "factors": [
+      ["Loại kính và độ dày","Xác nhận loại kính, độ dày thành phẩm, cách gia cường và số đo có tính lớp keo hay không."],
+      ["Viền và vùng cong","Đường cong nằm ở thân kính, mép đánh bóng hay vật liệu phủ thêm? Xin bản vẽ và mô tả công đoạn."],
+      ["Quang học và bề mặt","Xác nhận riêng kính trong, chống nhìn trộm và lớp phủ AR, AF, AG. Hỏi phương pháp, điều kiện và số mẫu thử theo lô."],
+      ["Keo và thao tác dán","Kiểm cấu trúc và vùng phủ keo. Thử bọt khí, viền trắng, vệt cầu vồng và keo sót."],
+      ["Bộ hỗ trợ dán và bao bì","Liệt kê kính, đồ vệ sinh, dụng cụ dán, hướng dẫn và bao bì theo từng bộ. Đo tỷ lệ lỗi trên mẫu thật trước khi chốt."],
+      ["Số lượng, kiểm hàng và bàn giao","Chốt số lượng từng mẫu máy, mức tối thiểu, độ đồng đều, lịch giao và cách xử lý lỗi. Giá tham chiếu gồm bao bì bán lẻ theo mô tả. Cước tính riêng."]
+    ],
+    "shapes": [
+      ["Thân phẳng, mép bo","Thường gọi 2.5D. Mép trên bo tròn không làm bề mặt tiếp xúc cong."],
+      ["Thân và mặt tiếp xúc cong","Minh họa hình dạng 3D. Kiểm thêm công đoạn gia công và độ vừa với từng mẫu máy."]
+    ],
+    "processes": [
+      ["Uốn nhiệt","Xác nhận công đoạn dùng nhiệt và khuôn, vị trí tạo hình, kích thước và tiêu chí kiểm."],
+      ["CNC hoặc khắc nguội","Hỏi công đoạn gia công được gọi bằng tên này. Chốt vùng xử lý, độ dày cuối và độ hoàn thiện mép."],
+      ["Ăn mòn hóa học","Xác nhận vùng xử lý, cách kiểm kích thước và các bước sau đó."],
+      ["Bơm vật liệu hoặc tạo viền","Xác định vật liệu thêm ở mép hay keo dùng lúc dán. Xác nhận vị trí, thành phần và cách đóng rắn."]
+    ],
+    "notes": [
+      "So sánh mẫu trên cùng điện thoại và cùng điều kiện trước khi duyệt cả lô.",
+      "Đoạn quan sát màn hình mang tính minh họa. Cần thử quang học riêng để xác nhận góc chống nhìn trộm và độ truyền sáng.",
+      "Hình mặt cắt minh họa khái niệm chung.",
+      "Video do đội DDNZ quay, ghi các thao tác thấy được. Xác nhận công đoạn nào áp dụng cho mặt hàng đặt mua.",
+      "Thử đúng mẫu máy, phạm vi che, lỗ cắt, khoảng hở với ốp, cảm ứng và vân tay. Ghi các mục kiểm vào đơn.",
+      "Kính 001, hộp bán lẻ và phụ kiện vệ sinh.",
+      "Hộp Titan và bộ hỗ trợ dán đi kèm. Điện thoại chỉ dùng minh họa."
+    ],
+    "videos": [
+      ["001 · Dán bằng tay","Bóc lớp bảo vệ, căn bằng tay rồi quan sát khi dán. Cần làm sạch màn hình trước khi dán."],
+      ["Titan · Dùng bộ hỗ trợ dán","Đặt lên máy, kéo dải rồi nhấc bộ hỗ trợ. Video ghi thao tác chung của dòng Titan."],
+      ["001 · Quan sát màn hình","Đổi góc quan sát. Dùng phép thử riêng nếu cần số liệu quang học."],
+      ["Nạp giá đỡ và khởi động","Người vận hành đưa kính lên giá, đóng máy rồi khởi động. Xác nhận bề mặt xử lý và điểm kiểm độ dày, viền."],
+      ["Lấy giá đỡ khỏi bể","Các hàng kính được nâng ra cùng giá. Xác nhận mục đích, điều kiện và tiêu chí kiểm cho mẫu đã chọn."],
+      ["Gắp và chuyển tự động","Giác hút di chuyển kính đến băng tải và con lăn. Xác nhận bước sau và cách kiểm bề mặt."]
+    ]
+  },
+  "video": {
+    "title": "Mua kính cường lực từ Trung Quốc: video công đoạn sản xuất",
+    "intro": "Xem các thao tác sản xuất kính cường lực tại Trung Quốc do đội DDNZ ghi lại. Đối chiếu trình tự thực tế, quy cách và hộp bán lẻ trước khi mua.",
+    "labels": ["10 công đoạn sản xuất","Dán kính và quan sát màn hình","Xem dán tay, dùng bộ hỗ trợ và quan sát màn hình. Phần trình diễn mô tả thao tác nhìn thấy được."],
+    "impact": ["001 · Minh họa va đập bằng bi","Video 1 phút 46 giây gồm chuẩn bị, thả bi và kiểm sau va đập. Hỏi khối lượng bi, độ cao, giá đỡ và tiêu chí chấp nhận để đối chiếu với phép thử được yêu cầu."],
+    "stages": [
+      ["Chuẩn bị tấm kính","Đầu máy chạy dọc tấm trước khi tách. Xác nhận loại kính, độ dày đầu vào và phương pháp cắt."],
+      ["Tách tấm","Người vận hành tách và chuyển tấm nhỏ. Kiểm kích thước phôi và tình trạng mép trước khi gia công."],
+      ["Gia công từng miếng","Các miếng kính cố định đi qua đầu máy và dòng chất lỏng. Xác nhận đường bao, lỗ và dung sai theo mẫu máy."],
+      ["Cố định và chạy thiết bị","Người vận hành đưa kính vào, đóng và chạy máy. Chốt bề mặt xử lý và cách kiểm viền, độ dày."],
+      ["Di chuyển giá trong bể","Các hàng kính được nâng và lấy ra. Xác nhận mục đích và điều kiện của bể xử lý."],
+      ["In lụa","Kính đi qua khuôn lưới và dao gạt. Xác nhận vùng in, chiều rộng viền, mực và cách làm khô."],
+      ["Xử lý vật liệu cuộn","Vật liệu và kính đi qua bộ cấp và con lăn. Xác định lớp keo, màng nhả hay lớp bảo vệ tạm thời bằng bản vẽ lớp."],
+      ["Gắp và chuyển tự động","Giác hút chuyển kính sang băng tải và con lăn. Kiểm dấu thao tác, bảo vệ bề mặt và bước kế tiếp."],
+      ["Kiểm tra bằng tay và phân loại","Nhân viên kiểm từng miếng rồi đặt lại vào khay. Hỏi tiêu chí kiểm, số mẫu và biên bản theo lô."],
+      ["Đóng gói bán lẻ","Nhân viên gấp hộp, xếp phụ kiện và đóng gói. Xác nhận thành phần, nhãn mẫu máy, số miếng mỗi thùng và kích thước cuối."]
+    ]
+  }
+}

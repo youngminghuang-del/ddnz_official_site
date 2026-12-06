@@ -10,7 +10,7 @@ import { screenProtectorMetadata, SCREEN_PROTECTOR_SEO, SITE_ORIGIN, renderScree
 import { renderScreenProtectorHtml, prepareScreenProtectorSeo, parseArguments } from '../scripts/prepare-screen-protector-seo.mjs';
 import { screenProtectorBreadcrumbs, renderScreenProtectorBreadcrumbs, SCREEN_PROTECTOR_NEXT_STEPS } from '../src/features/screen-protectors/browsing.mjs';
 
-const alternateCount = process.env.VITE_DDNZ_THAI_RELEASE === '1' ? 10 : 9;
+const alternateCount = 9 + Number(process.env.VITE_DDNZ_THAI_RELEASE === '1') + Number(process.env.VITE_DDNZ_VIETNAMESE_RELEASE === '1');
 const shell = '<!doctype html><html lang="zh" dir="rtl"><head><meta charset="utf-8"><title>Old home</title><meta name="description" content="Old"><meta name="robots" content="index"><meta property="og:title" content="Old"><link rel="canonical" href="https://wrong.invalid/"><link rel="alternate" hreflang="zh" href="https://wrong.invalid/zh"><script type="application/ld+json">{"@type":"VideoObject"}</script><script type="module" src="/assets/main.js"></script><link rel="stylesheet" href="/assets/main.css"></head><body><div id="root"><div>Old homepage body</div></div></body></html>';
 const baseSitemap = '<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.ddnzglobal.com/old-page</loc><lastmod>2026-08-22</lastmod></url></urlset>';
 

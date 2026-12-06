@@ -4,6 +4,7 @@ import {localizedPacificPort} from '../locales/index.mjs';
 import type {quoteLinkProps} from '../../../lib/quoteLinkPolicy.mjs';
 import type {CandidateLocale} from './model';
 import { thaiUsRoutes,thaiUsPortNames } from './us-th';
+import { vietnameseUsRoutes } from './us-vi';
 import routeCopy from './usRouteCopy.json';
 
 const destinations = {
@@ -14,19 +15,19 @@ const destinations = {
 } as const;
 const routes = ['west', 'east', 'gulf', 'inland'] as const;
 
-export function UsRouteNavigation({locale}: {locale: CandidateLocale | 'th'}) {
- const copy = (locale==='th'?thaiUsRoutes:routeCopy[locale]);
+export function UsRouteNavigation({locale}: {locale: CandidateLocale | 'th' | 'vi'}) {
+ const copy = (locale==='vi'?vietnameseUsRoutes:locale==='th'?thaiUsRoutes:routeCopy[locale]);
  return <nav className="candidate-us-route-navigation" aria-label={copy.heading}>
   {routes.map(route => <a key={route} href={`#us-${route}`}>{copy.routes[route][0]} <ArrowDown size={13} aria-hidden="true"/></a>)}
  </nav>;
 }
 
 export function UsRoutePlanner({locale, countryName, quoteFor}: {
- locale: CandidateLocale | 'th';
+ locale: CandidateLocale | 'th' | 'vi';
  countryName: string;
  quoteFor: (destination: string, notes: string) => ReturnType<typeof quoteLinkProps>;
 }) {
- const copy = (locale==='th'?thaiUsRoutes:routeCopy[locale]);
+ const copy = (locale==='vi'?vietnameseUsRoutes:locale==='th'?thaiUsRoutes:routeCopy[locale]);
  const [preference, setPreference] = useState('both');
  const preferenceLabel = preference === 'both' ? copy.compareBoth : copy.modes[Number(preference)][0];
  return <section id="us-routes" className="gulf-section candidate-us-routes" aria-labelledby="us-routes-title">
@@ -47,7 +48,7 @@ export function UsRoutePlanner({locale, countryName, quoteFor}: {
      <p>{description}</p>
      <div className="candidate-us-route-actions">
       {destinations[route].map(port => {
-       const name = locale==='th'?thaiUsPortNames[port]:localizedPacificPort(port, locale);
+       const name = locale==='th'?thaiUsPortNames[port]:localizedPacificPort(port, locale==='vi'?'en':locale);
        const quote = quoteFor(`${countryName} · ${name}`, `${title}\n${description}\n${copy.preference} – ${preferenceLabel}`);
        return <a key={port} className="candidate-scenario-cta" data-us-route-quote={route} {...quote}>
         <span>{copy.ask} <bdi>{name}</bdi></span><ArrowRight className="candidate-direction" size={16} aria-hidden="true"/>

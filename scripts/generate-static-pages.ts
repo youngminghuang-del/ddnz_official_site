@@ -1,3 +1,4 @@
+import {isVietnameseReleaseEnabled, vietnameseImplementedRoutes, vietnameseRouteFor} from '../src/features/vietnamese-preview/routes.mjs';
 import { thaiPreviewBasePath, thaiPreviewDestination, thaiRoutes } from '../src/features/thai-preview/routes.mjs';
 import { thaiPageIdentity } from '../src/features/thai-preview/pageIdentity';
 import { navigationStyles } from './lib/site-shell-styles.mjs';
@@ -882,7 +883,13 @@ const sourceHtmlPath = path.join(distDir, 'index.html');
 
 // Helper to replace or inject tags securely in the HTML string
 const thaiRelease = process.env.VITE_DDNZ_THAI_RELEASE === '1';
+const vietnameseRelease = isVietnameseReleaseEnabled();
 const thaiSourceLanguages = new Map<string, readonly string[]>();
+
+function vietnameseAlternate(relPath: string) {
+  const route = vietnameseRelease ? vietnameseRouteFor('/' + relPath) : undefined;
+  return route ? {hrefLang:'vi', href:canonicalSiteUrl(route)} : undefined;
+}
 
 function thaiAlternate(relPath: string) {
   const thaiPath = thaiRelease ? thaiPreviewDestination('/' + relPath) : undefined;
@@ -896,7 +903,7 @@ function injectSeoMeta(
   seo: SEOItem,
   articleHreflang?: ArticleHreflangSet,
 ): string {
-  const freightInfo=lang==='th' ? undefined : freightPageInfo('/'+relPath,lang);
+  const freightInfo=['th','vi'].includes(lang) ? undefined : freightPageInfo('/'+relPath,lang);
   if(freightInfo) seo={...seo,title:freightInfo.title,desc:freightInfo.description};
   let output = htmlContent;
 
@@ -904,6 +911,7 @@ function injectSeoMeta(
   const htmlLangMap: Record<string, string> = {
     'en': 'en',
     'th': 'th',
+    'vi': 'vi',
     'zh-cn': 'zh-CN',
     'ru': 'ru',
     'fr': 'fr',
@@ -989,7 +997,9 @@ function injectSeoMeta(
 
   // 3. Set Canonical Link
   const thai = thaiAlternate(relPath);
-  const canonicalUrl = lang === 'th' && thai ? thai.href : localizedSiteUrl(lang, relPath);
+  const vietnamese = vietnameseAlternate(relPath);
+  const canonicalUrl = lang === 'vi' && vietnamese ? vietnamese.href : lang === 'th' && thai ? thai.href : localizedSiteUrl(lang, relPath);
+  if (lang === 'vi') output = setOgMetaTag(output, 'og:locale', 'vi_VN');
   if (lang === 'th') output = setOgMetaTag(output, 'og:locale', 'th_TH');
   output = setOgMetaTag(output, 'og:url', canonicalUrl);
   output = setOgMetaTag(output, 'twitter:url', canonicalUrl);
@@ -1026,8 +1036,9 @@ function injectSeoMeta(
     href: localizedSiteUrl(code, relPath),
   }));
   if (thai) alternates.push(thai);
+  if (vietnamese) alternates.push(vietnamese);
   const defaultUrl = articleHreflang?.xDefaultUrl
-    || localizedSiteUrl(publishedLocales.includes('en') ? 'en' : thai ? publishedLocales[0] : lang, relPath);
+    || localizedSiteUrl(publishedLocales.includes('en') ? 'en' : (thai || vietnamese) ? publishedLocales[0] : lang, relPath);
   const newHreflangTags = `
     <!-- Language alternates -->
     <link rel="alternate" hreflang="x-default" href="${defaultUrl}" />
@@ -1041,7 +1052,7 @@ ${alternates.map((alternate) => `    <link rel="alternate" hreflang="${alternate
   // Inject the new page-specific ones before </head>
   output = output.replace(/<\/head>/i, `${newHreflangTags}</head>`);
 
-  if (lang === 'th' && !relPath.startsWith('blog/')) return output;
+  if (lang === 'vi' || (lang === 'th' && !relPath.startsWith('blog/'))) return output;
 
   // 5. Add crawlable route-level structured data to the static HTML. React
   // enhances this after hydration, but search engines should not need to run
@@ -2126,9 +2137,30 @@ function run() {
     }
   }
 
+  if (vietnameseRelease) {
+    for (const route of vietnameseImplementedRoutes) {
+      const base = route.slice(4).replace(/\/$/, '');
+      const matches = allPaths.filter(entry => entry.path === base);
+      if (matches.length !== 1) throw new Error(`Expected a single source language group for ${route}`);
+      const entry = matches[0];
+      const existingLocales = thaiSourceLanguages.get(base) ?? entry.languages ?? languages;
+      thaiSourceLanguages.set(base, existingLocales.filter(code => code !== 'th' && code !== 'vi'));
+      entry.languages = [...(entry.languages || languages), 'vi'];
+    }
+  }
+
   // Now, pre-render EVERY path for EVERY language!
   allPaths.forEach((entry) => {
     (entry.languages || languages).forEach((lang) => {
+      if (lang === 'vi') {
+        const route = vietnameseRouteFor('/' + entry.path);
+        if (!route) throw new Error(`No Vietnamese content for ${entry.path}`);
+        const target = path.join(distDir, route);
+        fs.mkdirSync(target, {recursive:true});
+        // The Vietnamese renderer supplies page text and metadata in the next stage.
+        fs.writeFileSync(path.join(target,'index.html'),injectSeoMeta(originalHtml,lang,entry.path,{title:'DDNZ Global',desc:'DDNZ Global',keywords:''}));
+        return;
+      }
       if (lang === 'th' && !entry.path.startsWith('blog/')) {
         const thai = thaiPreviewDestination('/' + entry.path);
         if (!thai) throw new Error(`No Thai content for ${entry.path}`);
@@ -2347,7 +2379,8 @@ function run() {
       const routePost = postSlugOrId ? findArticleByRoute(blogPosts, lang, postSlugOrId) : undefined;
       const articleHreflang = routePost ? getArticleHreflangSet(routePost, blogPosts) : undefined;
       const thai = thaiAlternate(entry.path);
-      const loc = routePost ? articleAbsoluteUrl(routePost) : lang === 'th' && thai ? thai.href : localizedSiteUrl(lang, entry.path);
+      const vietnamese = vietnameseAlternate(entry.path);
+      const loc = routePost ? articleAbsoluteUrl(routePost) : lang === 'vi' && vietnamese ? vietnamese.href : lang === 'th' && thai ? thai.href : localizedSiteUrl(lang, entry.path);
       const alternateLanguages = entry.path===inductionRelPath?overviewLanguages:entry.path===hotCookingRelPath?['zh-cn']:entry.path==='sourcing/electric-scooter-spare-parts-from-china'?overviewLanguages:entry.path===ddpPath?['en','zh-cn','es','fr','ru','ar','pt','tr']:['sourcing/home-energy-storage-from-china','sourcing/electric-bicycles-from-china','sourcing/electric-tricycles-from-china','sourcing/electric-utility-vehicles-from-china','sourcing/portable-power-stations-from-china','sourcing/electric-scooters-from-china'].includes(entry.path)?overviewLanguages:(['products','sourcing-services'].includes(entry.path) || foodProcessingRoutes.includes('/'+entry.path) || kitchenCategories.some(c=>c.path===`/${entry.path}/`) || restaurantPackagePaths.includes('/'+entry.path) || '/'+entry.path===audioPath || ('/'+entry.path===filmGuidePath || entry.path.startsWith('screen-protectors/guides/') || entry.path==='screen-protectors/videos') || '/'+entry.path===refrigerationPath || buyerGuideForPath('/'+entry.path)) ? overviewLanguages : hasProductTranslation(`/${entry.path}`, 'en') ? overviewLanguages : entry.path.startsWith('blog/') ? [lang] : (entry.languages || languages);
       const publishedLocales = thaiSourceLanguages.get(entry.path) ?? alternateLanguages;
       const alternates: Array<{ hrefLang: string; href: string }> = articleHreflang?.alternates || publishedLocales.filter(code => code !== 'th').map((code) => ({
@@ -2356,6 +2389,7 @@ function run() {
       }));
 
       if (thai) alternates.push(thai);
+      if (vietnamese) alternates.push(vietnamese);
 
       // Determine priority: localized subpages can have slightly lower priority or same
       const priorityVal = lang === 'en' ? entry.priority : (parseFloat(entry.priority) - 0.1).toFixed(1);
@@ -2363,7 +2397,7 @@ function run() {
       xml += '  <url>\n';
       xml += `    <loc>${loc}</loc>\n`;
       const defaultUrl = articleHreflang?.xDefaultUrl
-        || localizedSiteUrl(publishedLocales.includes('en') ? 'en' : thai ? publishedLocales[0] : lang, entry.path);
+        || localizedSiteUrl(publishedLocales.includes('en') ? 'en' : (thai || vietnamese) ? publishedLocales[0] : lang, entry.path);
       xml += `    <xhtml:link rel="alternate" hreflang="x-default" href="${defaultUrl}" />\n`;
       alternates.forEach((alternate) => {
         xml += `    <xhtml:link rel="alternate" hreflang="${alternate.hrefLang}" href="${alternate.href}" />\n`;

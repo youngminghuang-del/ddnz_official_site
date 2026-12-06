@@ -1,3 +1,4 @@
+import { isVietnameseAvailable, vietnameseRouteFor } from '../vietnamese-preview/routes.mjs';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, Globe2, Menu, X } from 'lucide-react';
 import DdnzBrand from '../../components/DdnzBrand';
@@ -28,6 +29,7 @@ type ThaiChromeProps = { page: string; articleAlternates?: ArticleHreflangSet['a
 
 function ThaiLanguageLinks({ page, inMenu = false, articleAlternates }: ThaiChromeProps & { inMenu?: boolean }) {
   const base = thaiPreviewBasePath(page);
+  const vietnameseHref = isVietnameseAvailable() ? vietnameseRouteFor(base) : undefined;
   const linkClass = inMenu
     ? 'flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)] focus-visible:outline-2 focus-visible:outline-[var(--ddnz-purple)] aria-[current=page]:bg-[var(--ddnz-purple-soft)]'
     : 'underline underline-offset-4';
@@ -44,6 +46,7 @@ function ThaiLanguageLinks({ page, inMenu = false, articleAlternates }: ThaiChro
       return <a key={language} className={linkClass} href={canonicalSitePath(navigationPath(base, language))} lang={lang} hrefLang={lang} data-native-navigation>{siteLanguageNames[language]}</a>;
     })}
     <a className={linkClass} href={page} aria-current="page" lang="th" hrefLang="th" data-native-navigation>ไทย</a>
+    {vietnameseHref && <a className={linkClass} href={vietnameseHref} lang="vi" hrefLang="vi" data-native-navigation>Tiếng Việt</a>}
   </>;
 }
 

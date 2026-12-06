@@ -385,5 +385,46 @@
     "list": "กลับไปรายการรุ่น",
     "brief": "ขอราคาอุปกรณ์ครัวจากจีนตามสเปกและขอบเขตส่งมอบ",
     "pending": "โปรดยืนยันราคา MOQ ไฟฟ้า อะไหล่ เอกสาร ขอบเขตติดตั้ง และเงื่อนไขส่งมอบตามรุ่น"
+  },
+  "vi": {
+    "eyebrow": "OEM / ODM · CHUẨN BỊ ĐƠN HÀNG",
+    "title": "Chốt điều kiện đặt thiết bị theo từng mẫu",
+    "intro": "Gửi mã, số lượng, nơi nhận và ngày cần hàng. DDNZ chuẩn bị yêu cầu sản xuất, OEM/ODM và xuất khẩu theo cấu hình đã chọn.",
+    "cards": [
+      [
+        "Giá và lượng đặt tối thiểu",
+        "Xác nhận tiền tệ, cấu hình, bậc số lượng và hiệu lực. Kiểm mức tối thiểu theo mẫu và tùy chỉnh, kể cả đơn ghép mẫu. Tách bao bì, phụ tùng, kiểm hàng, xe nội địa Trung Quốc, cước, phí nhập và lắp tại chỗ."
+      ],
+      [
+        "Duyệt OEM / ODM",
+        "Hỏi khả năng làm logo, bao bì, nhãn ngôn ngữ hoặc đổi thiết kế. Duyệt bản in, mẫu, chi phí khuôn và mức tối thiểu riêng. Đối chiếu chứng từ và kết quả thử với mẫu thực tế và thị trường nhận."
+      ],
+      [
+        "Giao hàng và hậu mãi",
+        "Thống nhất mốc tính thời gian sản xuất, kích thước kiện, khối lượng và điểm giao. Tách thời gian làm hàng với vận chuyển và hải quan. Chốt bằng văn bản thời hạn bảo hành, linh kiện, ngoại lệ, tiền công, cước thay và người sửa."
+      ]
+    ],
+    "details": "Kiểm theo loại thiết bị",
+    "families": {
+      "kitchen": [
+        "Thiết bị nấu và đơn ghép thiết bị bếp",
+        "Xác nhận điện áp, tần số, pha, đầu nối, thông gió và lối thao tác. Ghi mã, phụ kiện và kiểm chức năng trước khi xuất.",
+        "Xin sơ đồ điện, hướng dẫn và danh sách phụ tùng. Khớp thanh nhiệt, điều khiển và gioăng theo phiên bản, rồi xác nhận giá và thời gian giao."
+      ],
+      "ice": [
+        "Máy làm đá",
+        "Chọn hình viên, nhu cầu giờ cao điểm, thùng chứa và thoát nước. Xin sản lượng theo nhiệt độ phòng và nước cấp thực tế.",
+        "Chốt cách vệ sinh, xử lý nước và lắp đặt. Xin mã bơm, van và cảm biến đúng mẫu cùng tài liệu, giá và đầu mối sửa."
+      ],
+      "refrigeration": [
+        "Thiết bị làm lạnh thương mại",
+        "Xác nhận chức năng mát hoặc đông, cấp khí hậu, môi chất, khoảng mở cửa và thông gió. Chốt điều kiện thử nhiệt và quy cách vận chuyển trước khi xuất.",
+        "Xin mã điều khiển, gioăng và linh kiện lạnh. Xác nhận hướng dẫn, lối bảo dưỡng, thợ đủ chuyên môn tại nơi dùng, tình trạng và giá phụ tùng."
+      ]
+    },
+    "cta": "Hỏi điều kiện theo mẫu",
+    "list": "Chọn mẫu và số lượng",
+    "brief": "Vui lòng xác nhận điều kiện cho các mẫu dự kiến. Tôi sẽ bổ sung mã, số lượng, nơi nhận và ngày cần hàng.",
+    "pending": "Giá, mức tối thiểu, lịch sản xuất, hồ sơ và hậu mãi theo báo giá và thỏa thuận bằng văn bản."
   }
 }

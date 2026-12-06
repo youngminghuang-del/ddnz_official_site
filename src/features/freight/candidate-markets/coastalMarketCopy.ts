@@ -1,6 +1,7 @@
 import type { SeaDeliveryOption, SeaEvidencePhoto } from './SeaDeliverySections';
 
 import { portugalCopy } from './portugalCopy';
+import { vietnameseCoastalMarket } from '../../vietnamese-preview/coastalMarkets';
 
 export const coastalMarketSlugs = ['sri-lanka', 'greece', 'portugal'] as const;
 export type CoastalMarket = typeof coastalMarketSlugs[number];
@@ -10,7 +11,7 @@ export function isCoastalMarket(slug: string): slug is CoastalMarket {
 }
 
 type TextGroup = readonly (readonly [title: string, detail: string])[];
-type MarketCopy = {
+export type MarketCopy = {
   name: string;
   title: string;
   searchTitle: string;
@@ -309,6 +310,7 @@ export const coastalThaiCopy = {
 } as const satisfies Record<Exclude<CoastalMarket,'portugal'>, MarketCopy>;
 
 export function getCoastalMarketCopy(country: CoastalMarket, locale: string): MarketCopy {
+  if (locale === 'vi') return vietnameseCoastalMarket(country, country === 'portugal' ? coastalMarketCopy.portugal.en : coastalThaiCopy[country]);
   if (locale === 'th' && country !== 'portugal') return coastalThaiCopy[country];
   if (country === 'portugal' && locale === 'pt') return coastalMarketCopy.portugal.pt;
   return coastalMarketCopy[country][locale === 'zh' ? 'zh' : 'en'];

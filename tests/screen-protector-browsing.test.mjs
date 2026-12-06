@@ -49,7 +49,7 @@ function documentHead() {
   return { document, nodes };
 }
 
-const alternateCount = process.env.VITE_DDNZ_THAI_RELEASE === '1' ? 10 : 9;
+const alternateCount = 9 + Number(process.env.VITE_DDNZ_THAI_RELEASE === '1') + Number(process.env.VITE_DDNZ_VIETNAMESE_RELEASE === '1');
 
 test('SPA metadata preserves the global language and replaces canonical and breadcrumb per route', () => {
   const { document, nodes } = documentHead();

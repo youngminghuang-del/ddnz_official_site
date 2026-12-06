@@ -3,6 +3,7 @@ import { FreightPhotoStory, type FreightPhoto } from './FreightPhotoStory';
 import type { Language } from '../../i18n/translations';
 import type { RegionId } from './regions';
 import { authoredRegionHandover } from './authoredRegionHandover';
+import { vietnameseCentralRegions } from '../vietnamese-preview/locales/central-regions';
 import { thaiRegionHandover } from './thaiRegionHandover';
 
 type Region = 'central-africa' | 'central-america';
@@ -275,9 +276,9 @@ const copy: Record<Region, Partial<Record<Language, Handover>>> = {
   },
 };
 
-export function regionHandover(region: RegionId, locale: Language | 'th') {
+export function regionHandover(region: RegionId, locale: Language | 'th' | 'vi') {
   if (region !== 'central-africa' && region !== 'central-america') return;
-  const text: Handover | undefined = locale === 'th' ? thaiRegionHandover[region].text : authoredRegionHandover(region, locale)?.text ?? copy[region][locale];
+  const text: Handover | undefined = locale === 'vi' ? vietnameseCentralRegions[region].text : locale === 'th' ? thaiRegionHandover[region].text : authoredRegionHandover(region, locale)?.text ?? copy[region][locale];
   if (text) return { text, photos: images[region] };
 }
 

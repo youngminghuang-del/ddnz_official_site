@@ -3,14 +3,21 @@ import {grinderEligible,cleanGrinderSelection,standingGrinderTotals,combinedFood
 import CatalogueHeroMedia from '../../components/catalogue-hero/CatalogueHeroMedia';
 import { FoodModelFacts, FoodModelPhoto } from './FoodModelDetails';
 import { renderLocalizedEntry } from '../buyer-entry/localized.mjs';
-import React, { useState } from 'react';
+import React, { useState, type ReactNode } from 'react';
 import { machines, packages, machineById, money, selectionTotals, packageSelection, foodProcessingPath } from './catalog.mjs';
 import { categoryPages, categoryPath, packagePath } from './pages.mjs';
-import { foodLocales, foodPrefix, localizedFoodInquiry, type FoodLocale } from './localization';
+import { foodCopyFor, foodPrefix, localizedFoodInquiry, type FoodContentLocale } from './localization';
 import { ThaiBreadcrumbs } from '../thai-preview/pageIdentity';
 import { thaiOverviewCopy } from '../overview/locales/th';
+import viFoodOverview from './locales/vi.json';
 import { overviewCopy } from '../overview/copy';
 import { serviceCopy } from '../sourcing-services/copy';
+
+const viServices = {
+ 'supplier-search': ['Tìm nhà máy', 'Đối chiếu cấu hình máy, năng lực sản xuất và điều kiện làm mẫu.'],
+ 'inspection-quality-control': ['Kiểm hàng trước khi xuất', 'Chốt tiêu chí kiểm, nguồn điện, phụ kiện và thông số trước khi giao.'],
+ 'consolidation-export': ['Gom hàng và xuất khẩu', 'Đối chiếu mã kiện, trọng lượng và bao bì trước khi bàn giao.'],
+};
 
 const meatHeroModels = [
  ['dq-t', 'Cortar'],
@@ -19,11 +26,11 @@ const meatHeroModels = [
  ['cx-l', 'Formar albóndigas'],
 ];
 
-export default function LocalizedFoodContent({page,locale}:{page:any;locale:FoodLocale}) {
+export default function LocalizedFoodContent({page,locale,breadcrumbs}:{page:any;locale:FoodContentLocale;breadcrumbs?:ReactNode}) {
  const isSpanishBakery = locale === 'es' && page.category?.slug === 'dough-and-bakery-machinery';
  const isSpanishMeat = locale === 'es' && page.category?.slug === 'meat-processing-machinery';
  const hero=[machineById.h20,machineById['jr-gg22'],machineById['dq-ps300-copper']];
- const c=foodLocales[locale],u=c.ui,o=locale==='th'?thaiOverviewCopy:overviewCopy[locale],prefix=foodPrefix(locale);
+ const c=foodCopyFor(locale),u=c.ui,o=locale==='vi'?viFoodOverview:locale==='th'?thaiOverviewCopy:overviewCopy[locale],prefix=foodPrefix(locale);
  const [selection,setSelection]=useState<Record<string,number>>(()=>page.bundle?packageSelection(page.bundle):{});
  const [grinders,setGrinders]=useState<Record<string,number>>({});
  const gc=grinderCopy[locale],grinderCount=Object.values(cleanGrinderSelection(grinders)).reduce((a,b)=>a+b,0);
@@ -52,7 +59,7 @@ export default function LocalizedFoodContent({page,locale}:{page:any;locale:Food
   </a>;
  };
  return <main id="main-content" className="fp-page" lang={locale==='zh'?'zh-CN':locale} dir={locale==='ar'?'rtl':'ltr'}><div className="fp-wrap">
- {locale==='th'?<ThaiBreadcrumbs route={localLink(page.path)} className="fp-breadcrumb" />:<nav className="fp-breadcrumb" aria-label={u.products}><a href={`${prefix}/products/`}>{u.products}</a><span>/</span><a href={localLink(foodProcessingPath)}>{u.catalogueTitle}</a></nav>}
+ {breadcrumbs ?? (locale==='th'?<ThaiBreadcrumbs route={localLink(page.path)} className="fp-breadcrumb" />:<nav className="fp-breadcrumb" aria-label={u.products}><a href={`${prefix}/products/`}>{u.products}</a><span>/</span><a href={localLink(foodProcessingPath)}>{u.catalogueTitle}</a></nav>)}
  <section className={'fp-hero'+(page.kind==='hub'?' catalogue-hero':'')}><div><p className="fp-overline">{u.source}</p><h1>{page.title}</h1><p className="fp-lead">{page.intro}</p><div className="fp-actions"><a className="fp-primary" href="#equipment">{u.compare}</a><a className="fp-secondary" href="#your-list">{u.list}</a></div></div>{page.kind==='hub'?<CatalogueHeroMedia onNavigate={()=>setFamily('all')} src={'/food-processing-media/'+hero[0].image+'.webp'} alt={hero[0].model} label={hero[0].model} language={locale} items={hero.map(m=>({src:'/food-processing-media/'+m.image+'.webp',label:m.model,href:'#machine-'+m.id}))}/>:isSpanishBakery ? (
    <div className="grid min-w-0 grid-cols-2 gap-3" aria-label="Equipos para preparar masa">
      {[
@@ -151,6 +158,6 @@ export default function LocalizedFoodContent({page,locale}:{page:any;locale:Food
  <section id="your-list" className="fp-section fp-list"><div><h2>{u.list}</h2><StandingGrinderRequest locale={locale} selection={grinders} onChange={setGrinder}/>{totals.units>0?<><div className="fp-list-items">{Object.entries(selection).map(([id,q])=>{const m=machineById[id],i=machines.indexOf(m);return <div className="fp-list-item" key={id}><div><strong><bdi>{m.model}</bdi> · {c.names[i]}</strong><small>{c.variants[i]}</small><small>{u.unit}: <bdi>{money(m.price)}</bdi> · {u.packing}: <bdi>{money(m.packing)}</bdi></small></div><div className="fp-quantity"><button type="button" aria-label={`${u.decrease} ${m.model}`} onClick={()=>quantity(id,q-1)}>−</button><input type="number" min="1" max="99" step="1" aria-label={`${m.model} ${u.quantity}`} value={q} onChange={e=>quantity(id,Number(e.target.value))}/><button type="button" disabled={q>=99} aria-label={`${u.increase} ${m.model}`} onClick={()=>quantity(id,q+1)}>+</button></div><strong dir="ltr">{money(m.price*q)}</strong><button type="button" className="fp-remove" aria-label={`${u.remove} ${m.model}`} onClick={()=>quantity(id,0)}>×</button></div>;})}</div><button type="button" className="fp-text-button" onClick={()=>{setSelection({});setGrinders({});setNotice(u.cleared);}}>{u.clear}</button></>:grinderCount?null:<p className="fp-empty">{u.empty}</p>}</div>
  <aside className="fp-summary"><h3>{grinderCount&&!costTotals.units?gc.pending:u.total}</h3>{grinderCount>0&&<p>{gc.costScope}</p>}{(costTotals.units>0||!grinderCount)&&<dl><dt>{u.equipment} ({costTotals.units})</dt><dd dir="ltr">{money(costTotals.equipment)}</dd><dt>{u.packing}</dt><dd dir="ltr">{money(costTotals.packing)}</dd><dt className="fp-total">{extraTotals.pendingUnits?gc.pricedSubtotal:u.total}</dt><dd className="fp-total" dir="ltr">{money(costTotals.equipment+costTotals.packing)}</dd></dl>}<p>{u.exclude}</p><label htmlFor="fp-destination">{u.destination}</label><input id="fp-destination" value={destination} onChange={e=>setDestination(e.target.value)} maxLength={160}/><label htmlFor="fp-requirements">{u.requirements}</label><textarea id="fp-requirements" value={requirement} onChange={e=>setRequirement(e.target.value)} maxLength={1500}/>{(totals.units>0||grinderCount>0)?<a className="fp-primary" href={combinedFoodInquiry(selection,grinders,destination,requirement,locale)}>{u.continue}</a>:<a className="fp-secondary" href="#equipment">{u.compare}</a>}<small>{u.review}</small></aside></section>
  <section className="fp-section"><h2>{u.related}</h2><div className="fp-related"><a href={localLink(foodProcessingPath)}>{u.catalogueTitle}</a>{categoryPages.filter(category=>page.machines.some((m:any)=>category.families.includes(m.family))).map(category=><a key={category.slug} href={localLink(categoryPath(category))}>{c.categories[categoryPages.indexOf(category)][0]}</a>)}</div></section>
- <section className="fp-section fp-services"><h2>{u.services}</h2><div className="fp-service-grid">{(['supplier-search','inspection-quality-control','consolidation-export'] as const).map(id=><a key={id} href={`${prefix}/sourcing-services/${id}/`}><h3>{serviceCopy[id][locale].eyebrow}</h3><p>{serviceCopy[id][locale].intro}</p></a>)}</div></section>
+ <section className="fp-section fp-services"><h2>{u.services}</h2><div className="fp-service-grid">{(['supplier-search','inspection-quality-control','consolidation-export'] as const).map(id=><a key={id} href={`${prefix}/sourcing-services/${id}/`}><h3>{locale==='vi'?viServices[id][0]:serviceCopy[id][locale].eyebrow}</h3><p>{locale==='vi'?viServices[id][1]:serviceCopy[id][locale].intro}</p></a>)}</div></section>
  </div></main>;
 }

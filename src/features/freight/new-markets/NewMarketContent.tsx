@@ -1,9 +1,13 @@
+import {Fragment} from 'react';
+import {vietnameseRoutes} from '../../vietnamese-preview/routes.mjs';
+import {vietnameseHomeLink} from '../../vietnamese-preview/homeLocale';
+import {VietnamesePublishedRateTable} from '../../vietnamese-preview/VietnameseFreightRates';
 import {ThaiBreadcrumbs} from '../../thai-preview/pageIdentity';
 import {thaiInternalLink} from '../../thai-preview/routes.mjs';
 import {ThaiMarketRatePreview} from '../../thai-preview/ThaiFreightRates';
 import transitNotes from './transitNotes.json';
 import procurementLinks from './procurementLinks.json';
-import {newMarketMetadata,getMarketHandover,marketCopy,marketInfo,marketPrefix,type NewMarket,type NewMarketLocale} from './model';
+import {newMarketMetadata,getMarketHandover,marketCopy,marketInfo,marketPrefix,type NewMarket,type NewMarketContentLocale} from './model';
 import marketRegions from '../marketRegions.json';
 import senegalScopes from './senegalScopes.json';
 import CountryTransitPlanner from '../CountryTransitPlanner';
@@ -12,7 +16,8 @@ import { CountryGatewayMap } from '../../../components/FreightRouteMap';
 import FreightBreadcrumbs from '../FreightBreadcrumbs';
 import {quoteLinkProps} from '../../../lib/quoteLinkPolicy.mjs';
 import {FreightPhotoStory} from '../FreightPhotoStory';
-const documentExamplesLink: Record<NewMarketLocale, string> = {
+const documentExamplesLink: Record<NewMarketContentLocale, string> = {
+  vi:'Xem mẫu chứng từ đường biển',
   en: 'Compare sample shipping documents',
   zh: '对照海运单证示意',
   es: 'Comparar ejemplos de documentos de transporte',
@@ -24,24 +29,38 @@ const documentExamplesLink: Record<NewMarketLocale, string> = {
   tr: 'Örnek deniz taşımacılığı belgelerini karşılaştırın',
 };
 
-export default function NewMarketContent({country,locale}:{country:NewMarket;locale:NewMarketLocale}){
- const thai=locale==='th';
- const c=marketCopy(locale),m=marketInfo(country),meta=newMarketMetadata(country,locale),prefix=marketPrefix(locale),region=m.region==='latin-america'?c.latin:m.region==='west-africa'?c.west:m.region==='central-africa'?c.central:marketRegions[m.region as keyof typeof marketRegions][thai?'en':locale].name;
- const regionLabel=thai?({europe:'ยุโรป','central-america':'อเมริกากลาง'}[m.region] ?? region):region;
- const localizedPath=(path:string)=>thai?thaiInternalLink(path):{href:prefix+path};
- const procurementCopy=thai?['จัดซื้อสินค้าจากจีน','อุปกรณ์ครัว','อุปกรณ์มือถือ','เครื่องจักรแปรรูปอาหาร']:procurementLinks[locale];
+export function vietnameseNewMarketTrail(country:NewMarket) {
+ const meta=newMarketMetadata(country,'vi');
+ return [
+  {name:'Trang chủ',path:vietnameseRoutes.home},
+  {name:'Vận tải biển',path:vietnameseRoutes.sea},
+  {name:meta.name,path:meta.path},
+ ];
+}
+
+export default function NewMarketContent({country,locale}:{country:NewMarket;locale:NewMarketContentLocale}){
+ const thai=locale==='th', vi=locale==='vi';
+ const authoredLocale=thai||vi?'en':locale;
+ const c=marketCopy(locale),m=marketInfo(country),meta=newMarketMetadata(country,locale),prefix=marketPrefix(locale),region=m.region==='latin-america'?c.latin:m.region==='west-africa'?c.west:m.region==='central-africa'?c.central:marketRegions[m.region as keyof typeof marketRegions][authoredLocale].name;
+ const regionLabel=vi?({europe:'Châu Âu','central-america':'Trung Mỹ'}[m.region] ?? region):thai?({europe:'ยุโรป','central-america':'อเมริกากลาง'}[m.region] ?? region):region;
+ const localizedPath=(path:string)=>vi?vietnameseHomeLink(path):thai?thaiInternalLink(path):{href:prefix+path};
+ const procurementCopy=vi?['Mua hàng từ Trung Quốc','Thiết bị bếp','Phụ kiện điện thoại','Máy chế biến thực phẩm']:thai?['จัดซื้อสินค้าจากจีน','อุปกรณ์ครัว','อุปกรณ์มือถือ','เครื่องจักรแปรรูปอาหาร']:procurementLinks[locale];
  const handover=getMarketHandover(country,locale);
  const [quoteLabel, arrivalLabel] = country === 'spain' && locale === 'es'
    ? ['Pedir presupuesto', 'Recogida y entrega en destino']
    : [c.quote, c.arrival];
  const quoteFor=(destinationText:string,notes:string)=>quoteLinkProps(`${prefix}/get-a-quote/?${new URLSearchParams({leadGoal:'Freight Export',source:'international_country',destinationText,notes})}`);
- const quote=quoteFor(`${meta.name} · ${m.port}`,handover?.quoteNotes??`${c.boundary}\n${m.notes[thai?'en':locale]}`);
+ const quote=quoteFor(`${meta.name} · ${m.port}`,handover?.quoteNotes??`${c.boundary}\n${m.notes[authoredLocale]}`);
  const isEurope = country === 'spain' || country === 'germany';
  const procurement = <><h2>{procurementCopy[0]}</h2><div className="new-market-product-links">{['commercial-kitchen-equipment','mobile-accessories','food-processing-machinery'].map((slug,i)=><a key={slug} {...localizedPath(`/sourcing/${slug}-from-china/`)}>{procurementCopy[i+1]} ↗</a>)}</div></>;
  return (
    <main id="main-content" className={`country-editorial gulf-page market-country-freight ${isEurope ? 'europe-country-freight' : ''}`} data-country-cargo-planning={country} lang={locale === 'zh' ? 'zh-CN' : locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
     <div className="gulf-wrap">
-     {thai?<ThaiBreadcrumbs route={meta.path} className="gulf-breadcrumb" />:<FreightBreadcrumbs path={meta.path} locale={locale} className="gulf-breadcrumb" />}
+     {vi?<nav className="gulf-breadcrumb" aria-label="Đường dẫn">
+       {vietnameseNewMarketTrail(country).map(({name,path},i)=><Fragment key={path}>{i>0&&<span aria-hidden="true"> / </span>}
+         {i===2 ? <span aria-current="page">{name}</span> : <a href={path}>{name}</a>}
+       </Fragment>)}
+     </nav>:thai?<ThaiBreadcrumbs route={meta.path} className="gulf-breadcrumb" />:<FreightBreadcrumbs path={meta.path} locale={locale} className="gulf-breadcrumb" />}
      <header className="gulf-hero">
       <div className="gulf-hero-copy">
        <p className="gulf-eyebrow">{regionLabel} · <bdi dir="ltr">{m.port}</bdi></p>
@@ -64,10 +83,10 @@ export default function NewMarketContent({country,locale}:{country:NewMarket;loc
      </nav>
      <div id={`${country}-transit`}>
       <CountryTransitPlanner country={country} locale={locale} />
-      {country in transitNotes && <p className="new-market-compare">{thai ? (country==='benin'?'ตัวอย่าง 5–10 วันทำการถึงสนามบิน แยกพิธีการและส่งปลายทาง':'ช่วง LCL 60–90 วันอ้างอิงตัวอย่างรวมสินค้าผ่านรอตเทอร์ดาม โปรดตรวจท่าเปลี่ยนถ่ายและช่วงเวลาที่นับก่อนจอง') : transitNotes[country as keyof typeof transitNotes][locale]}</p>}
+      {country in transitNotes && <p className="new-market-compare">{vi ? (country==='benin'?'Tham khảo 5–10 ngày làm việc đến sân bay. Tách thông quan và giao cuối.':'Khoảng LCL 60–90 ngày từ ví dụ gom qua Rotterdam. Kiểm nơi sang tải và mốc tính thời gian trước khi đặt.') : thai ? (country==='benin'?'ตัวอย่าง 5–10 วันทำการถึงสนามบิน แยกพิธีการและส่งปลายทาง':'ช่วง LCL 60–90 วันอ้างอิงตัวอย่างรวมสินค้าผ่านรอตเทอร์ดาม โปรดตรวจท่าเปลี่ยนถ่ายและช่วงเวลาที่นับก่อนจอง') : transitNotes[country as keyof typeof transitNotes][authoredLocale]}</p>}
       <p className="new-market-compare"><strong>{handover?.compareTitle ?? c.compare}</strong> {handover?.compareText ?? c.compareText}</p>
-      {country === 'senegal' && <p className="new-market-compare">{thai?'ท่าดาการ์และสนามบิน DSS ใช้แผนรับต่างกัน ให้ตรวจท่าหรือสนามบินจริงและแยกปล่อยสินค้าจากส่งถึงที่':senegalScopes[locale]}</p>}
-      {thai?<ThaiMarketRatePreview country={country} name={meta.name}/>:<FreightRatePreview context={country} locale={locale} />}
+      {country === 'senegal' && <p className="new-market-compare">{vi?'Cảng Dakar và sân bay DSS có quy trình nhận riêng. Chốt nơi đến, phí giải phóng và giao tận nơi theo từng phương án.':thai?'ท่าดาการ์และสนามบิน DSS ใช้แผนรับต่างกัน ให้ตรวจท่าหรือสนามบินจริงและแยกปล่อยสินค้าจากส่งถึงที่':senegalScopes[authoredLocale]}</p>}
+      {vi?<VietnamesePublishedRateTable market={{country,name:meta.name,port:m.port}}/>:thai?<ThaiMarketRatePreview country={country} name={meta.name}/>:<FreightRatePreview context={country} locale={locale} />}
      </div>
      <section id={`${country}-preparation`} className="gulf-section">
       <h2>{handover?.preparationTitle ?? c.brief}</h2>

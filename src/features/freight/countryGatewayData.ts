@@ -9,6 +9,7 @@ import eastAfricaCopy from './candidate-markets/eastAfricaCopy.json';
 import sharedCopy from './candidate-markets/sharedCopy.json';
 import { portMarketThaiCopy } from './candidate-markets/portMarketThaiCopy';
 import {isPortMarketCountry, portMarketCopy} from './candidate-markets/portMarkets';
+import {vietnamesePortMarkets} from '../vietnamese-preview/portMarkets';
 
 type Port = readonly [name: string, chinese: string, longitude: number, latitude: number, lookup?: string];
 type Bounds = [west: number, south: number, east: number, north: number];
@@ -265,7 +266,17 @@ const thaiGatewayNames: Record<string, readonly string[]> = {
  syria: ['ท่าเรือลาตาเกีย', 'ท่าเรือทาร์ทูส', 'ดามัสกัส (ส่งต่อทางบก)'],
 };
 
-export function countryGatewayLabels(country: string, language: Language | 'th') {
+export function countryGatewayLabels(country: string, language: Language | 'th' | 'vi') {
+ if (language === 'vi' && country === 'vietnam') {
+  return {
+   title: 'Cảng và đầu mối nhận hàng',
+   note: 'Vị trí trên bản đồ dùng để tham khảo. Xác nhận bến dỡ hàng và điểm nhận theo từng chuyến.',
+   ports: countryGateways.vietnam.ports.map(([name, , longitude, latitude]) => ({
+    name: /CAT LAI/i.test(name) ? 'Cảng Cát Lái' : /VUNG TAU/i.test(name) ? 'Vũng Tàu' : name,
+    coordinates: [longitude, latitude] as [number, number],
+   })),
+  };
+ }
  const thaiNames = isPortMarketCountry(country) ? portMarketThaiCopy[country].ports
   : Object.hasOwn(thaiGatewayNames,country) ? thaiGatewayNames[country] : undefined;
  if (language === 'th' && thaiNames) {
@@ -274,6 +285,43 @@ export function countryGatewayLabels(country: string, language: Language | 'th')
    note: 'ตำแหน่งโดยประมาณสำหรับวางแผน โปรดยืนยันท่าเทียบเรือและที่อยู่ส่งมอบตามการจองจริง',
    ports: countryGateways[country].ports.map(([name, , longitude, latitude], index) => ({
     name: thaiNames[index] ?? name, coordinates: [longitude, latitude] as [number, number],
+   })),
+  };
+ }
+ if (language === 'vi') {
+  const names: Record<string, readonly string[]> = {
+   australia: ['Sydney · Cảng Botany'],
+   canada: ['Cảng Vancouver'],
+   egypt: ['Cảng Alexandria', 'Cảng El Dekheila', 'Cairo'],
+   guatemala: ['Cảng Puerto Quetzal', 'Thành phố Guatemala (giao đường bộ)'],
+   greece: ['Cảng Piraeus', 'Cảng Thessaloniki'],
+   france: ['Cảng Le Havre'],
+   indonesia: ['Jakarta · JICT (UTC1)', 'Jakarta · NPCT1'],
+   japan: ['Cảng Tokyo'],
+   malaysia: ['Port Klang · Westports', 'Port Klang · Northport'],
+   netherlands: ['Cảng Rotterdam'],
+   'new-zealand': ['Cảng Auckland', 'Cảng Tauranga', 'Cảng Lyttelton'],
+   portugal: ['Cảng Sines', 'Cảng Leixões', 'Lisbon'],
+   philippines: ['Manila North', 'Manila South'],
+   singapore: ['Cảng Singapore'],
+   'south-korea': ['Cảng Busan'],
+   'sri-lanka': ['Cảng Colombo', 'Kandy (giao đường bộ)'],
+   syria: ['Cảng Latakia', 'Cảng Tartus', 'Damascus (giao đường bộ)'],
+   uganda: ['Cửa khẩu Malaba', 'Kampala', 'Sân bay quốc tế Entebbe (EBB)'],
+   'united-kingdom': ['Cảng Southampton'],
+  };
+  if (Object.hasOwn(inlandGateways,country)) {
+   return {
+    title: country === 'kazakhstan' ? 'Cửa khẩu và thành phố giao hàng' : 'Thành phố giao hàng',
+    note: 'Vị trí gần đúng để tham khảo. Xác nhận cửa khẩu, nơi sang hàng và địa chỉ nhận theo từng lô.',
+    ports: inlandGateways[country].points.map(([name,longitude,latitude]) => ({name:inlandCities[name].en,coordinates:[longitude,latitude] as [number,number]})),
+   };
+  }
+  return {
+   title: country === 'uganda' ? 'Cửa khẩu, thành phố nhận và sân bay' : 'Cảng và điểm giao hàng',
+   note: 'Vị trí gần đúng để tham khảo. Xác nhận bến và nơi bàn giao theo từng lô.',
+   ports: countryGateways[country].ports.map(([name, , longitude, latitude], index) => ({
+    name: (isPortMarketCountry(country) ? vietnamesePortMarkets[country].ports[index] : names[country]?.[index]) ?? name, coordinates: [longitude, latitude] as [number, number],
    })),
   };
  }

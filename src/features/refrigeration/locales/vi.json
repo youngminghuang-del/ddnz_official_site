@@ -1,0 +1,32 @@
+{
+  "title": "Mua thiết bị lạnh thương mại từ Trung Quốc",
+  "intro": "Mua tủ mát, tủ đông, tủ trưng bày và bàn sơ chế lạnh cho nhà hàng, khách sạn và cửa hàng. So nhiệt độ, dung tích hữu dụng, điều kiện lắp và quy trình sử dụng, rồi chốt mã và điều kiện thử.",
+  "families": [
+    ["Tủ lạnh đứng và tủ bảo quản nguyên liệu","Chọn tủ mát, tủ đông hoặc hai vùng nhiệt. Mẫu làm lạnh trực tiếp 860 L có dải 1–8°C và −5 đến −18°C. Xác nhận môi chất R600a hoặc R290 theo đúng mẫu."],
+    ["Bàn thao tác và bàn sơ chế lạnh","So một đến ba cửa, mặt bàn và khay GN cho khu sơ chế. Máy tham khảo có quạt tuần hoàn, 0–10°C. Kiểm chỗ đặt khay, chiều sâu và khoảng bảo dưỡng."],
+    ["Tủ mát trưng bày","Dùng cho tiệm bánh, cửa hàng và quầy nước. Chọn cửa kính hoặc quầy phục vụ. Chốt làm mát hay đông lạnh, luồng gió, xả đá, kính, kệ, đèn và đường bổ sung hàng."],
+    ["Máy làm đá thương mại","Tính lượng đá giờ cao điểm và sức chứa thùng. Mẫu SD-50F ghi 25 kg/24 giờ, thùng 20 kg và viên 22 × 22 × 22 mm. Xác nhận lựa chọn giải nhiệt gió hoặc nước theo đúng mẫu báo giá."]
+  ],
+  "checks": [
+    "Giữ cùng mã và cấu hình trên báo giá, mẫu thử và đơn mua.",
+    "Xin kết quả hạ, giữ và phục hồi nhiệt, kèm điểm đặt và điều kiện đo.",
+    "Đo nhiệt độ và độ ẩm tại chỗ. Kiểm cấp khí hậu, hướng dàn ngưng và khoảng thoát gió.",
+    "Chốt điện áp, tần số, phích cắm, công suất và môi chất lạnh.",
+    "Kiểm cửa, gioăng, thoát nước và chu kỳ xả đá.",
+    "Xác nhận vật liệu chèn góc, thùng, nhãn để đứng, kích thước cả kiện và lối đưa vào."
+  ],
+  "steps": [
+    "30/100 · Kết quả hạ, giữ và phục hồi nhiệt, gồm thử trong môi trường nóng.",
+    "25/100 · Mã, linh kiện, hồ sơ điện và môi chất thống nhất.",
+    "20/100 · Kiểm soát tại xưởng, phản hồi sự cố và thông tin phụ tùng.",
+    "15/100 · Thời gian sản xuất, phương án đóng gói và bốc dỡ.",
+    "10/100 · Giá, điều kiện và các giả định trên cùng phạm vi. Đây là ví dụ chấm điểm. Hoãn xuất lô nếu chưa xác nhận xưởng, mã, nguồn điện, môi chất hoặc kết quả thử."
+  ],
+  "evidence": [
+    "Video khoảng 9 giây tại dây chuyền máy làm đá.",
+    "Ảnh bọc hàng và kê pallet. Đối chiếu kích thước kiện và cách nâng đứng của đơn.",
+    "Máy làm đá đã đóng gói và lưu kho.",
+    "Sơ đồ luồng gió và lối bảo dưỡng. Yêu cầu thử theo tải và nhiệt độ phòng thực tế, rồi kiểm điểm vệ sinh, gioăng và thoát nước."
+  ],
+  "labels": ["Dải nhiệt hoặc sản lượng đá mỗi ngày","Dung tích, tải hoặc suất phục vụ","Hệ làm lạnh hoặc giải nhiệt","Ảnh sản xuất và đóng gói","Ví dụ tiêu chí so nhà cung cấp"]
+}

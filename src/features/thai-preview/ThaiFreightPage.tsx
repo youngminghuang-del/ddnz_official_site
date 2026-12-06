@@ -1,3 +1,9 @@
+import type { ReactNode } from 'react';
+import { quoteLinkProps } from '../../lib/quoteLinkPolicy.mjs';
+import { vietnameseHomeLink } from '../vietnamese-preview/homeLocale';
+import { vietnameseThailand } from '../vietnamese-preview/locales/thailand';
+import { vietnameseRoutes } from '../vietnamese-preview/routes.mjs';
+import VietnameseFreightRates from '../vietnamese-preview/VietnameseFreightRates';
 import { ArrowDown, ArrowRight, ClipboardList, FileText, ReceiptText, ShieldCheck, Ship, Truck } from 'lucide-react';
 import { CountryGatewayMap } from '../../components/FreightRouteMap';
 import CountryFreightHero from '../freight/candidate-markets/CountryFreightHero';
@@ -68,27 +74,35 @@ const quoteHref = (scenario?: string) => thaiRoutes.quote + '?' + new URLSearchP
   ? { scenario }
   : { leadGoal: 'Freight Export', source: 'thailand_freight', dest: 'Thailand' });
 
-function ThaiQuoteScenarios() {
+function vietnameseThailandQuote(scenario?: typeof vietnameseThailand.scenarios[number]) {
+  return quoteLinkProps(vietnameseRoutes.quote+'?'+new URLSearchParams({
+    leadGoal:'Freight Export',source:'thailand_freight',destinationText:scenario?.destination??vietnameseThailand.name,
+    ...(scenario && {notes:scenario.detail}),
+    ...(scenario?.scope&&{freightRoute:'1',deliveryScope:scenario.scope}),
+  }));
+}
+
+function ThaiQuoteScenarios({vi}:{vi:boolean}) {
   const icons = [Ship, Truck, ClipboardList];
   return (
     <section id="quotation" className="gulf-section candidate-scenarios" aria-labelledby="thai-quote-scenarios">
-      <h2 id="thai-quote-scenarios">ขอราคาตามรูปแบบการขนส่ง</h2>
+      <h2 id="thai-quote-scenarios">{vi?vietnameseThailand.quoteHeading:'ขอราคาตามรูปแบบการขนส่ง'}</h2>
       <div className="candidate-scenario-grid">
-        {thaiFreightScenarios.map(({ id, place, detail }, index) => {
+        {(vi?vietnameseThailand.scenarios:thaiFreightScenarios).map(({ id, place, detail }, index) => {
           const Icon = icons[index];
           return <article key={id} data-quote-scenario={id}>
             <Icon size={23} aria-hidden="true" />
             <h3>{place}</h3><p>{detail}</p>
-            {id === 'port' && <a className="candidate-scenario-detail" href="#cost-transit">ดูค่าขนส่งและระยะเวลาเดินเรือ</a>}
+            {id === 'port' && <a className="candidate-scenario-detail" href="#cost-transit">{vi?vietnameseThailand.costLink:'ดูค่าขนส่งและระยะเวลาเดินเรือ'}</a>}
             {id === 'door' && <details>
-              <summary>ดูรายการค่าใช้จ่ายแยกตามช่วง</summary>
-              <dl>{doorCharges.map(([label, description]) => <div key={label}><dt>{label}</dt><dd>{description}</dd></div>)}</dl>
+              <summary>{vi?vietnameseThailand.doorDetails:'ดูรายการค่าใช้จ่ายแยกตามช่วง'}</summary>
+              <dl>{(vi?vietnameseThailand.doorCharges:doorCharges).map(([label, description]) => <div key={label}><dt>{label}</dt><dd>{description}</dd></div>)}</dl>
             </details>}
             {id === 'clearance' && <details>
-              <summary>ดูขั้นตอนที่ควรตรวจสอบ</summary>
-              <ol>{clearanceSteps.map(step => <li key={step}>{step}</li>)}</ol>
+              <summary>{vi?vietnameseThailand.customsDetails:'ดูขั้นตอนที่ควรตรวจสอบ'}</summary>
+              <ol>{(vi?vietnameseThailand.clearanceSteps:clearanceSteps).map(step => <li key={step}>{step}</li>)}</ol>
             </details>}
-            <a className="candidate-scenario-cta" href={quoteHref(id)}>{id === 'clearance' ? 'ขอให้ตรวจสอบการนำเข้า' : 'ขอราคาตามรูปแบบนี้'}<ArrowRight size={16} aria-hidden="true" /></a>
+            <a className="candidate-scenario-cta" {...(vi?vietnameseThailandQuote(vietnameseThailand.scenarios[index]):{href:quoteHref(id)})}>{vi?(id==='clearance'?vietnameseThailand.customsQuote:vietnameseThailand.typeQuote):id === 'clearance' ? 'ขอให้ตรวจสอบการนำเข้า' : 'ขอราคาตามรูปแบบนี้'}<ArrowRight size={16} aria-hidden="true" /></a>
           </article>;
         })}
       </div>
@@ -96,93 +110,96 @@ function ThaiQuoteScenarios() {
   );
 }
 
-export default function ThaiFreightPage() {
-  const quoteAction = 'ขอราคาขนส่ง';
+export default function ThaiFreightPage({locale='th',breadcrumbs}:{locale?:'th'|'vi';breadcrumbs?:ReactNode}={}) {
+  const vi=locale==='vi', c=vietnameseThailand;
+  const internalLink=vi?vietnameseHomeLink:thaiInternalLink;
+  const actionProps=vi?vietnameseThailandQuote():{href:quoteHref()};
+  const quoteAction = vi?c.quote:'ขอราคาขนส่ง';
   const quoteOptions = thaiFreightOptions.map(option => ({
     id: option.id, title: option.place, detail: option.detail,
     destination: option.destination, notes: option.detail, action: quoteAction,
   }));
 
   return (
-    <main id="main-content" className="country-editorial gulf-page candidate-freight thai-country-freight" lang="th" data-country-cargo-planning="thailand">
+    <main id="main-content" className="country-editorial gulf-page candidate-freight thai-country-freight" lang={locale} data-country-cargo-planning="thailand">
       <div className="gulf-wrap">
-        <ThaiBreadcrumbs route={thaiRoutes.freight} className="gulf-breadcrumb" />
-        <CountryFreightHero map={<CountryGatewayMap country="thailand" locale="th" destination="ประเทศไทย" />}>
-          <p className="gulf-eyebrow">ประเทศไทย · แหลมฉบัง</p>
-          <h1>{thaiSearchCopy.freight.heading}</h1>
-          <p className="gulf-lede">นำเข้าสินค้าเพื่อเติมสต็อกในกรุงเทพฯ หรือส่งเครื่องจักรไปโรงงานทางภาคตะวันออก เปรียบเทียบการรับที่ท่าเรือแหลมฉบังกับการส่งถึงคลังหรือโรงงานตามที่อยู่จริง</p>
-          <p className="candidate-hero-detail">เลือกขนส่งแบบเต็มตู้ (FCL) หรือไม่เต็มตู้ (LCL) ตามขนาด น้ำหนัก และกำหนดรับสินค้า</p>
+        {breadcrumbs ?? <ThaiBreadcrumbs route={thaiRoutes.freight} className="gulf-breadcrumb" />}
+        <CountryFreightHero map={<CountryGatewayMap country="thailand" locale={locale} destination={vi?c.name:"ประเทศไทย"} />}>
+          <p className="gulf-eyebrow">{vi?c.eyebrow:'ประเทศไทย · แหลมฉบัง'}</p>
+          <h1>{vi?c.title:thaiSearchCopy.freight.heading}</h1>
+          <p className="gulf-lede">{vi?c.intro:'นำเข้าสินค้าเพื่อเติมสต็อกในกรุงเทพฯ หรือส่งเครื่องจักรไปโรงงานทางภาคตะวันออก เปรียบเทียบการรับที่ท่าเรือแหลมฉบังกับการส่งถึงคลังหรือโรงงานตามที่อยู่จริง'}</p>
+          <p className="candidate-hero-detail">{vi?c.summary:'เลือกขนส่งแบบเต็มตู้ (FCL) หรือไม่เต็มตู้ (LCL) ตามขนาด น้ำหนัก และกำหนดรับสินค้า'}</p>
           <div className="gulf-actions">
-            <a className="gulf-cta" href={quoteHref()}>{quoteAction} ↗</a>
-            <a className="gulf-secondary" href="#arrival">ดูทางเลือกการส่งมอบ <ArrowDown size={16} aria-hidden="true" /></a>
+            <a className="gulf-cta" {...actionProps}>{quoteAction} ↗</a>
+            <a className="gulf-secondary" href="#arrival">{vi?c.arrivalLink:'ดูทางเลือกการส่งมอบ'} <ArrowDown size={16} aria-hidden="true" /></a>
           </div>
         </CountryFreightHero>
-        <nav className="gulf-chapters" aria-label="หัวข้อในหน้านี้">
-          {chapters.map(([id, label]) => <a key={id} href={'#' + id}>{label}</a>)}
+        <nav className="gulf-chapters" aria-label={vi?c.chapter:"หัวข้อในหน้านี้"}>
+          {(vi?c.chapters:chapters).map(([id, label]) => <a key={id} href={'#' + id}>{label}</a>)}
         </nav>
-        <ThaiQuoteScenarios />
-        <ThaiFreightRates />
+        <ThaiQuoteScenarios vi={vi} />
+        {vi?<VietnameseFreightRates market={{country:'thailand',name:c.name,port:'Laem Chabang'}}/>:<ThaiFreightRates />}
         <section id="routes" className="gulf-section">
-          <h2>เลือกวิธีขนส่งและจุดส่งมอบก่อนเทียบราคา</h2>
-          <div className="candidate-mode-grid">{modes.map(([title, detail], index) => <article key={title}>
+          <h2>{vi?c.routesHeading:'เลือกวิธีขนส่งและจุดส่งมอบก่อนเทียบราคา'}</h2>
+          <div className="candidate-mode-grid">{(vi?c.modes:modes).map(([title, detail], index) => <article key={title}>
             <span className="candidate-number">0{index + 1}</span><h3>{title}</h3><p>{detail}</p>
           </article>)}</div>
           <div className="candidate-route-note">
             <Ship size={25} aria-hidden="true" /><div>
-              <h3>เรือตรงหรือถ่ายลำ</h3>
-              <p>ตรวจท่าเทียบเรือตามใบจอง และเทียบวันถึงปลายทางกับวันที่คลังหรือโรงงานพร้อมรับสินค้า</p>
-              <p>หากมีลังเครื่องจักร ให้ยืนยันว่ารถลากตู้เข้าโรงงานได้หรือจำเป็นต้องเปลี่ยนรถและนัดรถเครน</p>
+              <h3>{vi?c.sailingHeading:'เรือตรงหรือถ่ายลำ'}</h3>
+              <p>{vi?c.sailing:'ตรวจท่าเทียบเรือตามใบจอง และเทียบวันถึงปลายทางกับวันที่คลังหรือโรงงานพร้อมรับสินค้า'}</p>
+              <p>{vi?c.equipment:'หากมีลังเครื่องจักร ให้ยืนยันว่ารถลากตู้เข้าโรงงานได้หรือจำเป็นต้องเปลี่ยนรถและนัดรถเครน'}</p>
             </div>
           </div>
         </section>
         <section id="import-rules" className="gulf-section candidate-market-guide">
-          <h2>พิธีการนำเข้าและข้อกำหนดของสินค้าในไทย</h2>
-          <div className="candidate-policy-grid">{importChecks.map(({ icon: Icon, badge, title, detail }) => (
-            <article key={badge}><div className="candidate-policy-label"><Icon size={20} aria-hidden="true" /><bdi>{badge}</bdi></div>
-              <h3>{title}</h3><p>{detail}</p>
+          <h2>{vi?c.importHeading:'พิธีการนำเข้าและข้อกำหนดของสินค้าในไทย'}</h2>
+          <div className="candidate-policy-grid">{importChecks.map(({ icon: Icon, badge, title, detail }, i) => (
+            <article key={badge}><div className="candidate-policy-label"><Icon size={20} aria-hidden="true" /><bdi>{vi&&i===2?'TISI':badge}</bdi></div>
+              <h3>{vi?c.imports[i][0]:title}</h3><p>{vi?c.imports[i][1]:detail}</p>
             </article>
           ))}</div>
           <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-            <li><a href="https://www.customs.go.th/th/import-procedures" className="underline underline-offset-4">ขั้นตอนนำเข้า · กรมศุลกากร ↗</a></li>
-            <li><a href="https://www.tisi.go.th/website/standardlist/comp_thai/th" className="underline underline-offset-4">รายการมาตรฐานบังคับ · สมอ. ↗</a></li>
+            <li><a href="https://www.customs.go.th/th/import-procedures" className="underline underline-offset-4">{vi?c.customsSource:'ขั้นตอนนำเข้า · กรมศุลกากร'} ↗</a></li>
+            <li><a href="https://www.tisi.go.th/website/standardlist/comp_thai/th" className="underline underline-offset-4">{vi?c.standardsSource:'รายการมาตรฐานบังคับ · สมอ.'} ↗</a></li>
           </ul>
         </section>
         <section id="preparation" className="gulf-section">
-          <h2>เตรียมเอกสารและข้อมูลสินค้าก่อนส่งออก</h2>
-          <div className="candidate-document-flow" role="group" aria-label="เอกสารที่ใช้ตรวจสอบ">
-            {documents.map(([title, detail], index) => <article key={title}>
+          <h2>{vi?c.preparation:'เตรียมเอกสารและข้อมูลสินค้าก่อนส่งออก'}</h2>
+          <div className="candidate-document-flow" role="group" aria-label={vi?c.docsLabel:"เอกสารที่ใช้ตรวจสอบ"}>
+            {(vi?c.documents:documents).map(([title, detail], index) => <article key={title}>
               <div><FileText size={24} aria-hidden="true" /><span>0{index + 1}</span></div><h3>{title}</h3><p>{detail}</p>
             </article>)}
           </div>
-          <p>สำหรับการประเมินราคา ให้ระบุเมืองรับสินค้าในจีน วันที่สินค้าพร้อม ขนาดและน้ำหนักรวม รวมถึงรหัสไปรษณีย์ปลายทางและข้อจำกัดในการลงสินค้า</p>
+          <p>{vi?c.priceBrief:'สำหรับการประเมินราคา ให้ระบุเมืองรับสินค้าในจีน วันที่สินค้าพร้อม ขนาดและน้ำหนักรวม รวมถึงรหัสไปรษณีย์ปลายทางและข้อจำกัดในการลงสินค้า'}</p>
           <section id="factory-handoff" className="candidate-factory-handoff" aria-labelledby="thai-factory-handoff">
-            <h3 id="thai-factory-handoff">เตรียมเครื่องจักรจากโรงงานจีนก่อนส่งไปแหลมฉบัง</h3>
-            <ol>{factorySteps.map(([title, detail]) => <li key={title}><strong>{title}</strong><p>{detail}</p></li>)}</ol>
-            <a {...thaiInternalLink('/services/sea-freight/')}>ดูบริการจองเรือจากจีน <ArrowRight size={16} aria-hidden="true" /></a>
+            <h3 id="thai-factory-handoff">{vi?c.factoryHeading:'เตรียมเครื่องจักรจากโรงงานจีนก่อนส่งไปแหลมฉบัง'}</h3>
+            <ol>{(vi?c.factorySteps:factorySteps).map(([title, detail]) => <li key={title}><strong>{title}</strong><p>{detail}</p></li>)}</ol>
+            <a {...internalLink('/services/sea-freight/')}>{vi?c.seaLink:'ดูบริการจองเรือจากจีน'} <ArrowRight size={16} aria-hidden="true" /></a>
           </section>
         </section>
         <section id="arrival" className="gulf-section">
-          <h2>รับที่แหลมฉบัง ส่งถึงคลังกรุงเทพฯ หรือส่งถึงโรงงาน</h2>
-          <SeaDeliveryOptions options={quoteOptions} prefix="/th" quoteHref={quoteHref} />
-          <h3 className="mt-10">ตัวอย่างการบรรจุ จัดตู้ และตรวจสินค้าก่อนส่ง</h3>
+          <h2>{vi?c.arrival:'รับที่แหลมฉบัง ส่งถึงคลังกรุงเทพฯ หรือส่งถึงโรงงาน'}</h2>
+          <SeaDeliveryOptions options={vi?c.options.map(option=>({...option,notes:option.detail,action:c.typeQuote})):quoteOptions} prefix={vi?"/vi":"/th"} quoteHref={vi?undefined:quoteHref} />
+          <h3 className="mt-10">{vi?c.photosHeading:'ตัวอย่างการบรรจุ จัดตู้ และตรวจสินค้าก่อนส่ง'}</h3>
           <SeaEvidenceGallery photos={thailandDeliveryCopy.en.photos.map(({ src }, index) => ({
-            src, alt: deliveryPhotos[index][0], caption: deliveryPhotos[index][1],
+            src, alt: (vi?c.photos:deliveryPhotos)[index][0], caption: (vi?c.photos:deliveryPhotos)[index][1],
           }))} />
         </section>
         <section className="gulf-section candidate-market-guide">
           <details className="candidate-scenario-details">
-            <summary>ค่าขนส่งจากแหลมฉบังถึงโรงงานรวมค่ารถเครนหรือไม่?</summary>
-            <p>ให้ระบุในใบเสนอราคาว่าผู้รับหรือผู้ขนส่งเป็นผู้จัดรถเครน และแยกค่ายกลง ค่ารอ และค่าเปลี่ยนรถตามเงื่อนไขของสถานที่จริง</p>
+            <summary>{vi?c.question:'ค่าขนส่งจากแหลมฉบังถึงโรงงานรวมค่ารถเครนหรือไม่?'}</summary>
+            <p>{vi?c.answer:'ให้ระบุในใบเสนอราคาว่าผู้รับหรือผู้ขนส่งเป็นผู้จัดรถเครน และแยกค่ายกลง ค่ารอ และค่าเปลี่ยนรถตามเงื่อนไขของสถานที่จริง'}</p>
           </details>
         </section>
         <section className="gulf-section candidate-final">
-          <h2>ส่งรายละเอียดเพื่อขอราคาตามจุดส่งมอบ</h2>
-          <p data-freight-provider>DDNZ ประสานการรับสินค้าและการส่งออกในจีน ส่วน Heaven Born ตรวจเส้นทาง ขอบเขตบริการ และค่าใช้จ่ายของแต่ละเที่ยว</p>
-          <a className="gulf-cta" href={quoteHref()}>{quoteAction} ↗</a>
+          <h2>{vi?c.finalHeading:'ส่งรายละเอียดเพื่อขอราคาตามจุดส่งมอบ'}</h2>
+          <p data-freight-provider>{vi?c.provider:'DDNZ ประสานการรับสินค้าและการส่งออกในจีน ส่วน Heaven Born ตรวจเส้นทาง ขอบเขตบริการ และค่าใช้จ่ายของแต่ละเที่ยว'}</p>
+          <a className="gulf-cta" {...actionProps}>{quoteAction} ↗</a>
           <div className="candidate-related">
-            <a {...thaiInternalLink('/services/sea-freight/')}>ขนส่งทางเรือแบบเต็มตู้ ↗</a>
-            <a {...thaiInternalLink('/services/lcl-shipping-from-china/')}>ขนส่งแบบไม่เต็มตู้ ↗</a>
-            <a href={thaiServiceRoutes['consolidation-export']}>รวมสินค้าจากหลายผู้ขาย ↗</a>
+            <a {...internalLink('/services/sea-freight/')}>{vi?c.fcl:'ขนส่งทางเรือแบบเต็มตู้'} ↗</a>
+            <a {...internalLink('/services/lcl-shipping-from-china/')}>{vi?c.lcl:'ขนส่งแบบไม่เต็มตู้'} ↗</a>
+            <a href={vi?vietnameseRoutes.consolidation:thaiServiceRoutes['consolidation-export']}>{vi?c.consolidation:'รวมสินค้าจากหลายผู้ขาย'} ↗</a>
           </div>
         </section>
       </div>

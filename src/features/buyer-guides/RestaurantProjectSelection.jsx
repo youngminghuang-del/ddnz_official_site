@@ -1,3 +1,5 @@
+import { vietnameseHomePath } from '../vietnamese-preview/homeLocale';
+import { vietnameseRestaurantProject,vietnameseKitchenModelNames } from './restaurant-project-vi.mjs';
 import { thaiRestaurantProject, thaiKitchenModelNames } from './restaurant-project-th.mjs';
 import React from 'react';
 import { localizedProductPath } from '../../lib/productLocalization.mjs';
@@ -23,7 +25,7 @@ const esChecks = [
 
 export function RestaurantProjectHero({ locale = 'en' }) {
  const es = locale === 'es';
- const hero = locale === 'th' ? thaiRestaurantProject.hero : null;
+ const hero = locale === 'vi' ? vietnameseRestaurantProject.hero : locale === 'th' ? thaiRestaurantProject.hero : null;
  return <figure className="restaurant-hero-board" aria-label={hero ? hero[0] : es ? 'Cuatro modelos de catálogo para comida para llevar' : 'Four catalogue models for a takeaway equipment selection'}>
   <figcaption><span>{hero ? hero[1] : es ? 'COMIDA PARA LLEVAR' : 'THE TAKEAWAY SELECTION'}</span><strong>{hero ? hero[2] : es ? 'Preparación en frío.' : 'Cold preparation.'}<br/>{hero ? hero[3] : es ? 'Dos formas de cocinar.' : 'Two ways to cook.'}</strong></figcaption>
   <div className="restaurant-hero-products">{selections.map(({id, displayImage, product:p}, i) => <a href={'#project-model-'+id} key={id} aria-label={(hero ? hero[4] : es ? 'Ver modelo ' : 'View model ') + p.model}><img src={displayImage} alt={p.model} width="1024" height="1024" loading={i===0?'eager':'lazy'} decoding="async"/><span>{p.model}</span></a>)}</div>
@@ -33,17 +35,17 @@ export function RestaurantProjectHero({ locale = 'en' }) {
 
 export default function RestaurantProjectSelection({ locale = 'en', onAction = (_action) => {} }) {
  const es = locale === 'es';
- const thai = locale === 'th' ? thaiRestaurantProject : null;
- const copy = (english, spanish, index) => thai ? thai.text[index] : es ? spanish : english;
- const catalogue = localizedProductPath('/sourcing/commercial-kitchen-equipment-from-china', locale);
- const modelHref = id => es || thai ? catalogue + '?model=' + encodeURIComponent(id) + '#commercial-kitchen-equipment' : kitchenModelHref(id);
+ const local = locale === 'vi' ? vietnameseRestaurantProject : locale === 'th' ? thaiRestaurantProject : null;
+ const copy = (english, spanish, index) => local ? local.text[index] : es ? spanish : english;
+ const catalogue = locale==='vi'?vietnameseHomePath('/sourcing/commercial-kitchen-equipment-from-china/'):localizedProductPath('/sourcing/commercial-kitchen-equipment-from-china', locale);
+ const modelHref = id => es || local ? catalogue + '?model=' + encodeURIComponent(id) + '#commercial-kitchen-equipment' : kitchenModelHref(id);
 
  return <section className="restaurant-selection" id="project-takeaway" aria-labelledby="project-takeaway-heading">
   <header><p className="buyer-eyebrow">{copy('TAKEAWAY / FRYING & GRIDDLE MENU', 'COMIDA PARA LLEVAR / FRITURA Y PLANCHA', 0)}</p><h2 id="project-takeaway-heading">{copy('Build the equipment selection around the menu.', 'Elija el equipo según su menú.', 1)}</h2>
    <p>{copy('Start with chilled holding, cold preparation and two countertop cooking functions for a takeaway menu. These four catalogue models are a starting selection for a DDNZ equipment quote. Confirm quantities, food batches and peak demand before choosing the final combination.', 'Esta selección reúne conservación y preparación en frío, una freidora y una plancha de sobremesa. Use los cuatro modelos de catálogo como punto de partida para cotizar con DDNZ. Confirme las cantidades, las tandas y la demanda en hora punta.', 2)}</p></header>
   <figure className="restaurant-flow" aria-labelledby="restaurant-flow-caption">
    <p className="restaurant-flow-label">{copy('FOOD WORKFLOW', 'FLUJO DE ALIMENTOS', 3)}</p>
-   <ol>{(thai ? thai.flow : es ? [
+   <ol>{(local ? local.flow : es ? [
     ['Recepción y control', 'Mercancía, temperatura y almacenamiento'],
     ['Conservación en frío', 'GN650TNPro'],
     ['Preparación', 'GNT2MTNPro'],
@@ -60,9 +62,9 @@ export default function RestaurantProjectSelection({ locale = 'en', onAction = (
    <figcaption id="restaurant-flow-caption">{copy('Illustrative workflow, not a measured floor plan or an installation drawing. Washing, ventilation, handwashing and other site provisions must be planned for the premises.', 'Flujo ilustrativo. El equipo del local debe planificar lavado, ventilación, lavamanos y conexiones en el plano de instalación.', 7)}</figcaption>
   </figure>
   <div className="restaurant-model-heading"><p className="buyer-eyebrow">{copy('THE EQUIPMENT / 04 REFERENCES', 'CUATRO MODELOS DE CATÁLOGO', 8)}</p><h2>{copy('Compare the working parts.', 'Compare los equipos por puesto de trabajo.', 9)}</h2><p>{copy('Review the footprint, cooking or storage specification, and the configuration for your site.', 'Revise dimensiones, capacidad y configuración según las condiciones del local.', 10)}</p></div>
-  <div className="restaurant-model-grid">{selections.map(({id, role, check, displayImage, product}, index) => { const p = es ? esProducts.find(item => item.id === id) : thai ? {...product, name:thaiKitchenModelNames[id], detail:thai.details[index]} : product; return <article key={id} id={'project-model-'+id}>
+  <div className="restaurant-model-grid">{selections.map(({id, role, check, displayImage, product}, index) => { const p = es ? esProducts.find(item => item.id === id) : local ? {...product, name:(locale==='vi'?vietnameseKitchenModelNames:thaiKitchenModelNames)[id], detail:local.details[index]} : product; return <article key={id} id={'project-model-'+id}>
    <a className="restaurant-model-image" href={modelHref(id)} onClick={() => onAction('view_range')} aria-label={copy('View configuration for ', 'Ver configuración de ', 11) + p.model}><span className="restaurant-model-index">0{index+1}</span><img src={displayImage} alt={p.model + ' · ' + p.name} width="1024" height="1024" loading="lazy" decoding="async"/><span className="restaurant-image-action" aria-hidden="true">{copy('View configuration ↗', 'Ver configuración ↗', 12)}</span></a>
-   <div className="restaurant-model-copy"><p className="buyer-eyebrow">{thai ? thai.roles[index] : es ? esRoles[index] : role}</p><h3>{p.model}</h3><p>{p.name}</p><dl><div><dt>{copy('Overall dimensions', 'Dimensiones exteriores', 13)}</dt><dd>{p.dimensions}</dd></div><div><dt>{copy('Listed specification', 'Dato de catálogo', 14)}</dt><dd>{p.metric} · {p.detail}</dd></div></dl><p>{thai ? thai.checks[index] : es ? esChecks[index] : check}</p>
+   <div className="restaurant-model-copy"><p className="buyer-eyebrow">{local ? local.roles[index] : es ? esRoles[index] : role}</p><h3>{p.model}</h3><p>{p.name}</p><dl><div><dt>{copy('Overall dimensions', 'Dimensiones exteriores', 13)}</dt><dd>{p.dimensions}</dd></div><div><dt>{copy('Listed specification', 'Dato de catálogo', 14)}</dt><dd>{p.metric} · {p.detail}</dd></div></dl><p>{local ? local.checks[index] : es ? esChecks[index] : check}</p>
    <a className="buyer-secondary" href={modelHref(id)} onClick={() => onAction('view_range')}>{copy('Review configuration for', 'Ver configuración de', 15)} {p.model} ↗</a></div>
   </article>; })}</div>
   <p className="buyer-small">{copy('Retouched catalogue illustrations; confirm appearance and configuration against the approved sample. Listed specifications remain the model references. Confirm the order quantity for each item; this selection does not set a package price, minimum order or guaranteed output.', 'Imágenes de catálogo retocadas. Confirme el aspecto, la configuración, los mínimos por modelo y el rendimiento previsto en la cotización.', 16)}</p>

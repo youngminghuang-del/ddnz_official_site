@@ -1,6 +1,7 @@
 import {useEffect,useRef,type ReactNode} from 'react';
 import copy from './copy.json';
-export const experienceCopy=(locale='en')=>copy[locale==='zh-cn'?'zh':locale]||copy.en;
+import vi from './vi.json';
+export const experienceCopy=(locale='en')=>locale==='vi'?vi:copy[locale==='zh-cn'?'zh':locale]||copy.en;
 /** Content stays in server HTML. Hash links and keyboard navigation reveal its ancestor disclosures. */
 export default function ProgressiveSection({title,children,locale='en',openWhen}:{title?:string;children?:ReactNode;locale?:string;openWhen?:boolean}){
  const ref=useRef<HTMLDetailsElement>(null);

@@ -13,6 +13,7 @@ permissions:
   contents: read
 
 env:
+  VITE_DDNZ_VIETNAMESE_RELEASE: ${{ vars.DDNZ_VIETNAMESE_RELEASE || '1' }}
   VITE_DDNZ_THAI_RELEASE: ${{ vars.DDNZ_THAI_RELEASE || '1' }}
 
 jobs:

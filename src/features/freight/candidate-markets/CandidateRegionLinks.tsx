@@ -1,17 +1,19 @@
+import { vietnameseHomeLink } from '../../vietnamese-preview/homeLocale';
 import { thaiInternalLink } from '../../thai-preview/routes.mjs';
 import southAfricaCopy from './southAfricaCopy.json';
 import {europeCandidateSlugs,pacificCountrySlugs,eastAsiaCountrySlugs,southeastAsiaCountrySlugs,candidatePath,candidateInfo,candidateLocalesFor,eastAfricaSlugs,sharedCopy,type CandidateLocale} from './model';
 const northernPortMarkets = ['belgium', 'poland', 'sweden'] as const;
 
 const europeanCandidates = [...europeCandidateSlugs, 'italy', 'portugal', ...northernPortMarkets, 'greece'] as const;
-export function CandidateRegionLinks({locale}:{locale:CandidateLocale | 'th'}) {
- if(locale==='th'){
-  const names = new Intl.DisplayNames(['th'], {type:'region'});
+export function CandidateRegionLinks({locale}:{locale:CandidateLocale | 'th' | 'vi'}) {
+ if(locale==='th'||locale==='vi'){
+  const vi=locale==='vi';
+  const names = new Intl.DisplayNames([locale], {type:'region'});
   const codes = ['NL','GB','FR','IT','PT','BE','PL','SE','GR'];
-  return <div className="mt-8 border-t border-[#dedde1] py-6"><p>ดูเส้นทางขนส่งไปประเทศอื่นในยุโรป</p>
+  return <div className="mt-8 border-t border-[#dedde1] py-6"><p>{vi?'Xem tuyến vận chuyển đến các nước châu Âu khác':'ดูเส้นทางขนส่งไปประเทศอื่นในยุโรป'}</p>
    <div className="flex flex-wrap gap-6 mt-4">{europeanCandidates.map((slug,i)=>{
-    const link=thaiInternalLink(candidatePath(slug,'en'));
-    return <a className="underline underline-offset-4" key={slug} {...link}>{names.of(codes[i])}{link.hrefLang==='en'?' (ภาษาอังกฤษ)':''} ↗</a>;
+    const link=(vi?vietnameseHomeLink:thaiInternalLink)(candidatePath(slug,'en'));
+    return <a className="underline underline-offset-4" key={slug} {...link}>{names.of(codes[i])}{link.hrefLang==='en'?(vi?' (tiếng Anh)':' (ภาษาอังกฤษ)'):''} ↗</a>;
    })}</div></div>;
  }
  return <div className="mt-8 border-t border-[#dedde1] py-6"><p>{sharedCopy[locale].moreDestinations}</p><div className="flex flex-wrap gap-6 mt-4">{europeanCandidates.filter(slug => candidateLocalesFor(slug).includes(locale)).map(slug=><a className="underline underline-offset-4" key={slug} href={candidatePath(slug,locale)}>{candidateInfo(slug,locale).name} ↗</a>)}</div></div>;

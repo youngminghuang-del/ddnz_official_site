@@ -1,8 +1,9 @@
 import {inductionModels,multiZoneModels,steamModels,noodleModels,roundCookerModels,largeWokModels} from './inductionModels.mjs';
+import {vietnameseInductionCatalogue} from '../locales/planning/induction-vi.mjs';
 import copies from '../locales/planning/induction-catalogue.json' with {type:'json'};
 const groups={single:inductionModels,multi:multiZoneModels,steam:steamModels,noodle:noodleModels,round:roundCookerModels,large:largeWokModels};
 export function handbookCopy(product,locale='en') {
- const base=copies[locale==='zh-cn'?'zh':locale],group=product.handbookGroup;
+ const base=locale==='vi'?vietnameseInductionCatalogue:copies[locale==='zh-cn'?'zh':locale],group=product.handbookGroup;
  if(!base||!group)return null;
  const prefix=group==='single'?'':group;
  const names=prefix?base[prefix+'Names']:base.names;

@@ -27,6 +27,9 @@ import { buildAttributedWhatsAppUrl, readAttribution } from '../lib/attribution'
 import { canonicalSitePath } from '../lib/notionArticleRouting';
 import { buildQuoteHref } from '../lib/quoteLinks';
 import { trackEvent } from '../lib/utils';
+import { vietnameseBelowFold, vietnameseFactory } from '../features/vietnamese-preview/homeCopy';
+import { useVietnameseHomepage, vietnameseHomePath } from '../features/vietnamese-preview/homeLocale';
+import { vietnameseRoutes } from '../features/vietnamese-preview/routes.mjs';
 import { thaiBelowFold } from '../features/thai-preview/homeCopy';
 import { thaiFactoryCopy } from '../features/thai-preview/copy';
 import { thaiHomePath, useThaiHomepage } from '../features/thai-preview/homeLocale';
@@ -183,19 +186,23 @@ type HomeV2PreviewProps = {
 export default function HomeV2Preview({ embedded = false, beforeFinal }: HomeV2PreviewProps) {
   const { language } = useLanguage();
   const thai = useThaiHomepage();
-  const copy = thai ? { ...HOME_V2_COPY.en, ...thaiBelowFold, evidence: { ...HOME_V2_COPY.en.evidence, ...thaiBelowFold.evidence } } : HOME_V2_COPY[language];
+  const vietnamese = useVietnameseHomepage();
+  const homeLocale = vietnamese ? 'vi' : thai ? 'th' : language;
+  const previewHome = vietnamese || thai;
+  const belowFold = vietnamese ? vietnameseBelowFold : thai ? thaiBelowFold : null;
+  const copy = belowFold ? { ...HOME_V2_COPY.en, ...belowFold, evidence: { ...HOME_V2_COPY.en.evidence, ...belowFold.evidence } } : HOME_V2_COPY[language];
   const localizedScorecard = scorecardAsset[language];
   const [scorecardOpen, setScorecardOpen] = useState(false);
   const attribution = readAttribution();
   const sourcingHref = buildQuoteHref({
     intent: 'Product Sourcing',
-    language: thai ? 'th' : language,
+    language: homeLocale,
     source: embedded ? 'homepage_v2' : 'home_v2_preview',
     attribution,
   });
   const freightHref = buildQuoteHref({
     intent: 'Freight Export',
-    language: thai ? 'th' : language,
+    language: homeLocale,
     source: embedded ? 'homepage_v2_freight' : 'home_v2_preview_freight',
     attribution,
   });
@@ -288,7 +295,7 @@ export default function HomeV2Preview({ embedded = false, beforeFinal }: HomeV2P
           </div>
         </section> : null}
 
-        {embedded ? (thai ? <HomeFactoryGallery language="th" localizedCopy={thaiFactoryCopy} /> : <HomeFactoryGallery language={language} />) : <section id="preview-accountability" className="border-b border-slate-200 bg-[#f8f9fa] py-16 sm:py-20 lg:py-24">
+        {embedded ? (vietnamese ? <HomeFactoryGallery language="vi" localizedCopy={vietnameseFactory} /> : thai ? <HomeFactoryGallery language="th" localizedCopy={thaiFactoryCopy} /> : <HomeFactoryGallery language={language} />) : <section id="preview-accountability" className="border-b border-slate-200 bg-[#f8f9fa] py-16 sm:py-20 lg:py-24">
           <div className="mx-auto grid max-w-7xl gap-9 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-14 lg:px-8">
             <div>
               <p className="text-xs font-black uppercase tracking-[0.18em] text-[var(--ddnz-coral-strong)]">{copy.accountability.eyebrow}</p>
@@ -321,12 +328,12 @@ export default function HomeV2Preview({ embedded = false, beforeFinal }: HomeV2P
             <ol className="mt-9 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
               {copy.process.steps.map((step, index) => {
                 const meta = processStepMeta[index];
-                const processHref = thai ? (index === 0 ? thaiHomePath('/#sourcing-brief') : thaiHomePath(meta.path))
+                const processHref = vietnamese ? vietnameseHomePath(index === 0 ? '/#sourcing-brief' : meta.path) : thai ? (index === 0 ? thaiHomePath('/#sourcing-brief') : thaiHomePath(meta.path))
                   : localizePath(index===0&&['en','zh'].includes(language)?'/#sourcing-brief':meta.path, language);
                 const Icon = meta.icon;
                 return (
                   <li key={meta.number}>
-                    <Link to={processHref} reloadDocument={thai} hrefLang={thai && !processHref.startsWith('/th/') ? 'en' : undefined} className="group block h-full rounded-2xl border border-slate-200 bg-white p-5 transition-[border-color,box-shadow] hover:border-[var(--ddnz-purple)]/40 hover:shadow-[0_12px_35px_rgba(16,36,63,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)] sm:p-6">
+                    <Link to={processHref} reloadDocument={previewHome} hrefLang={previewHome && !processHref.startsWith('/' + homeLocale + '/') ? 'en' : undefined} className="group block h-full rounded-2xl border border-slate-200 bg-white p-5 transition-[border-color,box-shadow] hover:border-[var(--ddnz-purple)]/40 hover:shadow-[0_12px_35px_rgba(16,36,63,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)] sm:p-6">
                       <div className="flex items-center justify-between gap-4">
                         <span className="grid h-11 w-11 place-items-center rounded-xl bg-[var(--ddnz-purple-soft)] text-[var(--ddnz-purple-strong)]"><Icon className="h-6 w-6" aria-hidden="true" /></span>
                         <span className="font-mono text-xs font-black tracking-[0.16em] text-[var(--ddnz-coral-strong)]">{meta.number}</span>
@@ -348,7 +355,7 @@ export default function HomeV2Preview({ embedded = false, beforeFinal }: HomeV2P
 
         <section id="preview-evidence" className="border-b border-slate-200 bg-[#f4f6f8] py-14 sm:py-16 lg:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            {!thai && !['en','zh'].includes(language) && (            <article className="grid overflow-hidden rounded-2xl border border-slate-200 bg-white lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+            {!previewHome && !['en','zh'].includes(language) && (            <article className="grid overflow-hidden rounded-2xl border border-slate-200 bg-white lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
               <div className="p-6 sm:p-8 lg:p-9">
                 <p className="text-xs font-black uppercase tracking-[0.18em] text-[var(--ddnz-coral-strong)]">{copy.evidence.scoreEyebrow}</p>
                 <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.04em] text-[var(--ddnz-ink)]">{copy.evidence.scoreTitle}</h2>
@@ -415,7 +422,7 @@ export default function HomeV2Preview({ embedded = false, beforeFinal }: HomeV2P
               <p className="text-lg font-extrabold">{copy.freight.title}</p>
               <p className="mt-1 text-sm font-bold text-[#f7a581]">{copy.freight.body}</p>
             </div>
-            <Link to={thai ? thaiRoutes.freight : freightHref} reloadDocument={thai} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/45 px-5 text-sm font-black hover:bg-white hover:text-[#07182e]">
+            <Link to={vietnamese ? vietnameseRoutes.country : thai ? thaiRoutes.freight : freightHref} reloadDocument={previewHome} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/45 px-5 text-sm font-black hover:bg-white hover:text-[#07182e]">
               {copy.freight.cta} <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
             </Link>
           </div>
@@ -434,7 +441,7 @@ export default function HomeV2Preview({ embedded = false, beforeFinal }: HomeV2P
             <div className="flex min-w-0 flex-col gap-3 sm:min-w-[22rem]">
               <Link
                 to={sourcingHref}
-                reloadDocument={thai}
+                reloadDocument={previewHome}
                 data-analytics-tracked="true"
                 onClick={() => trackEvent('quote_click', { cta_location: embedded ? 'homepage_v2_final' : 'home_v2_preview_final', lead_goal: 'Product Sourcing' })}
                 className="inline-flex min-h-13 items-center justify-center gap-2 rounded-xl bg-[var(--ddnz-action)] px-6 py-3.5 text-sm font-black text-white shadow-[0_10px_28px_rgba(201,79,47,0.18)] hover:bg-[var(--ddnz-coral-strong)]"
@@ -444,7 +451,7 @@ export default function HomeV2Preview({ embedded = false, beforeFinal }: HomeV2P
               <a href={whatsappHref} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[#20a95a]/35 bg-white px-5 text-sm font-black text-[#167a43] hover:border-[#20a95a]">
                 <MessageCircle className="h-5 w-5" aria-hidden="true" /> {copy.final.whatsappCta}
               </a>
-              <Link to={freightHref} reloadDocument={thai} className="inline-flex min-h-11 items-center justify-center gap-2 text-sm font-bold text-slate-600 hover:text-[var(--ddnz-purple-strong)]">{copy.final.freightCta} <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" /></Link>
+              <Link to={freightHref} reloadDocument={previewHome} className="inline-flex min-h-11 items-center justify-center gap-2 text-sm font-bold text-slate-600 hover:text-[var(--ddnz-purple-strong)]">{copy.final.freightCta} <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" /></Link>
               <p className="flex items-center justify-center gap-2 text-center text-xs font-semibold text-slate-500"><FileCheck2 className="h-4 w-4" aria-hidden="true" /> {copy.final.privacy}</p>
             </div>
           </div>

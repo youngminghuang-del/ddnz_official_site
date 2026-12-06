@@ -1,0 +1,22 @@
+{
+  "entry":"Danh sách kiểm tra khi mua cho Saudi Arabia và vùng Vịnh",
+  "eyebrow":"Mua thiết bị từ Trung Quốc cho vùng Vịnh",
+  "title":"Chọn máy theo thực đơn và điều kiện tại điểm lắp",
+  "intro":"Lập yêu cầu cho nhà hàng, quán cà phê và đại lý ở Saudi Arabia hoặc vùng Vịnh, gồm mẫu, giá theo cấu hình và phương án vận chuyển.",
+  "originTitle":"So xưởng ở Phật Sơn và những nơi khác tại Trung Quốc",
+  "origin":"So cùng dung tích, linh kiện, bề mặt và bao bì. Ghi số lượng, phụ tùng và phạm vi dịch vụ trên mỗi báo giá.",
+  "imageAlt":"Tủ mát đứng GN650TNPro trong danh mục",
+  "caption":"GN650TNPro dùng làm mẫu tham khảo. Đối chiếu điều kiện tại điểm lắp.",
+  "equipment":"So thiết bị",
+  "points":[
+    {"title":"Chốt thực đơn và diện tích","text":"Nêu món, lượng giờ cao điểm, thiết bị đang có và diện tích. So sản lượng đá, dung tích lạnh và công suất nấu."},
+    {"title":"Yêu cầu thử theo điều kiện thật","text":"Ghi nhiệt độ phòng và nước cấp, điện áp, tần số, số pha, đầu nối và khoảng thông gió của từng mẫu."},
+    {"title":"Ghép đơn hàng với phương án vận chuyển","text":"Gửi số lượng, kích thước kiện, lối dỡ hàng và cảng hoặc thành phố nhận. Chốt phụ tùng, bao bì và chứng từ trước khi đặt chỗ."}
+  ],
+  "briefTitle":"Đã có mẫu dự kiến hoặc bản vẽ mặt bằng?",
+  "brief":"Thêm mẫu rồi ghi nơi nhận, thực đơn, điều kiện lắp và ngày cần hàng.",
+  "request":"Lập danh sách thiết bị",
+  "package":"Xem bộ thiết bị bếp nhà hàng",
+  "freight":"Lập phương án vận chuyển đến Saudi Arabia",
+  "ice":"So máy làm đá thương mại"
+}

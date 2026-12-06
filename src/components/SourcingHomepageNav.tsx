@@ -33,6 +33,7 @@ import { outdoorNavigationCurrent } from '../features/outdoor-sourcing/navigatio
 import { siteNavigation } from '../config/siteNavigation';
 import { isThaiPreviewEnabled } from '../features/thai-preview/availability';
 import { thaiPreviewDestination } from '../features/thai-preview/routes.mjs';
+import { isVietnameseAvailable, vietnameseRouteFor } from '../features/vietnamese-preview/routes.mjs';
 
 const languageLabels: Record<Language, string> = {
   en: 'EN',
@@ -283,6 +284,8 @@ export default function SourcingHomepageNav({
   const thaiHref = isThaiPreviewEnabled()
     ? articleTranslation('th') ?? thaiPreviewDestination(splitNavigationPath(location.pathname).pathname)
     : undefined;
+
+  const vietnameseHref = !articleAlternates && isVietnameseAvailable() ? vietnameseRouteFor(location.pathname) : undefined;
 
   const closeDesktopDropdown = () => setOpenDropdown(null);
   const recordServiceOverviewClick = (menu: 'desktop' | 'mobile') => {
@@ -538,6 +541,7 @@ export default function SourcingHomepageNav({
               </a>
             ))}
             {thaiHref && <a href={thaiHref} lang="th" hrefLang="th" data-native-navigation className="block w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-[var(--ddnz-purple-soft)]">ไทย</a>}
+            {vietnameseHref && <a href={vietnameseHref} lang="vi" hrefLang="vi" data-native-navigation className="block w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-[var(--ddnz-purple-soft)]">Tiếng Việt</a>}
           </Dropdown>
           <Link
             to={quoteHref}
@@ -570,6 +574,7 @@ export default function SourcingHomepageNav({
                 onClick={event => { if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) { event.preventDefault(); void switchLanguage(item); } }}
                 className="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)] aria-[current=page]:bg-[var(--ddnz-purple-soft)] aria-[current=page]:text-[var(--ddnz-purple-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)]">{siteLanguageNames[item]}</a>)}
               {thaiHref && <a href={thaiHref} lang="th" hrefLang="th" data-native-navigation className="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)]">ไทย</a>}
+              {vietnameseHref && <a href={vietnameseHref} lang="vi" hrefLang="vi" data-native-navigation className="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)]">Tiếng Việt</a>}
             </div>}
           </div>
         <button ref={mobileTriggerRef} type="button" className={`grid h-11 w-11 place-items-center rounded-lg text-[var(--ddnz-ink)] hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)] ${mobileVisibility}`} aria-label={mobileOpen ? labels.closeMenu : labels.openMenu} aria-controls="mobile-navigation" aria-expanded={mobileOpen} onClick={() => { setMobileLanguageOpen(false); closeDesktopDropdown(); setMobileOpen((value) => !value); }}>

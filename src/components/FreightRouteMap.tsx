@@ -295,7 +295,7 @@ const regionalProjections: Record<OceanRegion, GeoProjection> = {
 };
 
 /** Regional network view: exact port nodes, illustrative corridors, never a sailing schedule. */
-export function RegionalFreightMap({ region, locale = 'en', title, description, europeGateway, keyboardScroll = false }: { region: OceanRegion; locale?: Language | 'th'; title?: string; description?: string; europeGateway?: 'valencia' | 'hamburg'; keyboardScroll?: boolean }) {
+export function RegionalFreightMap({ region, locale = 'en', title, description, europeGateway, keyboardScroll = false }: { region: OceanRegion; locale?: Language | 'th' | 'vi'; title?: string; description?: string; europeGateway?: 'valencia' | 'hamburg'; keyboardScroll?: boolean }) {
   const network = regionalNetwork[region];
   const gateway = region === 'europe' ? europeGateway : undefined;
   const nodeIds = gateway ? ['south-china', gateway] : network.nodes;
@@ -303,11 +303,15 @@ export function RegionalFreightMap({ region, locale = 'en', title, description, 
   const nodes = [...worldNodes, ...additionalRegionNodes].filter(node => nodeIds.includes(node.id)).map(node => node.id === 'south-china'
     ? { ...node, label: 'Shenzhen', code: 'SOUTH CHINA', labelDx: 20, labelDy: 34 }
     : {...node});
-  const originCodes: Record<Language|'th',string[]> = {th:['จีนตอนใต้','จีนตะวันออก','จีนตอนเหนือ'],en:['SOUTH CHINA','EAST CHINA','NORTH CHINA'],zh:['华南','华东','华北'],es:['SUR DE CHINA','ESTE DE CHINA','NORTE DE CHINA'],pt:['SUL DA CHINA','LESTE DA CHINA','NORTE DA CHINA'],fr:['SUD DE LA CHINE','EST DE LA CHINE','NORD DE LA CHINE'],ru:['ЮГ КИТАЯ','ВОСТОК КИТАЯ','СЕВЕР КИТАЯ'],ar:['جنوب الصين','شرق الصين','شمال الصين'],tr:['GÜNEY ÇİN','DOĞU ÇİN','KUZEY ÇİN']};
+  const originCodes: Record<Language|'th'|'vi',string[]> = {vi:['MIỀN NAM TRUNG QUỐC','MIỀN ĐÔNG TRUNG QUỐC','MIỀN BẮC TRUNG QUỐC'],th:['จีนตอนใต้','จีนตะวันออก','จีนตอนเหนือ'],en:['SOUTH CHINA','EAST CHINA','NORTH CHINA'],zh:['华南','华东','华北'],es:['SUR DE CHINA','ESTE DE CHINA','NORTE DE CHINA'],pt:['SUL DA CHINA','LESTE DA CHINA','NORTE DA CHINA'],fr:['SUD DE LA CHINE','EST DE LA CHINE','NORD DE LA CHINE'],ru:['ЮГ КИТАЯ','ВОСТОК КИТАЯ','СЕВЕР КИТАЯ'],ar:['جنوب الصين','شرق الصين','شمال الصين'],tr:['GÜNEY ÇİN','DOĞU ÇİN','KUZEY ÇİN']};
   for (const node of nodes) { const index=['south-china','ningbo','qingdao'].indexOf(node.id); if(index>=0)node.code=originCodes[locale][index]; }
   if (locale === 'th') {
     const names: Record<string, string> = { 'south-china': 'เซินเจิ้น', ningbo: 'หนิงโป', qingdao: 'ชิงเต่า', lagos: 'ลากอส', tema: 'เตมา', abidjan: 'อาบีจาน', valencia: 'บาเลนเซีย', hamburg: 'ฮัมบูร์ก' };
     for (const node of nodes) node.label = names[node.id] ?? node.label;
+  }
+  if(locale==='vi') {
+    const names:Record<string,string> = {'south-china':'Thâm Quyến',ningbo:'Ninh Ba',qingdao:'Thanh Đảo'};
+    for(const node of nodes) node.label=names[node.id]??node.label;
   }
   const clipId = `regional-${region}-clip`;
   const projection = regionalProjections[region];
@@ -353,8 +357,8 @@ function portLabels(points: Coordinate[]): Coordinate[] {
   return labels;
 }
 
-export function CountryGatewayMap({ country, locale, destination, showDestinationHeading = true }: {
-  country: string; locale: Language | 'th'; destination: string; showDestinationHeading?: boolean;
+export function CountryGatewayMap({ country, locale, destination, showDestinationHeading = true, focusBounds }: {
+  country: string; locale: Language | 'th' | 'vi'; destination: string; showDestinationHeading?: boolean; focusBounds?: [number,number,number,number];
 }) {
   const data = countryGateways[country];
   if (!data) return null;
@@ -362,8 +366,9 @@ export function CountryGatewayMap({ country, locale, destination, showDestinatio
   if (!target) return null;
 
   const { title, note, ports } = countryGatewayLabels(country, locale);
+  const bounds = focusBounds ?? data.bounds;
   const projection = geoMercator().fitExtent([[44,38],[gatewayWidth-44,gatewayHeight-38]],
-    data.bounds ? extentFeature(...data.bounds) : target).clipExtent(gatewayViewport);
+    bounds ? extentFeature(...bounds) : target).clipExtent(gatewayViewport);
   const path = geoPath(projection);
   const points = ports.map(port => projection(port.coordinates)!);
   const labels = portLabels(points);
@@ -468,12 +473,12 @@ const regionLabels: Array<{ label: string; coordinates: Coordinate }> = [
   { label: 'UZBEKISTAN', coordinates: [61.5, 38.5] }, { label: 'RUSSIA', coordinates: [53, 57] },
 ];
 
-export function CentralAsiaMap({ language, showRailOrigins = false, northRail = false }: { language: Language | 'th'; showRailOrigins?: boolean; northRail?: boolean }) {
+export function CentralAsiaMap({ language, showRailOrigins = false, northRail = false }: { language: Language | 'th' | 'vi'; showRailOrigins?: boolean; northRail?: boolean }) {
   const localized = language === 'zh';
-  const ui = language === 'th' ? {centralTitle:'เส้นทางขนส่งทางรถบรรทุกและรถไฟจากจีนไปเอเชียกลาง',centralDesc:'ตำแหน่งด่านและเมืองอ้างอิง โปรดยืนยันเส้นทางและสถานีลงสินค้าก่อนจอง',centralCartouche:'จีน → เอเชียกลาง'} : mapSvgUi[language];
-  const nodeUi = language === 'th' ? {origin:'รวมสินค้าต้นทาง',roadRail:'ด่านถนนและราง',rail:'ด่านรถไฟ'} : mapNodeUi[language];
+  const ui = language === 'vi' ? {centralTitle:'Tuyến xe tải và tàu hỏa từ Trung Quốc đến Trung Á',centralDesc:'Vị trí các cửa khẩu và thành phố để tham khảo. Xác nhận tuyến và ga dỡ theo chuyến.',centralCartouche:'Trung Quốc → Trung Á'} : language === 'th' ? {centralTitle:'เส้นทางขนส่งทางรถบรรทุกและรถไฟจากจีนไปเอเชียกลาง',centralDesc:'ตำแหน่งด่านและเมืองอ้างอิง โปรดยืนยันเส้นทางและสถานีลงสินค้าก่อนจอง',centralCartouche:'จีน → เอเชียกลาง'} : mapSvgUi[language];
+  const nodeUi = language === 'vi' ? {origin:'Gom hàng đầu Trung Quốc',roadRail:'Cửa khẩu đường bộ và đường sắt',rail:'Cửa khẩu đường sắt'} : language === 'th' ? {origin:'รวมสินค้าต้นทาง',roadRail:'ด่านถนนและราง',rail:'ด่านรถไฟ'} : mapNodeUi[language];
   const names: Record<string,string> = {jiaozhou:'เจียวโจว',khorgos:'ฮอร์กอส',alashankou:'อาลาซานโข่ว',almaty:'อัลมาตี',tashkent:'ทาชเคนต์',bishkek:'บิชเคก',dushanbe:'ดูชานเบ',moscow:'มอสโก'};
-  const localNodes = localized ? centralNodes : language === 'th' ? centralNodesEn.map(node=>({...node,label:names[node.id]})) : centralNodesEn;
+  const localNodes = localized ? centralNodes : language === 'vi' ? centralNodesEn.map(node=>node.id==='jiaozhou'?{...node,label:'Giao Châu'}:node) : language === 'th' ? centralNodesEn.map(node=>({...node,label:names[node.id]})) : centralNodesEn;
   const nodes = localNodes.map(node => node.id === 'jiaozhou' ? { ...node, code: nodeUi.origin } : node.id === 'khorgos' ? { ...node, code: nodeUi.roadRail } : node.id === 'alashankou' ? { ...node, code: nodeUi.rail } : node);
   const overviewNodes = showRailOrigins
     ? [...nodes.map(node => ({
@@ -483,7 +488,7 @@ export function CentralAsiaMap({ language, showRailOrigins = false, northRail = 
         ...(node.id === 'jiaozhou' ? { labelDx: 20, labelDy: 18 } : {}),
       })), ...railOrigins]
     : nodes;
-  const labels = language === 'th' ? ['จีน','คาซัคสถาน','อุซเบกิสถาน','รัสเซีย'] : mapRegionLabels[language];
+  const labels = language === 'vi' ? ['Trung Quốc','Kazakhstan','Uzbekistan','Nga'] : language === 'th' ? ['จีน','คาซัคสถาน','อุซเบกิสถาน','รัสเซีย'] : mapRegionLabels[language];
   const localizedRegionLabels = regionLabels.map((item, index) => ({ ...item, label: labels[index] }));
   return (
     <svg className="freight-map-svg" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-labelledby="freight-central-title freight-central-desc">

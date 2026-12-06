@@ -1,3 +1,4 @@
+import {isVietnameseReleaseEnabled,vietnameseImplementedRoutes} from '../src/features/vietnamese-preview/routes.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -13,6 +14,9 @@ const routes=[...fs.readFileSync(path.join(dist,'sitemap.xml'),'utf8').matchAll(
  .filter(p=>serviceDetailRoute.test(p)||/\/sourcing\/electric-scooter-spare-parts-from-china\/$/.test(p)||/^\/(?:(?:zh-cn|ru|fr|es|ar|pt|tr)\/)?sourcing\/(?:electric-utility-vehicles|electric-tricycles|electric-scooters|electric-bicycles|home-energy-storage|portable-power-stations)-from-china\/$/.test(p)||/^\/(?:(?:zh-cn|ru|fr|es|ar|pt|tr)\/)?(?:(?:about|insights|how-we-work|products|sourcing-services|get-a-quote)\/)?$/.test(p)||['/sourcing/electric-scooter-spare-parts-from-china/','/zh-cn/sourcing/electric-scooter-spare-parts-from-china/','/screen-protectors/compare/','/products/','/sourcing-services/','/sourcing/mobile-accessories-from-china/','/fr/sourcing/mobile-accessories-from-china/'].includes(p));
 const thaiRelease = process.env.VITE_DDNZ_THAI_RELEASE === '1';
 const thaiPaths = new Set(thaiRelease ? Object.values(thaiRoutes) : []);
+const vietnameseRelease = isVietnameseReleaseEnabled();
+const vietnamesePaths = vietnameseRelease ? vietnameseImplementedRoutes : new Set();
+const vietnameseEntry = 'src/features/vietnamese-preview/VietnameseFreightPreview.tsx';
 const thaiEntry = 'src/features/thai-preview/ThaiPreview.tsx';
 function entryStyles(entries) {
  const styles = new Set();
@@ -34,27 +38,37 @@ if (![...serviceDetailStyles].some(file => file.includes('SourcingServicePage-')
  throw new Error('Service detail styles are missing');
 }
 const thaiStyles = thaiRelease ? entryStyles([thaiEntry]) : new Set();
-for (const route of thaiPaths) routes.push(route);
+const vietnameseStyles = vietnameseRelease ? entryStyles([vietnameseEntry, 'src/pages/Home.tsx', 'src/pages/HomepageSections.tsx']) : new Set();
+for (const route of new Set([...thaiPaths,...vietnamesePaths])) if (!routes.includes(route)) routes.push(route);
 const temporary=fs.mkdtempSync(path.join(os.tmpdir(),'ddnz-core-ssr-'));
 try {
  const bundle=path.join(temporary,'renderer.cjs');
- await build({entryPoints:[path.join(root,'scripts/render-country-pages.tsx')],outfile:bundle,bundle:true,platform:'node',format:'cjs',jsx:'automatic',loader:{'.css':'empty'},define:{'import.meta.env':JSON.stringify({DEV:false,PROD:true,MODE:'production',BASE_URL:'/',VITE_DDNZ_THAI_RELEASE:process.env.VITE_DDNZ_THAI_RELEASE})},logLevel:'warning'});
- const {renderCorePage,renderThaiPage}=createRequire(import.meta.url)(bundle);
+ await build({entryPoints:[path.join(root,'scripts/render-country-pages.tsx')],outfile:bundle,bundle:true,platform:'node',format:'cjs',jsx:'automatic',loader:{'.css':'empty'},define:{'import.meta.env':JSON.stringify({DEV:false,PROD:true,MODE:'production',BASE_URL:'/',VITE_DDNZ_THAI_RELEASE:process.env.VITE_DDNZ_THAI_RELEASE,VITE_DDNZ_VIETNAMESE_RELEASE:process.env.VITE_DDNZ_VIETNAMESE_RELEASE})},logLevel:'warning'});
+ const {renderCorePage,renderThaiPage,renderVietnamesePage}=createRequire(import.meta.url)(bundle);
  const outputs=[];
  for(const route of routes){
   const file=path.join(dist,route,'index.html'), html=fs.readFileSync(file,'utf8');
   const thai = thaiPaths.has(route);
-  const body=(thai ? renderThaiPage(route) : renderCorePage(route)).replace(/opacity:0(?=[;" ])/g,'opacity:1');
+  const vietnamese = vietnamesePaths.has(route) ? renderVietnamesePage(route) : null;
+  const body=(vietnamese ? vietnamese.body : thai ? renderThaiPage(route) : renderCorePage(route)).replace(/opacity:0(?=[;" ])/g,'opacity:1');
   if((body.match(/<h1\b/g)||[]).length!==1)throw new Error(`Core H1 count: ${route}`);
   const rootPattern=/<div id="root"(?: data-core-prerender="true")?>[\s\S]*<\/div>(?=\s*<\/body>)/;
   if(!rootPattern.test(html))throw new Error(`Core root not found: ${route}`);
-  let output=html.replace(rootPattern,`<div id="root" data-core-prerender="true">${body}</div>`);
+  let output=html.replace(rootPattern,()=>`<div id="root" data-core-prerender="true">${body}</div>`);
   const homepage = /^\/(?:(?:zh-cn|ru|fr|es|ar|pt|tr)\/)?$/.test(route);
-  if (thai || homepage) {
-   const resources = [...(thai ? thaiStyles : homeStyles)]
+  if (vietnamese) {
+   const escape = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+   const title = escape(vietnamese.title);
+   const description = escape(vietnamese.description);
+   output=output.replace(/<title>[^<]*<\/title>/i, () => `<title>${title}</title>`);
+   output=output.replace(/(<meta (?:name|property)="(?:description|(?:og|twitter):(?:title|description))" content=")[^"]*(")/g,
+     (all,begin,end)=>begin+(begin.includes(':title')?title:description)+end);
+  }
+  if (thai || vietnamese || homepage) {
+   const resources = [...(vietnamese ? vietnameseStyles : thai ? thaiStyles : homeStyles)]
     .filter(file => !output.includes(`href="/${file}"`))
     .map(file => `<link rel="stylesheet" href="/${file}">`);
-   if (thai) resources.push(`<link rel="modulepreload" crossorigin href="/${manifest[thaiEntry].file}">`);
+   if (thai || vietnamese) resources.push(`<link rel="modulepreload" crossorigin href="/${manifest[vietnamese ? vietnameseEntry : thaiEntry].file}">`);
    output=output.replace('</head>', () => resources.join('\n') + '</head>');
   }
   if (route === '/products/') {

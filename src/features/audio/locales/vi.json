@@ -1,0 +1,19 @@
+{
+  "title": "Mua sỉ loa và thiết bị âm thanh từ Trung Quốc",
+  "intro": "Đặt loa cho cửa hàng, đại lý và nhãn riêng. Thống nhất cách dùng, công suất, nguồn, pin, phụ kiện trong hộp và bao bì từ lúc hỏi giá đến khi kiểm hàng trước xuất.",
+  "families": [
+    ["Loa di động và loa tiệc","Dành cho cửa hàng âm thanh, đơn vị tổ chức sự kiện và đại lý. Kiểm công suất liên tục, công suất đỉnh, nguồn, cách sạc, pin, kết nối, micro, điều khiển và dây."],
+    ["Loa retro và loa trang trí","Dành cho cửa hàng nội thất và quà tặng. Kiểm vật liệu vỏ, hoàn thiện, độ chắc của núm, vị trí cổng, củ loa, màu và hộp bán lẻ."],
+    ["Loa mini và bộ quà tặng","Dành cho cửa hàng phụ kiện và đơn thử. Ghi pin, cổng sạc, chế độ đèn, dây đeo, cáp, hộp lẻ và số lượng tối thiểu theo màu."]
+  ],
+  "checks": [
+    "Tách công suất liên tục và công suất đỉnh. Hỏi xưởng về điều kiện đo.",
+    "Xin thông số đầu vào, bộ nguồn, cổng sạc, loại và dung lượng pin cùng cách thử thời lượng.",
+    "Ghi phiên bản kết nối, cổng vào, cách ghép đôi và tài liệu vô tuyến hoặc chứng nhận đang có.",
+    "Chốt số micro, có dây hay không dây, dải tần và pin kèm.",
+    "Kiểm chế độ đèn, EQ, ghi âm, giảm nhạc khi dùng micro và mặt điều khiển của mã đặt.",
+    "Gắn phụ kiện, nhãn, hộp lẻ, số lượng mỗi thùng và cỡ thùng với mã đã duyệt."
+  ],
+  "steps": ["Ghi cách dùng, kênh bán, mức giá và chức năng cần có.", "Khớp mã, vỏ, nguồn, phụ kiện và nhãn trước khi so giá.", "Thử âm thanh, sạc, hoàn thiện và phụ kiện trên mẫu thật. Ghi mục còn chờ.", "Dùng mã mẫu đã duyệt, quy cách hộp, tài liệu và ngoại lệ để kiểm lô trước xuất."],
+  "evidence": ["Dây chuyền và trạm lắp ráp cho thấy cách di chuyển và lắp các bộ phận.", "Kiểm cách chuyển chế độ đèn. Kiểm riêng độ lớn âm, thời lượng và tài liệu chứng nhận.", "Các bước lắp củ loa, bảng điều khiển và thân.", "Ghi mã, điểm kiểm, kết quả, ngày và mục còn chờ. Khi so giá, chốt thông số, bằng chứng, các khoản chưa gồm và yêu cầu thị trường."]
+}

@@ -58,6 +58,17 @@ export function readGuideHandoff(search,locale='en'){
    for(const row of d.r){if(!Array.isArray(row)||row.length!==3||seen.has(row[0])||!devices.some(x=>x.id===row[0]))return null;seen.add(row[0]);rows.push({id:row[0],on:true,watts:row[1],count:row[2]});}
    const result=analysePlan(m,rows,d.h,d.e);if(result.status!=='complete')return null;
    const tr=(en,es,ar)=>copy(L(en,es,ar),locale);
+   if (locale === 'vi') {
+    const lines=[
+     `Kế hoạch tải: ${m.model}`,
+     ...rows.map(r=>`${copy(devices.find(x=>x.id===r.id).name,locale)}: ${numberInput(r.watts)} W × ${quantityInput(r.count)} = ${numberInput(r.watts)*quantityInput(r.count)} W`),
+     `Tổng tải AC ${result.watts} W · Mục tiêu ${result.targetHours} giờ · Năng lượng hữu dụng giả định ${numberInput(d.e)}%`,
+    ];
+    if(result.overload) lines.push(`Cần thêm ${result.watts-m.watts} W công suất định mức.`);
+    if(result.shortfall) lines.push(`Cần thêm ${Math.ceil((result.energy-result.usable)*10)/10} Wh hữu dụng.`);
+    lines.push('Kiểm tải khởi động, điện áp, cổng và số đo trên mẫu.');
+    return {id:m.id,note:lines.join('\n')};
+   }
    if (locale === 'th') {
     const lines = [
      `แผนโหลดไฟ: ${m.model}`,
@@ -78,6 +89,7 @@ export function readGuideHandoff(search,locale='en'){
  }
  const m=powerModels.find(p=>p.id===q.get('powerModel')),w=numberInput(q.get('powerLoad')),h=numberInput(q.get('powerHours'));
  if(!m||w===null||w<=0||w>8000000||h===null||h<=0||h>168)return null;
+ if(locale==='vi') return {id:m.id,note:`Kế hoạch ${m.model}: Tổng tải AC ${w} W · Mục tiêu ${h} giờ. Kiểm tải khởi động, ổ cắm và số đo mẫu.`};
  if(locale==='th') return {id:m.id,note:`แผนโหลด ${m.model}: โหลด AC รวม ${w} W · เป้าหมาย ${h} ชั่วโมง ตรวจโหลดตอนเริ่มทำงาน ปลั๊ก และผลจากตัวอย่าง`};
  return {id:m.id,note:copy(L(`Power plan: ${m.model}; simultaneous AC load ${w}W; target ${h}h. Please verify starting demand, sockets and the measured sample.`,`Plan: ${m.model}; carga CA simultánea ${w}W; objetivo ${h}h. Verificar arranque, tomas y muestra medida.`,`خطة الطاقة: ${m.model}؛ حمل AC متزامن ${w}W؛ مدة مطلوبة ${h}h. يرجى التحقق من بدء التشغيل والمقابس والعينة المقاسة.`),locale)};
 }

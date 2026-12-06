@@ -160,5 +160,23 @@
     "heightNote": "ตารางระบุ 832 mm ภาพระบุ 890–925 mm เมื่อรวมขา ให้ยืนยันความสูงจริงก่อนติดตั้ง",
     "enlarge": "ขยายภาพสินค้า",
     "close": "ปิดภาพ"
+  },
+  "vi": {
+    "details": "Cấu tạo và lắp đặt",
+    "panel": "Mặt trước",
+    "stainless": "Thép không gỉ",
+    "plastic": "Nhựa sơn",
+    "display": "Đèn và hiển thị",
+    "blue": "Đèn xanh",
+    "lcdBlue": "LCD lớn và đèn LED xanh",
+    "power": "Công suất định mức",
+    "storage": "Sức chứa đá",
+    "weight": "Khối lượng máy",
+    "cycle": "Chu kỳ làm đá công bố",
+    "construction": "Cấu tạo",
+    "split": "Đầu máy tách thùng",
+    "heightNote": "Bảng ghi chiều cao 832 mm, hình ghi 890–925 mm tính cả chân. Xác nhận chiều cao lắp thực tế.",
+    "enlarge": "Phóng to ảnh thiết bị",
+    "close": "Đóng ảnh"
   }
 }

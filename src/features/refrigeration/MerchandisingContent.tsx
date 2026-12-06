@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import {ThaiBreadcrumbs} from '../thai-preview/pageIdentity';
 import {buildQuoteHref} from '../../lib/quoteLinks';
 import {quoteLinkProps} from '../../lib/quoteLinkPolicy.mjs';
@@ -5,14 +6,18 @@ import {compactCoolers, merchandisingPages} from './merchandisingModels.mjs';
 import {bakeryDisplayPath, ingredientRailPath} from './merchandisingRoutes.mjs';
 
 import {localizedProductPath} from '../../lib/productLocalization.mjs';
+import { vietnameseHomeLink } from '../vietnamese-preview/homeLocale';
+import { vietnameseMerchandising } from './merchandising-vi';
 import copy from './merchandising-copy.json';
 
+const merchandisingCopy = { ...copy, vi: vietnameseMerchandising };
 export type MerchandisingLocale = keyof typeof copy;
+type MerchandisingContentLocale = keyof typeof merchandisingCopy;
 type CopyKey = keyof typeof copy.en;
 
-export function merchandisingMetadata(path: keyof typeof merchandisingPages, locale: MerchandisingLocale) {
+export function merchandisingMetadata(path: keyof typeof merchandisingPages, locale: MerchandisingContentLocale) {
   const page = merchandisingPages[path];
-  const t = copy[locale];
+  const t = merchandisingCopy[locale];
   return { title: t[page.heading] + ' | DDNZ Global', description: t[page.description], image: page.hero };
 }
 const kitchen = '/sourcing/commercial-kitchen-equipment-from-china/';
@@ -22,6 +27,8 @@ const linkStyle = 'inline-flex min-h-11 items-center font-semibold text-purple-8
 const buttonStyle = 'ddnz-control ddnz-action inline-flex min-h-11 items-center px-4 py-2.5 font-bold text-white';
 const merchandisingMedia = '/images/product-showcase/refrigeration/merchandising/';
 const pictureStyle = 'aspect-[4/3] w-full bg-white object-contain p-3';
+
+const productLink = (path: string, locale: MerchandisingContentLocale) => locale === 'vi' ? vietnameseHomeLink(path) : { href: localizedProductPath(path, locale) };
 
 type Selection = {
   code: string;
@@ -33,16 +40,16 @@ type Selection = {
   check?: CopyKey;
 };
 
-function quoteHref(locale: MerchandisingLocale, category: string, model?: {code:string;label:string;check?:string}) {
+function quoteHref(locale: MerchandisingContentLocale, category: string, model?: {code:string;label:string;check?:string}) {
   return buildQuoteHref({
-    intent:'Product Sourcing', language:locale, source:'refrigeration_model_catalogue',
+    intent:'Product Sourcing', language:locale, source:locale === 'vi' ? 'refrigeration_equipment_product' : 'refrigeration_model_catalogue',
     industry:'Commercial Kitchen Equipment',
     subcategory:model ? [model.code, category, model.label, model.check].filter(Boolean).join(' · ') : category,
   });
 }
 
-function ModelCard({model, category, temperature, locale}: {model:Selection;category:string;temperature:string;locale:MerchandisingLocale}) {
-  const t = copy[locale];
+function ModelCard({model, category, temperature, locale}: {model:Selection;category:string;temperature:string;locale:MerchandisingContentLocale}) {
+  const t = merchandisingCopy[locale];
   const label = t[model.label].replace('{width}', model.size.split(' × ')[0]);
   const check = model.check ? t[model.check] : undefined;
   return <article id={model.code.toLowerCase()} className="ddnz-control flex scroll-mt-32 flex-col overflow-hidden border border-slate-200 bg-white">
@@ -63,16 +70,16 @@ function ModelCard({model, category, temperature, locale}: {model:Selection;cate
   </article>;
 }
 
-export function MerchandisingContent({path, locale = 'en'}:{path:keyof typeof merchandisingPages;locale?:MerchandisingLocale}) {
-  const t = copy[locale];
+export function MerchandisingContent({path, locale = 'en', breadcrumbs}:{path:keyof typeof merchandisingPages;locale?:MerchandisingContentLocale;breadcrumbs?:ReactNode}) {
+  const t = merchandisingCopy[locale];
   const page = merchandisingPages[path];
   const bakery = path === bakeryDisplayPath;
   return <main id="main-content" lang={locale === 'zh' ? 'zh-CN' : locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} className="ddnz-catalogue ddnz-page bg-slate-50 text-slate-900">
     <div className="mx-auto max-w-7xl space-y-14 px-6 py-10 md:space-y-20 md:py-14">
-      {locale==='th' && <ThaiBreadcrumbs route={localizedProductPath(path,locale)} className="text-sm" />}
+      {breadcrumbs ?? (locale==='th' && <ThaiBreadcrumbs route={localizedProductPath(path,locale)} className="text-sm" />)}
       <header className="grid items-center gap-8 lg:grid-cols-[1fr_0.86fr]">
         <div>
-          <a className={linkStyle} href={localizedProductPath(refrigeration, locale)}>{t.refrigeration}</a>
+          <a className={linkStyle} {...productLink(refrigeration,locale)}>{t.refrigeration}</a>
           <h1 className="mt-5 text-4xl font-bold leading-tight md:text-5xl">{t[page.heading]}</h1>
           <p className="mt-5 max-w-xl text-lg leading-8">{t[page.description]}</p>
           <div className="mt-6 flex flex-wrap gap-4">
@@ -113,20 +120,20 @@ export function MerchandisingContent({path, locale = 'en'}:{path:keyof typeof me
         <p className="mt-5 max-w-3xl leading-7">{bakery ? t.bakeryRequest : t.railRequest}</p>
         <div className="mt-5 flex flex-wrap gap-4">
           <a className={buttonStyle} {...quoteLinkProps(quoteHref(locale, t[page.label]))}>{t.quote} <span aria-hidden="true">{locale === 'ar' ? '↖' : '↗'}</span></a>
-          <a className={linkStyle} href={localizedProductPath(bakeryProject + '#bakery-front-counter', locale)}>{t.projectLink} <span aria-hidden="true">{locale === 'ar' ? '↖' : '↗'}</span></a>
-          <a className={linkStyle} href={localizedProductPath(kitchen + '#commercial-kitchen-list', locale)}>{t.list} <span aria-hidden="true">{locale === 'ar' ? '↖' : '↗'}</span></a>
+          <a className={linkStyle} {...productLink(bakeryProject + '#bakery-front-counter',locale)}>{t.projectLink} <span aria-hidden="true">{locale === 'ar' ? '↖' : '↗'}</span></a>
+          <a className={linkStyle} {...productLink(kitchen + '#commercial-kitchen-list',locale)}>{t.list} <span aria-hidden="true">{locale === 'ar' ? '↖' : '↗'}</span></a>
         </div>
       </section>
     </div>
   </main>;
 }
 
-export function RefrigerationMerchandising({locale = 'en'}:{locale?:MerchandisingLocale}) {
-  const t = copy[locale];
+export function RefrigerationMerchandising({locale = 'en'}:{locale?:MerchandisingContentLocale}) {
+  const t = merchandisingCopy[locale];
   return <section id="display-merchandising" className="scroll-mt-28">
     <h2 className="text-3xl font-bold">{t.displayHeading}</h2>
     <div className="mt-5 grid gap-4 sm:grid-cols-2">
-      {Object.values(merchandisingPages).map(page => <a className="ddnz-control flex items-center gap-4 border border-slate-200 bg-white p-4" key={page.path} href={localizedProductPath(page.path, locale)}>
+      {Object.values(merchandisingPages).map(page => <a className="ddnz-control flex items-center gap-4 border border-slate-200 bg-white p-4" key={page.path} {...productLink(page.path, locale)}>
         <img className="h-20 w-24 shrink-0 object-contain" src={page.hero} alt="" width="128" height="104" loading="lazy" />
         <span><strong className="text-lg text-purple-800">{t[page.label]} <span aria-hidden="true">{locale === 'ar' ? '↖' : '↗'}</span></strong><span className="mt-1 block text-sm leading-6">{page.path === bakeryDisplayPath ? t.bakeryTeaser : t.railTeaser}</span></span>
       </a>)}
@@ -139,8 +146,8 @@ export function RefrigerationMerchandising({locale = 'en'}:{locale?:Merchandisin
   </section>;
 }
 
-export function BakeryFrontCounter({locale = 'en'}:{locale?:MerchandisingLocale}) {
-  const t = copy[locale];
+export function BakeryFrontCounter({locale = 'en'}:{locale?:MerchandisingContentLocale}) {
+  const t = merchandisingCopy[locale];
   const stations = [
     {
       title:t.dessertTitle,

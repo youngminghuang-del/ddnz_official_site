@@ -1,6 +1,6 @@
 import type { PortMarketCountry } from './portMarkets';
 
-type ThaiPortMarketCopy = {
+export type PortMarketCopy = {
   name: string;
   title: string;
   intro: string;
@@ -17,7 +17,7 @@ type ThaiPortMarketCopy = {
   transitBasis?: string;
 };
 
-export const portMarketThaiCopy: Readonly<Record<PortMarketCountry, ThaiPortMarketCopy>> = {
+export const portMarketThaiCopy: Readonly<Record<PortMarketCountry, PortMarketCopy>> = {
   italy: {
     name: 'อิตาลี',
     title: 'ขนส่งสินค้าจากจีนไปอิตาลี',

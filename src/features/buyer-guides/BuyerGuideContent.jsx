@@ -12,14 +12,15 @@ import DealerStarterPlans, { dealerStarterCopy } from './DealerStarterPlans.jsx'
 import PrivateLabelScope from './PrivateLabelScope.jsx';
 import StartupBuyingContent from '../search-intent/StartupBuyingContent';
 import React, { useState, useRef, useId, useEffect } from 'react';
-import { buyerLocales, buyerLocale, buyerGroupPath, buildBuyerPayload, validateBuyerBrief } from './data.mjs';
+import { buyerCopyFor, buyerLocale, buyerGroupPath, buildBuyerPayload, validateBuyerBrief } from './data.mjs';
+import { vietnameseHomeLink, vietnameseHomePath } from '../vietnamese-preview/homeLocale';
 import { localizedProductPath, hasProductTranslation } from '../../lib/productLocalization.mjs';
 import { currentHostname, isProductionHost, submitInquiry } from '../commercial-kitchen/data/inquiry.mjs';
 import { directInquirySourceFields } from '../inquiry/InquirySourceFields';
 import BuyerGuideLinks from './BuyerGuideLinks.jsx';
 
 export function BuyerBriefForm({ guide, locale = 'en', starter = '', onRemoveStarter = () => {}, initialCountry = '', onPrivacy = () => {}, onAction = (_action) => {} }) {
-  const lang = buyerLocale(locale), copy = buyerLocales[lang], page = copy.guides[guide.id], f = copy.form;
+  const lang = buyerLocale(locale), copy = buyerCopyFor(lang), page = copy.guides[guide.id], f = copy.form;
   const [input, setInput] = useState({ name: '', email: '', company: '', country: initialCountry, notes: '' });
   const [errors, setErrors] = useState({}), [status, setStatus] = useState('idle');
   const sending = useRef(false), id = useId();
@@ -102,28 +103,29 @@ function KitchenGuideTasks({ tasks, onAction, label = 'Choose your next step' })
   </nav>;
 }
 
-export default function BuyerGuideContent({ guide, modelQuery = '', locale = 'en', initialCountry = '', onPrivacy = () => {}, onAction = (_action) => {} }) {
-  const lang = buyerLocale(locale), copy = buyerLocales[lang], page = copy.guides[guide.id];
+export default function BuyerGuideContent({ guide, modelQuery = '', locale = 'en', initialCountry = '', breadcrumbs = null, onPrivacy = () => {}, onAction = (_action) => {} }) {
+  const lang = buyerLocale(locale), copy = buyerCopyFor(lang), page = copy.guides[guide.id];
   const [starter, setStarter] = useState('');
   const [buyingTarget, setBuyingTarget] = useState('');
   const isDealer = guide.id === 'kitchen-distributors' && Boolean(dealerStarterCopy[lang]);
-  const thai = lang === 'th';
-  const isProject = guide.id === 'restaurant-projects' && ['en', 'es', 'th'].includes(lang);
-  const flow = thai ? { quote:'ขอราคาอุปกรณ์ตามรายการ', menu:'เลือกอุปกรณ์ตามเมนู', nav:'เลือกขั้นตอนจัดซื้อ' } : purchaseFlow[lang];
+  const thai = lang === 'th', vi = lang === 'vi';
+  const localPath = path => vi ? vietnameseHomePath(path) : localizedProductPath(path,lang);
+  const isProject = guide.id === 'restaurant-projects' && ['en', 'es', 'th', 'vi'].includes(lang);
+  const flow = vi ? {quote:'Hỏi giá theo danh sách',menu:'Chọn thiết bị theo thực đơn',nav:'Chọn bước mua hàng'} : thai ? { quote:'ขอราคาอุปกรณ์ตามรายการ', menu:'เลือกอุปกรณ์ตามเมนู', nav:'เลือกขั้นตอนจัดซื้อ' } : purchaseFlow[lang];
   let tasks = null;
   if (isDealer) {
     tasks = lang === 'en' ? kitchenGuideTasks.dealer : kitchenGuideTasks.dealer.map((task, index) => ({
       ...task,
       label: [dealerStarterCopy[lang][0], flow.quote, dealerStarterCopy[lang][6]][index],
       description: undefined,
-      href: index === 2 ? (lang === 'zh' ? '#commercial-kitchen-margin' : localizedProductPath(KITCHEN_PATH, lang) + '#commercial-kitchen-margin') : task.href,
+      href: index === 2 ? (lang === 'zh' ? '#commercial-kitchen-margin' : localPath(KITCHEN_PATH) + '#commercial-kitchen-margin') : task.href,
     }));
   } else if (guide.id === 'restaurant-projects') {
     tasks = lang === 'en' ? kitchenGuideTasks.project : kitchenGuideTasks.project.map((task, index) => ({
       ...task,
       label: index === 0 ? flow.quote : flow.menu,
       description: undefined,
-      href: index === 1 && !isProject ? localizedProductPath(kitchenPackagePath, lang) : task.href,
+      href: index === 1 && !isProject ? localPath(kitchenPackagePath) : task.href,
     }));
   }
   function useStarter(selection) {
@@ -143,13 +145,14 @@ export default function BuyerGuideContent({ guide, modelQuery = '', locale = 'en
     brief?.focus({ preventScroll: true });
     brief?.scrollIntoView({ block: 'start' });
   }
-  const range = localizedProductPath(buyerGroupPath(guide.group), lang);
-  const rangeSuffix = hasProductTranslation(buyerGroupPath(guide.group),lang) ? '' : ` (${copy.english})`;
-  const rangeDetails = guide.group === 'kitchen' ? range + '#commercial-kitchen-equipment' : localizedProductPath('/screen-protectors/compare', lang);
-  const faqBlock = <section className="buyer-faq"><h2>{copy.faqTitle}</h2>{page.faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}<a className="buyer-secondary" href={thai ? rangeDetails : range + (guide.group === 'kitchen' ? '#commercial-kitchen-equipment' : 'compare/')} onClick={() => onAction('view_range')}>{copy.range}{rangeSuffix} ↗</a></section>;
+  const rangeLink = vi ? vietnameseHomeLink(buyerGroupPath(guide.group)) : null;
+  const range = rangeLink?.href ?? localPath(buyerGroupPath(guide.group));
+  const rangeSuffix = (vi ? rangeLink.hrefLang==='vi' : hasProductTranslation(buyerGroupPath(guide.group),lang)) ? '' : ` (${copy.english})`;
+  const rangeDetails = guide.group === 'kitchen' ? range + '#commercial-kitchen-equipment' : localPath('/screen-protectors/compare');
+  const faqBlock = <section className="buyer-faq"><h2>{copy.faqTitle}</h2>{page.faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}<a className="buyer-secondary" href={thai || vi ? rangeDetails : range + (guide.group === 'kitchen' ? '#commercial-kitchen-equipment' : 'compare/')} onClick={() => onAction('view_range')}>{copy.range}{rangeSuffix} ↗</a></section>;
   const formBlock = <BuyerBriefForm guide={guide} locale={lang} initialCountry={initialCountry} starter={[starter,buyingTarget].filter(Boolean).join('\n\n')} onRemoveStarter={() => {setStarter('');setBuyingTarget('');}} onPrivacy={onPrivacy} onAction={onAction} />;
   return <main id="main-content" className="buyer-page" lang={lang === 'zh' ? 'zh-CN' : lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
-    {thai ? <ThaiBreadcrumbs route={thaiInternalLink(guide.path).href} className="buyer-breadcrumbs" /> : <nav className="buyer-breadcrumbs" aria-label={copy.home}><a href={lang === 'en' ? '/' : `/${lang === 'zh' ? 'zh-cn' : lang}/`}>{copy.home}</a><span aria-hidden="true">/</span><a href={range}>{copy[guide.group]}{rangeSuffix}</a><span aria-hidden="true">/</span><span aria-current="page">{page.card}</span></nav>}
+    {breadcrumbs ?? (thai ? <ThaiBreadcrumbs route={thaiInternalLink(guide.path).href} className="buyer-breadcrumbs" /> : <nav className="buyer-breadcrumbs" aria-label={copy.home}><a href={lang === 'en' ? '/' : `/${lang === 'zh' ? 'zh-cn' : lang}/`}>{copy.home}</a><span aria-hidden="true">/</span><a href={range}>{copy[guide.group]}{rangeSuffix}</a><span aria-hidden="true">/</span><span aria-current="page">{page.card}</span></nav>)}
     <section className={'buyer-hero'+(isProject?' restaurant-project-hero':'')}><div><p className="buyer-eyebrow">{page.eyebrow}</p><h1>{page.heading}</h1><p className="buyer-lead">{page.intro}</p>{tasks?<KitchenGuideTasks tasks={tasks} onAction={onAction} label={flow?.nav}/>: <div className="buyer-actions"><a className="buyer-button" href={isDealer ? '#dealer-starter-plans' : '#buyer-brief'} onClick={() => onAction('start_brief')}>{isDealer ? dealerStarterCopy[lang][7] : isProject ? (lang === 'es' ? 'Cotizar mi lista de equipos' : 'Quote my equipment list') : guide.id==='private-label'?page.factoryQuote:copy.open}<span aria-hidden="true">→</span></a><a className="buyer-secondary" href={isProject ? '#project-takeaway' : range} onClick={() => onAction('view_range')}>{isProject ? (lang === 'es' ? 'Elegir equipos según mi menú' : 'Choose equipment for my menu') : copy.range + rangeSuffix} ↗</a></div>}</div>{isProject?<RestaurantProjectHero locale={lang}/>:<figure><img src={guide.image} alt={copy[guide.group]} width="900" height="675" fetchPriority="high" /></figure>}</section>
     {isProject&&<RestaurantProjectSelection locale={lang} onAction={onAction}/>}
     {isDealer&&<DealerStarterPlans locale={lang} onSelect={useStarter}/>}
@@ -164,10 +167,10 @@ export default function BuyerGuideContent({ guide, modelQuery = '', locale = 'en
       <GulfKitchenPlanning locale="zh" equipmentHref={localizedProductPath(KITCHEN_PATH, 'zh') + '#commercial-kitchen-equipment'} requestHref="#buyer-brief"/>
     </div>}
     {isDealer && lang==='en' && <DealerPricePlanning modelQuery={modelQuery} onApply={useBuyingTarget}/>}
-    {isProject && thai && <section className="buyer-project-evidence" id="kitchen-production-reference">
-      <div><h2>ดูการผลิตอุปกรณ์ครัวก่อนขอราคา</h2>
-      <p>ภาพการประกอบแสดงจุดงานในโรงงาน ส่งรายการอุปกรณ์เพื่อยืนยันสเปกและเกณฑ์ตรวจของล็อตที่จะสั่ง</p></div>
-      <video controls playsInline preload="none" poster="/commercial-kitchen-media/factory.webp" aria-label="ภาพการผลิตอุปกรณ์ครัว">
+    {isProject && (thai||vi) && <section className="buyer-project-evidence" id="kitchen-production-reference">
+      <div><h2>{vi?'Xem sản xuất thiết bị bếp trước khi hỏi giá':'ดูการผลิตอุปกรณ์ครัวก่อนขอราคา'}</h2>
+      <p>{vi?'Video cho thấy các trạm lắp ráp. Gửi danh sách thiết bị để chốt cấu hình và mục kiểm cho lô đặt.':'ภาพการประกอบแสดงจุดงานในโรงงาน ส่งรายการอุปกรณ์เพื่อยืนยันสเปกและเกณฑ์ตรวจของล็อตที่จะสั่ง'}</p></div>
+      <video controls playsInline preload="none" poster="/commercial-kitchen-media/factory.webp" aria-label={vi?"Sản xuất thiết bị bếp":"ภาพการผลิตอุปกรณ์ครัว"}>
         <source src="/commercial-kitchen-media/production.mp4" type="video/mp4"/>
       </video>
     </section>}

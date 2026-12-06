@@ -1,3 +1,4 @@
+import { isVietnameseReleaseEnabled, vietnameseImplementedRoutes } from '../src/features/vietnamese-preview/routes.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { localizableProductPaths, productContentLanguages, localizedProductPath, productAlternates } from '../src/lib/productLocalization.mjs';
@@ -7,8 +8,8 @@ import { legacyIndexRedirects } from '../src/lib/retiredRoutes.mjs';
 const projectRoot = process.cwd();
 const distDir = path.join(projectRoot, 'dist');
 const sitemapPath = path.join(distDir, 'sitemap.xml');
-const localePrefixes = ['zh-cn', 'ru', 'fr', 'es', 'ar', 'pt', 'tr', 'id', 'pl', 'th'];
-const expectedLanguage = { 'zh-cn': 'zh-CN', ru: 'ru', fr: 'fr', es: 'es', ar: 'ar', pt: 'pt', tr: 'tr', id: 'id', pl: 'pl', th: 'th' };
+const localePrefixes = ['zh-cn', 'ru', 'fr', 'es', 'ar', 'pt', 'tr', 'id', 'pl', 'th', 'vi'];
+const expectedLanguage = { 'zh-cn': 'zh-CN', ru: 'ru', fr: 'fr', es: 'es', ar: 'ar', pt: 'pt', tr: 'tr', id: 'id', pl: 'pl', th: 'th', vi: 'vi' };
 const expectedLocalizedFaqQuestion = {
   pt: 'Como encontrar e verificar um fornecedor confiável na China antes de pagar o sinal?',
   tr: 'Kapora ödemeden önce güvenilir bir Çin tedarikçisini nasıl bulup doğrularım?',
@@ -21,7 +22,7 @@ const expectedStaticRedirects = new Map([
   ...Object.entries(legacyIndexRedirects).map(([from, to]) => [from.slice(1, -1), to]),
 ]);
 const localizedProductRoutes = localizableProductPaths.flatMap(route => productContentLanguages.map(locale => localizedProductPath(route, locale)));
-const requiredStaticH1Paths = new Set(['/fr/', '/ru/insights/', ...localizedProductRoutes, ...Object.values(thaiRoutes)]);
+const requiredStaticH1Paths = new Set(['/fr/', '/ru/insights/', ...localizedProductRoutes, ...Object.values(thaiRoutes), ...vietnameseImplementedRoutes]);
 const englishOnlyScreenProtectorPaths = new Set();
 
 const failures = [];
@@ -46,6 +47,7 @@ const urls = matchAll(sitemap, /<loc>([^<]+)<\/loc>/g);
 const sitemapAlternates = matchAll(sitemap, /<xhtml:link\s+[^>]*href="([^"]+)"\s*\/>/g);
 const thaiRelease = process.env.VITE_DDNZ_THAI_RELEASE === '1';
 const thaiAlternates = new Map();
+const vietnameseAlternates = new Map();
 const alternateEntries = new Map();
 for (const [, entry] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
   const loc = entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
@@ -55,26 +57,31 @@ for (const [, entry] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
   alternateEntries.set(loc, cluster);
 }
 
-for (const thaiPath of Object.values(thaiRoutes)) {
-  const url = 'https://www.ddnzglobal.com' + thaiPath;
-  const cluster = alternateEntries.get(url);
-  if (!thaiRelease) {
-    if (cluster) failures.push(`${thaiPath}: Thai route present in the default sitemap`);
-    continue;
-  }
-  if (!cluster || cluster.th !== url || !cluster['x-default'] || new Set(Object.values(cluster)).size < 3) {
-    failures.push(`${thaiPath}: missing a Thai language group with two existing source languages`);
-    continue;
-  }
-  for (const href of new Set(Object.values(cluster))) {
-    const equivalent = alternateEntries.get(href);
-    if (!equivalent || Object.keys(equivalent).length !== Object.keys(cluster).length ||
-        Object.entries(cluster).some(([language, target]) => equivalent[language] !== target)) {
-      failures.push(`${href}: hreflang set differs from the Thai group in the sitemap`);
+function verifyLanguageGroups(routes, language, enabled, result) {
+  for (const route of routes) {
+    const url = 'https://www.ddnzglobal.com' + route;
+    const cluster = alternateEntries.get(url);
+    if (!enabled) {
+      if (cluster) failures.push(`${route}: ${language} route present in the default sitemap`);
+      continue;
     }
-    thaiAlternates.set(href, cluster);
+    if (!cluster || cluster[language] !== url || !cluster['x-default'] || new Set(Object.values(cluster)).size < 3) {
+      failures.push(`${route}: missing the ${language} group with two existing source languages`);
+      continue;
+    }
+    for (const href of new Set(Object.values(cluster))) {
+      const equivalent = alternateEntries.get(href);
+      if (!equivalent || Object.keys(equivalent).length !== Object.keys(cluster).length ||
+          Object.entries(cluster).some(([code, target]) => equivalent[code] !== target)) {
+        failures.push(`${href}: hreflang set differs from the ${language} group in the sitemap`);
+      }
+      result.set(href, cluster);
+    }
   }
 }
+
+verifyLanguageGroups(Object.values(thaiRoutes), 'th', thaiRelease, thaiAlternates);
+verifyLanguageGroups(vietnameseImplementedRoutes, 'vi', isVietnameseReleaseEnabled(), vietnameseAlternates);
 
 for (const [loc, cluster] of alternateEntries) {
   if (!loc || !new URL(loc).pathname.startsWith('/th/blog/')) continue;
@@ -131,15 +138,20 @@ for (const absoluteUrl of urls) {
   const alternates = [...html.matchAll(/<link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]+)"\s*\/?>(?:\s*)/gi)]
     .map((match) => ({ language: match[1], href: match[2] }));
   const thaiCluster = thaiAlternates.get(absoluteUrl);
-  if (thaiCluster) {
-    if (alternates.length !== Object.keys(thaiCluster).length) failures.push(`${url.pathname}: HTML and sitemap Thai alternate counts differ`);
-    for (const [language, href] of Object.entries(thaiCluster)) {
+  const vietnameseCluster = vietnameseAlternates.get(absoluteUrl);
+  const cluster = vietnameseCluster || thaiCluster;
+  if (cluster) {
+    if (alternates.length !== Object.keys(cluster).length) failures.push(`${url.pathname}: HTML and sitemap alternate counts differ`);
+    for (const [language, href] of Object.entries(cluster)) {
       if (!alternates.some(item => item.language === language && item.href === href)) {
         failures.push(`${url.pathname}: missing reciprocal ${language} alternate ${href}`);
       }
     }
-  } else if (alternates.some(item => item.language === 'th')) {
-    failures.push(`${url.pathname}: Thai alternate has no equivalent Thai page`);
+  }
+  for (const [language, registered] of [['th', thaiCluster], ['vi', vietnameseCluster]]) {
+    if (!registered && alternates.some(item => item.language === language)) {
+      failures.push(`${url.pathname}: ${language} alternate has no equivalent published page`);
+    }
   }
   const duplicateLanguages = alternates
     .map((alternate) => alternate.language)
@@ -160,8 +172,8 @@ for (const absoluteUrl of urls) {
 
   if (localizedProductRoutes.includes(url.pathname)) {
     const expected = productAlternates(url.pathname);
-    if (alternates.length !== expected.length + 1 + Number(Boolean(thaiCluster))) {
-      failures.push(`${url.pathname}: expected the original language cluster plus Thai when registered and x-default`);
+    if (alternates.length !== expected.length + 1 + Number(Boolean(thaiCluster)) + Number(Boolean(vietnameseCluster))) {
+      failures.push(`${url.pathname}: expected the original language cluster plus the registered releases and x-default`);
     }
     for (const alternate of expected) {
       if (!urls.includes(alternate.href)) failures.push(`${url.pathname}: translated alternate missing from sitemap: ${alternate.href}`);

@@ -14,6 +14,7 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type Comp
 import { HelmetProvider } from 'react-helmet-async';
 import { includesThaiPreview, isThaiPreviewEnabled } from './features/thai-preview/availability';
 import { thaiRoutes } from './features/thai-preview/routes.mjs';
+import { isVietnameseAvailable, isVietnameseReleaseEnabled, vietnameseRouteFor } from './features/vietnamese-preview/routes.mjs';
 const CandidateFreightPage = preparablePage(() => import('./features/freight/candidate-markets/CandidatePage'));
 const Home = lazy(() => import('./pages/Home'));
 const NewMarketFreightPage = preparablePage(() => import('./features/freight/new-markets/NewMarketFreightPage'));
@@ -468,6 +469,7 @@ function GlobalConversionTracker() {
 // Keep the generated HTML in place until the initial route can render synchronously.
 export function preparePrerenderedRoute(pathname: string) {
   const route = pathname.replace(/\/+$/, '');
+  if (VietnamesePage && /^\/vi(?:\/|$)/.test(route) && vietnameseRouteFor(route)) return VietnamesePage.prepare();
   if (ThaiPreview && thaiPreviewPaths.has(route + '/')) return ThaiPreview.prepare();
   if (route === '/screen-protectors/compare') {
     return loadScreenProtectorPage().then(module => { ScreenProtectorPage = module.default; });
@@ -484,8 +486,16 @@ export function preparePrerenderedRoute(pathname: string) {
 
 const ThaiPreview = includesThaiPreview ? preparablePage(() => import('./features/thai-preview/ThaiPreview')) : null;
 const thaiPreviewPaths = new Set(Object.values(thaiRoutes));
+const VietnamesePage = isVietnameseReleaseEnabled() || import.meta.env.VITE_DDNZ_VIETNAMESE_PREVIEW === '1'
+  ? preparablePage(() => import('./features/vietnamese-preview/VietnameseFreightPreview'))
+  : null;
 
 export default function App() {
+  if (VietnamesePage && typeof window !== 'undefined' && isVietnameseAvailable()
+    && /^\/vi(?:\/|$)/.test(window.location.pathname)
+    && vietnameseRouteFor(window.location.pathname)) {
+    return <Suspense fallback={<p lang="vi">Đang tải…</p>}><Router><VietnamesePage /></Router></Suspense>;
+  }
   if (ThaiPreview && typeof window !== 'undefined' && isThaiPreviewEnabled() && thaiPreviewPaths.has(window.location.pathname.replace(/\/?$/, '/'))) {
     return <Suspense fallback={<p lang="th">กำลังโหลด…</p>}><Router><LanguageProvider initialLanguage="en" syncBrowser={false}><ThaiPreview /></LanguageProvider></Router></Suspense>;
   }

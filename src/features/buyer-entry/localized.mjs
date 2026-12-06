@@ -5,6 +5,8 @@ import ru from './locales/ru.json' with {type:'json'};
 import fr from './locales/fr.json' with {type:'json'};
 import pt from './locales/pt.json' with {type:'json'};
 import tr from './locales/tr.json' with {type:'json'};
+import vi from './locales/vi.json' with {type:'json'};
+import { vietnameseRouteFor } from '../vietnamese-preview/routes.mjs';
 import th from './locales/th.json' with {type:'json'};
 import { thaiInternalLink } from '../thai-preview/routes.mjs';
 import {link,wrap,cards,entryStyle,entryCards,requestEntry} from './content.mjs';
@@ -17,8 +19,8 @@ const source={cases:'phone_cases',films:'screen_protector_planner',vegetables:'f
 const ids={cases:'case-materials',films:'film-buying-options',vegetables:'vegetable-jobs',refrigeration:'refrigeration-categories',kitchen:'kitchen-buying-paths'};
 export function renderLocalizedEntry(kind,locale,scenarioCopy=[]){
  locale=locale==='zh-cn'?'zh':locale;
- const all=locale==='th'?th:buyerEntryCopy[locale];if(!all||!all[kind])throw new Error(`Missing buyer entry: ${locale}/${kind}`);
- const c=all[kind],prefix=locale==='zh'?'/zh-cn':`/${locale}`,path=p=>locale==='th'?thaiInternalLink(p.replace(/\/?$/,'/')).href:localizedProductPath(p,locale);
+ const all=locale==='vi'?vi:locale==='th'?th:buyerEntryCopy[locale];if(!all||!all[kind])throw new Error(`Missing buyer entry: ${locale}/${kind}`);
+ const c=all[kind],prefix=locale==='zh'?'/zh-cn':`/${locale}`,path=p=>locale==='vi'?(vietnameseRouteFor(p) ?? p.replace(/\/?$/,'/')):locale==='th'?thaiInternalLink(p.replace(/\/?$/,'/')).href:localizedProductPath(p,locale);
  const view=name=>all.view.replace('{name}',name),larger=name=>all.larger.replace('{name}',name);
  const request=requestEntry(...c.request,kind==='cases'||kind==='films'?'Mobile Accessories':'Commercial Kitchen Equipment',c.scope,source[kind],`${prefix}/get-a-quote/`);
  const read=(heading,text,links)=>`<div class="entry-reading"><h3>${escape(heading)}</h3><p>${escape(text)}</p><div class="entry-reading-links">${links.map(([href,label])=>link(href,label)).join('')}</div></div>`;

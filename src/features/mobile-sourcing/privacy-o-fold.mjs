@@ -1,4 +1,7 @@
+import {oFoldVietnamese} from './film-vi.mjs';
+
 export const oFoldCopy = {
+ vi:oFoldVietnamese,
  th: {
   eyebrow:'สินค้าเข้าใหม่',title:'ฟิล์มกระจกกันมอง O-fold',
   intro:'ฟิล์มกระจกกันมองขอบชุบ พร้อมแพ็กเกจขายปลีก เลือกรุ่นมือถือและจำนวนแยกตามรุ่น',

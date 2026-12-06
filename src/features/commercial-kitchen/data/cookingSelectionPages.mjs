@@ -1,3 +1,5 @@
+import { vietnameseCookingSelections, vietnameseInductionUse } from '../locales/planning/induction-vi.mjs';
+import { vietnameseRouteFor } from '../../vietnamese-preview/routes.mjs';
 import roundCopy from '../locales/planning/round-cookers.json' with { type: 'json' };
 import noodleCopy from '../locales/planning/noodle-cookers.json' with { type: 'json' };
 import steamCopy from '../locales/planning/steam-cabinets.json' with { type: 'json' };
@@ -20,23 +22,26 @@ export function cookingSelectionGroup(path) {
   if (path === soupBunCookerPath) return 'round';
 }
 
+export function cookingSelectionText(group,locale){return locale==='vi'?vietnameseCookingSelections[group]:cookingSelections[group].copy[locale];}
+
 export function cookingSelectionBreadcrumb(group, locale) {
-  const { copy, path } = cookingSelections[group];
-  const [home, products, kitchen] = navigationCopy[locale].labels;
+  const { path } = cookingSelections[group];
+  const [home, products, kitchen] = (locale==='vi'?vietnameseInductionUse:navigationCopy[locale]).labels;
+  const localPath = value => locale==='vi' ? (vietnameseRouteFor(value) ?? localizedProductPath(value,'en')) : localizedProductPath(value,locale);
   return [
     [home, locale === 'en' ? '/' : `/${locale === 'zh' ? 'zh-cn' : locale}/`],
-    [products, localizedProductPath('/products/', locale)],
-    [kitchen, localizedProductPath(KITCHEN_PATH, locale)],
-    [copy[locale].label, localizedProductPath(path, locale)],
+    [products, localPath('/products/')],
+    [kitchen, localPath(KITCHEN_PATH)],
+    [cookingSelectionText(group,locale).label, localPath(path)],
   ];
 }
 
 export function getCookingSelectionPage(group, language = 'en') {
-  const { copy, path, models } = cookingSelections[group];
+  const { path, models } = cookingSelections[group];
   const locale = language === 'zh-cn' ? 'zh' : language;
-  const text = copy[locale];
+  const text = cookingSelectionText(group,locale);
   return {
-    path: localizedProductPath(path, locale),
+    path: locale==='vi'?vietnameseRouteFor(path):localizedProductPath(path, locale),
     title: text.heading + ' | DDNZ',
     description: text.intro,
     image: models[1].image,

@@ -1,3 +1,4 @@
+import {outdoorVietnameseUi} from './vi-copy.mjs';
 import { outdoorThaiUI } from './thai-copy.mjs';
 import { L } from './catalog.mjs';
 const activeCopy = {
@@ -95,10 +96,10 @@ const activeCopy = {
 
 export const ui = {
  ...Object.fromEntries(Object.entries(activeCopy).filter(([key])=>!['nav','chain','evidenceLevels','dimensions','steps'].includes(key))
-   .map(([key,value])=>[key,{...value,th:outdoorThaiUI[key]}])),
- nav:activeCopy.nav.map((value,index)=>({...value,th:outdoorThaiUI.nav[index]})),
+   .map(([key,value])=>[key,{...value,th:outdoorThaiUI[key],vi:outdoorVietnameseUi[key]}])),
+ nav:activeCopy.nav.map((value,index)=>({...value,th:outdoorThaiUI.nav[index],vi:outdoorVietnameseUi.nav[index]})),
  ...Object.fromEntries(['chain','evidenceLevels','dimensions'].map(key=>[key,activeCopy[key]
-   .map((row,index)=>row.map((value,slot)=>({...value,th:outdoorThaiUI[key][index][slot]})))])),
+   .map((row,index)=>row.map((value,slot)=>({...value,th:outdoorThaiUI[key][index][slot],vi:outdoorVietnameseUi[key][index][slot]})))])),
  steps:activeCopy.steps.map((step,index)=>({...step,
-  title:{...step.title,th:outdoorThaiUI.steps[index][0]},body:{...step.body,th:outdoorThaiUI.steps[index][1]}})),
+  title:{...step.title,th:outdoorThaiUI.steps[index][0],vi:outdoorVietnameseUi.steps[index][0]},body:{...step.body,th:outdoorThaiUI.steps[index][1],vi:outdoorVietnameseUi.steps[index][1]}})),
 };

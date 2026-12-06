@@ -1,6 +1,6 @@
 import { thaiEastAfrica,thaiSouthAfrica } from './africa-th';
 
-type CountryCopy = {
+export type RouteCountryCopy = {
   name: string; title: string; port: string; intro: string; summary: string;
   sailing: string; arrival: string; collection: string; delivery: string; door: string;
   documents: string; customs: readonly [string, string, string]; checks: readonly [string, string, string];
@@ -290,6 +290,6 @@ export const thaiRouteCountries = {
     checks:['ระบุผู้นำเข้าและตัวแทนผู้ยื่นกับ SARS','ตรวจพิกัด อากร VAT และใบอนุญาตก่อนบรรจุตู้','ยืนยันการปล่อยและจุดรับ แล้วแยกค่าลากตู้ ค่าลง และคืนตู้'],
     factory:['/sourcing-services/consolidation-export/',thaiSouthAfrica.factoryLink,[[thaiSouthAfrica.factoryTitle,thaiSouthAfrica.factoryText]]],
   },
-} as const satisfies Record<string,CountryCopy>;
+} as const satisfies Record<string,RouteCountryCopy>;
 
 export type ThaiRouteCountry = keyof typeof thaiRouteCountries;

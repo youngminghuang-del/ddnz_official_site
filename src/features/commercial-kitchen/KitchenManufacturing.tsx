@@ -1,3 +1,5 @@
+import {vietnameseHomeLink} from '../vietnamese-preview/homeLocale';
+import {vietnameseMerchandising} from '../refrigeration/merchandising-vi';
 import copy from '../refrigeration/merchandising-copy.json';
 import type {MerchandisingLocale} from '../refrigeration/MerchandisingContent';
 import {localizedProductPath} from '../../lib/productLocalization.mjs';
@@ -8,8 +10,9 @@ const steps = [
   {title:'packTitle', text:'packBody', image:'/images/product-showcase/refrigeration/ice-maker-packout-source.webp', caption:'packCaption'},
 ] as const;
 
-export default function KitchenManufacturing({locale = 'en'}:{locale?:MerchandisingLocale}) {
-  const t = copy[locale];
+export default function KitchenManufacturing({locale = 'en'}:{locale?:MerchandisingLocale|'vi'}) {
+  const t = locale==='vi'?vietnameseMerchandising:copy[locale];
+  const link=(path:string)=>locale==='vi'?vietnameseHomeLink(path):{href:localizedProductPath(path,locale)};
   return <section className="section wrap" id="commercial-kitchen-manufacturing">
     <h2>{t.factoryTitle}</h2>
     <p>{t.factoryBody}</p>
@@ -21,9 +24,9 @@ export default function KitchenManufacturing({locale = 'en'}:{locale?:Merchandis
       </article>)}
     </div>
     <div className="mt-5 flex flex-wrap gap-5">
-      <a className="text-link" href={localizedProductPath('/refrigeration-equipment/#display-merchandising', locale)}>{t.factoryLink} ↗</a>
-      <a className="text-link" href={localizedProductPath('/sourcing/kitchen-equipment-for-distributors/', locale)}>{t.dealerLink} ↗</a>
-      <a className="text-link" href={localizedProductPath('/sourcing/restaurant-project-equipment/', locale)}>{t.buyerLink} ↗</a>
+      <a className="text-link" {...link('/refrigeration-equipment/#display-merchandising')}>{t.factoryLink} ↗</a>
+      <a className="text-link" {...link('/sourcing/kitchen-equipment-for-distributors/')}>{t.dealerLink} ↗</a>
+      <a className="text-link" {...link('/sourcing/restaurant-project-equipment/')}>{t.buyerLink} ↗</a>
     </div>
   </section>;
 }

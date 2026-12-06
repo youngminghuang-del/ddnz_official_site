@@ -1,3 +1,4 @@
+import { vietnameseEastAfrica, vietnameseEastAfricaAir, vietnameseEastAfricaTrade } from './africa-vi';
 import { thaiEastAfrica,thaiEastAfricaAir,thaiEastAfricaTrade } from './africa-th';
 import {Clock3, Plane, ReceiptText} from 'lucide-react';
 import {quoteLinkProps} from '../../../lib/quoteLinkPolicy.mjs';
@@ -11,13 +12,13 @@ const originPhotos = {
  tanzania: {src:'/images/operations/warehouse-barcode-scan-candid-v1.webp', width:1003, height:1568},
 };
 
-export function EastAfricaAirFreight({country, locale}: {country:EastAfricaCountry; locale:CandidateLocale | 'th'}) {
- const c = (locale==='th'?thaiEastAfricaAir:airCopy[locale]);
+export function EastAfricaAirFreight({country, locale}: {country:EastAfricaCountry; locale:CandidateLocale | 'th' | 'vi'}) {
+ const c = (locale==='vi'?vietnameseEastAfricaAir:locale==='th'?thaiEastAfricaAir:airCopy[locale]);
  const air = c[country];
- const market = (locale==='th'?thaiEastAfrica[country]:countryCopy[country][locale]);
+ const market = (locale==='vi'?vietnameseEastAfrica[country]:locale==='th'?thaiEastAfrica[country]:countryCopy[country][locale]);
  const airport = candidateData[country].airport;
  const city = country === 'kenya' ? market.inland : market.port;
- const prefix = (locale==='th'?'/th':candidatePrefix(locale));
+ const prefix = (locale==='vi'?'/vi':locale==='th'?'/th':candidatePrefix(locale));
  const quote = quoteLinkProps(`${prefix}/get-a-quote/?${new URLSearchParams({
   leadGoal: 'Freight Export',
   source: 'air_freight',
@@ -30,8 +31,8 @@ export function EastAfricaAirFreight({country, locale}: {country:EastAfricaCount
   <div className="east-africa-air-intro">
    <p>{air.body}</p>
    <figure>
-    <img {...originPhotos[country]} alt={(locale==='th'?thaiEastAfricaTrade:tradeCopy[locale])[country].airAlt} loading="lazy" decoding="async"/>
-    <figcaption>{(locale==='th'?thaiEastAfricaTrade:tradeCopy[locale]).airCaption}</figcaption>
+    <img {...originPhotos[country]} alt={(locale==='vi'?vietnameseEastAfricaTrade:locale==='th'?thaiEastAfricaTrade:tradeCopy[locale])[country].airAlt} loading="lazy" decoding="async"/>
+    <figcaption>{(locale==='vi'?vietnameseEastAfricaTrade:locale==='th'?thaiEastAfricaTrade:tradeCopy[locale]).airCaption}</figcaption>
    </figure>
   </div>
   <div className="candidate-handover">

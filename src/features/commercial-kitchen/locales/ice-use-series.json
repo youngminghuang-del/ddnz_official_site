@@ -232,5 +232,31 @@
     "details": "รายละเอียดการตั้งค่า",
     "iceSample": "ชนิดและตัวอย่างน้ำแข็ง",
     "ratedNote": "เทียบค่าตามเงื่อนไขทดสอบและวิธีระบายความร้อนที่ต้องใช้"
+  },
+  "vi": {
+    "heading": "Chọn hình dạng đá rồi chọn máy",
+    "intro": "So máy đá đồ uống, đá hạt và máy đá viên sản lượng lớn. Đo định mức ở phòng 15°C và nước vào 10°C. Yêu cầu dữ liệu theo bếp thực tế.",
+    "crescent": "Đá bán nguyệt",
+    "granular": "Đá hạt hoặc đá tuyết",
+    "split": "Máy đá viên đầu rời",
+    "crescentBody": "Máy gọn cho quầy đồ uống. Kiểm hình đá, ly và lượng bổ sung hằng ngày.",
+    "granularBody": "So mẫu đá thật trước khi chọn cho quầy trưng bày lạnh hoặc phục vụ món.",
+    "splitBody": "Đầu làm đá và thùng chứa tách rời, cho mẻ lớn hơn. Xác nhận báo giá gồm cả hai phần.",
+    "output": "Sản lượng định mức",
+    "storage": "Sức chứa đá",
+    "power": "Công suất định mức",
+    "size": "Kích thước công bố",
+    "voltage": "Điện áp cấp",
+    "installation": "Lắp đặt và cấp điện",
+    "installationBody": "Xác nhận giải nhiệt gió hay nước, tần số, thoát nước và thông gió trước khi đặt. Chốt cấu hình điện tại nơi dùng.",
+    "splitScope": "Xác nhận riêng đầu làm đá, thùng và đầu nối. Kích thước ghi cho cấu hình đã lắp.",
+    "heightNote": "Danh mục ghi chiều cao 780/800 mm. Chốt phiên bản đặt và chiều cao lắp thực tế.",
+    "caption": "Minh họa mặt trước, sau và bên của vỏ máy",
+    "mechanismCaption": "Minh họa vỏ máy và cơ cấu làm đá",
+    "view": "Xem sản phẩm và cấu tạo",
+    "quote": "Hỏi giá cấu hình này",
+    "details": "Chi tiết cấu hình",
+    "iceSample": "Hình và mẫu đá",
+    "ratedNote": "Thông số định mức dùng để so mẫu. Đối chiếu cách giải nhiệt và điều kiện vận hành của bạn."
   }
 }

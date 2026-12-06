@@ -1,6 +1,8 @@
-import copies from './locales/standing-grinders.json';
+import base from './locales/standing-grinders.json';
+import vi from './locales/standing-grinders-vi.json';
 import {inquiryUrl,machines} from './catalog.mjs';
-import {localizedFoodInquiry,foodPrefix,foodLocales} from './localization';
+import {localizedFoodInquiry,foodPrefix,foodCopyFor} from './localization';
+const copies = { ...base, vi };
 export type GrinderLocale=keyof typeof copies;
 import {standingGrinders,grinderEligible} from './standing-grinder-models.mjs';
 export {standingGrinders,grinderEligible};
@@ -26,7 +28,7 @@ export function combinedFoodInquiry(selection:Record<string,number>,grinders:Rec
  const url=new URL(base,'https://www.ddnzglobal.com');
  const hasPriced=Boolean(url.searchParams.get('productScope'));
  let legacy=url.searchParams.get('overviewBrief')||'';
- if(locale!=='en')for(const p of machines){const name=foodLocales[locale].names[machines.indexOf(p)];legacy=legacy.replaceAll(` · ${name} · `,' · ');}
+ if(locale!=='en')for(const p of machines){const name=foodCopyFor(locale).names[machines.indexOf(p)];legacy=legacy.replaceAll(` · ${name} · `,' · ');}
  const notes=[c.costScope,hasPriced?c.legacyScope+'\n'+legacy:'',extra,requirement].filter(Boolean).join('\n\n');
  url.searchParams.set('overviewBrief',notes);url.searchParams.set('notes',notes);
  url.searchParams.set('productScope',[hasPriced?url.searchParams.get('productScope'):'',extra].filter(Boolean).join('\n'));

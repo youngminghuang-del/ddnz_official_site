@@ -1,3 +1,4 @@
+import {isVietnameseReleaseEnabled,vietnameseRouteFor} from '../features/vietnamese-preview/routes.mjs';
 import { includesThaiRelease } from '../features/thai-preview/availability';
 import { thaiPreviewDestination } from '../features/thai-preview/routes.mjs';
 import {freightPageInfo,freightPageSchema} from '../features/freight/freightPageSchema';
@@ -166,7 +167,8 @@ export default function SEO({
       : []),
   ];
   const thaiHref = includesThaiRelease ? thaiPreviewDestination('/' + cleanSuffix) : undefined;
-  const finalAlternates = [...(alternateUrls || defaultAlternates), ...(thaiHref ? [{ hrefLang: 'th', href: thaiHref }] : [])]
+  const vietnameseHref = isVietnameseReleaseEnabled() && !cleanSuffix.startsWith('blog/') ? vietnameseRouteFor('/'+cleanSuffix) : undefined;
+  const finalAlternates = [...(alternateUrls || defaultAlternates), ...(thaiHref ? [{ hrefLang: 'th', href: thaiHref }] : []), ...(vietnameseHref ? [{hrefLang:'vi', href:vietnameseHref}] : [])]
     .filter((item) => item.hrefLang !== 'x-default')
     .map((item) => ({ ...item, href: canonicalSiteUrl(item.href) }));
   const defaultAlternate = finalAlternates.find((item) => item.hrefLang === 'en') || finalAlternates[0];

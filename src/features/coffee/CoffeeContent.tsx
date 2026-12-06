@@ -1,3 +1,6 @@
+import type { ReactNode } from 'react';
+import { vietnameseHomeLink } from '../vietnamese-preview/homeLocale';
+import { vietnameseCoffeeSelection } from './vi.mjs';
 import CatalogueHeroHeading from '../../components/catalogue-hero/CatalogueHeroHeading';
 import CatalogueHeroMedia from '../../components/catalogue-hero/CatalogueHeroMedia';
 import ScenePlanning from '../product-experience/ScenePlanning';
@@ -17,10 +20,10 @@ const machineTypes = [
   { key: 'automatic', image: 'f11-big-plus.webp', modelIds: ['coffee-f11-big-plus'] },
 ] as const;
 
-export default function CoffeeContent({ locale = 'en' }: { locale?: string }) {
+export default function CoffeeContent({ locale = 'en', breadcrumbs }: { locale?: string; breadcrumbs?: ReactNode }) {
   const lang = locale === 'zh-cn' ? 'zh' : locale;
   const copy = coffeeCopy(lang);
-  const selection = lang === 'th' ? thaiCoffeeSelection : selectionCopy[lang as keyof typeof selectionCopy] ?? selectionCopy.en;
+  const selection = lang === 'vi' ? vietnameseCoffeeSelection : lang === 'th' ? thaiCoffeeSelection : selectionCopy[lang as keyof typeof selectionCopy] ?? selectionCopy.en;
   const groups = machineTypes.map(({ key, image, modelIds }) => ({
     id: `coffee-type-${key}`,
     title: selection[key][0],
@@ -31,7 +34,7 @@ export default function CoffeeContent({ locale = 'en' }: { locale?: string }) {
 
   return (
     <main id="main-content" className="coffee-page" lang={lang === 'zh' ? 'zh-CN' : lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
-      {lang === "th" ? <ThaiBreadcrumbs route={thaiRoutes.coffee} className="thai-wrap py-4 text-sm" /> : <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(coffeeSchema(lang)).replace(/</g, '\\u003c') }} />}
+      {breadcrumbs ?? (lang === "th" ? <ThaiBreadcrumbs route={thaiRoutes.coffee} className="thai-wrap py-4 text-sm" /> : <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(coffeeSchema(lang)).replace(/</g, '\\u003c') }} />)}
       <section className="coffee-hero catalogue-hero">
         <div>
           <CatalogueHeroHeading text={copy.title} language={lang} />
@@ -66,7 +69,7 @@ export default function CoffeeContent({ locale = 'en' }: { locale?: string }) {
         <a className="coffee-selected-link" href="#coffee-model-request">{seriesCopy(lang).selected} ↓</a>
       </section>
 
-      <ProductSeries family="coffee" locale={lang} emitSchema={lang!=='th'} standalone canonicalPath={coffeePath + '/'} catalogueGroups={groups} />
+      <ProductSeries family="coffee" locale={lang} emitSchema={lang!=='th'&&lang!=='vi'} standalone canonicalPath={coffeePath + '/'} catalogueGroups={groups} />
 
       <section className="coffee-plan">
         <h2>{copy.plan}</h2>
@@ -88,7 +91,7 @@ export default function CoffeeContent({ locale = 'en' }: { locale?: string }) {
       <section className="coffee-plan">
         <h2>{copy.question}</h2>
         <p>{copy.answer}</p>
-        <a href={`${coffeePrefix(lang)}/sourcing/commercial-kitchen-equipment-from-china/#commercial-kitchen-list`}>{copy.cta} · {copy.nav} ↗</a>
+        <a {...(lang==='vi'?vietnameseHomeLink('/sourcing/commercial-kitchen-equipment-from-china/#commercial-kitchen-list'):{href:`${coffeePrefix(lang)}/sourcing/commercial-kitchen-equipment-from-china/#commercial-kitchen-list`})}>{copy.cta} · {copy.nav} ↗</a>
       </section>
     </main>
   );

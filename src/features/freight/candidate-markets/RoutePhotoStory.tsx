@@ -50,7 +50,19 @@ const thaiPhotos = {
   },
 };
 
-export function RoutePhotoStory({ country, locale }: { country: StandardCandidateCountry; locale: CandidateLocale } | { country: 'philippines' | 'united-kingdom'; locale: 'th' }) {
+const vietnamesePhotos = {
+  credit:'Nguồn ảnh',adjustment:'Ảnh được cắt và đổi kích thước để hiển thị',
+  photos: {
+    'uk-groupage-loading': {alt:'Xe nâng xếp hàng gom vào container',caption:'Gom theo mã kiện khi gửi LCL',detail:'So ký mã và số kiện theo từng nhà gửi trước khi chuyển sang kho rút tại điểm đến.'},
+    'southampton-terminal': {alt:'Bãi container và cẩu ở cảng Southampton',caption:'Xác nhận nơi lấy tại Southampton',detail:'Ảnh cảng tham khảo. Dùng tên bến hoặc kho trên chứng từ của chuyến đã đặt.'},
+    'uk-receiving-liftgate': {alt:'Sàn nâng đuôi xe dùng khi giao hàng',caption:'Xác định thiết bị dỡ trước khi đặt xe',detail:'Gửi trọng lượng từng kiện, kích thước và chỗ đỗ để hãng xe chọn thiết bị và tính phí.'},
+    'ph-container-loading': {alt:'Các kiện quấn màng đã xếp trong container',caption:'Kiểm số kiện và số niêm phong trước khi gửi',detail:'Ghi vị trí kiện và ký mã từng xưởng để bên nhận đối chiếu với phiếu đóng gói.'},
+    'manila-container-terminal': {alt:'Cẩu container tại cảng Manila',caption:'Xác nhận bến dỡ thực tế',detail:'Ảnh cảng tham khảo. Dùng tên điểm nhận trên xác nhận đặt chỗ.'},
+    'ph-receiving-check': {alt:'Nhân viên so mã kiện cạnh cân trong kho',caption:'Kiểm nhận theo mã kiện',detail:'So số kiện và tình trạng bao bì với danh sách xếp trước khi nhập kho.'},
+  },
+};
+
+export function RoutePhotoStory({ country, locale }: { country: StandardCandidateCountry; locale: CandidateLocale } | { country: 'philippines' | 'united-kingdom'; locale: 'th' | 'vi' }) {
   if (country !== 'united-kingdom' && country !== 'philippines') return null;
-  return <FreightPhotoStory entries={markets[country]} copy={locale==='th'?thaiPhotos:copy[locale]}/>;
+  return <FreightPhotoStory entries={markets[country]} copy={locale==='vi'?vietnamesePhotos:locale==='th'?thaiPhotos:copy[locale]}/>;
 }

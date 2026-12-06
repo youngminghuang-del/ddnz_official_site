@@ -28,23 +28,31 @@ const thaiDescriptions = [
   'สำหรับเปร์นัมบูกูและภาคตะวันออกเฉียงเหนือ ให้เทียบการลงซูอาเปพร้อมค่ารถถึงผู้ซื้อ',
   'ยืนยันเทอร์มินัล ผู้รับตู้ และที่อยู่ปลายทางเมื่อเทียบเส้นทางจากรีโอเดจาเนโร',
 ];
-export default function BrazilPortGallery({locale='pt'}:{locale?:'pt'|'th'}={}) {
+const vietnameseDescriptions = [
+  'Dùng cùng địa chỉ ở São Paulo hoặc nội địa để so cước xe từ Santos.',
+  'So dỡ tại Paranaguá với phí lấy, lưu và xe đến địa chỉ ở Paraná.',
+  'Phân biệt Itajaí và Navegantes ở hai bờ. Xin tên bến và thành phố nhận.',
+  'Với Pernambuco và miền đông bắc, so qua Suape rồi tính xe đến điểm nhận.',
+  'Chốt bến, bên lấy container và địa chỉ giao khi so qua Rio de Janeiro.',
+];
+export default function BrazilPortGallery({locale='pt'}:{locale?:'pt'|'th'|'vi'}={}) {
   const thai=locale==='th';
+  const vi=locale==='vi';
   return <section id="brazil-ports" aria-labelledby="br-ports">
-    <p className="mb-3 text-sm font-bold tracking-widest text-purple-800">{thai?'ท่าเรือปลายทาง':'PORTOS DE DESTINO'}</p>
-    <h2 id="br-ports" className="text-3xl font-bold">{thai?'เปรียบเทียบห้าท่าเรือสำหรับการนำเข้า':'Cinco portos para planejar sua importação'}</h2>
-    <p className="mt-4 max-w-3xl leading-7">{thai?'เลือกท่าโดยใช้ที่อยู่ผู้ซื้อ ประเภทสินค้า เที่ยวที่จองได้ และค่าใช้จ่ายถึงจุดส่งมอบ':'Compare o porto de chegada com o endereço do comprador. A escolha depende da carga, do itinerário disponível e do custo da operação até a entrega acordada.'}</p>
+    <p className="mb-3 text-sm font-bold tracking-widest text-purple-800">{vi?'Cảng đến':thai?'ท่าเรือปลายทาง':'PORTOS DE DESTINO'}</p>
+    <h2 id="br-ports" className="text-3xl font-bold">{vi?'So sánh năm cảng nhập khẩu':thai?'เปรียบเทียบห้าท่าเรือสำหรับการนำเข้า':'Cinco portos para planejar sua importação'}</h2>
+    <p className="mt-4 max-w-3xl leading-7">{vi?'So cảng theo địa chỉ, loại hàng, lịch có thể đặt và chi phí đến điểm bàn giao.':thai?'เลือกท่าโดยใช้ที่อยู่ผู้ซื้อ ประเภทสินค้า เที่ยวที่จองได้ และค่าใช้จ่ายถึงจุดส่งมอบ':'Compare o porto de chegada com o endereço do comprador. A escolha depende da carga, do itinerário disponível e do custo da operação até a entrega acordada.'}</p>
     <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {ports.map((port,i) => <article key={port.id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
         <div className="flex aspect-[4/3] items-center bg-slate-950">
-          <img src={`/freight-media/brazil-ports/${port.image}`} alt={thai?'ภาพท่าเรือ '+port.name:port.alt} width={1280} height={port.height} loading="lazy" decoding="async" className="h-full w-full object-contain" />
+          <img src={`/freight-media/brazil-ports/${port.image}`} alt={vi?'Ảnh cảng '+port.name:thai?'ภาพท่าเรือ '+port.name:port.alt} width={1280} height={port.height} loading="lazy" decoding="async" className="h-full w-full object-contain" />
         </div>
-        <div className="p-6"><p className="text-sm text-slate-600">{port.state}</p><h3 className="mt-1 text-2xl font-bold">{port.name}</h3><p className="mt-3 leading-7">{thai?thaiDescriptions[i]:port.description}</p></div>
+        <div className="p-6"><p className="text-sm text-slate-600">{port.state}</p><h3 className="mt-1 text-2xl font-bold">{port.name}</h3><p className="mt-3 leading-7">{vi?vietnameseDescriptions[i]:thai?thaiDescriptions[i]:port.description}</p></div>
       </article>)}
     </div>
     <details className="mt-5 text-xs leading-6 text-slate-600">
-      <summary className="w-fit cursor-pointer underline">{thai?'ที่มาภาพถ่าย':'Créditos das fotografias'}</summary>
-      <ul className="mt-2 space-y-1">{ports.map(port => <li key={port.id}>{port.name}: <a href={port.source} className="underline">{port.author}</a> · <a href={port.licenseUrl} className="underline">{port.license}</a> · {thai?'ปรับขนาดและแปลงเป็น WebP':'Redimensionamento e conversão para WebP.'}</li>)}</ul>
+      <summary className="w-fit cursor-pointer underline">{vi?'Nguồn ảnh':thai?'ที่มาภาพถ่าย':'Créditos das fotografias'}</summary>
+      <ul className="mt-2 space-y-1">{ports.map(port => <li key={port.id}>{port.name}: <a href={port.source} className="underline">{port.author}</a> · <a href={port.licenseUrl} className="underline">{port.license}</a> · {vi?'Ảnh được đổi kích thước và chuyển sang WebP':thai?'ปรับขนาดและแปลงเป็น WebP':'Redimensionamento e conversão para WebP.'}</li>)}</ul>
     </details>
   </section>;
 }

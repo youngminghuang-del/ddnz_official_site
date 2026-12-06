@@ -17,7 +17,7 @@ export interface CargoJourneyData {
  note: string;
  cta: string;
 }
-export default function GulfCargoJourney({ data, locale, country }: { data: CargoJourneyData; locale: GulfLocale | 'th'; country: 'qatar' | 'oman' }) {
+export default function GulfCargoJourney({ data, locale, country }: { data: CargoJourneyData; locale: GulfLocale | 'th' | 'vi'; country: 'qatar' | 'oman' }) {
  return <section className="gulf-journey" data-cargo-journey aria-labelledby="gulf-journey-heading">
   <div className="gulf-journey-intro"><p className="gulf-eyebrow">{data.label}</p><h2 id="gulf-journey-heading">{data.title}</h2><p>{data.intro}</p></div>
   <ol>{data.steps.map((step,index) => <li key={step.title}><div className="gulf-journey-symbol"><JourneyIllustration stage={index} country={country} /><span aria-hidden="true">0{index+1}</span></div><h3>{step.title}</h3><p>{step.detail}</p></li>)}</ol>

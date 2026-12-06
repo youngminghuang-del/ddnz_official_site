@@ -1,8 +1,9 @@
 import { EURASIA_DELAY_DIAGNOSTIC, EURASIA_UI, type EurasiaLocale } from './eurasiaCorridors';
+import { vietnameseCentralAsia } from '../vietnamese-preview/centralAsia';
 import { thaiCentralAsia } from './thaiCentralAsia';
 export default function EurasiaRegionalGuide({locale}:{locale:string}) {
- if (locale!=='th' && !(locale in EURASIA_DELAY_DIAGNOSTIC)) return null;
- const c=locale==='th'?thaiCentralAsia.diagnostic:EURASIA_DELAY_DIAGNOSTIC[locale as EurasiaLocale], ui=locale==='th'?thaiCentralAsia.references:EURASIA_UI[locale as EurasiaLocale];
+ if (locale!=='th' && locale!=='vi' && !(locale in EURASIA_DELAY_DIAGNOSTIC)) return null;
+ const c=locale==='vi'?vietnameseCentralAsia.diagnostic:locale==='th'?thaiCentralAsia.diagnostic:EURASIA_DELAY_DIAGNOSTIC[locale as EurasiaLocale], ui=locale==='vi'?vietnameseCentralAsia.references:locale==='th'?thaiCentralAsia.references:EURASIA_UI[locale as EurasiaLocale];
  const sources=[{label:ui.sourceEaeu,href:'https://eec.eaeunion.org/en/news/01-01-2015-1/'},{label:ui.sourceTir,href:'https://unece.org/es/node/350813'},{label:c.sourceCarec,href:'https://cpmm.carecprogram.org/2023-report/kazakhstan/'},{label:c.sourceKazakhstanCustoms,href:'https://www.gov.kz/services/3635?lang=en'},{label:c.sourceUzbekistanCustoms,href:'https://sw2.customs.uz/?lang=en_EN'},{label:ui.sourceRussia,href:'https://www.bis.gov/licensing/country-guidance'}];
  return <section id="regional-operating-guide" className="freight-wrap freight-section" data-regional-operating-guide>
  <p className="freight-kicker">{c.scope}</p><h2>{c.title}</h2><p className="mt-4 max-w-3xl leading-7">{c.intro}</p>

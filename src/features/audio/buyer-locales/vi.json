@@ -1,0 +1,43 @@
+{
+  "options": [
+    ["Tai nghe TWS nhét tai", "Tai nghe TWS dáng mở", "Tai nghe ANC", "Tai nghe có hộp hiển thị", "Tai nghe móc tai thể thao", "Tai nghe kẹp tai hở", "Tai nghe không dây gập được", "Tai nghe chụp ANC", "Tai nghe dây USB-C", "Tai nghe chơi game 3,5 mm", "Tai nghe chơi game USB", "Tai nghe chơi game không dây 2,4 GHz"],
+    ["Cặp loa 2.0 lấy điện USB", "Loa nhận âm thanh số qua USB", "Soundbar nhỏ đặt dưới màn hình", "Cặp loa để bàn RGB", "Cặp loa Bluetooth để bàn", "Bộ loa để bàn 2.1", "Cặp stereo để bàn có ampli", "Loa để bàn có cổng tai nghe"],
+    ["Loa Bluetooth bỏ túi", "Loa mini RGB", "Loa du lịch có kẹp", "Loa phòng tắm có giác hút", "Loa dã ngoại có dây đeo", "Boombox có tay xách", "Loa di động ghép stereo", "Loa di động phát nhạc USB", "Loa radio và Bluetooth", "Loa cắm trại nhỏ", "Loa di động kiểu cổ điển", "Loa di động dùng được với micro"],
+    ["Loa karaoke mini vỏ tạo kiểu", "Bộ karaoke mini hai micro", "Bộ karaoke quà tặng RGB", "Loa tiệc nhỏ có tay xách", "Loa tiệc một củ 8 inch", "Loa tiệc hai củ 8 inch", "Loa tiệc kéo", "Loa tiệc dùng điện lưới", "Loa tiệc có cổng nhạc cụ", "Bộ loa tiệc kèm micro không dây"],
+    ["Cặp loa kệ sách chủ động nhỏ", "Cặp loa kệ sách chủ động Bluetooth", "Cặp loa kệ sách có đầu vào quang", "Cặp loa kệ sách nhận âm thanh USB", "Cặp loa có ampli và đầu ra loa siêu trầm", "Cặp loa kệ sách thụ động nhỏ", "Cặp loa kệ sách thụ động cỡ lớn", "Loa gia đình kiểu cổ điển"]
+  ],
+  "labels": [
+    "Chọn nhóm hàng cho đơn đầu", "Đối chiếu trước khi đặt", "Tiêu chí chọn", "Thông tin cần xin",
+    "Danh sách duyệt mẫu", "Bao bì và nhãn riêng", "Tính tổng chi phí giao", "Lập yêu cầu giá để so sánh",
+    "Mẫu trong bộ", "Kế hoạch đặt hàng", "Hỏi giá nhóm này", "Cấu hình để hỏi nguồn hàng",
+    "Ảnh tham khảo", "Mỗi lựa chọn có ảnh minh họa tương ứng. Xác nhận mã, phụ kiện, nhãn, mức đặt và khả năng cung cấp với báo giá.",
+    "Xem lựa chọn", "Sản phẩm", "Bộ hàng", "Hướng dẫn mua"
+  ],
+  "checks": [
+    [["Độ vừa và cảm giác đeo", "So nút tai, lực kẹp và độ thoải mái trên mẫu."], ["Âm thanh và gọi thoại", "Xin bản ghi cuộc gọi và kiểm micro riêng với ANC."], ["Kết nối và sạc", "Dùng đúng điện thoại hoặc máy tính, kiểm cổng sạc và khả năng kết nối lại."]],
+    [["Cấp điện và âm thanh", "Xác nhận USB nhận âm thanh hay cấp điện và ghi dây âm thanh nếu cần."], ["Chỗ đặt trên bàn", "Xin chiều rộng, cao, dài dây và vị trí nút âm lượng."], ["Nhiễu và hai kênh", "Kiểm nhiễu ở âm lượng thấp và kênh trái, phải trên máy dùng thực."]],
+    [["Mang theo và bảo vệ", "Kiểm dây đeo, kẹp hoặc giác hút. Xin hồ sơ theo cấp IP công bố."], ["Pin và phát nhạc", "So thời lượng theo cùng âm lượng và đèn. Kiểm cổng sạc."], ["Đóng gói và điều khiển", "Kiểm cân nặng sau đóng, thao tác nút và chế độ phát."]],
+    [["Công suất và micro", "So công suất liên tục và thử đồng thời các micro đi kèm."], ["Nguồn và cách di chuyển", "Kiểm dùng pin hoặc điện lưới, phích, tay xách và bánh xe."], ["Cổng vào và phụ kiện", "Thử cổng cần dùng, ghi micro, dây và điều khiển theo từng hộp."]],
+    [["Ampli", "Chốt chủ động hay thụ động, phạm vi ampli và đơn giá tính chiếc hay cặp."], ["Nguồn phát", "Ghi các đầu vào cần và thử với thiết bị thật. Xác nhận USB có nhận âm thanh."], ["Thùng và giao hàng", "So kích thước cặp loa, mẫu hoàn thiện, vật liệu bảo vệ và cân nặng khi đóng."]]
+  ],
+  "inspection": [
+    "Duyệt độ vừa, gọi thoại, ghép nối, nút và sạc. Ghi phiên bản phần mềm và phụ kiện cho đơn sau.",
+    "Dùng laptop hoặc PC thực để thử kênh, tiếng ù và kết nối lại. Chụp cổng, đo dây trước khi duyệt phiếu đóng.",
+    "Ghi âm lượng, đèn và thời lượng thử. Kiểm móc, cổng sạc và điều khiển; hồ sơ chống nước theo đúng mẫu.",
+    "Thử các micro cùng lúc, phát nhạc và nút âm lượng riêng. Kiểm sạc, điểm cầm và phụ kiện với đơn.",
+    "Thử cặp mẫu ở cùng mức nghe. Kiểm độ cân kênh, nhiễu lúc chờ, cổng, hoàn thiện và bảo vệ đóng kiện. Duyệt ampli riêng cho loa thụ động."
+  ],
+  "extraPacks": ["Nhóm cửa hàng phụ kiện chơi game", "Nhóm tai nghe đi làm", "Bộ bàn chơi game nhỏ", "Nhóm quà tặng và du lịch", "Nhóm radio di động", "Nhóm loa tiệc phổ thông", "Bộ thử thiết bị sự kiện", "Bộ đối chiếu cho cửa hàng âm thanh"],
+  "packPlan": "Dùng danh sách để thử mẫu trước. Chốt số lượng, tỷ lệ màu và mức tối thiểu từng mẫu. Lưu cấu hình đã duyệt cho đơn bổ sung.",
+  "packaging": "Ghi vị trí logo, cỡ hộp, chỗ mã vạch, ngôn ngữ hướng dẫn và phụ kiện. So hộp chuẩn với hộp riêng trước khi duyệt khuôn hoặc thiết kế. Với sản phẩm có thương hiệu, xác nhận quyền sử dụng riêng.",
+  "freight": "Gửi số lượng, kiện, kích thước, trọng lượng cả bì và thành phố đến. Với mẫu có pin, đính kèm thông số pin và hồ sơ vận chuyển sẵn có. Hỏi rõ phí đầu đi, cước, phí đầu đến và thuế được tính thế nào.",
+  "brief": "Chọn mẫu rồi gửi kênh bán, thị trường, lượng đơn đầu, bao bì và địa chỉ. Tách phí mẫu, hàng, tùy chỉnh và cước để đối chiếu.",
+  "evidence": "Dùng các mục này để thống nhất nội dung cần kiểm trên mẫu trước khi đặt.",
+  "channelTitle": "Chuẩn bị đơn theo kênh bán",
+  "channels": [
+    ["Amazon / eBay", "Xin ảnh theo mã, kích thước, cách ghép biến thể và nơi dán mã vạch. Kiểm điều kiện của sàn trước khi duyệt bao bì."],
+    ["Noon / Jumia", "Chốt nơi đến, ngôn ngữ hướng dẫn, phụ kiện sạc và kế hoạch phụ tùng. So chi phí mỗi chiếc sau giao."],
+    ["Shopee / TikTok Shop / Mercado Libre", "Bắt đầu với ít mẫu khác biệt. Xin tư liệu demo từ mẫu và kích thước kiện trước khi lập chương trình bán."]
+  ],
+  "serviceLinks": ["Tìm nhà cung cấp", "Kiểm hàng và chất lượng", "Lập phương án vận chuyển"]
+}

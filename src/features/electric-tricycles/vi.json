@@ -1,0 +1,24 @@
+{
+  "title": "Mua sỉ xe ba bánh điện từ Trung Quốc | DDNZ Global",
+  "heading": "Mua sỉ xe ba bánh điện từ Trung Quốc",
+  "summary": "So xe đạp ba bánh, xe thùng hở và xe giao hàng có thùng kín. Chọn theo tải, kiểu thùng, cấu hình pin và nơi vận hành.",
+  "nav": "Xe ba bánh điện",
+  "eyebrow": "XE BA BÁNH CHỞ NGƯỜI VÀ HÀNG",
+  "catalogue": "Chọn xe theo tải và cách chở",
+  "intro": "Giỏ đi chợ và sàn chở hàng hở có mục đích khác nhau. So từng mẫu và kiểm tra pin có nằm trong cấu hình đặt hàng.",
+  "categories": ["Tất cả xe", "Xe ba bánh có bàn đạp", "Xe thùng hở", "Xe giao hàng thùng kín", "Xe nhỏ có ghế"],
+  "quote": "Hỏi giá sỉ xe ba bánh điện",
+  "orderTitle": "Chốt cấu hình xe, pin và phạm vi giao",
+  "order": [
+    ["Mục đích và tải", "Cho biết xe dùng để làm gì, chở bao nhiêu, chạy ở đâu và giao tới đâu. Kiểm tra kích thước và chỗ quay đầu trước khi chọn."],
+    ["Pin và mẫu", "Ghi loại pin, điện áp, dung lượng, bộ sạc và phích. Có cấu hình không kèm pin hoặc cell. Chốt mẫu và danh sách cấu hình trước khi đặt lô."],
+    ["Thùng và đóng kiện", "Xác nhận kích thước thùng, mức lắp ráp, phụ tùng và kiện hàng. Logo, số lượng đặt và thời điểm giao báo theo cấu hình."]
+  ],
+  "names": ["Xe ba bánh lốp béo 20 inch, hai pin", "Xe ba bánh điện lốp béo 750 W", "Xe ba bánh điện thùng hở 800 W", "Xe ba bánh giao hàng thùng kín 1200 W", "Xe ba bánh điện nhỏ có ghế 350 W"],
+  "labels": ["Giỏ trước và baga sau", "Cấu hình không kèm cell pin", "Thùng 1,5 m hoặc 1,6 m", "Thùng 1,5 m, không kèm pin", "Cấu hình ắc quy chì 36 V"],
+  "fields": ["Công suất động cơ", "Điện áp pin", "Dung lượng pin", "Cỡ bánh", "Truyền động", "Tải định mức", "Phạm vi cấp pin", "Khối lượng đóng kiện", "Kích thước kiện", "Phanh"],
+  "values": ["Xác nhận cấu hình", "Truyền động vi sai", "Truyền động vi sai không chổi than", "Có pin theo cấu hình đã chọn", "Không kèm cell pin", "Không kèm pin", "Xác nhận theo đơn", "Ắc quy chì theo cấu hình đã chọn", "Phanh trước và sau", "Truyền động một động cơ"],
+  "notes": ["Xác nhận công suất động cơ và cấu hình tốc độ. Dung lượng ghi theo cấu hình 48 V.", "Không kèm cell pin. Chốt bộ pin hoàn chỉnh, bộ sạc và tải định mức trong báo giá.", "Hai cỡ thùng đều không kèm pin. Chọn thùng 1,5 m hoặc thùng thành cao 1,6 m trước khi hỏi giá.", "Thông tin kiện ứng với thùng 1,5 m không pin. Báo giá riêng thùng 1,8 m và phiên bản kèm pin.", "Cấu hình tham khảo 36 V / 350 W kèm ắc quy chì. Xác nhận dung lượng, tải gồm người ngồi và thông tin kiện trước khi đặt."],
+  "images": ["Toàn xe", "Xe đã chuẩn bị", "Mặt sau và baga chở đồ", "Màn hình và điều khiển", "Toàn xe chở hàng", "Chi tiết sàn chở hàng", "Thùng kín nhìn ngang", "Cửa sau và thùng hàng", "Toàn xe nhỏ", "Tay lái và ghế"],
+  "back": "So sánh xe đạp điện hai bánh"
+}

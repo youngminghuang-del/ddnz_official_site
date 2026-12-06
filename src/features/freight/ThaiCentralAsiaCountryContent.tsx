@@ -1,3 +1,6 @@
+import { vietnameseLandMarkets } from '../vietnamese-preview/landMarkets';
+import { vietnameseHomeLink } from '../vietnamese-preview/homeLocale';
+import { vietnameseFoodRoutes, vietnameseRoutes } from '../vietnamese-preview/routes.mjs';
 import { CountryGatewayMap } from '../../components/FreightRouteMap';
 import { quoteLinkProps } from '../../lib/quoteLinkPolicy.mjs';
 import { ThaiBreadcrumbs } from '../thai-preview/pageIdentity';
@@ -8,52 +11,61 @@ import { DoorDeliveryLink } from './DoorDeliveryContent';
 import FreightRelatedLinks from './FreightRelatedLinks';
 import { thaiCentralAsiaCountries, type ThaiCentralAsiaCountry } from './thaiCentralAsiaCountries';
 
-export default function ThaiCentralAsiaCountryContent({country}:{country:ThaiCentralAsiaCountry}) {
-  const c = thaiCentralAsiaCountries[country];
-  const request = quoteLinkProps(thaiRoutes.quote+'?'+new URLSearchParams({
+export default function ThaiCentralAsiaCountryContent({country, locale='th'}:{country:ThaiCentralAsiaCountry;locale?:'th'|'vi'}) {
+  const vi = locale === 'vi';
+  const c = vi ? vietnameseLandMarkets[country] : thaiCentralAsiaCountries[country];
+  const region = vietnameseHomeLink('/shipping-from-china-to-central-asia/');
+  const request = quoteLinkProps((vi ? vietnameseRoutes.quote : thaiRoutes.quote)+'?'+new URLSearchParams({
     leadGoal:'Freight Export',source:'central_asia_route_builder',destinationText:c.name,notes:c.check,
   }));
-  const docs = [
+  const docs = vi ? [
+    ['Hàng hóa và nhà nhập khẩu','Nêu mã, công dụng, mã HS nếu biết và bên làm thủ tục. Bên nhận kiểm giấy phép và yêu cầu với hàng trước khi đặt.'],
+    ['Chứng từ khớp với kiện thực tế','Đối chiếu mô tả, số kiện, trọng lượng, trị giá và tên người nhận giữa hóa đơn, phiếu đóng gói và chứng từ vận tải.'],
+    ['Tách cước và chi phí ở điểm nhận','Tách phí lấy tại xưởng, cước chính, phí sang hàng, khai báo, lưu kho và xe giao đoạn cuối trong báo giá.'],
+  ] : [
     ['ข้อมูลสินค้าและผู้นำเข้า','ระบุรุ่น การใช้งาน พิกัดที่ทราบ และผู้ยื่นพิธีการ ให้ผู้รับตรวจใบอนุญาตและข้อกำหนดสำหรับสินค้านั้นก่อนจอง'],
     ['ตรวจเอกสารกับหีบห่อจริง','เทียบชื่อสินค้า จำนวนหีบ น้ำหนัก มูลค่า และชื่อผู้รับในใบกำกับ บัญชีบรรจุ และเอกสารขนส่ง'],
     ['ค่าขนส่งและค่ารับสินค้า','แยกค่ารับจากโรงงาน ค่าระวาง ค่าถ่ายสินค้า พิธีการ ค่าฝาก และค่ารถส่งช่วงสุดท้ายไว้ในใบเสนอราคา'],
   ];
-  return <main id="main-content" className="country-editorial country-editorial--utility bg-slate-50 text-slate-900" lang="th" data-country-cargo-planning={country}>
+  return <main id="main-content" className="country-editorial country-editorial--utility bg-slate-50 text-slate-900" lang={locale} data-country-cargo-planning={country}>
     <header className="bg-slate-950 text-white"><div className="mx-auto max-w-7xl px-6 py-16">
-      <ThaiBreadcrumbs route={thaiLandCountryRoutes[country]} className="mb-8 flex flex-wrap gap-2 text-sm" />
+      {vi ? <nav className="mb-8 flex flex-wrap gap-2 text-sm" aria-label="Đường dẫn">
+        <a href={vietnameseRoutes.home}>Trang chủ</a><span aria-hidden="true">/</span><a href={vietnameseRoutes.sea}>Vận tải biển</a><span aria-hidden="true">/</span>
+        <a {...region}>Trung Á</a><span aria-hidden="true">/</span><span aria-current="page">{c.name}</span>
+      </nav> : <ThaiBreadcrumbs route={thaiLandCountryRoutes[country]} className="mb-8 flex flex-wrap gap-2 text-sm" />}
       <p className="mb-6 text-sm text-orange-300">DDNZ GLOBAL · HEAVEN BORN</p>
       <h1 className="max-w-4xl text-4xl font-bold leading-tight md:text-6xl">{c.title}</h1><p className="mt-5 max-w-3xl text-lg leading-8 text-slate-200">{c.intro}</p>
-      <a className="mt-8 inline-block rounded-xl bg-orange-700 px-6 py-4 font-bold" {...request}>ขอราคาตามจุดส่งปลายทาง ↗</a>
-      <p className="mt-6 text-sm text-slate-300">DDNZ ประสานสินค้าในจีน · Heaven Born ประสานและดำเนินการขนส่งระหว่างประเทศตามขอบเขตที่ตกลง</p>
+      <a className="mt-8 inline-block rounded-xl bg-orange-700 px-6 py-4 font-bold" {...request}>{vi ? 'Hỏi giá đến điểm nhận ↗' : 'ขอราคาตามจุดส่งปลายทาง ↗'}</a>
+      <p className="mt-6 text-sm text-slate-300">{vi ? 'DDNZ điều phối hàng tại Trung Quốc. Heaven Born vận chuyển quốc tế theo phạm vi đã thống nhất.' : 'DDNZ ประสานสินค้าในจีน · Heaven Born ประสานและดำเนินการขนส่งระหว่างประเทศตามขอบเขตที่ตกลง'}</p>
     </div></header>
-    <CentralAsiaRouteOptions locale="th" destination={country} />
+    <CentralAsiaRouteOptions locale={locale} destination={country} />
     <section id="freight-route-options" className="route-depth"><div className="route-depth-inner">
-      <h2>เทียบด่านและสถานีสำหรับการขนส่งล็อตนี้</h2>
+      <h2>{vi ? 'So sánh cửa khẩu và ga cho lô hàng' : 'เทียบด่านและสถานีสำหรับการขนส่งล็อตนี้'}</h2>
       <div className="mt-6 grid gap-4 md:grid-cols-2">{c.routes.map(([title,body])=><article key={title} className="rounded-xl border border-slate-200 bg-white p-5"><h3>{title}</h3><p>{body}</p></article>)}</div>
-      <div className="mt-6"><CountryGatewayMap country={country} locale="th" destination={c.name} /></div>
+      <div className="mt-6"><CountryGatewayMap country={country} locale={locale} destination={c.name} /></div>
     </div></section>
-    <CentralAsiaCountryPhotos country={country} locale="th" />
-    <DoorDeliveryLink locale="th" context={country} />
+    <CentralAsiaCountryPhotos country={country} locale={locale} />
+    <DoorDeliveryLink locale={locale} context={country} destination={c.name} />
     <div className="mx-auto max-w-7xl space-y-12 px-6 py-14">
-      <section><h2 className="text-3xl font-bold">จุดส่งมอบที่ {c.city}</h2><p className="mt-4 leading-7">{c.arrival}</p></section>
-      <section><h2 className="text-3xl font-bold">ตรวจเอกสารและหีบห่อก่อนส่ง</h2>
+      <section><h2 className="text-3xl font-bold">{vi ? 'Điểm bàn giao tại' : 'จุดส่งมอบที่'} {c.city}</h2><p className="mt-4 leading-7">{c.arrival}</p></section>
+      <section><h2 className="text-3xl font-bold">{vi ? 'Kiểm chứng từ và kiện trước khi gửi' : 'ตรวจเอกสารและหีบห่อก่อนส่ง'}</h2>
         <div className="mt-5 grid gap-4 md:grid-cols-3">{docs.map(([title,body])=><article key={title} className="rounded-2xl border border-slate-200 bg-white p-6"><h3 className="font-bold">{title}</h3><p className="mt-3 leading-7">{body}</p></article>)}</div>
         <p className="mt-5 leading-7">{c.check}</p>
       </section>
       <section id="country-cargo-planning" className="rounded-2xl border border-slate-200 bg-white p-6">
-        <h2 className="text-3xl font-bold">รวมสินค้าหลายโรงงานหรือส่งเครื่องจักร</h2><p className="mt-4 leading-7">ตรวจรุ่น กำลังผลิต แรงดัน อุปกรณ์ที่รวม และขนาดลังจากผู้ขาย ให้เทียบรายการแต่ละโรงงานและตรวจนับก่อนรวบรวมเพื่อจัดส่ง</p>
+        <h2 className="text-3xl font-bold">{vi ? 'Gom hàng từ nhiều xưởng hoặc gửi máy móc' : 'รวมสินค้าหลายโรงงานหรือส่งเครื่องจักร'}</h2><p className="mt-4 leading-7">{vi ? 'Kiểm mã, năng suất, điện áp, phụ kiện đi kèm và kích thước kiện. Đối chiếu danh sách và kiểm đếm hàng từ từng xưởng trước khi gom.' : 'ตรวจรุ่น กำลังผลิต แรงดัน อุปกรณ์ที่รวม และขนาดลังจากผู้ขาย ให้เทียบรายการแต่ละโรงงานและตรวจนับก่อนรวบรวมเพื่อจัดส่ง'}</p>
         <div className="mt-5 flex flex-wrap gap-6 font-semibold underline">
-          <a href={thaiRoutes['consolidation-export']}>รวมสินค้าและส่งออกจากจีน ↗</a>
-          <a href={thaiRoutes['inspection-quality-control']}>ตรวจสินค้าก่อนส่ง ↗</a>
-          <a href={thaiRoutes['/sourcing/food-processing-machinery-from-china']}>ดูเครื่องจักรแปรรูปอาหาร ↗</a>
+          <a href={vi ? vietnameseRoutes.consolidation : thaiRoutes['consolidation-export']}>{vi ? 'Gom hàng và xuất khẩu từ Trung Quốc ↗' : 'รวมสินค้าและส่งออกจากจีน ↗'}</a>
+          <a href={vi ? vietnameseRoutes.inspection : thaiRoutes['inspection-quality-control']}>{vi ? 'Kiểm hàng trước khi xuất ↗' : 'ตรวจสินค้าก่อนส่ง ↗'}</a>
+          <a href={vi ? vietnameseFoodRoutes[0] : thaiRoutes['/sourcing/food-processing-machinery-from-china']}>{vi ? 'Xem máy chế biến thực phẩm ↗' : 'ดูเครื่องจักรแปรรูปอาหาร ↗'}</a>
         </div>
       </section>
-      <section className="rounded-2xl bg-slate-900 p-8 text-white"><h2 className="text-3xl font-bold">แจ้งต้นทางและที่อยู่รับเพื่อขอต้นทุนรวม</h2>
-        <p className="mt-4 leading-7">ส่งที่อยู่รับของในจีนและปลายทาง จำนวนหีบ ขนาด น้ำหนักรวม วันพร้อมส่ง และขอบเขตบริการที่ต้องการ</p>
-        <a className="mt-5 inline-block font-semibold underline" {...request}>ส่งรายละเอียดเพื่อขอราคา ↗</a>
+      <section className="rounded-2xl bg-slate-900 p-8 text-white"><h2 className="text-3xl font-bold">{vi ? 'Gửi nơi lấy và địa chỉ nhận để tính tổng chi phí' : 'แจ้งต้นทางและที่อยู่รับเพื่อขอต้นทุนรวม'}</h2>
+        <p className="mt-4 leading-7">{vi ? 'Gửi địa chỉ lấy tại Trung Quốc, địa chỉ giao, số kiện, kích thước, trọng lượng cả bì, ngày sẵn hàng và phạm vi cần hỗ trợ.' : 'ส่งที่อยู่รับของในจีนและปลายทาง จำนวนหีบ ขนาด น้ำหนักรวม วันพร้อมส่ง และขอบเขตบริการที่ต้องการ'}</p>
+        <a className="mt-5 inline-block font-semibold underline" {...request}>{vi ? 'Gửi thông tin để hỏi giá ↗' : 'ส่งรายละเอียดเพื่อขอราคา ↗'}</a>
       </section>
     </div>
-    <FreightRelatedLinks country={country} locale="th" />
-    <div className="freight-wrap pb-8"><a className="underline" href={thaiRegionRoutes['central-asia']}>ดูแผนเส้นทางเอเชียกลาง ↗</a></div>
+    <FreightRelatedLinks country={country} locale={locale} />
+    <div className="freight-wrap pb-8"><a className="underline" {...(vi ? region : {href:thaiRegionRoutes['central-asia']})}>{vi ? 'Xem các tuyến Trung Á ↗' : 'ดูแผนเส้นทางเอเชียกลาง ↗'}</a></div>
   </main>;
 }

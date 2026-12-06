@@ -205,5 +205,28 @@
     "griddleNote": "ช่วงอุณหภูมิ 50–300°C เลือกรุ่นไฟ 220 หรือ 380 V แล้วตรวจจำนวนเฟส ความถี่ และการต่อ ขนาดพื้นที่ปรุงแยกจากความหนาแผ่น",
     "fryerIntro": "เทียบรุ่นอ่างเดี่ยวและคู่ 4–11 L ต่ออ่าง รวมตัวเลือก 8 L มีวาล์วถ่ายน้ำมัน",
     "griddleIntro": "เทียบแผ่นเรียบหนา 8, 12 และ 16 mm พื้นที่ปรุง และตัวควบคุมหนึ่งถึงสี่ชุด"
+  },
+  "vi": {
+    "title": "Mẫu khác để so sánh",
+    "model": "Mẫu",
+    "capacity": "Dung tích bồn",
+    "surface": "Mặt nấu",
+    "dimensions": "Kích thước ngoài",
+    "power": "Công suất",
+    "voltage": "Điện áp công bố",
+    "thickness": "Độ dày mặt",
+    "controls": "Nhóm điều khiển",
+    "add": "Thêm vào yêu cầu",
+    "selected": "Mẫu đã chọn",
+    "quantity": "Số lượng",
+    "remove": "Xóa",
+    "single": "Một bồn",
+    "twin": "Hai bồn",
+    "drain": "Mẫu có van xả",
+    "chrome": "Mặt phẳng mạ crôm",
+    "fryerNote": "Thông số của nhà cung cấp. Kiểm kích thước và cấu hình điện tại nơi lắp. DF-12L ghi dung tích 8 L. Hỏi riêng mực dầu làm việc.",
+    "griddleNote": "Thông số của nhà cung cấp. Dải 50–300°C. 220 và 380 V là các bản khác nhau. Chốt pha, tần số và cách đấu điện. Kích thước mặt nấu ghi riêng độ dày.",
+    "fryerIntro": "So bồn đơn, bồn đôi 4–11 L mỗi bồn và bản 8 L có van xả.",
+    "griddleIntro": "So mặt dày 8, 12 và 16 mm, diện tích nấu và một đến bốn nhóm điều khiển."
   }
 }

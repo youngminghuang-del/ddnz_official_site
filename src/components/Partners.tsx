@@ -1,3 +1,5 @@
+import { vietnameseFaqCategories, vietnameseFaqUi } from '../features/vietnamese-preview/homeCopy';
+import { useVietnameseHomepage, vietnameseHomePath } from '../features/vietnamese-preview/homeLocale';
 import { thaiFaqCategories, thaiFaqUi } from '../features/thai-preview/homeCopy';
 import { thaiHomePath, useThaiHomepage } from '../features/thai-preview/homeLocale';
 import { useMemo, useState } from 'react';
@@ -164,8 +166,9 @@ function localizePath(path: string, language: Language) {
 export default function Partners() {
   const { language } = useLanguage();
   const thai = useThaiHomepage();
-  const currentLang = thai ? 'th' : language;
-  const label = (key: keyof typeof sectionCopy) => thai ? thaiFaqUi[key] : sectionCopy[key][language];
+  const vietnamese = useVietnameseHomepage();
+  const currentLang = vietnamese ? 'vi' : thai ? 'th' : language;
+  const label = (key: keyof typeof sectionCopy) => vietnamese ? vietnameseFaqUi[key] : thai ? thaiFaqUi[key] : sectionCopy[key][language];
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<'all' | HomeFaqCategory>('all');
   const [openId, setOpenId] = useState<number | null>(null);
@@ -187,7 +190,7 @@ export default function Partners() {
   }, [currentLang, searchQuery, selectedCategory]);
 
   const getItemHref = (item: HomeFaqItem) => {
-    if (item.target.kind === 'path') return thai ? thaiHomePath(item.target.path) : localizePath(item.target.path, language);
+    if (item.target.kind === 'path') return vietnamese ? vietnameseHomePath(item.target.path) : thai ? thaiHomePath(item.target.path) : localizePath(item.target.path, language);
     return buildQuoteHref({
       intent: item.target.intent,
       language: currentLang,
@@ -256,7 +259,7 @@ export default function Partners() {
             )}
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-2" aria-label={thai ? 'หมวดคำถาม' : 'FAQ categories'}>
+          <div className="flex flex-wrap items-center justify-center gap-2" aria-label={vietnamese ? 'Nhóm câu hỏi' : thai ? 'หมวดคำถาม' : 'FAQ categories'}>
             {(Object.keys(categoryLabels) as Array<'all' | HomeFaqCategory>).map((category) => {
               const active = selectedCategory === category;
               return (
@@ -275,7 +278,7 @@ export default function Partners() {
                       : 'border-slate-200 bg-white text-slate-600 hover:border-[var(--ddnz-purple)] hover:text-[var(--ddnz-purple-strong)]'
                   }`}
                 >
-                  {thai ? thaiFaqCategories[category] : categoryLabels[category][language]}
+                  {vietnamese ? vietnameseFaqCategories[category] : thai ? thaiFaqCategories[category] : categoryLabels[category][language]}
                 </button>
               );
             })}
@@ -355,8 +358,8 @@ export default function Partners() {
                               </p>
                               <Link
                                 to={getItemHref(item)}
-                                reloadDocument={thai}
-                                hrefLang={thai && !getItemHref(item).startsWith('/th/') ? 'en' : undefined}
+                                reloadDocument={vietnamese || thai}
+                                hrefLang={(vietnamese || thai) && !getItemHref(item).startsWith('/' + currentLang + '/') ? 'en' : undefined}
                                 data-analytics-tracked="true"
                                 onClick={() => trackEvent('faq_answer_cta_click', {
                                   faq_id: item.id,
@@ -415,7 +418,7 @@ export default function Partners() {
             <Link
               id="faq-contact-btn"
               to={sourcingBriefHref}
-              reloadDocument={thai}
+              reloadDocument={vietnamese || thai}
               data-analytics-tracked="true"
               onClick={() => trackEvent('faq_cta_click', { location: 'homepage_faq_section', lead_goal: 'Product Sourcing' })}
               className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--ddnz-coral)] px-6 py-3 text-sm font-black text-white shadow-lg shadow-black/15 transition hover:-translate-y-0.5 hover:bg-[var(--ddnz-coral-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ddnz-ink)] md:w-auto"

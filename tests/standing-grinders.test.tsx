@@ -1,4 +1,4 @@
-import {foodLocales} from '../src/features/food-processing/localization';
+import {foodCopyFor} from '../src/features/food-processing/localization';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -62,7 +62,7 @@ test('maximum mixed equipment request preserves every model, variant and full no
   const url=new URL(combinedFoodInquiry(original,additional,'D'.repeat(160),'R'.repeat(1500),locale),'https://www.ddnzglobal.com');const brief=url.searchParams.get('overviewBrief')!;
   assert.ok(brief.length<=5000,`${locale}: ${brief.length}`);assert.ok(brief.endsWith('R'.repeat(1500)));
   for(const p of [...machines,...standingGrinders])assert.ok(brief.includes(p.model),`${locale}: ${p.model}`);
-  for(const [index,p] of machines.entries())assert.ok(brief.includes(locale==='en'?p.variant:foodLocales[locale].variants[index]),`${locale}: ${p.model} variant`);
+  for(const [index,p] of machines.entries())assert.ok(brief.includes(locale==='en'?p.variant:foodCopyFor(locale).variants[index]),`${locale}: ${p.model} variant`);
   assert.ok(brief.includes('CNY 30 × 99 = CNY 2,970'));assert.ok(brief.includes(grinderCopy[locale].performance));assert.ok(brief.includes(grinderCopy[locale].sizeCheck));
  }
 });

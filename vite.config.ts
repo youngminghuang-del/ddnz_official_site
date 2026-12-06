@@ -23,6 +23,19 @@ export default defineConfig(({mode}) => {
     base: '/', 
     
     plugins: [
+      ...(env.VITE_DDNZ_VIETNAMESE_PREVIEW === '1' ? [{
+        name: 'ddnz-local-vietnamese-preview',
+        apply: 'serve' as const,
+        configureServer(server: import('vite').ViteDevServer) {
+          server.middlewares.use((request, response, next) => {
+            if (/^\/vi(?:[/?]|$)/.test(request.url ?? '')) {
+              response.setHeader('X-Robots-Tag', 'noindex, nofollow');
+              response.setHeader('Cache-Control', 'no-store');
+            }
+            next();
+          });
+        },
+      }] : []),
       react({ babel: { plugins: [quoteLinkPlugin] } }),
       tailwindcss(),
       createContentOpsApiPlugin(env.NOTION_API_KEY, {

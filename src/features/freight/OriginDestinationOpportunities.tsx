@@ -1,5 +1,6 @@
 import {translatedTree,translatedText} from '../site-localization/translate.mjs';
 import type { Language } from '../../i18n/translations';
+import { vietnameseHomeLink } from '../vietnamese-preview/homeLocale';
 import { freightPrefix } from './regions';
 import { thaiInternalLink } from '../thai-preview/routes.mjs';
 
@@ -142,18 +143,57 @@ const thaiLatinAmerica: Content = {
   ],
   note:'ภาพกระเบื้องใช้ดูการบรรจุต้นทางที่จีน สำหรับการปล่อยและรับสินค้าในเปรู ให้ตรวจเอกสารของเที่ยวจริง',
 };
+const vietnameseCentralAsia: Content = {
+  kicker:'Nơi mua tại Trung Quốc và nơi nhận tại Trung Á',
+  heading:'Thành phố lấy hàng ảnh hưởng chi phí trước cửa khẩu',
+  intro:'So chi phí lấy từ xưởng, cách xếp xe, hồ sơ qua biên giới và điểm khách tiếp quản trên cùng dữ liệu.',
+  cards:[
+    {title:'Nghĩa Ô → Kazakhstan · hàng sỉ nhiều loại',question:'Gom các đơn nhỏ để qua cửa khẩu như thế nào?',answer:'Đối chiếu hóa đơn, mã kiện, trọng lượng và ngày sẵn theo xưởng. Sau đó chọn kho gom và phương tiện.',destination:'kazakhstan'},
+    {title:'Vĩnh Khang → Uzbekistan · thiết bị kim loại',question:'Cần báo gì cho lô kim loại nặng?',answer:'Đo đáy pallet, trọng lượng cả bì và khoảng luồn càng. Chốt chèn và chằng trước khi xuất.',destination:'uzbekistan'},
+    {title:'Kim Hoa → Trung Á · hàng từ nhiều xưởng',question:'Gom một lượt hay chia chuyến?',answer:'Xếp theo địa chỉ và ngày sẵn. So phí xe tại Trung Quốc, phí sang ở cửa khẩu và phí nhận tại kho cuối theo từng phần.'},
+  ],
+  note:'Ảnh pallet moay-ơ và ảnh xếp tại Giao Châu là của hai lô khác nhau, dùng đối chiếu cách chuẩn bị và bàn giao.',
+};
 const thaiOriginPlans = {'west-africa':thaiWestAfrica,'central-asia':thaiCentralAsia,'middle-east':thaiMiddleEast,'latin-america':thaiLatinAmerica};
 
-export default function OriginDestinationOpportunities({ context, locale }: { context: Context; locale: Language } | { context:keyof typeof thaiOriginPlans; locale:'th' }) {
-  const c: Content = locale==='th' ? thaiOriginPlans[context] : ['en','zh','es'].includes(locale) ? content[context][locale as 'en'|'zh'|'es'] : translatedTree(content[context].en,locale);
-  const prefix = locale==='th' ? '/th' : freightPrefix(locale);
-  const linkLabel = locale === 'th' ? 'ดูเส้นทางขนส่งของประเทศนี้' : locale === 'zh' ? '查看目的国方案' : locale === 'es' ? 'Ver ruta del país' : translatedText('Review country route',locale);
-  const planLabel = locale === 'th' ? 'แผนรับสินค้าต้นทาง' : locale === 'zh' ? '起运方案' : locale === 'es' ? 'PLAN DE ORIGEN' : translatedText('ORIGIN PLAN',locale);
+const vietnameseOriginPlans: Record<keyof typeof thaiOriginPlans,Content> = {
+  'central-asia':vietnameseCentralAsia,
+  'middle-east':{
+    kicker:'Nơi lấy hàng Trung Quốc và nơi nhận vùng Vịnh',heading:'Chọn điểm giao theo thành phố lấy hàng và loại hàng',intro:'Xác nhận địa chỉ xưởng và hàng cụ thể rồi mới so cảng và xin giá.',
+    cards:[
+      {title:'Phật Sơn → Ả Rập Xê Út · thiết bị bếp',question:'Gom nhiều loại máy ra sao?',answer:'Ghi từng máy, kích thước kiện, điện áp và cách đóng. So lấy và gom tại Trung Quốc cùng giấy tờ nhà nhập cần.',destination:'saudi-arabia'},
+      {title:'Thâm Quyến → UAE · đồ điện tử',question:'Cần đối chiếu gì trước khi đóng?',answer:'Chốt mẫu, cách cấp nguồn, tình trạng pin và nhãn kiện. So bến Hoa Nam theo địa chỉ giao thực tế.',destination:'uae'},
+      {title:'Quảng Châu → vùng Vịnh · nhiều xưởng',question:'Có tiện gửi cùng chuyến?',answer:'Đối chiếu ngày sẵn, số kiện và tổng cân. Nếu xưởng trễ, hỏi chi phí gửi tách.'},
+    ],note:'Dùng cả địa chỉ lấy và ngày sẵn để xác nhận cảng xếp và chuyến.',
+  },
+  'west-africa':{
+    kicker:'Nơi mua Trung Quốc và điểm nhận Tây Phi',heading:'So kho gom với địa chỉ giao',intro:'So cùng nơi lấy, cảng và điểm bàn giao cuối để thấy đúng chi phí.',
+    cards:[
+      {title:'Quảng Châu → Nigeria · đồ gia dụng',question:'Gom thùng từ nhiều xưởng thành một lô Lagos thế nào?',answer:'Đối chiếu mẫu, nhãn và ngày sẵn theo xưởng. Chốt người nhập lấy ở cảng, kho hay địa chỉ Lagos.',destination:'nigeria'},
+      {title:'Thâm Quyến / Đông Quản → Nigeria · điện tử',question:'Đồ điện tử phối mẫu cần kiểm thêm gì?',answer:'Tách mã, nguồn và thông tin pin trước gom. Kiểm hồ sơ nhập theo loại hàng.',destination:'nigeria'},
+      {title:'Nghĩa Ô → Ghana · hàng sỉ nhiều loại',question:'Gom nội địa có phù hợp?',answer:'Tách đơn nhỏ theo xưởng và kiểu đóng. So phí lấy tại Trung Quốc với cách nhận ở Ghana.',destination:'ghana'},
+    ],note:'Dùng từng ví dụ để lập phương án. Xác nhận chuyến theo ngày sẵn và tuyến của đơn.',
+  },
+  'latin-america':{
+    kicker:'Nơi mua Trung Quốc và điểm nhận Mỹ Latinh',heading:'Tính điểm xuất theo loại hàng và nước nhận',intro:'So vị trí xưởng, cỡ, trọng lượng, hồ sơ nhập và điểm giao để chọn container và cảng.',
+    cards:[
+      {title:'Phật Sơn → Peru · gạch',question:'Vì sao cần cân trước hỏi giá?',answer:'Ghi số pallet, tổng cân, m³ và ảnh đóng. So FCL với giải phóng Callao và xe tới kho.',destination:'peru'},
+      {title:'Nghĩa Ô → Mexico · hàng bán lẻ nhiều mã',question:'Đối chiếu nhiều đơn từ các xưởng thế nào?',answer:'Tập hợp tên hàng, số thùng và trị giá theo mã. Sau đó chọn nơi gom và các cảng so.',destination:'mexico'},
+      {title:'Thâm Quyến → Brazil · đồ điện tử',question:'Ai kiểm hồ sơ hàng và người nhập?',answer:'Ghi mã và pháp nhân nhập trước khi đặt. Nhờ người nhập đối chiếu điều kiện rồi so chặng lấy và cảng đi.',destination:'brazil'},
+    ],note:'Ảnh gạch minh họa bước đóng ở Trung Quốc. Dùng chứng từ chuyến thực để xác nhận giải phóng và nhận tại Peru.',
+  },
+};
+
+export default function OriginDestinationOpportunities({ context, locale }: { context: Context; locale: Language } | { context:keyof typeof thaiOriginPlans; locale:'th' } | { context:keyof typeof vietnameseOriginPlans; locale:'vi' }) {
+  const c: Content = locale==='vi' ? vietnameseOriginPlans[context] : locale==='th' ? thaiOriginPlans[context] : ['en','zh','es'].includes(locale) ? content[context][locale as 'en'|'zh'|'es'] : translatedTree(content[context].en,locale);
+  const prefix = locale==='vi' ? '/vi' : locale==='th' ? '/th' : freightPrefix(locale);
+  const linkLabel = locale === 'vi' ? 'Xem tuyến đến quốc gia này' : locale === 'th' ? 'ดูเส้นทางขนส่งของประเทศนี้' : locale === 'zh' ? '查看目的国方案' : locale === 'es' ? 'Ver ruta del país' : translatedText('Review country route',locale);
+  const planLabel = locale === 'vi' ? 'Lấy hàng tại Trung Quốc' : locale === 'th' ? 'แผนรับสินค้าต้นทาง' : locale === 'zh' ? '起运方案' : locale === 'es' ? 'PLAN DE ORIGEN' : translatedText('ORIGIN PLAN',locale);
   return <section className="freight-origin-opportunities" aria-label={c.heading}>
     <div className="freight-origin-opportunities-head"><p className="freight-kicker">{c.kicker}</p><h2>{c.heading}</h2><p>{c.intro}</p></div>
     <div className="freight-origin-opportunities-grid">{c.cards.map((card, index) => <article key={card.title}>
       <span>0{index + 1} / {planLabel}</span><h3>{card.title}</h3><strong>{card.question}</strong><p>{card.answer}</p>
-      {card.destination && <a {...(locale==='th' ? thaiInternalLink(`/shipping-from-china-to-${card.destination}/`) : {href:`${prefix}/shipping-from-china-to-${card.destination}/`})}>{linkLabel} ↗</a>}
+      {card.destination && <a {...(locale==='vi' ? vietnameseHomeLink(`/shipping-from-china-to-${card.destination}/`) : locale==='th' ? thaiInternalLink(`/shipping-from-china-to-${card.destination}/`) : {href:`${prefix}/shipping-from-china-to-${card.destination}/`})}>{linkLabel} ↗</a>}
     </article>)}</div><p className="freight-origin-opportunities-note">{c.note}</p>
   </section>;
 }

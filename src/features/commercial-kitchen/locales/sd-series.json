@@ -97,5 +97,16 @@
     "power": "กำลังไฟ",
     "size": "ขนาดตามสเปก",
     "views": "รูปด้านหน้า หลัง และข้าง"
+  },
+  "vi": {
+    "heading": "Máy đá viên thương mại dòng SD",
+    "intro": "So sản lượng, sức chứa và chỗ lắp máy. Ba cấu hình cùng có thùng 20 kg, khác sản lượng định mức và công suất. Đo sản lượng ở phòng 15°C và nước vào 10°C. Hỏi riêng kết quả cho bếp nóng.",
+    "caption": "Hình minh họa dòng SD nhìn từ trước, sau và bên",
+    "model": "Mẫu",
+    "output": "Sản lượng định mức mỗi ngày",
+    "storage": "Sức chứa đá",
+    "power": "Công suất định mức",
+    "size": "Kích thước công bố",
+    "views": "Mặt trước, sau và bên"
   }
 }

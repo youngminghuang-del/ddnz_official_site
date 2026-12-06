@@ -1,3 +1,5 @@
+import { vietnameseInductionUse } from '../locales/planning/induction-vi.mjs';
+import { vietnameseRouteFor } from '../../vietnamese-preview/routes.mjs';
 import copy from '../locales/planning/induction-use.json' with {type:'json'};
 import {localizedProductPath} from '../../../lib/productLocalization.mjs';
 import { KITCHEN_PATH } from './discovery.mjs';
@@ -22,8 +24,8 @@ export const kitchenListHref = KITCHEN_PATH + '#commercial-kitchen-list';
 export function getInductionPage(locale = 'en') {
   if (locale === 'en') return inductionPage;
   if (locale === 'zh' || locale === 'zh-cn') return zhInductionPage;
-  const c = copy[locale];
-  return { ...inductionPage, path: localizedProductPath(inductionPage.path, locale), label: c.labels[3], title: c.heading + ' | DDNZ', description: c.intro };
+  const c = locale==='vi'?vietnameseInductionUse:copy[locale];
+  return { ...inductionPage, path: locale==='vi'?vietnameseRouteFor(inductionPage.path):localizedProductPath(inductionPage.path, locale), label: c.labels[3], title: c.heading + ' | DDNZ', description: c.intro };
 }
 
 export function inductionPageSchema(locale = 'en') {

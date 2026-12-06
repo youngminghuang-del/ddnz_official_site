@@ -7,6 +7,14 @@ type MarketCopy = {
 
 export const sensitiveAirScenarios = {
   oman: {
+    vi: {
+      destination:'Oman',
+      intro:'Nếu đội bảo trì tại Oman cần phụ tùng từ Trung Quốc, cung cấp hạn nhận và khai rõ pin hoặc chất lỏng trước khi xưởng giao.',
+      scenarios:[
+        ['Thiết bị đo cầm tay dùng pin','Gửi mã thiết bị và pin, thông số định mức và cách đóng cùng hoặc riêng. Chốt người nhận tại công trình.'],
+        ['Chất lỏng dùng trong kỳ bảo trì','Gửi tên hàng chính xác, tài liệu thành phần sẵn có, lượng mỗi bình và giờ nhận để kiểm điều kiện hãng bay.'],
+      ],
+    },
     en: {
       destination: 'Oman',
       intro: 'When a maintenance job in Oman depends on a part from China, give us the site receiving date and flag any batteries or liquids before the supplier sends the cartons.',
@@ -59,6 +67,14 @@ export const sensitiveAirScenarios = {
     },
   },
   uae: {
+    vi: {
+      destination:'Các Tiểu vương quốc Ả Rập Thống nhất',
+      intro:'Với lô linh kiện gấp đến UAE, cung cấp đúng mã hàng và địa chỉ cuối. Khai các thành phần cần hãng bay kiểm trước khi lấy.',
+      scenarios:[
+        ['Phụ tùng có pin cho đội sửa','Gửi mã bộ phận và pin, thông số và cách lắp hoặc đóng tách. Nêu ngày công trình cần nhận.'],
+        ['Hộp chất lỏng hoặc vật tư kỹ thuật','Khai tên sản phẩm, thể tích mỗi hộp, số kiện và hồ sơ an toàn nếu có để kiểm điều kiện vận chuyển.'],
+      ],
+    },
     en: {
       destination: 'United Arab Emirates',
       intro: 'Consolidating orders from several Chinese suppliers for a UAE distributor? Identify restricted items by carton before pickup and state whether the receiving point is local or an onward handoff.',
@@ -119,6 +135,14 @@ export const sensitiveAirScenarios = {
     },
   },
   canada: {
+    vi: {
+      destination:'Canada',
+      intro:'Với phụ tùng cần gấp tại kho Canada, cung cấp địa chỉ và mã bưu chính. Khai rõ pin và vật tư bảo trì trước khi lấy.',
+      scenarios:[
+        ['Mô-đun pin thay thế để sửa tại chỗ','Gửi mã, thông số, tình trạng và cho biết pin đóng riêng hay đi cùng máy. Nêu nhà nhập khẩu và người nhận ở kho.'],
+        ['Vật tư bảo trì cho nhiều điểm sửa','Liệt kê mã, cỡ kiện và tài liệu an toàn sẵn có. Cho biết nơi nào cần trước và kiện nào có thể nhận sau.'],
+      ],
+    },
     th: {
       destination: 'แคนาดา',
       intro: 'กรณีส่งอะไหล่ด่วนไปคลังหรือทีมซ่อมในแคนาดา ให้แจ้งที่อยู่และรหัสไปรษณีย์ พร้อมแจงรายการแบตเตอรี่และวัสดุบำรุงรักษาก่อนนัดรับต้นทาง',
