@@ -5,6 +5,41 @@ import type { Language } from '../../i18n/translations';
 import { buildQuoteHref } from '../../lib/quoteLinks';
 import { trackEvent } from '../../lib/utils';
 import { consolidationShippingCopy } from './consolidationShippingCopy';
+import { servicePhotoDescription } from './ServicePhotoStrip';
+import { servicePhotos, type ServicePhotoId } from './servicePhotoSelection';
+import './consolidation-shipping.css';
+
+const seaPhotoAlt: Record<Language, string> = {
+  en: 'Crates and pallets being loaded into a shared shipping container',
+  zh: '木箱和托盘货正在装入海运拼箱集装箱',
+  es: 'Cajones y palés durante la carga de un contenedor compartido',
+  fr: 'Caisses et palettes en cours de chargement dans un conteneur partagé',
+  ru: 'Ящики и палеты при загрузке сборного контейнера',
+  ar: 'صناديق ومنصات أثناء تحميل حاوية شحن مشتركة',
+  pt: 'Caixas e paletes durante o carregamento de um contêiner compartilhado',
+  tr: 'Parsiyel yük konteynerine yüklenen sandık ve paletler',
+};
+
+const airPhotoLocation: Record<Language, string> = {
+  en: 'Air cargo loading in Ho Chi Minh City',
+  zh: '胡志明市机场空运装机现场',
+  es: 'Carga aérea en Ciudad Ho Chi Minh',
+  fr: 'Chargement aérien à Hô Chi Minh-Ville',
+  ru: 'Погрузка авиагруза в Хошимине',
+  ar: 'تحميل الشحن الجوي في مدينة هو تشي منه',
+  pt: 'Carregamento aéreo na Cidade de Ho Chi Minh',
+  tr: 'Ho Chi Minh şehrinde hava kargo yüklemesi',
+};
+
+function ServiceFieldPhoto({ id, language }: { id: ServicePhotoId; language: Language }) {
+  const photo = servicePhotos[id];
+  return (
+    <img src={photo.src} srcSet={photo.srcSet}
+      sizes="(max-width: 899px) calc(100vw - 32px), (max-width: 1280px) 47vw, 544px"
+      width={photo.width} height={photo.height} alt={servicePhotoDescription(id, language)}
+      loading="lazy" decoding="async" />
+  );
+}
 
 export default function ConsolidationShipping({ language, prefix }: { language: Language; prefix: string }) {
   const { heading, intro, warehouse, sea, air } = consolidationShippingCopy[language];
@@ -15,29 +50,40 @@ export default function ConsolidationShipping({ language, prefix }: { language: 
     : seaQuote;
 
   return (
-    <section id="consolidation-shipping" className="scroll-mt-24 border-b border-slate-200 bg-[#f6f7f9] py-10 sm:py-14" aria-labelledby="consolidation-shipping-title">
+    <section id="consolidation-shipping" className="consolidation-shipping" aria-labelledby="consolidation-shipping-title">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 id="consolidation-shipping-title" className="text-2xl font-black sm:text-3xl">{heading}</h2>
-        <p className="mt-3 max-w-3xl text-base leading-7 text-slate-700">{intro}</p>
+        <header className="consolidation-shipping-intro">
+          <h2 id="consolidation-shipping-title">
+            {heading.split('\n').map(phrase => <span key={phrase}>{phrase}</span>)}
+          </h2>
+          <p>{intro}</p>
+        </header>
 
-        <div id="warehouse-repacking" className="mt-6 rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
-          <h3 className="text-xl font-bold">{warehouse.title}</h3>
-          <ol className="mt-3 grid gap-3 lg:grid-cols-3">
+        <article id="warehouse-repacking" className="consolidation-story">
+          <h3>{warehouse.title}</h3>
+          <figure className="consolidation-story-photo">
+            <ServiceFieldPhoto id="25" language={language} />
+          </figure>
+          <ol className="consolidation-story-body consolidation-repack-steps">
             {warehouse.steps.map((step, index) => (
-              <li key={step} className="flex gap-3 border-t border-slate-200 pt-3 text-sm leading-6 text-slate-700">
-                <span className="shrink-0 font-bold text-[var(--ddnz-purple-strong)]">{index + 1}.</span>
-                <span>{step}</span>
+              <li key={step}>
+                <span aria-hidden="true">{index + 1}</span>
+                <p>{step}</p>
               </li>
             ))}
           </ol>
-        </div>
+        </article>
 
-        <div className="mt-4 grid items-start gap-4 lg:grid-cols-2">
-          <article id="ocean-lcl" className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
-            <h3 className="text-xl font-bold">{sea.title}</h3>
-            <p className="mt-3 text-sm leading-6 text-slate-700">{sea.fit}</p>
-            <p className="mt-3 text-sm leading-6 text-slate-700">{sea.pricing}</p>
-            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <article id="ocean-lcl" className="consolidation-story consolidation-story--sea">
+          <h3>{sea.title}</h3>
+          <figure className="consolidation-story-photo">
+            <img src="/media/lcl-20260920/loading-in-progress.webp" width={1200} height={1547} alt={seaPhotoAlt[language]}
+              loading="lazy" decoding="async" />
+          </figure>
+          <div className="consolidation-story-body">
+            <p>{sea.fit}</p>
+            <p>{sea.pricing}</p>
+            <div className="consolidation-story-actions">
               <DdnzPrimaryLink
                 to={lclQuote}
                 tracking
@@ -45,37 +91,43 @@ export default function ConsolidationShipping({ language, prefix }: { language: 
               >
                 {sea.quote}
               </DdnzPrimaryLink>
-              <Link to={prefix + '/services/lcl-shipping-from-china/'} className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[var(--ddnz-purple-strong)] underline underline-offset-4">
+              <Link to={prefix + '/services/lcl-shipping-from-china/'} className="consolidation-guide-link">
                 {sea.guide} <ArrowRight className="h-4 w-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
               </Link>
             </div>
-          </article>
+          </div>
+        </article>
 
-          <article id="air-replenishment" className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
-            <h3 className="text-xl font-bold">{air.title}</h3>
-            <p className="mt-3 text-sm leading-6 text-slate-700">{air.fit}</p>
-            <dl className="mt-4 grid gap-x-4 gap-y-3 sm:grid-cols-2">
+        <article id="air-replenishment" className="consolidation-story consolidation-story--air">
+          <h3>{air.title}</h3>
+          <figure className="consolidation-story-photo">
+            <ServiceFieldPhoto id="41" language={language} />
+            <figcaption>{airPhotoLocation[language]}</figcaption>
+          </figure>
+          <div className="consolidation-story-body">
+            <p>{air.fit}</p>
+            <ul className="consolidation-air-checks">
+              {air.checks.map(check => <li key={check}>{check}</li>)}
+            </ul>
+          </div>
+          <div className="consolidation-air-examples">
+            <dl>
               {air.examples.map(([category, detail]) => (
-                <div key={category} className="border-t border-slate-200 pt-2">
-                  <dt className="text-sm font-bold">{category}</dt>
-                  <dd className="mt-1 text-sm leading-6 text-slate-700">{detail}</dd>
+                <div key={category}>
+                  <dt>{category}</dt>
+                  <dd>{detail}</dd>
                 </div>
               ))}
             </dl>
-            <ul className="mt-4 list-disc space-y-2 ps-5 text-sm leading-6 text-slate-700">
-              {air.checks.map(check => <li key={check}>{check}</li>)}
-            </ul>
-            <div className="mt-4">
-              <DdnzPrimaryLink
-                to={airQuote}
-                tracking
-                onClick={() => trackEvent('quote_click', { cta_location: 'consolidation_air_replenishment', lead_goal: 'Freight Export' })}
-              >
-                {air.quote}
-              </DdnzPrimaryLink>
-            </div>
-          </article>
-        </div>
+            <DdnzPrimaryLink
+              to={airQuote}
+              tracking
+              onClick={() => trackEvent('quote_click', { cta_location: 'consolidation_air_replenishment', lead_goal: 'Freight Export' })}
+            >
+              {air.quote}
+            </DdnzPrimaryLink>
+          </div>
+        </article>
       </div>
     </section>
   );
