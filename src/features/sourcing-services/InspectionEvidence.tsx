@@ -1,9 +1,10 @@
+import { thaiInspectionEvidence } from './thaiCopy';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { inspectionEvidenceCopy } from './inspectionEvidenceCopy';
 
-export default function InspectionEvidence({ quoteHref }: { quoteHref: string }) {
+export default function InspectionEvidence({ quoteHref, locale }: { quoteHref: string; locale?: 'th' }) {
   const { language } = useLanguage();
-  const c = inspectionEvidenceCopy[language];
+  const c = locale === 'th' ? thaiInspectionEvidence : inspectionEvidenceCopy[language];
 
   return (
     <section id="inspection-evidence" className="scroll-mt-24 bg-[#f8f7f4] py-10 sm:py-14" dir={language === 'ar' ? 'rtl' : 'ltr'} aria-labelledby="inspection-evidence-title">

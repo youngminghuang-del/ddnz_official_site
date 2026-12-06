@@ -1,3 +1,4 @@
+import { thaiFieldStory } from '../features/sourcing-services/thaiCopy';
 import { useEffect, useRef, useState } from 'react';
 import ServicePhotoStrip, { servicePhotoDescription } from '../features/sourcing-services/ServicePhotoStrip';
 import { servicePhotoPlacement, servicePhotos } from '../features/sourcing-services/servicePhotoSelection';
@@ -21,9 +22,9 @@ const motionCopy: Record<Language, {
 };
 
 /** One passive scroll listener per mounted story; no scroll capture or autoplay. */
-export function FieldStory({ steps, inspection }: { steps: string[][]; inspection: boolean }) {
+export function FieldStory({ steps, inspection, locale }: { steps: string[][]; inspection: boolean; locale?: 'th' }) {
   const { language } = useLanguage();
-  const t = motionCopy[language];
+  const t = locale === 'th' ? thaiFieldStory : motionCopy[language];
   const root = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   useEffect(() => {

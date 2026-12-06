@@ -6,14 +6,19 @@ import { FreightExecutorRibbon, SiteHeaderFrame } from '../../components/SiteHea
 import { COMPANY } from '../../config/companyIdentity';
 import { navigationPath, siteLanguageNames, supportedNavigationLanguages } from '../../lib/productLanguageRouting';
 import type { ArticleHreflangSet } from '../../lib/notionArticleRouting';
-import { thaiPreviewBasePath, thaiRoutes } from './routes.mjs';
+import { thaiPreviewBasePath, thaiRoutes, thaiServiceRoutes } from './routes.mjs';
 
 const freightRole = 'DDNZ · ผลิตและส่งออก | HB · ให้บริการขนส่ง';
 const quoteLabel = 'ขอใบเสนอราคา';
+const sourcingLinks = [
+  { href: thaiServiceRoutes['supplier-search'], label: 'หาโรงงานในจีน' },
+  { href: thaiServiceRoutes['inspection-quality-control'], label: 'ตรวจคุณภาพสินค้าก่อนส่ง' },
+  { href: thaiServiceRoutes['consolidation-export'], label: 'รวมสินค้าและส่งออก' },
+];
 const siteLinks = [
   { href: thaiRoutes.home, label: 'หน้าแรก' },
   { href: thaiRoutes.home + '#product-categories', label: 'สินค้าและ OEM' },
-  { href: thaiRoutes.home + '#preview-process', label: 'ขั้นตอนการทำงาน' },
+  sourcingLinks[0],
   { href: thaiRoutes.home + '#home-freight', label: 'บริการขนส่ง' },
   { href: thaiRoutes.freight, label: 'ขนส่งจากจีนมาไทย' },
 ];
@@ -134,6 +139,12 @@ export function ThaiSiteFooter({ page, articleAlternates }: ThaiChromeProps) {
             <nav aria-label="สั่งผลิตและซื้อส่ง"><ul>
               <li><a href={thaiRoutes.home + '#product-categories'}>กลุ่มสินค้าหลักจากโรงงานจีน</a></li>
               <li><a href={thaiRoutes.home + '#preview-process'}>ขั้นตอนตั้งแต่ผลิตจนถึงส่งออก</a></li>
+            </ul></nav>
+          </details>
+          <details className="ddnz-footer__group">
+            <summary>บริการจัดซื้อจากจีน<ChevronDown size={17} aria-hidden="true" /></summary>
+            <nav aria-label="บริการจัดซื้อจากจีน"><ul>
+              {sourcingLinks.map(({ href, label }) => <li key={href}><a href={href}>{label}</a></li>)}
             </ul></nav>
           </details>
           <details className="ddnz-footer__group">

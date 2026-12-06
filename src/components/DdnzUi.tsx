@@ -19,16 +19,19 @@ export function DdnzPrimaryLink({
   onClick,
   className = '',
   tracking = false,
+  reloadDocument = false,
 }: {
   to: string;
   children: ReactNode;
   onClick?: () => void;
   className?: string;
   tracking?: boolean;
+  reloadDocument?: boolean;
 }) {
   return (
     <Link
       to={to}
+      reloadDocument={reloadDocument}
       onClick={onClick}
       data-analytics-tracked={tracking ? 'true' : undefined}
       className={`ddnz-button ddnz-button-primary ${className}`}

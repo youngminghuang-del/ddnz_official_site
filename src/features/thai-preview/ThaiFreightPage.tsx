@@ -5,7 +5,7 @@ import { SeaDeliveryOptions, SeaEvidenceGallery } from '../freight/candidate-mar
 import { thailandDeliveryCopy } from '../freight/candidate-markets/thailandDeliveryCopy';
 import { thaiFreightOptions, thaiFreightScenarios, thaiSearchCopy } from './copy';
 import ThaiFreightRates from './ThaiFreightRates';
-import { thaiRoutes } from './routes.mjs';
+import { thaiRoutes, thaiServiceRoutes } from './routes.mjs';
 import '../freight/freight.css';
 import '../freight/gulf-stories.css';
 import '../freight/country-editorial.css';
@@ -181,7 +181,7 @@ export default function ThaiFreightPage() {
           <div className="candidate-related">
             <a href="/services/sea-freight/" hrefLang="en">ขนส่งทางเรือแบบเต็มตู้ (ภาษาอังกฤษ) ↗</a>
             <a href="/services/lcl-shipping-from-china/" hrefLang="en">ขนส่งแบบไม่เต็มตู้ (ภาษาอังกฤษ) ↗</a>
-            <a href="/sourcing-services/consolidation-export/" hrefLang="en">รวมสินค้าจากหลายผู้ขาย (ภาษาอังกฤษ) ↗</a>
+            <a href={thaiServiceRoutes['consolidation-export']}>รวมสินค้าจากหลายผู้ขาย ↗</a>
           </div>
         </section>
       </div>

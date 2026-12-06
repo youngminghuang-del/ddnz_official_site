@@ -1,4 +1,5 @@
-import { thaiPreviewBasePath, thaiPreviewDestination, thaiRoutes } from '../src/features/thai-preview/routes.mjs';
+import { thaiPreviewBasePath, thaiPreviewDestination, thaiRoutes, thaiServiceKind } from '../src/features/thai-preview/routes.mjs';
+import { thaiServiceMetadata } from '../src/features/sourcing-services/thaiCopy';
 import { thaiSearchCopy } from '../src/features/thai-preview/copy';
 import { navigationStyles } from './lib/site-shell-styles.mjs';
 import { southConeChineseBuyer } from '../src/features/freight/southConeChineseBuyer';
@@ -2138,7 +2139,8 @@ function run() {
       if (lang === 'th' && !entry.path.startsWith('blog/')) {
         const thai = thaiPreviewDestination('/' + entry.path);
         if (!thai) throw new Error(`No Thai content for ${entry.path}`);
-        const copy = thaiSearchCopy[thai === thaiRoutes.home ? 'home' : thai === thaiRoutes.freight ? 'freight' : 'quote'];
+        const kind = thaiServiceKind(thai) as keyof typeof thaiServiceMetadata | undefined;
+        const copy = kind ? thaiServiceMetadata[kind] : thaiSearchCopy[thai === thaiRoutes.home ? 'home' : thai === thaiRoutes.freight ? 'freight' : 'quote'];
         const target = path.join(distDir, thai);
         fs.mkdirSync(target, { recursive: true });
         fs.writeFileSync(path.join(target, 'index.html'), injectSeoMeta(originalHtml, lang, entry.path, {

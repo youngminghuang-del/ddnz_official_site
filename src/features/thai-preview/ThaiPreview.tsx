@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useSubmit } from '@formspree/react';
 import { DDNZ_INQUIRY_FORM } from '../../config/inquiryForm';
+import IntentChoice, { intentCopy } from '../inquiry/IntentChoice';
+import { inquiryIntent } from '../inquiry/intent.mjs';
 import { ARTICLE_SITE_URL } from '../../lib/notionArticleRouting';
 import { includesThaiRelease } from './availability';
 import { ArrowRight, Check } from 'lucide-react';
@@ -8,13 +11,34 @@ import HomepageMain from '../../pages/HomepageMain';
 import HomepageSections from '../../pages/HomepageSections';
 import { ThaiHomepageScope, thaiDestinations, thaiIndustries } from './homeLocale';
 import { thaiFreightOptions, thaiFreightScenarios, thaiSearchCopy } from './copy';
-import { thaiRoutes } from './routes.mjs';
+import { thaiRoutes, thaiServiceKind } from './routes.mjs';
+import SourcingServicePage, { type SourcingServiceKind } from '../../pages/SourcingServicePage';
+import { thaiServiceMetadata } from '../sourcing-services/thaiCopy';
 import { ThaiSiteFooter, ThaiSiteHeader } from './ThaiSiteChrome';
 import ThaiFreightPage from './ThaiFreightPage';
 import { thaiFreightReference } from './ThaiFreightRates';
 import './thai-preview.css';
 
 const path = (name: string) => name.replace(/\/?$/, '/');
+
+function ThaiInquiry({ search, liveInquiry }: { search: string; liveInquiry: boolean }) {
+  const params = new URLSearchParams(search);
+  const [selectedGoal, setSelectedGoal] = useState<string | null>(null);
+  const hasContext = Boolean(inquiryIntent(params) || params.get('scenario') || params.get('shipmentType'));
+  if (!hasContext && !selectedGoal) {
+    return <IntentChoice locale="th" onChoose={setSelectedGoal} />;
+  }
+
+  if (selectedGoal) params.set('leadGoal', selectedGoal);
+  return <>
+    {!hasContext && <div className="thai-wrap pt-4">
+      <button type="button" onClick={() => setSelectedGoal(null)} className="min-h-11 text-sm font-semibold text-purple-800 underline">
+        {intentCopy.th[8]}
+      </button>
+    </div>}
+    <ThaiQuote search={params.toString()} liveInquiry={liveInquiry} />
+  </>;
+}
 function ThaiQuote({ search, liveInquiry }: { search: string; liveInquiry: boolean }) {
   const params = new URLSearchParams(search);
   const scenario = params.get('scenario');
@@ -22,6 +46,12 @@ function ThaiQuote({ search, liveInquiry }: { search: string; liveInquiry: boole
   const option = deliveryOption ?? thaiFreightScenarios.find(item => item.id === scenario);
   const rate = thaiFreightReference(params);
   const goal = params.get('leadGoal');
+  const source = params.get('source') || '';
+  const method = source === 'air_freight'
+    ? { service: 'Air', label: 'ขนส่งทางอากาศ' }
+    : source === 'lcl_shipping' || params.get('shipmentType') === 'LCL'
+      ? { service: 'Sea', shipmentType: 'LCL', label: 'ขนส่งทางเรือแบบไม่เต็มตู้ (LCL)' }
+      : null;
   const industry = params.get('industry') || '';
   const market = params.get('dest') || '';
   const marketName = thaiDestinations[market] ?? market;
@@ -63,7 +93,6 @@ function ThaiQuote({ search, liveInquiry }: { search: string; liveInquiry: boole
     }
     fields.set('Lead_Goal', filled('leadGoal'));
     fields.delete('leadGoal');
-    const source = params.get('source') || '';
     fields.set('Lead_Source', /^[a-z0-9_]{1,80}$/.test(source) ? source : 'thai_quote');
     if (industryName && Object.hasOwn(thaiIndustries, industry)) fields.set('Product_Category', industry);
     fields.set('Language', 'th');
@@ -117,6 +146,11 @@ function ThaiQuote({ search, liveInquiry }: { search: string; liveInquiry: boole
         {rate.container && <> · <bdi>{rate.container}</bdi></>}
         {rate.row && <> · <bdi>{rate.row}</bdi></>}
       </p>}
+      {kind === 'freight' && method && !option && !rate && <>
+        <p className="thai-prefill">วิธีขนส่งที่เลือก <strong>{method.label}</strong></p>
+        <input type="hidden" name="Selected_Service" value={method.service} />
+        {method.shipmentType && <input type="hidden" name="Shipment_Type" value={method.shipmentType} />}
+      </>}
       {kind === 'freight' && option && <>
         <p className="thai-prefill" data-scenario={option.id}>จุดส่งมอบที่เลือก <strong>{option.place}</strong></p>
         <input type="hidden" name="Destination_Context" value={option.destination} />
@@ -145,14 +179,19 @@ function ThaiQuote({ search, liveInquiry }: { search: string; liveInquiry: boole
 }
 
 export default function ThaiPreview({
-  pathname = window.location.pathname,
-  search = typeof window === 'undefined' ? '' : window.location.search,
+  pathname,
+  search,
   liveInquiry = includesThaiRelease && typeof window !== 'undefined' && window.location.origin === ARTICLE_SITE_URL,
 }: { pathname?: string; search?: string; liveInquiry?: boolean } = {}) {
-  const page = path(pathname);
+  const location = useLocation();
+  const query = search ?? location.search;
+  const page = path(pathname ?? location.pathname);
+  const serviceKind = thaiServiceKind(page) as SourcingServiceKind | undefined;
   const isFreight = page === thaiRoutes.freight;
   const isQuote = page === thaiRoutes.quote;
-  const searchCopy = isQuote ? thaiSearchCopy.quote : isFreight ? thaiSearchCopy.freight : thaiSearchCopy.home;
+  const searchCopy = serviceKind
+    ? thaiServiceMetadata[serviceKind]
+    : isQuote ? thaiSearchCopy.quote : isFreight ? thaiSearchCopy.freight : thaiSearchCopy.home;
 
   useEffect(() => {
     document.documentElement.lang = 'th';
@@ -167,8 +206,8 @@ export default function ThaiPreview({
   return <div className="ddnz-home thai-site" lang="th">
     <a className="ddnz-skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
     <ThaiSiteHeader page={page} />
-    {isFreight ? <ThaiFreightPage /> : isQuote
-      ? <main id="main-content" className="thai-preview"><ThaiQuote search={search} liveInquiry={liveInquiry} /></main>
+    {serviceKind ? <SourcingServicePage kind={serviceKind} locale="th" /> : isFreight ? <ThaiFreightPage /> : isQuote
+      ? <main id="main-content" className="thai-preview"><ThaiInquiry key={query} search={query} liveInquiry={liveInquiry} /></main>
       : <ThaiHomepageScope.Provider value>
           <HomepageMain><HomepageSections /></HomepageMain>
         </ThaiHomepageScope.Provider>}

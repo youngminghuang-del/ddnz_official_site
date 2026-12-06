@@ -31,12 +31,12 @@ import SEO from '../components/SEO';
 import SchemaMarkup from '../components/SchemaMarkup';
 import { DdnzEyebrow, DdnzPrimaryLink, DdnzSecondaryLink } from '../components/DdnzUi';
 import { useLanguage } from '../contexts/LanguageContext';
-import type { Language } from '../i18n/translations';
 import { buildQuoteHref } from '../lib/quoteLinks';
 import type { QuoteIntent } from '../lib/quoteLinks';
 import { trackEvent } from '../lib/utils';
 
-import { serviceCopy, type SourcingServiceKind } from '../features/sourcing-services/copy';
+import { thaiServiceShared, thaiServiceMetadata } from '../features/sourcing-services/thaiCopy';
+import { serviceCopy, type SourcingServiceKind, type SourcingServiceLocale } from '../features/sourcing-services/copy';
 export type { SourcingServiceKind } from '../features/sourcing-services/copy';
 
 type SharedCopy = {
@@ -51,7 +51,8 @@ type SharedCopy = {
   finalBody: string;
 };
 
-const sharedCopy: Record<Language, SharedCopy> = {
+const sharedCopy: Record<SourcingServiceLocale, SharedCopy> = {
+  th: thaiServiceShared,
   en: {
     services: 'Sourcing services', home: 'Home', fieldEvidence: 'Authorized field material · China origin', fullProcess: 'View the full six-checkpoint workflow', proofLabel: 'Accountable handoff',
     proofTitle: 'Every decision stays tied to a record.',
@@ -128,11 +129,13 @@ const detailHeroPhoto = {
   'consolidation-export': '24',
 } as const;
 
-const localePrefix: Record<Language, string> = { en: '', zh: '/zh-cn', ru: '/ru', fr: '/fr', es: '/es', ar: '/ar', pt: '/pt', tr: '/tr' };
+const localePrefix: Record<SourcingServiceLocale, string> = { th: '/th', en: '', zh: '/zh-cn', ru: '/ru', fr: '/fr', es: '/es', ar: '/ar', pt: '/pt', tr: '/tr' };
 const sequenceIcons = [FileSearch, Factory, Camera, PackageCheck];
-const processLabels: Record<Language, string> = { en: 'Process', zh: '流程', ru: 'Процесс', fr: 'Processus', es: 'Proceso', ar: 'العملية', pt: 'Processo', tr: 'Süreç' };
-export default function SourcingServicePage({ kind }: { kind: SourcingServiceKind }) {
-  const { language } = useLanguage();
+const processLabels: Record<SourcingServiceLocale, string> = { th: 'ขั้นตอน', en: 'Process', zh: '流程', ru: 'Процесс', fr: 'Processus', es: 'Proceso', ar: 'العملية', pt: 'Processo', tr: 'Süreç' };
+export default function SourcingServicePage({ kind, locale }: { kind: SourcingServiceKind; locale?: 'th' }) {
+  const { language: siteLanguage } = useLanguage();
+  const language = locale ?? siteLanguage;
+  const thai = language === 'th';
   const location = useLocation();
   const aligned = new URLSearchParams(location.search).get('review') !== 'baseline';
   const copy = serviceCopy[kind][language];
@@ -150,9 +153,9 @@ export default function SourcingServicePage({ kind }: { kind: SourcingServiceKin
     industry: spanishInspection ? 'Other' : undefined,
   });
   const canonicalPath = `${localePrefix[language]}/sourcing-services/${config.canonicalSlug}`;
-  const processPath = `${localePrefix[language]}/how-we-work`;
+  const processPath = thai ? '/how-we-work/' : `${localePrefix[language]}/how-we-work`;
 
-  const title = language === 'zh'
+  const title = thai ? thaiServiceMetadata[kind].title : language === 'zh'
     ? `${copy.eyebrow} | DDNZ Global`
     : language === 'ru'
       ? `${copy.eyebrow} в Китае | DDNZ Global`
@@ -168,20 +171,20 @@ export default function SourcingServicePage({ kind }: { kind: SourcingServiceKin
                 ? `Çin’de ${copy.eyebrow.toLocaleLowerCase('tr-TR')} | DDNZ Global`
                 : `${copy.eyebrow} from China | DDNZ Global`;
   const englishSupplier = language === 'en' && kind === 'supplier-search';
-  const description = englishSupplier ? englishSupplierSearch.description : copy.intro;
+  const description = thai ? thaiServiceMetadata[kind].description : englishSupplier ? englishSupplierSearch.description : copy.intro;
   const russianInspection = language === 'ru' && kind === 'inspection-quality-control';
 
   const breadcrumbs = englishSupplier ? englishSupplierSearch.breadcrumbs : russianInspection ? russianInspectionBreadcrumbs : language === 'ru' && kind === 'consolidation-export' ? russianConsolidationBreadcrumbs : undefined;
 
   return (
     <div className={`ddnz-home min-h-screen overflow-x-hidden bg-[#fbfaf7] text-[var(--ddnz-ink)] ${aligned ? 'sd-aligned sd-compact-service' : ''}`} dir={language === 'ar' ? 'rtl' : undefined}>
-      <SEO
+      {!thai && <SEO
         title={englishSupplier ? englishSupplierSearch.metaTitle : title}
         description={description}
         keywords={`${copy.eyebrow}, China sourcing service, supplier control China, DDNZ Global`}
         canonicalPath={canonicalPath}
         image={config.image}
-      />
+      />}
       <SchemaMarkup type="Service" data={{
         name: copy.eyebrow,
         serviceType: copy.eyebrow,
@@ -197,10 +200,10 @@ export default function SourcingServicePage({ kind }: { kind: SourcingServiceKin
         { name: copy.eyebrow, url: `https://www.ddnzglobal.com${canonicalPath}` },
       ] }} />
 
-      <SourcingHomepageNav />
+      {!thai && <SourcingHomepageNav />}
 
-      <main>
-        {import.meta.env.DEV && <div className="sd-review-bar">
+      <main id={thai ? 'main-content' : undefined}>
+        {!thai && import.meta.env.DEV && <div className="sd-review-bar">
           <span>独立预览 · 三个服务详情页风格统一 · 未上线</span>
           <Link to={`${location.pathname}${aligned ? '?review=baseline' : '?review=candidate'}`}>{aligned ? '对照原版' : '查看新版'}</Link>
         </div>}
@@ -208,15 +211,15 @@ export default function SourcingServicePage({ kind }: { kind: SourcingServiceKin
           <div className="sd-hero-wash absolute inset-0 bg-[radial-gradient(circle_at_18%_8%,rgba(118,60,156,.34),transparent_35rem),radial-gradient(circle_at_92%_88%,rgba(201,79,47,.24),transparent_28rem)]" aria-hidden="true" />
           <div className="sd-hero-inner relative mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1.05fr_.75fr] lg:items-center lg:px-8 lg:py-24">
             <div>
-              <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-300">
+              <nav aria-label={thai ? 'เส้นทางเมนู' : 'Breadcrumb'} className="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-300">
                 {breadcrumbs ? breadcrumbs.map(({ name, path }, index) => (
                   <span key={path} className="inline-flex gap-2">
                     {index > 0 && <span aria-hidden="true">/</span>}
                     {index === breadcrumbs.length - 1 ? <span aria-current="page">{name}</span> : <Link to={path}>{name}</Link>}
                   </span>
                 )) : <>
-                <Link to={localePrefix[language] || '/'} className="hover:text-white">{shared.home}</Link>
-                <span aria-hidden="true">/</span><Link to={`${localePrefix[language]}/sourcing-services/`}>{shared.services}</Link>
+                <Link to={localePrefix[language] || '/'} reloadDocument={thai} className="hover:text-white">{shared.home}</Link>
+                <span aria-hidden="true">/</span><Link to={thai ? '/sourcing-services/' : `${localePrefix[language]}/sourcing-services/`} reloadDocument={thai} hrefLang={thai ? 'en' : undefined}>{shared.services}{thai ? ' (อังกฤษ)' : ''}</Link>
                 </>}
               </nav>
               {!aligned && <div className="mt-8"><DdnzEyebrow icon={ServiceIcon} dark={!aligned}>{copy.eyebrow}</DdnzEyebrow></div>}
@@ -226,7 +229,7 @@ export default function SourcingServicePage({ kind }: { kind: SourcingServiceKin
               {russianInspection && <p className="mt-3 text-sm leading-6 text-slate-200">{russianInspectionBrief}</p>}
               <div className="sd-hero-actions mt-8 flex flex-col gap-3 sm:flex-row">
                 <DdnzPrimaryLink
-                  to={quoteHref}
+                  to={quoteHref} reloadDocument={thai}
                   onClick={() => trackEvent('quote_click', { cta_location: `${config.quoteSource}_hero`, lead_goal: config.intent })}
                   tracking
                 >
@@ -254,8 +257,8 @@ export default function SourcingServicePage({ kind }: { kind: SourcingServiceKin
           </div>
         </header>
         {aligned && <nav className="sd-service-nav" aria-label={shared.services}>
-          <Link to={`${localePrefix[language]}/sourcing-services/`}>{shared.services} ↗</Link>
-          {(Object.keys(serviceConfig) as SourcingServiceKind[]).map((service) => <Link key={service} aria-current={kind === service ? 'page' : undefined} to={`${localePrefix[language]}/sourcing-services/${service}/`}>{serviceCopy[service][language].eyebrow}</Link>)}
+          <Link to={thai ? '/sourcing-services/' : `${localePrefix[language]}/sourcing-services/`} reloadDocument={thai} hrefLang={thai ? 'en' : undefined}>{shared.services}{thai ? ' (อังกฤษ)' : ''} ↗</Link>
+          {(Object.keys(serviceConfig) as SourcingServiceKind[]).map((service) => <Link key={service} aria-current={kind === service ? 'page' : undefined} to={`${localePrefix[language]}/sourcing-services/${service}/`} reloadDocument={thai}>{serviceCopy[service][language].eyebrow}</Link>)}
         </nav>}
 
         <section id="service-scope" className="scroll-mt-24 border-b border-slate-200 bg-white py-16 sm:py-20">
@@ -279,10 +282,10 @@ export default function SourcingServicePage({ kind }: { kind: SourcingServiceKin
 
         {kind === 'consolidation-export' && <ConsolidationShipping language={language} prefix={localePrefix[language]} />}
         {spanishInspection && <SpanishInspectionScope quoteHref={quoteHref} />}
-        {inspection && <InspectionEvidence quoteHref={quoteHref} />}
-        {kind === 'supplier-search' && <SupplierBuyingGuide quoteHref={quoteHref} />}
+        {inspection && <InspectionEvidence quoteHref={quoteHref} locale={locale} />}
+        {kind === 'supplier-search' && <SupplierBuyingGuide quoteHref={quoteHref} locale={locale} />}
 
-        {aligned && (kind === 'consolidation-export' && language === 'zh' ? <FclSpeakerCaseZh quoteHref={quoteHref} /> : <ServiceCaseDetail kind={kind} quoteHref={quoteHref} />)}
+        {aligned && (kind === 'consolidation-export' && language === 'zh' ? <FclSpeakerCaseZh quoteHref={quoteHref} /> : <ServiceCaseDetail kind={kind} quoteHref={quoteHref} locale={locale} />)}
 
         <section className="sd-process bg-[#eef2f6] py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -334,16 +337,17 @@ export default function SourcingServicePage({ kind }: { kind: SourcingServiceKin
                   <li>Упаковочные листы и данные маркировки, если они уже есть.</li>
                   <li>Пункт назначения и нужна ли международная перевозка.</li>
                 </ul>
-                <Link to={quoteHref} className="mt-4 inline-flex min-h-11 items-center font-bold text-[var(--ddnz-purple-strong)] underline underline-offset-4">
+                <Link to={quoteHref} reloadDocument={thai} className="mt-4 inline-flex min-h-11 items-center font-bold text-[var(--ddnz-purple-strong)] underline underline-offset-4">
                   Отправить данные для расчёта консолидации
                 </Link>
               </div>
             )}
             <Link
               to={processPath}
+              reloadDocument={thai} hrefLang={thai ? 'en' : undefined}
               className="mt-6 inline-flex min-h-11 items-center text-sm font-black text-[var(--ddnz-purple-strong)] underline decoration-transparent underline-offset-4 transition hover:decoration-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ddnz-purple)]"
             >
-              {shared.fullProcess} <span aria-hidden="true" className="ml-2 rtl:ml-0 rtl:mr-2">→</span>
+              {shared.fullProcess}{thai ? ' (อังกฤษ)' : ''} <span aria-hidden="true" className="ml-2 rtl:ml-0 rtl:mr-2">→</span>
             </Link>
           </div>
         </section>
@@ -370,7 +374,7 @@ export default function SourcingServicePage({ kind }: { kind: SourcingServiceKin
           <div className="mx-auto flex max-w-7xl flex-col gap-7 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
             <div><h2 className="text-3xl font-black tracking-[-0.035em]">{shared.finalTitle}</h2><p className="mt-3 max-w-3xl leading-7 text-slate-300">{shared.finalBody}</p></div>
             <DdnzPrimaryLink
-              to={quoteHref}
+              to={quoteHref} reloadDocument={thai}
               onClick={() => trackEvent('quote_click', { cta_location: `${config.quoteSource}_final`, lead_goal: config.intent, path: location.pathname })}
               className="shrink-0 focus-visible:outline-white"
               tracking
@@ -382,7 +386,7 @@ export default function SourcingServicePage({ kind }: { kind: SourcingServiceKin
         {kind === 'consolidation-export' && <OperationsEvidence receiving locale={language} />}
       </main>
 
-      <Footer />
+      {!thai && <Footer />}
     </div>
   );
 }

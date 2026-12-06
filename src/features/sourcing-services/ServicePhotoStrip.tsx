@@ -1,11 +1,21 @@
 import { Maximize2 } from 'lucide-react';
-import type { Language } from '../../i18n/translations';
+import type { SourcingServiceLocale } from './copy';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { servicePhotos, type ServicePhotoId } from './servicePhotoSelection';
 import { photoLabels, servicePhotoAlt } from './servicePhotoCopy';
 
+const thaiPhotoDescriptions: Partial<Record<ServicePhotoId, string>> = {
+  '01': 'พื้นที่ผลิตอุปกรณ์ครัวร้านอาหาร',
+  '07': 'ตรวจฟิล์มกันรอยใต้โคมไฟที่โรงงาน',
+  '24': 'ถ่ายภาพสิ่งของภายในกล่องเพื่อบันทึกการตรวจ',
+  '25': 'เปิดกล่องขนส่งที่มีฉลากระบุสินค้า',
+  '34': 'บรรทุกสินค้าเข้าตู้คอนเทนเนอร์',
+  '41': 'บรรทุกพาเลตสินค้าทางอากาศ',
+  '48': 'งานพับแผ่นโลหะภายในโรงงาน',
+};
 const alternateLanguages = { es: 0, fr: 1, ru: 2, ar: 3, pt: 4, tr: 5 } as const;
-export function servicePhotoDescription(id: ServicePhotoId, language: Language) {
+export function servicePhotoDescription(id: ServicePhotoId, language: SourcingServiceLocale) {
+  if (language === 'th') return thaiPhotoDescriptions[id] ?? 'ภาพหน้างานของ DDNZ';
   return language === 'en' || language === 'zh'
     ? servicePhotos[id][language]
     : servicePhotoAlt[id][alternateLanguages[language]];

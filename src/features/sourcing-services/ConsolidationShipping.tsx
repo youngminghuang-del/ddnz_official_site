@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { DdnzPrimaryLink } from '../../components/DdnzUi';
-import type { Language } from '../../i18n/translations';
+import type { SourcingServiceLocale } from './copy';
 import { buildQuoteHref } from '../../lib/quoteLinks';
 import { trackEvent } from '../../lib/utils';
 import { consolidationShippingCopy } from './consolidationShippingCopy';
@@ -9,7 +9,8 @@ import { servicePhotoDescription } from './ServicePhotoStrip';
 import { servicePhotos, type ServicePhotoId } from './servicePhotoSelection';
 import './consolidation-shipping.css';
 
-const seaPhotoAlt: Record<Language, string> = {
+const seaPhotoAlt: Record<SourcingServiceLocale, string> = {
+  th: 'กำลังบรรจุลังไม้และพาเลตเข้าตู้สินค้ารวมแบบ LCL',
   en: 'Crates and pallets being loaded into a shared shipping container',
   zh: '木箱和托盘货正在装入海运拼箱集装箱',
   es: 'Cajones y palés durante la carga de un contenedor compartido',
@@ -20,7 +21,8 @@ const seaPhotoAlt: Record<Language, string> = {
   tr: 'Parsiyel yük konteynerine yüklenen sandık ve paletler',
 };
 
-const airPhotoLocation: Record<Language, string> = {
+const airPhotoLocation: Record<SourcingServiceLocale, string> = {
+  th: 'การบรรทุกสินค้าทางอากาศที่นครโฮจิมินห์',
   en: 'Air cargo loading in Ho Chi Minh City',
   zh: '胡志明市机场空运装机现场',
   es: 'Carga aérea en Ciudad Ho Chi Minh',
@@ -31,7 +33,7 @@ const airPhotoLocation: Record<Language, string> = {
   tr: 'Ho Chi Minh şehrinde hava kargo yüklemesi',
 };
 
-function ServiceFieldPhoto({ id, language }: { id: ServicePhotoId; language: Language }) {
+function ServiceFieldPhoto({ id, language }: { id: ServicePhotoId; language: SourcingServiceLocale }) {
   const photo = servicePhotos[id];
   return (
     <img src={photo.src} srcSet={photo.srcSet}
@@ -41,11 +43,11 @@ function ServiceFieldPhoto({ id, language }: { id: ServicePhotoId; language: Lan
   );
 }
 
-export default function ConsolidationShipping({ language, prefix }: { language: Language; prefix: string }) {
+export default function ConsolidationShipping({ language, prefix }: { language: SourcingServiceLocale; prefix: string }) {
   const { heading, intro, warehouse, sea, air } = consolidationShippingCopy[language];
   const seaQuote = buildQuoteHref({ intent: 'Freight Export', language, source: 'lcl_shipping' });
   const airQuote = buildQuoteHref({ intent: 'Freight Export', language, source: 'air_freight' });
-  const lclQuote = language === 'zh' || language === 'en'
+  const lclQuote = language === 'zh' || language === 'en' || language === 'th'
     ? seaQuote + '&freightRoute=1&shipmentType=LCL'
     : seaQuote;
 
@@ -85,14 +87,14 @@ export default function ConsolidationShipping({ language, prefix }: { language: 
             <p>{sea.pricing}</p>
             <div className="consolidation-story-actions">
               <DdnzPrimaryLink
-                to={lclQuote}
+                to={lclQuote} reloadDocument={language === 'th'}
                 tracking
                 onClick={() => trackEvent('quote_click', { cta_location: 'consolidation_ocean_lcl', lead_goal: 'Freight Export' })}
               >
                 {sea.quote}
               </DdnzPrimaryLink>
-              <Link to={prefix + '/services/lcl-shipping-from-china/'} className="consolidation-guide-link">
-                {sea.guide} <ArrowRight className="h-4 w-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
+              <Link to={(language === 'th' ? '' : prefix) + '/services/lcl-shipping-from-china/'} reloadDocument={language === 'th'} hrefLang={language === 'th' ? 'en' : undefined} className="consolidation-guide-link">
+                {sea.guide}{language === 'th' ? ' (อังกฤษ)' : ''} <ArrowRight className="h-4 w-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -120,7 +122,7 @@ export default function ConsolidationShipping({ language, prefix }: { language: 
               ))}
             </dl>
             <DdnzPrimaryLink
-              to={airQuote}
+              to={airQuote} reloadDocument={language === 'th'}
               tracking
               onClick={() => trackEvent('quote_click', { cta_location: 'consolidation_air_replenishment', lead_goal: 'Freight Export' })}
             >
