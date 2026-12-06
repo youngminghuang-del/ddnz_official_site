@@ -1,5 +1,5 @@
 import { thaiOperationsEvidence } from '../sourcing-services/thaiCopy';
-import { thaiServiceRoutes } from '../thai-preview/routes.mjs';
+import { thaiInternalLink, thaiServiceRoutes } from '../thai-preview/routes.mjs';
 import { useEffect } from 'react';
 import type { Language } from '../../i18n/translations';
 import './freight.css';
@@ -41,7 +41,7 @@ export default function OperationsEvidence({ locale = 'en', receiving = false }:
           <figcaption>{receiving ? t.receivingCaption : t.loadingCaption}</figcaption>
         </figure>
         <div>{steps.map(([title, body], i) => <article className="freight-check" key={title}><span>0{i + 1}</span><div><h3>{title}</h3><p>{body}</p></div></article>)}
-          <div className="freight-links"><a href={locale === 'th' ? (receiving ? '/services/sea-freight/' : thaiServiceRoutes['consolidation-export']) : `${prefix[locale]}/${receiving ? 'services/sea-freight/' : 'sourcing-services/consolidation-export/'}`} hrefLang={locale === 'th' && receiving ? 'en' : undefined}>{receiving ? t.seaLink : t.consolidationLink}{locale === 'th' && receiving ? ' (อังกฤษ)' : ''} →</a></div>
+          <div className="freight-links"><a href={locale === 'th' ? (receiving ? thaiInternalLink('/services/sea-freight/').href : thaiServiceRoutes['consolidation-export']) : `${prefix[locale]}/${receiving ? 'services/sea-freight/' : 'sourcing-services/consolidation-export/'}`} hrefLang={locale === 'th' ? 'th' : undefined}>{receiving ? t.seaLink : t.consolidationLink} →</a></div>
         </div>
       </div>
     </div>

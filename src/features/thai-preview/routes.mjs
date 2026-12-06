@@ -12,10 +12,23 @@ export function thaiServiceKind(pathname) {
 export const thaiRoutes = {
   home: '/th/',
   freight: '/th/shipping-from-china-to-thailand/',
+  egypt: '/th/shipping-from-china-to-egypt/',
+  guatemala: '/th/shipping-from-china-to-guatemala/',
+  syria: '/th/shipping-from-china-to-syria/',
+  newZealand: '/th/shipping-from-china-to-new-zealand/',
   quote: '/th/get-a-quote/',
   sourcing: '/th/sourcing-services/',
   products: '/th/products/',
   insights: '/th/insights/',
+  about: '/th/about/',
+  workflow: '/th/how-we-work/',
+  sea: '/th/services/sea-freight/',
+  lcl: '/th/services/lcl-shipping-from-china/',
+  dangerous: '/th/services/dangerous-goods-shipping-from-china/',
+  ddp: '/th/services/ddp-shipping-from-china/',
+  air: '/th/services/air-freight/',
+  fba: '/th/services/amazon-fba/',
+  warehouse: '/th/services/warehouse-services/',
   ...thaiServiceRoutes,
 };
 

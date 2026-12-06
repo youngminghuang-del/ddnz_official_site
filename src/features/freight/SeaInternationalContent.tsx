@@ -1,3 +1,5 @@
+import { ThaiBreadcrumbs } from '../thai-preview/pageIdentity';
+import { thaiInternalLink, thaiRoutes } from '../thai-preview/routes.mjs';
 import { FreightServiceBreadcrumb, FreightServiceIntro } from './FreightServiceIntro';
 import { seaServiceFrontCopy } from './seaServiceFrontCopy';
 import { FreightServicePhotos, seaCoverPhotoCopy } from './FreightServicePhotos';
@@ -18,6 +20,7 @@ export default function SeaInternationalContent({locale}:{locale:LclExtraLocale}
  const prefix=`/${locale}`, base='/media/freight-20260918/';
  const quote=`${prefix}/get-a-quote/?leadGoal=Freight+Export&source=sea_freight_fieldwork`;
  const regionPrefix=locale==='pt'||locale==='tr'?'':prefix;
+ const thai=locale==='th';
  const regionLanguageNote=locale==='pt'?'Guias regionais disponíveis em inglês.':locale==='tr'?'Bölgesel rehberler İngilizce olarak sunulmaktadır.':null;
  const chapters = [
   { href: '#choose-freight-service', label: front.choose },
@@ -27,7 +30,7 @@ export default function SeaInternationalContent({locale}:{locale:LclExtraLocale}
  ];
  return <main id="main-content" className="freight-editorial freight-next freight-service-modern sea-service" lang={locale} dir={locale==='ar'?'rtl':'ltr'}>
   <FreightServiceIntro locale={locale}
-    breadcrumb={<FreightServiceBreadcrumb locale={locale} current={front.title} />}
+    breadcrumb={locale==='th'?<ThaiBreadcrumbs route={thaiRoutes.sea} className="gulf-breadcrumb" />:<FreightServiceBreadcrumb locale={locale} current={front.title} />}
     eyebrow="FCL"
     title={front.title}
     subtitle={front.intro}
@@ -75,7 +78,7 @@ export default function SeaInternationalContent({locale}:{locale:LclExtraLocale}
   <section id="destination-records" className="freight-wrap freight-section"><h2>{c.arrivalTitle}</h2><div className="freight-arrival-films"><figure><video controls playsInline muted preload="none" src="/media/freight-additions-20260918/uganda.mp4" poster="/media/freight-additions-20260918/uganda.jpg" aria-label={c.arrival}/><figcaption>{c.arrival}</figcaption></figure></div></section>
   <section id="mixed-loads" className="freight-dark"><div className="freight-wrap freight-section"><h2>{c.mixedTitle}</h2><p className="freight-intro">{c.mixed}</p><a className="freight-cta" href={`${prefix}/services/lcl-shipping-from-china/#lcl-field-record`}>{c.lclLink} ↗</a></div></section>
   <section id="load-planning" className="freight-wrap freight-section"><div className="freight-planning-layout"><div><h2>{c.planTitle}</h2><p className="freight-intro">{c.plan}</p><a className="freight-cta" href={quote}>{c.quote} ↗</a></div><figure><a href={`${base}load-plan.png`} target="_blank" rel="noreferrer"><img src={`${base}load-plan.webp`} alt={c.simulation} loading="lazy"/></a><figcaption>{c.simulation}</figcaption></figure></div></section>
-  <section id="freight-destinations" className="freight-destination-band"><div className="freight-wrap freight-section"><h2>{c.destTitle}</h2>{regionLanguageNote&&<p className="mt-4">{regionLanguageNote}</p>}<div className="freight-destination-links">{['latin-america','west-africa','middle-east'].map((id,i)=><a key={id} href={`${regionPrefix}/shipping-from-china-to-${id}/`} hrefLang={regionLanguageNote?'en':locale}>{c.destinations[i]} ↗</a>)}</div><a className="freight-specialist-link" href={`${prefix}/services/dangerous-goods-shipping-from-china/`}>{c.specialist} →</a></div></section>
+  <section id="freight-destinations" className="freight-destination-band"><div className="freight-wrap freight-section"><h2>{c.destTitle}</h2>{regionLanguageNote&&<p className="mt-4">{regionLanguageNote}</p>}<div className="freight-destination-links">{['latin-america','west-africa','middle-east'].map((id,i)=><a key={id} {...(thai?thaiInternalLink(`/shipping-from-china-to-${id}/`):{href:`${regionPrefix}/shipping-from-china-to-${id}/`,hrefLang:regionLanguageNote?'en':locale})}>{c.destinations[i]}{thai && thaiInternalLink(`/shipping-from-china-to-${id}/`).hrefLang==='en'?' (ภาษาอังกฤษ)':''} ↗</a>)}</div><a className="freight-specialist-link" href={`${prefix}/services/dangerous-goods-shipping-from-china/`}>{c.specialist} →</a></div></section>
   <section id="rfq-form-section" className="freight-wrap freight-section freight-close"><h2>{c.close}</h2><p>{booking.brief}</p><p>{lclInternationalCopy[locale].scope}</p><a className="freight-cta" href={quote}>{c.quote} ↗</a><small>{c.signature}</small></section>
  <DoorDeliveryLink locale={locale} context="services/sea-freight"/><PacificCountryLinks locale={locale}/></main>;
 }

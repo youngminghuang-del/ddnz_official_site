@@ -30,9 +30,10 @@ function registrationFields(company: RegisteredCompany): RegistrationField[] {
   ];
 }
 
-export function RegistrationImage({ company, sizes }: { company: RegisteredCompany; sizes: string }) {
+export function RegistrationImage({ company, sizes, locale }: { company: RegisteredCompany; sizes: string; locale?: 'th' }) {
   const { language } = useLanguage();
-  const label = useThaiHomepage() ? 'ภาพเอกสารทะเบียนบริษัท' : companyCopy[language].image;
+  const thaiHome = useThaiHomepage();
+  const label = locale==='th'||thaiHome ? 'ภาพเอกสารทะเบียนบริษัท' : companyCopy[language].image;
   const asset = `/images/company/${company.id}-registry-20260929`;
   return (
     <>

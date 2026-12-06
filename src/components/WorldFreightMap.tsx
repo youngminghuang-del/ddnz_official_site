@@ -8,7 +8,7 @@ import { ArrowUpRight } from 'lucide-react';
 import type { Language } from '../i18n/translations';
 import { buildQuoteHref } from '../lib/quoteLinks';
 import { thaiMapCopy, thaiMapCountries, thaiMapLabels, thaiMapRegions } from '../features/thai-preview/homeCopy';
-import { thaiRoutes } from '../features/thai-preview/routes.mjs';
+import { thaiInternalLink } from '../features/thai-preview/routes.mjs';
 import copyData from './worldFreightCopy.json';
 import nodeData from './worldFreightNodes.json';
 import { newerCountryGuides, additionalNodes, additionalRegionNames, additionalRegions, recentCountryGuides, type CountryFreightGuide } from './worldFreightHomeNodes';
@@ -66,9 +66,10 @@ const homeLabels = {
 };
 
 function countryGuideLink(guide: CountryFreightGuide, language: 'zh' | 'en' | 'th') {
- if (language === 'th' && guide.country === 'thailand') return {href: thaiRoutes.freight, hrefLang: 'th'};
+ const path = `/shipping-from-china-to-${guide.country}/`;
+ if (language === 'th') return thaiInternalLink(path);
  return {
-  href: `${language === 'zh' ? '/zh-cn' : ''}/shipping-from-china-to-${guide.country}/`,
+  href: `${language === 'zh' ? '/zh-cn' : ''}${path}`,
   hrefLang: language === 'zh' ? 'zh-CN' : 'en',
  };
 }

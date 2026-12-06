@@ -5,7 +5,7 @@ import { SiteFooterContacts, SiteFooterFrame } from '../../components/Footer';
 import { FreightExecutorRibbon, SiteHeaderFrame } from '../../components/SiteHeaderFrame';
 import { COMPANY } from '../../config/companyIdentity';
 import { navigationPath, siteLanguageNames, supportedNavigationLanguages } from '../../lib/productLanguageRouting';
-import type { ArticleHreflangSet } from '../../lib/notionArticleRouting';
+import { canonicalSitePath, type ArticleHreflangSet } from '../../lib/notionArticleRouting';
 import { thaiPreviewBasePath, thaiRoutes, thaiServiceRoutes } from './routes.mjs';
 
 const freightRole = 'DDNZ · ผลิตและส่งออก | HB · ให้บริการขนส่ง';
@@ -41,7 +41,7 @@ function ThaiLanguageLinks({ page, inMenu = false, articleAlternates }: ThaiChro
   return <>
     {supportedNavigationLanguages(base).map(language => {
       const lang = language === 'zh' ? 'zh-CN' : language;
-      return <a key={language} className={linkClass} href={navigationPath(base, language)} lang={lang} hrefLang={lang} data-native-navigation>{siteLanguageNames[language]}</a>;
+      return <a key={language} className={linkClass} href={canonicalSitePath(navigationPath(base, language))} lang={lang} hrefLang={lang} data-native-navigation>{siteLanguageNames[language]}</a>;
     })}
     <a className={linkClass} href={page} aria-current="page" lang="th" hrefLang="th" data-native-navigation>ไทย</a>
   </>;
@@ -52,7 +52,7 @@ export function ThaiSiteHeader({ page, articleAlternates }: ThaiChromeProps) {
   const headerRef = useRef<HTMLElement>(null);
   const languageButton = useRef<HTMLButtonElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
-  const freight = page === thaiRoutes.freight;
+  const freight = page.startsWith('/th/shipping-from-china-to-') || page.startsWith('/th/services/');
   const languagesOpen = openMenu === 'language';
   const siteOpen = openMenu === 'site';
 
@@ -140,7 +140,8 @@ export function ThaiSiteFooter({ page, articleAlternates }: ThaiChromeProps) {
             <nav aria-label="สั่งผลิตและซื้อส่ง"><ul>
               <li><a href={thaiRoutes.products}>กลุ่มสินค้าหลักจากโรงงานจีน</a></li>
               <li><a href={thaiRoutes.insights}>บทความและคู่มือจัดซื้อ</a></li>
-              <li><a href={thaiRoutes.home + '#preview-process'}>ขั้นตอนตั้งแต่ผลิตจนถึงส่งออก</a></li>
+              <li><a href={thaiRoutes.about}>เกี่ยวกับ DDNZ</a></li>
+              <li><a href={thaiRoutes.workflow}>ขั้นตอนตั้งแต่ผลิตจนถึงส่งออก</a></li>
             </ul></nav>
           </details>
           <details className="ddnz-footer__group">
@@ -154,6 +155,9 @@ export function ThaiSiteFooter({ page, articleAlternates }: ThaiChromeProps) {
             <summary>ขนส่งจากจีนมาไทย<ChevronDown size={17} aria-hidden="true" /></summary>
             <nav aria-label="ขนส่งจากจีนมาไทย"><ul>
               <li><a href={thaiRoutes.freight}>เส้นทางขนส่งมายังประเทศไทย</a></li>
+              <li><a href={thaiRoutes.air}>ขนส่งทางอากาศจากจีน</a></li>
+              <li><a href={thaiRoutes.fba}>ขนส่งเข้าโกดัง Amazon FBA</a></li>
+              <li><a href={thaiRoutes.warehouse}>คลังสินค้าและรวมสินค้าในจีน</a></li>
               <li><a href={thaiRoutes.freight + '#arrival'}>เปรียบเทียบจุดส่งมอบ</a></li>
             </ul></nav>
           </details>

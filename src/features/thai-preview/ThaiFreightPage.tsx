@@ -6,7 +6,7 @@ import { thailandDeliveryCopy } from '../freight/candidate-markets/thailandDeliv
 import { thaiFreightOptions, thaiFreightScenarios, thaiSearchCopy } from './copy';
 import { ThaiBreadcrumbs } from './pageIdentity';
 import ThaiFreightRates from './ThaiFreightRates';
-import { thaiRoutes, thaiServiceRoutes } from './routes.mjs';
+import { thaiInternalLink, thaiRoutes, thaiServiceRoutes } from './routes.mjs';
 import '../freight/freight.css';
 import '../freight/gulf-stories.css';
 import '../freight/country-editorial.css';
@@ -64,7 +64,9 @@ const deliveryPhotos = [
   ['พนักงานสแกนฉลากกล่องที่คลังสินค้า', 'งานไม่เต็มตู้ควรเทียบฉลากกับรายการบรรจุสินค้าของผู้ขายแต่ละราย'],
 ];
 
-const quoteHref = (scenario: string) => thaiRoutes.quote + '?' + new URLSearchParams({ scenario });
+const quoteHref = (scenario?: string) => thaiRoutes.quote + '?' + new URLSearchParams(scenario
+  ? { scenario }
+  : { leadGoal: 'Freight Export', source: 'thailand_freight', dest: 'Thailand' });
 
 function ThaiQuoteScenarios() {
   const icons = [Ship, Truck, ClipboardList];
@@ -111,7 +113,7 @@ export default function ThaiFreightPage() {
           <p className="gulf-lede">นำเข้าสินค้าเพื่อเติมสต็อกในกรุงเทพฯ หรือส่งเครื่องจักรไปโรงงานทางภาคตะวันออก เปรียบเทียบการรับที่ท่าเรือแหลมฉบังกับการส่งถึงคลังหรือโรงงานตามที่อยู่จริง</p>
           <p className="candidate-hero-detail">เลือกขนส่งแบบเต็มตู้ (FCL) หรือไม่เต็มตู้ (LCL) ตามขนาด น้ำหนัก และกำหนดรับสินค้า</p>
           <div className="gulf-actions">
-            <a className="gulf-cta" href={thaiRoutes.quote}>{quoteAction} ↗</a>
+            <a className="gulf-cta" href={quoteHref()}>{quoteAction} ↗</a>
             <a className="gulf-secondary" href="#arrival">ดูทางเลือกการส่งมอบ <ArrowDown size={16} aria-hidden="true" /></a>
           </div>
         </CountryFreightHero>
@@ -156,7 +158,7 @@ export default function ThaiFreightPage() {
           <section id="factory-handoff" className="candidate-factory-handoff" aria-labelledby="thai-factory-handoff">
             <h3 id="thai-factory-handoff">เตรียมเครื่องจักรจากโรงงานจีนก่อนส่งไปแหลมฉบัง</h3>
             <ol>{factorySteps.map(([title, detail]) => <li key={title}><strong>{title}</strong><p>{detail}</p></li>)}</ol>
-            <a href="/services/sea-freight/" hrefLang="en">ดูบริการจองเรือจากจีน (ภาษาอังกฤษ) <ArrowRight size={16} aria-hidden="true" /></a>
+            <a {...thaiInternalLink('/services/sea-freight/')}>ดูบริการจองเรือจากจีน <ArrowRight size={16} aria-hidden="true" /></a>
           </section>
         </section>
         <section id="arrival" className="gulf-section">
@@ -176,10 +178,10 @@ export default function ThaiFreightPage() {
         <section className="gulf-section candidate-final">
           <h2>ส่งรายละเอียดเพื่อขอราคาตามจุดส่งมอบ</h2>
           <p data-freight-provider>DDNZ ประสานการรับสินค้าและการส่งออกในจีน ส่วน Heaven Born ตรวจเส้นทาง ขอบเขตบริการ และค่าใช้จ่ายของแต่ละเที่ยว</p>
-          <a className="gulf-cta" href={thaiRoutes.quote}>{quoteAction} ↗</a>
+          <a className="gulf-cta" href={quoteHref()}>{quoteAction} ↗</a>
           <div className="candidate-related">
-            <a href="/services/sea-freight/" hrefLang="en">ขนส่งทางเรือแบบเต็มตู้ (ภาษาอังกฤษ) ↗</a>
-            <a href="/services/lcl-shipping-from-china/" hrefLang="en">ขนส่งแบบไม่เต็มตู้ (ภาษาอังกฤษ) ↗</a>
+            <a {...thaiInternalLink('/services/sea-freight/')}>ขนส่งทางเรือแบบเต็มตู้ ↗</a>
+            <a {...thaiInternalLink('/services/lcl-shipping-from-china/')}>ขนส่งแบบไม่เต็มตู้ ↗</a>
             <a href={thaiServiceRoutes['consolidation-export']}>รวมสินค้าจากหลายผู้ขาย ↗</a>
           </div>
         </section>

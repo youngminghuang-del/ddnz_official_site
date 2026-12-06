@@ -1,5 +1,7 @@
 import { CountryGatewayMap } from '../../../components/FreightRouteMap';
 import { quoteLinkProps } from '../../../lib/quoteLinkPolicy.mjs';
+import { ThaiBreadcrumbs } from '../../thai-preview/pageIdentity';
+import { thaiRoutes } from '../../thai-preview/routes.mjs';
 import { egyptCopy } from './egyptCopy';
 
 const photos = [
@@ -11,25 +13,27 @@ const photos = [
 export default function EgyptFreightContent({ locale }: { locale: keyof typeof egyptCopy }) {
   const c = egyptCopy[locale];
   const arabic = locale === 'ar';
-  const prefix = arabic ? '/ar' : '';
+  const thai = locale === 'th';
+  const prefix = thai ? '/th' : arabic ? '/ar' : '';
   const seaPath = prefix + '/services/sea-freight/';
   const quote = (index: 0 | 1) => quoteLinkProps(prefix + '/get-a-quote/?' + new URLSearchParams({
     leadGoal: 'Freight Export',
     source: 'international_country',
     destinationText: c.quotes[index][2],
     notes: c.quotes[index][3],
+    ...(thai && { shipmentType: 'LCL', freightRoute: '1', deliveryScope: index === 0 ? 'terminal' : 'warehouse' }),
   }));
   const chapters = [['quotation', c.quoteNav], ['cost-transit', c.costsNav], ['preparation', c.documentsNav], ['route-photos', c.photoTitle]] as const;
 
   return <main id="main-content" lang={locale} dir={arabic ? 'rtl' : 'ltr'} className="country-editorial gulf-page candidate-freight" data-country-cargo-planning="egypt">
     <div className="gulf-wrap">
-      <nav className="gulf-breadcrumb" aria-label={arabic ? 'مسار التنقل' : 'Breadcrumb'} data-freight-breadcrumb>
+      {thai ? <ThaiBreadcrumbs route={thaiRoutes.egypt} className="gulf-breadcrumb" /> : <nav className="gulf-breadcrumb" aria-label={arabic ? 'مسار التنقل' : 'Breadcrumb'} data-freight-breadcrumb>
         <a href={prefix + '/'}>{arabic ? 'الرئيسية' : 'Home'}</a>
         <span aria-hidden="true"> / </span>
         <a href={seaPath}>{arabic ? 'الشحن البحري' : 'Sea freight'}</a>
         <span aria-hidden="true"> / </span>
         <span aria-current="page">{c.name}</span>
-      </nav>
+      </nav>}
       <header className="gulf-hero">
         <div className="gulf-hero-copy">
           <h1>{c.title}</h1>
@@ -41,7 +45,7 @@ export default function EgyptFreightContent({ locale }: { locale: keyof typeof e
         </div>
         <div className="candidate-hero-map"><CountryGatewayMap country="egypt" locale={locale} destination={c.name}/></div>
       </header>
-      <nav className="gulf-chapters" aria-label={arabic ? 'أقسام الصفحة' : 'On this page'}>
+      <nav className="gulf-chapters" aria-label={thai ? 'หัวข้อในหน้านี้' : arabic ? 'أقسام الصفحة' : 'On this page'}>
         {chapters.map(([id, label]) => <a key={id} href={'#' + id}>{label}</a>)}
       </nav>
       <section id="quotation" className="gulf-section">
@@ -66,8 +70,8 @@ export default function EgyptFreightContent({ locale }: { locale: keyof typeof e
           {c.documents.map(([title, text]) => <article key={title}><h3>{title}</h3><p>{text}</p></article>)}
         </div>
         <div className="candidate-related">
-          <a href="https://www.nafeza.gov.eg/en/faq/What%20is%20the%20Freight%20forwarder%20role%20in%20ACI%20process%20%3F/153">{c.reference} <span aria-hidden="true">↗</span></a>
-          <a href="/ar/blog/china-egypt-lcl-cost-acid/">{c.article} <span aria-hidden="true">↗</span></a>
+          <a href={thai ? "https://www.nafeza.gov.eg/web/m/docs-af091d8b410cfab6e59c5bd4a4ee04b32e6703fb968a65564f036fa8.pdf" : "https://www.nafeza.gov.eg/en/faq/What%20is%20the%20Freight%20forwarder%20role%20in%20ACI%20process%20%3F/153"}>{c.reference} <span aria-hidden="true">↗</span></a>
+          <a href="/ar/blog/china-egypt-lcl-cost-acid/" hrefLang="ar">{c.article} <span aria-hidden="true">↗</span></a>
         </div>
       </section>
       <section id="route-photos" className="gulf-section">

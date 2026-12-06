@@ -67,7 +67,7 @@ export function renderFreightShell(route: string, body: string) {
 
 
 export function renderThaiPage(route: string) {
-  return renderToStaticMarkup(<MemoryRouter initialEntries={[route]}><LanguageProvider initialLanguage="en"><ThaiPreview pathname={route} liveInquiry /></LanguageProvider></MemoryRouter>);
+  return renderToStaticMarkup(<MemoryRouter initialEntries={[route]}><LanguageProvider initialLanguage="en"><ThaiPreview pathname={route} /></LanguageProvider></MemoryRouter>);
 }
 
 export function renderCorePage(route: string) {

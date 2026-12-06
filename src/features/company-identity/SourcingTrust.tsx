@@ -1,18 +1,10 @@
 import { useLanguage } from '../../contexts/LanguageContext';
 import { navigationPath } from '../../lib/productLanguageRouting';
 import { thaiInternalLink } from '../thai-preview/routes.mjs';
+import { thaiAboutCopy } from './thaiCompanyCopy';
 import { aboutCopy } from './aboutCopy';
-const thaiTrust = {
- trust:'เลือกทีมจัดซื้อจากจีนอย่างไร', trustIntro:'ถามให้ชัดว่าใครจะคัดโรงงาน ตรวจสินค้า และส่งต่องานขนส่งสำหรับออเดอร์ของคุณ',
- checks:[
-  ['เทียบใบเสนอราคาที่ใช้เงื่อนไขเดียวกัน','ดูชื่อผู้ขาย ความตรงตามสเปก รายการที่รวม และเงื่อนไขการซื้อพร้อมกัน'],
-  ['ตรวจตามรุ่นและออเดอร์จริง','ตกลงตัวอย่างหรือสเปก ขอบเขตการตรวจ และเก็บผล ภาพถ่าย กับข้อที่ต้องแก้ก่อนอนุมัติ'],
-  ['ส่งต่องานขนส่งโดยมีข้อมูลครบ','เทียบจำนวนกล่อง เอกสารการแพ็ก และขอบเขตขนส่ง DDNZ ประสานการจัดซื้อ ส่วน HB ดูแลขนส่งระหว่างประเทศ'],
- ],
- process:'ดูขั้นตอนการทำงาน', nav:'รู้จัก DDNZ',
-};
 export default function SourcingTrust({onAbout = false, locale}: {onAbout?: boolean; locale?: 'th'}) {
- const {language}=useLanguage(); const c=locale==='th'?thaiTrust:aboutCopy[language];
+ const {language}=useLanguage(); const c=locale==='th'?thaiAboutCopy:aboutCopy[language];
  const link=(path:string)=>locale==='th'?thaiInternalLink(path):{href:navigationPath(path,language),hrefLang:undefined};
  const companyLink=link(onAbout?'/how-we-work/':'/about/');
  const paths=['/sourcing-services/supplier-search/','/sourcing-services/inspection-quality-control/','/sourcing-services/consolidation-export/'];

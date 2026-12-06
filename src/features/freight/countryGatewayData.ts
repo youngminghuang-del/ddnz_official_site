@@ -253,18 +253,22 @@ const usMapText: Record<Language, [string, string]> = {
  tr:['Limanlar ve iç bölge teslimi','Chicago bir iç bölge örneğidir. Teklifte boşaltma ya da demiryolu terminalini doğrulayın.'],
 };
 
+const thaiGatewayNames: Record<string, readonly string[]> = {
+ thailand: ['ท่าเรือแหลมฉบัง', 'ท่าเรือสยามคอมเมอร์เชียล (SSP)', 'ท่าเรือ KLN (Kerry)'],
+ egypt: egyptCopy.th.places,
+ guatemala: ['ท่าเรือเกตซัล', 'กัวเตมาลาซิตี (ส่งทางบก)'],
+ 'new-zealand': ['ออกแลนด์', 'ทอรังกา', 'ลิตเทลตัน'],
+ syria: ['ท่าเรือลาตาเกีย', 'ท่าเรือทาร์ทูส', 'ดามัสกัส (ส่งต่อทางบก)'],
+};
+
 export function countryGatewayLabels(country: string, language: Language | 'th') {
- if (country === 'thailand' && language === 'th') {
-  const names: Record<string, string> = {
-   'Laem Chabang': 'ท่าเรือแหลมฉบัง',
-   'Siam Commercial Seaport': 'ท่าเรือสยามคอมเมอร์เชียล (SSP)',
-   'KLN Seaport': 'ท่าเรือ KLN (Kerry)',
-  };
+ const thaiNames = Object.hasOwn(thaiGatewayNames,country) ? thaiGatewayNames[country] : undefined;
+ if (language === 'th' && thaiNames) {
   return {
    title: 'ท่าเรือและจุดรับสินค้า',
-   note: 'โปรดยืนยันท่าเรือและท่าเทียบเรือที่ใช้จริงตามใบจองเรือ',
-   ports: countryGateways.thailand.ports.map(([name, , longitude, latitude]) => ({
-    name: names[name] ?? name, coordinates: [longitude, latitude] as [number, number],
+   note: 'ตำแหน่งโดยประมาณสำหรับวางแผน โปรดยืนยันท่าเทียบเรือและที่อยู่ส่งมอบตามการจองจริง',
+   ports: countryGateways[country].ports.map(([name, , longitude, latitude], index) => ({
+    name: thaiNames[index] ?? name, coordinates: [longitude, latitude] as [number, number],
    })),
   };
  }

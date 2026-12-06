@@ -1,5 +1,16 @@
 import { ARTICLE_SITE_URL } from '../../lib/notionArticleRouting';
 import { thaiOverviewCopy } from '../overview/locales/th';
+import { egyptCopy } from '../freight/candidate-markets/egyptCopy';
+import { guatemalaThaiCopy } from '../freight/candidate-markets/guatemalaCopy';
+import { syriaCopy } from '../freight/candidate-markets/syriaCopy';
+import { newZealandCopy } from '../freight/candidate-markets/newZealandCopy';
+import { thaiWorkflow } from '../sourcing-services/thaiWorkflow';
+import { thaiAboutCopy } from '../company-identity/thaiCompanyCopy';
+import { thaiDdpHeroCopy } from '../freight/locales/ddp-th';
+import { seaServiceFrontCopy } from '../freight/seaServiceFrontCopy';
+import { lclInternationalCopy } from '../freight/lclInternationalCopy';
+import { dgInternationalCopy } from '../freight/dgInternationalCopy';
+import { thaiModernFreightCopy } from '../freight/locales/modern-th';
 import { thaiServiceMetadata } from '../sourcing-services/thaiCopy';
 import { thaiSearchCopy } from './copy';
 import { thaiRoutes, thaiServiceKind } from './routes.mjs';
@@ -23,6 +34,20 @@ export const thaiInsightsMeta = {
   description: 'ค้นหาบทความเรื่องหาโรงงานจีน เทียบราคา ตรวจสินค้าก่อนส่ง รวมสินค้า และวางแผนขนส่ง เลือกอ่านตามหัวข้อและภาษาต้นฉบับ',
 };
 
+const specialize = {
+  [thaiRoutes.ddp]: { crumb: 'ส่งถึงที่แบบ DDP', title: thaiDdpHeroCopy.title, description: thaiDdpHeroCopy.description },
+  [thaiRoutes.sea]: { crumb: 'ขนส่งทางเรือเต็มตู้', title: seaServiceFrontCopy.th.searchTitle, description: seaServiceFrontCopy.th.description },
+  [thaiRoutes.lcl]: { crumb: 'ขนส่งทางเรือไม่เต็มตู้', title: lclInternationalCopy.th.title, description: lclInternationalCopy.th.intro },
+  [thaiRoutes.dangerous]: { crumb: 'ขนส่งสินค้าอันตราย', title: dgInternationalCopy.th.title, description: dgInternationalCopy.th.intro },
+};
+
+const countries = {
+  [thaiRoutes.egypt]: egyptCopy.th,
+  [thaiRoutes.guatemala]: guatemalaThaiCopy,
+  [thaiRoutes.newZealand]: newZealandCopy.th,
+  [thaiRoutes.syria]: syriaCopy.th,
+};
+
 export function thaiPageIdentity(route: string) {
   const kind = thaiServiceKind(route) as keyof typeof thaiServiceMetadata | undefined;
   const service = kind ? thaiServiceMetadata[kind] : undefined;
@@ -33,15 +58,23 @@ export function thaiPageIdentity(route: string) {
     [thaiRoutes.sourcing]: { crumb: labels.sourcing, meta: thaiSourcingMeta },
     [thaiRoutes.products]: { crumb: labels.products, meta: { title: thaiOverviewCopy.productsMetaTitle, description: thaiOverviewCopy.productsIntro } },
     [thaiRoutes.insights]: { crumb: labels.insights, meta: thaiInsightsMeta },
+    [thaiRoutes.about]: { crumb: thaiAboutCopy.nav, meta: thaiAboutCopy },
+    [thaiRoutes.workflow]: { crumb: thaiWorkflow.eyebrow, meta: { title: thaiWorkflow.seoTitle, description: thaiWorkflow.seoDescription } },
   }[route];
-  const crumb = service?.breadcrumb ?? content.crumb;
-  const meta = service ?? content.meta;
+  const relative = route.slice(4, -1);
+  const freightService = Object.hasOwn(thaiModernFreightCopy, relative) ? relative as keyof typeof thaiModernFreightCopy : undefined;
+  const special = specialize[route];
+  const freightCopy = freightService ? thaiModernFreightCopy[freightService] : undefined;
+  const country = countries[route];
+  const crumb = service?.breadcrumb ?? freightCopy?.title ?? special?.crumb ?? country?.title ?? content.crumb;
+  const meta = service ?? (freightCopy ? { title: freightCopy.title + ' | DDNZ Global', description: freightCopy.intro } : special ?? (country ? { title: country.searchTitle, description: country.description } : content.meta));
   const items = route === thaiRoutes.home ? [] : [
     { name: labels.home, path: thaiRoutes.home },
     ...(kind ? [{ name: labels.sourcing, path: thaiRoutes.sourcing }] : []),
+    ...(route === thaiRoutes.ddp || country ? [{ name: 'ขนส่งทางเรือ', path: thaiRoutes.sea }] : []),
     { name: crumb, path: route },
   ];
-  return { meta, crumb, items, kind };
+  return { meta, crumb, items, kind, freightService };
 }
 
 export function ThaiBreadcrumbs({ route, className }: {
@@ -60,12 +93,13 @@ export function ThaiBreadcrumbs({ route, className }: {
 }
 
 export function ThaiPageSchema({ route }: { route: string }) {
-  const { meta, crumb, items, kind } = thaiPageIdentity(route);
+  const { meta, crumb, items, kind, freightService } = thaiPageIdentity(route);
   const url = ARTICLE_SITE_URL + route;
-  const isFreight = route === thaiRoutes.freight;
-  const isService = Boolean(kind || isFreight);
+  const country = route === thaiRoutes.freight ? 'ประเทศไทย' : countries[route]?.name;
+  const isFreightService = Boolean(country || freightService || specialize[route]);
+  const isService = Boolean(kind || isFreightService);
   const page = {
-    '@type': route === thaiRoutes.quote ? 'ContactPage' : route === thaiRoutes.insights ? 'CollectionPage' : 'WebPage',
+    '@type': route === thaiRoutes.quote ? 'ContactPage' : route === thaiRoutes.insights ? 'CollectionPage' : route === thaiRoutes.about ? 'AboutPage' : 'WebPage',
     '@id': url + '#webpage',
     url,
     name: meta.title,
@@ -74,6 +108,7 @@ export function ThaiPageSchema({ route }: { route: string }) {
     isPartOf: { '@id': ARTICLE_SITE_URL + '/#website' },
     ...(items.length ? { breadcrumb: { '@id': url + '#breadcrumb' } } : {}),
     ...(isService ? { mainEntity: { '@id': url + '#service' } } : {}),
+    ...(route === thaiRoutes.about ? { about: { '@id': ARTICLE_SITE_URL + '/#organization' } } : {}),
   };
   const graph: object[] = [page];
   if (items.length) graph.push({
@@ -90,10 +125,10 @@ export function ThaiPageSchema({ route }: { route: string }) {
     name: crumb,
     serviceType: crumb,
     description: meta.description,
-    provider: isFreight
+    provider: isFreightService
       ? { '@type': 'Organization', name: 'Heaven Born International Freight' }
       : { '@id': ARTICLE_SITE_URL + '/#organization' },
-    ...(isFreight ? { areaServed: { '@type': 'Country', name: 'ประเทศไทย' } } : {}),
+    ...(country ? { areaServed: { '@type': 'Country', name: country } } : {}),
   });
   if (route === thaiRoutes.home) graph.push(
     { '@type': 'Organization', '@id': ARTICLE_SITE_URL + '/#organization', name: 'DDNZ Global', url: ARTICLE_SITE_URL + '/' },

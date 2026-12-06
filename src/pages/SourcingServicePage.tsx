@@ -35,6 +35,7 @@ import { buildQuoteHref } from '../lib/quoteLinks';
 import type { QuoteIntent } from '../lib/quoteLinks';
 import { trackEvent } from '../lib/utils';
 
+import { thaiInternalLink } from '../features/thai-preview/routes.mjs';
 import { ThaiBreadcrumbs } from '../features/thai-preview/pageIdentity';
 import { thaiServiceShared, thaiServiceMetadata } from '../features/sourcing-services/thaiCopy';
 import { serviceCopy, type SourcingServiceKind, type SourcingServiceLocale } from '../features/sourcing-services/copy';
@@ -154,7 +155,7 @@ export default function SourcingServicePage({ kind, locale }: { kind: SourcingSe
     industry: spanishInspection ? 'Other' : undefined,
   });
   const canonicalPath = `${localePrefix[language]}/sourcing-services/${config.canonicalSlug}`;
-  const processPath = thai ? '/how-we-work/' : `${localePrefix[language]}/how-we-work`;
+  const processLink = thai ? thaiInternalLink('/how-we-work/') : {href:`${localePrefix[language]}/how-we-work`,hrefLang:undefined};
 
   const title = thai ? thaiServiceMetadata[kind].title : language === 'zh'
     ? `${copy.eyebrow} | DDNZ Global`
@@ -345,11 +346,11 @@ export default function SourcingServicePage({ kind, locale }: { kind: SourcingSe
               </div>
             )}
             <Link
-              to={processPath}
-              reloadDocument={thai} hrefLang={thai ? 'en' : undefined}
+              to={processLink.href}
+              reloadDocument={thai} hrefLang={processLink.hrefLang}
               className="mt-6 inline-flex min-h-11 items-center text-sm font-black text-[var(--ddnz-purple-strong)] underline decoration-transparent underline-offset-4 transition hover:decoration-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ddnz-purple)]"
             >
-              {shared.fullProcess}{thai ? ' (อังกฤษ)' : ''} <span aria-hidden="true" className="ml-2 rtl:ml-0 rtl:mr-2">→</span>
+              {shared.fullProcess} <span aria-hidden="true" className="ml-2 rtl:ml-0 rtl:mr-2">→</span>
             </Link>
           </div>
         </section>

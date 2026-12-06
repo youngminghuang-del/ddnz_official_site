@@ -1,3 +1,4 @@
+import { thaiFreightRoute } from '../inquiry/thaiQuoteCopy';
 import type { FreightQuoteService } from '../../lib/freightQuoteService';
 
 export const shipmentTypes = ['FCL', 'LCL'] as const;
@@ -77,7 +78,7 @@ const copy = {
 };
 
 export function freightRouteCopy(language: string) {
-  return copy[language === 'zh' || language === 'pt' ? language : 'en'];
+  return language === 'th' ? thaiFreightRoute : copy[language === 'zh' || language === 'pt' ? language : 'en'];
 }
 
 type RouteDetailsProps = {

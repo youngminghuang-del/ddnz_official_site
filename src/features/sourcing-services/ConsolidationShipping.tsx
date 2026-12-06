@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { thaiInternalLink } from '../thai-preview/routes.mjs';
 import { DdnzPrimaryLink } from '../../components/DdnzUi';
 import type { SourcingServiceLocale } from './copy';
 import { buildQuoteHref } from '../../lib/quoteLinks';
@@ -93,8 +94,8 @@ export default function ConsolidationShipping({ language, prefix }: { language: 
               >
                 {sea.quote}
               </DdnzPrimaryLink>
-              <Link to={(language === 'th' ? '' : prefix) + '/services/lcl-shipping-from-china/'} reloadDocument={language === 'th'} hrefLang={language === 'th' ? 'en' : undefined} className="consolidation-guide-link">
-                {sea.guide}{language === 'th' ? ' (อังกฤษ)' : ''} <ArrowRight className="h-4 w-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
+              <Link to={language === 'th' ? thaiInternalLink('/services/lcl-shipping-from-china/').href : prefix + '/services/lcl-shipping-from-china/'} reloadDocument={language === 'th'} hrefLang={language === 'th' ? 'th' : undefined} className="consolidation-guide-link">
+                {sea.guide} <ArrowRight className="h-4 w-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
               </Link>
             </div>
           </div>

@@ -8,13 +8,13 @@ import { quoteLinkProps } from '../../lib/quoteLinkPolicy.mjs';
 import { localePrefix } from './locales/index.mjs';
 import { lclDdpCopy } from './lclDdpCopy';
 
-export function LclDdpQuote({ locale, className = 'freight-cta' }: { locale: Language; className?: string }) {
+export function LclDdpQuote({ locale, className = 'freight-cta' }: { locale: Language | 'th'; className?: string }) {
   const copy = lclDdpCopy[locale];
   const query = new URLSearchParams({
     leadGoal: 'Freight Export',
     source: 'international_country',
     deliveryAssessment: '1',
-    ...((locale === 'zh' || locale === 'en') && {
+    ...((locale === 'zh' || locale === 'en' || locale === 'th') && {
       freightRoute: '1', shipmentType: 'LCL', deliveryScope: 'door', deliveryTerms: 'DDP',
     }),
     notes: copy.quoteNotes,
@@ -28,7 +28,7 @@ export function LclDdpQuote({ locale, className = 'freight-cta' }: { locale: Lan
 }
 
 export function LclDdpHero({ locale, breadcrumb, compareLabel }: {
-  locale: Language;
+  locale: Language | 'th';
   breadcrumb: ReactNode;
   compareLabel: string;
 }) {
@@ -66,7 +66,7 @@ export function LclDdpHero({ locale, breadcrumb, compareLabel }: {
   );
 }
 
-export function LclDdpScreening({ locale }: { locale: Language }) {
+export function LclDdpScreening({ locale }: { locale: Language | 'th' }) {
   const copy = lclDdpCopy[locale];
 
   return (

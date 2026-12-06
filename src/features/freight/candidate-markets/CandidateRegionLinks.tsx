@@ -1,3 +1,4 @@
+import { thaiInternalLink } from '../../thai-preview/routes.mjs';
 import southAfricaCopy from './southAfricaCopy.json';
 import {europeCandidateSlugs,pacificCountrySlugs,eastAsiaCountrySlugs,southeastAsiaCountrySlugs,candidatePath,candidateInfo,candidateLocalesFor,eastAfricaSlugs,sharedCopy,type CandidateLocale} from './model';
 const northernPortMarkets = ['belgium', 'poland', 'sweden'] as const;
@@ -44,7 +45,37 @@ const southeastAsiaHeading = {
  pt:'Frete marítimo para o Sudeste Asiático', tr:'Güneydoğu Asya’ya deniz taşımacılığı',
 };
 
-export function PacificCountryLinks({locale}:{locale:CandidateLocale}) {
+const thaiSeaGroups = [
+  ['ขนส่งทางเรือไปสหรัฐอเมริกา', ['united-states']],
+  ['ขนส่งทางเรือไปแคนาดา ออสเตรเลีย และนิวซีแลนด์', [...pacificCountrySlugs,'new-zealand']],
+  ['ขนส่งทางเรือไปญี่ปุ่นและเกาหลีใต้', eastAsiaCountrySlugs],
+  ['ขนส่งทางเรือไปเอเชียตะวันออกเฉียงใต้', southeastAsiaCountrySlugs],
+  ['ขนส่งทางเรือไปแอฟริกา', [...eastAfricaSlugs, 'uganda', 'egypt']],
+  ['ขนส่งทางเรือไปตะวันออกกลาง', ['syria']],
+  ['ขนส่งทางเรือไปอเมริกากลาง', ['guatemala']],
+  ['เส้นทางอื่น', ['italy', ...northernPortMarkets, 'morocco', 'turkey', 'south-africa']],
+] as const;
+const thaiSeaCountryCodes: Record<string, string> = {
+  'united-states':'US', canada:'CA', australia:'AU', 'new-zealand':'NZ', japan:'JP', 'south-korea':'KR',
+  vietnam:'VN', malaysia:'MY', singapore:'SG', thailand:'TH', indonesia:'ID', philippines:'PH',
+  kenya:'KE', tanzania:'TZ', uganda:'UG', egypt:'EG', italy:'IT', belgium:'BE', poland:'PL', sweden:'SE',
+  syria:'SY', guatemala:'GT', morocco:'MA', turkey:'TR', 'south-africa':'ZA',
+};
+const thaiRegions = new Intl.DisplayNames(['th'], { type: 'region' });
+
+export function PacificCountryLinks({locale}:{locale:CandidateLocale | 'th'}) {
+ if (locale === 'th') return <section className="freight-wrap freight-section">
+  {thaiSeaGroups.map(([title, countries])=><div className="mb-8" key={title}>
+   <h2>{title}</h2>
+   <div className="mt-4 flex flex-wrap gap-6">{countries.map(country=>{
+    const target=thaiInternalLink(candidatePath(country,'en'));
+    return <a key={country} className="underline underline-offset-4" {...target}>
+     {thaiSeaCountryCodes[country] ? thaiRegions.of(thaiSeaCountryCodes[country]) : candidateInfo(country,'en').name}
+     {target.hrefLang==='en'?' (ภาษาอังกฤษ)':''} ↗
+    </a>;
+   })}</div>
+  </div>)}
+ </section>;
  const heading = {en:'Sea freight to Canada and Australia',zh:'加拿大与澳大利亚海运',es:'Flete marítimo a Canadá y Australia',fr:'Fret maritime vers le Canada et l’Australie',ru:'Морской фрахт в Канаду и Австралию',ar:'الشحن البحري إلى كندا وأستراليا',pt:'Frete marítimo para Canadá e Austrália',tr:'Kanada ve Avustralya’ya deniz taşımacılığı'}[locale];
  return <section className="freight-wrap freight-section">
   <h2>{usHeading[locale]}</h2>

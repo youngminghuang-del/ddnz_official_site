@@ -1,4 +1,4 @@
-import { thaiRoutes } from '../thai-preview/routes.mjs';
+import { thaiInternalLink, thaiRoutes } from '../thai-preview/routes.mjs';
 import { useThaiHomepage } from '../thai-preview/homeLocale';
 import type { Language } from '../../i18n/translations';
 import HomeOneTeamBridge from '../../components/HomeOneTeamBridge';
@@ -67,7 +67,7 @@ function HomeFreightServices({ language }: { language: keyof typeof copy }) {
               <ul>
                 {links.map(({ path, name, detail }) => (
                   <li key={path}>
-                    <a href={navigationPath(path, language === 'th' ? 'en' : language)} hrefLang={language === 'th' ? 'en' : undefined}>
+                    <a {...(language === 'th' ? thaiInternalLink(path) : { href: navigationPath(path,language) })}>
                       <span><strong>{name[index]}</strong><small>{detail[index]}</small></span>
                       <ArrowUpRight size={16} strokeWidth={1.65} aria-hidden="true" />
                     </a>

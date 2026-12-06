@@ -1,3 +1,6 @@
+import { ThaiBreadcrumbs } from '../thai-preview/pageIdentity';
+import { thaiInternalLink, thaiRoutes } from '../thai-preview/routes.mjs';
+import { thaiModernFreightCopy, thaiModernFreightShared } from './locales/modern-th';
 import {DoorDeliveryLink} from './DoorDeliveryContent';
 import ptCopy from './locales/modern-pt.json';
 import trCopy from './locales/modern-tr.json';
@@ -7,9 +10,10 @@ import { freightLanguagePrefix } from './freightLanguages';
 import { modernizedFreightServicePaths, type ModernFreightServicePath } from './modernServiceRoutes';
 export { modernizedFreightServicePaths } from './modernServiceRoutes';
 export type { ModernFreightServicePath } from './modernServiceRoutes';
-type ModernServiceLocale = Language;
+type ModernServiceLocale = Language | 'th';
 
-const entebbeLinkLabel: Record<Language, string> = {
+const entebbeLinkLabel: Record<ModernServiceLocale, string> = {
+  th: 'ขนส่งทางอากาศไปสนามบินเอนเทบเบ ยูกันดา (EBB)',
   en: 'Air freight to Entebbe, Uganda (EBB)',
   zh: '乌干达恩德培（EBB）空运',
   fr: 'Fret aérien vers Entebbe, Ouganda (EBB)',
@@ -54,6 +58,7 @@ type SharedCopy = {
 };
 
 const shared: Record<ModernServiceLocale, SharedCopy> = {
+  th: thaiModernFreightShared,
   pt: ptCopy.shared as SharedCopy,
   tr: trCopy.shared as SharedCopy,
   en: {
@@ -120,6 +125,7 @@ const shared: Record<ModernServiceLocale, SharedCopy> = {
 
 const serviceCopy: Record<ModernFreightServicePath, Record<ModernServiceLocale, ServiceCopy>> = {
   'services/air-freight': {
+    th: thaiModernFreightCopy['services/air-freight'],
     pt: ptCopy['services/air-freight'] as ServiceCopy,
     tr: trCopy['services/air-freight'] as ServiceCopy,
     en: { title: 'Air freight from China.', tag: 'Urgent cargo, with the acceptance checked first.', intro: 'Choose express, standard or economy air only after chargeable weight, carrier acceptance and destination handover are clear.', decisionTitle: 'Speed is one variable. Acceptance is the gate.', decisions: [['Express / priority', 'For time-critical replenishment after flight and cargo acceptance are confirmed.'], ['Standard air', 'Balance schedule and cost around a confirmed departure window.'], ['Economy consolidation', 'Use consolidated air when the cargo can wait for the planned build-up.']], checks: ['Origin airport and available routing', 'Actual and volumetric chargeable weight', 'Carrier acceptance and packing requirements', 'Arrival, clearance and final-delivery responsibility'], brief: ['Commodity and HS code if known', 'Piece count, dimensions and gross weight', 'Supplier city and cargo-ready date', 'Destination airport or full delivery address'], close: 'Put the cargo facts before the flight promise.' },
@@ -130,6 +136,7 @@ const serviceCopy: Record<ModernFreightServicePath, Record<ModernServiceLocale, 
     ar: { title: 'الشحن الجوي من الصين.', tag: 'الشحنة العاجلة تبدأ أولاً بتأكيد القبول.', intro: 'يُختار السريع أو القياسي أو الاقتصادي بعد تحديد الوزن المحاسبي وقبول الناقل وتسليم الوجهة.', decisionTitle: 'السرعة متغيرة، أما القبول فهو شرط.', decisions: [['سريع / أولوية', 'للتجديد العاجل بعد تأكيد الرحلة وقبول البضاعة.'], ['شحن جوي قياسي', 'موازنة الوقت والتكلفة وفق نافذة مغادرة مؤكدة.'], ['تجميع اقتصادي', 'للبضاعة التي يمكنها انتظار تجميع الحمولة الجوية.']], checks: ['مطار المنشأ والمسار المتاح', 'الوزن الفعلي والحجمي المحاسبي', 'قبول الناقل ومتطلبات التغليف', 'الوصول والتخليص ومسؤولية التسليم'], brief: ['وصف البضاعة ورمز HS إن توفر', 'عدد الطرود والأبعاد والوزن الإجمالي', 'مدينة المورد وموعد جاهزية البضاعة', 'مطار الوجهة أو عنوان التسليم الكامل'], close: 'بيانات البضاعة أولاً، ثم وعد الرحلة.' },
   },
   'services/amazon-fba': {
+    th: thaiModernFreightCopy['services/amazon-fba'],
     pt: ptCopy['services/amazon-fba'] as ServiceCopy,
     tr: trCopy['services/amazon-fba'] as ServiceCopy,
     en: { title: 'Amazon FBA logistics from China.', tag: 'Prep, transport and appointment—one controlled handover.', intro: 'Build the plan around the shipment ID, carton rules, importer setup and receiving appointment instead of treating FBA as an ordinary door delivery.', decisionTitle: 'Choose where DDNZ enters the workflow.', decisions: [['Prep only', 'Receive, count, label and prepare cartons against the supplied FBA plan.'], ['Sea + final delivery', 'Plan economical replenishment with destination clearance and appointment scope confirmed.'], ['Air + final delivery', 'Protect urgent stock only after chargeable weight and receiving rules are checked.']], checks: ['FNSKU, carton and pallet requirements', 'Importer, tax and customs responsibility', 'Shipment plan and destination warehouse code', 'Appointment, last-mile method and delivery evidence'], brief: ['Marketplace and destination warehouse code', 'SKU list, carton count and shipment plan', 'Label files and preparation instructions', 'Cargo-ready date and requested arrival window'], close: 'Plan the receiving rules before the replenishment route.' },
@@ -140,6 +147,7 @@ const serviceCopy: Record<ModernFreightServicePath, Record<ModernServiceLocale, 
     ar: { title: 'لوجستيات Amazon FBA من الصين.', tag: 'التجهيز والنقل والموعد ضمن تسليم واحد مضبوط.', intro: 'تُبنى الخطة على Shipment ID وقواعد الكراتين والمستورد وموعد الاستلام، لا كأنها توصيل عادي إلى الباب.', decisionTitle: 'اختر أين تبدأ مسؤولية DDNZ.', decisions: [['تجهيز FBA فقط', 'استلام وعدّ ووسم وتجهيز الكراتين وفق خطة FBA المقدمة.'], ['بحري + تسليم نهائي', 'تجديد اقتصادي بعد تأكيد التخليص وموعد المستودع.'], ['جوي + تسليم نهائي', 'تجديد عاجل بعد فحص الوزن المحاسبي وقواعد الاستلام.']], checks: ['متطلبات FNSKU والكراتين والمنصات', 'المستورد والضرائب ومسؤولية الجمارك', 'Shipment plan ورمز مستودع الوجهة', 'الموعد وآخر ميل ودليل التسليم'], brief: ['السوق ورمز مستودع الوجهة', 'قائمة SKU وعدد الكراتين وShipment plan', 'ملفات الملصقات وتعليمات Prep', 'موعد الجاهزية ونافذة الاستلام المطلوبة'], close: 'قواعد الاستلام أولاً، ثم مسار التجديد.' },
   },
   'services/warehouse-services': {
+    th: thaiModernFreightCopy['services/warehouse-services'],
     pt: ptCopy['services/warehouse-services'] as ServiceCopy,
     tr: trCopy['services/warehouse-services'] as ServiceCopy,
     en: { title: 'Warehouse and consolidation in China.', tag: 'One origin-control point for several suppliers.', intro: 'Receive, identify, check and prepare supplier batches before export—without losing track of what arrived, what changed or what was released.', decisionTitle: 'Use the warehouse as a control point, not a waiting room.', decisions: [['Receiving control', 'Record carton count, supplier reference and visible packing condition on arrival.'], ['Multi-supplier consolidation', 'Keep batches identified until the complete shipment is reconciled.'], ['Export preparation', 'Coordinate repacking, marks, inspection handover and loading against the release plan.']], checks: ['Inbound count and visible condition', 'Supplier-batch identification and exceptions', 'Approved repacking, labels and inspection scope', 'Released quantity, loading record and dispatch handover'], brief: ['Supplier list and pickup or delivery locations', 'Packing lists, carton or pallet counts', 'Cargo-ready dates for each supplier', 'Inspection, repacking and outbound requirements'], close: 'Turn several supplier handovers into one export record.' },
@@ -155,6 +163,7 @@ type ServiceMediaCopy = { hero: string; evidence: string[] };
 
 const serviceMediaCopy: Record<ModernFreightServicePath, Record<ModernServiceLocale, ServiceMediaCopy>> = {
   'services/air-freight': {
+    th: thaiModernFreightCopy['services/air-freight'].media,
     pt: ptCopy['services/air-freight'].media as ServiceMediaCopy,
     tr: trCopy['services/air-freight'].media as ServiceMediaCopy,
     en: { hero: 'Cargo receiving before air-freight review', evidence: ['Cargo identity and packing review', 'Carton mark and shipment-data check', 'Restraint before origin dispatch'] },
@@ -165,6 +174,7 @@ const serviceMediaCopy: Record<ModernFreightServicePath, Record<ModernServiceLoc
     ar: { hero: 'استلام البضاعة قبل مراجعة الشحن الجوي', evidence: ['فحص هوية البضاعة والتغليف', 'مراجعة علامات الكراتين وبيانات الشحنة', 'تثبيت الحمولة قبل المغادرة من المنشأ'] },
   },
   'services/amazon-fba': {
+    th: thaiModernFreightCopy['services/amazon-fba'].media,
     pt: ptCopy['services/amazon-fba'].media as ServiceMediaCopy,
     tr: trCopy['services/amazon-fba'].media as ServiceMediaCopy,
     en: { hero: 'Barcode and carton-mark review in China', evidence: ['Carton count at receiving', 'Visible-condition and preparation review', 'Export packing and protection'] },
@@ -175,6 +185,7 @@ const serviceMediaCopy: Record<ModernFreightServicePath, Record<ModernServiceLoc
     ar: { hero: 'مراجعة الباركود وعلامات الكراتين في الصين', evidence: ['عدّ الكراتين عند الاستلام', 'فحص الحالة الظاهرة ومتطلبات التجهيز', 'تغليف التصدير والحماية'] },
   },
   'services/warehouse-services': {
+    th: thaiModernFreightCopy['services/warehouse-services'].media,
     pt: ptCopy['services/warehouse-services'].media as ServiceMediaCopy,
     tr: trCopy['services/warehouse-services'].media as ServiceMediaCopy,
     en: { hero: 'Pallet-batch inspection before consolidation', evidence: ['Inbound count and visible condition', 'Supplier-batch identity check', 'Dispatch and loading handover'] },
@@ -201,7 +212,8 @@ const serviceMedia: Record<ModernFreightServicePath, { hero: string; evidence: s
   },
 };
 
-const airWarehouseIllustration: Record<Language, string> = {
+const airWarehouseIllustration: Record<ModernServiceLocale, string> = {
+  th: 'ภาพประกอบงานในคลังสินค้า',
   en: 'Warehouse handling · illustrative scene',
   zh: '仓储作业 · 场景示意',
   es: 'Operaciones de almacén · imagen ilustrativa',
@@ -212,28 +224,38 @@ const airWarehouseIllustration: Record<Language, string> = {
   ar: 'عمليات المستودع · صورة توضيحية',
 };
 
-export function modernFreightServiceMetadata(path: ModernFreightServicePath, language: Language) {
+const thaiRelatedServices: Record<ModernFreightServicePath, { href: string; label: string }> = {
+  'services/air-freight': { href: thaiRoutes.warehouse, label: 'เตรียมสินค้าและรวมออเดอร์ที่โกดังในจีน' },
+  'services/amazon-fba': { href: thaiRoutes.air, label: 'เปรียบเทียบทางเลือกเติมสต็อกด้วยขนส่งทางอากาศ' },
+  'services/warehouse-services': { href: thaiRoutes.fba, label: 'ดูการเตรียมสินค้าและนัดส่งเข้าโกดัง Amazon FBA' },
+};
+
+export function modernFreightServiceMetadata(path: ModernFreightServicePath, language: ModernServiceLocale) {
   const locale = language as ModernServiceLocale;
   const copy = serviceCopy[path][locale];
   return { title: `${copy.title.replace(/\.$/, '')} | DDNZ Global`, desc: copy.intro, keywords: '' };
 }
 
-export default function ModernFreightServiceContent({ path, language }: { path: ModernFreightServicePath; language: Language }) {
+export default function ModernFreightServiceContent({ path, language }: { path: ModernFreightServicePath; language: ModernServiceLocale }) {
   const locale = language as ModernServiceLocale;
   const c = serviceCopy[path][locale];
   const s = shared[locale];
   const media = serviceMedia[path];
   const mediaCopy = serviceMediaCopy[path][locale];
   const heroCaption = path === 'services/air-freight' ? airWarehouseIllustration[language] : mediaCopy.hero;
-  const prefix = freightLanguagePrefix(language);
+  const thai = locale === 'th';
+  const prefix = language === 'th' ? '/th' : freightLanguagePrefix(language);
+  const uganda = thai ? thaiInternalLink('/shipping-from-china-to-uganda/#quotation')
+    : { href: `${prefix}/shipping-from-china-to-uganda/#quotation`, hrefLang: undefined };
   const slug = path.split('/').at(-1) || 'freight-service';
   const quote = `${prefix}/get-a-quote/?leadGoal=Freight+Export&source=${slug.replaceAll('-', '_')}&notes=${encodeURIComponent(c.title)}`;
 
-  const airQuote = path === 'services/air-freight' && (language === 'en' || language === 'zh');
+  const airQuote = path === 'services/air-freight' && (language === 'en' || language === 'zh' || thai);
   const primaryQuote = airQuote ? quote + '&freightRoute=1' : quote;
-  const primaryLabel = airQuote ? (language === 'zh' ? '按目的地询空运报价' : 'Get an air freight quote') : s.primary;
+  const primaryLabel = airQuote ? (language === 'zh' ? '按目的地询空运报价' : thai ? 'ขอราคาขนส่งทางอากาศ' : 'Get an air freight quote') : s.primary;
 
   return <main id="main-content" className="freight-editorial freight-next freight-service-modern" lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
+    {thai && <ThaiBreadcrumbs route={`/th/${path}/`} className="freight-wrap py-4 text-sm" />}
     <header className="freight-cover freight-service-cover">
       <div className="freight-cover-copy">
         <p className="freight-kicker">DDNZ / HEAVEN BORN · {c.title}</p>
@@ -255,7 +277,7 @@ export default function ModernFreightServiceContent({ path, language }: { path: 
         {c.decisions.map(([title, body], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{body}</p></article>)}
       </div>
       {path === 'services/air-freight' && <div className="freight-links mt-6">
-        <a href={`${prefix}/shipping-from-china-to-uganda/#quotation`}>{entebbeLinkLabel[language]} <span aria-hidden="true">↗</span></a>
+        <a {...uganda}>{entebbeLinkLabel[language]}{uganda.hrefLang==='en'?' (ภาษาอังกฤษ)':''} <span aria-hidden="true">↗</span></a>
       </div>}
     </section>
 
@@ -280,6 +302,6 @@ export default function ModernFreightServiceContent({ path, language }: { path: 
       <div className="freight-service-process">{s.steps.map(([title, body], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{body}</p></article>)}</div>
     </div></section>
 
-    <section className="freight-wrap freight-section freight-close" id="rfq-form-section"><p className="freight-kicker">{s.closeKicker}</p><h2>{c.close}</h2><p>{c.intro}</p><a className="freight-cta" href={primaryQuote}>{primaryLabel} ↗</a><small>{s.signature}</small></section>
+    <section className="freight-wrap freight-section freight-close" id="rfq-form-section"><p className="freight-kicker">{s.closeKicker}</p><h2>{c.close}</h2><p>{c.intro}</p><a className="freight-cta" href={primaryQuote}>{primaryLabel} ↗</a><small>{s.signature}</small>{thai && <div className="freight-links"><a href={thaiRelatedServices[path].href}>{thaiRelatedServices[path].label} ↗</a></div>}</section>
   <DoorDeliveryLink locale={locale} context={path}/></main>;
 }
