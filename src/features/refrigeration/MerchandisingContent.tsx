@@ -146,7 +146,7 @@ export function RefrigerationMerchandising({locale = 'en'}:{locale?:Merchandisin
   </section>;
 }
 
-export function BakeryFrontCounter({locale = 'en'}:{locale?:MerchandisingLocale}) {
+export function BakeryFrontCounter({locale = 'en'}:{locale?:MerchandisingContentLocale}) {
   const t = merchandisingCopy[locale];
   const stations = [
     {

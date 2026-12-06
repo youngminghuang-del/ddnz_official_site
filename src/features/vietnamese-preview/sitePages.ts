@@ -43,7 +43,7 @@ export const categories = [
     scope: 'Bếp, thiết bị sơ chế, tủ mát, tủ đông và máy làm đá.',
     details: 'Gửi thực đơn, sản lượng theo ca, nguồn điện và mặt bằng. Đối chiếu kích thước lắp đặt, công suất và phụ kiện đi kèm.',
     image: '/images/product-showcase/kitchen/kitchen-product-range-sanitized.webp',
-    links: [['Xem thiết bị bếp', '/sourcing/commercial-kitchen-equipment-from-china/'], ['Xem thiết bị lạnh', '/refrigeration-equipment/'],
+    links: [['Xem thiết bị bếp', '/sourcing/commercial-kitchen-equipment-from-china/'], ['Xem thiết bị lạnh', '/refrigeration-equipment/'], ['Chọn bộ thiết bị bếp nhà hàng', '/sourcing/restaurant-kitchen-packages-from-china/'],
       ['Tủ mát trưng bày bánh', '/sourcing/commercial-refrigerated-bakery-display-cases-from-china/'], ['Khay lạnh nguyên liệu để bàn', '/sourcing/commercial-refrigerated-ingredient-rails-from-china/']],
   },
   {

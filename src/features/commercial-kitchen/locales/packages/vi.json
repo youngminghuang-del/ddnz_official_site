@@ -1,0 +1,69 @@
+{
+  "ui": {
+    "title": "Chọn bộ thiết bị bếp nhà hàng từ Trung Quốc",
+    "intro": "So sánh cấu hình cho sáu mô hình quán theo thực đơn, mặt bằng và điện nước. Chốt mẫu máy, số lượng, mặt bằng làm việc và phạm vi xuất hàng trước khi đặt.",
+    "template": "Mua bộ thiết bị bếp cho {name} từ Trung Quốc",
+    "scenarios": "Chọn theo mô hình quán",
+    "workflow": "Trình tự thao tác",
+    "equipment": "Thiết bị chính",
+    "utilities": "Kiểm tra điện nước và vị trí lắp",
+    "area": "Diện tích tham khảo",
+    "aisle": "Lối đi thông thủy tham khảo",
+    "crew": "Số người làm việc tham khảo",
+    "concept": "Sơ đồ ý tưởng dùng để bố trí luồng làm việc",
+    "boundary": "Kích thước trên sơ đồ dùng để dự kiến vị trí. Trước khi mua, nhờ đơn vị tại công trình kiểm tra kích thước thực, tải điện, cấp thoát nước, phòng cháy và bản vẽ lắp đặt. Diện tích, lối đi và số nhân sự là số liệu lập kế hoạch.",
+    "pdf": "Mở hồ sơ bố trí và PDF",
+    "english": "Tài liệu tiếng Anh",
+    "menu": "Thực đơn, số đơn giờ cao điểm, mặt bằng và điện nước",
+    "plan": "Sơ đồ bố trí tham khảo",
+    "zones": "Phân khu làm việc",
+    "scope": "Chốt danh sách theo dự án và yêu cầu tách chi phí thiết bị, đóng gói, kiểm hàng, vận chuyển và các khoản tại nơi nhận.",
+    "planner": "Mở công cụ chọn bộ thiết bị",
+    "quote": "Lập yêu cầu báo giá",
+    "services": "Dịch vụ mua hàng và xuất khẩu"
+  },
+  "scenarios": [
+    {
+      "name": "quán bán mang đi",
+      "summary": "Nhận nguyên liệu từ phía sau rồi chuyển vào kho lạnh và bàn sơ chế. Đặt bếp chiên và bếp mặt phẳng cùng một dãy. Để khu đóng gói gần điểm nhận đơn và tách lối đưa dụng cụ bẩn đi rửa.",
+      "equipment": ["Bếp chiên hai hộc vận hành riêng", "Bếp mặt phẳng điện có tấm chắn dầu", "Bàn sơ chế lạnh có khay nguyên liệu chuẩn GN", "Tủ mát đứng gần nơi nhận hàng", "Chụp hút phủ bếp chiên và bếp mặt phẳng", "Chậu rửa hai hộc và bàn để dụng cụ bẩn", "Máy làm đá tại quầy nước"],
+      "utilities": ["Kiểm tra tùy chọn thiết bị 380 V ba pha", "Bố trí thoát nước khu sơ chế và rửa", "Kiểm tra cấp gió bù và hút khói", "Cấp nước nóng cho khu rửa"],
+      "zones": ["Nhận hàng và kho lạnh", "Sơ chế", "Dãy bếp nóng", "Rửa", "Đóng gói và giao đơn"]
+    },
+    {
+      "name": "quán cà phê và đồ ăn nhẹ",
+      "summary": "Quầy chữ L nối máy pha, máy làm đá và khu chuẩn bị đồ lạnh. Khách đi qua tủ trưng bày và quầy thanh toán. Nhân viên thao tác bên trong, nhận hàng và rửa ở khu sau.",
+      "equipment": ["Máy pha hai họng hướng về điểm nhận đồ", "Máy làm đá sau quầy", "Tủ mát dưới quầy cho sữa và nguyên liệu", "Máy ép đặt cạnh chậu rửa", "Tủ trưng bày lạnh cạnh hàng chờ", "Lò nhỏ dùng cho món nhẹ", "Máy rửa bát và chậu rửa khu sau"],
+      "utilities": ["Tách tải 220 V và 380 V", "Lọc nước pha chế", "Thoát nước riêng cho máy đá", "Thông gió khu hâm và nướng"],
+      "zones": ["Nhận và cất hàng", "Rửa và chuẩn bị khu sau", "Quầy đồ uống", "Chỗ ngồi", "Trưng bày và tính tiền"]
+    },
+    {
+      "name": "nhà hàng phục vụ tại bàn",
+      "summary": "Tách sơ chế, bếp nóng và khu rửa. Lối giữa nối bàn sơ chế lạnh với dãy bếp. Đường trả đĩa không cắt ngang bàn ra món.",
+      "equipment": ["Tủ mát hai cánh gần kho lạnh", "Bàn riêng cho thực phẩm sống và món lạnh", "Bếp mặt phẳng và cụm bếp nấu", "Lò đối lưu ở cuối dãy nóng", "Bàn ra món và tủ giữ nóng phía phục vụ", "Hệ thống hút khói để đội công trình kiểm tra lưu lượng", "Máy rửa bát và chậu ba hộc phía trả đĩa"],
+      "utilities": ["So công suất bếp ga và bếp điện", "Kiểm tra bẫy mỡ và thoát nước", "Tính hút khói và cấp gió bù", "Lập danh sách tải điện ba pha"],
+      "zones": ["Nhận hàng và kho khô", "Kho lạnh", "Sơ chế sống và đồ lạnh", "Nấu nóng", "Rửa và rác", "Ra món và phục vụ"]
+    },
+    {
+      "name": "tiệm bánh mì và bánh ngọt",
+      "summary": "Tổ chức theo luồng nhận hàng, lưu khô và lạnh, trộn, tạo hình, ủ, nướng, làm nguội, trang trí rồi trưng bày. Tách khu rửa khỏi khu thành phẩm.",
+      "equipment": ["Máy nhào xoắn chọn theo khối lượng mỗi mẻ", "Máy chia bột hoặc cán bột theo dòng bánh", "Tủ ủ lạnh có kiểm soát nhiệt độ và độ ẩm", "Lò tầng hoặc lò đối lưu theo nhiên liệu và công suất", "Tủ làm lạnh nhanh theo quy trình kiểm soát nhiệt", "Bàn inox để tạo hình và trang trí", "Chỗ rửa xe khay và chậu riêng khỏi dây chuyền"],
+      "utilities": ["Kiểm tra tải ba pha của lò và máy trộn", "Chuẩn bị cấp và thoát nước cho tủ ủ", "Thoát nhiệt và khói", "Tính chiều rộng cửa và lối xe khay"],
+      "zones": ["Nhận và cất hàng", "Trộn và tạo hình", "Ủ", "Nướng", "Làm nguội và trang trí", "Trưng bày và giao hàng", "Rửa"]
+    },
+    {
+      "name": "quán pizza",
+      "summary": "Đặt kho lạnh và bàn chuẩn bị bột phía sau bàn rải nhân. Nối lò với bàn cắt, đóng hộp và giao bánh. Đưa đồ dùng đã qua sử dụng về khu rửa theo lối riêng.",
+      "equipment": ["Máy nhào xoắn theo lượng bột mỗi ngày", "Máy chia bột theo trọng lượng mỗi viên", "Bàn lạnh đựng nhân theo công suất", "Lò tầng hoặc lò băng chuyền theo thực đơn và lượng đơn", "Hút khói theo loại lò", "Tủ mát đứng cho bột và nguyên liệu", "Chậu và máy rửa theo lối đưa dụng cụ bẩn"],
+      "utilities": ["Chốt nhiên liệu và nguồn điện của lò", "Kiểm tra hút và cấp gió bù", "Nước lọc để trộn bột", "Chỗ tránh nhiệt và thao tác bảo trì"],
+      "zones": ["Nhận hàng và kho lạnh", "Chuẩn bị bột", "Ủ bột", "Rải nhân", "Nướng", "Cắt và đóng hộp", "Rửa"]
+    },
+    {
+      "name": "bếp trung tâm giao món",
+      "summary": "Ba cụm bếp dùng chung nơi nhận hàng, kho lạnh, khu rửa và điểm giao cho tài xế. Bàn sơ chế và dãy bếp nóng được tách theo thực đơn.",
+      "equipment": ["Kho lạnh chung tính theo lượng tồn", "Ba trạm sơ chế tách theo rủi ro của từng thực đơn", "Ba trạm nấu nóng tính tải riêng", "Tủ giữ nóng trước khi ghép đơn", "Hút khói theo khu, có quạt và ống riêng khi cần", "Khu rửa trung tâm tính theo giờ cao điểm", "Kệ giữ đơn riêng với điểm tài xế nhận hàng"],
+      "utilities": ["Tính tải ba pha khi dùng đồng thời", "Chia khu hút khói và cấp gió bù", "Bẫy mỡ, đường thoát và nước nóng", "Kiểm tra ngăn cháy và yêu cầu của công trình"],
+      "zones": ["Nhận và cất hàng", "Kho lạnh chung", "Bếp A", "Bếp B", "Bếp C", "Rửa trung tâm", "Tài xế nhận món"]
+    }
+  ]
+}

@@ -9,5 +9,17 @@
     "set": ["Ghép ba công đoạn","Chốt bộ lưỡi, thiết bị rửa, bàn và chỗ chuyển nguyên liệu giữa các máy.","Xem bộ sơ chế rau củ"],
     "request": ["Yêu cầu báo giá máy sơ chế","Nêu loại rau củ, lượng mỗi mẻ, điện áp và thành phẩm cần đạt.","Gửi yêu cầu báo giá"],
     "scope": "Máy sơ chế rau củ"
+  },
+  "concept": "Xem sơ đồ tham khảo",
+  "brief": "Xem danh sách đặt mua",
+  "briefLabel": "Diện tích tham khảo",
+  "individualTitle": "Mua lẻ theo mẫu",
+  "individualBody": "So bếp chiên, bếp mặt phẳng, thiết bị lạnh và máy chế biến theo từng nhóm trước khi ghép bộ.",
+  "individualLinks": ["Bếp chiên điện", "Bếp mặt phẳng", "Tủ mát, tủ đông và thiết bị lạnh", "Máy chế biến thực phẩm"],
+  "kitchen": {
+    "title": "Chọn bộ thiết bị theo thực đơn và mặt bằng",
+    "intro": "Xem ví dụ cho sáu mô hình. Dựa vào luồng làm việc, diện tích và hệ thống điện nước để chọn mẫu và số lượng.",
+    "request": ["Yêu cầu báo giá theo từng thiết bị", "Gửi thực đơn, diện tích, lượng đơn giờ cao điểm, điện nước và nơi nhận.", "Chuẩn bị yêu cầu mua hàng"],
+    "scope": "Bộ thiết bị bếp công nghiệp theo thực đơn, mặt bằng và phạm vi giao hàng"
   }
 }
