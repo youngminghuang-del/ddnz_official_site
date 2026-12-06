@@ -2,6 +2,7 @@ import React from 'react';
 
 type Item = { src: string; label: string; href: string };
 const copy: Record<string, [string, string]> = {
+ vi: ['Xem mẫu và thông số', 'Xem mẫu'],
  th: ['ดูรุ่นและรายละเอียด', 'ดูรุ่น'],
  en: ['Explore models & details', 'View model'], zh: ['查看型号与产品细节', '查看型号'],
  es: ['Explorar modelos y detalles', 'Ver modelo'], fr: ['Modèles et détails', 'Voir le modèle'],

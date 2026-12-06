@@ -1,0 +1,21 @@
+{
+  "title": "Mua sỉ pin lưu trữ điện gia đình từ Trung Quốc | DDNZ Global",
+  "heading": "Mua sỉ pin lưu trữ điện gia đình từ Trung Quốc",
+  "summary": "So pin treo tường, pin điện áp thấp lắp giá và bộ mô-đun điện áp cao cho nhà nhập khẩu, nhà phân phối và đơn vị lắp đặt. Chốt điện áp, dung lượng, inverter và thị trường trước khi đặt.",
+  "manufacturing": "Sản xuất và xuất khẩu từ Trung Quốc",
+  "quote": "Hỏi giá sỉ pin lưu trữ",
+  "formats": ["Pin treo tường", "Pin điện áp thấp lắp giá hoặc chồng", "Pin mô-đun điện áp cao"],
+  "introTitle": "Chọn kiểu pin rồi đối chiếu tương thích hệ thống",
+  "intro": "Pin treo tường, lắp giá điện áp thấp và chồng mô-đun điện áp cao cần inverter phù hợp. Dung lượng điện và công suất đầu ra cần xác nhận riêng. Kiểm tra dải điện áp, giao tiếp, số mô-đun và các phần có trong báo giá.",
+  "choose": "Chọn cấu hình",
+  "modules": "mô-đun",
+  "products": [["Pin lưu trữ treo tường 5,12 kWh", "Pin treo tường LiFePO₄"], ["Dòng pin điện áp thấp lắp giá hoặc chồng", "Chọn dung lượng từng mô-đun"], ["Pin lưu trữ mô-đun điện áp cao", "Cấu hình 3–6 mô-đun pin"]],
+  "scopes": ["Pin treo tường này có điện áp 51,2 V và dung lượng 100 Ah. Xác định inverter, dây và phụ kiện lắp theo từng đơn.", "Ảnh thể hiện kiểu vỏ và cấu tạo các mô-đun trong cùng dòng. Ghi dung lượng, phụ kiện cố định và số lượng trên từng dòng đơn hàng.", "Ảnh thể hiện vỏ, cổng và cách chồng mô-đun. Tách mô-đun pin, bộ điều khiển phía trên, đế và inverter tương thích trong báo giá."],
+  "orderEyebrow": "MUA SỈ VÀ XUẤT KHẨU",
+  "orderTitle": "Viết cấu hình để các báo giá cùng phạm vi",
+  "order": [["Cấu hình và mẫu", "Gửi mã danh mục, số lượng, dung lượng, hãng và mã inverter. Xác nhận tương thích trước khi đặt mẫu."], ["OEM và phạm vi bộ hàng", "Nêu logo, bao bì, ngôn ngữ hướng dẫn và phụ kiện nối. Hỏi số lượng tối thiểu, phí mẫu và thời gian sản xuất theo cấu hình."], ["Đóng kiện và vận chuyển quốc tế", "Xác nhận tài liệu thử nghiệm theo thị trường lắp đặt, hồ sơ vận chuyển pin, kích thước kiện và trọng lượng cả bì trước khi làm vận chuyển."]],
+  "send": "Gửi mã, số lượng và cấu hình hệ thống",
+  "fields": ["Điện áp định mức", "Dung lượng", "Dung lượng điện định mức", "Hóa học pin", "Kích thước", "Khối lượng tịnh của pin", "Khối lượng pin", "Cấp bảo vệ vỏ", "Mô-đun pin", "Điện áp hệ thống định mức", "Dung lượng hệ thống", "Theo mô-đun", "Giao tiếp"],
+  "images": ["Mặt trước và mặt bên", "Ba kiểu mô-đun", "Tay xách, đầu cực và điểm chồng", "Cụm vỏ chồng", "Đầu nối bên và tay xách", "Cấu hình và lắp mô-đun"],
+  "ui": ["Phóng to", "chọn ảnh", "Hỏi giá sỉ", "Xem tất cả ảnh", "Ảnh sản phẩm", "Đóng ảnh", "Ảnh trước", "Ảnh sau", "Vừa màn hình", "Phóng to chi tiết", "Hình minh họa linh kiện"]
+}

@@ -43,7 +43,7 @@ export const categories = [
     scope: 'Bếp, thiết bị sơ chế, tủ mát, tủ đông và máy làm đá.',
     details: 'Gửi thực đơn, sản lượng theo ca, nguồn điện và mặt bằng. Đối chiếu kích thước lắp đặt, công suất và phụ kiện đi kèm.',
     image: '/images/product-showcase/kitchen/kitchen-product-range-sanitized.webp',
-    links: [['Xem thiết bị bếp', '/sourcing/commercial-kitchen-equipment-from-china/'], ['Xem thiết bị lạnh', '/refrigeration-equipment/'], ['Chọn bộ thiết bị bếp nhà hàng', '/sourcing/restaurant-kitchen-packages-from-china/'],
+    links: [['Xem thiết bị bếp', '/sourcing/commercial-kitchen-equipment-from-china/'], ['Xem thiết bị lạnh', '/refrigeration-equipment/'], ['Chọn bộ thiết bị bếp nhà hàng', '/sourcing/restaurant-kitchen-packages-from-china/'], ['Xem máy pha cà phê công nghiệp', '/sourcing/commercial-coffee-machines-from-china/'],
       ['Tủ mát trưng bày bánh', '/sourcing/commercial-refrigerated-bakery-display-cases-from-china/'], ['Khay lạnh nguyên liệu để bàn', '/sourcing/commercial-refrigerated-ingredient-rails-from-china/']],
   },
   {
@@ -72,7 +72,8 @@ export const categories = [
     details: 'Tính thời gian chạy theo mức tiêu thụ thực tế. Kiểm tra nguồn sạc, kích thước kiện và giấy tờ pin trước khi đặt vận chuyển.',
     image: '/images/product-showcase/index/outdoor-portable-energy-brand-neutral-v1.webp',
     links: [['Xem thiết bị dã ngoại', '/sourcing/outdoor-products-from-china/'], ['Tính nhu cầu nguồn điện', '/portable-power/selection-guide/'],
-      ['Máy lạnh di động', '/sourcing/portable-air-conditioners-from-china/'], ['Tủ lạnh máy nén di động', '/sourcing/portable-compressor-fridges-from-china/']],
+      ['Xem trạm điện di động', '/sourcing/portable-power-stations-from-china/'], ['Xem pin lưu trữ điện gia đình', '/sourcing/home-energy-storage-from-china/'],
+      ['Xem xe đạp điện', '/sourcing/electric-bicycles-from-china/'], ['Xem xe ba bánh điện', '/sourcing/electric-tricycles-from-china/'], ['Xem xe điện bốn bánh', '/sourcing/electric-utility-vehicles-from-china/'], ['Máy lạnh di động', '/sourcing/portable-air-conditioners-from-china/'], ['Tủ lạnh máy nén di động', '/sourcing/portable-compressor-fridges-from-china/']],
   },
   {
     id: 'food-processing-machinery',

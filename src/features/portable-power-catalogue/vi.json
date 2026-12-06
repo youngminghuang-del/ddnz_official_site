@@ -1,0 +1,38 @@
+{
+  "title": "Mua sỉ trạm điện di động từ Trung Quốc | DDNZ Global",
+  "heading": "Mua sỉ trạm điện di động từ Trung Quốc",
+  "summary": "So trạm điện gọn nhẹ và dòng dự phòng dung lượng lớn cho nhà nhập khẩu, đại lý và nhãn riêng. Chọn theo thiết bị cần cấp nguồn, thời lượng, ổ cắm, cách sạc và bao bì.",
+  "quote": "Hỏi giá mua sỉ trạm điện",
+  "guide": "Dùng hướng dẫn chọn trạm điện",
+  "eyebrow": "MẪU MÁY VÀ CẤU HÌNH",
+  "catalogueHeading": "So công suất đầu ra và dung lượng pin",
+  "intro": "W là công suất cấp cho tải tại một thời điểm. Wh là dung lượng điện tích trữ. Hai mẫu 300 W có thể khác dung lượng, cổng sạc và dạng sóng. Chọn mẫu trước rồi xác nhận điện áp, tần số và ổ cắm theo nơi bán.",
+  "filter": "Lọc theo loại trạm điện",
+  "categories": ["Tất cả mẫu", "Dòng gọn nhẹ", "Dự phòng dung lượng lớn", "Dòng 1200 W sạc nhanh"],
+  "guideHeading": "Chọn trạm điện theo thiết bị cần cấp nguồn",
+  "guideBody": "Ghi công suất khi chạy, tải lúc khởi động và số giờ dùng mỗi ngày. Sau đó đối chiếu dung lượng và phương án sạc lại với từng mẫu.",
+  "application": "Chọn theo cách dùng",
+  "storage": "Xem pin lưu trữ dùng tại nhà",
+  "orderEyebrow": "ĐẶT SỈ, OEM VÀ XUẤT KHẨU",
+  "orderHeading": "Duyệt cấu hình mẫu và chuẩn bị đơn sỉ",
+  "order": [
+    ["Thiết bị chạy và thị trường", "Gửi mã, số lượng, thị trường và danh sách tải. Nêu công suất AC định mức, công suất khởi động, dạng sóng, điện áp và ổ cắm."],
+    ["Sạc lại và nhãn riêng", "Chọn sạc điện lưới, trên xe hoặc tấm quang điện và nêu dây đi kèm. Hỏi logo, bao bì, ngôn ngữ tài liệu, số lượng tối thiểu và chi phí mẫu."],
+    ["Duyệt mẫu và giao hàng", "Xác nhận thử tải, kích thước kiện và trọng lượng cả bì. Chuẩn bị hồ sơ sản phẩm và vận chuyển pin theo thị trường nhận. Thời gian sản xuất và phạm vi giao theo báo giá."]
+  ],
+  "send": "Gửi mã, số lượng và nhu cầu cấp điện",
+  "names": ["Trạm di động 300 W sóng sin chuẩn", "Trạm di động 300 W nhẹ, có tay xách", "Trạm 500 W dung lượng lớn vỏ kim loại", "Trạm di động 1200 W sạc nhanh", "Trạm dự phòng 300 W dung lượng lớn", "BP120B · 1200 W · 1120 Wh · 230 V / 50 Hz", "BP360H · 3600 W · 5120 Wh · có bánh xe"],
+  "labels": ["Dòng gọn, nhiều cổng ra", "Dòng nhẹ có tay xách", "Vỏ kim loại, 1004,8 Wh", "Nhiều cổng ra, 1120 Wh", "Dự phòng tải nhỏ, 1004,8 Wh", "Cấu hình châu Âu nhiều cổng ra", "Dòng dung lượng lớn có bánh xe"],
+  "fields": ["Công suất AC định mức", "Dung lượng pin", "Hóa học pin", "Dạng sóng AC", "Điện áp và tần số AC", "Cổng USB đầu ra", "Sạc điện lưới hoặc USB-C", "Đầu vào quang điện hoặc DC", "Kích thước máy", "Khối lượng tịnh", "Đầu vào AC", "Khối lượng ghi trong tài liệu"],
+  "values": ["Sóng sin chuẩn", "USB-C PD 100 W; USB-A QC 3.0 và 2 × 5 V/2,4 A", "USB-C PD đầu vào tối đa 100 W. Xác nhận bộ đổi điện lưới.", "11–28 V, tối đa 50 W", "Khoảng 5 kg", "Sóng sin mô phỏng", "Xác nhận điện áp và tần số theo thị trường nhận", "Đầu vào AC tối đa 50 W. AC và DC cùng lúc tối đa 90 W.", "11–28 V, tối đa 40 W", "230 V / 50 Hz (cấu hình châu Âu)", "Đầu vào AC tối đa 500 W", "12–55 V, tối đa 400 W", "1200 W (đỉnh 2400 W)", "Xác định điện áp, tần số và ổ cắm theo thị trường", "USB-C 100 W + 30 W + 30 W; USB-A 22,5 W và 2 × 5 V/2,4 A", "Đầu vào AC 800 W; USB-C PD hai chiều 100 W", "11–50 V, XT60, MPPT tối đa 300 W", "Xác nhận theo cấu hình mẫu", "USB-A và USB-C. Xác nhận công suất từng cổng.", "Sạc điện lưới. Xác nhận công suất đầu vào.", "Đầu vào quang điện. Xác nhận dải điện áp và công suất.", "Xác nhận điện áp, tần số và kiểu ổ cắm", "Khoảng 85 kg"],
+  "images": ["Các cổng mặt trước", "Vỏ và khe thông gió bên", "Ví dụ sử dụng ngoài trời", "Tay xách và cổng bên", "Vỏ và các cổng", "Ví dụ dùng trên bàn", "Vỏ và cổng mặt trước", "Nhiều góc và khe thông gió", "Minh họa màn hình LCD", "Cổng phía trước và tay xách", "Đầu sạc bên hông", "Vỏ có tay xách và mặt trước", "Ổ cắm bên và hai quạt", "Minh họa cổng ra mặt trước", "Minh họa cổng sạc và khe gió bên", "Minh họa cụm đèn phía sau", "Minh họa dùng trên bàn", "Minh họa vỏ có bánh xe", "Minh họa bảng đầu ra mặt trước", "Minh họa cổng vào và khe gió bên", "Minh họa dùng khi cắm trại"],
+  "notes": [
+    "Tách công suất USB-C đầu vào và đầu ra. Hỏi báo giá có tấm quang điện, dây sạc trên xe và bộ đổi điện lưới hay không.",
+    "Dạng sóng sin mô phỏng. Kiểm tra thiết bị cần dạng sóng riêng và ghi điện áp AC, tần số, ổ cắm trên đơn.",
+    "Thông số dành cho cấu hình châu Âu. Khi đặt bản Mỹ, xác nhận AC và ổ cắm riêng. Trữ 1004,8 Wh, đầu ra AC liên tục 500 W.",
+    "Cộng tải chạy đồng thời và so với công suất toàn trạm. Thời gian sạc phụ thuộc công suất đầu vào và mức pin lúc bắt đầu.",
+    "Trữ khoảng 1 kWh, đầu ra AC liên tục 300 W. Tách tấm quang điện và dây thành các dòng riêng.",
+    "Thông số bản châu Âu 230 V / 50 Hz. Ảnh để xem vỏ và cổng. Xác nhận kích thước, khối lượng, ổ cắm và đầu nối quang điện. Ghi tấm, dây và bộ sạc trong báo giá.",
+    "Công suất ghi 3600 W. Kiểm tra tải liên tục và tải lúc thiết bị khởi động. Máy khoảng 85 kg, nên tính cách nâng và đóng kiện. Chốt điện áp, tần số và ổ cắm. Xác nhận khả năng chống nước trước khi dùng dưới mưa. Tấm quang điện trong hình báo riêng."
+  ]
+}

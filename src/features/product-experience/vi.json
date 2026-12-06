@@ -1,0 +1,11 @@
+{
+  "all": "Xem tất cả mẫu", "more": "Xem thêm lựa chọn mua hàng", "gallery": "Ảnh sản phẩm", "close": "Đóng",
+  "photo": "Ảnh sản phẩm", "controls": "Điều khiển và kết nối", "specs": "Thông số mẫu", "supplier": "Hình từ nhà cung cấp",
+  "sceneLabel": "Hình minh họa vị trí sử dụng", "sceneIntro": "Tính không gian, phụ kiện và cách vận hành hằng ngày trước khi chọn thiết bị.",
+  "coffeeScene": "Bố trí trạm pha cà phê", "speakerScene": "Bố trí loa di động và loa tiệc",
+  "bluetooth": "Phiên bản Bluetooth", "power": "Công suất", "voltage": "Nguồn điện", "pressure": "Áp suất bơm",
+  "boilers": "Dung tích nồi hơi", "groups": "Số họng pha", "temperature": "Nhiệt độ pha", "preinfusion": "Ủ trước khi chiết xuất",
+  "portableNote": "Xác nhận dung lượng pin, thời lượng, cách sạc và yêu cầu chống nước.",
+  "speakerUse": "Chọn theo địa điểm, cách mang và bộ micro cần dùng.", "planning": "Ứng dụng và lập đơn hàng", "previous": "Ảnh trước",
+  "next": "Ảnh sau", "otherRequest": "Yêu cầu thiết bị âm thanh khác", "branding": "Minh họa vị trí logo"
+}

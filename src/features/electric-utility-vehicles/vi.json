@@ -1,0 +1,24 @@
+{
+  "title": "Mua sỉ xe điện bốn bánh từ Trung Quốc | DDNZ Global",
+  "heading": "Mua sỉ xe điện bốn bánh từ Trung Quốc",
+  "summary": "So xe giao hàng thùng kín và xe điện bốn bánh có ghế. Xác nhận tải, ghế, cấu hình thân và pin cho môi trường sử dụng.",
+  "nav": "Xe điện bốn bánh",
+  "eyebrow": "XE GIAO HÀNG VÀ XE CÓ GHẾ",
+  "catalogue": "Chọn xe theo công việc giao hàng hoặc kiểu ghế",
+  "intro": "Lọc theo xe giao hàng hoặc xe có ghế, sau đó so tải, chiều rộng xe và phần pin trong từng cấu hình.",
+  "categories": ["Tất cả xe", "Xe giao hàng", "Xe có ghế"],
+  "quote": "Hỏi giá sỉ xe điện bốn bánh",
+  "orderTitle": "Chốt tải, thiết bị đi kèm và điều kiện giao",
+  "order": [
+    ["Mục đích và kích thước", "Gửi mục đích sử dụng, tải, địa điểm vận hành và nơi nhận. Đo bề rộng cửa, lối quay và chỗ đỗ trước khi chọn."],
+    ["Cấu hình pin và xe mẫu", "Chốt hóa học pin, điện áp, dung lượng, loại sạc và phích. Ghi rõ trọn bộ hay thân xe và xác nhận cấu hình mẫu."],
+    ["Thân xe và xuất hàng", "Xác nhận kích thước trong thùng, số ghế, mức lắp ráp, phụ tùng và kiện. Báo giá theo cấu hình, nhãn và số lượng."]
+  ],
+  "names": ["Xe điện giao hàng thùng kín 48 V", "Xe điện bốn bánh 60 V ghế đệm", "Xe điện bốn bánh 500 W ghế băng"],
+  "labels": ["Cabin và thùng hàng kín", "Ghế đệm và chỗ để đồ sau", "Thân xe không kèm pin và bộ sạc"],
+  "fields": ["Công suất động cơ", "Điện áp hệ thống", "Dung lượng pin", "Số chỗ gồm người lái", "Tải định mức", "Cấu hình thân xe", "Kích thước xe", "Khối lượng xe", "Phanh", "Phạm vi cấp pin"],
+  "values": ["Xác nhận cấu hình", "Thùng giao hàng kín", "Ghế đệm và chỗ để đồ sau", "Ghế băng và giỏ trước", "Phanh điện từ", "Cấu hình ắc quy chì", "Không kèm pin và bộ sạc"],
+  "notes": ["Chốt kích thước trong thùng, nhu cầu giữ nhiệt, cách chất hàng và cấu hình pin theo tuyến giao.", "Cấu hình tham khảo 60 V. Xác nhận dung lượng thực, kích thước xe và tải theo ghế đã chọn.", "Thân xe không kèm pin hay bộ sạc. Ghi điện áp, dung lượng, cách bố trí ghế và số người dự kiến trong báo giá."],
+  "images": ["Toàn xe giao hàng", "Chi tiết cabin và thùng", "Xe ghế đệm", "Bảng đồng hồ và điều khiển", "Xe ghế băng", "Mặt trước và sau", "Mặt trước, sau và bên", "Gương, bảng điều khiển, thùng, đèn và bánh", "Chỗ để đồ trước, dưới ghế và sau", "Đèn trước và sau", "Đèn trước, ghế đệm, bánh sau và chỗ để chân", "Cận cảnh giảm xóc", "Phần ghế và tay vịn, cần xác nhận cấu hình", "Điều khiển tay lái, đèn trước và tay vịn", "Ngăn để đồ và bánh trước sau", "Góc trước và góc chéo bổ sung"],
+  "back": "Xem xe ba bánh điện"
+}

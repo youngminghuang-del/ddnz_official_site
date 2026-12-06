@@ -1,7 +1,8 @@
+import { vietnameseCoffeeCopy } from './vi.mjs';
 import { thaiCoffeeCopy } from './th.mjs';
 import copy from './copy.json' with {type:'json'};
 export const coffeePath='/sourcing/commercial-coffee-machines-from-china';
-export const coffeeCopy=(locale='en')=>locale==='th' ? thaiCoffeeCopy : copy[locale==='zh-cn'?'zh':locale]||copy.en;
+export const coffeeCopy=(locale='en')=>locale==='vi' ? vietnameseCoffeeCopy : locale==='th' ? thaiCoffeeCopy : copy[locale==='zh-cn'?'zh':locale]||copy.en;
 export const coffeePrefix=(locale='en')=>locale==='en'?'':`/${locale==='zh'||locale==='zh-cn'?'zh-cn':locale}`;
 export function coffeeMeta(locale = 'en') {
   const page = coffeeCopy(locale);

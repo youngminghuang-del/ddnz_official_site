@@ -1,0 +1,20 @@
+{
+  "title": "Mua sỉ xe đạp điện từ Trung Quốc | DDNZ Global",
+  "heading": "Mua sỉ xe đạp điện từ Trung Quốc",
+  "summary": "So xe đạp điện gấp, lốp béo và xe đi đường dài cho đại lý, nhà nhập khẩu và nhãn riêng. Chốt khung, động cơ, pin, phanh và kích thước kiện trước khi duyệt mẫu.",
+  "quote": "Yêu cầu báo giá sỉ xe đạp điện",
+  "eyebrow": "DANH MỤC XE ĐẠP ĐIỆN",
+  "catalogueHeading": "Chọn mẫu theo khung, pin và cách sử dụng",
+  "intro": "So mẫu bằng kích cỡ lốp, phanh, khung, volts và ampere-giờ của pin. Xác nhận công suất, bộ sạc, màu và phụ kiện theo nơi bán trước khi đặt.",
+  "filter": "Lọc mẫu xe đạp điện",
+  "categories": ["Tất cả mẫu", "Xe gấp", "Xe lốp béo", "Xe đường dài"],
+  "orderEyebrow": "MUA SỈ, OEM VÀ XUẤT KHẨU",
+  "orderHeading": "Từ duyệt mẫu đến đơn hàng sỉ",
+  "order": [["Kiểu xe và thị trường", "Gửi mã, số lượng, nơi bán, mục đích sử dụng và yêu cầu cho động cơ, pin, phanh và bộ sạc."], ["Nhãn riêng và phụ tùng", "Chốt màu, logo, tem, bao bì, dây sạc, pin và phụ tùng thay. Xác nhận số lượng tối thiểu, thời gian mẫu và chi phí theo cấu hình."], ["Kiểm và đóng hàng", "Xác nhận lắp ráp, kiểm phanh và phụ kiện trong kiện. Kiểm tra khối lượng, kích thước và giấy tờ vận chuyển pin trước khi xuất."]],
+  "send": "Gửi mẫu xe đã chọn và số lượng",
+  "names": ["Xe đạp điện lốp béo 20 inch, yên dài", "Xe đạp điện lốp béo 20 inch, hai giảm xóc", "Xe đạp điện đường dài 26 inch", "Xe đạp điện gấp 20 inch", "Xe đạp điện gấp lốp béo 20 inch, hai pin", "Xe đạp điện lốp béo 20 inch, 750 W"],
+  "labels": ["Xe lốp béo, yên dài", "Xe lốp béo, hai giảm xóc", "Xe đường dài", "Xe gấp gọn", "Xe gấp hai pin", "Xe lốp béo 750 W"],
+  "fields": ["Công suất động cơ", "Điện áp pin", "Dung lượng pin", "Lốp", "Khung", "Phanh", "Bộ truyền động", "Giảm xóc", "Cách gấp", "Kích thước kiện"],
+  "values": ["Xác nhận theo đơn", "Xác nhận cấu hình", "20 inch", "20 × 4,0 inch", "26 × 2,1 inch", "20 inch, bề rộng theo cấu hình", "Thép", "Thép carbon", "Hợp kim nhôm 6061", "Phanh đĩa trước và sau", "Phanh đĩa thủy lực trước và sau", "7 cấp", "8 cấp", "Phuộc trước và giảm xóc sau", "Phuộc giảm xóc trước", "Khung liền", "Khung gấp"],
+  "images": ["Nhìn ngang", "Màn hình và điều khiển", "Toàn xe", "Giảm xóc trước và sau", "Xe có baga trước và sau", "Toàn xe và khi gấp", "Lốp và phuộc trước", "Khung và toàn xe", "Chi tiết hệ thống phanh", "Góc chéo từ sau", "Chi tiết phanh đĩa"]
+}
