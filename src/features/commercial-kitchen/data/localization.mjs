@@ -1,5 +1,6 @@
 import {seriesCopy,seriesSpecs} from '../../product-series/models.mjs';
 import {handbookCopy} from './handbookProducts.mjs';
+import th from '../locales/th.json' with {type:'json'};
 import zh from '../locales/zh.json' with {type:'json'};
 import ru from '../locales/ru.json' with {type:'json'};
 import fr from '../locales/fr.json' with {type:'json'};
@@ -18,7 +19,7 @@ import ar from '../locales/ar.mjs';
 
 export const LOCALIZED_KITCHEN_PATH = '/sourcing/commercial-kitchen-equipment-from-china/';
 export const KITCHEN_LIST_STORAGE_KEY = 'ddnz-kitchen-list-v1';
-export const kitchenLocales = Object.freeze({ es, ar, zh, ru, fr, pt, tr });
+export const kitchenLocales = Object.freeze({ es, ar, zh, ru, fr, pt, tr, th });
 export function kitchenCopy(locale) {
   locale = locale === 'zh-cn' ? 'zh' : locale;
   if (!Object.hasOwn(kitchenLocales, locale)) throw new RangeError(`Unsupported kitchen locale: ${locale}`);
@@ -38,6 +39,7 @@ export function localSpecValue(value, locale) {
 }
 
 const tk600Copy = {
+  th:['เครื่องสกัดน้ำผลไม้แบบสกัดเย็น','ตรวจความถี่ไฟ ปลั๊ก และกล่องตามประเทศส่งมอบ','แรงดันไฟ','น้ำหนักสุทธิ','จำนวนใบมีด'],
   zh:['商用冷压榨汁机','确认目的地所需频率、插头及包装。','电压','净重','刀片数量'],
   es:['Extractor comercial de zumo en frío','Confirme la frecuencia, el enchufe y el embalaje para el destino.','Tensión','Peso neto','Número de cuchillas'],
   fr:['Extracteur de jus professionnel à froid','Confirmez la fréquence, la prise et l’emballage pour la destination.','Tension','Poids net','Nombre de lames'],
@@ -143,7 +145,7 @@ export function getLocalizedKitchenMetadata(locale) {
     alternateUrls: productAlternates(LOCALIZED_KITCHEN_PATH), image: '/commercial-kitchen-media/kitchen-hero.webp',
     structuredData: { '@context': 'https://schema.org', '@graph': [
       { '@type': 'CollectionPage', '@id': canonicalUrl, url: canonicalUrl, name: t.meta.title, description: t.meta.description, inLanguage: locale,
-        mainEntity: { '@type': 'ItemList', numberOfItems: products.length, itemListElement: products.map((product, index) => ({ '@type': 'ListItem', position: index + 1, name: `${product.displayModel} ${product.name}`, url: `${canonicalUrl}#model-${product.id}` })) } },
+        mainEntity: { '@type': 'ItemList', numberOfItems: products.length, itemListElement: products.map((product, index) => ({ '@type': 'ListItem', position: index + 1, name: `${product.displayModel} ${product.name}`, url: `${canonicalUrl}#${locale === 'th' && product.handbookGroup ? 'catalog' : 'model'}-${product.id}` })) } },
       { '@type': 'FAQPage', '@id': `${canonicalUrl}#commercial-kitchen-faq`, inLanguage: locale, mainEntity: t.faqs.map(faq => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) },
     ] },
   };

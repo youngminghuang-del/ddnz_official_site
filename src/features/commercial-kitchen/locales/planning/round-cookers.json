@@ -70,5 +70,18 @@
     "options": ["Yüksek kenarlı çorba pişirici", "Beş açıklıklı buharlı pişirici", "Yedi açıklıklı buharlı pişirici"],
     "photo": "Fotoğrafta yedi açıklıklı seçenek",
     "note": "Beş ve yedi açıklıklı seçenekler YST-ZBL150X model kodunu kullanır. Katalog fotoğrafında yedi açıklıklı seçenek gösterilir."
+  },
+  "th": {
+    "label": "เตาต้มซุปและเตานึ่งซาลาเปาเชิงพาณิชย์",
+    "heading": "จัดซื้อเตาต้มซุปและเตานึ่งซาลาเปาจากจีน",
+    "intro": "เทียบเตาต้มอ่างขอบสูงกับเตานึ่งซาลาเปาห้าหรือเจ็ดช่อง ตรวจโหลดไฟ ระบบจ่ายไฟ และพื้นที่ก่อนขอราคา",
+    "choose": "เทียบจุดต้มซุปและจุดนึ่งซาลาเปา",
+    "options": [
+      "เตาต้มซุปอ่างขอบสูง",
+      "เตานึ่งซาลาเปาห้าช่อง",
+      "เตานึ่งซาลาเปาเจ็ดช่อง"
+    ],
+    "photo": "ภาพตัวอย่างแบบเจ็ดช่อง",
+    "note": "แบบห้าและเจ็ดช่องใช้รหัส YST-ZBL150X เหมือนกัน ภาพในแค็ตตาล็อกแสดงแบบเจ็ดช่อง"
   }
 }

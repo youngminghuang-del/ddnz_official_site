@@ -1,4 +1,14 @@
 export const selectionCopy = {
+  th: {
+    heading: 'เลือกตู้ตามลำดับงานในร้าน',
+    intro: 'แยกตู้เก็บวัตถุดิบ โต๊ะเตรียม และตู้โชว์หน้าร้าน แล้วเทียบความจุ อุณหภูมิ และขนาดในกลุ่มเดียวกัน',
+    alternatives: 'รุ่นอื่นในแค็ตตาล็อกอุปกรณ์ครัว',
+    groups: {
+      upright: ['ตู้แช่เย็นและแช่แข็งทรงตั้ง', 'ใช้เก็บวัตถุดิบหลังร้าน เลือกแช่เย็นหรือแช่แข็ง แล้วตรวจชั้น ระยะเปิดบาน และทางขนเข้า'],
+      counter: ['โต๊ะเย็นและตู้เย็นใต้เคาน์เตอร์', 'ใช้หยิบของเย็นจากใต้จุดเตรียม ตรวจสูง ลึก ช่องลม และทางหยิบระหว่างทำงาน'],
+      display: ['ตู้โชว์เย็นประตูกระจก', 'ใช้โชว์เครื่องดื่มและอาหารแพ็ก ตรวจการจัดชั้น พื้นที่เปิดประตู และเวลาคืนอุณหภูมิ'],
+    },
+  },
   en: {
     heading: 'Choose a cabinet for your workflow',
     intro: 'Start with storage, food preparation or customer-facing display. Compare the listed capacity, temperature range and dimensions within each group.',

@@ -113,6 +113,7 @@ export const portMarkets = {
 } as const;
 
 export const portMarketLabels = {
+  th: {rates: 'ค่าขนส่งและระยะเวลาอ้างอิง ไตรมาส 4 ปี 2026', transit: 'ระยะเวลาเดินเรืออ้างอิง', rate: 'ค่ามัธยฐานตลาดสำหรับตู้ 40HQ', shanghai: 'เซี่ยงไฮ้', china: 'จีน', scope: 'ตัวอย่างนี้ใช้ค่าระวางจากท่าเรือต้นทางหลายแห่งในจีน ค่าเทอร์มินัล ค่าผ่านพิธีการ อากรและภาษี และค่ารถถึงคลัง แยกเสนอราคา ยืนยันเที่ยวเรือและการเปลี่ยนเรือก่อนจอง'},
   en: {rates: 'Q4 2026 rates and transit', transit: 'Ocean transit reference', rate: '40HQ market median', shanghai: 'Shanghai', china: 'China', scope: 'Rates are ocean freight samples across Chinese origins. Terminal charges, clearance, duties and warehouse delivery are priced separately. Confirm the sailing and any transshipment before booking.'},
   zh: {rates: '2026 年第四季度运费与航程参考', transit: '海运航程参考', rate: '40HQ 市场中位数', shanghai: '上海', china: '中国', scope: '运费为中国多起运港的主海运样本。码头费、清关、税费和到仓派送另核。订舱时确认实际班次和是否转船。'},
   es: {rates: 'Flete y tránsito de referencia · cuarto trimestre de 2026', transit: 'Tránsito marítimo de referencia', rate: 'Mediana de mercado 40HQ', shanghai: 'Shanghái', china: 'China', scope: 'Los fletes son muestras de varios orígenes chinos. Terminal, despacho, tributos y entrega se cotizan aparte. Confirme la salida y el transbordo antes de reservar.'},

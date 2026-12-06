@@ -85,6 +85,14 @@ export const sensitiveAirScenarios = {
     },
   },
   europe: {
+    th: {
+      destination: 'ยุโรป',
+      intro: 'หากส่งของด่วนไปศูนย์ซ่อมหรือไซต์งานในยุโรป ให้ระบุประเทศ รหัสไปรษณีย์ ผู้รับหลังเที่ยวบินและผู้ตรวจเอกสารก่อนจอง',
+      scenarios: [
+        ['อุปกรณ์ทดแทนตามการรับประกัน','แจ้งรุ่น สภาพ และว่ามีแบตเตอรี่ในตัวหรือส่งแยก แจ้งกำหนดรับสุดท้ายของศูนย์ซ่อม'],
+        ['ตัวอย่างกาวสำหรับทดลองผลิต','แจ้งชื่อผลิตภัณฑ์ ขนาดบรรจุ เอกสารความปลอดภัยที่มี พร้อมวันนัดรับเข้าคลังและกำหนดทดลอง'],
+      ],
+    },
     en: {
       destination: 'Europe',
       intro: 'For a European service centre or project site, give the final country and postcode in the first inquiry. Clarify who takes over after the flight and whether the importer has confirmed the product paperwork.',
@@ -111,6 +119,14 @@ export const sensitiveAirScenarios = {
     },
   },
   canada: {
+    th: {
+      destination: 'แคนาดา',
+      intro: 'กรณีส่งอะไหล่ด่วนไปคลังหรือทีมซ่อมในแคนาดา ให้แจ้งที่อยู่และรหัสไปรษณีย์ พร้อมแจงรายการแบตเตอรี่และวัสดุบำรุงรักษาก่อนนัดรับต้นทาง',
+      scenarios: [
+        ['โมดูลแบตเตอรี่ทดแทนสำหรับซ่อมหน้างาน','แจ้งรุ่น ค่าพิกัด สภาพ และว่าส่งแยกจากเครื่องหรือไม่ พร้อมชื่อผู้นำเข้าและผู้รับที่คลัง'],
+        ['วัสดุบำรุงรักษาสำหรับหลายศูนย์ซ่อม','แจกแจงรุ่นสินค้า ขนาดบรรจุ และเอกสารความปลอดภัยที่ผู้ผลิตมี ให้ระบุว่าศูนย์ไหนต้องรับก่อนและกล่องไหนรอได้'],
+      ],
+    },
     en: {
       destination: 'Canada',
       intro: 'When urgent stock from China must reach a Canadian depot or field team, provide the street address and postal code. Identify batteries and maintenance products before pickup.',

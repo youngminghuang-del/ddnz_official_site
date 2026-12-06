@@ -24,8 +24,8 @@ test('phone-model quantities combine within this product and exclude other priva
  assert.ok(!buildMobilePayload(draft,'en').message.includes('Supply price: CNY 3.20'));
  assert.ok(!buildMobilePayload(draft,'en').message.includes('Supply price: CNY 3.45'));
 });
-test('eight-language entries retain all six processed images, prices and accessible controls',()=>{
- assert.equal(Object.keys(oFoldCopy).length,8);
+test('all localized entries retain six processed images, prices and accessible controls',()=>{
+ assert.deepEqual(Object.keys(oFoldCopy).sort(), ['ar','en','es','fr','pt','ru','th','tr','zh']);
  for(const [locale,c] of Object.entries(oFoldCopy)){
   const html=renderOFold(locale);
   assert.ok(html.includes(c.title));assert.ok(html.includes(c.minimum));

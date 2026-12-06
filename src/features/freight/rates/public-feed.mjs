@@ -1,7 +1,8 @@
+import newMarkets from '../new-markets/markets.json' with {type:'json'};
 import {sampleCountries,sampleRegions} from './model.mjs';
 export const customerFreightEndpoint='/api/freight-rates/q4-2026.json';
 const locales=['en','zh','es','fr','ru','ar','pt','tr'];
-export function customerRatesAllowed(locale,context){return locales.includes(locale)&&[...sampleCountries,...sampleRegions].includes(context);}
+export function customerRatesAllowed(locale,context){return locale==='th' ? (context==='thailand'||Object.hasOwn(newMarkets,context)) : locales.includes(locale)&&[...sampleCountries,...sampleRegions].includes(context);}
 const exact=(o,keys)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).sort().join('|')===[...keys].sort().join('|');
 const amount=x=>x===null||typeof x==='number'&&Number.isFinite(x)&&x>=0;
 export function customerFreightPeriodActive(now = new Date()) {

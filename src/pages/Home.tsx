@@ -2,18 +2,15 @@ import { positioning } from '../features/search-intent/positioning.mjs';
 import {supplyPositioning} from '../features/product-positioning/ProductSupply';
 import { lazy, Suspense } from 'react';
 import SourcingHomepageNav from '../components/SourcingHomepageNav';
-import SourcingHomepageHero from '../components/SourcingHomepageHero';
-import { HomeFreightSections } from '../features/product-positioning/HomeFreightSections';
+import HomepageMain from './HomepageMain';
 import SEO from '../components/SEO';
 import SchemaMarkup from '../components/SchemaMarkup';
 import { useLanguage } from '../contexts/LanguageContext';
 import { getLocalizedHomeFaqs } from '../data/homeFaqData';
 import type { Language } from '../i18n/translations';
 
-const Insights = lazy(() => import('../components/Insights'));
-const Partners = lazy(() => import('../components/Partners'));
 const Footer = lazy(() => import('../components/Footer'));
-const HomeV2Preview = lazy(() => import('./HomeV2Preview'));
+const HomepageSections = lazy(() => import('./HomepageSections'));
 
 const loadingCopy: Record<Language, string> = {
   en: 'Loading section',
@@ -51,21 +48,11 @@ export default function Home() {
         }}
       />
       <SourcingHomepageNav />
-      <main>
-        <SourcingHomepageHero />
-        <HomeFreightSections language={language} />
+      <HomepageMain>
         <Suspense fallback={<HomeSectionFallback language={language} />}>
-          <HomeV2Preview
-            embedded
-            beforeFinal={(
-              <>
-              <Insights />
-              <Partners />
-              </>
-            )}
-          />
+          <HomepageSections />
         </Suspense>
-      </main>
+      </HomepageMain>
       <Suspense fallback={<HomeSectionFallback language={language} />}>
         <Footer />
       </Suspense>

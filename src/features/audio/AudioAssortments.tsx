@@ -7,7 +7,7 @@ const productIds = ['mini-rgb', 'mini-karaoke', 'dual-eight-party', 'outdoor-boo
 const packIds = ['reseller-starter', 'party-karaoke', 'outdoor-lifestyle'];
 export default function AudioAssortments({locale = 'en'}: {locale?: Locale}) {
   const c = copy[locale];
-  const quote = (name: string, scope: string) => `${foodPrefix(locale)}/get-a-quote/?${new URLSearchParams({leadGoal:'Product Sourcing',source:'audio_assortments',industry:name,productScope:scope,overviewBrief:`${name}\n${scope}`})}`;
+  const quote = (name: string, scope: string) => `${foodPrefix(locale)}/get-a-quote/?${new URLSearchParams({leadGoal:'Product Sourcing',source:'audio_assortments',industry:locale==='th'?'Audio & Speakers':name,productScope:scope,overviewBrief:`${name}\n${scope}`})}`;
   return <section id="speaker-seller-assortments" className="mx-auto max-w-7xl space-y-10 px-6 py-12 text-slate-900" lang={locale === 'zh' ? 'zh-CN' : locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
     <header className="max-w-4xl"><h2 className="text-3xl font-bold leading-tight">{c.heading}</h2><p className="mt-5 text-lg leading-8">{c.intro}</p></header>
     <div className="grid gap-6 md:grid-cols-2">{[{model:'K12',image:'k12-karaoke-reference',index:1},{model:'BTS07',image:'bts07-shower-reference',index:4}].map(({model,image,index})=><figure key={model} className="overflow-hidden rounded-2xl border border-slate-200 bg-white"><img src={`/images/product-showcase/audio/${image}.webp`} alt={`${model} · ${c.products[index][0]}`} width="720" height="720" loading="lazy" className="aspect-square w-full object-contain"/><figcaption className="p-5 font-bold">{model} · {c.products[index][0]}</figcaption></figure>)}</div>

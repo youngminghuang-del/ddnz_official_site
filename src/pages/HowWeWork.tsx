@@ -1,3 +1,6 @@
+import { thaiWorkflow, thaiWorkflowEvidence } from '../features/sourcing-services/thaiWorkflow';
+import { ThaiBreadcrumbs } from '../features/thai-preview/pageIdentity';
+import { thaiRoutes } from '../features/thai-preview/routes.mjs';
 import BuyerDecisionContent from '../features/search-intent/BuyerDecisionContent';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
@@ -503,14 +506,15 @@ const stepMedia = [
   { type: 'video', src: '/media/process/export-loading.mp4', poster: '/media/process/export-loading-poster.webp' },
 ] as const;
 
-export default function HowWeWork() {
+export default function HowWeWork({ locale }: { locale?: 'th' } = {}) {
   const { language } = useLanguage();
   const location = useLocation();
-  const copy = copyByLanguage[language];
-  const evidenceCopy = evidenceCopyByLanguage[language];
+  const thai = locale === 'th';
+  const copy: ProcessCopy = thai ? thaiWorkflow : copyByLanguage[language];
+  const evidenceCopy: EvidenceCopy = thai ? thaiWorkflowEvidence : evidenceCopyByLanguage[language];
   const heroVideoRef = useRef<HTMLVideoElement>(null);
   const [heroPlaying, setHeroPlaying] = useState(false);
-  const quoteHref = buildQuoteHref({ intent: 'Product Sourcing', language, source: 'how_we_work' });
+  const quoteHref = buildQuoteHref({ intent: 'Product Sourcing', language: locale ?? language, source: 'how_we_work' });
   const canonicalPath = `${localePrefix[language]}/how-we-work`;
 
   useEffect(() => {
@@ -528,7 +532,7 @@ export default function HowWeWork() {
 
   return (
     <div className="ddnz-home min-h-screen overflow-x-hidden bg-[#fffdf9] text-[var(--ddnz-ink)]" dir={language === 'ar' ? 'rtl' : undefined}>
-      <SEO title={copy.seoTitle} description={copy.seoDescription} keywords="China sourcing process, supplier comparison, product inspection China, consolidation export, DDNZ Global" canonicalPath={canonicalPath} image="/media/process/brief-spec-discussion-poster.webp" />
+      {!thai && <><SEO title={copy.seoTitle} description={copy.seoDescription} keywords="China sourcing process, supplier comparison, product inspection China, consolidation export, DDNZ Global" canonicalPath={canonicalPath} image="/media/process/brief-spec-discussion-poster.webp" />
       <SchemaMarkup type="Service" data={{
         name: copy.eyebrow,
         serviceType: 'China sourcing, quality control and export coordination workflow',
@@ -544,22 +548,22 @@ export default function HowWeWork() {
         { name: copy.eyebrow, url: `https://www.ddnzglobal.com${canonicalPath}` },
       ] }} />
 
-      <SourcingHomepageNav />
+      <SourcingHomepageNav /></>}
 
-      <main>
+      <main id={thai?'main-content':undefined}>
         <header className="ddnz-ribbon-surface relative overflow-hidden border-b border-slate-200">
           <div className="absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,var(--ddnz-purple),#a34070_52%,var(--ddnz-coral))]" aria-hidden="true" />
           <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.03fr_.82fr] lg:items-center lg:px-8 lg:py-24">
             <div>
-              <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500">
+              {thai ? <ThaiBreadcrumbs route={thaiRoutes.workflow} className="text-xs font-bold text-slate-500" /> : <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500">
                 <Link to={localePrefix[language] || '/'} className="hover:text-[var(--ddnz-purple-strong)]">{copy.home}</Link>
                 <span aria-hidden="true">/</span><span>{copy.eyebrow}</span>
-              </nav>
+              </nav>}
               <div className="mt-8"><DdnzEyebrow icon={FileOutput}>{copy.eyebrow}</DdnzEyebrow></div>
               <h1 className="mt-5 max-w-[17ch] ddnz-service-title text-balance">{copy.title}</h1>
               <p className="mt-6 max-w-2xl text-base font-medium leading-8 text-slate-600 sm:text-lg">{copy.intro}</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <DdnzPrimaryLink to={quoteHref} tracking onClick={() => trackEvent('quote_click', { cta_location: 'how_we_work_hero', lead_goal: 'Product Sourcing' })}>{copy.primaryCta}</DdnzPrimaryLink>
+                <DdnzPrimaryLink to={quoteHref} reloadDocument={thai} tracking onClick={() => trackEvent('quote_click', { cta_location: 'how_we_work_hero', lead_goal: 'Product Sourcing' })}>{copy.primaryCta}</DdnzPrimaryLink>
                 <DdnzSecondaryLink to="#workflow" className="border-[var(--ddnz-ink)]/35 text-[var(--ddnz-ink)] hover:bg-white">{copy.secondaryCta}</DdnzSecondaryLink>
               </div>
             </div>
@@ -699,13 +703,13 @@ export default function HowWeWork() {
         <section className="bg-[var(--ddnz-purple-soft)] py-16">
           <div className="mx-auto flex max-w-7xl flex-col gap-7 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
             <div><h2 className="max-w-3xl text-3xl font-black tracking-[-0.04em] sm:text-4xl">{copy.finalTitle}</h2><p className="mt-4 max-w-3xl leading-7 text-slate-600">{copy.finalBody}</p></div>
-            <DdnzPrimaryLink to={quoteHref} tracking className="shrink-0" onClick={() => trackEvent('quote_click', { cta_location: 'how_we_work_final', lead_goal: 'Product Sourcing', path: location.pathname })}>{copy.primaryCta}</DdnzPrimaryLink>
+            <DdnzPrimaryLink to={quoteHref} reloadDocument={thai} tracking className="shrink-0" onClick={() => trackEvent('quote_click', { cta_location: 'how_we_work_final', lead_goal: 'Product Sourcing', path: location.pathname })}>{copy.primaryCta}</DdnzPrimaryLink>
           </div>
         </section>
-      <BuyerDecisionContent page="how-we-work" locale={language} />
+      <BuyerDecisionContent page="how-we-work" locale={locale ?? language} />
       </main>
 
-      <Footer />
+      {!thai && <Footer />}
     </div>
   );
 }

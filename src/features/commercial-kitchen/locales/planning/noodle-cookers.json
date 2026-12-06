@@ -62,5 +62,13 @@
     "choose": "İki ve dört sepetli modelleri karşılaştırın",
     "note": "Dört sepetli model için güç ve gerilim seçeneklerinin eşleşmesini siparişten önce teyit edin.",
     "footprint": "Tezgâhta kapladığı alan"
+  },
+  "th": {
+    "label": "หม้อลวกเส้นตั้งโต๊ะเชิงพาณิชย์",
+    "heading": "จัดซื้อหม้อลวกเส้นตั้งโต๊ะจากจีน",
+    "intro": "เลือกหม้อลวกเส้นสองหรือสี่ตะกร้าสำหรับร้านอาหาร เทียบตำแหน่งตะกร้า ตัวเลือกระบบไฟ และขนาดพื้นที่วาง",
+    "choose": "เทียบรุ่นสองและสี่ตะกร้า",
+    "note": "รุ่นสี่ตะกร้าต้องยืนยันคู่กำลังไฟและแรงดันก่อนสั่ง",
+    "footprint": "พื้นที่วางบนโต๊ะ"
   }
 }

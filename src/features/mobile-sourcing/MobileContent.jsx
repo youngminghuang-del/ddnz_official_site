@@ -1,3 +1,4 @@
+import {ThaiBreadcrumbs} from '../thai-preview/pageIdentity';
 import CaseFactoryScope from './CaseFactoryScope.jsx';
 import { caseFactoryFor } from './case-factory-copy.mjs';
 import { flushSync } from 'react-dom';
@@ -78,13 +79,13 @@ function CompactProductCard({p,locale,selected,onSelect,hidden=false}){
  {p.convertedReference&&<p>{copyFor(accessoryCopy.note,locale).replace('{date}',p.sourceRecord.checkedAt)}</p>}{p.pack&&<p>{copyFor(p.pack,locale)}</p>}{p.sample&&<p>{c('sample')}: {money(p.sample,locale)}</p>}{p.check&&<p>{copyFor(p.check,locale)}</p>}
  {p.group==='film'&&<p>{copyFor(mixedCopy.reference,locale)}</p>}
  {p.sourceRecord&&<small className="ms-source-date">{copyFor({en:'Reference checked',es:'Referencia revisada',ar:'تاريخ مراجعة المرجع'},locale)} · {p.sourceRecord.checkedAt}</small>}
- {p.group==='film'&&p.url&&<a href={p.url} target="_blank" rel="noopener noreferrer">{p.group==='film'?text('Specifications & packing','Especificaciones y embalaje','المواصفات والتغليف'):c('source')} ↗</a>}
+ {p.group==='film'&&p.url&&<a href={locale==='th'?localizedProductPath('/screen-protectors/compare',locale):p.url} target="_blank" rel="noopener noreferrer">{p.group==='film'?text('Specifications & packing','Especificaciones y embalaje','المواصفات والتغليف'):c('source')} ↗</a>}
  {p.original&&<a href={p.original} target="_blank" rel="noopener noreferrer">{c('original')} ↗</a>}</details>
  <div className="ms-product-actions"><button type="button" className={selected?'ms-added':'ms-button'} onClick={()=>onSelect(p.id)} aria-pressed={selected}>{c(selected?'selected':'select')}<span aria-hidden="true">{selected?'✓':'+'}</span></button></div></div></article>;
 }
 function ProductSelection({products,locale,draft,onSelect}){
  const [expanded,setExpanded]=useState(false),id=useId();
- return <><div className="ms-product-grid" id={id}>{products.map((p,index)=><CompactProductCard hidden={!expanded&&index>=defaultGroupSize} key={p.id} p={p} locale={locale} selected={draft.rows.some(r=>r.id===p.id)} onSelect={onSelect}/>)}</div>{products.length>defaultGroupSize&&<button type="button" className="ms-show-more" aria-expanded={expanded} aria-controls={id} onClick={()=>setExpanded(v=>!v)}>{copyFor(expanded?{en:'Show fewer',es:'Mostrar menos',ar:'عرض أقل'}:{en:`View all ${products.length} styles`,es:`Ver los ${products.length} diseños`,ar:`عرض جميع التصاميم (${products.length})`},locale)} <span aria-hidden="true">{expanded?'−':'+'}</span></button>}</>;
+ return <><div className="ms-product-grid" id={id}>{products.map((p,index)=><CompactProductCard hidden={!expanded&&index>=defaultGroupSize} key={p.id} p={p} locale={locale} selected={draft.rows.some(r=>r.id===p.id)} onSelect={onSelect}/>)}</div>{products.length>defaultGroupSize&&<button type="button" className="ms-show-more" aria-expanded={expanded} aria-controls={id} onClick={()=>setExpanded(v=>!v)}>{locale==='th'&&!expanded?`ดูทั้ง ${formatNumber(products.length,locale)} แบบ`:copyFor(expanded?{en:'Show fewer',es:'Mostrar menos',ar:'عرض أقل'}:{en:`View all ${products.length} styles`,es:`Ver los ${products.length} diseños`,ar:`عرض جميع التصاميم (${products.length})`},locale)} <span aria-hidden="true">{expanded?'−':'+'}</span></button>}</>;
 }
 
 function QuoteTable({products,locale,qty,onQuantity}){
@@ -146,8 +147,8 @@ export default function MobileContent({pageId='cases',locale='en',onPrivacy=()=>
  const quoted=all.filter(p=>p.tiers&&(pageId!=='hub'||hubProductIds.includes(p.id)||p.group==='power'));
  const requestInspection=id=>setDraft(d=>({...d,inspectionChecks:[...new Set([...d.inspectionChecks,id])]}));
  const add=id=>{if(draft.rows.some(r=>r.id===id)){document.getElementById('buying-brief')?.scrollIntoView({behavior:'smooth'});return;}if(draft.rows.length>=100)return;const p=productById(id);setDraft(d=>({...d,rows:[...d.rows,{id,quantity:String(p.addQty||p.tiers?.[0][0]||100),model:p.group==='power'?p.sourceRecord.model:'',colours:''}]}));onAction('add_style');};
- return <main className={'ms-page ms-'+pageId} lang={locale} dir={locale==='ar'?'rtl':'ltr'}>
- <nav className="ms-breadcrumbs" aria-label={c('home')}><a href={locale==='en'?'/':`/${locale==='zh'?'zh-cn':locale}/`}>{c('home')}</a><span>/</span><a href={localizedProductPath('/products',locale)}>{c('products')}</a>{pageId!=='hub'&&<><span>/</span><a href={link('hub',locale)}>{c('hub')}</a></>}<span>/</span><span aria-current="page">{c(pageId)}</span></nav>
+ return <main id={locale==='th'?'main-content':undefined} className={'ms-page ms-'+pageId} lang={locale} dir={locale==='ar'?'rtl':'ltr'}>
+ {locale==='th' ? <ThaiBreadcrumbs route={link(pageId,locale)} className="ms-breadcrumbs"/> : <nav className="ms-breadcrumbs" aria-label={c('home')}><a href={locale==='en'?'/':`/${locale==='zh'?'zh-cn':locale}/`}>{c('home')}</a><span>/</span><a href={localizedProductPath('/products',locale)}>{c('products')}</a>{pageId!=='hub'&&<><span>/</span><a href={link('hub',locale)}>{c('hub')}</a></>}<span>/</span><span aria-current="page">{c(pageId)}</span></nav>}
  <section className={'ms-hero'+(['hub','cases','straps'].includes(pageId)?' catalogue-hero':'')}><div><p className="ms-eyebrow">{pageId==='hub'&&locale==='en'?'DDNZ / FACTORY MANUFACTURING & EXPORT':copyFor(page.eyebrow,locale)}</p><h1>{pageId==='straps' && locale==='en'?'Wholesale Phone Lanyards, Straps & Charms from China':copyFor(pageId==='hub'?accessoryCopy.heroHeading:page.heading,locale)}</h1><p className="ms-lead">{copyFor(pageId==='hub'?accessoryCopy.heroIntro:page.intro,locale)}</p><div className="ms-actions"><a className="ms-button" href={pageId==='hub'?'#buying-brief':pageId==='compare'?'#price-comparison':'#collection'}>{pageId==='hub'?(locale==='en'?'Request a factory quote':copyFor({en:'Build my sourcing request',es:'Solicitar cotización de fábrica',ar:'إعداد طلب التوريد'},locale)):pageId==='straps' && locale==='en'?'Browse styles and MOQ':c(pageId==='compare'?'comparison':'range')}<span aria-hidden="true">↓</span></a><a href={pageId==='hub'?'#categories':'#buying-brief'} className="ms-secondary">{pageId==='hub'?copyFor(accessoryCopy.browse,locale):pageId==='cases'?factoryCopy.quote:c('brief')} ↗</a></div>
  {pageId === 'hub' && locale === 'en' && <p className="ms-lead">
    For a mixed order, list the accessory categories, compatible device models, quantities per item and packaging requirements.
@@ -242,7 +243,7 @@ export default function MobileContent({pageId='cases',locale='en',onPrivacy=()=>
  {pageId!=='straps'&&<OrderChecks locale={locale} onAction={onAction} onRequest={requestInspection}/>}
  <Calculator locale={locale} input={draft.calculator} onChange={v=>setDraft(d=>({...d,calculator:v}))} onAction={onAction}/>
 
- <section className="ms-section ms-related"><h2>{c('related')}</h2><MobileCategoryLinks locale={locale}/><div>{mobileArticleSlugs.map((slug,i)=><a href={'/blog/'+slug+'/'} key={slug}><small>{c('englishArticle')}</small>{['Mixed-SKU cases: MOQ, packing and reorders','Magnetic phone cases: dealer verification','Ring stands: four-sample comparison'][i]} ↗</a>)}</div></section>
+ <section className="ms-section ms-related"><h2>{c('related')}</h2><MobileCategoryLinks locale={locale}/><div>{mobileArticleSlugs.map((slug,i)=><a href={'/blog/'+slug+'/'} key={slug}><small>{c('englishArticle')}</small>{copyFor({en:['Mixed-SKU cases: MOQ, packing and reorders','Magnetic phone cases: dealer verification','Ring stands: four-sample comparison'][i]},locale==='th'?locale:'en')} ↗</a>)}</div></section>
  {['hub','cases','straps'].includes(pageId) && <StartupBuyingContent kind={pageId} locale={locale} />}
  </main>;
 }

@@ -1,3 +1,7 @@
+import { quoteLinkProps } from '../../lib/quoteLinkPolicy.mjs';
+import { ThaiBreadcrumbs } from '../thai-preview/pageIdentity';
+import { thaiInternalLink, thaiRegionRoutes } from '../thai-preview/routes.mjs';
+import { thaiCentralAsia } from './thaiCentralAsia';
 import { CentralAsiaInspectionCard } from './CentralAsiaCasePhotos';
 import { centralAsiaHeadline, centralAsiaIntro } from './centralAsiaOverviewIntro';
 import CentralAsiaRouteOptions from './CentralAsiaRouteOptions';
@@ -48,11 +52,12 @@ export function centralAsiaMetadata(locale: Language) {
   return { title: `${centralAsiaHeadline[locale]} | DDNZ Global`, desc: centralAsiaIntro[locale], keywords: '' };
 }
 
-export default function CentralAsiaOverviewContent({ locale }: { locale: Language }) {
-  const c = content[locale];
-  const overview = overviewLabels[locale];
-  const prefix = freightPrefix(locale);
-  const countryPrefix = prefix;
+export default function CentralAsiaOverviewContent({ locale }: { locale: Language | 'th' }) {
+  const thai = locale === 'th';
+  const c = thai ? thaiCentralAsia.copy : content[locale];
+  const overview = thai ? {region:thaiCentralAsia.name,preparation:'ตรวจเอกสารและเงื่อนไขก่อนส่ง'} : overviewLabels[locale];
+  const prefix = thai ? '/th' : freightPrefix(locale);
+  const countryLink = (slug: string) => thai ? thaiInternalLink(`/shipping-from-china-to-${slug}/`) : {href:`${prefix}/shipping-from-china-to-${slug}/`};
   const englishGuideLabel = '';
   const [country, setCountry] = useState('');
   const [cargo, setCargo] = useState('0');
@@ -62,17 +67,18 @@ export default function CentralAsiaOverviewContent({ locale }: { locale: Languag
   const brief = `${c.country}: ${destination}\n${c.cargo}: ${c.cargoOptions[Number(cargo)]}\n${c.mode}: ${c.modeOptions[Number(mode)]}`;
   const [northRail, setNorthRail] = useState(false);
   const quote = `${prefix}/get-a-quote/?leadGoal=Freight+Export&source=central_asia_route_builder&dest=${encodeURIComponent(destination)}&notes=${encodeURIComponent(brief)}`;
+  const quoteProps = thai ? quoteLinkProps(quote) : {href:quote};
   return <main id="main-content" className="country-editorial freight-region-unified freight-editorial freight-next freight-central-overview">
     <header className="freight-region-intro"><div className="freight-wrap">
-      <FreightBreadcrumbs path="/shipping-from-china-to-central-asia/" locale={locale} className="freight-region-breadcrumb"/>
-      <p className="freight-kicker">{overview.region}</p><h1>{centralAsiaHeadline[locale]}</h1><p className="freight-intro">{centralAsiaIntro[locale]}</p>
+      {thai ? <ThaiBreadcrumbs route={thaiRegionRoutes['central-asia']} className="freight-region-breadcrumb"/> : <FreightBreadcrumbs path="/shipping-from-china-to-central-asia/" locale={locale} className="freight-region-breadcrumb"/>}
+      <p className="freight-kicker">{overview.region}</p><h1>{thai ? thaiCentralAsia.title : centralAsiaHeadline[locale]}</h1><p className="freight-intro">{thai ? thaiCentralAsia.description : centralAsiaIntro[locale]}</p>
     </div></header>{locale !== 'zh' && <DoorDeliveryLink locale={locale} context="central-asia"/>}
     <section className="freight-wrap freight-section" aria-labelledby="route-builder-heading"><p className="freight-kicker">{c.select}</p><h2 id="route-builder-heading" className="mt-4">{c.select}</h2>
       <div className="freight-central-selector">
         <label>{c.country}<select value={country} onChange={event => setCountry(event.target.value)}><option value="">{c.prompt}</option>{destinations.map(item => <option key={item.slug} value={item.slug}>{names.of(item.iso)}</option>)}</select></label>
         <label>{c.cargo}<select value={cargo} onChange={event => setCargo(event.target.value)}>{c.cargoOptions.map((value, index) => <option key={value} value={index}>{value}</option>)}</select></label>
         <label>{c.mode}<select value={mode} onChange={event => setMode(event.target.value)}>{c.modeOptions.map((value, index) => <option key={value} value={index}>{value}</option>)}</select></label>
-      </div><div className="freight-region-actions">{country && <a className="freight-cta" href={`${countryPrefix}/shipping-from-china-to-${country}/`}>{c.open}{englishGuideLabel && ` · ${englishGuideLabel}`} ↗</a>}<a href={quote}>{c.quote} ↗</a>{locale === 'zh' && <a href="#central-asia-route-map">查看口岸与目的城市 ↓</a>}</div>
+      </div><div className="freight-region-actions">{country && <a className="freight-cta" {...countryLink(country)}>{c.open}{englishGuideLabel && ` · ${englishGuideLabel}`} ↗</a>}<a {...quoteProps}>{c.quote} ↗</a>{locale === 'zh' && <a href="#central-asia-route-map">查看口岸与目的城市 ↓</a>}</div>
     </section>
     <section id="central-asia-route-map" className="freight-region-map-section scroll-mt-32" aria-labelledby="central-map-heading"><div className="freight-wrap">
       <div className="freight-region-section-head"><p className="freight-kicker">01 / {c.map}</p><h2 id="central-map-heading">{c.map}</h2><p>{locale === 'zh' ? '切换查看中亚和北向铁路。图中连线为走廊示意。先按货源地和目的站选始发站，再确认出境口岸、换装和接续运输。' : c.mapNote}</p></div>
@@ -105,13 +111,17 @@ export default function CentralAsiaOverviewContent({ locale }: { locale: Languag
       <OriginDestinationOpportunities context="central-asia" locale={locale} />
     </div></section>
     {locale === 'zh' && <DoorDeliveryLink locale={locale} context="central-asia"/>}
-    <section className="freight-wrap freight-section"><p className="freight-kicker">02 / {c.routes}</p><div className="freight-central-country-grid">{destinations.map(item => <a key={item.slug} href={`${countryPrefix}/shipping-from-china-to-${item.slug}/`}><span className={locale === 'zh' ? 'freight-central-country-code' : undefined}>{locale === 'zh' && <img src={`/images/flags/central-asia/${item.iso.toLowerCase()}.svg`} alt="" width="32" height="24" loading="lazy" />}{item.iso}{englishGuideLabel && ` · ${englishGuideLabel}`}</span><h3>{names.of(item.iso)}</h3><span aria-hidden="true">↗</span></a>)}</div></section>
-    <section id={locale === 'zh' || locale === 'en' ? 'central-asia-shipping-checklist' : undefined} className="freight-central-risk scroll-mt-32">
+    <section className="freight-wrap freight-section"><p className="freight-kicker">02 / {c.routes}</p><div className="freight-central-country-grid">{destinations.map(item => <a key={item.slug} {...countryLink(item.slug)}><span className={locale === 'zh' ? 'freight-central-country-code' : undefined}>{locale === 'zh' && <img src={`/images/flags/central-asia/${item.iso.toLowerCase()}.svg`} alt="" width="32" height="24" loading="lazy" />}{item.iso}{englishGuideLabel && ` · ${englishGuideLabel}`}</span><h3>{names.of(item.iso)}</h3><span aria-hidden="true">↗</span></a>)}</div></section>
+    <section id={locale === 'zh' || locale === 'en' || thai ? 'central-asia-shipping-checklist' : undefined} className="freight-central-risk scroll-mt-32">
       <div className="freight-wrap freight-section">
         <p className="freight-kicker">03 / {overview.preparation}</p>
+        {thai && <h2 className="mb-6 mt-4">เอกสารและคำถามก่อนส่งไปเอเชียกลาง</h2>}
         {locale === 'en' && <h2 className="mb-6 mt-4">Central Asia shipment checklist and FAQs</h2>}
         {locale === 'zh' && <h2 className="mb-6 mt-4">中亚出运前核对与常见问题</h2>}
         <div className="freight-steps">{[[c.gateway, c.gatewayBody], [c.papers, c.papersBody], [c.consignee, c.consigneeBody]].map(([title, body]) => <article key={title}><h3>{title}</h3><p>{body}</p></article>)}</div>
+        {thai && <div className="mt-6 max-w-3xl">{thaiCentralAsia.faqs.map(([q,a]) => <details key={q} className="border-t border-slate-300 py-4"><summary className="cursor-pointer font-bold">{q}</summary><p className="mt-3 leading-7">{a}</p></details>)}
+          <a className="inline-flex min-h-11 items-center font-bold underline" href="#central-asia-road-rail">เทียบรถบรรทุก รถไฟ และการต่อรถช่วงสุดท้าย</a><p className="mt-2 leading-7">หากส่งตัวอย่างหรืออะไหล่ด่วน ให้ตรวจเที่ยวบิน จุดรับออกจากสนามบิน และเงื่อนไขสำหรับแบตเตอรี่ ของเหลว หรือผงก่อนจอง</p>
+        </div>}
         {(locale === 'zh' || locale === 'en') && <div className="mt-6 max-w-3xl">
           {supplementalCorridorFaqs(locale).map(({ q, a }) => (
             <details key={q} className="border-t border-slate-300 py-4">
@@ -126,7 +136,7 @@ export default function CentralAsiaOverviewContent({ locale }: { locale: Languag
     </section>
     <section className="freight-wrap freight-section"><p className="freight-kicker">04 / {c.proof}</p><h2 className="mt-4">{c.proofHeading}</h2>
       <div id={locale === 'zh' ? undefined : 'route-photos'} className={locale === 'zh' ? 'freight-central-cases' : 'freight-central-cases freight-central-cases--three'}><article><img src="/images/operations/central-asia-wheel-hub-case-pallet.webp" alt={c.wheel} loading="lazy" /><div><h3>{c.wheel}</h3><p>{c.wheelBody}</p></div></article><article><img src={locale === 'zh' ? '/images/operations/central-asia-uzbekistan-road-loading-detail.webp' : '/images/operations/central-asia-uzbekistan-road-loading-overview.webp'} alt={locale === 'zh' ? '胶州至塔什干货运的车厢纸箱状态与装载顺序' : c.road} loading="lazy" /><div><h3>{c.road}</h3><p>{c.roadBody}</p></div></article>{locale !== 'zh' && <CentralAsiaInspectionCard locale={locale}/>}</div>
-      <p className="freight-region-evidence-note">{c.scope}</p><a className="freight-cta mt-8" href={quote}>{c.quote} ↗</a>
+      <p className="freight-region-evidence-note">{c.scope}</p><a className="freight-cta mt-8" {...quoteProps}>{c.quote} ↗</a>
     </section>
   <CentralAsiaRouteOptions locale={locale}/><EurasiaRegionalGuide locale={locale}/><FreightRelatedLinks region="central-asia" locale={locale}/></main>;
 }

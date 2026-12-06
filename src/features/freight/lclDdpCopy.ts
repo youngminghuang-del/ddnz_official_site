@@ -1,3 +1,4 @@
+import { thaiDdpHeroCopy } from './locales/ddp-th';
 import type { Language } from '../../i18n/translations';
 
 type LclDdpCopy = {
@@ -16,7 +17,8 @@ type LclDdpCopy = {
   quoteNotes: string;
 };
 
-export const lclDdpCopy: Record<Language, LclDdpCopy> = {
+export const lclDdpCopy: Record<Language | 'th', LclDdpCopy> = {
+  th: thaiDdpHeroCopy,
   zh: {
     title: '中国出口海运拼箱 DDP 报价｜双清包税到门 | DDNZ Global',
     h1: '中国出口海运拼箱 DDP 双清包税到门',

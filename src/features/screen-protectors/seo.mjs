@@ -14,7 +14,6 @@ import { EN, t } from './locales/en.mjs';
 import { PRODUCTS, cartonFacts, money, number, referenceDate } from './model.mjs';
 import { FACTORY_CLIPS, VIDEO_COPY } from './production.mjs';
 import { escapeHtml, screenProtectorBreadcrumbs, renderScreenProtectorBreadcrumbs, renderScreenProtectorNextSteps } from './browsing.mjs';
-import { productAlternates } from '../../lib/productLocalization.mjs';
 import { phoneAlternates } from './localization.mjs';
 import buyerEnglish from '../buyer-guides/locales/en.json' with { type: 'json' };
 export { escapeHtml } from './browsing.mjs';
@@ -87,7 +86,7 @@ export function screenProtectorMetadata(pathname, { preview = true } = {}) {
   return {
     ...metadata, title: resolveSeoTitle(pathname, metadata.title), page, path: ROUTES[page], canonical: SITE_ORIGIN + screenProtectorCanonicalPath(pathname),
     image: SITE_ORIGIN + metadata.image, language: 'en', type: 'website',
-    alternateUrls: ['guides','prices','curves','videos','calculator'].includes(page) ? [...productAlternates(ROUTES[page]), {hrefLang:'x-default',href:'https://www.ddnzglobal.com'+ROUTES[page]+'/'}] : ['home', 'products'].includes(page) ? phoneAlternates(ROUTES[page]) : [],
+    alternateUrls: ['home','products','guides','prices','curves','videos','calculator'].includes(page) ? phoneAlternates(ROUTES[page]) : [],
     robots: preview ? PREVIEW_ROBOTS : page === 'quote' ? BRIEF_ROBOTS : PUBLIC_ROBOTS,
     indexable: !preview && page !== 'quote',
   };

@@ -21,7 +21,7 @@ export default function SdIceSeries({locale='en',inCatalogue=false}:{locale?:key
      <a className="button primary" href={buildQuoteHref({
        intent:'Product Sourcing',language:locale,source:'ice_sd_catalogue',industry:'Other',
        subcategory:`${p.model} commercial cube ice machine · ${p.output} · ${p.storage} storage · ${p.power} · ${p.size}`,
-     })}>{supplyPositioning[locale].primary} ↗</a>
+     })}>{locale === 'th' ? 'ขอราคาขายส่ง' : supplyPositioning[locale].primary} ↗</a>
    </article>)}</div>
  </section>;
 }

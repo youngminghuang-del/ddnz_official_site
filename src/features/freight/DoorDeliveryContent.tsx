@@ -10,6 +10,7 @@ import {freightLocalizations,freightLocales,localePrefix,localizedDestination} f
 import DoorDeliveryEnglishContent from './DoorDeliveryEnglishContent';
 import {countryNamesEn} from './rates/copy.mjs';
 import {countryNames,regionCountries} from './rates/model.mjs';
+import {thaiInternalLink,thaiRoutes} from '../thai-preview/routes.mjs';
 import {quoteLinkProps} from '../../lib/quoteLinkPolicy.mjs';
 export const ddpPath='services/ddp-shipping-from-china';
 const landLabels:Record<string,string>={russia:'俄罗斯',kazakhstan:'哈萨克斯坦',kyrgyzstan:'吉尔吉斯斯坦',uzbekistan:'乌兹别克斯坦',tajikistan:'塔吉克斯坦',turkmenistan:'土库曼斯坦','central-asia':'中亚'};
@@ -23,6 +24,12 @@ export function doorQuote(context='含税清关到门方案评估',locale='zh'){
  return quoteLinkProps(`${en?'':'/zh-cn'}/get-a-quote/?${new URLSearchParams({leadGoal:'Freight Export',source,destinationText:destination,deliveryAssessment:'1',notes:en?`${label}. Please assess DDP, DAP or another door-delivery arrangement for this shipment. Confirm the country, city, postcode, address, goods, HS code if known, value/currency, packing, gross weight/volume, special cargo, shipping date, trade terms, importer and clearance/tax/delivery/unloading scope.`:`${label}。请分别核对DDP、DAP或其他交付方案的可承接范围。需要确认：目的国家/城市/邮编及地址、品名及用途、HS编码、货值与币种、件数/毛重/体积、是否含电池或受限品、预计出运日期、贸易条款、进口主体及资质、清关/税费/派送/卸货范围。`})}`);
 }
 export function DoorDeliveryLink({locale,context='国际运输'}:{locale:string;context?:string}){
+ if(locale==='th'){
+  const related=thaiInternalLink('/services/ddp-shipping-from-china/');
+  const source=context==='services/air-freight'?'air_freight':context==='services/warehouse-services'?'warehouse_services':'international_country';
+  const request=thaiRoutes.quote+'?'+new URLSearchParams({leadGoal:'Freight Export',source,deliveryAssessment:'1',freightRoute:'1',deliveryScope:'door'});
+  return <aside className="ddp-support" data-door-delivery-support><div><p className="freight-kicker">ขอบเขตการส่งถึงที่</p><h2>หลังสินค้าถึงท่า ต้องจัดการอะไรบ้าง?</h2><p>แจ้งสินค้าและที่อยู่เพื่อประเมินพิธีการนำเข้า อากร ภาษี ค่าท่าหรือค่าด่าน ค่าส่งถึงที่ และการลงสินค้าแยกตามรายการ Heaven Born รับผิดชอบตามขอบเขตที่ตกลง</p></div><div className="freight-links"><a {...related}>เปรียบเทียบ DDP และ DAP{related.hrefLang==='en'?' (ภาษาอังกฤษ)':''} ↗</a><a {...quoteLinkProps(request)}>ส่งข้อมูลเพื่อประเมินส่งถึงที่ ↗</a></div></aside>;
+ }
  if(!freightLocales.includes(locale))return null;
  if(freightLocalizations[locale]){const d=freightLocalizations[locale].door;return <aside className="ddp-support" dir={locale==='ar'?'rtl':'ltr'} data-door-delivery-support><div><p className="freight-kicker">{d.kicker}</p><h2>{d.supportHeading}</h2><p>{d.supportText}</p></div><div className="freight-links"><a href={localePrefix(locale)+'/services/ddp-shipping-from-china/'}>{d.supportCompare} ↗</a><a {...doorQuote(context,locale)}>{d.cta} ↗</a></div></aside>;}
  if(locale==='en')return <aside className="ddp-support" data-door-delivery-support><div><p className="freight-kicker">Delivery scope / door-delivery assessment</p><h2>What happens between arrival and your delivery address?</h2><p>Main transport charges do not establish a duty-paid delivered price. Ask HB to confirm import clearance, duties, taxes, port or border charges, delivery and unloading against the cargo and address. Heaven Born (HB) executes freight within the agreed scope.</p></div><div className="freight-links"><a href="/services/ddp-shipping-from-china/">Compare DDP, DAP and delivery scope ↗</a><a {...doorQuote(context,'en')}>Send cargo and delivery requirements ↗</a></div></aside>;

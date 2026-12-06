@@ -1,4 +1,7 @@
+import { thaiFieldStory } from '../features/sourcing-services/thaiCopy';
 import { useEffect, useRef, useState } from 'react';
+import ServicePhotoStrip, { servicePhotoDescription } from '../features/sourcing-services/ServicePhotoStrip';
+import { servicePhotoPlacement, servicePhotos } from '../features/sourcing-services/servicePhotoSelection';
 import './service-motion.css';
 import { useLanguage } from '../contexts/LanguageContext';
 import type { Language } from '../i18n/translations';
@@ -19,9 +22,9 @@ const motionCopy: Record<Language, {
 };
 
 /** One passive scroll listener per mounted story; no scroll capture or autoplay. */
-export function FieldStory({ steps, inspection }: { steps: string[][]; inspection: boolean }) {
+export function FieldStory({ steps, inspection, locale }: { steps: string[][]; inspection: boolean; locale?: 'th' }) {
   const { language } = useLanguage();
-  const t = motionCopy[language];
+  const t = locale === 'th' ? thaiFieldStory : motionCopy[language];
   const root = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   useEffect(() => {
@@ -53,9 +56,18 @@ export function FieldStory({ steps, inspection }: { steps: string[][]; inspectio
   </div>;
 }
 
-export function FieldReveal() {
+const thaiRevealCopy = {
+  revealAria: 'งานส่งออกของ DDNZ',
+  revealAlt: 'ทีม DDNZ บรรจุสินค้าเพื่อส่งออก',
+  revealKicker: 'เตรียมสินค้าและส่งออกจากจีน',
+  revealTitle: 'รวมหลายคำสั่งซื้อในเที่ยวเดียว',
+  revealBody: 'ทีมเดียวประสานการจัดซื้อ บรรจุ และส่งออก',
+  revealLink: 'ดูว่าผู้ซื้อห้ารายรวมสินค้าลงตู้เดียวอย่างไร',
+};
+
+export function FieldReveal({ locale }: { locale?: 'th' } = {}) {
   const { language } = useLanguage();
-  const t = motionCopy[language];
+  const t = locale === 'th' ? thaiRevealCopy : motionCopy[language];
   const root = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = root.current;
@@ -70,8 +82,16 @@ export function FieldReveal() {
     update(); window.addEventListener('scroll', schedule, { passive: true }); window.addEventListener('resize', schedule);
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule); };
   }, []);
+  const loadingId = servicePhotoPlacement.enExport[1][0];
+  const loading = servicePhotos[loadingId];
   return <section ref={root} className="fm-reveal" aria-label={t.revealAria}>
-    <figure><img src="/media/freight-20260918/mixed-cargo-loading.jpg" alt={t.revealAlt} loading="lazy" /><figcaption><small>{t.revealKicker}</small><h2>{t.revealTitle}</h2><p>{t.revealBody}</p><a href="#retail-case">{t.revealLink} ↗</a></figcaption></figure>
+    <figure data-service-photo-slot="en-export-2">
+      <img src={loading.src} srcSet={loading.srcSet} sizes="(max-width: 760px) 94vw, 850px"
+        alt={servicePhotoDescription(loadingId, locale ?? language)} width={loading.width} height={loading.height}
+        loading="lazy" decoding="async" data-service-photo={loadingId} />
+      <figcaption><small>{t.revealKicker}</small><h2>{t.revealTitle}</h2><p>{t.revealBody}</p><a href="#retail-case">{t.revealLink} ↗</a></figcaption>
+    </figure>
+    <ServicePhotoStrip ids={servicePhotoPlacement.enExport[0]} slot="en-export-1" locale={locale} />
   </section>;
 }
 export function FieldGallery() {

@@ -1,6 +1,6 @@
 import { localizedCountryMarket, localizedRegionName } from './country-locales';
 import { COMPANY } from '../../../config/companyIdentity';
-import { coastalMarketCopy, coastalMarketSlugs, isCoastalMarket } from './coastalMarketCopy';
+import { getCoastalMarketCopy, coastalMarketSlugs, isCoastalMarket } from './coastalMarketCopy';
 import { syriaCopy } from './syriaCopy';
 import { guatemalaCopy } from './guatemalaCopy';
 import { ugandaCopy } from './ugandaCopy';
@@ -102,6 +102,7 @@ export const candidateData = {
  syria: {iso:'SY'},
  'sri-lanka': {iso:'LK'},
  greece: {iso:'GR'},
+ portugal: {iso:'PT'},
  guatemala: {iso:'GT'},
  'new-zealand': {iso:'NZ'},
  uganda: {iso:'UG'},
@@ -191,7 +192,7 @@ export function candidateInfo(slug: CandidateCountry, locale: CandidateLocale) {
   return {slug, locale, prefix:candidatePrefix(locale), name, url:origin+candidatePath(slug,locale), title:searchTitle+' | DDNZ', description, language:candidateLanguage(locale)};
  }
  if (isCoastalMarket(slug)) {
-  const {name, searchTitle, description} = coastalMarketCopy[slug][locale === 'zh' ? 'zh' : 'en'];
+  const {name, searchTitle, description} = getCoastalMarketCopy(slug, locale);
   return {slug, locale, prefix:candidatePrefix(locale), name, url:origin+candidatePath(slug,locale), title:searchTitle+' | DDNZ', description, language:candidateLanguage(locale)};
  }
  if (slug === 'syria') {
@@ -232,7 +233,7 @@ export function candidateSchema(slug: CandidateCountry, locale: CandidateLocale)
  const c = localized ? {title:localized.copy.title, serviceType:slug === 'uganda' ? sharedCopy[locale].serviceType : candidateSeaLabel(locale)}
   : slug === 'egypt' ? {...egyptCopy[locale === 'ar' ? 'ar' : 'en'], serviceType:candidateSeaLabel(locale)}
   : slug === 'guatemala' ? {...guatemalaCopy, serviceType:candidateSeaLabel(locale)}
-  : isCoastalMarket(slug) ? coastalMarketCopy[slug][locale === 'zh' ? 'zh' : 'en']
+  : isCoastalMarket(slug) ? getCoastalMarketCopy(slug, locale)
   : slug === 'syria' ? syriaCopy[locale === 'zh' ? 'zh' : 'en']
   : slug === 'uganda' ? ugandaCopy[locale === 'zh' ? 'zh' : 'en']
   : slug === 'new-zealand' ? newZealandCopy[locale === 'zh' ? 'zh' : 'en']

@@ -7,6 +7,7 @@ import { egyptCopy } from './candidate-markets/egyptCopy';
 import southAfricaCopy from './candidate-markets/southAfricaCopy.json';
 import eastAfricaCopy from './candidate-markets/eastAfricaCopy.json';
 import sharedCopy from './candidate-markets/sharedCopy.json';
+import { portMarketThaiCopy } from './candidate-markets/portMarketThaiCopy';
 import {isPortMarketCountry, portMarketCopy} from './candidate-markets/portMarkets';
 
 type Port = readonly [name: string, chinese: string, longitude: number, latitude: number, lookup?: string];
@@ -175,6 +176,10 @@ export const countryGateways: Record<string, GatewayMap> = {
  ]},
  netherlands: {id:'528', ports:[['Rotterdam','鹿特丹',4.14,51.95]]},
  'united-kingdom': {id:'826', ports:[['Southampton','南安普敦',-1.44,50.91]]},
+ portugal: {id:'620', bounds:[-10,36.7,-6,42.5], ports:[
+  ['Sines','锡尼什',-8.875,37.95],
+  ['Leixões','雷克索斯',-8.712,41.183],
+ ]},
  france: {id:'250', bounds:[-5.4,41.2,9.8,51.5], ports:[['Le Havre','勒阿弗尔',0.16,49.48]]},
  spain: {id:'724', bounds:[-10,35.4,4.5,44.2], ports:[
   ['Valencia','瓦伦西亚',-0.32,39.44],
@@ -249,7 +254,30 @@ const usMapText: Record<Language, [string, string]> = {
  tr:['Limanlar ve iç bölge teslimi','Chicago bir iç bölge örneğidir. Teklifte boşaltma ya da demiryolu terminalini doğrulayın.'],
 };
 
-export function countryGatewayLabels(country: string, locale: Language) {
+const thaiGatewayNames: Record<string, readonly string[]> = {
+ thailand: ['ท่าเรือแหลมฉบัง', 'ท่าเรือสยามคอมเมอร์เชียล (SSP)', 'ท่าเรือ KLN (Kerry)'],
+ egypt: egyptCopy.th.places,
+ guatemala: ['ท่าเรือเกตซัล', 'กัวเตมาลาซิตี (ส่งทางบก)'],
+ 'new-zealand': ['ออกแลนด์', 'ทอรังกา', 'ลิตเทลตัน'],
+ greece: ['ท่าเรือไพรีอัส', 'ท่าเรือเทสซาโลนีกี'],
+ 'sri-lanka': ['ท่าเรือโคลัมโบ', 'แคนดี (ส่งต่อทางบก)'],
+ uganda: ['ด่านมาลาบา', 'กัมปาลา', 'สนามบินนานาชาติเอนเทบเบ (EBB)'],
+ syria: ['ท่าเรือลาตาเกีย', 'ท่าเรือทาร์ทูส', 'ดามัสกัส (ส่งต่อทางบก)'],
+};
+
+export function countryGatewayLabels(country: string, language: Language | 'th') {
+ const thaiNames = isPortMarketCountry(country) ? portMarketThaiCopy[country].ports
+  : Object.hasOwn(thaiGatewayNames,country) ? thaiGatewayNames[country] : undefined;
+ if (language === 'th' && thaiNames) {
+  return {
+   title: country === 'uganda' ? 'ด่าน เมืองปลายทาง และสนามบิน' : 'ท่าเรือและจุดรับสินค้า',
+   note: 'ตำแหน่งโดยประมาณสำหรับวางแผน โปรดยืนยันท่าเทียบเรือและที่อยู่ส่งมอบตามการจองจริง',
+   ports: countryGateways[country].ports.map(([name, , longitude, latitude], index) => ({
+    name: thaiNames[index] ?? name, coordinates: [longitude, latitude] as [number, number],
+   })),
+  };
+ }
+ const locale = language === 'th' ? 'en' : language;
  if (country === 'kazakhstan' && locale === 'ru') {
   return {
    title: 'Погранпереходы и города доставки',

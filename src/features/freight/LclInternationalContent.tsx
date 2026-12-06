@@ -1,3 +1,5 @@
+import { ThaiBreadcrumbs } from '../thai-preview/pageIdentity';
+import { thaiRoutes } from '../thai-preview/routes.mjs';
 import {DoorDeliveryLink} from './DoorDeliveryContent';
 import { lclInternationalCopy, type LclExtraLocale } from './lclInternationalCopy';
 export function internationalLclMetadata(locale: LclExtraLocale) {
@@ -15,6 +17,7 @@ export default function LclInternationalContent({ locale }: { locale: LclExtraLo
     ['/media/lcl-20260920/bags-and-cartons.webp',1200,2145],
   ] as const;
   return <main id="main-content" className="freight-editorial freight-next" dir={locale === 'ar' ? 'rtl' : 'ltr'} lang={locale}>
+    {locale==='th' && <ThaiBreadcrumbs route={thaiRoutes.lcl} className="freight-wrap py-4 text-sm" />}
     <header className="freight-cover"><div className="freight-cover-copy"><p className="freight-kicker">LCL · DDNZ GLOBAL</p><h1>{c.title}</h1><p>{c.intro}</p><a className="freight-cta" href={quote}>{c.quote} ↗</a></div><div className="country-route-board"><h2>{c.briefTitle}</h2><ol>{c.fit.map(([title], i) => <li key={title}><span>0{i+1}</span>{title}</li>)}</ol></div></header>
     <nav className="freight-chapters" aria-label={c.title}>{c.nav.map((label,i) => <a href={`#${anchors[i]}`} key={label}>0{i+1} / {label}</a>)}</nav>
     <section id="lcl-fit" className="freight-wrap freight-section"><h2>{c.fitTitle}</h2><div className="freight-questions">{c.fit.map(([title,body])=><details key={title}><summary>{title}</summary><p>{body}</p></details>)}</div></section>

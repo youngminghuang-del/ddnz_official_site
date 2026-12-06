@@ -56,3 +56,12 @@
   .ddnz-footer__top { grid-template-columns:1fr; gap:16px; }
   .ddnz-footer__logo strong { font-size:21px; }
 }
+
+.ddnz-footer__destinations[open] {
+  grid-column: span 2;
+}
+@media (max-width: 900px) {
+  .ddnz-footer__destinations[open] {
+    grid-column: 1 / -1;
+  }
+}

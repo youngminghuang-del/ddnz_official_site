@@ -1,12 +1,7 @@
 import SeaCarrierContainersZh from './SeaCarrierContainersZh';
-import { ReceiptText, ClipboardList, CircleHelp, Warehouse, Ship, Anchor, Container } from 'lucide-react';
+import SeaContainerGuideZh from './SeaContainerGuideZh';
+import { ReceiptText, ClipboardList, CircleHelp, Warehouse, Ship, Anchor } from 'lucide-react';
 import { FreightEditorialPhoto, FreightSectionMark } from './FreightSectionVisual';
-const containers = [
-  ['20GP｜20 尺普柜', '适合先评估体积较小、重量相对集中的批量货。先核对货物连包装的毛重、单件尺寸、重心和装柜点能否操作。'],
-  ['40GP｜40 尺普柜', '货量较大、单件高度适合普柜时，可与 40HQ 同口径比较。按托盘或箱件的摆放方向、可堆叠层数和留出的加固空间测算。'],
-  ['40HQ｜40 尺高柜', '轻泡货或较高木箱需要额外高度时，优先核对门洞和箱内净高。提前确认实际箱况、载重、拖车限重及收货端的卸货条件。'],
-] as const;
-
 const charges = [
   ['中国端', '确认提空、拖车、装柜、出口申报、起运港操作和文件费分别由谁安排。按柜、按票及按次收取的费用分开比较。', Warehouse],
   ['海运主段', '在同一对港口、箱型、柜量和货好日期下比较主运费、附加费、有效期和船期。需要直航时，确认是否经中转及中转备选。', Ship],
@@ -44,12 +39,7 @@ export default function SeaQuoteGuideZh({ quote }: { quote: string }) {
         <FreightEditorialPhoto name="fcl-cabinet" height={1257} alt="从柜门望向空集装箱内部，可见柜内地板和两侧箱壁" caption="柜内实拍。订舱前同时核对柜门净开口和柜内可用空间。" />
       </div>
 
-      <section className="freight-intent-context" id="fcl-container-guide">
-        <h3><FreightSectionMark icon={Container} />20GP、40GP、40HQ 怎么选</h3>
-        <dl className="freight-container-specs">{containers.map(([name, detail]) => (
-          <div key={name}><dt><span className="freight-container-drawing" aria-hidden="true"><i /></span>{name}</dt><dd>{detail}</dd></div>
-        ))}</dl>
-      </section>
+      <SeaContainerGuideZh />
       <SeaCarrierContainersZh />
       <h3 className="freight-intent-context"><FreightSectionMark icon={CircleHelp} />整柜订舱常见问题</h3>
       <div className="freight-questions freight-intent-faq">{questions.map(([q, a]) => (

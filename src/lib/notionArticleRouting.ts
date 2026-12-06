@@ -1,5 +1,5 @@
 export const ARTICLE_SITE_URL = 'https://www.ddnzglobal.com';
-export const ARTICLE_LOCALES = ['en', 'zh-cn', 'ru', 'fr', 'es', 'ar', 'pt', 'tr', 'id', 'pl'] as const;
+export const ARTICLE_LOCALES = ['en', 'zh-cn', 'ru', 'fr', 'es', 'ar', 'pt', 'tr', 'id', 'pl', 'th'] as const;
 
 export type ArticleLocale = (typeof ARTICLE_LOCALES)[number];
 
@@ -73,7 +73,7 @@ export function articleAbsoluteUrl(article: NotionArticleRoute) {
   return `${ARTICLE_SITE_URL}${articleRoutePath(article)}`;
 }
 
-export function articleLanguageSwitchPath<T extends NotionArticleRoute>(
+export function articleTranslationPath<T extends NotionArticleRoute>(
   article: T,
   articles: T[],
   targetLanguage: string | undefined,
@@ -82,9 +82,15 @@ export function articleLanguageSwitchPath<T extends NotionArticleRoute>(
   const translation = getArticleHreflangSet(article, articles).alternates.find(
     (alternate) => alternate.hrefLang === targetLocale,
   );
-  return translation
-    ? new URL(translation.href).pathname
-    : localizedSitePath(targetLanguage, 'insights');
+  return translation ? new URL(translation.href).pathname : undefined;
+}
+
+export function articleLanguageSwitchPath<T extends NotionArticleRoute>(
+  article: T,
+  articles: T[],
+  targetLanguage: string | undefined,
+) {
+  return articleTranslationPath(article, articles, targetLanguage) ?? localizedSitePath(targetLanguage, 'insights');
 }
 
 export function findArticleByRoute<T extends NotionArticleRoute>(

@@ -58,6 +58,17 @@ export function readGuideHandoff(search,locale='en'){
    for(const row of d.r){if(!Array.isArray(row)||row.length!==3||seen.has(row[0])||!devices.some(x=>x.id===row[0]))return null;seen.add(row[0]);rows.push({id:row[0],on:true,watts:row[1],count:row[2]});}
    const result=analysePlan(m,rows,d.h,d.e);if(result.status!=='complete')return null;
    const tr=(en,es,ar)=>copy(L(en,es,ar),locale);
+   if (locale === 'th') {
+    const lines = [
+     `แผนโหลดไฟ: ${m.model}`,
+     ...rows.map(r=>`${copy(devices.find(x=>x.id===r.id).name,locale)}: ${numberInput(r.watts)} W × ${quantityInput(r.count)} = ${numberInput(r.watts)*quantityInput(r.count)} W`),
+     `โหลด AC รวม ${result.watts} W · เป้าหมาย ${result.targetHours} ชั่วโมง · พลังงานที่คาดว่าใช้ได้ ${numberInput(d.e)}%`,
+    ];
+    if(result.overload) lines.push(`ขาดกำลังพิกัดอีก ${result.watts-m.watts} W`);
+    if(result.shortfall) lines.push(`ต้องเพิ่มพลังงานที่ใช้ได้อีก ${Math.ceil((result.energy-result.usable)*10)/10} Wh`);
+    lines.push('โปรดตรวจโหลดตอนเริ่มทำงาน แรงดัน พอร์ต และผลวัดจากตัวอย่าง');
+    return {id:m.id,note:lines.join('\n')};
+   }
    const lines=[tr(`Power plan: ${m.model}`,`Plan energético: ${m.model}`,`خطة الطاقة: ${m.model}`),...rows.map(r=>`${copy(devices.find(x=>x.id===r.id).name,locale)}: ${numberInput(r.watts)}W × ${quantityInput(r.count)} = ${numberInput(r.watts)*quantityInput(r.count)}W`),tr(`Simultaneous AC load: ${result.watts}W; target: ${result.targetHours}h; usable-energy assumption: ${numberInput(d.e)}%.`,`Carga CA simultánea: ${result.watts}W; objetivo: ${result.targetHours}h; energía utilizable supuesta: ${numberInput(d.e)}%.`,`حمل AC متزامن: ${result.watts}W؛ مدة مطلوبة: ${result.targetHours}h؛ افتراض الطاقة القابلة للاستخدام: ${numberInput(d.e)}%.`)];
    if(result.overload)lines.push(tr(`Rated output shortfall: ${result.watts-m.watts}W.`,`Déficit de potencia nominal: ${result.watts-m.watts}W.`,`عجز القدرة الاسمية: ${result.watts-m.watts}W.`));
    if(result.shortfall){const gap=Math.ceil((result.energy-result.usable)*10)/10;lines.push(tr(`Usable-energy shortfall: ${gap}Wh.`,`Déficit de energía utilizable: ${gap}Wh.`,`عجز الطاقة القابلة للاستخدام: ${gap}Wh.`));}
@@ -67,5 +78,6 @@ export function readGuideHandoff(search,locale='en'){
  }
  const m=powerModels.find(p=>p.id===q.get('powerModel')),w=numberInput(q.get('powerLoad')),h=numberInput(q.get('powerHours'));
  if(!m||w===null||w<=0||w>8000000||h===null||h<=0||h>168)return null;
+ if(locale==='th') return {id:m.id,note:`แผนโหลด ${m.model}: โหลด AC รวม ${w} W · เป้าหมาย ${h} ชั่วโมง ตรวจโหลดตอนเริ่มทำงาน ปลั๊ก และผลจากตัวอย่าง`};
  return {id:m.id,note:copy(L(`Power plan: ${m.model}; simultaneous AC load ${w}W; target ${h}h. Please verify starting demand, sockets and the measured sample.`,`Plan: ${m.model}; carga CA simultánea ${w}W; objetivo ${h}h. Verificar arranque, tomas y muestra medida.`,`خطة الطاقة: ${m.model}؛ حمل AC متزامن ${w}W؛ مدة مطلوبة ${h}h. يرجى التحقق من بدء التشغيل والمقابس والعينة المقاسة.`),locale)};
 }

@@ -1,7 +1,14 @@
+import powerThaiLabels from './guide-th.json' with {type:'json'};
+import {outdoorThaiLabels, outdoorThaiProducts} from './thai-copy.mjs';
 import {translatedText,localeCode} from '../site-localization/translate.mjs';
 export { outdoorPath as OUTDOOR_PATH } from '../../lib/productLocalization.mjs';
 export const L = (en, es, ar) => ({en, es, ar});
-export const copy = (value, locale = 'en') => typeof value === 'string' ? translatedText(value,locale) : value?.[localeCode(locale)] || translatedText(value?.en || '',locale);
+export function copy(value, locale = 'en') {
+ const source = typeof value === 'string' ? value : value?.en || '';
+ return value?.[localeCode(locale)] || (locale === 'th'
+  ? outdoorThaiLabels[source] ?? powerThaiLabels[source] ?? translatedText(source, locale)
+  : translatedText(source, locale));
+}
 export const FX = Object.freeze({date:'2026-09-11',cnyPerJpy:7.7762/178.56,cnyPerUsd:7.7762/1.1592,url:'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html'});
 const cny = value => Math.round((value * FX.cnyPerJpy + Number.EPSILON) * 100) / 100;
 export const sources = {
@@ -73,6 +80,13 @@ export const outdoorProducts = [
   packing:L('Unit: 600 × 335 × 300mm, 10kg net. Package: 640 × 370 × 330mm, 11kg gross. PP/HIPS housing listed.', 'Unidad: 600 × 335 × 300mm, 10kg netos. Caja: 640 × 370 × 330mm, 11kg brutos. Carcasa PP/HIPS declarada.', 'الوحدة: 600 × 335 × 300mm و10kg صافي. العبوة: 640 × 370 × 330mm و11kg إجمالي. هيكل PP/HIPS بحسب العرض.'),
   conditions:L('First displayed tier: 10 units. Logo and colour customization from 100; packaging from 500. One-year warranty listed. Freight, tax, configuration and stock require a fresh quote.', 'Primer tramo mostrado: 10 unidades. Logo y color desde 100; embalaje desde 500. Garantía indicada de un año. Pedir nueva oferta de flete, impuestos, configuración y stock.', 'أول شريحة معروضة: 10 وحدات. الشعار واللون من 100 وحدة؛ التغليف من 500. ضمان معلن لسنة. يلزم عرض محدث للشحن والضرائب والتكوين والمخزون.')},
 ];
+for (const product of outdoorProducts) {
+ const thai = outdoorThaiProducts[product.id];
+ if (!thai) continue;
+ ['name','use','shared','charging','packing','conditions'].forEach((key,index) => {
+  if (thai[index]) product[key] = {...product[key], th:thai[index]};
+ });
+}
 export const getProduct = id => outdoorProducts.find(p=>p.id===id);
 export const priceAt = (product, quantity) => {
  if(!product || !Number.isInteger(quantity) || quantity<1 || quantity>1000000)return null;

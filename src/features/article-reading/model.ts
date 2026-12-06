@@ -35,7 +35,19 @@ export type ArticleUi = {
   freightCta: string;
 };
 
-export const articleUi: Record<Language | 'id' | 'pl', ArticleUi> = {
+export const articleUi: Record<Language | 'id' | 'pl' | 'th', ArticleUi> = {
+  th: {
+    loading: 'กำลังโหลดบทความ…', missing: 'ไม่พบบทความ', back: 'กลับหน้าแรก', home: 'หน้าแรก',
+    insights: 'บทความและคู่มือ', published: 'เผยแพร่', minRead: 'นาที', verified: 'ตรวจสอบแล้ว', updated: 'อัปเดต',
+    reviewedBy: 'ตรวจทานโดย', evidenceRecords: 'เอกสารและแหล่งข้อมูล', linked: 'รายการที่เกี่ยวข้อง',
+    legacyRecord: 'ข้อมูลย้อนหลัง', lastVerified: 'ตรวจสอบล่าสุด', lastUpdated: 'อัปเดตล่าสุด', onThisPage: 'สารบัญ',
+    nextStep: 'เตรียมข้อมูลก่อนขอใบเสนอราคา', ctaTitle: 'ขอคำแนะนำเรื่องจัดซื้อหรือส่งออกจากจีน',
+    ctaBody: 'แจ้งตลาดปลายทาง สินค้า จำนวน งานตรวจที่ต้องการ และจุดส่งมอบ เพื่อให้เราประเมินตามรายละเอียดของงาน',
+    backInsights: 'กลับไปหน้าบทความ', automatedReview: 'ตรวจทานและค้นคว้าโดย DDNZ',
+    editorialDesk: 'กองบรรณาธิการ DDNZ', legacyEditorial: 'ข้อมูลจากคลังบทความ',
+    commercialCta: 'สอบถามการจัดซื้ออุปกรณ์ครัวร้านอาหาร', outdoorCta: 'สอบถามการจัดซื้อสินค้าเอาต์ดอร์',
+    sourcingCta: 'แจ้งรายละเอียดสินค้าเพื่อขอราคา', freightCta: 'สอบถามแผนขนส่งจากจีน',
+  },
   pl: {
     loading:'Ładowanie artykułu…', missing:'Nie znaleziono artykułu', back:'Wróć na stronę główną', home:'Strona główna', insights:'Artykuły', published:'Opublikowano', minRead:'min czytania', verified:'Sprawdzono', updated:'Zaktualizowano', reviewedBy:'Sprawdził', evidenceRecords:'Materiały źródłowe', linked:'powiązane', legacyRecord:'Archiwum', lastVerified:'Ostatnia weryfikacja', lastUpdated:'Ostatnia aktualizacja', onThisPage:'Spis treści', nextStep:'Zaplanuj zamówienie próbne', ctaTitle:'Wyślij listę modeli i ilości do DDNZ.', ctaBody:'Podaj modele telefonów, kolory, ilości, sposób pakowania i miejsce dostawy w Polsce. Ustalimy warunki małego zamówienia dla wybranych wariantów.', backInsights:'Wróć do artykułów', automatedReview:'Przegląd redakcyjny DDNZ', editorialDesk:'Redakcja DDNZ', legacyEditorial:'Archiwum redakcyjne', commercialCta:'Omów zakup wyposażenia kuchni', outdoorCta:'Omów zamówienie', sourcingCta:'Omów zamówienie próbne', freightCta:'Zapytaj o transport',
   },
@@ -141,6 +153,7 @@ export function buildPrimaryCta(post: BlogPost, prefix: string, ui: ArticleUi) {
 }
 
 export const readingLabels: Record<string, string[]> = {
+ th:['คู่มือจัดซื้อ','เปรียบเทียบสินค้า','อัปเดตตลาด','การจัดซื้อ','ตลาด','โลจิสติกส์โครงการ','ขนส่งทางรถไฟ','แผนห่วงโซ่อุปทาน','เอกสารนำเข้า','ทั่วโลก','ลาตินอเมริกา','แอฟริกา','ยุโรป','ตะวันออกกลาง','เอเชียกลาง','อเมริกาเหนือ','กลับขึ้นด้านบน'],
  pl:['Poradnik zakupowy','Porównanie','Rynek','Zakupy','Rynek','Logistyka projektowa','Transport kolejowy','Łańcuch dostaw','Zgodność produktu','Świat','Ameryka Łacińska','Afryka','Europa','Bliski Wschód','Azja Centralna','Ameryka Północna','Do góry'],
  en:['Buyer guide','Comparison','Market update','Sourcing','Market','Project logistics','Railway','Supply chain strategy','Compliance','Global','Latin America','Africa','Europe','Middle East','Central Asia','North America','Back to top'],
  zh:['采购指南','产品比较','市场观察','产品采购','市场','项目物流','铁路运输','供应链规划','进口文件','全球','拉丁美洲','非洲','欧洲','中东','中亚','北美','返回顶部'],
@@ -161,7 +174,7 @@ export function articleLabel(value:string,locale:string){
 export function readingDate(value:string,locale:string){
  const date=new Date(value?.slice(0,10)+'T00:00:00Z');
  if(!Number.isFinite(date.getTime()))return value||'';
- return new Intl.DateTimeFormat(locale==='zh'?'zh-CN':locale,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(date);
+ return new Intl.DateTimeFormat(locale==='zh'?'zh-CN':locale==='th'?'th-TH-u-ca-gregory':locale,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(date);
 }
 
-export const articleImageLabels:Record<string,[string,string]>={pl:['Powiększ zdjęcie','Zamknij zdjęcie'],en:['View image','Close image'],zh:['查看大图','关闭图片'],es:['Ampliar imagen','Cerrar imagen'],fr:['Agrandir l’image','Fermer l’image'],pt:['Ampliar imagem','Fechar imagem'],ru:['Открыть изображение','Закрыть изображение'],tr:['Görseli büyüt','Görseli kapat'],ar:['تكبير الصورة','إغلاق الصورة'],id:['Perbesar gambar','Tutup gambar']};
+export const articleImageLabels:Record<string,[string,string]>={th:['ดูภาพขยาย','ปิดภาพ'],pl:['Powiększ zdjęcie','Zamknij zdjęcie'],en:['View image','Close image'],zh:['查看大图','关闭图片'],es:['Ampliar imagen','Cerrar imagen'],fr:['Agrandir l’image','Fermer l’image'],pt:['Ampliar imagem','Fechar imagem'],ru:['Открыть изображение','Закрыть изображение'],tr:['Görseli büyüt','Görseli kapat'],ar:['تكبير الصورة','إغلاق الصورة'],id:['Perbesar gambar','Tutup gambar']};

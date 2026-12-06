@@ -41,8 +41,9 @@ test('coffee page has distinct buying content, eight linked references and compl
  const {default:CoffeeContent}=await import('../src/features/coffee/CoffeeContent');
  const {coffeeMeta,coffeePath,coffeeAlternates}=await import('../src/features/coffee/data.mjs');
  const {localizedProductPath}=await import('../src/lib/productLocalization.mjs');
+ const {ThaiPageSchema}=await import('../src/features/thai-preview/pageIdentity');
  for(const lang of Object.keys(copy)){
-  const html=renderToStaticMarkup(<CoffeeContent locale={lang}/>);
+  const html=renderToStaticMarkup(<>{lang==='th' && <ThaiPageSchema route={'/th'+coffeePath+'/'} />}<CoffeeContent locale={lang}/></>);
   assert.equal((html.match(/<h1/g)||[]).length,1);assert.equal((html.match(/class="product-series-card"/g)||[]).length,8);
   assert.ok(html.includes(coffeeMeta(lang).description));assert.ok(html.includes(`${coffeePath}/#series-model-CK-129`));
   assert.ok(!html.includes('undefined'));assert.ok(html.includes('5700 W'));assert.ok(html.includes('5500 W'));

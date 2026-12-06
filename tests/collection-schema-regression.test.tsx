@@ -32,7 +32,7 @@ test('kitchen collection schemas list the model cards on each catalogue and cate
   const schema=getLocalizedKitchenMetadata(locale).structuredData;
   const html=renderToStaticMarkup(<LocalizedKitchenContent locale={locale}/>);
   check(schema,html);
-  const modelIds=lists(schema)[0].itemListElement.map((entry:any)=>new URL(entry.url).hash.slice('#model-'.length));
+  const modelIds=lists(schema)[0].itemListElement.map((entry:any)=>new URL(entry.url).hash.replace(/^#(?:model|catalog)-/, ''));
   const expected=catalog.filter(product=>locale!=='zh'||!chineseCookingModelLinks.has(product.id)).map(product=>product.id);
   assert.deepEqual(new Set(modelIds),new Set(expected));
  }

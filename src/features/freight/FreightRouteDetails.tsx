@@ -1,3 +1,4 @@
+import { thaiFreightRoute } from '../inquiry/thaiQuoteCopy';
 import type { FreightQuoteService } from '../../lib/freightQuoteService';
 
 export const shipmentTypes = ['FCL', 'LCL'] as const;
@@ -52,10 +53,32 @@ const copy = {
     modes: { Sea: '海运', Air: '空运', Land: '陆运', Warehouse: '仓储' },
     editRoute: '修改路线与交付',
   },
+  pt: {
+    heading: 'Transporte e entrega',
+    intro: 'Indique a origem efetiva e o ponto de entrega final. Pode editar os dados preenchidos a partir da página anterior.',
+    mode: 'Modo de transporte',
+    editMode: 'Alterar modo de transporte',
+    shipment: 'Tipo de transporte marítimo',
+    scope: 'Até onde pretende cotar?',
+    container: 'Tipo de contentor',
+    unknown: 'A confirmar',
+    other: 'Outro tipo de contentor',
+    postcode: 'Código postal de entrega',
+    optional: '(opcional)',
+    postcodeHelp: 'Se já souber o código postal da morada de entrega, indique-o aqui.',
+    country: 'País, cidade ou porto de destino',
+    ddpDestination: 'País e cidade de destino',
+    ddpHelp: 'Pedido de avaliação DDP. A carga, a importação e a entrega estão sujeitas a análise.',
+    ddp: 'Avaliação de grupagem DDP',
+    shipmentLabels: { FCL: 'FCL · Contentor completo', LCL: 'LCL · Carga em grupagem' },
+    scopeLabels: { terminal: 'Levantamento no porto ou terminal', warehouse: 'Entrega em armazém', door: 'Entrega numa morada' },
+    modes: { Sea: 'Transporte marítimo', Air: 'Transporte aéreo', Land: 'Transporte terrestre', Warehouse: 'Armazenagem' },
+    editRoute: 'Alterar itinerário e entrega',
+  },
 };
 
 export function freightRouteCopy(language: string) {
-  return copy[language === 'zh' ? 'zh' : 'en'];
+  return language === 'th' ? thaiFreightRoute : copy[language === 'zh' || language === 'pt' ? language : 'en'];
 }
 
 type RouteDetailsProps = {

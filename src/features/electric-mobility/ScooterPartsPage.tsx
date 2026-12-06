@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useRef,useState} from 'react';
+import {useEffect,useMemo,useRef,useState,type ReactNode} from 'react';
 import {useLocation} from 'react-router-dom';
 import SEO from '../../components/SEO';
 import SourcingHomepageNav from '../../components/SourcingHomepageNav';
@@ -16,12 +16,14 @@ type Group=keyof typeof groups;
 type Product=typeof products[number];
 const STORAGE='ddnz-scooter-parts-selection-v1';
 function readSelection(){try{const value=JSON.parse(sessionStorage.getItem(STORAGE)||'{}');return Object.fromEntries(Object.entries(value).filter(([id,n])=>products.some(p=>p.id===id)&&Number.isInteger(n)&&Number(n)>0&&Number(n)<=9999)) as Record<string,number>;}catch{return {};}}
-export default function ScooterPartsPage(){
- const lang=partsLanguage(useLocation().pathname),zh=lang==='zh',prefix=partsPrefix(lang);
+export default function ScooterPartsPage({thaiBreadcrumbs}:{thaiBreadcrumbs?:ReactNode}={}){
+ const {pathname}=useLocation();
+ const thai=Boolean(thaiBreadcrumbs);
+ const lang=thai?'th':partsLanguage(pathname),zh=lang==='zh',prefix=partsPrefix(lang);
  const t=(cn:string,en:string)=>partsText(lang,cn,en);
  const name=(p:Product)=>partName(p,lang),spec=(p:Product)=>partSpec(p,lang);
  const format=(text:string,values:Record<string,number>)=>text.replace(/\{(\w+)\}/g,(_,key)=>new Intl.NumberFormat(lang==='zh'?'zh-CN':lang,{useGrouping:false}).format(values[key]));
- useEffect(()=>{document.getElementById('schema-jsonld-static-page')?.remove();const script=document.createElement('script');script.id='schema-scooter-parts';script.type='application/ld+json';script.textContent=JSON.stringify(partsSchema(lang));document.head.appendChild(script);return()=>script.remove();},[lang]);
+ useEffect(()=>{if(lang==='th')return;document.getElementById('schema-jsonld-static-page')?.remove();const script=document.createElement('script');script.id='schema-scooter-parts';script.type='application/ld+json';script.textContent=JSON.stringify(partsSchema(lang));document.head.appendChild(script);return()=>script.remove();},[lang]);
  const [brand,setBrand]=useState('all');
  const brands=[...new Set(products.map(p=>p.brand))];
  const models=[...new Set(products.filter(p=>brand==='all'||p.brand===brand).flatMap(p=>p.models))];
@@ -35,16 +37,19 @@ export default function ScooterPartsPage(){
  const selected=products.filter(p=>selection[p.id]>0),count=selected.reduce((n,p)=>n+selection[p.id],0);
  const update=(id:string,n:number)=>setSelection(old=>{const next={...old};if(!Number.isFinite(n)||n<1)delete next[id];else next[id]=Math.min(9999,Math.floor(n));return next;});
  const brief=useMemo(()=>[t('滑板车配件批发需求','Electric scooter spare parts wholesale request'),...selected.map(p=>`${p.id} · ${p.brand} ${p.models.join('/')} · ${name(p)}${spec(p)?' · '+spec(p):''} × ${selection[p.id]}`),destination.trim()?`${t('目的市场','Destination market')}: ${destination.trim()}`:'',notes.trim()?`${t('车型版本／匹配说明','Vehicle version / fitment notes')}: ${notes.trim()}`:''].filter(Boolean).join('\n'),[selected,selection,destination,notes,lang]);
- const quote=buildQuoteHref({intent:'Product Sourcing',language:lang,source:'scooter_parts_catalogue',industry:'Other',subcategory:'Electric scooter spare parts'});
+ const quote=buildQuoteHref({intent:'Product Sourcing',language:lang,source:'scooter_parts_catalogue',industry:'Other',subcategory:lang==='th'?'อะไหล่สกู๊ตเตอร์ไฟฟ้า':'Electric scooter spare parts'});
  const quoteUrl=new URL(quote,'https://www.ddnzglobal.com');quoteUrl.searchParams.set('overviewBrief',brief);if(destination.trim())quoteUrl.searchParams.set('destinationText',destination.trim());
  const open=(p:Product)=>{setZoom(p);dialog.current?.showModal();};
- return <><SEO title={t('中国电动滑板车配件批发 · KuKirin G2/G3/G4 | DDNZ','Wholesale Electric Scooter Spare Parts from China | DDNZ')} description={t('选购适配 KuKirin G2、G3、G4 的滑板车维修配件，按车型、部件和数量整理批发询价。轮胎、制动、电控、显示组件与车身配件分别匹配。','Source replacement parts compatible with KuKirin G2, G3 and G4 from China. Select tyres, brakes, controls, displays and fittings for a model-specific wholesale quote.')} canonicalPath={`${prefix}${partsPath}/`} contentLanguage={lang} alternateUrls={partsAlternates} image="/images/scooter-parts/motor-wheel.webp"/>
- <SourcingHomepageNav supportedLanguages={partsLanguages}/>
+ return <>{!thai && <><SEO title={t('中国电动滑板车配件批发 · KuKirin G2/G3/G4 | DDNZ','Wholesale Electric Scooter Spare Parts from China | DDNZ')} description={t('选购适配 KuKirin G2、G3、G4 的滑板车维修配件，按车型、部件和数量整理批发询价。轮胎、制动、电控、显示组件与车身配件分别匹配。','Source replacement parts compatible with KuKirin G2, G3 and G4 from China. Select tyres, brakes, controls, displays and fittings for a model-specific wholesale quote.')} canonicalPath={`${prefix}${partsPath}/`} contentLanguage={lang} alternateUrls={partsAlternates} image="/images/scooter-parts/motor-wheel.webp"/>
+ <SourcingHomepageNav supportedLanguages={partsLanguages}/></>}
  <main id="main-content" className="sp-page" lang={zh?'zh-CN':lang} dir={lang==='ar'?'rtl':'ltr'}>
- <nav className="sp-breadcrumb" aria-label={t('面包屑','Breadcrumb')}><a href={`${prefix}/`}>{t('首页','Home')}</a><span>/</span><a href={`${prefix}${vehiclePath}`}>{t('电动滑板车','Electric scooters')}</a><span>/</span><span>{t('配件批发','Spare parts')}</span></nav>
+ {thaiBreadcrumbs || <nav className="sp-breadcrumb" aria-label={t('面包屑','Breadcrumb')}><a href={`${prefix}/`}>{t('首页','Home')}</a><span>/</span><a href={`${prefix}${vehiclePath}`}>{t('电动滑板车','Electric scooters')}</a><span>/</span><span>{t('配件批发','Spare parts')}</span></nav>}
  <section className="sp-hero"><div className="sp-hero-copy"><p className="sp-eyebrow">DDNZ GLOBAL · {t('制造与出口','MANUFACTURING & EXPORT')}</p><h1>{t('电动滑板车配件\n中国批发供货','Electric scooter parts.\nWholesale from China.')}</h1><p className="sp-lead">{t('DDNZ 以制造与出口为主业，本目录提供配套替换件供货。为经销商、维修商和进口商，按 KuKirin G2、G3、G4 车型及部件准备补货清单，逐项确认车辆版本、供货厂家和采购数量。','DDNZ combines manufacturing and export with complementary parts supply. Build a replenishment list for your dealership, repair business or import order. Select replacement parts for KuKirin G2, G3 and G4; confirm the vehicle version and supply manufacturer for each item.')}</p><div className="sp-actions"><a className="sp-button" href="#parts-catalogue">{t('选配件，建询价清单','Select parts for a quote')} ↓</a><a className="sp-text-link" href={`${prefix}${vehiclePath}`}>{t('查看整车目录','Explore complete scooters')} ↗</a></div><div className="sp-hero-tags"><span><bdi>KuKirin G2 / G3 / G4</bdi></span><span>{t('按车型选配 · 按数量询价','Model-specific selection · Quantity-based quotes')}</span></div></div><div className="sp-hero-media"><img src="/images/scooter-parts/motor-wheel.webp" width="800" height="800" alt={t('KuKirin G3 电机轮胎总成','Motor wheel with tyre for KuKirin G3')}/><div className="sp-hero-detail"><img src="/images/scooter-parts/throttle.webp" alt={t('加速指拨','Thumb throttle')} width="240" height="240"/><span>{t('从车轮到电控\n按零件匹配','From wheels to controls\nMatch each component')}</span></div></div></section>
  <section id="parts-catalogue" className="sp-catalogue"><div className="sp-section-head"><div><p className="sp-eyebrow">{t('配件目录','PARTS CATALOGUE')}</p><h2>{t('先选车型，再找配件','Start with the model. Find the part.')}</h2></div><a className="sp-text-link" href="#parts-request">{t('查看询价清单','Review your list')} ({selected.length}) ↓</a></div>
  <p className="sp-fit-note">{t('车型标签依据供应商资料。下单前核对车辆版本、尺寸、插头与原件编号；同系列名称不代表所有版本通用。','Model labels follow supplier information. Confirm the vehicle version, dimensions, connectors and original part reference before ordering.')}</p>
+ {thai && <details className="sp-fit-note"><summary>ตรวจคอนโทรลเลอร์ เบรก และชุดล้อให้ตรงรุ่นอย่างไร?</summary><ul>
+   <li>จอและคอนโทรลเลอร์ ให้ถ่ายรูปป้ายและปลั๊กเดิม ระบุรุ่น A/B แรงดัน และจำนวนพิน</li><li>อะไหล่เบรก ให้ระบุหน้าหรือหลังและซ้ายหรือขวา สำหรับจานเบรกให้วัดเส้นผ่านศูนย์กลางและนับรู</li><li>ยางและชุดมอเตอร์ ให้จดขนาดจากแก้มยาง และถ่ายป้ายมอเตอร์ แกน และปลั๊กสายไฟ</li>
+  </ul><a className="sp-text-link" href="#parts-request">กรอกข้อมูลในรายการขอราคา ↓</a></details>}
  {(zh || lang === 'en') && <details className="sp-fit-note">
   <summary>{zh ? '电控、刹车与车轮分别怎么核对？' : 'What to check on controls, brakes and wheels'}</summary>
   <ul>
@@ -75,5 +80,5 @@ export default function ScooterPartsPage(){
  <section className="sp-related"><div><p className="sp-eyebrow">{t('整车与备件一起规划','PLAN VEHICLES AND PARTS TOGETHER')}</p><h2>{t('也在采购整车？','Ordering complete scooters too?')}</h2><p>{t('查看成人款、儿童款及现有轮毂电机目录，整车和替换件分别确认适配配置。','Explore adult scooters, children’s models and our existing hub motor range. Match replacement parts to each vehicle configuration separately.')}</p></div><div className="sp-actions"><a className="sp-text-link" href={`${prefix}${vehiclePath}`}>{t('整车目录','Complete scooter catalogue')} ↗</a><a className="sp-text-link" href={`${prefix}${vehiclePath}#scooter-hub-motors`}>{t('轮毂电机目录','Hub motor range')} ↗</a></div></section>
  <div className="sp-sticky"><span aria-live="polite">{format(t('已选 {lines} 项 · {pieces} 件','{lines} lines · {pieces} pieces'),{lines:selected.length,pieces:count})}</span><a href="#parts-request">{t('查看清单并询价','Review list & enquire')} ↑</a></div><span className="sr-only" role="status">{notice}</span>
  <dialog className="sp-dialog" ref={dialog} onClick={e=>{if(e.target===dialog.current)dialog.current.close();}}><div><h2>{zoom?name(zoom):undefined}</h2><button type="button" onClick={()=>dialog.current?.close()} aria-label={t('关闭图片','Close image')}>×</button></div>{zoom?.image&&<img src={zoom.image} alt={name(zoom)}/>}</dialog>
- </main><Footer/></>;
+ </main>{!thai && <Footer/>}</>;
 }

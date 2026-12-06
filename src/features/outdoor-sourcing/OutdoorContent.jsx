@@ -1,3 +1,6 @@
+import wagonThai from '../catalogue-additions/wagon-th.json';
+import {ThaiBreadcrumbs} from '../thai-preview/pageIdentity';
+import {thaiRoutes} from '../thai-preview/routes.mjs';
 import supplementCopies from '../catalogue-additions/locales.json';
 import CatalogueSupplement from '../catalogue-additions/CatalogueSupplement';
 import React, { useEffect, useRef, useState } from 'react';
@@ -37,14 +40,14 @@ export default function OutdoorContent({locale='en',category='all',onCategoryCha
  async function send(event){event.preventDefault();if(sending.current)return;if(!validBrief(brief,consent)){setSendState('missing');return;}sending.current=true;setSendState('sending');try{const result=await submitInquiry(payload);setSendState(result.mode==='preview'?'preview':'success');if(result.mode==='production')onAction('submit_success');}catch{setSendState('failure');onAction('submit_error');}finally{sending.current=false;}}
  return <main id="main-content" className="ods" lang={locale} dir={locale==='ar'?'rtl':'ltr'}>
   <div className="ods-wrap">
-   <nav className="ods-breadcrumb" aria-label={tr('Breadcrumb','Ruta de navegación','مسار التصفح')}><a href={locale==='en'?'/':`/${locale==='zh'?'zh-cn':locale}/`}>{t('home')}</a><span>/</span><a href={localizedProductPath('/products',locale)}>{t('products')}</a><span>/</span><span>{tr('Outdoor sourcing','Compras outdoor','توريد المنتجات الخارجية')}</span></nav>
+   {locale==='th' ? <ThaiBreadcrumbs route={thaiRoutes.outdoor} className="ods-breadcrumb" /> : <nav className="ods-breadcrumb" aria-label={tr('Breadcrumb','Ruta de navegación','مسار التصفح')}><a href={locale==='en'?'/':`/${locale==='zh'?'zh-cn':locale}/`}>{t('home')}</a><span>/</span><a href={localizedProductPath('/products',locale)}>{t('products')}</a><span>/</span><span>{tr('Outdoor sourcing','Compras outdoor','توريد المنتجات الخارجية')}</span></nav>}
    <section className="ods-hero ods-hero-wide">
     <div className="ods-hero-copy"><p className="ods-eyebrow">{t('eyebrow')}</p><h1>{t('heading')}</h1><p className="ods-lead">{t('intro')}</p><div className="ods-actions"><a className="ods-button" href="#outdoor-range">{t('browse')}<ArrowDown size={18}/></a><a className="ods-text-link" href="#buying-brief">{t('brief')}<ArrowUpRight size={18}/></a></div></div>
     <figure className="ods-hero-image"><img src={media+'outdoor-camp.webp'} alt={tr('A power station and folding solar panel in a mountain campsite catalogue scene','Estación de energía y panel plegable en una escena de camping del catálogo','محطة طاقة ولوح قابل للطي في مشهد تخييم جبلي من الكتالوج')} width="1356" height="763" fetchPriority="high"/></figure>
    </section>
-   {locale === 'en' && (
+   {['en','th'].includes(locale) && (
      <section id="outdoor-use-cases" className="ods-section">
-       <h2>Choose outdoor equipment by use</h2>
+       <h2>{c('Choose outdoor equipment by use')}</h2>
        <div className="mt-5 grid gap-4 sm:grid-cols-3">
          {[
            ['/sourcing/portable-power-stations-from-china/', '/images/sourcing/outdoor-portable-energy-brand-neutral-v1.webp', 'Portable power', 'Match battery capacity and AC output to the equipment you run.'],
@@ -52,10 +55,10 @@ export default function OutdoorContent({locale='en',category='all',onCategoryCha
            ['#charging-guide', '/outdoor-sourcing-media/glory-100.webp', 'Solar recharging', 'Match the panel to the power station’s PV input before ordering.'],
          ].map(([href, image, title, description]) => (
            <article key={title} className="min-w-0 rounded-xl border border-slate-200 p-4">
-             <img src={image} alt={title} loading="lazy" className="aspect-video w-full object-contain"/>
-             <h3 className="mt-3 font-bold">{title}</h3>
-             <p className="mt-2">{description}</p>
-             <a className="ods-text-link mt-2 inline-block" href={href === '#charging-guide' ? localizedProductPath(powerGuidePath, locale) + href : href}>Explore {title.toLowerCase()} ↗</a>
+             <img src={image} alt={c(title)} loading="lazy" className="aspect-video w-full object-contain"/>
+             <h3 className="mt-3 font-bold">{c(title)}</h3>
+             <p className="mt-2">{c(description)}</p>
+             <a className="ods-text-link mt-2 inline-block" href={href === '#charging-guide' ? localizedProductPath(powerGuidePath, locale) + href : localizedProductPath(href,locale)}>{locale==='th'?'ดู'+c(title):'Explore '+title.toLowerCase()} ↗</a>
            </article>
          ))}
        </div>
@@ -65,7 +68,7 @@ export default function OutdoorContent({locale='en',category='all',onCategoryCha
     <div className="ods-guide-copy"><span className="ods-guide-kicker">{tr('Interactive power guide','Guía interactiva de energía','دليل الطاقة التفاعلي')}</span><h2 id="outdoor-guide-title">{tr('Which power station fits your day?','¿Qué estación se adapta a su día?','أي محطة طاقة تناسب يومك؟')}</h2><p>{tr('Compare six models. Try your appliances. See how long they could run.','Compare seis modelos. Pruebe sus aparatos y estime cuánto durarían.','قارن ستة طرازات. جرّب أجهزتك وقدّر مدة تشغيلها.')}</p><span className="ods-guide-cta">{tr('Find your power station','Encuentre su estación','اختر محطة الطاقة المناسبة')}<ArrowUpRight size={21}/></span></div>
     <div className="ods-guide-preview" aria-hidden="true"><BatteryCharging size={68} strokeWidth={1.4}/><div className="ods-guide-numbers"><span><strong>Wh</strong><small>{tr('Capacity','Capacidad','السعة')}</small></span><span><strong>W</strong><small>{tr('Power','Potencia','القدرة')}</small></span><span><strong>h</strong><small>{tr('Runtime','Autonomía','مدة التشغيل')}</small></span></div></div>
    </a><div className="ods-start-points"><div><BatteryCharging/><span>{tr('Select the energy & output','Elija energía y potencia','حدد الطاقة والقدرة')}<strong>Wh · W · AC / DC</strong></span></div><div><Sun/><span>{tr('Match the charging chain','Compatibilice la carga','طابق سلسلة الشحن')}<strong>V · A · {tr('connector','conector','الموصل')}</strong></span></div><div><Snowflake/><span>{tr('Measure cold performance','Mida el rendimiento del frío','قِس أداء التبريد')}<strong>°C · Wh / 24h</strong></span></div></div>
-   <nav className="ods-section-nav" aria-label={tr('Outdoor guide sections','Secciones de la guía','أقسام الدليل')}><a href="#camping-wagon">{supplementCopies[locale==='zh-cn'?'zh':locale].wagon.nav}</a>{navIds.map((id,i)=><a key={id} href={'#'+id}>{c(ui.nav[i])}</a>)}<a href="#buying-brief">{t('brief')} <span className="ods-count">{brief.rows.length}</span></a></nav>
+   <nav className="ods-section-nav" aria-label={tr('Outdoor guide sections','Secciones de la guía','أقسام الدليل')}><a href="#camping-wagon">{locale==='th'?wagonThai.nav:supplementCopies[locale==='zh-cn'?'zh':locale].wagon.nav}</a>{navIds.map((id,i)=><a key={id} href={'#'+id}>{c(ui.nav[i])}</a>)}<a href="#buying-brief">{t('brief')} <span className="ods-count">{brief.rows.length}</span></a></nav>
 
    <section id="outdoor-range" className="ods-section"><span id="range-atlas"/><header className="ods-section-header"><div><p className="ods-eyebrow">01 / {t('products')}</p><h2>{t('range')}</h2><p>{t('rangeIntro')}</p></div></header>
     <div className="ods-filters" aria-label={t('products')}>{outdoorCategories.map(f=><button key={f} type="button" aria-pressed={filter===f} onClick={()=>setFilter(f)}>{t(f)}</button>)}</div>

@@ -1,7 +1,10 @@
-import {freightLocales,freightLocalizations} from '../features/freight/locales/index.mjs';
-import FreightRouteDetails, { deliveryScopes, freightRouteCopy, shipmentTypes, type DeliveryScope, type ShipmentType } from '../features/freight/FreightRouteDetails';
+import { thaiFreightCargo, thaiFreightReadiness, thaiFreightSummary, thaiFreightWizard, thaiQuotePreview } from '../features/inquiry/thaiQuoteCopy';
+import { thaiDestinations } from '../features/thai-preview/homeLocale';
+import { DDNZ_INQUIRY_FORM } from '../config/inquiryForm';
+import {freightLocales} from '../features/freight/locales/index.mjs';
+import FreightRouteDetails, { containerSizes, deliveryScopes, freightRouteCopy, shipmentTypes, type DeliveryScope, type ShipmentType } from '../features/freight/FreightRouteDetails';
 import DoorDeliveryAssessment from '../features/freight/DoorDeliveryAssessment';
-import {emptyDeliveryAssessment,deliveryAssessmentSummary,deliveryMessage} from '../features/freight/deliveryAssessment.mjs';
+import {deliveryAssessmentCopy,emptyDeliveryAssessment,deliveryAssessmentSummary,deliveryMessage} from '../features/freight/deliveryAssessment.mjs';
 import { freightRoles } from '../features/freight/freightRoles';
 import { quoteReadinessCopy } from '../features/freight/quoteReadinessCopy';
 import { freightQuoteService } from '../lib/freightQuoteService';
@@ -42,6 +45,7 @@ declare const __LOCAL_CANDIDATE__: boolean;
 
 // Multi-language translation map for the interactive funnel
 const funnelTranslations: Record<string, Record<string, string>> = {
+  th: thaiFreightWizard,
   zh: {
     funnelLabel: '询价流程',
     stepProgress: '第 {step} 步，共 4 步',
@@ -359,14 +363,25 @@ const popularOriginOptions = [
   { code: 'YW', nameZh: '义乌', nameEn: 'Yiwu', flag: '🇨🇳' }
 ];
 
+const thaiOriginNames: Record<string, string> = {
+  GZ: 'กว่างโจว', SZ: 'เซินเจิ้น', NB: 'หนิงโป', SH: 'เซี่ยงไฮ้', QD: 'ชิงเต่า', YW: 'อี้อู',
+};
+const thaiCountryNames = new Intl.DisplayNames(['th'], { type: 'region' });
+const thaiPopularDestinations = [
+  { code: 'TH', nameZh: '泰国', nameEn: 'Thailand', flag: '🇹🇭' },
+  ...popularDestinationOptions,
+];
+
 interface GetAQuoteProps {
+  locale?: 'th';
+  context?: URLSearchParams;
   presetDestination?: string;
   hideLandRecommendation?: boolean;
   presetService?: 'Sea' | 'Land' | 'Air' | 'Warehouse';
 }
 
-export default function GetAQuote({ presetDestination, presetService, hideLandRecommendation = false }: GetAQuoteProps = {}) {
-  const [state, handleSubmit, resetFormspree] = useForm("mdabvqbd");
+export default function GetAQuote({ locale, context, presetDestination, presetService, hideLandRecommendation = false }: GetAQuoteProps = {}) {
+  const [state, handleSubmit, resetFormspree] = useForm(DDNZ_INQUIRY_FORM);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const quoteSectionRef = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -378,14 +393,16 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
     observer.observe(section);
     return () => observer.disconnect();
   }, []);
-  const { language, t } = useLanguage();
+  const { language: siteLanguage, t } = useLanguage();
+  const language = locale ?? siteLanguage;
   const location = useLocation();
   const [isLocalPreview, setIsLocalPreview] = useState(typeof __LOCAL_CANDIDATE__ !== 'undefined' && __LOCAL_CANDIDATE__);
   useEffect(() => { if (!isProductionHost(currentHostname())) setIsLocalPreview(true); }, []);
-  const previewCopy = localPreviewCopy[language] || localPreviewCopy.en;
+  const thai = language === 'th';
+  const previewCopy = thai ? thaiQuotePreview : localPreviewCopy[language];
   const [localPayload, setLocalPayload] = useState<Record<string, FormDataEntryValue> | null>(null);
   const isQuotePage = location.pathname.includes('get-a-quote');
-  const attributionParams = useMemo(() => quoteParamsForLocation(location.search, location.pathname), [location.search, location.pathname, location.key]);
+  const attributionParams = useMemo(() => context ?? quoteParamsForLocation(location.search, location.pathname), [context, location.search, location.pathname, location.key]);
   const attribution = readAttribution(attributionParams.toString());
   const leadGoal = attributionParams.get('leadGoal') || 'Freight Export';
   const attributedCategory = attributionParams.get('industry') || '';
@@ -397,16 +414,20 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
   const utmCampaign = attribution.utm_campaign || '';
   const utmContent = attribution.utm_content || '';
 
-  const routeContext = isQuotePage && (language === 'en' || language === 'zh') && attributionParams.get('freightRoute') === '1';
+  const supportsRouteContext = language === 'en' || language === 'zh'
+    || (language === 'pt' && attributionParams.get('source') === 'portugal_freight');
+  const providedRoute = isQuotePage && (thai || supportsRouteContext) && attributionParams.get('freightRoute') === '1';
+  const routeContext = providedRoute || (thai && isQuotePage);
   const routeCopy = freightRouteCopy(language);
   const [shipmentType, setShipmentType] = useState<ShipmentType>(() =>
     routeContext ? shipmentTypes.find(type => type === attributionParams.get('shipmentType')) || '' : '');
   const [deliveryScope, setDeliveryScope] = useState<DeliveryScope>(() =>
     routeContext ? deliveryScopes.find(scope => scope === attributionParams.get('deliveryScope')) || '' : '');
-  const [containerSize, setContainerSize] = useState('');
+  const [containerSize, setContainerSize] = useState<string>(() =>
+    thai && providedRoute ? containerSizes.find(size => size === attributionParams.get('container')) ?? '' : '');
 
   // Open at the route step when the originating page already supplied the mode.
-  const [step, setStep] = useState(routeContext ? 2 : 1);
+  const [step, setStep] = useState(providedRoute ? 2 : 1);
   const [direction, setDirection] = useState(1); // 1 = forward, -1 = backward
   const lifecycleRef = useRef({ started: false, submitted: false, lastStep: 1, service: 'Sea' });
   const successTrackedRef = useRef(false);
@@ -446,7 +467,10 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
   useEffect(() => {
     const params = attributionParams;
     const destParam = params.get('dest') || params.get('country') || params.get('destinationText');
-    if (destParam) {
+    if (destParam && language === 'th') {
+      setDestination((thaiDestinations[destParam] ?? destParam).slice(0, 160));
+      setIsParamFilled(true);
+    } else if (destParam) {
       if (destParam === 'Saudi-Arabia' || destParam === 'Saudi_Arabia' || destParam === 'saudi-arabia' || destParam === 'Middle-East') {
         const saudiText = language === 'zh' ? '沙特阿拉伯' : 'Saudi Arabia';
         setDestination(saudiText);
@@ -496,8 +520,9 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
   }, [language, attributionParams]);
   const [weight, setWeight] = useState('');
   const [volume, setVolume] = useState('');
-  const cargoCopy = quoteCargoCopy[language];
-  const readiness = quoteReadinessCopy[language];
+  const cargoCopy = thai ? thaiFreightCargo : quoteCargoCopy[language];
+  const readiness = thai ? thaiFreightReadiness : quoteReadinessCopy[language];
+  const summaryCopy = thai ? thaiFreightSummary : quoteSummaryCopy[language];
   const cargoValid = isValidCargoMeasurement(weight) && isValidCargoMeasurement(volume);
 
   // Step 4 Details
@@ -505,12 +530,12 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [product, setProduct] = useState('Other');
-  const productLabels: Record<string, string> = { 'Commercial Kitchen Equipment': quoteSummaryCopy[language].kitchen, 'Outdoor Products': quoteSummaryCopy[language].outdoor, 'Commercial Furniture': quoteSummaryCopy[language].furniture, 'New Energy / ESS': quoteSummaryCopy[language].energy, 'Project Cargo / Heavy Lift': quoteSummaryCopy[language].project };
+  const productLabels: Record<string, string> = { 'Commercial Kitchen Equipment': summaryCopy.kitchen, 'Outdoor Products': summaryCopy.outdoor, 'Commercial Furniture': summaryCopy.furniture, 'New Energy / ESS': summaryCopy.energy, 'Project Cargo / Heavy Lift': summaryCopy.project };
   const [notes, setNotes] = useState(() => attributionParams.get('notes')?.slice(0, 8000) || '');
   useEffect(() => {
     setNotes(attributionParams.get('notes')?.slice(0, 8000) || '');
   }, [attributionParams]);
-  const deliveryLocale=freightLocales.includes(language);
+  const deliveryLocale=thai || freightLocales.includes(language);
   const [deliveryEnabled,setDeliveryEnabled]=useState(attributionParams.get('deliveryAssessment')==='1');
   const ddpEntry = routeContext && attributionParams.get('deliveryTerms') === 'DDP';
   const [deliveryValues, setDeliveryValues] = useState<Record<string,string>>(() => ({
@@ -541,6 +566,7 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
     return funnelTranslations[lang]?.[key] || funnelTranslations['en']?.[key] || key;
   };
   const headlineCopy: Record<string, { before: string; accent: string; after: string }> = {
+    th: { before: 'ขอราคา', accent: 'ขนส่งสินค้าจากจีน', after: '' },
     en: { before: 'Request a', accent: 'China Export', after: 'Estimate' },
     zh: { before: '获取', accent: '中国出口物流', after: '初步方案' },
     ru: { before: 'Расчет', accent: 'логистики', after: 'из Китая' },
@@ -552,6 +578,7 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
   };
   const quoteHeadline = headlineCopy[language] || headlineCopy.en;
   const destinationPrefillCopy: Record<string, string> = {
+    th: 'ปลายทางมาจากเส้นทางที่เลือก สามารถแก้ไขได้',
     en: 'Destination automatically selected and highlighted based on your route',
     zh: '根据您浏览的航线已为您自动预选和高亮目的地',
     ru: 'Пункт назначения автоматически выбран и выделен на основе вашего маршрута',
@@ -666,7 +693,7 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
   const originShortcuts = (
     <div className="flex flex-wrap gap-2.5">
       {popularOriginOptions.map((o) => {
-        const oName = language === 'zh' ? o.nameZh : o.nameEn;
+        const oName = thai ? thaiOriginNames[o.code] : language === 'zh' ? o.nameZh : o.nameEn;
         const isSelected = origin === oName;
         return (
           <button
@@ -812,7 +839,7 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
             className="inline-flex items-center gap-2 bg-sky-100 text-sky-800 font-extrabold tracking-wider text-xs uppercase px-4 py-2 rounded-full mb-4 border border-sky-200"
           >
             <Sparkles className="w-3.5 h-3.5 text-[var(--hb-amber)]" />
-            {t('get_a_quote.estimatorTitle')}
+            {thai ? 'ประเมินค่าขนส่งและเส้นทาง' : t('get_a_quote.estimatorTitle')}
           </motion.div>
           {isQuotePage ? (
             <motion.h1
@@ -841,7 +868,7 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
           </p>
           <div className="flex items-center justify-center gap-2 text-[var(--hb-amber)] font-bold text-xs bg-amber-50/70 w-fit mx-auto px-4 py-2 rounded-full border border-amber-100/60 shadow-sm">
             <Info className="w-3.5 h-3.5 shrink-0" />
-            {freightRoles[language].description}
+            {thai ? 'Heaven Born ประเมินเส้นทางและให้บริการขนส่งระหว่างประเทศตามที่ตกลง' : freightRoles[language].description}
           </div>
         </div>
 
@@ -925,25 +952,25 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
                             {[
                               {
                                 id: 'Sea',
-                                label: quoteSummaryCopy[language].sea,
+                                label: summaryCopy.sea,
                                 desc: ft('seaDesc'),
                                 icon: <Ship className="w-6 h-6" />
                               },
                               {
                                 id: 'Air',
-                                label: quoteSummaryCopy[language].air,
+                                label: summaryCopy.air,
                                 desc: ft('airDesc'),
                                 icon: <Plane className="w-6 h-6" />
                               },
                               {
                                 id: 'Land',
-                                label: quoteSummaryCopy[language].land,
+                                label: summaryCopy.land,
                                 desc: hideLandRecommendation ? ft('step1Desc') : ft('landDesc'),
                                 icon: <Truck className="w-6 h-6" />
                               },
                               {
                                 id: 'Warehouse',
-                                label: quoteSummaryCopy[language].warehouse,
+                                label: summaryCopy.warehouse,
                                 desc: ft('wareDesc'),
                                 icon: <Package className="w-6 h-6" />
                               }
@@ -1099,8 +1126,8 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
                                 {ft('popularDests')}
                               </span>
                               <div className="flex flex-wrap gap-2.5">
-                                {popularDestinationOptions.map((c) => {
-                                  const cName = language === 'zh' ? c.nameZh : c.nameEn;
+                                {(thai ? thaiPopularDestinations : popularDestinationOptions).map((c) => {
+                                  const cName = thai ? thaiCountryNames.of(c.code) || c.nameEn : language === 'zh' ? c.nameZh : c.nameEn;
                                   const isSelected = destination === cName;
                                   return (
                                     <button
@@ -1176,7 +1203,7 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
                               </span>
                               <div className="flex flex-wrap items-center gap-2 text-slate-700 text-xs font-extrabold">
                                 <span className="bg-white border border-sky-100 px-2.5 py-1 rounded-lg text-[#0b4f8a] flex items-center gap-1 shadow-sm">
-                                  {selectedService === 'Sea' ? <Ship className="w-3.5 h-3.5" aria-hidden="true" /> : selectedService === 'Air' ? <Plane className="w-3.5 h-3.5" aria-hidden="true" /> : selectedService === 'Land' ? <Truck className="w-3.5 h-3.5" aria-hidden="true" /> : <Package className="w-3.5 h-3.5" aria-hidden="true" />} {language === 'en' ? selectedService : ({ Sea: quoteSummaryCopy[language].sea, Air: quoteSummaryCopy[language].air, Land: quoteSummaryCopy[language].land, Warehouse: quoteSummaryCopy[language].warehouse }[selectedService])}
+                                  {selectedService === 'Sea' ? <Ship className="w-3.5 h-3.5" aria-hidden="true" /> : selectedService === 'Air' ? <Plane className="w-3.5 h-3.5" aria-hidden="true" /> : selectedService === 'Land' ? <Truck className="w-3.5 h-3.5" aria-hidden="true" /> : <Package className="w-3.5 h-3.5" aria-hidden="true" />} {language === 'en' ? selectedService : ({ Sea: summaryCopy.sea, Air: summaryCopy.air, Land: summaryCopy.land, Warehouse: summaryCopy.warehouse }[selectedService])}
                                 </span>
                                 <ArrowRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
                                 <span className="bg-white border border-slate-200 px-2.5 py-1 rounded-lg flex items-center gap-1 shadow-sm">
@@ -1184,7 +1211,7 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
                                 </span>
                                 <ArrowRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
                                 <span className="bg-white border border-slate-200 px-2.5 py-1 rounded-lg flex items-center gap-1 shadow-sm">
-                                  <Globe className="w-3.5 h-3.5 text-sky-700" aria-hidden="true" /> {language === 'zh' && destination === 'Qatar' ? '卡塔尔' : language === 'zh' && destination === 'Oman' ? '阿曼' : destination || 'Global Dest.'}
+                                  <Globe className="w-3.5 h-3.5 text-sky-700" aria-hidden="true" /> {language === 'zh' && destination === 'Qatar' ? '卡塔尔' : language === 'zh' && destination === 'Oman' ? '阿曼' : destination || (thai ? 'รอยืนยันปลายทาง' : 'Global Dest.')}
                                 </span>
                                 <ArrowRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
                                 <span className="bg-white border border-slate-200 px-2.5 py-1 rounded-lg flex items-center gap-1 shadow-sm text-amber-700 min-w-0 break-words">
@@ -1206,17 +1233,17 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
                             {/* Notes and the customer delivery brief together form the existing message field. */}
                             <div className="w-full min-w-0 text-sm text-slate-700" data-quote-notes-review>
                               <strong>{readiness.notes}</strong>
-                              {product !== 'Other' && <p className="mt-1">{quoteSummaryCopy[language].industry}: {productLabels[product] || product}</p>}
+                              {product !== 'Other' && <p className="mt-1">{summaryCopy.industry}: {productLabels[product] || product}</p>}
                               <p className="mt-1 whitespace-pre-wrap break-words">{notes.trim() ? notes : readiness.empty}</p>
                             </div>
-                            {deliveryBrief&&<div className="w-full min-w-0 text-sm text-slate-700" data-delivery-review><pre className="whitespace-pre-wrap break-words font-sans leading-7">{deliveryBrief}</pre><button type="button" onClick={()=>{setDirection(-1);setStep(3);}} className="mt-2 underline underline-offset-4">{freightLocalizations[language]?.form.edit||(language==='zh'?'修改到门要求':'Edit delivery requirements')}</button></div>}
+                            {deliveryBrief&&<div className="w-full min-w-0 text-sm text-slate-700" data-delivery-review><pre className="whitespace-pre-wrap break-words font-sans leading-7">{deliveryBrief}</pre><button type="button" onClick={()=>{setDirection(-1);setStep(3);}} className="mt-2 underline underline-offset-4">{deliveryAssessmentCopy(language)?.edit||(language==='zh'?'修改到门要求':'Edit delivery requirements')}</button></div>}
                             {/* Fast route speed indicator tag */}
                             <div className="text-end text-[10px] text-slate-500 bg-white/80 border border-slate-100 rounded-xl px-3 py-1.5 self-stretch sm:self-auto flex sm:flex-col justify-between items-center sm:items-end gap-1.5 shadow-sm">
                               <span className="font-extrabold text-[var(--hb-amber)] uppercase tracking-wide flex items-center gap-1">
-                                <Sparkles className="w-3 h-3 text-[var(--hb-amber)]" /> {quoteSummaryCopy[language].review}
+                                <Sparkles className="w-3 h-3 text-[var(--hb-amber)]" /> {summaryCopy.review}
                               </span>
                               <span className="font-bold text-slate-600">
-                                {quoteSummaryCopy[language].scope}
+                                {summaryCopy.scope}
                               </span>
                             </div>
                           </div>
@@ -1239,6 +1266,11 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
                             <input type="hidden" name="Estimated_Volume_CBM" value={cargoMeasurement(volume, 'CBM').value} />
                             <input type="hidden" name="Weight_Status" value={cargoMeasurement(weight, 'KG').status} />
                             <input type="hidden" name="Volume_Status" value={cargoMeasurement(volume, 'CBM').status} />
+                            {thai && <>
+                              <input type="hidden" name="Language" value={language} />
+                              {attributionParams.get('scenario') && <input type="hidden" name="Quote_Scenario" value={attributionParams.get('scenario') ?? ''} />}
+                              {attributionParams.get('reference') && <input type="hidden" name="Freight_Rate_Reference" value={attributionParams.get('reference') ?? ''} />}
+                            </>}
                             <input type="hidden" name="Lead_Goal" value={leadGoal} />
                             <input type="hidden" name="Product_Category" value={product} />
                             <input type="hidden" name="Product_Subcategory" value={attributedSubcategory} />
@@ -1331,7 +1363,7 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
                                   <p>{readiness.optional}</p><p>{readiness.modes[selectedService]}</p><p>{readiness.scope}</p>
                                 </div>
                                 <div>
-                                  <label htmlFor="quote-industry" className="mb-2 block text-sm font-semibold text-slate-700">{quoteSummaryCopy[language].industry}</label>
+                                  <label htmlFor="quote-industry" className="mb-2 block text-sm font-semibold text-slate-700">{summaryCopy.industry}</label>
                                   <select
                                     id="quote-industry"
                                     name="industry"
@@ -1339,12 +1371,12 @@ export default function GetAQuote({ presetDestination, presetService, hideLandRe
                                     onChange={(e) => setProduct(e.target.value)}
                                     className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#0b4f8a] focus:ring-2 focus:ring-sky-100 outline-none bg-white font-bold text-base transition-all"
                                   >
-                                    <option value="Commercial Kitchen Equipment">{quoteSummaryCopy[language].kitchen}</option>
-                                    <option value="Outdoor Products">{quoteSummaryCopy[language].outdoor}</option>
-                                    <option value="Commercial Furniture">{quoteSummaryCopy[language].furniture}</option>
-                                    <option value="New Energy / ESS">{quoteSummaryCopy[language].energy}</option>
-                                    <option value="Project Cargo / Heavy Lift">{quoteSummaryCopy[language].project}</option>
-                                    <option value="Other">{quoteSummaryCopy[language].other}</option>
+                                    <option value="Commercial Kitchen Equipment">{summaryCopy.kitchen}</option>
+                                    <option value="Outdoor Products">{summaryCopy.outdoor}</option>
+                                    <option value="Commercial Furniture">{summaryCopy.furniture}</option>
+                                    <option value="New Energy / ESS">{summaryCopy.energy}</option>
+                                    <option value="Project Cargo / Heavy Lift">{summaryCopy.project}</option>
+                                    <option value="Other">{summaryCopy.other}</option>
                                   </select>
                                 </div>
 

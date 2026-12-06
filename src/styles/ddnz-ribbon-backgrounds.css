@@ -19,8 +19,7 @@ section.ddnz-ribbon-surface {
   background-size: cover;
 }
 
-.products-index-page .px-hero::before,
-.sourcing-services-page .ss-hero::before {
+.products-index-page .px-hero::before {
   background-color: var(--ddnz-ribbon-paper);
   background-image: var(--ddnz-ribbon-desktop);
   background-repeat: no-repeat;
@@ -28,8 +27,7 @@ section.ddnz-ribbon-surface {
   background-size: cover;
 }
 
-.products-index-page .px-hero::after,
-.sourcing-services-page .ss-hero::after {
+.products-index-page .px-hero::after {
   opacity: 0;
 }
 
@@ -62,8 +60,7 @@ section.ddnz-ribbon-surface {
     background-position: right top;
   }
 
-  .products-index-page .px-hero::before,
-  .sourcing-services-page .ss-hero::before {
+  .products-index-page .px-hero::before {
     background-image: var(--ddnz-ribbon-mobile);
     background-position: right top;
   }
