@@ -69,6 +69,8 @@ export function buildBuyerPayload(guide, locale, input, starter = '') {
 export function buyerJourneyAnalytics(id, locale, action) {
   if (!buyerGuides.some(guide => guide.id === id) || !Object.hasOwn(buyerLocales, locale)
     || !['open_guide', 'view_range', 'start_brief', 'submit_success', 'submit_error'].includes(action)) return null;
+  const source = { 'kitchen-distributors': 'kitchen_buyer_distributor', 'restaurant-projects': 'kitchen_buyer_project' }[id];
   return { event: action === 'submit_success' ? 'generate_lead' : 'buyer_guide_action',
-    params: { form_id: 'buyer_brief', buyer_guide: id, content_language: locale, exploration_action: action } };
+    params: { form_id: 'buyer_brief', buyer_guide: id, content_language: locale, exploration_action: action,
+      ...(source ? { product_category: 'Commercial Kitchen Equipment', lead_source: source } : {}) } };
 }

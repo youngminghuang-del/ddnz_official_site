@@ -16,7 +16,7 @@ import { buyerCopyFor, buyerLocale, buyerGroupPath, buildBuyerPayload, validateB
 import { vietnameseHomeLink, vietnameseHomePath } from '../vietnamese-preview/homeLocale';
 import { localizedProductPath, hasProductTranslation } from '../../lib/productLocalization.mjs';
 import { currentHostname, isProductionHost, submitInquiry } from '../commercial-kitchen/data/inquiry.mjs';
-import { directInquirySourceFields } from '../inquiry/InquirySourceFields';
+import { directKitchenInquirySourceFields } from '../inquiry/InquirySourceFields';
 import BuyerGuideLinks from './BuyerGuideLinks.jsx';
 
 export function BuyerBriefForm({ guide, locale = 'en', starter = '', onRemoveStarter = () => {}, initialCountry = '', onPrivacy = () => {}, onAction = (_action) => {} }) {
@@ -38,7 +38,7 @@ export function BuyerBriefForm({ guide, locale = 'en', starter = '', onRemoveSta
     }
     sending.current = true; setStatus('submitting');
     try {
-      const sourceFields = guide.group === 'kitchen' ? directInquirySourceFields() : undefined;
+      const sourceFields = guide.group === 'kitchen' ? directKitchenInquirySourceFields(guide.id === 'kitchen-distributors' ? 'kitchen_buyer_distributor' : 'kitchen_buyer_project') : undefined;
       const result = await submitInquiry(payload, { sourceFields });
       setStatus(result.mode === 'preview' ? 'preview' : 'success');
       if (result.mode === 'production') onAction('submit_success');

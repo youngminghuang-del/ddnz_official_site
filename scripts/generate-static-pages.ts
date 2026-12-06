@@ -1497,7 +1497,7 @@ const sourcingStaticContent: Record<string, {
     request:
       'Send your menu or concept, approximate floor area, destination market, target opening date and preferred budget level.',
     quoteHref:
-      '/get-a-quote?leadGoal=Product+Sourcing&industry=Commercial+Kitchen+-+Restaurant+Package&projectNeed=Layout+and+equipment+package&source=restaurant_kitchen_packages',
+      '/get-a-quote?leadGoal=Product+Sourcing&industry=Commercial+Kitchen+Equipment&projectNeed=Layout+and+equipment+package&source=restaurant_kitchen_packages',
   },
   'sourcing/audio-speakers-from-china': {
     eyebrow: 'Product Sourcing · Audio & Speakers',

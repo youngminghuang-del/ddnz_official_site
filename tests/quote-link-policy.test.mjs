@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { transformSync } from '@babel/core';
 import plugin from '../scripts/quote-link-babel-plugin.mjs';
-import { quoteLinkProps,normalizeQuoteHtml,sanitizeQuoteContext,saveQuoteContext,readQuoteContext,quoteParamsForLocation,clearQuoteContext } from '../src/lib/quoteLinkPolicy.mjs';
+import { quoteLinkProps,normalizeQuoteHtml,sanitizeQuoteContext,saveQuoteContext,readQuoteContext,quoteParamsForLocation,clearQuoteContext,navigateQuoteContext } from '../src/lib/quoteLinkPolicy.mjs';
 const store=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)}};
 test('freight origins survive local handoff without entering the quote URL',()=>{
  for(const origin of ['深圳·盐田','上海','宁波','南沙']){
@@ -85,4 +85,21 @@ test('same-tab handoff works when both browser storage APIs are blocked',()=>{
   assert.equal(quoteParamsForLocation('','/get-a-quote/').get('overviewBrief'),'Memory fallback');
   clearQuoteContext('/get-a-quote/');assert.equal(readQuoteContext('/get-a-quote/'),null);
  } finally {globalThis.window=previous;}
+});
+
+test('programmatic product enquiries retain category, model and entry path without URL parameters', () => {
+ const previous = window.location;
+ window.location = { ...previous, pathname: '/sourcing/portable-power-stations-from-china/' };
+ try {
+  const details = {
+   industry: 'Portable Power Stations', source: 'portable_power_bulk_guide',
+   model: 'PP-H02', overviewBrief: '1200 W · 64 units', destinationText: 'Mexico',
+  };
+  const target = navigateQuoteContext('/get-a-quote/?' + new URLSearchParams(details));
+  assert.equal(target, '/get-a-quote/');
+  const context = quoteParamsForLocation('', target);
+  for (const [key, value] of Object.entries(details)) assert.equal(context.get(key), value);
+  assert.equal(context.get('entryPage'), window.location.pathname);
+  clearQuoteContext(target);
+ } finally { window.location = previous; }
 });

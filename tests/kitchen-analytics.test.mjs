@@ -13,7 +13,7 @@ test('kitchen lead events require tracking consent and production submission', (
 });
 test('only aggregate inquiry data is forwarded and malformed counts are rejected', () => {
   assert.deepEqual(kitchenInquiryAnalytics({...detail,email:'customer@example.com',message:'Private buying notes'},{tracking:true}),{
-    event:'generate_lead', params:{form_id:'commercial_kitchen',inquiry_action:'submit_success',product_count:2,unit_count:11},
+    event:'generate_lead', params:{form_id:'commercial_kitchen',lead_source:'commercial_kitchen_product',product_category:'Commercial Kitchen Equipment',inquiry_action:'submit_success',product_count:2,unit_count:11},
   });
   assert.equal(kitchenInquiryAnalytics({...detail,unitCount:NaN},{tracking:true}),null);
   assert.equal(kitchenInquiryAnalytics({...detail,productCount:27},{tracking:true}),null);

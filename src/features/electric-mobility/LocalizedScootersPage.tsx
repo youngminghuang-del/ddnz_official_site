@@ -28,7 +28,7 @@ export default function LocalizedScootersPage({language,thaiBreadcrumbs,breadcru
  const ui=vietnamese?vietnameseUi:thai?scooterThaiUi:common[language];
  const motorLabel=vietnamese?hubMotorVietnamese.nav:thai?hubMotorThai.nav:supplementCopies[language].motor.name;
  const [category,setCategory]=useState('all');
- const quote=buildQuoteHref({intent:'Product Sourcing',language,industry:'Other',source:'electric_scooter_hero',subcategory:c.heading});
+ const quote=buildQuoteHref({intent:'Product Sourcing',language,industry:'Electric Scooters',source:'electric_scooter_hero',subcategory:c.heading});
  const quoteProps=vietnamese?quoteLinkProps(quote):{href:quote};
  const value=(v:string)=>keys.values.includes(v)?c.values[keys.values.indexOf(v)]:v.replace('Approx.',c.approx).replace(/\b(?:inches|in)\b/g,'″').replace(/\bhours\b/g,'h');
  const translated=catalogue.map((p,i)=>({...p,enTitle:c.names[i],enLabel:c.labels[i],enSpecs:p.enSpecs.map(([k,v])=>[c.fields[keys.fields.indexOf(k)],value(v)]),gallery:p.gallery.map(g=>({...g,enTitle:c.images[keys.images.indexOf(g.enTitle)]}))}));

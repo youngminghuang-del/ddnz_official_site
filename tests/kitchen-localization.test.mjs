@@ -272,7 +272,7 @@ test('localized action contract covers comparison and list entry without PII or 
   const detail = { action: 'submit_success', mode: 'production', productCount: 1, unitCount: 10, name: 'Private buyer', email: 'buyer@example.test', notes: 'Private requirements' };
   const event = kitchenInquiryAnalytics(detail, { tracking: true });
   assert.equal(event.event, 'generate_lead');
-  assert.deepEqual(Object.keys(event.params).sort(), ['form_id', 'inquiry_action', 'product_count', 'unit_count']);
+  assert.deepEqual(Object.keys(event.params).sort(), ['form_id', 'inquiry_action', 'lead_source', 'product_category', 'product_count', 'unit_count']);
   assert.equal(kitchenInquiryAnalytics({ ...detail, mode: 'preview' }, { tracking: true }), null);
   assert.equal(kitchenInquiryAnalytics(detail, { tracking: false }), null);
   const actions = [];

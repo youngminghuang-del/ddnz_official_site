@@ -30,7 +30,7 @@ function Range({p,language}:{p:typeof catalogue[number];language:Locale}){
 }
 export default function LocalizedStoragePage({language,breadcrumbs}:{language:Locale;breadcrumbs?:ReactNode}){
  const thai=language==='th';
- const c=storageCopy(language),quote=buildQuoteHref({intent:'Product Sourcing',language,source:'home_storage_hero',industry:'Other',subcategory:c.heading});
+ const c=storageCopy(language),quote=buildQuoteHref({intent:'Product Sourcing',language,source:'home_storage_hero',industry:'Home Energy Storage',subcategory:c.heading});
  return <>{language!=='th' && language!=='vi' && <><SEO title={c.title} description={c.summary} canonicalPath={'/'+language+path} contentLanguage={language} image="/images/home-storage/hv-modules.webp" alternateUrls={storageAlternates}/><SourcingHomepageNav supportedLanguages={storageLanguages}/></>}<main id="main-content" className="mobility-page storage-page" lang={language} dir={language==='ar'?'rtl':'ltr'}>
  {breadcrumbs ?? (thai && <ThaiBreadcrumbs route={thaiRoutes.homeStorage} className="thai-wrap py-4 text-sm" />)}
  <section className="mobility-hero storage-hero"><img className="storage-hero-image" src="/images/home-storage/hv-modules.webp" alt={c.images[5]} width="1916" height="821"/><div className="storage-hero-shade" aria-hidden="true"/><div className="storage-hero-copy"><p className="mobility-eyebrow">DDNZ GLOBAL · {c.manufacturing}</p><h1>{c.heading}</h1><p>{c.summary}</p><a {...(language==='vi'?quoteLinkProps(quote):{href:quote})} className="mobility-primary">{c.quote} ↗</a></div></section>

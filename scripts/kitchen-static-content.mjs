@@ -1,6 +1,6 @@
 import { equipmentFilters, legacyHotGroups } from '../src/features/commercial-kitchen/data/catalogueNavigation.mjs';
 import {quantityBand} from '../src/features/commercial-kitchen/data/model.mjs';
-import { kitchenPurchasePaths, orderSupportPaths } from '../src/features/commercial-kitchen/data/purchase-paths.mjs';
+import { kitchenPilotPaths, orderSupportPaths } from '../src/features/commercial-kitchen/data/purchase-paths.mjs';
 import { kitchenFaq } from '../src/features/commercial-kitchen/data/discovery.mjs';
 import { steamCabinetPath, noodleCookerPath, soupBunCookerPath } from '../src/features/commercial-kitchen/routes.mjs';
 import { kitchenModelHref } from '../src/features/commercial-kitchen/data/categories.mjs';
@@ -18,7 +18,7 @@ export function renderKitchenStaticContent(products, launch, heroMedia = '') {
     ${heroMedia?'<section class="catalogue-hero"><div>':''}<p>DDNZ / MANUFACTURING &amp; EXPORT</p>
     <h1>Commercial kitchen equipment. Wholesale from China.</h1>
     <p>DDNZ is a China-based manufacturer and exporter. Our commercial kitchen range includes equipment from specialist manufacturers. Compare ${products.length} models and request a quote by model, configuration, quantity and destination.</p>
-    <nav class="kitchen-purchase-paths kitchen-purchase-illustrated" aria-label="Choose your purchasing task">${kitchenPurchasePaths.map(item=>`<a href="${escape(item.href)}"><img src="${escape(item.image)}" alt="" width="64" height="48" decoding="async"><div><strong>${escape(item.label)}</strong><span>${escape(item.description)}</span></div><span aria-hidden="true">→</span></a>`).join('')}</nav>
+    <nav class="kitchen-purchase-paths kitchen-purchase-illustrated" aria-label="Choose your purchasing task">${kitchenPilotPaths.map(item=>`<a href="${escape(item.href)}"><img src="${escape(item.image)}" alt="" width="64" height="48" decoding="async"><div><strong>${escape(item.label)}</strong><span>${escape(item.description)}</span></div><span aria-hidden="true">${item.href.startsWith('#') ? '↓' : '↗'}</span></a>`).join('')}</nav>
     <p>Serving buyers sourcing for the UAE, Singapore and Mexico.</p>${heroMedia?'</div>'+heroMedia+'</section>':''}
     <h2 id="commercial-kitchen-equipment">Compare commercial kitchen equipment</h2><p>${products.length} models. Eight with indicative reference prices.</p>
     <span id="kitchen-induction-range"></span><span id="coffee-machine-catalogue"></span>

@@ -8,7 +8,7 @@ import { quoteLinkProps } from '../../lib/quoteLinkPolicy.mjs';
 import { Link, useLocation } from 'react-router-dom';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { kitchenFaq } from './data/discovery.mjs';
-import { kitchenPurchasePaths, orderSupportPaths } from './data/purchase-paths.mjs';
+import { kitchenPilotPaths, orderSupportPaths } from './data/purchase-paths.mjs';
 import { requestedKitchenModel } from './data/categories.mjs';
 import './styles/category.css';
 
@@ -26,14 +26,14 @@ const featuredHotGroups = new Set(['steam','noodle','round']);
 const hotModels = [...products.filter(p=>featuredHotGroups.has(p.handbookGroup)), ...products.filter(p=>!featuredHotGroups.has(p.handbookGroup))];
 const byId=id=>products.find(p=>p.id===id);
 function ModelQuoteLink({product}) {
- const context=new URLSearchParams({leadGoal:'Product Sourcing',source:'commercial_kitchen_product',
+ const context=new URLSearchParams({leadGoal:'Product Sourcing',source:'commercial_kitchen_product',industry:'Commercial Kitchen Equipment',projectNeed:'single_equipment',
    notes:`Please quote ${product.model} — ${product.name}. ${product.detail}. Confirm electrical configuration for my destination.`});
  return <a className="estimate-price" {...quoteLinkProps('/get-a-quote/?'+context)}>Request model quote ↗</a>;
 }
 function OtherJuicerPowers({product}){
  if(!product.otherPowers)return null;
  const choices=product.otherPowers.map(watts=>`${watts} W`).join(', ');
- const context=new URLSearchParams({leadGoal:'Product Sourcing',source:'commercial_kitchen_product',notes:`Please quote a commercial cold press juicer in a power option other than TK-600. Available options to discuss: ${choices}. Please specify desired power and quantity.`});
+ const context=new URLSearchParams({leadGoal:'Product Sourcing',source:'commercial_kitchen_product',industry:'Commercial Kitchen Equipment',projectNeed:'single_equipment',notes:`Please quote a commercial cold press juicer in a power option other than TK-600. Available options to discuss: ${choices}. Please specify desired power and quantity.`});
  return <div className="juicer-options"><p><strong>Other power options</strong><br/>{choices}</p><a className="text-link" {...quoteLinkProps('/get-a-quote/?'+context)}>Request a separate quote <Arrow diagonal/></a></div>;
 }
 function Arrow({diagonal=false}){return <span aria-hidden="true">{diagonal?'↗':'→'}</span>}
@@ -91,7 +91,7 @@ export default function KitchenContent({onPrivacy,onExplore=(_action)=>{}}){
  </nav><main id="commercial-kitchen-top">
  <nav className="kitchen-breadcrumb wrap" aria-label="Breadcrumb"><ol><li><Link to={homePath}>Home</Link></li><li><Link to="/products/">Products</Link></li><li aria-current="page">Commercial kitchen equipment</li></ol></nav>
  <section className="hero wrap catalogue-hero"><div className="hero-copy"><p className="eyebrow">DDNZ / MANUFACTURING & EXPORT</p><h1>Commercial kitchen equipment.<br/><em>Wholesale from China.</em></h1><p className="hero-description">DDNZ is a China-based manufacturer and exporter. Our commercial kitchen range includes equipment from specialist manufacturers. Compare {products.length} models and request a quote by model, configuration, quantity and destination.</p><nav className="kitchen-purchase-paths kitchen-purchase-illustrated" aria-label="Choose your purchasing task">
- {kitchenPurchasePaths.map(({href,label,description,image})=><a href={href} key={href} data-discovery-link="kitchen-journey"><img src={image} alt="" width="64" height="48" decoding="async"/><div><strong>{label}</strong><span>{description}</span></div><Arrow diagonal={!href.startsWith('#')}/></a>)}
+ {kitchenPilotPaths.map(({href,label,description,image})=><a href={href} key={href} data-discovery-link="kitchen-journey"><img src={image} alt="" width="64" height="48" decoding="async"/><div><strong>{label}</strong><span>{description}</span></div><Arrow diagonal={!href.startsWith('#')}/></a>)}
  </nav></div>
  <CatalogueHeroMedia src="/commercial-kitchen-media/kitchen-hero.webp" alt="Commercial kitchen application" scene items={kitchenHeroItems}/>
 

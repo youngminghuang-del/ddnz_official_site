@@ -32,12 +32,12 @@ import Footer from '../../components/Footer';
 import SEO from '../../components/SEO';
 import SourcingHomepageNav from '../../components/SourcingHomepageNav';
 import { submitInquiry, validEmail } from '../../features/commercial-kitchen/data/inquiry.mjs';
-import { directInquirySourceFields } from '../../features/inquiry/InquirySourceFields';
+import { directKitchenInquirySourceFields } from '../../features/inquiry/InquirySourceFields';
 import { trackEvent } from '../../lib/analytics';
 import './restaurant-kitchen-packages.css';
 
 const ROUTE = '/sourcing/restaurant-kitchen-packages-from-china/';
-const QUOTE_BASE = '/get-a-quote/?leadGoal=Product+Sourcing&industry=Commercial+Kitchen+-+Restaurant+Package&projectNeed=Layout+and+equipment+package&source=restaurant_kitchen_packages';
+const QUOTE_BASE = '/get-a-quote/?leadGoal=Product+Sourcing&industry=Commercial+Kitchen+Equipment&projectNeed=Layout+and+equipment+package&source=restaurant_kitchen_packages';
 
 import { scenarios } from '../../features/commercial-kitchen/data/restaurant-scenarios.mjs';
 export { scenarios };
@@ -303,7 +303,7 @@ function PlanDownloadGate({ scenario }) {
     submitting.current = true;
     setStatus('submitting');
     try {
-      const result = await submitInquiry(planLeadPayload(lead, scenario), { sourceFields: directInquirySourceFields() });
+      const result = await submitInquiry(planLeadPayload(lead, scenario), { sourceFields: directKitchenInquirySourceFields('restaurant_kitchen_packages') });
       setStatus(result.mode === 'preview' ? 'preview' : 'success');
       trackEvent('kitchen_plan_gate_submit', { scenario: scenario.id, mode: result.mode });
     } catch {

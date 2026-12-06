@@ -29,6 +29,10 @@ export const QUOTE_ENUMS = Object.freeze({
     "electric_utility_vehicle_catalogue",
     "home_storage_hero",
     "home_storage_catalogue",
+    "portable_power_bulk_catalogue",
+    "portable_power_bulk_guide",
+    "kitchen_buyer_project",
+    "kitchen_buyer_distributor",
     "about_company",
     "air_freight",
     "amazon_fba",
@@ -40,6 +44,7 @@ export const QUOTE_ENUMS = Object.freeze({
     "central_asia_route_builder",
     "camping_wagon_catalogue",
     "commercial_kitchen_product",
+    "coffee_model_catalogue",
     "consolidation_export_service",
     "country_cargo_planning",
     "dangerous_goods_shipping",
@@ -324,6 +329,7 @@ export const QUOTE_ENUMS = Object.freeze({
     "比较汽运与铁路"
   ],
   "model": [
+    "PP-C01", "PP-C02", "PP-M01", "PP-H01", "PP-S01", "PP-H02", "PP-W01",
     "CK-129",
     "CK-136",
     "KB-D55-4",

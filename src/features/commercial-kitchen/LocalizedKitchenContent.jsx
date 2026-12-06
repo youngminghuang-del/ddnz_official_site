@@ -6,7 +6,7 @@ import { ChineseKitchenSupport, chineseDealerPriceHref, chineseProjectPlanningHr
 import ChineseCookingDirectory from './ChineseCookingDirectory';
 import { chineseCookingModelLinks } from './data/inductionPage.mjs';
 import { localizedProductPath } from '../../lib/productLocalization.mjs';
-import { kitchenPurchasePaths } from './data/purchase-paths.mjs';
+import { kitchenPilotPaths, kitchenPurchasePaths } from './data/purchase-paths.mjs';
 import { purchaseFlow } from './locales/purchase-flow.mjs';
 import ProgressiveSection,{experienceCopy,revealDisclosureTarget} from '../product-experience/ProgressiveSection';
 import CoffeeDirectory from '../coffee/CoffeeDirectory';
@@ -24,7 +24,7 @@ import {
   validateLocalizedKitchenInquiry,
 } from './data/localization.mjs';
 import { buildDraftLinks, createInquirySubmitter, currentHostname, isProductionHost } from './data/inquiry.mjs';
-import { directInquirySourceFields } from '../inquiry/InquirySourceFields';
+import { directKitchenInquirySourceFields } from '../inquiry/InquirySourceFields';
 import LocalizedKitchenMargin from './components/LocalizedKitchenMargin.jsx';
 import { quantityBand } from './data/model.mjs';
 import { IsolatedText } from './components/LocalizedKitchenText.jsx';
@@ -134,7 +134,7 @@ export default function LocalizedKitchenContent({ locale, activeAnchor = '', ini
     try {
       const result = await submitter.current.submit(payload, {
         hostname: currentHostname(),
-        sourceFields: directInquirySourceFields(),
+        sourceFields: directKitchenInquirySourceFields('commercial_kitchen_product'),
       });
       if (result.mode === 'blocked') return;
       setSubmission({ fingerprint, status: result.mode === 'preview' ? 'preview' : 'success', message: result.mode === 'preview' ? u.previewSuccess : u.success });
@@ -199,10 +199,14 @@ export default function LocalizedKitchenContent({ locale, activeAnchor = '', ini
       <section className="hero wrap catalogue-hero">
         <div className="hero-copy"><p className="eyebrow">{u.audience}</p><h1>{u.heading}<br/><em>{u.emphasis}</em></h1><p className="hero-description"><IsolatedText>{[u.intro, flow.intro].filter(Boolean).join(' ')}</IsolatedText></p>
           <nav className="kitchen-purchase-paths kitchen-purchase-illustrated" aria-label={flow.nav}>
-            {kitchenPurchasePaths.map((item, index) => <a key={item.href} {...(index===0?{href:item.href}:vi?vietnameseHomeLink(item.href):{href:localizedProductPath(item.href,locale)})}>
-              <img src={item.image} alt="" width="64" height="48" decoding="async"/>
-              <div><strong>{purchaseLabels[index]}</strong></div><span aria-hidden="true">{index === 0 ? '↓' : locale === 'ar' ? '↖' : '↗'}</span>
-            </a>)}
+            {(chinese ? kitchenPilotPaths : kitchenPurchasePaths).map((item, index) => {
+              const inPage = item.href.startsWith('#');
+              return <a key={item.href} {...(inPage ? {href:item.href} : vi ? vietnameseHomeLink(item.href) : {href:localizedProductPath(item.href, locale)})}>
+                <img src={item.image} alt="" width="64" height="48" decoding="async"/>
+                <div><strong>{chinese ? item.zhLabel : purchaseLabels[index]}</strong>{chinese && <span>{item.zhDescription}</span>}</div>
+                <span aria-hidden="true">{inPage ? '↓' : locale === 'ar' ? '↖' : '↗'}</span>
+              </a>;
+            })}
           </nav>{locale==='th' && <a className="text-link" href={thaiRoutes.induction}>ดูแค็ตตาล็อกเตาแม่เหล็กไฟฟ้าเชิงพาณิชย์ ↗</a>}<div className="markets">{Object.values(t.countries).map(country => <span key={country}>{country}</span>)}</div><GulfKitchenEntry locale={locale} href={chinese ? chineseProjectPlanningHref : undefined}/></div>
         <CatalogueHeroMedia src="/commercial-kitchen-media/kitchen-hero.webp" alt={u.heroAlt} scene language={locale} items={['ice-49-studio-v2.png','ZH-8A.webp','juice-1200.webp'].map((image,i)=>({src:'/commercial-kitchen-media/'+image,label:kitchenHeroLabels[locale==='zh-cn'?'zh':locale][i],href:'#commercial-kitchen-equipment'}))}/>
  </section>
