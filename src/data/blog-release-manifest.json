@@ -567,6 +567,27 @@
       ],
       "faq_count": 3,
       "item_list_count": 2
+    },
+    {
+      "slug": "china-gemlik-40hq-empty-container-cutoff",
+      "canonical": "https://www.ddnzglobal.com/tr/blog/china-gemlik-40hq-empty-container-cutoff/",
+      "language": "tr",
+      "notion_page_id": "42deac33-2618-817c-9750-f1b5b65bf97b",
+      "release_file": "src/data/chinaGemlik40HqRelease.json",
+      "schema_file": "src/data/china-gemlik-40hq-empty-container-cutoff-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/china-gemlik-40hq-empty-container-cutoff/one-40hq-gemlik-marked-cartons.webp",
+      "images": [
+        "/images/posts/china-gemlik-40hq-empty-container-cutoff/one-40hq-gemlik-marked-cartons.webp",
+        "/images/posts/china-gemlik-40hq-empty-container-cutoff/checking-booking-cutoffs.webp",
+        "/images/posts/china-gemlik-40hq-empty-container-cutoff/container-truck-weighbridge.webp",
+        "/images/posts/china-gemlik-40hq-empty-container-cutoff/empty-chassis-waiting-at-depot.webp",
+        "/images/posts/china-gemlik-40hq-empty-container-cutoff/checking-marked-cartons-and-packing-list.webp"
+      ],
+      "faq_count": 3,
+      "item_list_count": 5
     }
   ]
 }
