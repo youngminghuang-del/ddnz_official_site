@@ -67,6 +67,7 @@ const caseCopy: Record<Language, Record<SourcingServiceKind, CaseCopy>> = {
 export default function ServiceCaseDetail({ kind, quoteHref, locale }: { kind: SourcingServiceKind; quoteHref: string; locale?: 'th' }) {
   const { language } = useLanguage();
   const thai = locale === 'th';
+  const audio = thai ? thaiInternalLink('/sourcing/audio-speakers-from-china/') : { href: '/sourcing/audio-speakers-from-china/', hrefLang: undefined };
   const retail = thai ? thaiInternalLink('/sourcing-services/#retail-case') : { href: '/sourcing-services/#retail-case', hrefLang: 'en' };
   const content = thai ? thaiServiceCases[kind] : caseCopy[language][kind];
   const t = thai ? thaiServiceCaseLabels : shared[language];
@@ -84,7 +85,7 @@ export default function ServiceCaseDetail({ kind, quoteHref, locale }: { kind: S
       {kind !== 'supplier-search' ? <FieldStory steps={content.steps} locale={locale} inspection={kind === 'inspection-quality-control'} /> : <ol>{content.steps.map(([title, body], index) => <li key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{body}</p></li>)}</ol>}
       {kind === 'consolidation-export' && <aside className="sc-result" style={{ marginBottom: 20 }}><strong>{t.packingChoice}</strong><h3>{t.marginTitle}</h3><p>{t.dutyBody}</p><div className="sc-duty" aria-label={t.dutyAria}><div><strong>44%</strong><span>{t.finished}</span></div><div><strong>18%</strong><span>{t.components}</span></div><div><strong>26 pp</strong><span>{t.difference}</span></div></div><p>{t.disclaimer}</p></aside>}
       <div className="sc-result"><strong>{t.outcome}</strong><p>{content.result}</p></div>
-      <div className="sc-actions"><div><Link className="ddnz-button ddnz-button-primary" to={quoteHref} reloadDocument={thai}>{content.cta} →</Link><p>{t.start}</p></div>{kind === 'inspection-quality-control' ? <Link to={retail.href} hrefLang={retail.hrefLang} reloadDocument={thai}>{t.fullInspection}{(!thai && language !== 'en') && <span lang="en"> · English</span>} →</Link> : <Link to="/sourcing/audio-speakers-from-china/" reloadDocument={thai} hrefLang={thai ? 'en' : undefined}>{t.audio}{thai ? ' (อังกฤษ)' : ''} →</Link>}</div>
+      <div className="sc-actions"><div><Link className="ddnz-button ddnz-button-primary" to={quoteHref} reloadDocument={thai}>{content.cta} →</Link><p>{t.start}</p></div>{kind === 'inspection-quality-control' ? <Link to={retail.href} hrefLang={retail.hrefLang} reloadDocument={thai}>{t.fullInspection}{(!thai && language !== 'en') && <span lang="en"> · English</span>} →</Link> : <Link to={audio.href} reloadDocument={thai} hrefLang={audio.hrefLang}>{t.audio} →</Link>}</div>
     </div>
   </section>;
 }

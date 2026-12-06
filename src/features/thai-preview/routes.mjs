@@ -1,3 +1,4 @@
+import { audioCategoryPaths, audioCategoryRoot } from '../audio/category-routes.mjs';
 import { foodProcessingRoutes } from '../food-processing/pages.mjs';
 
 export const thaiServiceRoutes = {
@@ -23,6 +24,8 @@ export const thaiPortMarketRoutes = {
 export const thaiFoodRoot = '/th' + foodProcessingRoutes[0] + '/';
 const thaiFoodRoutes = Object.fromEntries(foodProcessingRoutes.map(path => [path, '/th' + path + '/']));
 
+const thaiAudioRoutes = Object.fromEntries(audioCategoryPaths.map(path => [path, '/th' + path + '/']));
+
 export const thaiRoutes = {
   home: '/th/',
   freight: '/th/shipping-from-china-to-thailand/',
@@ -36,6 +39,8 @@ export const thaiRoutes = {
   quote: '/th/get-a-quote/',
   sourcing: '/th/sourcing-services/',
   products: '/th/products/',
+  audio: '/th' + audioCategoryRoot + '/',
+  ...thaiAudioRoutes,
   bicycles: '/th/sourcing/electric-bicycles-from-china/',
   homeStorage: '/th/sourcing/home-energy-storage-from-china/',
   insights: '/th/insights/',

@@ -6,7 +6,8 @@ import ru from './buyer-locales/ru.json';
 import fr from './buyer-locales/fr.json';
 import pt from './buyer-locales/pt.json';
 import tr from './buyer-locales/tr.json';
-export const buyerCopy={en,zh,es,ar,ru,fr,pt,tr};
+import th from './buyer-locales/th.json';
+export const buyerCopy={en,zh,es,ar,ru,fr,pt,tr,th};
 // Zero-based product selections. Deliberately omit quantities until MOQ and samples are agreed.
 export const bundleSelections=[
  [[0,6],[2,3],[9,10,11],[1,7]],

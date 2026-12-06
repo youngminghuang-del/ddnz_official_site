@@ -7,6 +7,8 @@ import { ThaiHomepageScope } from './homeLocale';
 import { isPortMarketCountry } from '../freight/candidate-markets/portMarkets';
 import { PortMarketContent } from '../freight/candidate-markets/PortMarketContent';
 import { thaiRoutes } from './routes.mjs';
+import AudioContent from '../audio/AudioContent';
+import AudioCategoryContent from '../audio/AudioCategoryContent';
 import LocalizedBicyclesPage from '../electric-bicycles/LocalizedBicyclesPage';
 import LocalizedStoragePage from '../home-storage/LocalizedStoragePage';
 import LocalizedFoodContent from '../food-processing/LocalizedFoodContent';
@@ -41,7 +43,7 @@ const path = (name: string) => name.replace(/\/?$/, '/');
 export default function ThaiPreview({ pathname }: { pathname?: string } = {}) {
   const location = useLocation();
   const page = path(pathname ?? location.pathname);
-  const { kind: serviceKind, freightService, meta: searchCopy, food } = thaiPageIdentity(page);
+  const { kind: serviceKind, freightService, meta: searchCopy, food, audioIndex } = thaiPageIdentity(page);
   const destination = page.match(/^\/th\/shipping-from-china-to-([^/]+)\/$/)?.[1] ?? '';
   const isFreight = page === thaiRoutes.freight;
   const isQuote = page === thaiRoutes.quote;
@@ -60,7 +62,9 @@ export default function ThaiPreview({ pathname }: { pathname?: string } = {}) {
     <a className="ddnz-skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
     <ThaiPageSchema route={page} />
     <ThaiSiteHeader page={page} />
-    {serviceKind ? <SourcingServicePage kind={serviceKind} locale="th" /> : food ? <LocalizedFoodContent page={food} locale="th" /> : freightService ? <ModernFreightServiceContent path={freightService} language="th" />
+    {page === thaiRoutes.audio ? <AudioContent locale="th" />
+      : audioIndex >= 0 ? <AudioCategoryContent index={audioIndex} locale="th" />
+      : serviceKind ? <SourcingServicePage kind={serviceKind} locale="th" /> : food ? <LocalizedFoodContent page={food} locale="th" /> : freightService ? <ModernFreightServiceContent path={freightService} language="th" />
       : page === thaiRoutes.sea ? <SeaInternationalContent locale="th" />
       : page === thaiRoutes.lcl ? <LclInternationalContent locale="th" />
       : page === thaiRoutes.dangerous ? <DgInternationalContent locale="th" />
