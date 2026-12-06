@@ -1,5 +1,7 @@
+import { thaiServiceDetails } from './thaiCopy';
 import type { Language } from '../../i18n/translations';
 
+export type SourcingServiceLocale = Language | 'th';
 export type SourcingServiceKind = 'supplier-search' | 'inspection-quality-control' | 'consolidation-export';
 
 type ServiceCopy = {
@@ -36,8 +38,9 @@ export const russianConsolidationBreadcrumbs = [
   { name: 'Консолидация и экспорт', path: '/ru/sourcing-services/consolidation-export/' },
 ];
 
-export const serviceCopy: Record<SourcingServiceKind, Record<Language, ServiceCopy>> = {
+export const serviceCopy: Record<SourcingServiceKind, Record<SourcingServiceLocale, ServiceCopy>> = {
   'supplier-search': {
+    th: thaiServiceDetails['supplier-search'],
     en: {
       eyebrow: 'Supplier search & comparison', title: 'Find the right manufacturing option for your product in China',
       intro: 'DDNZ is a manufacturer and exporter based in Guangzhou, China. Our product range includes commercial kitchen equipment, food processing machinery, portable power stations, home energy storage systems, electric bicycles, electric scooters and mobile accessories. Share your specifications and quantity so we can confirm the production option for your project. If you need a specialist manufacturing partner, we can shortlist suitable factories and compare quotes against the same specifications.',
@@ -80,6 +83,7 @@ export const serviceCopy: Record<SourcingServiceKind, Record<Language, ServiceCo
     tr: { eyebrow: 'Tedarikçi arama ve karşılaştırma', title: 'Çin tedarikçilerini tek bir karşılaştırılabilir talebe göre değerlendirin.', intro: 'DDNZ ürün referanslarını ve pazar gerekliliklerini yapılandırır, uygun üreticileri arar ve numune veya denetim kararından önce teklifleri normalize eder.', useTitle: 'Bu hizmeti ne zaman kullanmalı', useCases: ['Ürün fotoğrafınız veya hedef modeliniz var ancak doğrulanmış fabrikanız yok.', 'Tedarikçi tekliflerinde özellikler veya dahil olanlar farklı.', 'Numune, denetim veya pazarlık öncesi kısa liste gerekiyor.'], outputTitle: 'Neler alırsınız', outputs: ['Netleştirilmiş ürün ve pazar talebi.', 'Karşılaştırılabilir tedarikçi ve teklif matrisi.', 'Açık sorular, kanıt açıkları ve sonraki kontroller.'], sequenceTitle: 'Talepten kısa listeye', sequence: [{ title: 'Tanımla', body: 'Kullanım, varış, özellik, miktar, bütçe ve zamanı onayla.' }, { title: 'Ara', body: 'Üreticileri belirle ve temel kimlik ile ürün uygunluğunu kontrol et.' }, { title: 'Normalize et', body: 'Fiyat öncesi model, malzeme, aksesuar, şart ve ambalajı hizala.' }, { title: 'Öner', body: 'Kısa listeyi ve numune veya denetim önceliklerini sun.' }], boundaryTitle: 'Kısa listenin sınırı', boundary: 'Kısa liste; fabrika denetimi, numune onayı, model düzeyi uygunluk incelemesi veya sevkiyat öncesi denetimin yerine geçmez.', cta: 'Tedarikçi arama talebi başlat' },
   },
   'inspection-quality-control': {
+    th: thaiServiceDetails['inspection-quality-control'],
     en: {
       eyebrow: 'Inspection & quality control', title: 'Pre-shipment inspection and quality control in China.',
       intro: 'DDNZ converts approved specifications into an inspection checklist, coordinates on-site checks and returns traceable photo, quantity, function and packing evidence before release.',
@@ -112,6 +116,7 @@ export const serviceCopy: Record<SourcingServiceKind, Record<Language, ServiceCo
     tr: { eyebrow: 'Denetim ve kalite kontrol', title: 'Çin’de sevkiyat öncesi denetim ve kalite kontrolü.', intro: 'DDNZ onaylı özellikleri kontrol listesine dönüştürür, yerinde kontrolleri koordine eder ve serbest bırakmadan önce izlenebilir kanıtları sunar.', useTitle: 'Bu hizmeti ne zaman kullanmalı', useCases: ['Üretim tamamlandı veya tamamlanmak üzere.', 'Onaylı model veya numuneye bağlı kanıt gerekiyor.', 'Etiket, aksesuar, işlev veya ambalaj kontrol edilmeli.'], outputTitle: 'Neler alırsınız', outputs: ['Siparişe özel denetim listesi.', 'Denetlenen model ve miktara bağlı fotoğraf ve bulgular.', 'Serbest bırakma, düzeltme veya alıcı kararı özeti.'], sequenceTitle: 'Onaydan kanıta', sequence: [{ title: 'Kapsamı sabitle', body: 'Model, numune, miktar ve kabul noktalarını doğrula.' }, { title: 'Hazırla', body: 'Kontrol listesini oluştur ve hazır olma ile test koşullarını doğrula.' }, { title: 'Denetle', body: 'Kimlik, görünüm, işlev, aksesuar, etiket ve ambalajı kontrol et.' }, { title: 'Raporla', body: 'Bulguları, fotoğrafları, istisnaları ve açık kararları sun.' }], boundaryTitle: 'Denetimin tanımlı kapsamı vardır', boundary: 'Denetim, kararlaştırılan liste ve mevcut koşullarda gözleneni kaydeder. Laboratuvar sertifikası, mevzuat onayı veya her birim garantisi değildir.', cta: 'Denetim talebi başlat' },
   },
   'consolidation-export': {
+    th: thaiServiceDetails['consolidation-export'],
     en: {
       eyebrow: 'Consolidation & export', title: 'Consolidation and export support in China for multi-supplier orders.',
       intro: 'DDNZ coordinates supplier readiness, receiving, count and packing checks, shipment reconciliation and the handoff to Heaven Born for international freight execution when engaged.',

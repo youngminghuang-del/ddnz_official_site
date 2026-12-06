@@ -1,6 +1,7 @@
-import type { Language } from '../../i18n/translations';
+import type { SourcingServiceLocale } from './copy';
+import { thaiConsolidationShipping } from './thaiCopy';
 
-type ShippingCopy = {
+export type ShippingCopy = {
   heading: string;
   intro: string;
   warehouse: { title: string; steps: readonly [string, string, string] };
@@ -15,6 +16,7 @@ type ShippingCopy = {
 };
 
 export const consolidationShippingCopy = {
+  th: thaiConsolidationShipping,
   zh: {
     heading: '从仓库收货到海运拼箱与空运补货',
     intro: '多家供应商的货先在中国仓库按订单核对。备货日期不一致或只缺少数畅销款时，可以请 DDNZ 和 Heaven Born 按同一份货物清单比较整批拼箱与紧急部分先空运的方案。',
@@ -287,4 +289,4 @@ export const consolidationShippingCopy = {
       quote: 'Hava kargo incelemesi için bilgi gönderin',
     },
   },
-} satisfies Record<Language, ShippingCopy>;
+} satisfies Record<SourcingServiceLocale, ShippingCopy>;
