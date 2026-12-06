@@ -49,6 +49,8 @@ function documentHead() {
   return { document, nodes };
 }
 
+const alternateCount = process.env.VITE_DDNZ_THAI_RELEASE === '1' ? 10 : 9;
+
 test('SPA metadata preserves the global language and replaces canonical and breadcrumb per route', () => {
   const { document, nodes } = documentHead();
   const fakeAlternate = document.createElement('link');
@@ -65,7 +67,7 @@ test('SPA metadata preserves the global language and replaces canonical and brea
     assert.equal(nodes.filter(node => node.rel === 'canonical').length, 1);
     assert.equal(nodes.find(node => node.rel === 'canonical').href, SITE_ORIGIN + route + '/');
     const alternates = nodes.filter(node => node.rel === 'alternate');
-    assert.equal(alternates.length, page === 'quote' ? 0 : 9);
+    assert.equal(alternates.length, page === 'quote' ? 0 : alternateCount);
     if (page !== 'quote') assert.equal(alternates.find(node => node.hreflang === 'fr').href, SITE_ORIGIN + '/fr' + route + '/');
     assert.equal(nodes.filter(node => node.attributes.name === 'description').length, 1);
     assert.match(nodes.find(node => node.attributes.name === 'robots').content, /noindex/);

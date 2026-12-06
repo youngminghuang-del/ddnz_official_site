@@ -10,13 +10,14 @@ import {productAlternates,localizedProductPath} from '../src/lib/productLocaliza
 import BuyerDecisionContent from '../src/features/search-intent/BuyerDecisionContent.jsx';
 import OriginDestinationOpportunities from '../src/features/freight/OriginDestinationOpportunities';
 const languages=['zh','ru','fr','pt','tr','es','ar'];
+const productLocaleCount = process.env.VITE_DDNZ_THAI_RELEASE === '1' ? 9 : 8;
 const tokens=(s:string)=>[...s.matchAll(/\{(\w+)\}/g)].map(m=>m[1]).sort();
 for(const lang of languages){
  test(`${lang}: complete templates, static calculator, valid language cluster`,()=>{
   for(const [source,target] of Object.entries(translations[lang]) as [string,string][]){assert.ok(target.trim(),source);assert.deepEqual(tokens(target),tokens(source),source);assert.doesNotMatch(target,/[▁�]|access-date=/,source)}
-  const body=renderToStaticMarkup(<Calculator locale={lang}/>);assert.equal((body.match(/<h1/g)||[]).length,1);assert.doesNotMatch(body,/undefined|NaN|\[object Object\]/);assert.match(body,/550/);assert.match(body,/130/);assert.equal(calculatorMeta(lang).alternateUrls.length,8);assert.ok(body.includes(calculatorMeta(lang).title.replace(' | DDNZ','')));
+  const body=renderToStaticMarkup(<Calculator locale={lang}/>);assert.equal((body.match(/<h1/g)||[]).length,1);assert.doesNotMatch(body,/undefined|NaN|\[object Object\]/);assert.match(body,/550/);assert.match(body,/130/);assert.equal(calculatorMeta(lang).alternateUrls.length,productLocaleCount);assert.ok(body.includes(calculatorMeta(lang).title.replace(' | DDNZ','')));
   assert.ok(translatedText(EN.calc.formulaCbm,lang).includes('÷'));assert.ok(translatedText(EN.calc.formulaDim,lang).includes('÷'));
-  for(const path of ['/screen-protectors/calculator','/phone-cases','/screen-protectors','/portable-power/selection-guide','/sourcing/commercial-kitchen-equipment-from-china'])assert.equal(productAlternates(path).length,8);
+  for(const path of ['/screen-protectors/calculator','/phone-cases','/screen-protectors','/portable-power/selection-guide','/sourcing/commercial-kitchen-equipment-from-china'])assert.equal(productAlternates(path).length,productLocaleCount);
  });
  test(`${lang}: calculator handoff retains 100 rows and recalculates every amount`,()=>{
   const state={rows:Array.from({length:100},(_,i)=>({product:'001',model:'Buyer model '+i,qty:500})),packing:'model',charging:'carton',route:'air',requests:[]};const map=new Map();const storage={setItem:(k,v)=>map.set(k,v),getItem:k=>map.get(k)};

@@ -9,6 +9,8 @@ import { screenProtectorMetadata, renderScreenProtectorHead, renderScreenProtect
 import { ROUTES } from '../src/features/screen-protectors/routes.mjs';
 import { PHONE_PRODUCT_IDS, phoneCopy, phoneMoney, localizedPhonePath } from '../src/features/screen-protectors/localization.mjs';
 import { PRODUCTS } from '../src/features/screen-protectors/calculator.mjs';
+const thaiRelease = process.env.VITE_DDNZ_THAI_RELEASE === '1';
+const expectedAlternates = ['en', 'zh-cn', 'es', 'ar', 'ru', 'fr', 'pt', 'tr', ...(thaiRelease ? ['th'] : []), 'x-default'];
 const reactText = value => renderToStaticMarkup(React.createElement(React.Fragment,null,value));
 const { default: Content } = await tsImport('../src/features/screen-protectors/LocalizedScreenProtectorContent.jsx', import.meta.url);
 const { PlanCardFixture } = await tsImport('./phone-localization-fixture.jsx', import.meta.url);
@@ -40,7 +42,7 @@ test('all fourteen pure SSR bodies are complete, deterministic and browser indep
   } finally { if(previous)Object.defineProperty(globalThis,'window',previous);else delete globalThis.window; }
 });
 
-test('each eight-language core page has one self canonical and nine reciprocal alternates', () => {
+test('each existing core page has one self canonical and reciprocal alternates', () => {
   for(const page of ['home','compare']) {
     const englishPath=page==='home'?ROUTES.home:ROUTES.products;
     const english=screenProtectorMetadata(englishPath,{preview:false});
@@ -48,11 +50,11 @@ test('each eight-language core page has one self canonical and nine reciprocal a
       const meta=locale==='en'?english:localizedScreenProtectorMetadata(locale,page);
       const html=locale==='en'?renderScreenProtectorHead(englishPath,{preview:false}):renderLocalizedScreenProtectorHead(locale,page);
       assert.deepEqual(meta.alternateUrls,english.alternateUrls);
-      assert.deepEqual(meta.alternateUrls.map(item=>item.hrefLang),['en','zh-cn','es','ar','ru','fr','pt','tr','x-default']);
+      assert.deepEqual(meta.alternateUrls.map(item=>item.hrefLang),expectedAlternates);
       assert.equal(meta.alternateUrls.find(item=>item.hrefLang===(locale==='zh'?'zh-cn':locale)).href,meta.canonical);
       assert.equal(meta.alternateUrls.at(-1).href,english.canonical);
       assert.equal((html.match(/rel="canonical"/g)||[]).length,1);
-      assert.equal((html.match(/hreflang=/g)||[]).length,9);
+      assert.equal((html.match(/hreflang=/g)||[]).length,expectedAlternates.length);
       assert.ok(html.includes(`href="${meta.canonical}"`));
       if(locale!=='en') {
         assert.ok(meta.description.length>=25 && meta.description.length<=350, `${locale}: meaningful localized description`);
@@ -62,7 +64,7 @@ test('each eight-language core page has one self canonical and nine reciprocal a
     }
   }
   for(const key of ['guides','prices','curves','videos','calculator']) {
-    assert.equal(screenProtectorMetadata(ROUTES[key]).alternateUrls.length,9);
+    assert.equal(screenProtectorMetadata(ROUTES[key]).alternateUrls.length,expectedAlternates.length);
   }
   assert.deepEqual(screenProtectorMetadata(ROUTES.quote).alternateUrls,[]);
 });
@@ -75,7 +77,7 @@ test('finalizer sitemap stays additive and preserves localized pages while addin
   assert.ok(merged.includes(old)); assert.ok(merged.includes(localized));
   assert.match(merged,/xmlns:xhtml="http:\/\/www.w3.org\/1999\/xhtml"/);
   assert.equal((merged.match(/<loc>/g)||[]).length,22);
-  assert.equal((merged.match(/<xhtml:link /g)||[]).length,63);
+  assert.equal((merged.match(/<xhtml:link /g)||[]).length,7 * expectedAlternates.length);
   assert.equal(appendScreenProtectorSitemap(merged),merged);
   assert.doesNotMatch(merged,/<loc>[^<]*\/brief\//);
 });
