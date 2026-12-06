@@ -588,6 +588,23 @@
       ],
       "faq_count": 3,
       "item_list_count": 5
+    },
+    {
+      "slug": "china-izmit-40hq-qingdao-shanghai-ningbo",
+      "canonical": "https://www.ddnzglobal.com/tr/blog/china-izmit-40hq-qingdao-shanghai-ningbo/",
+      "language": "tr",
+      "notion_page_id": "42eeac33-2618-8191-a67f-f584dd87de64",
+      "release_file": "src/data/chinaIzmit40HqRelease.json",
+      "schema_file": "src/data/china-izmit-40hq-qingdao-shanghai-ningbo-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/china-izmit-40hq-qingdao-shanghai-ningbo/five-supplier-40hq-izmit-consolidation.webp",
+      "images": [
+        "/images/posts/china-izmit-40hq-qingdao-shanghai-ningbo/five-supplier-40hq-izmit-consolidation.webp"
+      ],
+      "faq_count": 3,
+      "item_list_count": 3
     }
   ]
 }

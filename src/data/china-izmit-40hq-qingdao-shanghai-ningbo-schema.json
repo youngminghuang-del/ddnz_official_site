@@ -1,0 +1,161 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-izmit-40hq-qingdao-shanghai-ningbo/#webpage",
+      "name": "Çin’den İzmit’e tek 40 HC için hangi çıkış limanını seçmeli?",
+      "description": "Çin’den İzmit’e 40 HC ile gönderimde Qingdao, Şanghay ve Ningbo’yu karşılaştırın. Beş adresten alım, aktarma ve depoya teslim süreleri.",
+      "inLanguage": "tr",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/tr/blog/china-izmit-40hq-qingdao-shanghai-ningbo/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/tr/blog/china-izmit-40hq-qingdao-shanghai-ningbo/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/tr/blog/china-izmit-40hq-qingdao-shanghai-ningbo/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/tr/blog/china-izmit-40hq-qingdao-shanghai-ningbo/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Huang Matthew"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-izmit-40hq-qingdao-shanghai-ningbo/#article",
+      "headline": "Çin’den İzmit’e tek 40 HC için hangi çıkış limanını seçmeli?",
+      "description": "Çin’den İzmit’e 40 HC ile gönderimde Qingdao, Şanghay ve Ningbo’yu karşılaştırın. Beş adresten alım, aktarma ve depoya teslim süreleri.",
+      "inLanguage": "tr",
+      "creativeWorkStatus": "Published",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/tr/blog/china-izmit-40hq-qingdao-shanghai-ningbo/#webpage"
+      },
+      "citation": [
+        "https://www.maersk.com/schedules/pointToPoint?from=1YCLYW8V7RZB2&to=02W224NQ4IGAE&fromRkstCode=CNTST&toRkstCode=TRKOR&containerIsoCode=45G1&fromServiceMode=CY&toServiceMode=CY&numberOfWeeks=4&dateType=D&date=2026-12-07&dateTo=2027-01-04&vesselFlag=",
+        "https://www.maersk.com/schedules/pointToPoint?from=2IW9P6J7XAW72&to=02W224NQ4IGAE&fromRkstCode=CNSGH&toRkstCode=TRKOR&containerIsoCode=45G1&fromServiceMode=CY&toServiceMode=CY&numberOfWeeks=4&dateType=D&date=2026-12-07&dateTo=2027-01-04&vesselFlag=",
+        "https://www.maersk.com/schedules/pointToPoint?from=104T898SJZ6GU&to=02W224NQ4IGAE&fromRkstCode=CNNPO&toRkstCode=TRKOR&containerIsoCode=45G1&fromServiceMode=CY&toServiceMode=CY&numberOfWeeks=4&dateType=D&date=2026-12-07&dateTo=2027-01-04&vesselFlag=",
+        "https://www.hapag-lloyd.com/en/services-information/operational-updates/updates/2026/12/ops-updates-asia-week49.html",
+        "https://www.cma-cgm.com/local/turkey/news/1123/bex-via-suez-strengthening-our-asia-turkiye-connectivity"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/tr/blog/china-izmit-40hq-qingdao-shanghai-ningbo/#image-cover"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/tr/blog/china-izmit-40hq-qingdao-shanghai-ningbo/",
+      "datePublished": "2026-12-06T22:50:54+08:00",
+      "dateModified": "2026-12-06T22:50:54+08:00",
+      "author": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-izmit-40hq-qingdao-shanghai-ningbo/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-izmit-40hq-qingdao-shanghai-ningbo/five-supplier-40hq-izmit-consolidation.webp",
+      "description": "İzmit için işaretlenmiş beş yük grubu, toplama deposunda bir 40 HC konteynerin yanında",
+      "width": 1600,
+      "height": 900,
+      "digitalSourceType": {
+        "@type": "IPTCDigitalSourceEnumeration",
+        "@id": "https://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+      },
+      "url": "https://www.ddnzglobal.com/images/posts/china-izmit-40hq-qingdao-shanghai-ningbo/five-supplier-40hq-izmit-consolidation.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-izmit-40hq-qingdao-shanghai-ningbo/#faq",
+      "inLanguage": "tr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "En büyük parti Weifang’daysa Qingdao’dan mı çıkalım?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Qingdao için önce alım, yükleme ve terminale taşıma bedelini ve aktarma bağlantısını sorun. Depoya daha geç varacaksa Çin’deki tasarrufu, ürünlerin geç satışa çıkmasının maliyetiyle birlikte değerlendirin."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Şanghay ve Ningbo’dan aktarmasız seçenek de isteyebilir miyiz?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "İsteyebilirsiniz. CMA CGM’nin BEX servisi Şanghay, Ningbo ve İzmit’e uğruyor. Teklifte konteynerin İzmit’e kadar aynı gemide kalacağını, hangi terminalde ineceğini ve yükünüzün hangi sefere yetişeceğini teyit ettirin."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Gemi 8 Ocak’ta varırsa depoya aynı gün teslim olur mu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yerel acente geminin boşaltma zamanını, yükün gümrükten çıkışını, terminalden alım saatini ve araç randevusunu doğruladıktan sonra deponun boşaltma saatini ayarlayın. Örnek hesapta depoya teslimi liman varışından sonraki 2–3 iş gününe koyduk."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-izmit-40hq-qingdao-shanghai-ningbo/#route-comparison",
+      "name": "Toplama maliyeti ve depoya teslim süresi",
+      "numberOfItems": 3,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Şanghay",
+          "description": "Zhejiang’daki üç partiyle Weifang yükü Şanghay’a gelir, Şanghay’daki partiyle yüklenir. Yükler 9 Aralık sabahı depoda · Alım 4.600 CNY + toplama, yükleme ve terminale taşıma 1.700 CNY = 6.300 CNY · 13 Aralık Yangshan çıkışı, Port Said East aktarması, 8 Ocak Yarımca varışı · 12–13 Ocak, yükün hazır olduğu günden itibaren 36–37 takvim günü",
+          "url": "https://www.ddnzglobal.com/tr/blog/china-izmit-40hq-qingdao-shanghai-ningbo/#route-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ningbo",
+          "description": "Üç Zhejiang partisi Ningbo’da toplanır. Şanghay ve Weifang’dan da yük gelir. Beş parti 10 Aralık’ta depoda · Alım 4.500 CNY + toplama, yükleme ve terminale taşıma 1.500 CNY = 6.000 CNY · 17 Aralık Meishan çıkışı, Port Said East aktarması, 15 Ocak Yarımca varışı · 19–20 Ocak, yükün hazır olduğu günden itibaren 43–44 takvim günü",
+          "url": "https://www.ddnzglobal.com/tr/blog/china-izmit-40hq-qingdao-shanghai-ningbo/#route-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Qingdao",
+          "description": "Weifang Qingdao’ya gelir. Üç Zhejiang partisi ve Şanghay yükü kuzeye gönderilir. Beş parti 10 Aralık’ta depoda · Alım 3.700 CNY + toplama, yükleme ve terminale taşıma 1.500 CNY = 5.200 CNY · 17 Aralık Qianwan çıkışı, Port Said East aktarması, 22 Ocak Yarımca varışı · 26–27 Ocak, yükün hazır olduğu günden itibaren 50–51 takvim günü",
+          "url": "https://www.ddnzglobal.com/tr/blog/china-izmit-40hq-qingdao-shanghai-ningbo/#route-3"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-izmit-40hq-qingdao-shanghai-ningbo/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ddnzglobal.com/tr/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Çin’den İzmit’e tek 40 HC için hangi çıkış limanını seçmeli?",
+          "item": "https://www.ddnzglobal.com/tr/blog/china-izmit-40hq-qingdao-shanghai-ningbo/"
+        }
+      ]
+    }
+  ]
+}
