@@ -275,6 +275,10 @@ export default function SourcingHomepageNav({
   const thaiHref = isThaiPreviewEnabled() ? thaiPreviewDestination(splitNavigationPath(location.pathname).pathname) : undefined;
 
   const closeDesktopDropdown = () => setOpenDropdown(null);
+  const recordServiceOverviewClick = (menu: 'desktop' | 'mobile') => {
+    if (isHomePage) trackEvent('service_overview_nav_click', { cta_location: 'homepage_navigation', nav_menu: menu });
+  };
+
   const toggleDesktopDropdown = (id: DesktopDropdownId) => {
     setOpenDropdown((current) => current === id ? null : id);
   };
@@ -460,7 +464,7 @@ export default function SourcingHomepageNav({
             {productMenu(closeDesktopDropdown, 'desktop')}
           </Dropdown>
           <Dropdown id="services" label={labels.services} open={openDropdown === 'services'} active={isServicesPage} onToggle={toggleDesktopDropdown}>
-            <DropdownLink onNavigate={closeDesktopDropdown} to={localizedPath('/sourcing-services')}>{serviceLabels.overview}</DropdownLink>
+            <DropdownLink onNavigate={() => { recordServiceOverviewClick('desktop'); closeDesktopDropdown(); }} to={localizedPath('/sourcing-services')}>{serviceLabels.overview}</DropdownLink>
             <DropdownLink onNavigate={closeDesktopDropdown} to={localizedPath('/sourcing-services/inspection-quality-control')}>{labels.qc}</DropdownLink>
             <DropdownLink onNavigate={closeDesktopDropdown} to={localizedPath('/sourcing-services/consolidation-export')}>{labels.consolidation}</DropdownLink>
             <DropdownLink onNavigate={closeDesktopDropdown} to={localizedPath('/sourcing-services/supplier-search')}>{labels.sourcing}</DropdownLink>
@@ -585,7 +589,7 @@ export default function SourcingHomepageNav({
               </button>
               {mobileSection === 'services' ? (
               <div id="mobile-services-menu" className="mb-1 ml-3 grid border-l-2 border-[var(--ddnz-purple)] pl-2 rtl:ml-0 rtl:mr-3 rtl:border-l-0 rtl:border-r-2 rtl:pl-0 rtl:pr-2">
-                <Link onClick={closeMobile} className="rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)]" to={localizedPath('/sourcing-services')}>{serviceLabels.overview}</Link>
+                <Link onClick={() => { recordServiceOverviewClick('mobile'); closeMobile(); }} className="rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)]" to={localizedPath('/sourcing-services')}>{serviceLabels.overview}</Link>
                 <Link onClick={closeMobile} className="rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)]" to={localizedPath('/sourcing-services/inspection-quality-control')}>{labels.qc}</Link>
                 <Link onClick={closeMobile} className="rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)]" to={localizedPath('/sourcing-services/consolidation-export')}>{labels.consolidation}</Link>
                 <Link onClick={closeMobile} className="rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)]" to={localizedPath('/sourcing-services/supplier-search')}>{labels.sourcing}</Link>
