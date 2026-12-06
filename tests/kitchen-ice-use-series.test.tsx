@@ -15,7 +15,7 @@ test('three source configurations retain independent output, bin, power and dime
  assert.ok(iceUseModels.every(p=>p.voltage===220));
 });
 
-test('eight languages expose all three models and carry model-specific quote context without invented prices',()=>{
+test('localized catalogues expose all three models and carry model-specific quote context without invented prices',()=>{
  for(const locale of Object.keys(copy) as (keyof typeof copy)[]){
   const html=renderToStaticMarkup(<IceUseSeries locale={locale}/>);
   assert.ok(html.includes(copy[locale].heading));assert.ok(html.includes('15°C'));assert.ok(html.includes('10°C'));
@@ -24,10 +24,19 @@ test('eight languages expose all three models and carry model-specific quote con
   for(const p of iceUseModels){
    assert.ok(html.includes('id="model-'+p.id+'"'));assert.ok(html.includes(p.image));
    const anchors=[...html.matchAll(/href="([^"]+)"/g)].map(m=>m[1].replaceAll('&amp;','&'));
-   const href=anchors.find(a=>a.includes('subcategory=')&&new URL(a,'https://www.ddnzglobal.com').searchParams.get('subcategory')?.startsWith(p.model));
-   assert.ok(href,p.model+' quote');const url=new URL(href,'https://www.ddnzglobal.com');
-   assert.equal(url.searchParams.get('industry'),'Commercial Kitchen Equipment');assert.equal(url.searchParams.get('leadGoal'),'Product Sourcing');assert.equal(url.searchParams.get('source'),'ice_shape_catalogue');
-   assert.ok(url.searchParams.get('subcategory')?.includes(p.power+' W'));assert.ok(url.searchParams.get('subcategory')?.includes(p.size));
+   const context = locale === 'vi'
+    ? [...html.matchAll(/data-quote-context="([^"]+)"/g)].map(match =>
+       JSON.parse(match[1].replaceAll('&quot;', '"').replaceAll('&amp;', '&')))
+      .find(value => value.productScope?.startsWith(p.model))
+    : Object.fromEntries(new URL(anchors.find(href =>
+       new URL(href,'https://www.ddnzglobal.com').searchParams.get('subcategory')?.startsWith(p.model)) || '/',
+       'https://www.ddnzglobal.com').searchParams);
+   assert.ok(context,p.model+' quote');
+   if (locale === 'vi') assert.equal(anchors.filter(href => href === '/vi/get-a-quote/').length,iceUseModels.length);
+   assert.equal(context.industry,'Commercial Kitchen Equipment');
+   assert.equal(context.leadGoal,'Product Sourcing');assert.equal(context.source,'ice_shape_catalogue');
+   const scope=context.productScope || context.subcategory;
+   assert.ok(scope?.includes(p.power+' W'));assert.ok(scope?.includes(p.size));
   }
   assert.ok(html.includes(copy[locale].heightNote));assert.ok(html.includes(copy[locale].splitScope));
  }

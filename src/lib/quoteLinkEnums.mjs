@@ -50,6 +50,7 @@ export const QUOTE_ENUMS = Object.freeze({
     "freight_region_middle-east",
     "freight_region_west-africa",
     "ghana_country",
+    "gulf_configuration",
     "homepage_faq_bottom",
     "homepage_navigation",
     "homepage_sourcing_selector",

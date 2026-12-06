@@ -1,3 +1,4 @@
+import vi from '../locales/planning/vi-gulf.json';
 import th from '../locales/planning/th-gulf.json';
 import { thaiInternalLink } from '../../thai-preview/routes.mjs';
 import EquipmentConfiguration from './EquipmentConfiguration';
@@ -11,7 +12,7 @@ import FactoryProductionEvidence from './FactoryProductionEvidence';
 import React from 'react';
 import en from '../locales/gulf/en.mjs';
 import ar from '../locales/gulf/ar.mjs';
-const copies = { th, en, ar, zh, fr, es, pt, ru, tr };
+const copies = { vi, th, en, ar, zh, fr, es, pt, ru, tr };
 export function GulfKitchenEntry({ locale = 'en', href = '#commercial-kitchen-gulf' }) {
   locale = locale === 'zh-cn' ? 'zh' : locale;
   const t = copies[locale];

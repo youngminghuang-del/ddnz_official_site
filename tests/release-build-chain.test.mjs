@@ -24,7 +24,7 @@ async function fixture() {
   for (const name of ['finalize-screen-protector-pages.mjs', 'prepare-screen-protector-seo.mjs']) await fs.copyFile(path.join(root, 'scripts', name), path.join(project, 'scripts', name));
   await fs.cp(path.join(root, 'src/features/screen-protectors'), path.join(project, 'src/features/screen-protectors'), { recursive: true });
   await fs.mkdir(path.join(project, 'src/features/mobile-sourcing'), { recursive: true });
-  for (const name of ['privacy28.mjs', 'privacy-o-fold.mjs', 'o-fold-gallery.mjs', 'bear-glass.mjs', 'bear-gallery.mjs']) {
+  for (const name of ['privacy28.mjs', 'privacy-o-fold.mjs', 'o-fold-gallery.mjs', 'bear-glass.mjs', 'bear-gallery.mjs', 'film-vi.mjs']) {
     await fs.copyFile(path.join(root, 'src/features/mobile-sourcing', name), path.join(project, 'src/features/mobile-sourcing', name));
   }
   await fs.mkdir(path.join(project, 'src/features/buyer-guides/locales'), { recursive: true });

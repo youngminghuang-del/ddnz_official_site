@@ -33,7 +33,8 @@ export default function LocalizedScreenProtectorContent({ locale, page = 'home',
   const newCopy=privacyPageCopy[lang];
   const copy = ['th','vi'].includes(lang) ? originalCopy : {...originalCopy,intro:newCopy[1],compareIntro:['es', 'pt'].includes(lang) ? originalCopy.compareIntro : newCopy[1],explore:newCopy[2],productsTitle:newCopy[3],heroCaption:privacyCopy[lang][1],imageAlt:privacyCopy[lang][1]};
   const isVietnamese = lang === 'vi';
-  const mixedLink = isVietnamese ? vietnameseHomeLink('/sourcing/mobile-accessories-from-china/#buying-brief') : {href:mixedBriefPath(locale)};
+  const hubPath = isVietnamese ? vietnameseHomeLink('/sourcing/mobile-accessories-from-china/').href : undefined;
+  const mixedLink = hubPath ? {href:hubPath+'#buying-brief',hrefLang:hubPath.startsWith('/vi/')?'vi':'en'} : {href:mixedBriefPath(locale)};
   const guideLink = path => isVietnamese ? vietnameseHomeLink(path) : {href:localizedProductPath(path,locale)};
   const manualQuote = destination => isVietnamese ? quoteLinkProps(localizedQuoteHref(locale,destination,{attached:false})) : {href:localizedQuoteHref(locale,destination,{attached:false})};
   const reportAction = createScreenProtectorActionReporter(onAction);
@@ -122,7 +123,7 @@ export default function LocalizedScreenProtectorContent({ locale, page = 'home',
         </div>
         {page === 'home' && <CatalogueHeroMedia {...filmHeroConfig(locale)}/>}
       </header>
-      <div dangerouslySetInnerHTML={{__html:renderFilmNavigator(locale)}}/><BearFeature locale={locale}/><OFoldFeature locale={locale}/><div dangerouslySetInnerHTML={{__html:renderPrivacy28Showcase(locale)}}/>
+      <div dangerouslySetInnerHTML={{__html:renderFilmNavigator(locale)}}/><BearFeature locale={locale} hubPath={hubPath}/><OFoldFeature locale={locale} hubPath={hubPath}/><div dangerouslySetInnerHTML={{__html:renderPrivacy28Showcase(locale,hubPath)}}/>
       {page === 'home' && <section className="phone-local-steps" aria-labelledby="phone-steps-title"><h2 id="phone-steps-title">{copy.stepsTitle}</h2><ol>{copy.steps.map(([title, text], i) => <li key={title}><span aria-hidden="true">{phoneNumber(locale, i + 1)}</span><h3>{title}</h3><p>{text}</p></li>)}</ol></section>}
       {page==='compare'&&<div dangerouslySetInnerHTML={{__html:renderLocalizedEntry('films',locale)}}/>}
       <section id="phone-products" aria-labelledby="phone-products-title">

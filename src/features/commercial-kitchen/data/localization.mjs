@@ -1,5 +1,6 @@
 import {seriesCopy,seriesSpecs} from '../../product-series/models.mjs';
 import {handbookCopy} from './handbookProducts.mjs';
+import vi from '../locales/vi.mjs';
 import th from '../locales/th.json' with {type:'json'};
 import zh from '../locales/zh.json' with {type:'json'};
 import ru from '../locales/ru.json' with {type:'json'};
@@ -22,8 +23,8 @@ export const KITCHEN_LIST_STORAGE_KEY = 'ddnz-kitchen-list-v1';
 export const kitchenLocales = Object.freeze({ es, ar, zh, ru, fr, pt, tr, th });
 export function kitchenCopy(locale) {
   locale = locale === 'zh-cn' ? 'zh' : locale;
-  if (!Object.hasOwn(kitchenLocales, locale)) throw new RangeError(`Unsupported kitchen locale: ${locale}`);
-  const t=kitchenLocales[locale],count=text=>text?.replace(/\b(?:26|40|44)\b/g,String(catalog.length));
+  if (locale!=='vi' && !Object.hasOwn(kitchenLocales, locale)) throw new RangeError(`Unsupported kitchen locale: ${locale}`);
+  const t=locale==='vi'?vi:kitchenLocales[locale],count=text=>text?.replace(/\b(?:26|40|44)\b/g,String(catalog.length));
   return {...t,meta:{...t.meta,description:count(t.meta.description)},ui:{...t.ui,intro:count(t.ui.intro)}};
 }
 // Pin numbering systems: browser and Node ICU defaults for plain "ar" can differ.
@@ -39,6 +40,7 @@ export function localSpecValue(value, locale) {
 }
 
 const tk600Copy = {
+  vi:['Máy ép chậm thương mại','Chốt tần số điện, phích cắm và kiểu kiện theo nơi nhận.','Điện áp','Khối lượng tịnh','Số lưỡi'],
   th:['เครื่องสกัดน้ำผลไม้แบบสกัดเย็น','ตรวจความถี่ไฟ ปลั๊ก และกล่องตามประเทศส่งมอบ','แรงดันไฟ','น้ำหนักสุทธิ','จำนวนใบมีด'],
   zh:['商用冷压榨汁机','确认目的地所需频率、插头及包装。','电压','净重','刀片数量'],
   es:['Extractor comercial de zumo en frío','Confirme la frecuencia, el enchufe y el embalaje para el destino.','Tensión','Peso neto','Número de cuchillas'],
@@ -90,7 +92,7 @@ export function parseKitchenQuantity(value) {
 export function parseKitchenMoney(value, locale) {
   kitchenCopy(locale);
   let text = normalizeDigits(value).trim().replace('٫', '.');
-  if (['es','ru','fr','pt','tr'].includes(locale)) text = text.replace(',', '.');
+  if (['es','ru','fr','pt','tr','vi'].includes(locale)) text = text.replace(',', '.');
   if (!/^\d{1,9}(?:\.\d{1,2})?$/.test(text)) return null;
   const amount = Number(text);
   return amount <= 999999999 ? amount : null;
@@ -136,7 +138,7 @@ export function filterKitchenProducts(products, { category = '', search = '' } =
 
 export function getLocalizedKitchenMetadata(locale) {
   const t = kitchenCopy(locale);
-  const canonicalPath = localizedProductPath(LOCALIZED_KITCHEN_PATH, locale);
+  const canonicalPath = locale==='vi'?'/vi'+LOCALIZED_KITCHEN_PATH:localizedProductPath(LOCALIZED_KITCHEN_PATH, locale);
   const canonicalUrl = `https://www.ddnzglobal.com${canonicalPath}`;
   const products = getLocalizedKitchenProducts(locale).filter(product =>
     (locale !== 'zh' && locale !== 'zh-cn') || !chineseCookingModelLinks.has(product.id));
@@ -145,7 +147,7 @@ export function getLocalizedKitchenMetadata(locale) {
     alternateUrls: productAlternates(LOCALIZED_KITCHEN_PATH), image: '/commercial-kitchen-media/kitchen-hero.webp',
     structuredData: { '@context': 'https://schema.org', '@graph': [
       { '@type': 'CollectionPage', '@id': canonicalUrl, url: canonicalUrl, name: t.meta.title, description: t.meta.description, inLanguage: locale,
-        mainEntity: { '@type': 'ItemList', numberOfItems: products.length, itemListElement: products.map((product, index) => ({ '@type': 'ListItem', position: index + 1, name: `${product.displayModel} ${product.name}`, url: `${canonicalUrl}#${locale === 'th' && product.handbookGroup ? 'catalog' : 'model'}-${product.id}` })) } },
+        mainEntity: { '@type': 'ItemList', numberOfItems: products.length, itemListElement: products.map((product, index) => ({ '@type': 'ListItem', position: index + 1, name: `${product.displayModel} ${product.name}`, url: `${canonicalUrl}#${['th','vi'].includes(locale) && product.handbookGroup ? 'catalog' : 'model'}-${product.id}` })) } },
       { '@type': 'FAQPage', '@id': `${canonicalUrl}#commercial-kitchen-faq`, inLanguage: locale, mainEntity: t.faqs.map(faq => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) },
     ] },
   };
