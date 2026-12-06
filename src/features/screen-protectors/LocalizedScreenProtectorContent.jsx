@@ -27,7 +27,7 @@ export default function LocalizedScreenProtectorContent({ locale, page = 'home',
   const originalCopy = phoneCopy(locale);
   const lang=locale==='zh-cn'?'zh':locale;
   const newCopy=privacyPageCopy[lang];
-  const copy = {...originalCopy,intro:newCopy[1],compareIntro:newCopy[1],explore:newCopy[2],productsTitle:newCopy[3],heroCaption:privacyCopy[lang][1],imageAlt:privacyCopy[lang][1]};
+  const copy = {...originalCopy,intro:newCopy[1],compareIntro:['es', 'pt'].includes(lang) ? originalCopy.compareIntro : newCopy[1],explore:newCopy[2],productsTitle:newCopy[3],heroCaption:privacyCopy[lang][1],imageAlt:privacyCopy[lang][1]};
   const reportAction = createScreenProtectorActionReporter(onAction);
   localizedPhonePath(locale, page); // Validate both SSR props before rendering.
   const [draft, setDraft] = useState(emptyPhoneDraft);

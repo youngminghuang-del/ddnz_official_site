@@ -1,21 +1,21 @@
 {
-  "entry": "Compra para a Arábia Saudita ou o Golfo? Planeie o pedido",
+  "entry": "Vai comprar para a Arábia Saudita ou o Golfo? Planeje seu pedido",
   "eyebrow": "COMPRAS NA CHINA · ARÁBIA SAUDITA E GOLFO",
-  "title": "Escolha para a cozinha. Peça proposta para o destino.",
-  "intro": "Compra na China para um restaurante, café ou negócio grossista na Arábia Saudita ou no Golfo? Defina utilização e local de instalação. A DDNZ reúne seleção de modelos, propostas e planeamento do transporte num único pedido.",
+  "title": "Escolha os equipamentos da sua cozinha e cote a entrega",
+  "intro": "Você compra da China para um restaurante, uma cafeteria ou uma distribuidora na Arábia Saudita ou no Golfo? Informe como os equipamentos serão usados e onde serão instalados. A DDNZ reúne os modelos, a cotação e o planejamento do frete em uma só solicitação.",
   "originTitle": "Do fornecedor de Foshan à sua lista de equipamentos",
-  "origin": "Compare fornecedores de Foshan e de outras regiões chinesas com a mesma capacidade, componentes, acabamento e embalagem. Para comparar preços de fábrica, indique também quantidade, peças sobresselentes e serviços incluídos.",
+  "origin": "Compare fornecedores de Foshan e de outras regiões chinesas com a mesma capacidade, componentes, acabamento e embalagem. Para comparar preços de fábrica, indique também quantidade, peças de reposição e serviços incluídos.",
   "imageAlt": "Armário refrigerado GN650TNPro do catálogo",
   "caption": "Exemplo do catálogo · GN650TNPro. Confirme a configuração para o seu espaço.",
   "equipment": "Comparar equipamentos",
   "points": [
     {
       "title": "Comece pelo serviço e pelo espaço",
-      "text": "Partilhe menu ou gama para revenda, procura máxima e espaço disponível. Compare produção de gelo, frio e capacidade de confeção com os equipamentos existentes."
+      "text": "Informe o cardápio ou a linha de revenda, a demanda nos horários de pico e o espaço disponível. Compare a produção de gelo e a capacidade de refrigeração e cocção com os equipamentos existentes."
     },
     {
-      "title": "Confirme as condições de utilização",
-      "text": "Para gelo e refrigeração, peça dados de desempenho às temperaturas previstas do ar e da água. Registe tensão, frequência, fases, ligações e ventilação de cada modelo."
+      "title": "Confirme as condições de uso",
+      "text": "Para gelo e refrigeração, peça dados de desempenho às temperaturas previstas do ar e da água. Anote a tensão, a frequência, o número de fases, as conexões e a ventilação de cada modelo."
     },
     {
       "title": "Organize o pedido completo",
@@ -26,6 +26,6 @@
   "brief": "Adicione modelos à lista. Indique destino, menu ou atividade, requisitos do local e data de entrega pretendida.",
   "request": "Preparar o pedido de equipamentos",
   "package": "Ver conjuntos para restaurantes",
-  "freight": "Planear o transporte para a Arábia Saudita",
+  "freight": "Planejar o frete para a Arábia Saudita",
   "ice": "Comparar máquinas de gelo"
 }

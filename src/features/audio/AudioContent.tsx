@@ -25,11 +25,11 @@ export default function AudioContent({locale}:{locale:AudioLocale}){
  {locale === 'es' && (
    <section id="seleccion-altavoces" className="scroll-mt-28">
      <h2 className="text-3xl font-bold">Altavoces Bluetooth portátiles de China</h2>
-     <p className="mt-3">Elige el formato según el uso y el espacio. DDNZ confirma las dimensiones, la alimentación y la configuración de cada modelo al preparar la cotización de fábrica.</p>
+     <p className="mt-3">Elija el formato de altavoz según el uso y el espacio. Si compra bocinas portátiles al por mayor, indique también cantidades y mercado de destino. DDNZ confirma las dimensiones, la alimentación y la configuración del modelo al preparar la cotización de fábrica.</p>
      <div className="mt-5 grid gap-4 sm:grid-cols-2">
        {[
          ['mini-black-product-v1.webp', 'Altavoz compacto', 'Indica el tamaño máximo, cómo se transportará y qué conexión de carga necesita.'],
-         ['bts07-shower-reference.webp', 'BTS07 · Altavoz portátil', 'Indica dónde se usará y solicita la ficha del modelo para confirmar la batería, la carga y la protección.'],
+         ['bts07-shower-reference.webp', 'BTS07 · Altavoz portátil', 'Indique dónde se usará y solicite la ficha del modelo para confirmar la batería, la carga y la protección.'],
        ].map(([image, title, description]) => (
          <article className="min-w-0 rounded-xl border p-4" key={image}>
            <img className="aspect-video w-full object-contain" loading="lazy" src={`/images/product-showcase/audio/${image}`} alt={title}/>

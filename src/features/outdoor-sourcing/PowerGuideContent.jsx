@@ -55,7 +55,7 @@ export default function PowerGuideContent({locale='en',onAction=(_action,_detail
         <div className="rounded-xl border border-slate-200 p-4"><strong>About 4 hours</strong><p>400 Wh ÷ 100 W of steady load</p></div>
       </div>
       <p>Check continuous output and startup surge separately. Actual runtime varies with output losses, idle draw, temperature and the load’s duty cycle.</p>
-      <a className="ods-text-link" href="#appliance-plan">Estimate runtime for your appliances ↓</a>
+      <a className="ods-text-link" href="#appliance-plan">{tr('Estimate runtime for your appliances','Estime la autonomía de sus aparatos','قدّر مدة تشغيل أجهزتك')} ↓</a>
     </section>
   )}
   <section id="appliance-plan" className="ods-section"><header className="ods-section-header"><div><p className="ods-eyebrow">01 / Wh ÷ W = h</p><h2>{c(sceneCopy.lab)}</h2><p>{c(sceneCopy.labIntro)}</p></div></header>

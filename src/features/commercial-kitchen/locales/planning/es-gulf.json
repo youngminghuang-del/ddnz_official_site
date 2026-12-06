@@ -1,29 +1,29 @@
 {
-  "entry": "¿Compras para Arabia Saudita o el Golfo? Planifica tu pedido",
+  "entry": "¿Compra para Arabia Saudita o el Golfo? Planifique su pedido",
   "eyebrow": "COMPRA EN CHINA · ARABIA SAUDITA Y EL GOLFO",
-  "title": "Elige para tu cocina. Cotiza para tu destino.",
-  "intro": "¿Compras en China para un restaurante, cafetería o negocio mayorista en Arabia Saudita o el Golfo? Define primero el uso y el lugar de instalación. DDNZ reúne selección de modelos, cotizaciones y planificación del envío en una solicitud.",
-  "originTitle": "Del proveedor de Foshan a tu lista de equipos",
-  "origin": "Compara proveedores de Foshan y otras zonas de China con la misma capacidad, componentes, acabado y embalaje. Para comparar precios de fábrica, especifica también cantidad, repuestos y servicios incluidos.",
+  "title": "Elija equipos de cocina y cotice la entrega",
+  "intro": "¿Compra en China para un restaurante, una cafetería o una distribuidora de Arabia Saudita o el Golfo? Defina primero el uso y el lugar de instalación. DDNZ reúne selección de modelos, cotizaciones y planificación del envío en una solicitud.",
+  "originTitle": "Del proveedor de Foshan a su lista de equipos",
+  "origin": "Compare proveedores de Foshan y otras zonas de China con la misma capacidad, componentes, acabado y embalaje. Para comparar precios de fábrica, especifique también cantidad, repuestos y servicios incluidos.",
   "imageAlt": "Armario frigorífico GN650TNPro del catálogo",
-  "caption": "Ejemplo del catálogo · GN650TNPro. Confirma la configuración para tu local.",
+  "caption": "Ejemplo del catálogo · GN650TNPro. Confirme la configuración para su local.",
   "equipment": "Comparar equipos",
   "points": [
     {
-      "title": "Empieza por el servicio y el espacio",
-      "text": "Comparte menú o gama de reventa, demanda máxima y espacio. Compara producción de hielo, almacenamiento refrigerado y cocción con los equipos existentes."
+      "title": "Empiece por el servicio y el espacio",
+      "text": "Comparta el menú o el surtido para reventa, la demanda máxima y el espacio disponible. Compare producción de hielo, almacenamiento refrigerado y cocción con los equipos existentes."
     },
     {
-      "title": "Confirma las condiciones de trabajo",
-      "text": "Para hielo y refrigeración, pide datos de rendimiento a las temperaturas previstas de ambiente y agua. Registra tensión, frecuencia, fases, conexiones y ventilación de cada modelo."
+      "title": "Confirme las condiciones de trabajo",
+      "text": "Para hielo y refrigeración, pida datos de rendimiento a las temperaturas previstas de ambiente y agua. Registre la tensión, frecuencia, fases, conexiones y ventilación de cada modelo."
     },
     {
-      "title": "Organiza el pedido completo",
-      "text": "Indica cantidades, medidas de cajas, acceso de entrega y ciudad o puerto de destino. Acuerda repuestos, embalaje y documentación con proveedor e importador antes del envío."
+      "title": "Organice el pedido completo",
+      "text": "Indique cantidades, medidas de cajas, acceso de entrega y ciudad o puerto de destino. Acuerde repuestos, embalaje y documentación con proveedor e importador antes del envío."
     }
   ],
-  "briefTitle": "¿Tienes una selección o un plano de cocina?",
-  "brief": "Añade modelos a la lista e indica destino, menú o actividad, requisitos del local y fecha deseada de entrega.",
+  "briefTitle": "¿Ya tiene una selección o un plano de cocina?",
+  "brief": "Añada modelos a la lista e indique el destino, menú o actividad, requisitos del local y fecha deseada de entrega.",
   "request": "Preparar mi solicitud de equipos",
   "package": "Ver conjuntos para restaurantes",
   "freight": "Planificar el envío a Arabia Saudita",

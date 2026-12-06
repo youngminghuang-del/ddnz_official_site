@@ -160,8 +160,8 @@
     ]
   },
   "es": {
-    "title": "Configura los equipos para tu destino",
-    "intro": "Hay configuraciones eléctricas europeas y estadounidenses según el modelo. Indica los requisitos del local; la configuración final y los documentos de certificación disponibles se confirman en la cotización.",
+    "title": "Configure los equipos según el destino",
+    "intro": "Hay configuraciones eléctricas europeas y estadounidenses según el modelo. Indique los requisitos del local; la configuración final y los documentos de certificación disponibles se confirman en la cotización.",
     "standard": "Configuración eléctrica solicitada",
     "options": [
       "Por confirmar",
@@ -170,15 +170,15 @@
       "Otra / según el local"
     ],
     "electrical": "Tensión, frecuencia, fases y enchufe",
-    "electricalHint": "Indica los requisitos del local o los puntos pendientes de confirmar.",
+    "electricalHint": "Indique los requisitos del local o los puntos pendientes de confirmar.",
     "documents": "Certificaciones o documentos requeridos",
-    "documentsHint": "Enumera los documentos que pide tu comprador o importador; su disponibilidad se confirma para el modelo elegido.",
+    "documentsHint": "Enumere los documentos que pide su comprador o importador; su disponibilidad se confirma para el modelo elegido.",
     "model": "Modelos y cantidades",
     "destination": "País / ciudad de destino",
     "needs": "Condiciones de uso y alcance del suministro",
     "next": "Revisar mi solicitud de configuración",
-    "review": "Revisa la solicitud y añade tus datos de contacto en el siguiente paso. Aquí no se envía nada.",
-    "compare": "Compara las especificaciones del catálogo",
+    "review": "Revise la solicitud y añada sus datos de contacto en el siguiente paso. Todavía no se ha enviado la solicitud.",
+    "compare": "Compare las especificaciones del catálogo",
     "headers": [
       "Modelo",
       "Producción nominal / 24 h",
@@ -186,38 +186,38 @@
       "Depósito / tipo de hielo / condiciones de ensayo"
     ],
     "pending": "Confirmar según el modelo",
-    "note": "La producción diaria no equivale a la capacidad del depósito. Confirma tamaño del hielo, almacenamiento, refrigeración, producción a las temperaturas previstas del ambiente y del agua de entrada, y configuración eléctrica.",
-    "scenarios": "Elige tu proyecto",
+    "note": "La producción diaria no equivale a la capacidad del depósito. Confirme el tamaño del hielo, almacenamiento, refrigeración, producción a las temperaturas previstas del ambiente y del agua de entrada, y configuración eléctrica.",
+    "scenarios": "Elija su proyecto",
     "sceneNames": [
       "Cafetería y bebidas",
       "Bistró y restaurante",
       "Venta mayorista y distribución"
     ],
     "sceneTexts": [
-      "Coordina hielo, refrigeración de leche y vitrinas según la demanda máxima y el espacio de la barra.",
-      "Coordina preparación refrigerada, cocción y lavado de vajilla según el menú y las medidas del local.",
-      "Indica modelos, cantidades, configuración eléctrica, repuestos, embalaje y documentos de destino para comparar cotizaciones."
+      "Coordine la producción de hielo, refrigeración de leche y vitrinas según la demanda máxima y el espacio de la barra.",
+      "Coordine la preparación refrigerada, cocción y lavado de vajilla según el menú y las medidas del local.",
+      "Indique modelos, cantidades, configuración eléctrica, repuestos, embalaje y documentos de destino para comparar cotizaciones."
     ]
   },
   "pt": {
     "title": "Configure os equipamentos para o destino",
-    "intro": "Estão disponíveis configurações elétricas europeias e americanas consoante o modelo. Indique os requisitos do local; a configuração final e os documentos de certificação disponíveis são confirmados na proposta.",
-    "standard": "Configuração elétrica pretendida",
+    "intro": "As configurações elétricas europeia e americana variam conforme o modelo. Indique os requisitos do local; a configuração final e os documentos de certificação disponíveis são confirmados na proposta.",
+    "standard": "Configuração elétrica desejada",
     "options": [
       "A confirmar",
       "Configuração europeia",
       "Configuração americana",
       "Outra / conforme o local"
     ],
-    "electrical": "Tensão, frequência, fases e ficha",
+    "electrical": "Tensão, frequência, fases e plugue",
     "electricalHint": "Indique os requisitos do local ou os pontos ainda por confirmar.",
     "documents": "Certificações ou documentos necessários",
     "documentsHint": "Liste os documentos pedidos pelo comprador ou importador; a disponibilidade é confirmada para o modelo escolhido.",
     "model": "Modelos e quantidades",
     "destination": "País / cidade de destino",
-    "needs": "Condições de utilização e âmbito do fornecimento",
-    "next": "Rever o pedido de configuração",
-    "review": "Reveja o pedido e acrescente os contactos no passo seguinte. Nada é enviado aqui.",
+    "needs": "Condições de uso e itens incluídos no fornecimento",
+    "next": "Revisar a solicitação de configuração",
+    "review": "Revise a solicitação e informe seus dados de contato na próxima etapa. A solicitação só será enviada após sua confirmação.",
     "compare": "Compare as especificações do catálogo",
     "headers": [
       "Modelo",
@@ -226,16 +226,16 @@
       "Reserva / tipo de gelo / condições de ensaio"
     ],
     "pending": "Confirmar para o modelo escolhido",
-    "note": "A produção diária não é a capacidade de armazenamento. Confirme tamanho do gelo, armazenamento, arrefecimento, produção às temperaturas previstas do ar e da água de entrada e configuração elétrica.",
+    "note": "A produção diária não é a capacidade de armazenamento. Confirme tamanho do gelo, armazenamento, refrigeração e produção às temperaturas previstas do ambiente e da água de entrada, além da configuração elétrica.",
     "scenarios": "Escolha o seu projeto",
     "sceneNames": [
       "Café e bebidas",
       "Bistro e restaurante",
-      "Venda grossista e distribuição"
+      "Atacado e distribuição"
     ],
     "sceneTexts": [
-      "Coordene gelo, conservação do leite e vitrinas segundo a procura máxima e o espaço do balcão.",
-      "Coordene preparação refrigerada, confeção e lavagem de loiça segundo o menu e a planta medida.",
+      "Coordene gelo, conservação do leite e vitrinas segundo a demanda de pico e o espaço do balcão.",
+      "Coordene preparação refrigerada, cocção e lavagem de louça conforme o cardápio e as medidas da cozinha.",
       "Indique modelos, quantidades, configurações elétricas, peças, embalagem e documentos de destino para comparar propostas."
     ]
   },
