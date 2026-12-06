@@ -9,7 +9,7 @@ import { homeSourcingLabel } from '../data/homeSourcingLabel.mjs';
 import { navigationPath } from '../lib/productLanguageRouting';
 import { positioning } from '../features/search-intent/positioning.mjs';
 import ProductDiscoveryLinks from './ProductDiscoveryLinks';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import type { LucideIcon } from 'lucide-react';
 import {
@@ -182,6 +182,11 @@ export default function SourcingHomepageHero() {
   } : standardCopy;
   const intro = vietnamese ? { headline: vietnameseHomeMeta.heading, body: vietnameseHomeMeta.description } : thai ? { headline: thaiSearchCopy.home.heading, body: thaiSearchCopy.home.description }
     : { ...HERO_INTRO[language], headline: positioning[language].homeHeading, body: positioning[language].homeDescription };
+  const [briefReady, setBriefReady] = useState(false);
+  useEffect(() => {
+    if (vietnamese) setBriefReady(true);
+  }, [vietnamese]);
+  const briefDisabled = vietnamese && !briefReady;
   const [intent, setIntent] = useState<Intent>('sourcing');
   const [category, setCategory] = useState<Category>('Commercial Kitchen Equipment');
   const [market, setMarket] = useState(vietnamese ? 'Vietnam' : thai ? 'Thailand' : '');
@@ -266,9 +271,11 @@ export default function SourcingHomepageHero() {
             <h1 id="homepage-sourcing-title">{intro.headline}</h1>
             <p className="home-intro-summary">{intro.body}</p>{productLed&&<ul className="home-product-points">{(localeCopy ? localeCopy.points : roleExtras[language]?.points||(language==='zh'?['工贸一体','OEM/ODM定制','质量控制与出口']:['Manufacturing & export','OEM/ODM production','Quality at the source'])).map(point=><li key={point}>{point}</li>)}</ul>}
             <div className="home-intro-actions">
-              <button type="button" onClick={() => scrollToBrief('sourcing')} className="ddnz-button ddnz-button-primary">
+              {vietnamese ? <a href="#sourcing-brief" onClick={event => { event.preventDefault(); scrollToBrief('sourcing'); }} className="ddnz-button ddnz-button-primary">
                 {copy.primary}<ArrowRight className="h-5 w-5" aria-hidden="true" />
-              </button>
+              </a> : <button type="button" onClick={() => scrollToBrief('sourcing')} className="ddnz-button ddnz-button-primary">
+                {copy.primary}<ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </button>}
               <>{supply?<a href={vietnamese ? vietnameseHomePath('/products/') : thai ? thaiHomePath('/products/') : navigationPath('/products/',language)} hrefLang={vietnamese ? 'vi' : thai ? 'th' : undefined} className="ddnz-button ddnz-button-secondary">{supply.catalogue}</a>:<button type="button" onClick={() => goToQuote('freight')} className="ddnz-button ddnz-button-secondary">{copy.freight}</button>}</>
             </div>
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" data-analytics-tracked="true" onClick={() => trackEvent('whatsapp_click', { cta_location: 'homepage_hero' })} className="home-intro-whatsapp">
@@ -316,13 +323,13 @@ export default function SourcingHomepageHero() {
             <p>{copy.body}</p>
           </div>
           <div className="min-w-0">
-            <form id="sourcing-brief" data-candidate-validated="true" onSubmit={(event) => { event.preventDefault(); goToQuote(intent); }} className="home-brief-form" aria-labelledby="sourcing-brief-title">
+            <form id="sourcing-brief" data-candidate-validated="true" onSubmit={(event) => { event.preventDefault(); goToQuote(intent); }} className="home-brief-form" aria-labelledby="sourcing-brief-title" aria-busy={briefDisabled || undefined}>
               <div className="home-brief-intents grid gap-3 sm:grid-cols-3">
                 {intents.map((choice) => {
                   const Icon = intentIcons[choice.id];
                   const selected = intent === choice.id;
                   return (
-                    <button id={`intent-${choice.id}`} key={choice.id} type="button" aria-pressed={selected} onClick={() => setIntent(choice.id)} className={`flex min-h-[58px] items-center gap-3 rounded-lg border px-4 py-2.5 text-start transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)] ${selected ? 'border-[var(--ddnz-purple)] bg-[var(--ddnz-purple-soft)] shadow-[0_0_0_1px_rgba(118,60,156,0.12)]' : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'}`}>
+                    <button id={`intent-${choice.id}`} key={choice.id} type="button" disabled={briefDisabled} aria-pressed={selected} onClick={() => setIntent(choice.id)} className={`flex min-h-[58px] items-center gap-3 rounded-lg border px-4 py-2.5 text-start transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)] ${selected ? 'border-[var(--ddnz-purple)] bg-[var(--ddnz-purple-soft)] shadow-[0_0_0_1px_rgba(118,60,156,0.12)]' : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'}`}>
                       <Icon className={`h-7 w-7 shrink-0 ${selected ? 'text-[var(--ddnz-purple)]' : 'text-slate-500'}`} strokeWidth={1.8} aria-hidden="true" />
                       <span className="min-w-0"><span className="block text-[15px] font-bold leading-tight text-[#13243b]">{choice.label}</span><span className="mt-1 block text-[12px] leading-tight text-slate-500">{choice.description}</span></span>
                     </button>
@@ -330,7 +337,7 @@ export default function SourcingHomepageHero() {
                 })}
               </div>
 
-              <fieldset className="mt-4 border-t border-slate-200 pt-3">
+              <fieldset disabled={briefDisabled} className="mt-4 border-t border-slate-200 pt-3">
                 <legend className="mb-2 text-[13px] font-semibold text-[#26364d]">{copy.category} <span className="font-normal text-slate-500">({copy.selectOne})</span></legend>
                 <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
                   {categories.map(({ value, label, Icon }) => {
@@ -347,13 +354,13 @@ export default function SourcingHomepageHero() {
               <div className="home-brief-destination">
               <div>
               <label htmlFor="destination-market" className="mt-3 block text-[13px] font-semibold text-[#26364d]">{copy.market}</label>
-              <select id="destination-market" value={market} onChange={(event) => setMarket(event.target.value)} className="mt-1.5 min-h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-[#26364d] outline-none transition focus:border-[var(--ddnz-purple)] focus:ring-2 focus:ring-[var(--ddnz-purple)]/20">
+              <select id="destination-market" disabled={briefDisabled} value={market} onChange={(event) => setMarket(event.target.value)} className="mt-1.5 min-h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-[#26364d] outline-none transition focus:border-[var(--ddnz-purple)] focus:ring-2 focus:ring-[var(--ddnz-purple)]/20">
                 <option value="">{copy.marketPlaceholder}</option>
                 {(vietnamese ? ['Vietnam', ...destinations] : thai ? ['Thailand', ...destinations] : destinations).map((destination) => <option key={destination} value={destination}>{vietnamese ? vietnameseDestinationNames[destination] ?? destination : thai ? thaiDestinations[destination] : destinationLabels[language][destination]}</option>)}
               </select>
               </div>
               <div>
-              <button type="submit" className="mt-3 inline-flex min-h-[48px] w-full items-center justify-center gap-3 rounded-lg bg-[var(--ddnz-action)] px-5 text-[16px] font-bold text-white shadow-sm transition-colors hover:bg-[var(--ddnz-coral-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)] focus-visible:ring-offset-2">
+              <button type="submit" disabled={briefDisabled} className="mt-3 inline-flex min-h-[48px] w-full items-center justify-center gap-3 rounded-lg bg-[var(--ddnz-action)] px-5 text-[16px] font-bold text-white shadow-sm transition-colors hover:bg-[var(--ddnz-coral-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)] focus-visible:ring-offset-2">
                 {intent === 'existing' && productLed ? (localeCopy?.existingCta ?? selector.existingCta) : intent === 'freight' ? copy.freight : copy.primary}<ArrowRight className="h-5 w-5" aria-hidden="true" />
               </button>
               </div>

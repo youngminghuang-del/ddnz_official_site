@@ -50,8 +50,17 @@ if (routes.includes(thaiRoutes.home) || vietnameseRoutes.length) {
  };
  if (routes.includes(thaiRoutes.home)) assert.deepEqual(homepageSignature(thaiRoutes.home), homepageSignature('/zh-cn/'),
   'Thai homepage uses the published homepage sections and factory gallery');
- if (vietnameseRoutes.length) assert.deepEqual(homepageSignature('/vi/'), homepageSignature('/zh-cn/'),
-  'Vietnamese homepage uses the published homepage sections and factory gallery');
+ if (vietnameseRoutes.length) {
+  assert.deepEqual(homepageSignature('/vi/'), homepageSignature('/zh-cn/'),
+   'Vietnamese homepage uses the published homepage sections and factory gallery');
+  const html = fs.readFileSync(path.join(root, 'vi', 'index.html'), 'utf8');
+  const form = html.match(/<form id="sourcing-brief"[^>]*>[\s\S]*?<\/form>/)?.[0];
+  assert(form, 'Vietnamese homepage publishes the enquiry form');
+  assert.match(html, /href="#sourcing-brief"[^>]*class="ddnz-button ddnz-button-primary"/,
+   'Vietnamese hero can open the enquiry section before JavaScript loads');
+  assert.match(form, /<button type="submit" disabled=""/,
+   'Vietnamese enquiry must not submit before the client starts');
+ }
 }
 
 for(const route of ['','/zh-cn','/ar','/es','/fr','/ru','/pt','/tr'].map(p=>p+'/sourcing/electric-scooter-spare-parts-from-china/')){
