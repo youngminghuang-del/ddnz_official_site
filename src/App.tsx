@@ -14,6 +14,7 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type Comp
 import { HelmetProvider } from 'react-helmet-async';
 import { includesThaiPreview, isThaiPreviewEnabled } from './features/thai-preview/availability';
 import { thaiRoutes } from './features/thai-preview/routes.mjs';
+import { isVietnamesePreviewEnabled, vietnameseRouteFor } from './features/vietnamese-preview/routes.mjs';
 const CandidateFreightPage = preparablePage(() => import('./features/freight/candidate-markets/CandidatePage'));
 const Home = lazy(() => import('./pages/Home'));
 const NewMarketFreightPage = preparablePage(() => import('./features/freight/new-markets/NewMarketFreightPage'));
@@ -487,12 +488,11 @@ const thaiPreviewPaths = new Set(Object.values(thaiRoutes));
 const VietnameseFreightPreview = import.meta.env.VITE_DDNZ_VIETNAMESE_PREVIEW === '1'
   ? lazy(() => import('./features/vietnamese-preview/VietnameseFreightPreview'))
   : null;
-const vietnamesePreviewPaths = new Set(['/vi/shipping-from-china-to-vietnam/', '/vi/get-a-quote/']);
 
 export default function App() {
-  if (VietnameseFreightPreview && typeof window !== 'undefined'
-    && ['127.0.0.1', 'localhost', '[::1]'].includes(window.location.hostname)
-    && vietnamesePreviewPaths.has(window.location.pathname.replace(/\/?$/, '/'))) {
+  if (VietnameseFreightPreview && isVietnamesePreviewEnabled()
+    && window.location.pathname.startsWith('/vi')
+    && vietnameseRouteFor(window.location.pathname)) {
     return <Suspense fallback={<p lang="vi">Đang tải…</p>}><VietnameseFreightPreview /></Suspense>;
   }
   if (ThaiPreview && typeof window !== 'undefined' && isThaiPreviewEnabled() && thaiPreviewPaths.has(window.location.pathname.replace(/\/?$/, '/'))) {

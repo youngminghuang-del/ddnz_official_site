@@ -353,8 +353,8 @@ function portLabels(points: Coordinate[]): Coordinate[] {
   return labels;
 }
 
-export function CountryGatewayMap({ country, locale, destination, showDestinationHeading = true }: {
-  country: string; locale: Language | 'th'; destination: string; showDestinationHeading?: boolean;
+export function CountryGatewayMap({ country, locale, destination, showDestinationHeading = true, focusBounds }: {
+  country: string; locale: Language | 'th' | 'vi'; destination: string; showDestinationHeading?: boolean; focusBounds?: [number,number,number,number];
 }) {
   const data = countryGateways[country];
   if (!data) return null;
@@ -362,8 +362,9 @@ export function CountryGatewayMap({ country, locale, destination, showDestinatio
   if (!target) return null;
 
   const { title, note, ports } = countryGatewayLabels(country, locale);
+  const bounds = focusBounds ?? data.bounds;
   const projection = geoMercator().fitExtent([[44,38],[gatewayWidth-44,gatewayHeight-38]],
-    data.bounds ? extentFeature(...data.bounds) : target).clipExtent(gatewayViewport);
+    bounds ? extentFeature(...bounds) : target).clipExtent(gatewayViewport);
   const path = geoPath(projection);
   const points = ports.map(port => projection(port.coordinates)!);
   const labels = portLabels(points);

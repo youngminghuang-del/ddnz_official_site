@@ -40,3 +40,35 @@
   .vi-freight .gulf-chapters a { display: grid; align-items: center; min-height: 44px; }
   .vi-freight-arrival, .vi-freight-form, .vi-freight-photos { grid-template-columns: minmax(0, 1fr); }
 }
+.vi-site-nav { display: flex; flex-wrap: wrap; gap: 0 20px; border-top: 1px solid #eee7ee; }
+.vi-freight-top .vi-site-nav a { min-height: 44px; text-align: center; white-space: normal; }
+.vi-freight .vi-numbered-chapters a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 8px; border: 1px solid #ded4e4; border-radius: 6px; }
+.vi-numbered-chapters a[aria-current] { background: #f0e8f3; border-color: #805d95; }
+.vi-numbered-chapters span { font-weight: 800; }
+.vi-freight [id] { scroll-margin-top: 20px; }
+.vi-route-photo-grid .candidate-route-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vi-route-photo-grid .candidate-route-photos img { aspect-ratio: auto; height: auto; }
+.vi-core-hero { grid-template-columns: minmax(0, 1fr); padding-block: 48px; }
+.vi-core-hero:has(img) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px; }
+.vi-core-hero img { border-radius: 10px; height: auto; }
+.vi-core-sections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.vi-core-sections article { border-top: 3px solid #754389; padding: 18px; background: #f4eff5; }
+.vi-core-sections h2 { font-size: clamp(1.15rem, 2vw, 1.55rem); margin-bottom: 12px; }
+.vi-core-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.vi-core-links a, .vi-intent button { display: inline-flex; gap: 12px; align-items: center; min-height: 44px; padding: 8px 12px; border: 1px solid #d9cbe2; border-radius: 6px; color: #583473; font-weight: 650; }
+.vi-article-list { display: grid; gap: 10px; padding: 0; list-style: none; }
+.vi-article-list li { padding: 12px; border-bottom: 1px solid #e6dce8; }
+.vi-article-list small, .vi-article-list a { display: block; }
+.vi-article-list a { color: #583473; text-decoration: underline; padding-block: 8px; overflow-wrap: anywhere; }
+.vi-intent { display: flex; gap: 8px; flex-wrap: wrap; }
+.vi-intent legend { font-weight: 700; margin-bottom: 12px; }
+.vi-intent [aria-pressed="true"] { background: #eee5f1; border-color: #754389; }
+@media (max-width: 767px) {
+  .vi-core-hero:has(img), .vi-core-sections, .vi-route-photo-grid .candidate-route-photos { grid-template-columns: minmax(0, 1fr); }
+  .vi-site-nav { gap: 0 14px; }
+}
+.vi-core-hero img { width: 100%; max-height: 480px; object-fit: cover; }
+@media (max-width: 390px) {
+  .vi-freight-top img { width: min(39vw, 220px); }
+  .vi-freight-top-inner nav a { font-size: .80rem; }
+}

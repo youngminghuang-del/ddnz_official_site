@@ -96,7 +96,7 @@ export default function FreightRatePreview({context,locale,children,renderOvervi
  context:string;locale:string;children?:ReactNode;renderOverview?:(payload:Payload|null)=>ReactNode;presentation?:FreightRatePresentation;
 }) {
  const [payload,setPayload]=useState<Payload|null>(null);
- const allowed=customerRatesAllowed(locale,context) && (locale !== 'th' || Boolean(presentation));
+ const allowed=customerRatesAllowed(locale,context) && (!(locale === 'th' || locale === 'vi') || Boolean(presentation));
  useEffect(()=>{
   if(!allowed)return;let live=true;
   cachedPayload??=fetch(customerFreightEndpoint,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Customer reference unavailable');return r.json();}).then(d=>validateCustomerFreight(d)).catch(e=>{cachedPayload=undefined;throw e;});

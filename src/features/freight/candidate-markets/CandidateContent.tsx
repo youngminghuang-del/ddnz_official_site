@@ -1,3 +1,4 @@
+import CountryFreightFrame from './CountryFreightFrame';
 import CountryFreightHero from './CountryFreightHero';
 import LocalizedCountryFreightContent from './LocalizedCountryFreightContent';
 import { localizedCountryMarket } from './country-locales';
@@ -67,8 +68,7 @@ export default function CandidateContent({country,locale,initialRates=[]}:{count
   [c.lcl,c.lclBody],
   [c.air.replace('{airport}',m.airport),c.airBody],
  ];
- return <main id="main-content" className="country-editorial gulf-page candidate-freight" lang={p.language} dir={locale==='ar'?'rtl':'ltr'} data-country-cargo-planning={country}>
-  <div className="gulf-wrap">
+ return <CountryFreightFrame country={country} language={p.language} rtl={locale==='ar'}>
    <nav className="gulf-breadcrumb" aria-label={c.breadcrumb} data-freight-breadcrumb>{breadcrumb.map((b,n)=><Fragment key={b.path}>{n>0&&<span aria-hidden="true"> / </span>}{n===breadcrumb.length-1?<span aria-current="page">{b.name}</span>:<a href={b.path}>{b.name}</a>}</Fragment>)}</nav>
    <CountryFreightHero clearWhatsApp={isUs} map={<CountryGatewayMap country={country} locale={locale} destination={p.name}/>}>
      <p className="gulf-eyebrow">{isUs ? usRouteCopy[locale].eyebrow : `${sea ? p.name : c.europe} · ${m.gateway.toUpperCase()}`}</p>
@@ -111,6 +111,5 @@ export default function CandidateContent({country,locale,initialRates=[]}:{count
     {isUs && <p><a href={prefix + '/services/ddp-shipping-from-china/'}>{usCopy[locale].ddpLink} <span aria-hidden="true">↗</span></a></p>}
     {isUs && <UsFreightPhotoCreditsLink locale={locale}/>}
    </section>
-  </div>
- </main>;
+  </CountryFreightFrame>;
 }
