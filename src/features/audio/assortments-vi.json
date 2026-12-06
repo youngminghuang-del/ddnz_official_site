@@ -1,0 +1,24 @@
+{
+  "heading": "Phối mẫu loa Bluetooth mua sỉ cho cửa hàng và kênh online",
+  "intro": "So loa nhỏ, bộ karaoke quà tặng và loa tiệc cỡ lớn trước khi nhập. Duyệt mẫu, hộp bán lẻ và thông số tái đặt cùng nhau.",
+  "labels": ["Các nhóm loa", "Bộ mẫu đề xuất lúc mở bán", "Chuẩn bị hàng theo kênh bán", "Hỏi giá cấu hình này"],
+  "products": [
+    ["Loa Bluetooth RGB mini","Thử ở cửa hàng phụ kiện hoặc trên sàn. Ghi cổng USB-C, dây đeo, dây sạc, màu và hộp lẻ. So tổng chi phí tới nơi trên từng sản phẩm bán được."],
+    ["Loa karaoke mini hai micro","Bộ nhỏ để nghe và hát gia đình. Thử dùng cùng lúc hai micro, sạc riêng, hiệu ứng giọng và đủ cáp trong mỗi hộp."],
+    ["Loa tiệc RGB hai củ 8 inch","So công suất định mức, tay kéo, bánh, micro có dây hoặc không dây và thể tích đóng thùng trước khi chọn."],
+    ["Loa boombox Bluetooth ngoài trời","Chọn tay xách và hỏi thời lượng tại mức âm cụ thể, thời gian sạc, ghép stereo và tài liệu cấp chống nước định dùng trong nội dung bán hàng."],
+    ["Loa nhỏ có giác hút hoặc kẹp","Dòng quà tặng và du lịch. Chọn kiểu gắn, thử lực giữ và xác nhận cấp chống nước theo mã."],
+    ["Loa Bluetooth để bàn retro","Chọn lớp hoàn thiện, núm điều khiển, cổng vào và bao bì bảo vệ. Duyệt màu và bề mặt thật để đặt bổ sung."]
+  ],
+  "packs": [
+    ["Bộ khởi điểm chi phí thấp","So loa RGB mini, loa kẹp và bộ karaoke nhỏ. Duyệt mẫu rồi chốt số lượng mỗi mã và màu. Hỏi mức tối thiểu và số lượng mỗi thùng riêng."],
+    ["Bộ loa tiệc và karaoke","Ghép loa tiệc hai củ 8 inch với bộ karaoke hai micro. Ghi micro, dây và phụ tùng theo mã. Hỏi cước theo số kiện thực tế."],
+    ["Bộ loa ngoài trời và loa trang trí","So boombox, loa kẹp và loa để bàn retro ở các mức giá. Xin ảnh mẫu đã duyệt, cỡ hộp và tài liệu cấu hình tái đặt."]
+  ],
+  "channels": [
+    ["Amazon và eBay","So mẫu nhãn riêng, karaoke nhỏ và mẫu ngoài trời. Gửi nơi nhận, mã vạch, bao bì, giấy tờ pin và số lượng. Kiểm quy tắc của sàn theo từng mã."],
+    ["Noon và Jumia","Lập bộ loa phổ thông cho vùng Vịnh hoặc châu Phi. So hộp hai ngôn ngữ, phụ kiện sạc, micro thay và phương án gom hàng. Hỏi chi phí tới thành phố nhận."],
+    ["TikTok Shop, Shopee và Mercado Libre","Chuẩn bị bộ RGB hoặc karaoke dễ trình diễn, danh sách phụ kiện, video mẫu, thời lượng có căn cứ, kích thước kiện và hướng dẫn bản địa. Kiểm quy định thị trường và nội dung đăng trước khi đặt."]
+  ],
+  "note":"Dùng các cấu hình này để hỏi giá theo mã. Xác nhận hàng, mức tối thiểu, USD hoặc CNY, nhãn, tài liệu và thời gian trong báo giá."
+}

@@ -1,4 +1,6 @@
 import React from 'react';
+import { quoteLinkProps } from '../../lib/quoteLinkPolicy.mjs';
+import { vietnameseHomeLink } from '../vietnamese-preview/homeLocale';
 import { thaiInternalLink } from '../thai-preview/routes.mjs';
 import { navigationPath } from '../../lib/productLanguageRouting';
 import { startupCopy, startupRoutes } from './startup-copy.mjs';
@@ -42,10 +44,20 @@ export function StartupBuyingLinks({locale='en'}) {
  </section>;
 }
 
+const vietnameseAudioStartup = [
+ 'Chọn loa tiệc mua sỉ từ Trung Quốc theo ngân sách',
+ 'Yêu cầu cùng cấu hình khi so giá xưởng. Giá danh mục có thể khác do củ loa, pin, phụ kiện hoặc bao bì.',
+ ['Yêu cầu cùng cỡ củ loa, cách đo công suất liên tục, pin, điều kiện phát và số micro.','Thử độ lớn, độ ổn định kết nối, pin và micro trên mẫu. Hỏi tài liệu theo đúng mã và nơi bán.','Tách số lượng tối thiểu, phí mẫu, hộp, logo, phụ tùng và cước. So bản tiêu chuẩn và bản nâng cấp.'],
+ 'Tìm loa tiệc vừa ngân sách để bán lại như thế nào?',
+ 'Nêu giá và số lượng mục tiêu, yêu cầu báo theo cùng tiêu chí. So mẫu, thông số và tổng chi phí về kho trước khi chọn xưởng.',
+ 'Nhờ so nhà cung cấp và báo giá',
+];
+
 export default function StartupBuyingContent({kind,locale='en',compact=false}) {
  const lang=language(locale);
  const thai = lang === 'th';
- const copy = thai ? thaiStartupCopy : startupCopy[lang];
+ const vi = lang==='vi';
+ const copy = vi ? {items:{6:vietnameseAudioStartup},cta:'Lập yêu cầu mua hàng'} : thai ? thaiStartupCopy : startupCopy[lang];
  const indexes=kind==='restaurant-projects'?[0,1,4,5]:kind==='phone-stores'?[2]:kind==='hub'?[3]:kind==='audio'?[6]:kind==='cases'?[7]:[];
  if(!copy||!indexes.length)return null;
  if (compact && !thai) {
@@ -63,17 +75,17 @@ export default function StartupBuyingContent({kind,locale='en',compact=false}) {
   </section>;
  }
  return <div className="mx-auto max-w-7xl space-y-10 px-5 py-12 text-slate-900" dir={lang==='ar'?'rtl':'ltr'}>
-  {indexes.map(i=>{
+  {indexes.filter(i=>copy.items[i]).map(i=>{
    const [title,intro,steps,question,answer,label]=copy.items[i], id=startupRoutes[i][1];
-   const detail = thai ? thaiInternalLink(detailPaths[i]) : { href:navigationPath(detailPaths[i],lang) };
-   const quote = thai ? thaiInternalLink('/get-a-quote/').href : navigationPath('/get-a-quote/',lang);
-   const query=new URLSearchParams({leadGoal:'Product Sourcing',source:'startup_plan',subcategory:id,overviewBrief:title,industry:[0,1,4,5].includes(i)?'Commercial Kitchen Equipment':i===6?'Audio & Speakers':'Mobile Accessories'});
+   const detail = vi ? vietnameseHomeLink(detailPaths[i]) : thai ? thaiInternalLink(detailPaths[i]) : { href:navigationPath(detailPaths[i],lang) };
+   const quote = vi ? '/vi/get-a-quote/' : thai ? thaiInternalLink('/get-a-quote/').href : navigationPath('/get-a-quote/',lang);
+   const query=new URLSearchParams({leadGoal:'Product Sourcing',source:'startup_plan',subcategory:id,overviewBrief:title,...(vi?{productScope:title}:{}),industry:[0,1,4,5].includes(i)?'Commercial Kitchen Equipment':i===6?'Audio & Speakers':'Mobile Accessories'});
    return <section key={id} id={id} data-startup-intent={id} className="scroll-mt-28 rounded-2xl border border-slate-300 bg-white p-6 sm:p-8" aria-labelledby={`${id}-title`}>
     <h2 id={`${id}-title`} className="text-3xl font-bold leading-tight">{title}</h2>
     <p className="mt-4 max-w-4xl leading-7">{intro}</p>
     <ol className="mt-6 list-decimal space-y-4 ps-6 leading-7">{steps.map(step=><li key={step}>{step}</li>)}</ol>
     <h3 className="mt-7 text-xl font-bold">{question}</h3><p className="mt-3 max-w-4xl leading-7">{answer}</p>
-    <div className="mt-6 flex flex-wrap items-center gap-5"><a className="font-semibold text-purple-900 underline underline-offset-4" {...detail}>{label}{detail.hrefLang==='en' ? ' (ภาษาอังกฤษ)' : ''} →</a><a className="rounded-xl ddnz-action px-5 py-3 font-bold text-white" href={`${quote}?${query}`}>{copy.cta} →</a></div>
+    <div className="mt-6 flex flex-wrap items-center gap-5"><a className="font-semibold text-purple-900 underline underline-offset-4" {...detail}>{label}{detail.hrefLang==='en' ? ' (ภาษาอังกฤษ)' : ''} →</a><a className="rounded-xl ddnz-action px-5 py-3 font-bold text-white" {...(vi?quoteLinkProps(`${quote}?${query}`):{href:`${quote}?${query}`})}>{copy.cta} →</a></div>
    </section>;
   })}
  </div>;

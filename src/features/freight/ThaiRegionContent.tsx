@@ -1,3 +1,8 @@
+import { Fragment } from 'react';
+import { quoteLinkProps } from '../../lib/quoteLinkPolicy.mjs';
+import { vietnameseHomeLink } from '../vietnamese-preview/homeLocale';
+import { vietnameseRouteFor, vietnameseRoutes } from '../vietnamese-preview/routes.mjs';
+import { vietnameseCentralRegions } from '../vietnamese-preview/locales/central-regions';
 import { RegionalFreightMap } from '../../components/FreightRouteMap';
 import NigeriaMarketGuide from './NigeriaMarketGuide';
 import OriginDestinationOpportunities from './OriginDestinationOpportunities';
@@ -29,46 +34,52 @@ const countries = {
 const oceanRegions = {europe:thaiEuropeRegion,'west-africa':thaiWestAfrica,...thaiOtherRegions};
 const regionGateways = {'middle-east':['เจเบลอาลี · AEJEA','เจดดาห์ · SAJED','ชูเวค · KWSWK'],'latin-america':['กายาโอ · PECLL','ซานโตส · BRSSZ','มันซานีโย · MXZLO']};
 
-export default function ThaiRegionContent({ region }: { region: ThaiFreightRegion | keyof typeof oceanRegions }) {
+export function vietnameseRegionTrail(region:ThaiFreightRegion) {
+  return [['Trang chủ', vietnameseRoutes.home], ['Vận tải biển', vietnameseRoutes.sea], [vietnameseCentralRegions[region].name, vietnameseRouteFor(thaiRegionRoutes[region])!]];
+}
+
+export default function ThaiRegionContent({ region, locale='th' }: { region: ThaiFreightRegion | keyof typeof oceanRegions; locale?:'th'|'vi' }) {
   const central = region==='central-africa' || region==='central-america' ? region : null;
   const ocean = region as keyof typeof oceanRegions;
   const regional = oceanRegions[ocean];
-  const c = central ? thaiRegionHandover[central] : regional;
-  const localHandover = central && thaiRegionHandover[central];
-  const countryRoutes = central ? Object.entries(countries[central]).map(([slug, name]) =>
-    [slug, name, (thaiRegionHandover[central].text.focus as Readonly<Record<string,string>>)[slug]]) : regional.focus;
-  const handover = regionHandover(region, 'th');
-  const quote = thaiRoutes.quote + '?' + new URLSearchParams({
+  const vi = locale==='vi' && central ? vietnameseCentralRegions[central] : null;
+  const c = vi ?? (central ? thaiRegionHandover[central] : regional);
+  const localHandover = vi ?? (central && thaiRegionHandover[central]);
+  const countryRoutes = central ? Object.entries(vi?.countries ?? countries[central]).map(([slug, name]) =>
+    [slug, name, ((vi?.text ?? thaiRegionHandover[central].text).focus as Readonly<Record<string,string>>)[slug]]) : regional.focus;
+  const handover = regionHandover(region, locale);
+  const quote = (vi ? vietnameseRoutes.quote : thaiRoutes.quote) + '?' + new URLSearchParams({
     leadGoal: 'Freight Export', source: 'international_country', destinationText: c.name,
   });
-  return <main id="main-content" className="country-editorial freight-region-unified freight-editorial freight-next freight-region-stage" lang="th">
+  return <main id="main-content" className="country-editorial freight-region-unified freight-editorial freight-next freight-region-stage" lang={locale}>
     <header className="freight-region-intro"><div className="freight-wrap">
-      <ThaiBreadcrumbs route={thaiRegionRoutes[region]} className="freight-region-breadcrumb" />
-      <p className="freight-kicker">ขนส่งจากจีน</p><h1>{c.title}</h1>
+      {vi && central ? <nav className="freight-region-breadcrumb" aria-label="Đường dẫn">{vietnameseRegionTrail(central).map(([name,href],index)=>
+        <Fragment key={href}>{index>0&&<span aria-hidden="true"> / </span>}{index===2?<span aria-current="page">{name}</span>:<a href={href}>{name}</a>}</Fragment>)}</nav> : <ThaiBreadcrumbs route={thaiRegionRoutes[region]} className="freight-region-breadcrumb" />}
+      <p className="freight-kicker">{vi?'Vận chuyển từ Trung Quốc':'ขนส่งจากจีน'}</p><h1>{c.title}</h1>
       <p className="freight-intro">{c.subtitle}</p>
-      <div className="freight-region-actions"><a className="freight-cta" href="#country-routes">เลือกประเทศปลายทาง ↓</a><a href={quote}>ขอราคาขนส่ง ↗</a></div>
+      <div className="freight-region-actions"><a className="freight-cta" href="#country-routes">{vi?'Chọn quốc gia đến':'เลือกประเทศปลายทาง'} ↓</a><a {...(vi?quoteLinkProps(quote):{href:quote})}>{vi?'Hỏi giá vận chuyển':'ขอราคาขนส่ง'} ↗</a></div>
     </div></header>
-    <ThaiMarketRatePreview country={region} name={c.name} />
-    <DoorDeliveryLink locale="th" context={region} />
+    {!vi && <ThaiMarketRatePreview country={region} name={c.name} />}
+    <DoorDeliveryLink locale={locale} context={region} destination={vi?.name} />
     <section id={region === 'europe' ? 'europe-port-network' : region==='latin-america'?'latin-america-route-map':undefined} className="freight-region-map-section" aria-labelledby="region-map-heading"><div className="freight-wrap">
-      <div className="freight-region-section-head"><p className="freight-kicker">ท่าเรือและจุดรับสินค้า</p><h2 id="region-map-heading">{localHandover ? localHandover.text.network : regional.network}</h2></div>
+      <div className="freight-region-section-head"><p className="freight-kicker">{vi?'Cảng và điểm nhận hàng':'ท่าเรือและจุดรับสินค้า'}</p><h2 id="region-map-heading">{localHandover ? localHandover.text.network : regional.network}</h2></div>
       {central
         ? <figure className={central === 'central-africa' ? 'new-central-route' : 'market-region-route'}>
-          <p>จีน <span aria-hidden="true">→</span> {gateways[central]}</p><figcaption>{localHandover && localHandover.diagram}</figcaption>
+          <p>{vi?'Trung Quốc':'จีน'} <span aria-hidden="true">→</span> {vi?.port ?? gateways[central]}</p><figcaption>{localHandover && localHandover.diagram}</figcaption>
         </figure>
         : <RegionalFreightMap region={ocean} locale="th" title={regional.network} description={regional.mapDescription} />}
       {region === 'europe' && <div className="europe-port-map-links"><p>{regional.mapDescription}</p>
         <div>{[['บาเลนเซีย','Port of Valencia, Spain'],['ฮัมบูร์ก','Port of Hamburg, Germany']].map(([name,query]) => <a key={name} href={`https://www.google.com/maps/search/?${new URLSearchParams({api:'1',query})}`} target="_blank" rel="noopener noreferrer">{name} · Google Maps ↗</a>)}</div>
       </div>}
-      <ChinaOriginGuide locale="th" destination={c.name} />
+      <ChinaOriginGuide locale={locale} destination={c.name} />
       {(region === 'west-africa' || region === 'middle-east' || region === 'latin-america') && <OriginDestinationOpportunities context={region} locale="th" />}
     </div></section>
-    <SensitiveAirFreightScenarios market={region} locale="th" />
+    <SensitiveAirFreightScenarios market={region} locale={locale} />
     {region === 'europe' && <><div className="freight-wrap"><CandidateRegionLinks locale="th" /></div><CentralAsiaRouteOptions locale="th" destination="europe" /></>}
     <section id="country-routes" className="freight-wrap freight-section">
       <h2>{localHandover ? localHandover.text.routes : regional.routes}</h2>
       <div className="mt-8 border-t border-[#dedde1]">{countryRoutes.map(([slug, name, focus], index) =>
-        <a className="freight-country" key={slug} {...thaiInternalLink(`/shipping-from-china-to-${slug}/`)}>
+        <a className="freight-country" key={slug} {...(vi?vietnameseHomeLink:thaiInternalLink)(`/shipping-from-china-to-${slug}/`)}>
           <span className="font-mono text-[#8c7398]" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
           <h3>{name}</h3><p>{focus}</p><span className="freight-arrow" aria-hidden="true">↗</span>
         </a>
@@ -84,7 +95,7 @@ export default function ThaiRegionContent({ region }: { region: ThaiFreightRegio
     </section>}
     {handover ? <>
       <RegionHandoverPhotos handover={handover} />
-      <RegionHandoverPlanning handover={handover} prefix="/th" />
+      <RegionHandoverPlanning handover={handover} prefix={vi?"/vi":"/th"} />
     </> : <>
       {region === 'west-africa' ? <NigeriaMarketGuide locale="th" compact /> : region==='europe' ? <section id="europe-handover" className="freight-region-evidence"><div className="freight-wrap freight-section">
        <h2>รวมสินค้าลงตู้ LCL และรับตู้เต็มที่ท่าเรือ</h2>
@@ -108,6 +119,6 @@ export default function ThaiRegionContent({ region }: { region: ThaiFreightRegio
         <a className="freight-cta mt-8" href={quote}>ขอราคาขนส่ง ↗</a>
       </section>
     </>}
-    <FreightRelatedLinks region={region} locale="th" />
+    <FreightRelatedLinks region={region} locale={locale} />
   </main>;
 }
