@@ -76,25 +76,25 @@
 .sd-aligned[dir=rtl] :is(h1,h2,h3) { letter-spacing:normal; }
 @media(min-width:768px) and (max-width:1000px) { .sd-aligned .sd-hero-inner { grid-template-columns:1fr; } .sd-aligned .sd-hero-inner > :last-child { width:100%; max-width:680px; } }
 
-.sd-inspection .sd-hero-inner {
+.sd-compact-service .sd-hero-inner {
   gap: clamp(18px, 3vw, 40px);
   padding-block: clamp(24px, 3.5vw, 44px);
 }
-.sd-inspection .sd-hero h1 {
+.sd-compact-service .sd-hero h1 {
   margin-block-start: 14px;
   max-inline-size: 22ch;
   font-size: clamp(1.9rem, 4.1vw, 3.4rem);
   overflow-wrap: anywhere;
 }
-.sd-inspection .sd-hero h1:lang(zh) { max-inline-size: none; letter-spacing: normal; }
-.sd-inspection .sd-hero h1 + p { margin-block-start: 12px; }
-.sd-inspection .sd-hero-actions { margin-block-start: 16px; }
-.sd-inspection .sd-hero .sd-inspection-request:not(.ddnz-eyebrow) {
+.sd-compact-service .sd-hero h1:lang(zh) { max-inline-size: none; letter-spacing: normal; }
+.sd-compact-service .sd-hero h1 + p { margin-block-start: 12px; }
+.sd-compact-service .sd-hero-actions { margin-block-start: 16px; }
+.sd-compact-service .sd-hero .sd-service-request:not(.ddnz-eyebrow) {
   margin-block: 10px 0;
   font-size: .875rem;
   line-height: 1.5;
 }
-.sd-inspection-photo {
+.sd-compact-service-photo {
   display: block;
   inline-size: 100%;
   max-inline-size: 520px;
@@ -103,23 +103,23 @@
   object-fit: cover;
   border-radius: var(--ddnz-media-radius);
 }
-.sd-inspection .sd-service-nav { padding-block: 10px; }
-.sd-inspection .sd-service-nav a {
+.sd-compact-service .sd-service-nav { width: min(1236px, calc(100% - 40px)); margin-inline: auto; padding-block: 10px; }
+.sd-compact-service .sd-service-nav a {
   display: inline-flex;
   min-block-size: 44px;
   align-items: center;
   padding: 8px 12px;
 }
-.sd-inspection #service-scope,
-.sd-inspection .sd-process { padding-block: clamp(25px, 4vw, 50px); }
-.sd-inspection #service-scope > div { gap: 22px; }
-.sd-inspection #service-scope h2,
-.sd-inspection .sd-process h2 { margin-block-start: 0; }
-.sd-inspection #service-scope ul { margin-block-start: 12px; }
-.sd-inspection #service-scope li { margin-block: 0 8px; }
-.sd-inspection .sd-output li { padding-block: 8px; }
-.sd-inspection .sd-process ol.service-process-list { gap: 0 22px; }
-.sd-inspection .sd-process .service-process-step {
+.sd-compact-service #service-scope,
+.sd-compact-service .sd-process { padding-block: clamp(25px, 4vw, 50px); }
+.sd-compact-service #service-scope > div { gap: 22px; }
+.sd-compact-service #service-scope h2,
+.sd-compact-service .sd-process h2 { margin-block-start: 0; }
+.sd-compact-service #service-scope ul { margin-block-start: 12px; }
+.sd-compact-service #service-scope li { margin-block: 0 8px; }
+.sd-compact-service .sd-output li { padding-block: 8px; }
+.sd-compact-service .sd-process ol.service-process-list { gap: 0 22px; }
+.sd-compact-service .sd-process .service-process-step {
   border: 0;
   border-block-start: 1px solid var(--ddnz-brand-line);
   border-radius: 0;
@@ -127,15 +127,15 @@
 }
 
 @media (max-width: 767px) {
-  .sd-inspection .sd-hero h1 { font-size: clamp(1.75rem, 6vw, 2.15rem); }
-  .sd-inspection .sd-hero h1 + p { line-height: 1.55; }
-  .sd-inspection .sd-hero-inner { gap: 16px; }
-  .sd-inspection-photo { max-inline-size: 440px; }
-  .sd-inspection .sd-hero .ddnz-button-secondary { align-self: start; }
-  .sd-inspection .sd-service-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sd-inspection .sd-service-nav a { overflow-wrap: anywhere; }
+  .sd-compact-service .sd-hero h1 { font-size: clamp(1.75rem, 6vw, 2.15rem); }
+  .sd-compact-service .sd-hero h1 + p { line-height: 1.55; }
+  .sd-compact-service .sd-hero-inner { gap: 16px; }
+  .sd-compact-service-photo { max-inline-size: 440px; }
+  .sd-compact-service .sd-hero .ddnz-button-secondary { align-self: start; }
+  .sd-compact-service .sd-service-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sd-compact-service .sd-service-nav a { overflow-wrap: anywhere; }
 }
-.sd-inspection .sc-actions > a {
+.sd-compact-service .sc-actions > a {
   display: inline-flex;
   align-items: center;
   min-block-size: 44px;

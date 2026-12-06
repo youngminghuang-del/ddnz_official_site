@@ -26,7 +26,7 @@ for(const route of routes){
  }
  if(route.endsWith('/insights/'))assert(html.includes('/blog/'),`${route}: article discovery missing`);
 }
-assert.equal(count,123,'Expected existing core pages plus eight inspection detail pages');
+assert.equal(count,139,'Expected existing core pages plus 24 sourcing service detail pages');
 for(const route of ['','/zh-cn','/ar','/es','/fr','/ru','/pt','/tr'].map(p=>p+'/sourcing/electric-scooter-spare-parts-from-china/')){
  const html=fs.readFileSync(path.join(root,route,'index.html'),'utf8');
  assert.equal((html.match(/class="sp-card"/g)||[]).length,17,`${route}: pictured parts catalogue`);
@@ -39,11 +39,21 @@ for (const locale of ['', 'zh-cn/', 'ru/', 'fr/', 'es/', 'ar/', 'pt/', 'tr/']) {
  assert(html.includes('data-core-prerender="true"'), `${route}: enquiry content must be pre-rendered`);
  assert(html.includes('<main>') && html.includes('id="get-a-quote"'), `${route}: missing enquiry body`);
 }
+const sourcingDetails = [
+ ['supplier-search', 'supplier_search_service'],
+ ['inspection-quality-control', 'quality_control_service'],
+ ['consolidation-export', 'consolidation_export_service'],
+];
 for (const locale of ['', 'zh-cn/', 'ru/', 'fr/', 'es/', 'ar/', 'pt/', 'tr/']) {
- const route = `${locale}sourcing-services/inspection-quality-control`;
- const html = fs.readFileSync(path.join(root, route, 'index.html'), 'utf8');
- assert(html.includes('data-core-prerender="true"') && html.includes('sd-inspection-request'), `${route}: first-response guidance must be visible in the initial HTML`);
- assert(html.includes('id="inspection-evidence"') && html.includes('href="/sourcing-services/#retail-case"'), `${route}: evidence and case discovery must be visible`);
- assert(html.includes('data-quote-context=') && html.includes('quality_control_service'), `${route}: inspection quote context is required`);
+ for (const [kind, source] of sourcingDetails) {
+  const route = `${locale}sourcing-services/${kind}`;
+  const html = fs.readFileSync(path.join(root, route, 'index.html'), 'utf8');
+  assert(html.includes('data-core-prerender="true"') && html.includes('sd-service-request'), `${route}: initial request guidance required`);
+  assert(html.includes('id="service-scope"') && html.includes('service-process-list'), `${route}: initial service scope and process required`);
+  assert(html.includes('data-quote-context=') && html.includes(source), `${route}: service quote context required`);
+  if (kind === 'inspection-quality-control') {
+   assert(html.includes('id="inspection-evidence"') && html.includes('href="/sourcing-services/#retail-case"'), `${route}: evidence and case discovery must be visible`);
+  }
+ }
 }
 console.log(`Verified ${count} core pages: visible HTML, unique H1, buyer answers, article discovery and internal links.`);

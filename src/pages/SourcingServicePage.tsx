@@ -1,16 +1,14 @@
 import SpanishInspectionScope from '../features/sourcing-services/SpanishInspectionScope';
 import { russianConsolidationBreadcrumbs, englishSupplierSearch, russianInspectionBreadcrumbs, russianInspectionBrief } from '../features/sourcing-services/copy';
 import InspectionEvidence from '../features/sourcing-services/InspectionEvidence';
-import { inspectionRequestCopy } from '../features/sourcing-services/inspectionRequestCopy';
+import { serviceRequestCopy } from '../features/sourcing-services/serviceRequestCopy';
 import ServiceProcessList from '../features/sourcing-services/ServiceProcessList';
 import { servicePhotoDescription } from '../features/sourcing-services/ServicePhotoStrip';
 import { servicePhotos } from '../features/sourcing-services/servicePhotoSelection';
 import '../features/sourcing-services/service-overview.css';
 import SupplierBuyingGuide from '../features/sourcing-services/SupplierBuyingGuide';
 import './sourcing-service-aligned.css';
-import ServiceVisual from './ServiceVisual';
 import ServiceCaseDetail from './ServiceCaseDetail';
-import SupplierFieldPreview from './SupplierFieldPreview';
 import { Link, useLocation } from 'react-router-dom';
 import {
   BadgeCheck,
@@ -123,6 +121,12 @@ const serviceConfig: Record<SourcingServiceKind, {
   },
 };
 
+const detailHeroPhoto = {
+  'supplier-search': '48',
+  'inspection-quality-control': '07',
+  'consolidation-export': '24',
+} as const;
+
 const localePrefix: Record<Language, string> = { en: '', zh: '/zh-cn', ru: '/ru', fr: '/fr', es: '/es', ar: '/ar', pt: '/pt', tr: '/tr' };
 const sequenceIcons = [FileSearch, Factory, Camera, PackageCheck];
 const processLabels: Record<Language, string> = { en: 'Process', zh: '流程', ru: 'Процесс', fr: 'Processus', es: 'Proceso', ar: 'العملية', pt: 'Processo', tr: 'Süreç' };
@@ -146,8 +150,8 @@ export default function SourcingServicePage({ kind }: { kind: SourcingServiceKin
   const config = serviceConfig[kind];
   const ServiceIcon = config.icon;
   const inspection = kind === 'inspection-quality-control';
-  const compactInspection = aligned && inspection;
-  const inspectionPhoto = servicePhotos['07'];
+  const heroPhotoId = detailHeroPhoto[kind];
+  const heroPhoto = servicePhotos[heroPhotoId];
   const spanishInspection = language === 'es' && inspection;
   const quoteHref = buildQuoteHref({
     intent: config.intent,
@@ -180,7 +184,7 @@ export default function SourcingServicePage({ kind }: { kind: SourcingServiceKin
   const breadcrumbs = englishSupplier ? englishSupplierSearch.breadcrumbs : russianInspection ? russianInspectionBreadcrumbs : language === 'ru' && kind === 'consolidation-export' ? russianConsolidationBreadcrumbs : undefined;
 
   return (
-    <div className={`ddnz-home min-h-screen overflow-x-hidden bg-[#fbfaf7] text-[var(--ddnz-ink)] ${aligned ? 'sd-aligned' : ''}${compactInspection ? ' sd-inspection' : ''}`} dir={language === 'ar' ? 'rtl' : undefined}>
+    <div className={`ddnz-home min-h-screen overflow-x-hidden bg-[#fbfaf7] text-[var(--ddnz-ink)] ${aligned ? 'sd-aligned sd-compact-service' : ''}`} dir={language === 'ar' ? 'rtl' : undefined}>
       <SEO
         title={englishSupplier ? englishSupplierSearch.metaTitle : title}
         description={description}
@@ -225,10 +229,10 @@ export default function SourcingServicePage({ kind }: { kind: SourcingServiceKin
                 <span aria-hidden="true">/</span><Link to={`${localePrefix[language]}/sourcing-services/`}>{shared.services}</Link>
                 </>}
               </nav>
-              {!compactInspection && <div className="mt-8"><DdnzEyebrow icon={ServiceIcon} dark={!aligned}>{copy.eyebrow}</DdnzEyebrow></div>}
+              {!aligned && <div className="mt-8"><DdnzEyebrow icon={ServiceIcon} dark={!aligned}>{copy.eyebrow}</DdnzEyebrow></div>}
               <h1 className="mt-5 max-w-[18ch] text-[clamp(2.5rem,5.5vw,4.75rem)] font-black leading-[1.02] tracking-[-0.055em] text-balance">{copy.title}</h1>
               <p className="mt-6 max-w-2xl text-base font-medium leading-8 text-slate-200 sm:text-lg">{copy.intro}</p>
-              {englishSupplier && <p className="mt-3 text-sm leading-6 text-slate-200">{englishSupplierSearch.brief}</p>}
+              {englishSupplier && !aligned && <p className="mt-3 text-sm leading-6 text-slate-200">{englishSupplierSearch.brief}</p>}
               {russianInspection && <p className="mt-3 text-sm leading-6 text-slate-200">{russianInspectionBrief}</p>}
               <div className="sd-hero-actions mt-8 flex flex-col gap-3 sm:flex-row">
                 <DdnzPrimaryLink
@@ -240,16 +244,16 @@ export default function SourcingServicePage({ kind }: { kind: SourcingServiceKin
                 </DdnzPrimaryLink>
                 <DdnzSecondaryLink to="#service-scope" className="border-white/30 text-white hover:bg-white/10">{copy.outputTitle}</DdnzSecondaryLink>
               </div>
-              {compactInspection && <p className="sd-inspection-request">{inspectionRequestCopy[language]}</p>}
+              {aligned && <p className="sd-service-request">{serviceRequestCopy[kind][language]}</p>}
               {englishSupplier && <Link className="mt-4 inline-block text-sm font-semibold underline" to={englishSupplierSearch.rangePath}>{englishSupplierSearch.rangeLabel}</Link>}
             </div>
 
-            {compactInspection ? (
-              <img className="sd-inspection-photo" src={inspectionPhoto.src} srcSet={inspectionPhoto.srcSet}
+            {aligned ? (
+              <img className="sd-compact-service-photo" src={heroPhoto.src} srcSet={heroPhoto.srcSet}
                 sizes="(max-width: 480px) calc(100vw - 40px), (max-width: 767px) 440px, 42vw"
-                alt={servicePhotoDescription('07', language)} width={inspectionPhoto.width} height={inspectionPhoto.height}
+                alt={servicePhotoDescription(heroPhotoId, language)} width={heroPhoto.width} height={heroPhoto.height}
                 decoding="async" />
-            ) : aligned && kind === 'supplier-search' ? <SupplierFieldPreview image={config.image} alt={config.imageAlt} /> : aligned ? <ServiceVisual inspection={inspection} /> : <figure className="sd-photo relative overflow-hidden rounded-2xl border border-white/15 bg-slate-900 shadow-[0_24px_70px_rgba(0,0,0,.35)]">
+            ) : <figure className="sd-photo relative overflow-hidden rounded-2xl border border-white/15 bg-slate-900 shadow-[0_24px_70px_rgba(0,0,0,.35)]">
               <div className="sd-photo-frame aspect-[4/5] sm:aspect-[16/10] lg:aspect-[4/5]">
                 <img src={config.image} alt={config.imageAlt} width="1200" height="1200" fetchPriority="high" className="h-full w-full object-cover" />
               </div>
@@ -267,14 +271,14 @@ export default function SourcingServicePage({ kind }: { kind: SourcingServiceKin
         <section id="service-scope" className="scroll-mt-24 border-b border-slate-200 bg-white py-16 sm:py-20">
           <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
             <div>
-              {!compactInspection && <p className="text-xs font-black uppercase tracking-[0.18em] text-[var(--ddnz-purple-strong)]">01 · {copy.useTitle}</p>}
+              {!aligned && <p className="text-xs font-black uppercase tracking-[0.18em] text-[var(--ddnz-purple-strong)]">01 · {copy.useTitle}</p>}
               <h2 className="mt-4 max-w-lg text-3xl font-black tracking-[-0.035em] sm:text-4xl">{copy.useTitle}</h2>
               <ul className="mt-7 space-y-5">
                 {copy.useCases.map((item) => <li key={item} className="flex gap-3 text-sm font-semibold leading-6 text-slate-700"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--ddnz-purple)]" aria-hidden="true" />{item}</li>)}
               </ul>
             </div>
             <div className="sd-output border-t-4 border-[var(--ddnz-coral)] bg-[#fff8f4] p-6 sm:p-8">
-              {!compactInspection && <p className="text-xs font-black uppercase tracking-[0.18em] text-[var(--ddnz-coral-strong)]">02 · {copy.outputTitle}</p>}
+              {!aligned && <p className="text-xs font-black uppercase tracking-[0.18em] text-[var(--ddnz-coral-strong)]">02 · {copy.outputTitle}</p>}
               <h2 className="mt-4 text-3xl font-black tracking-[-0.035em]">{copy.outputTitle}</h2>
               <ul className="mt-7 divide-y divide-[#edd8cf]">
                 {copy.outputs.map((item, index) => <li key={item} className="flex gap-4 py-4 text-sm font-bold leading-6 text-slate-800"><span className="font-mono text-xs text-[var(--ddnz-coral-strong)]">0{index + 1}</span>{item}</li>)}
@@ -291,9 +295,9 @@ export default function SourcingServicePage({ kind }: { kind: SourcingServiceKin
 
         <section className="sd-process bg-[#eef2f6] py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            {!compactInspection && <p className="text-xs font-black uppercase tracking-[0.18em] text-[var(--ddnz-purple-strong)]">03 · {processLabels[language]}</p>}
+            {!aligned && <p className="text-xs font-black uppercase tracking-[0.18em] text-[var(--ddnz-purple-strong)]">03 · {processLabels[language]}</p>}
             <h2 className="mt-4 max-w-2xl text-3xl font-black tracking-[-0.035em] sm:text-4xl">{copy.sequenceTitle}</h2>
-            {compactInspection ? <ServiceProcessList steps={copy.sequence.map(({ title, body }) => ({ title, summary: body }))} /> : <ol className="mt-10 grid gap-px overflow-hidden border border-slate-200 bg-slate-200 md:grid-cols-2 lg:grid-cols-4">
+            {aligned ? <ServiceProcessList steps={copy.sequence.map(({ title, body }) => ({ title, summary: body }))} /> : <ol className="mt-10 grid gap-px overflow-hidden border border-slate-200 bg-slate-200 md:grid-cols-2 lg:grid-cols-4">
               {copy.sequence.map((item, index) => {
                 const Icon = sequenceIcons[index] || ShieldCheck;
                 return <li key={item.title} className="bg-white p-6 sm:p-7">
