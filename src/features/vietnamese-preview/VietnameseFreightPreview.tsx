@@ -5,6 +5,8 @@ import { LanguageProvider } from '../../contexts/LanguageContext';
 import HomepageMain from '../../pages/HomepageMain';
 import HomepageSections from '../../pages/HomepageSections';
 import LocalizedCountryFreightContent, { vietnameseFreightTrail } from '../freight/candidate-markets/LocalizedCountryFreightContent';
+import CoastalMarketContent from '../freight/candidate-markets/CoastalMarketContent';
+import { getCoastalMarketCopy, type CoastalMarket } from '../freight/candidate-markets/coastalMarketCopy';
 import { localizedCountryMarket } from '../freight/candidate-markets/country-locales';
 import type { CandidateCountry } from '../freight/candidate-markets/model';
 import FilmGuideContent from '../film-guide/FilmGuideContent';
@@ -25,7 +27,7 @@ import VietnameseSitePage, { VietnameseSiteHeader, VietnameseSiteFooter, vietnam
 import { sitePages } from './sitePages';
 import VietnameseCountryPage, { vietnamCountryFaq } from './VietnameseCountryPage';
 import VietnameseCorePages, { vietnameseLabels, vietnamesePageCopy } from './VietnameseCorePages';
-import { vietnameseRoutes as route, vietnameseFoodRoutes, vietnameseFilmGuideRoutes, vietnameseFreightMarketRoutes, vietnameseRouteFor } from './routes.mjs';
+import { vietnameseRoutes as route, vietnameseFoodRoutes, vietnameseFilmGuideRoutes, vietnameseFreightMarketRoutes, vietnameseCoastalMarketRoutes, vietnameseRouteFor } from './routes.mjs';
 import '../freight/freight.css';
 import '../freight/gulf-stories.css';
 import '../freight/candidate-markets/candidate.css';
@@ -34,6 +36,12 @@ import { freightDescription, freightTitle, modes, quotePath, scopes } from './co
 
 const quoteTitle = 'Yêu cầu báo giá vận chuyển Trung Quốc – Việt Nam';
 const site = 'https://www.ddnzglobal.com';
+
+function coastalForPath(path: string) {
+  if (!vietnameseCoastalMarketRoutes.includes(path)) return null;
+  const country = path.slice('/vi/shipping-from-china-to-'.length, -1) as CoastalMarket;
+  return { country, copy: getCoastalMarketCopy(country, 'vi') };
+}
 
 function marketForPath(path: string) {
   if (!vietnameseFreightMarketRoutes.includes(path)) return null;
@@ -75,11 +83,15 @@ function PreviewMeta({ path }: { path: string }) {
   const calculator = path === route.filmCalculator;
   const homepage = path === route.home;
   const freightMarket = marketForPath(path);
+  const coastal = coastalForPath(path);
+  const destination = coastal?.copy.name ?? freightMarket?.market.name ?? (country ? 'Việt Nam' : null);
+  const marketCountry = coastal?.country ?? freightMarket?.country;
+  const marketFaq = coastal?.copy.faq ?? freightMarket?.market.copy.questions;
   const food = foodForPath(path);
   const guide = vietnameseFilmGuideRoutes.includes(path) ? filmGuideText('vi', filmGuideKind(path)) : null;
   const page = sitePages[path];
-  const title = freightMarket ? freightMarket.market.copy.title : guide ? guide.title : food ? food.title : homepage ? vietnameseHomeMeta.heading : country ? freightTitle : quote ? quoteTitle : calculator ? vietnameseCalculatorMeta.title.replace(' | DDNZ', '') : (page ?? vietnamesePageCopy[path]).title;
-  const description = freightMarket ? freightMarket.market.copy.intro : guide ? guide.intro : food ? food.intro : homepage ? vietnameseHomeMeta.description : country ? freightDescription : quote ? 'Chuẩn bị yêu cầu mua hàng, kiểm hàng hoặc vận chuyển từ Trung Quốc bằng tiếng Việt.' : calculator ? vietnameseCalculatorMeta.description : (page ?? vietnamesePageCopy[path]).description;
+  const title = coastal?.copy.searchTitle ?? (freightMarket ? freightMarket.market.copy.title : guide ? guide.title : food ? food.title : homepage ? vietnameseHomeMeta.heading : country ? freightTitle : quote ? quoteTitle : calculator ? vietnameseCalculatorMeta.title.replace(' | DDNZ', '') : (page ?? vietnamesePageCopy[path]).title);
+  const description = coastal?.copy.description ?? (freightMarket ? freightMarket.market.copy.intro : guide ? guide.intro : food ? food.intro : homepage ? vietnameseHomeMeta.description : country ? freightDescription : quote ? 'Chuẩn bị yêu cầu mua hàng, kiểm hàng hoặc vận chuyển từ Trung Quốc bằng tiếng Việt.' : calculator ? vietnameseCalculatorMeta.description : (page ?? vietnamesePageCopy[path]).description);
   useEffect(() => {
     document.documentElement.lang = 'vi';
     document.documentElement.dir = 'ltr';
@@ -98,19 +110,19 @@ function PreviewMeta({ path }: { path: string }) {
   }, [title, description]);
   const parent = country || [route.lcl,route.air,route.ddp].some(item=>item===path) ? route.sea
     : [route.supplier,route.inspection,route.consolidation].some(item=>item===path) ? route.sourcing : '';
-  const crumbs = freightMarket ? vietnameseFreightTrail(freightMarket.country, freightMarket.market.name).map(item=>[item.name,item.path]) : guide ? guideCrumbs(path, guide.title) : food ? foodCrumbs(path, food.title) : page ? vietnameseSiteBreadcrumbs(path).map(crumb=>[crumb.name,crumb.path]) : [['Trang chủ', route.home], ...(parent ? [[vietnameseLabels[parent],parent]] : []),
+  const crumbs = marketCountry && destination ? vietnameseFreightTrail(marketCountry, destination).map(item=>[item.name,item.path]) : guide ? guideCrumbs(path, guide.title) : food ? foodCrumbs(path, food.title) : page ? vietnameseSiteBreadcrumbs(path).map(crumb=>[crumb.name,crumb.path]) : [['Trang chủ', route.home], ...(parent ? [[vietnameseLabels[parent],parent]] : []),
     ...(path===route.home ? [] : [[country ? 'Việt Nam' : calculator ? 'Tính chi phí kính cường lực' : vietnameseLabels[path], path]])];
   const schema = {
     '@context':'https://schema.org', '@graph':[
-      { '@type':quote ? 'ContactPage' : country || freightMarket ? 'Service' : food ? 'CollectionPage' : page?.kind ?? 'WebPage', name:title, description,
-        url:site+path, inLanguage:'vi', ...((country || freightMarket) && {
-          areaServed: freightMarket?.market.name ?? 'Việt Nam', provider:{'@type':'Organization',name:'Heaven Born'},
+      { '@type':quote ? 'ContactPage' : destination ? 'Service' : food ? 'CollectionPage' : page?.kind ?? 'WebPage', name:title, description,
+        url:site+path, inLanguage:'vi', ...(destination && {
+          areaServed: destination, provider:{'@type':'Organization',name:'Heaven Born'},
         }) },
       ...(crumbs.length ? [{ '@type':'BreadcrumbList', itemListElement:crumbs.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item:site+item})) }] : []),
       ...(food ? localizedFoodSchema(food, 'vi')['@graph'].filter(item=>item['@type']==='ItemList') : []),
       ...(homepage ? [{ '@type':'FAQPage', mainEntity:getLocalizedHomeFaqs('vi').map(({ question, answer }) =>
         ({ '@type':'Question', name:question, acceptedAnswer:{ '@type':'Answer', text:answer } })) }] : []),
-      ...(freightMarket?.market.copy.questions?.length ? [{'@type':'FAQPage',mainEntity:freightMarket.market.copy.questions.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}] : []),
+      ...(marketFaq?.length ? [{'@type':'FAQPage',mainEntity:marketFaq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}] : []),
       ...(country ? [{'@type':'FAQPage',mainEntity:vietnamCountryFaq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}] : []),
     ],
   };
@@ -122,7 +134,8 @@ function QuotePage() {
   const equipmentPlan = ['food_processing', 'food_processing_standing_grinders', 'film_guide'].includes(params.get('source') ?? '')
     ? params.get('overviewBrief') : null;
   const initialMode = modes.find(mode=>mode.id===(params.get('shipmentType')?.toLowerCase() || ((params.get('freightPreference')==='Air' || params.get('source')==='air_freight') ? 'air' : '')));
-  const initialScope = params.get('deliveryScope')==='door' ? 'door' : params.get('deliveryScope')==='terminal' ? 'port' : '';
+  const requestedScope = params.get('deliveryScope');
+  const initialScope = requestedScope === 'terminal' ? 'port' : scopes.find(scope => scope.id === requestedScope)?.id ?? '';
   const intents = [
     ['Freight Export','Vận chuyển hàng'],
     ['Product Sourcing','Mua hàng sỉ hoặc đặt sản xuất'],
@@ -202,6 +215,7 @@ function QuotePage() {
 export default function VietnameseFreightPreview() {
   const path = vietnameseRouteFor(location.pathname) ?? route.home;
   const freightMarket = marketForPath(path);
+  const coastal = coastalForPath(path);
   const food = foodForPath(path);
   const guide = vietnameseFilmGuideRoutes.includes(path) ? filmGuideText('vi', filmGuideKind(path)) : null;
   return <div className="ddnz-home vi-freight" lang="vi">
@@ -212,6 +226,7 @@ export default function VietnameseFreightPreview() {
       </VietnameseHomepageScope.Provider>
     </LanguageProvider></BrowserRouter> : path === route.quote ? <QuotePage /> : path === route.country ? <VietnameseCountryPage />
       : freightMarket ? <LocalizedCountryFreightContent key={path} locale="vi" {...freightMarket} />
+      : coastal ? <CoastalMarketContent key={path} country={coastal.country} locale="vi" />
       : food ? <LocalizedFoodContent key={path} page={food} locale="vi" breadcrumbs={
         <ViCatalogueBreadcrumbs items={foodCrumbs(path, food.title)} className="fp-breadcrumb" path={path}/>
       } />

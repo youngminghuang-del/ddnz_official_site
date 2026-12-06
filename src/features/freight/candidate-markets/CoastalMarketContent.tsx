@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, useState } from 'react';
 import { ArrowDown } from 'lucide-react';
 import { CountryGatewayMap } from '../../../components/FreightRouteMap';
 import { getCoastalMarketCopy, type CoastalMarket } from './coastalMarketCopy';
@@ -6,9 +6,15 @@ import { ThaiBreadcrumbs } from '../../thai-preview/pageIdentity';
 import { thaiRoutes } from '../../thai-preview/routes.mjs';
 import { candidatePrefix, candidateTrail } from './model';
 import { SeaDeliveryOptions, SeaEvidenceGallery } from './SeaDeliverySections';
+import { vietnameseFreightTrail } from './LocalizedCountryFreightContent';
 
 const sections = ['quotation', 'cost-transit', 'preparation', 'route-photos'] as const;
 const labels = {
+  vi: {
+    breadcrumb: 'Đường dẫn', nav: 'Trong trang này', sections: ['Điểm nhận hàng', 'Cước và tuyến', 'Kiểm tra trước khi đặt chỗ', 'Ảnh tham khảo'],
+    faq: 'Câu hỏi thường gặp', final: 'Gửi thông tin để nhận báo giá',
+    provider: 'Heaven Born đánh giá phạm vi vận chuyển quốc tế. DDNZ điều phối mua hàng và bàn giao tại Trung Quốc.',
+  },
   th: {
     breadcrumb: 'เส้นทางหน้าเว็บ', nav: 'หัวข้อในหน้านี้', sections: ['ขอราคา', 'ค่าขนส่งและเส้นทาง', 'ตรวจข้อมูลก่อนจอง', 'ภาพอ้างอิง'],
     faq: 'คำถามที่พบบ่อย', final: 'ส่งรายละเอียดเพื่อขอราคา',
@@ -35,8 +41,10 @@ export default function CoastalMarketContent({ country, locale }: { country: Coa
   const copy = getCoastalMarketCopy(country, locale);
   const label = labels[locale];
   const thai = locale === 'th';
-  const prefix = thai ? '/th' : candidatePrefix(locale);
-  const trail = thai ? [] : candidateTrail(country, locale);
+  const vietnamese = locale === 'vi';
+  const prefix = vietnamese ? '/vi' : thai ? '/th' : candidatePrefix(locale);
+  const trail = vietnamese ? vietnameseFreightTrail(country,copy.name) : thai ? [] : candidateTrail(country, locale);
+  const [active, setActive] = useState<string>(sections[0]);
 
   return (
     <main id="main-content" className="country-editorial gulf-page candidate-freight" lang={locale === 'zh' ? 'zh-CN' : locale} data-country-cargo-planning={country}>
@@ -61,8 +69,10 @@ export default function CoastalMarketContent({ country, locale }: { country: Coa
             <CountryGatewayMap country={country} locale={locale} destination={copy.name}/>
           </div>
         </header>
-        <nav className="gulf-chapters" aria-label={label.nav}>
-          {sections.map((id, index) => <a key={id} href={'#' + id}>{label.sections[index]}</a>)}
+        <nav className={vietnamese ? 'gulf-chapters vi-numbered-chapters' : 'gulf-chapters'} aria-label={label.nav}>
+          {sections.map((id, index) => <a key={id} href={'#' + id} aria-current={vietnamese && active === id ? 'location' : undefined}
+            onClick={vietnamese ? () => setActive(id) : undefined}>
+            {vietnamese && <span aria-hidden="true">0{index + 1} · </span>}{label.sections[index]}</a>)}
         </nav>
         <section id="quotation" className="gulf-section">
           <h2>{copy.quoteHeading}</h2>

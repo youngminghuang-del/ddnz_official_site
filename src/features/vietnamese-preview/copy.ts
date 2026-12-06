@@ -8,6 +8,7 @@ export const modes = [
 ] as const;
 export const scopes = [
   { id: 'port', title: 'Nhận hàng tại cảng hoặc sân bay' },
+  { id: 'warehouse', title: 'Bàn giao tại kho chỉ định' },
   { id: 'door', title: 'Giao đến kho hoặc nhà máy' },
 ] as const;
 export const documents = [

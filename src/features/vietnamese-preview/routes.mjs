@@ -32,7 +32,9 @@ export const vietnameseFilmGuideRoutes = [
 ];
 export const vietnameseFreightMarketRoutes = ['egypt','guatemala','uganda','new-zealand','syria']
  .map(country => '/vi/shipping-from-china-to-' + country + '/');
-export const vietnameseImplementedRoutes = new Set([...Object.values(vietnameseRoutes), ...vietnameseFoodRoutes, ...vietnameseFilmGuideRoutes, ...vietnameseFreightMarketRoutes]);
+export const vietnameseCoastalMarketRoutes = ['sri-lanka','greece','portugal']
+ .map(country => '/vi/shipping-from-china-to-' + country + '/');
+export const vietnameseImplementedRoutes = new Set([...Object.values(vietnameseRoutes), ...vietnameseFoodRoutes, ...vietnameseFilmGuideRoutes, ...vietnameseFreightMarketRoutes, ...vietnameseCoastalMarketRoutes]);
 export const vietnamesePlannedRoutes = new Set(Object.values(thaiRoutes).map(path => path.replace(/^\/th\//, '/vi/')));
 vietnamesePlannedRoutes.add('/vi/shipping-from-china-to-portugal/');
 

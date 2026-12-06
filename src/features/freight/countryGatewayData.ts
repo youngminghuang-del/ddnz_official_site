@@ -291,7 +291,10 @@ export function countryGatewayLabels(country: string, language: Language | 'th' 
   const names: Record<string, readonly string[]> = {
    egypt: ['Cảng Alexandria', 'Cảng El Dekheila', 'Cairo'],
    guatemala: ['Cảng Puerto Quetzal', 'Thành phố Guatemala (giao đường bộ)'],
+   greece: ['Cảng Piraeus', 'Cảng Thessaloniki'],
    'new-zealand': ['Cảng Auckland', 'Cảng Tauranga', 'Cảng Lyttelton'],
+   portugal: ['Cảng Sines', 'Cảng Leixões', 'Lisbon'],
+   'sri-lanka': ['Cảng Colombo', 'Kandy (giao đường bộ)'],
    syria: ['Cảng Latakia', 'Cảng Tartus', 'Damascus (giao đường bộ)'],
    uganda: ['Cửa khẩu Malaba', 'Kampala', 'Sân bay quốc tế Entebbe (EBB)'],
   };

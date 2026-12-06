@@ -51,6 +51,7 @@ export function vietnameseFreightTrail(country: CandidateCountry, name: string) 
   const labels: Record<string, string> = {
     '/services/sea-freight/': 'Vận tải biển',
     '/shipping-from-china-to-central-america/': 'Vận chuyển đến Trung Mỹ',
+    '/shipping-from-china-to-europe/': 'Vận chuyển đến châu Âu',
     '/shipping-from-china-to-middle-east/': 'Vận chuyển đến Trung Đông',
   };
   return [
