@@ -4,6 +4,7 @@ import regional from './regionalPhotoCopy.json';
 import labels from './routePhotoCopy.json';
 
 const inspection = {
+  th: { caption: 'ตรวจพาเลตชิ้นส่วนดุมล้อ', alt: 'พนักงานคลังสองคนตรวจดุมล้อที่พันฟิล์มไว้บนพาเลต', detail: 'บันทึกจำนวนพาเลต สภาพบรรจุภัณฑ์ และชื่อผู้ติดต่อก่อนส่งมอบสินค้า' },
   en: { caption: 'Wheel-hub pallet inspection', alt: 'Two warehouse workers checking wrapped wheel hubs on a pallet', detail: 'Record the pallet count, condition and receiving contact before handing over the load.' },
   zh: { caption: '轮毂托盘检查', alt: '两位仓库人员检查托盘上缠膜固定的轮毂', detail: '交接前记录托盘数量、包装状况及收货联系人。' },
   es: { caption: 'Inspección de un palé de cubos de rueda', alt: 'Dos operarios revisan cubos de rueda envueltos en film sobre un palé', detail: 'Antes de la entrega, anote el número de palés, su estado y el contacto de recepción.' },
@@ -12,11 +13,11 @@ const inspection = {
   ar: { caption: 'فحص منصة نقالة تحمل صُرر عجلات', alt: 'عاملان يفحصان صُرر عجلات ملفوفة على منصة نقالة', detail: 'قبل تسليم الشحنة، سجّل عدد المنصات وحالتها وبيانات مسؤول الاستلام.' },
   pt: { caption: 'Inspeção do palete de cubos de roda', alt: 'Dois operários conferem cubos de roda protegidos com filme sobre um palete', detail: 'Antes da entrega, registre o número de paletes, o estado deles e o contato de recebimento.' },
   tr: { caption: 'Tekerlek poyrası paletinin kontrolü', alt: 'Palet üzerindeki streç filmle sarılmış tekerlek poyralarını kontrol eden iki çalışan', detail: 'Yükü teslim etmeden önce palet adedini, durumunu ve teslim alacak kişinin iletişim bilgilerini kaydedin.' },
-} satisfies Record<Language, {caption: string; alt: string; detail: string}>;
+} satisfies Record<Language | 'th', {caption: string; alt: string; detail: string}>;
 
 const inspectionPhoto = '/images/freight/route-photo-stories/kg-pallet-handoff';
 
-export function CentralAsiaInspectionCard({ locale }: { locale: Language }) {
+export function CentralAsiaInspectionCard({ locale }: { locale: Language | 'th' }) {
   const { caption, alt, detail } = inspection[locale];
   return <article><img src={inspectionPhoto + '-760.webp'}
     srcSet={inspectionPhoto + '-384.webp 384w, ' + inspectionPhoto + '-760.webp 760w'}
@@ -42,10 +43,17 @@ const tashkentLoading = {
   tr: { caption: 'Jiaozhou’da Taşkent sevkiyatı için yükleme', alt: 'Kamyon römorkuna koli yükleyen çalışan', detail: 'Bu karayolu sevkiyatında ekip, araç yola çıkmadan önce kolileri ve yükleme sırasını kontrol etti.' },
 };
 
-export function CentralAsiaCountryPhotos({ country, locale }: { country: string; locale: 'pt' | 'tr' }) {
+const thaiPhotos = {
+  'tj-pallet-restraint': {alt:'พาเลตพร้อมอุปกรณ์ยึดกันเคลื่อน',caption:'ยึดพาเลตก่อนรถออก',detail:'ตรวจวิธียึด น้ำหนักรวม และตำแหน่งวางให้ขนและถ่ายได้ตามแผน'},
+  'tj-forklift-transfer': {alt:'รถยกเคลื่อนพาเลตระหว่างพื้นที่รับและจุดบรรทุก',caption:'ตรวจช่องรถยกเมื่อถ่ายสินค้า',detail:'ระบุฐานพาเลตและวิธียกให้ทีมต้นทางกับทีมส่งต่อใช้ข้อมูลเดียวกัน'},
+  'kg-road-loading': {alt:'คนงานบรรทุกกล่องในรถที่ต้นทาง',caption:'บรรทุกที่เจียวโจวเพื่อส่งไปทาชเคนต์',detail:'ทีมต้นทางตรวจนับกล่องและลำดับวางสินค้าก่อนรถออก'},
+  'kg-pallet-handoff':inspection.th,
+};
+
+export function CentralAsiaCountryPhotos({ country, locale }: { country: string; locale: 'pt' | 'tr' | 'th' }) {
   const entries = casePhotos[country];
   if (!entries) return null;
-  return <div className="route-depth-inner"><FreightPhotoStory entries={entries} copy={{
+  return <div className="route-depth-inner"><FreightPhotoStory entries={entries} copy={locale==='th'?{credit:'ที่มาของภาพ',adjustment:'ปรับขนาดภาพเพื่อแสดงบนเว็บไซต์',photos:thaiPhotos}:{
     credit: labels[locale].credit,
     adjustment: labels[locale].adjustment,
     photos: {

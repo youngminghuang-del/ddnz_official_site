@@ -2116,7 +2116,9 @@ function run() {
       const matches = allPaths.filter(entry => entry.path === base);
       if (matches.length !== 1) throw new Error(`Expected a single language group for ${route}`);
       const entry = matches[0];
-      const existingLocales = entry.languages || languages;
+      // English phone catalogues are finalized by the overlay later in the pipeline.
+      const existingLocales = (base === 'screen-protectors' || base.startsWith('screen-protectors/'))
+        ? overviewLanguages : entry.languages || languages;
       if (new Set(existingLocales).size < 2) throw new Error(`Thai equivalent requires an existing multilingual group: ${route}`);
       thaiSourceLanguages.set(base, existingLocales);
       entry.languages = [...existingLocales, 'th'];

@@ -1,4 +1,5 @@
 import type {CandidateLocale} from './model';
+import { thaiUsEvidence } from './us-th';
 import evidence from './usEvidenceCopy.json';
 
 const photos = {
@@ -7,15 +8,15 @@ const photos = {
  rail: {file:'long-beach-intermodal-transfer.webp', width:1120, height:620},
 } as const;
 
-export function UsFreightPhoto({locale, kind}: {locale: CandidateLocale; kind: keyof typeof photos}) {
+export function UsFreightPhoto({locale, kind}: {locale: CandidateLocale | 'th'; kind: keyof typeof photos}) {
  const photo = photos[kind];
- const [alt, caption] = evidence[locale].photos[kind];
+ const [alt, caption] = (locale==='th'?thaiUsEvidence:evidence[locale]).photos[kind];
  return <figure className="candidate-us-freight-photo" data-us-freight-photo={kind}>
   <img src={`/images/freight/united-states/${photo.file}`} alt={alt} width={photo.width} height={photo.height} loading="lazy" decoding="async"/>
   <figcaption>{caption}</figcaption>
  </figure>;
 }
 
-export function UsFreightPhotoCreditsLink({locale}: {locale: CandidateLocale}) {
- return <a className="candidate-us-photo-credit-link" data-native-navigation="" href="/media-credits/us-freight/">{evidence[locale].photoCredits}</a>;
+export function UsFreightPhotoCreditsLink({locale}: {locale: CandidateLocale | 'th'}) {
+ return <a className="candidate-us-photo-credit-link" data-native-navigation="" href="/media-credits/us-freight/">{(locale==='th'?thaiUsEvidence:evidence[locale]).photoCredits}</a>;
 }

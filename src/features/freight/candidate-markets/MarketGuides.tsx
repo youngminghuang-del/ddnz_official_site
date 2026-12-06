@@ -7,6 +7,7 @@ import eastAfricaCopy from './eastAfricaCopy.json';
 import guide from './marketGuideCopy.json';
 import evidence from './usEvidenceCopy.json';
 import { UsFreightPhoto } from './UsFreightPhotos';
+import { thaiUsEvidence } from './us-th';
 import { UsFreightReference } from './UsFreightReference';
 import { candidateCopy, isEastAfrica, isSeaCandidate, seaCountryCopy, seaMarketBadges, type StandardCandidateCountry, type CandidateLocale } from './model';
 
@@ -73,7 +74,7 @@ export function MarketRateOverview({ country, locale, rows, presentation }: {
  const originCodes = [...new Set(selected.map(row => row.origin))];
  const originLabels = originCodes.map(origin => presentation?.originName(origin) ?? (origins[origin] || origin));
  return <section id="cost-transit" className="gulf-section candidate-market-guide" aria-labelledby="cost-transit-title">
-  <h2 id="cost-transit-title">{country === 'united-states' ? evidence[siteLocale].title : c.costTitle.replace('{port}', presentation?.port ?? (country === 'south-africa' ? southAfricaCopy[siteLocale].durban : isEastAfrica(country) ? eastAfricaCopy[country][siteLocale].port : ports[country][siteLocale]))}</h2>
+  <h2 id="cost-transit-title">{country === 'united-states' ? (locale==='th'?thaiUsEvidence.title:evidence[siteLocale].title) : c.costTitle.replace('{port}', presentation?.port ?? (country === 'south-africa' ? southAfricaCopy[siteLocale].durban : isEastAfrica(country) ? eastAfricaCopy[country][siteLocale].port : ports[country][siteLocale]))}</h2>
   {selected.length>0 && <>
    <div className="candidate-rate-summary">
     <div className="candidate-rate-transit">
@@ -97,7 +98,7 @@ export function MarketRateOverview({ country, locale, rows, presentation }: {
    </table>}
    <p>{c.scope}</p>
   </>}
-  {country === 'united-states' && <UsFreightReference locale={siteLocale} />}
+  {country === 'united-states' && <UsFreightReference locale={locale} />}
   <p>{c.other}</p>
  </section>;
 }

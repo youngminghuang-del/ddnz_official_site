@@ -48,7 +48,7 @@ export function readHandoff(storage, search, now = Date.now(), displayLocale = u
       if (!plan || plan.locale !== query.get('phoneLocale') || plan.state.destination !== query.get('dest')) return null;
       // Bind the source query to the saved plan first. A quote-page language
       // change may then translate labels without changing buyer-entered text.
-      return ['zh','es','ar','ru','fr','pt','tr'].includes(displayLocale)
+      return ['zh','es','ar','ru','fr','pt','tr','th'].includes(displayLocale)
         ? validateLocalizedHandoff({ ...plan, locale: displayLocale }, now) : plan;
     } catch { return null; }
   }

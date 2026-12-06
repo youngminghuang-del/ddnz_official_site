@@ -1,3 +1,4 @@
+import { thaiSouthAfrica } from './africa-th';
 import {Clock3, Ship} from 'lucide-react';
 import copy from './southAfricaCopy.json';
 import type {CandidateLocale} from './model';
@@ -5,8 +6,8 @@ import type {CandidateLocale} from './model';
 const sailingSource = 'https://www.cma-cgm.com/ebusiness/schedules/line-services/schedules/SHAKA2?Direction=Next&LastPageIndex=1';
 const nanshaSource = 'https://www.jhz56.com/en/lanes/nansha-to-durban.html';
 
-export function SouthAfricaFreightReference({locale}: {locale: CandidateLocale}) {
- const c = copy[locale];
+export function SouthAfricaFreightReference({locale}: {locale: CandidateLocale | 'th'}) {
+ const c = (locale==='th'?thaiSouthAfrica:copy[locale]);
  return <section id="cost-transit" className="gulf-section candidate-market-guide" aria-labelledby="cost-transit-title">
   <h2 id="cost-transit-title">{c.ratesTitle}</h2>
   <div className="candidate-policy-grid">

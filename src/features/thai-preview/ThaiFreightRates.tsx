@@ -1,3 +1,5 @@
+import { localizedDestination } from '../freight/locales/index.mjs';
+import type { StandardCandidateCountry } from '../freight/candidate-markets/model';
 import { MarketRateOverview } from '../freight/candidate-markets/MarketGuides';
 import FreightRatePreview, { type FreightRatePresentation } from '../freight/rates/FreightRatePreview';
 import { thaiRoutes } from './routes.mjs';
@@ -90,20 +92,30 @@ export function thaiFreightReference(params: URLSearchParams) {
   };
 }
 
-export function ThaiMarketRatePreview({country,name}:{country:string;name:string}) {
+const marketOverview = {
+  costTitle: 'ค่าขนส่งและระยะเวลาเดินเรือไป{port}', sailing: 'ระยะเวลาเดินเรือ', days: 'วัน',
+  routes: 'รายการอ้างอิง', main: 'ค่าขนส่งทางเรือ (USD ต่อตู้)', reference,
+  origins: 'ท่าเรือต้นทางในตัวอย่าง', scope,
+  other: 'กรณีส่งไม่เต็มตู้ ให้แจ้งปริมาตร น้ำหนัก และจุดรับสินค้าที่คลังแยกสินค้า ส่วนการขนส่งทางอากาศให้แจ้งขนาดบรรจุและน้ำหนักเพื่อคำนวณค่าขนส่งแยกต่างหาก',
+};
+
+export function ThaiMarketRatePreview({country,name,overview}:{country:string;name:string;overview?:{country:StandardCandidateCountry;port:string}}) {
   const localized: FreightRatePresentation = {
     ...presentation,
-    countryName: () => name,
+    countryName: value => localizedDestination(value,'th') || name,
     quoteHref: ({origin,port,container,reference:row}) => {
       const query = new URLSearchParams({
         leadGoal:'Freight Export', source:'international_country', shipmentType:'FCL',
-        destinationText:name+' · '+port, originText:presentation.originName(origin), container,
+        destinationText:port && name!==port ? name+' · '+port : name, originText:presentation.originName(origin), container,
         notes:[reference,row].filter(Boolean).join(' · '),
       });
       return thaiRoutes.quote+'?'+query;
     },
   };
-  return <FreightRatePreview context={country} locale="th" presentation={localized}/>;
+  return <FreightRatePreview context={country} locale="th" presentation={localized} renderOverview={overview && (payload =>
+    <MarketRateOverview country={overview.country} locale="th" rows={payload?.rows ?? []}
+      presentation={{port:overview.port,originLabel:'ท่าเรือต้นทาง',originName:presentation.originName,copy:marketOverview}} />
+  )}/>;
 }
 
 export default function ThaiFreightRates() {
@@ -111,12 +123,7 @@ export default function ThaiFreightRates() {
     renderOverview={payload => (
       <MarketRateOverview country="thailand" locale="th" rows={payload?.rows ?? []} presentation={{
         port: 'แหลมฉบัง', originLabel: 'ท่าเรือต้นทาง', originName: presentation.originName,
-        copy: {
-          costTitle: 'ค่าขนส่งและระยะเวลาเดินเรือไป{port}', sailing: 'ระยะเวลาเดินเรือ', days: 'วัน',
-          routes: 'รายการอ้างอิง', main: 'ค่าขนส่งทางเรือ (USD ต่อตู้)', reference,
-          origins: 'ท่าเรือต้นทางในตัวอย่าง', scope,
-          other: 'กรณีส่งไม่เต็มตู้ ให้แจ้งปริมาตร น้ำหนัก และจุดรับสินค้าที่คลังแยกสินค้า ส่วนการขนส่งทางอากาศให้แจ้งขนาดบรรจุและน้ำหนักเพื่อคำนวณค่าขนส่งแยกต่างหาก',
-        },
+        copy: marketOverview,
       }} />
     )} />;
 }

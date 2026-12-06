@@ -1,3 +1,10 @@
+import FilmGuideContent from '../film-guide/FilmGuideContent';
+import MobileContent from '../mobile-sourcing/MobileContent.jsx';
+import LocalizedCalculator from '../screen-protectors/LocalizedCalculator.jsx';
+import LocalizedScreenProtectorContent from '../screen-protectors/LocalizedScreenProtectorContent.jsx';
+import PowerGuideContent from '../outdoor-sourcing/PowerGuideContent.jsx';
+import OutdoorContent from '../outdoor-sourcing/OutdoorContent.jsx';
+import {outdoorCategoryFromSearch, outdoorCategorySearch} from '../outdoor-sourcing/navigation.mjs';
 import LocalizedPowerPage from '../portable-power-catalogue/LocalizedPowerPage';
 import LocalizedCoolingContent from '../outdoor-sourcing/LocalizedCoolingContent.jsx';
 import InductionCookingContent from '../commercial-kitchen/InductionCookingContent';
@@ -16,15 +23,27 @@ import BuyerGuideContent from '../buyer-guides/BuyerGuideContent.jsx';
 import LegalModal from '../../components/LegalModal';
 import { useEffect, useState } from 'react';
 import ThaiFullInquiry from '../inquiry/ThaiFullInquiry';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import HomepageMain from '../../pages/HomepageMain';
 import HomepageSections from '../../pages/HomepageSections';
 import { ThaiHomepageScope } from './homeLocale';
 import { isPortMarketCountry } from '../freight/candidate-markets/portMarkets';
 import { PortMarketContent } from '../freight/candidate-markets/PortMarketContent';
-import { thaiRoutes } from './routes.mjs';
+import ThaiCentralAsiaCountryContent from '../freight/ThaiCentralAsiaCountryContent';
+import ThaiGulfCountryContent from '../freight/ThaiGulfCountryContent';
+import ThaiLatinCountryContent from '../freight/ThaiLatinCountryContent';
+import MarketLocalizedContent from '../freight/MarketLocalizedContent';
+import UsedGoodsContent from '../freight/UsedGoodsContent';
+import { thaiGulfRoutes,thaiLatinRoutes,thaiUsedGoodsRoutes,thaiLandCountryRoutes,thaiRouteCountryRoutes, thaiRegionRoutes, thaiRoutes } from './routes.mjs';
+import CentralAsiaOverviewContent from '../freight/CentralAsiaOverviewContent';
+import ThaiRouteCountryContent from '../freight/candidate-markets/ThaiRouteCountryContent';
+import ThaiRegionContent from '../freight/ThaiRegionContent';
 import AudioContent from '../audio/AudioContent';
 import AudioCategoryContent from '../audio/AudioCategoryContent';
+import { ElectricTricyclesContent } from '../electric-tricycles/ElectricTricyclesPage';
+import { ElectricUtilityVehiclesContent } from '../electric-utility-vehicles/ElectricUtilityVehiclesPage';
+import LocalizedScootersPage from '../electric-mobility/LocalizedScootersPage';
+import ScooterPartsPage from '../electric-mobility/ScooterPartsPage';
 import LocalizedBicyclesPage from '../electric-bicycles/LocalizedBicyclesPage';
 import LocalizedStoragePage from '../home-storage/LocalizedStoragePage';
 import LocalizedFoodContent from '../food-processing/LocalizedFoodContent';
@@ -57,11 +76,21 @@ import '../commercial-kitchen/styles/kitchen.css';
 import '../commercial-kitchen/styles/localized-kitchen.css';
 import '../freight/market-preparation.css';
 import '../freight/gulf-stories.css';
+import '../freight/market-stories.css';
+import '../freight/used-goods.css';
+import '../freight/used-goods-port-map.css';
 import '../refrigeration/catalogue.css';
 import '../commercial-kitchen/styles/induction-catalogue.css';
 import '../commercial-kitchen/styles/category.css';
 import '../commercial-kitchen/components/shared-kitchen-list.css';
 import '../outdoor-sourcing/outdoor.css';
+import '../outdoor-sourcing/power-guide.css';
+import '../catalogue-additions/supplements.css';
+import '../mobile-sourcing/mobile-sourcing.css';
+import '../mobile-sourcing/bear-glass.css';
+import '../mobile-sourcing/privacy-o-fold.css';
+import '../screen-protectors/phone-localized.css';
+import '../screen-protectors/screen-protectors.css';
 import '../outdoor-sourcing/ac.css';
 import '../outdoor-sourcing/fridge.css';
 import '../outdoor-sourcing/cooling-localized.css';
@@ -78,8 +107,9 @@ const path = (name: string) => name.replace(/\/?$/, '/');
 
 export default function ThaiPreview({ pathname }: { pathname?: string } = {}) {
   const location = useLocation();
+  const navigate = useNavigate();
   const page = path(pathname ?? location.pathname);
-  const { kind: serviceKind, freightService, meta: searchCopy, food, audioIndex, buyer, packageRoute, packageSlug, merchPage, kitchenCategory, cookingGroup, cooling } = thaiPageIdentity(page);
+  const { kind: serviceKind, freightService, meta: searchCopy, food, audioIndex, buyer, packageRoute, packageSlug, merchPage, kitchenCategory, cookingGroup, cooling, mobileId, film, filmGuide, outdoor } = thaiPageIdentity(page);
   const destination = page.match(/^\/th\/shipping-from-china-to-([^/]+)\/$/)?.[1] ?? '';
   const isFreight = page === thaiRoutes.freight;
   const [privacy, setPrivacy] = useState(false);
@@ -101,6 +131,12 @@ export default function ThaiPreview({ pathname }: { pathname?: string } = {}) {
     <ThaiSiteHeader page={page} />
     {page === thaiRoutes.audio ? <AudioContent locale="th" />
       : page === thaiRoutes.portablePower ? <LocalizedPowerPage language="th" />
+      : mobileId ? <MobileContent key={page} pageId={mobileId} locale="th" onPrivacy={()=>setPrivacy(true)} />
+      : filmGuide ? <FilmGuideContent key={page} locale="th" kind={filmGuide} />
+      : page === thaiRoutes.filmCalculator ? <LocalizedCalculator locale="th" breadcrumbs={<ThaiBreadcrumbs route={page} />} />
+      : film ? <LocalizedScreenProtectorContent key={page} page={film} locale="th" />
+      : page === thaiRoutes.powerGuide ? <PowerGuideContent locale="th" />
+      : outdoor ? <OutdoorContent locale="th" category={outdoorCategoryFromSearch(location.search)} onCategoryChange={(category:string,hash:string)=>navigate({pathname:page,search:outdoorCategorySearch(location.search,category),hash})} onPrivacy={()=>setPrivacy(true)} />
       : cooling ? <LocalizedCoolingContent locale="th" kind={cooling.kind} />
       : audioIndex >= 0 ? <AudioCategoryContent index={audioIndex} locale="th" />
       : page === thaiRoutes.refrigeration ? <RefrigerationContent locale="th" />
@@ -115,8 +151,20 @@ export default function ThaiPreview({ pathname }: { pathname?: string } = {}) {
       : page === thaiRoutes.sea ? <SeaInternationalContent locale="th" />
       : page === thaiRoutes.lcl ? <LclInternationalContent locale="th" />
       : page === thaiRoutes.dangerous ? <DgInternationalContent locale="th" />
+      : destination === 'central-asia' ? <CentralAsiaOverviewContent locale="th" />
+      : Object.hasOwn(thaiRegionRoutes, destination) ? <ThaiRegionContent region={destination as Exclude<keyof typeof thaiRegionRoutes,'central-asia'>} />
+      : (destination==='nigeria' || destination==='peru') ? <MarketLocalizedContent country={destination} locale="th" />
+      : Object.hasOwn(thaiGulfRoutes, destination) ? <ThaiGulfCountryContent country={destination as keyof typeof thaiGulfRoutes} />
+      : Object.hasOwn(thaiLatinRoutes, destination) ? <ThaiLatinCountryContent country={destination as keyof typeof thaiLatinRoutes} />
+      : Object.hasOwn(thaiUsedGoodsRoutes, destination) ? <UsedGoodsContent country={destination as keyof typeof thaiUsedGoodsRoutes} locale="th" />
+      : Object.hasOwn(thaiLandCountryRoutes, destination) ? <ThaiCentralAsiaCountryContent country={destination as keyof typeof thaiLandCountryRoutes} />
+      : Object.hasOwn(thaiRouteCountryRoutes, destination) ? <ThaiRouteCountryContent country={destination as keyof typeof thaiRouteCountryRoutes} />
       : isNewMarket(destination) ? <NewMarketContent country={destination} locale="th" />
       : isPortMarketCountry(destination) ? <PortMarketContent country={destination} locale="th" />
+      : page === thaiRoutes.tricycles ? <ElectricTricyclesContent language="th" breadcrumbs={<ThaiBreadcrumbs route={page} className="thai-wrap pt-5" />} />
+      : page === thaiRoutes.utilityVehicles ? <ElectricUtilityVehiclesContent language="th" breadcrumbs={<ThaiBreadcrumbs route={page} className="thai-wrap pt-5" />} />
+      : page === thaiRoutes.scooters ? <LocalizedScootersPage language="th" thaiBreadcrumbs={<ThaiBreadcrumbs route={page} className="thai-wrap pt-5" />} />
+      : page === thaiRoutes.scooterParts ? <ScooterPartsPage thaiBreadcrumbs={<ThaiBreadcrumbs route={page} className="sp-breadcrumb" />} />
       : page === thaiRoutes.bicycles ? <LocalizedBicyclesPage language="th" />
       : page === thaiRoutes.homeStorage ? <LocalizedStoragePage language="th" />
       : destination === 'greece' || destination === 'sri-lanka' ? <CoastalMarketContent country={destination} locale="th" />

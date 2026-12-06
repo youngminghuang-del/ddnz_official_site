@@ -3,6 +3,12 @@ import type { Language } from '../../i18n/translations';
 import { corridorCopy, corridorNodes } from './centralAsiaRouteCopy';
 
 const copy = {
+  th: [
+    'เทียบรถบรรทุกและรถไฟจากจีนไปเอเชียกลาง',
+    'หากหาตู้รถไฟไม่ได้ ให้เทียบรถข้ามแดนตามประเภทสินค้า ด่าน และที่อยู่ปลายทาง ตรวจวันออก ค่าใช้จ่าย และจุดถ่ายสินค้าก่อนจอง',
+    'เทียบรถไฟจีน–เอเชียกลาง จีน–ยุโรป และจีน–รัสเซียตามสถานีที่จอดจริง จุดลงสินค้า พื้นที่ระวาง และรถรับช่วงปลายทาง',
+    'TIR เป็นระบบศุลกากรสำหรับสินค้าผ่านแดนทางถนน ให้ตรวจว่าผู้ขนส่ง ด่าน และชนิดสินค้าเข้าเงื่อนไขหรือไม่ และแยกพิธีการนำเข้ากับภาษีปลายทาง',
+  ],
   zh: [
     '中国到中亚陆运',
     '铁路舱位紧张时，优先评估跨境卡车。按货物、口岸、收货城市和交付地址确认车辆、是否换装、发车时间与报价。',
@@ -51,13 +57,19 @@ const copy = {
     'Çin–Orta Asya, Çin–Avrupa ve Çin–Rusya trenlerini duraklar, boşaltma noktaları, kapasite ve sonraki bağlantılara göre karşılaştırın.',
     'TIR uluslararası bir gümrük transit rejimidir. Taşıyıcının, sınır kapılarının ve yükün uygunluğunu kontrol edin. Varış ülkesindeki ithalat işlemlerini, gümrük vergilerini ve diğer vergileri ayrıca teyit edin.',
   ],
-} satisfies Record<Language, [string, string, string, string]>;
+} satisfies Record<Language | 'th', [string, string, string, string]>;
 
 const countryCodes: Record<string, string> = {
   kazakhstan: 'KZ', kyrgyzstan: 'KG', tajikistan: 'TJ', uzbekistan: 'UZ', turkmenistan: 'TM', russia: 'RU',
 };
 
 const guidance = {
+  th: [
+    'ตรวจด่านเข้า สถานีลงสินค้า และรถรับช่วงในคาซัคสถานก่อนเสนอราคาถึงที่',
+    'เทียบจุดถ่ายสินค้าและรถส่งช่วงต่อ ให้ตรวจเส้นทาง ด่าน เอกสาร และวันส่งถึงตามที่อยู่จริง',
+    'ขอชื่อสถานีลงสินค้าในรัสเซียและราคาค่ารถช่วงสุดท้าย ให้ยืนยันว่าเที่ยวที่เสนอรับสินค้าชนิดนี้ได้',
+    'สำหรับรถไฟจีน–ยุโรป ขอชื่อสถานีต้นทางและสถานีลงสินค้าจริง แล้วเทียบค่ารถรับต่อถึงคลังและเวลาผ่านพิธีการ',
+  ],
   zh: ['卡车按实际口岸、车辆和收货地址核价，同时确认这票货是否适用 TIR。', '从中国内地发货，可比较全程卡车与先走铁路、再从喀什转公路的方案。走铁公联运时，询价请注明收货城市，并确认喀什换装、出境口岸和到门段是否包含在报价内。', '先核对可用铁路口岸、俄方接运站和交接责任，再确认货物接受条件及舱位。', '先确认目的站能否卸货及后段接驳，再比较各通道的实际班次和舱位。'],
   en: ['Price the truck against the actual border crossing, vehicle and delivery address. Check whether TIR applies to this shipment.', 'Compare all-road transport with rail to Kashgar and onward trucking. Give the destination city when requesting a quote and check whether the Kashgar transfer, border crossing and final delivery are included.', 'Confirm the rail crossing, receiving station and handover responsibilities before checking cargo acceptance and space.', 'Check where your cargo can be unloaded and how it continues to the final address before comparing departures and space.'],
   ru: ['Рассчитайте автоперевозку по фактическому переходу, машине и адресу. Уточните применимость МДП к партии.', 'Уточните станцию бронирования, затем погранпереход, перевозчика и адрес доставки для автоплеча из Кашгара.', 'До проверки груза и мест уточните ж/д переход, станцию приёма и ответственность за передачу.', 'Сравнивайте отправления и места после проверки станции выгрузки и дальнейшей доставки.'],
@@ -66,7 +78,7 @@ const guidance = {
   ar: ['اطلب سعر الشاحنة حسب المعبر والمركبة وعنوان التسليم، وتحقق من انطباق نظام TIR على الشحنة.', 'أكد محطة القطار المتاحة ثم المعبر والناقل وعنوان التسليم للمرحلة البرية من كاشغر.', 'أكد معبر السكك ومحطة الاستلام ومسؤولية التسليم قبل التحقق من قبول الشحنة والسعة.', 'تحقق من محطة التفريغ والربط مع الوجهة قبل مقارنة الرحلات والسعة.'],
   pt: ['Cote o caminhão pelo posto de fronteira, veículo e endereço. Verifique se o TIR se aplica à remessa.', 'Confirme o terminal ferroviário disponível e, para o trecho rodoviário de Kashgar, a fronteira, a transportadora e a entrega.', 'Confirme a passagem ferroviária, a estação receptora e as responsabilidades antes de verificar o frete e o espaço.', 'Confirme o terminal de descarga e a entrega final antes de comparar partidas e vagas.'],
   tr: ['Sınır kapısı, araç ve teslimat adresine göre kamyon fiyatı alın. TIR uygunluğunu kontrol edin.', 'Önce rezervasyon yapılabilecek demir yolu terminalini, sonra Kaşgar’dan kara yolu için sınır kapısını, taşıyıcıyı ve teslimatı teyit edin.', 'Yük ve kapasiteyi kontrol etmeden önce demir yolu geçişini, varış istasyonunu ve teslim sorumluluğunu teyit edin.', 'Sefer ve kapasiteyi karşılaştırmadan önce boşaltma terminalini ve son teslimatı teyit edin.'],
-} satisfies Record<Language, [string, string, string, string]>;
+} satisfies Record<Language | 'th', [string, string, string, string]>;
 
 const transferCities: Record<string, [string, string, string]> = {
   kyrgyzstan: ['比什凯克', 'Бишкек', 'Bishkek'],
@@ -74,10 +86,15 @@ const transferCities: Record<string, [string, string, string]> = {
   uzbekistan: ['塔什干', 'Ташкент', 'Tashkent'],
 };
 
-export default function CentralAsiaRouteOptions({ locale, destination }: { locale: Language; destination?: string }) {
+export default function CentralAsiaRouteOptions({ locale, destination }: { locale: Language | 'th'; destination?: string }) {
   const [title, road, rail, tir] = copy[locale];
-  const content = corridorCopy[locale];
-  const nodeLocale = locale === 'zh' || locale === 'ru' ? locale : 'en';
+  const content = locale === 'th' ? {
+    label: 'ขนส่งทางถนนและทางรถไฟจากจีน',
+    photo: 'ภาพบรรทุกสินค้าต้นทางสำหรับเที่ยวรถไปอุซเบกิสถาน',
+    schematic: 'แผนภาพแสดงจุดรับและส่งต่ออ้างอิง ตรวจสถานี ด่าน และผู้รับช่วงของเที่ยวที่จอง',
+    names: ['จีน–คาซัคสถานทางถนน', 'รถไฟและรถบรรทุกไปเอเชียกลาง', 'รถไฟจีน–รัสเซีย', 'รถไฟจีน–ยุโรป'],
+  } : corridorCopy[locale];
+  const nodeLocale = locale === 'zh' || locale === 'ru' || locale === 'th' ? locale : 'en';
   const nodes = corridorNodes[nodeLocale];
   const isRussia = destination === 'russia';
   const isEurope = destination === 'europe';

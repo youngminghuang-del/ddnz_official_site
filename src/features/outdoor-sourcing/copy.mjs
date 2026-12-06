@@ -1,5 +1,6 @@
+import { outdoorThaiUI } from './thai-copy.mjs';
 import { L } from './catalog.mjs';
-export const ui = {
+const activeCopy = {
  title:L('Outdoor Equipment Sourcing from China | DDNZ Global','Energía solar y refrigeración portátil | DDNZ Global','توريد الطاقة الشمسية والتبريد المتنقل | DDNZ Global'),
  description:L('Compare portable power stations, folding solar panels and vehicle refrigerators from China. Review CNY supply references, runtime, trial-order costs and inspection scope.','Compare estaciones de energía, paneles solares plegables y neveras de China. Revise precios en CNY, autonomía, costes de prueba e inspecciones.','قارن محطات الطاقة والألواح القابلة للطي وثلاجات السيارات من الصين، مع أسعار CNY وتقدير التشغيل وتكلفة الطلب التجريبي ونطاق الفحص.'),
  home:L('Home','Inicio','الرئيسية'),products:L('Products','Productos','المنتجات'),
@@ -90,4 +91,14 @@ export const ui = {
  missing:L('Complete your name, a valid email, destination and electrical standard. Select a product with a whole-number quantity, or describe your own product. Accept the privacy policy.','Complete nombre, email válido, destino y estándar eléctrico. Seleccione producto con cantidad entera o describa el suyo. Acepte la política de privacidad.','أكمل الاسم والبريد الصحيح والوجهة والمعيار الكهربائي. اختر منتجاً بكمية صحيحة أو صف منتجك، ووافق على سياسة الخصوصية.'),
  preview:L('Local preview: request checked; nothing was sent.','Vista local: solicitud revisada; no se ha enviado nada.','معاينة محلية: تم التحقق من الطلب دون إرساله.'),success:L('Request sent. We will follow up on the products and checks you selected.','Solicitud enviada. Daremos seguimiento a los productos y revisiones elegidos.','تم إرسال الطلب. سنتابع المنتجات والفحوص التي اخترتها.'),failure:L('We could not confirm submission. Your brief is kept here; please try again.','No pudimos confirmar el envío. Conservamos su solicitud aquí; inténtelo de nuevo.','تعذر تأكيد الإرسال. موجزك محفوظ هنا؛ حاول مجدداً.'),
  requestNote:L('This is a sourcing enquiry, not an order. Samples, inspection scope, availability, MOQ, lead time and final CNY or USD terms must be confirmed.','Es una consulta, no un pedido. Deben confirmarse muestras, inspecciones, stock, MOQ, plazos y condiciones finales en CNY o USD.','هذا استفسار توريد وليس طلب شراء. يجب تأكيد العينات والفحص والتوفر والحد الأدنى والمهلة والشروط النهائية بعملة CNY أو USD.'),
+};
+
+export const ui = {
+ ...Object.fromEntries(Object.entries(activeCopy).filter(([key])=>!['nav','chain','evidenceLevels','dimensions','steps'].includes(key))
+   .map(([key,value])=>[key,{...value,th:outdoorThaiUI[key]}])),
+ nav:activeCopy.nav.map((value,index)=>({...value,th:outdoorThaiUI.nav[index]})),
+ ...Object.fromEntries(['chain','evidenceLevels','dimensions'].map(key=>[key,activeCopy[key]
+   .map((row,index)=>row.map((value,slot)=>({...value,th:outdoorThaiUI[key][index][slot]})))])),
+ steps:activeCopy.steps.map((step,index)=>({...step,
+  title:{...step.title,th:outdoorThaiUI.steps[index][0]},body:{...step.body,th:outdoorThaiUI.steps[index][1]}})),
 };

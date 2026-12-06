@@ -17,7 +17,7 @@ export default function ShenzhenSourcing({ locale = 'en' }) {
   <nav className="ms-shenzhen-links" aria-label={c[0]}>
    <a href={localizedProductPath('/phone-cases',locale)}>{c[7]} <span aria-hidden="true">→</span></a>
    <a href={localizedProductPath('/screen-protectors',locale)}>{c[8]} <span aria-hidden="true">→</span></a>
-   <a href={navigationPath('/sourcing-services/inspection-quality-control/',locale)}>{c[9]} <span aria-hidden="true">→</span></a>
+   <a href={locale==='th'?localizedProductPath('/sourcing-services/inspection-quality-control/',locale):navigationPath('/sourcing-services/inspection-quality-control/',locale)}>{c[9]} <span aria-hidden="true">→</span></a>
   </nav>
  </section>;
 }

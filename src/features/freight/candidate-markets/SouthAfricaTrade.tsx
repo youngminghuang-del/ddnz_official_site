@@ -1,3 +1,4 @@
+import { thaiSouthAfrica,thaiSouthAfricaTrade } from './africa-th';
 import {ArrowRight, Clock3, Container, Package, Plane, ReceiptText} from 'lucide-react';
 import {quoteLinkProps} from '../../../lib/quoteLinkPolicy.mjs';
 import copy from './southAfricaTradeCopy.json';
@@ -11,10 +12,10 @@ const marketPhotos = {
  kitchen: {src:`${kitchen}/kitchen-mixers-sanitized.webp`, width:1448, height:1086},
 };
 
-export function SouthAfricaTrade({locale}: {locale:CandidateLocale}) {
- const c = copy[locale];
- const {name, durban} = countryCopy[locale];
- const prefix = candidatePrefix(locale);
+export function SouthAfricaTrade({locale}: {locale:CandidateLocale | 'th'}) {
+ const c = (locale==='th'?thaiSouthAfricaTrade:copy[locale]);
+ const {name, durban} = (locale==='th'?thaiSouthAfrica:countryCopy[locale]);
+ const prefix = (locale==='th'?'/th':candidatePrefix(locale));
  const quote = (source: 'lcl_shipping' | 'international_country', mode: string, details: string) =>
   quoteLinkProps(`${prefix}/get-a-quote/?${new URLSearchParams({
    leadGoal: 'Freight Export',
@@ -60,10 +61,10 @@ export function SouthAfricaTrade({locale}: {locale:CandidateLocale}) {
 }
 
 
-export function SouthAfricaAirFreight({locale}: {locale:CandidateLocale}) {
- const c = copy[locale];
- const {name, johannesburg} = countryCopy[locale];
- const prefix = candidatePrefix(locale);
+export function SouthAfricaAirFreight({locale}: {locale:CandidateLocale | 'th'}) {
+ const c = (locale==='th'?thaiSouthAfricaTrade:copy[locale]);
+ const {name, johannesburg} = (locale==='th'?thaiSouthAfrica:countryCopy[locale]);
+ const prefix = (locale==='th'?'/th':candidatePrefix(locale));
  const quote = quoteLinkProps(`${prefix}/get-a-quote/?${new URLSearchParams({
   leadGoal: 'Freight Export',
   source: 'air_freight',

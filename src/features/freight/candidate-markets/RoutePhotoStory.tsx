@@ -37,7 +37,20 @@ const markets = {
   ],
 } satisfies Record<string, readonly FreightPhoto[]>;
 
-export function RoutePhotoStory({ country, locale }: { country: StandardCandidateCountry; locale: CandidateLocale }) {
+const thaiPhotos = {
+  credit: 'แหล่งที่มาของภาพ',
+  adjustment: 'ปรับขนาดและครอปภาพเพื่อแสดงบนเว็บไซต์',
+  photos: {
+    'uk-groupage-loading': {alt:'รถยกช่วยจัดสินค้ารวมลงตู้', caption:'รวมสินค้าตามเลขกล่องเมื่อส่งแบบ LCL', detail:'ตรวจป้ายกล่องและจำนวนของแต่ละผู้ส่งก่อนส่งต่อไปยังคลังเปิดตู้ปลายทาง'},
+    'southampton-terminal': {alt:'ลานตู้และเครนที่ท่าเรือเซาแทมป์ตัน', caption:'ตรวจจุดรับที่เซาแทมป์ตัน', detail:'ภาพท่าเรืออ้างอิง ใช้ชื่อเทอร์มินัลหรือคลังจากเอกสารของเที่ยวจริง'},
+    'uk-receiving-liftgate': {alt:'อุปกรณ์ยกท้ายรถสำหรับส่งถึงที่อยู่ผู้รับ', caption:'ระบุเครื่องมือลงสินค้าก่อนจองรถ', detail:'แจ้งน้ำหนักต่อหีบ ขนาด และพื้นที่จอดรถ เพื่อให้ผู้จัดรถเลือกอุปกรณ์และค่าลงสินค้าได้ตรงหน้างาน'},
+    'ph-container-loading': {alt:'กล่องสินค้าห่อฟิล์มในตู้คอนเทนเนอร์', caption:'ตรวจจำนวนกล่องและเลขซีลก่อนส่ง', detail:'บันทึกตำแหน่งกล่องในตู้และป้ายอ้างอิงจากแต่ละโรงงาน ให้คนรับเทียบกับบัญชีบรรจุได้'},
+    'manila-container-terminal': {alt:'เครนขนส่งตู้สินค้าที่ท่าเรือมะนิลา', caption:'ยืนยันเทอร์มินัลที่ลงสินค้าจริง', detail:'ภาพท่าเรืออ้างอิง ให้ใช้ชื่อจุดรับจากเอกสารยืนยันเที่ยวที่จอง'},
+    'ph-receiving-check': {alt:'พนักงานตรวจหมายเลขกล่องข้างเครื่องชั่งในคลัง', caption:'ตรวจรับตามเลขกล่อง', detail:'เทียบจำนวนกล่องและสภาพบรรจุกับรายการบรรทุกก่อนแยกสินค้าเข้าคลัง'},
+  },
+};
+
+export function RoutePhotoStory({ country, locale }: { country: StandardCandidateCountry; locale: CandidateLocale } | { country: 'philippines' | 'united-kingdom'; locale: 'th' }) {
   if (country !== 'united-kingdom' && country !== 'philippines') return null;
-  return <FreightPhotoStory entries={markets[country]} copy={copy[locale]}/>;
+  return <FreightPhotoStory entries={markets[country]} copy={locale==='th'?thaiPhotos:copy[locale]}/>;
 }

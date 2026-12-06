@@ -1,3 +1,4 @@
+import { thaiEastAfrica,thaiEastAfricaTrade } from './africa-th';
 import {ArrowRight, Container, Package, Plane} from 'lucide-react';
 import {quoteLinkProps} from '../../../lib/quoteLinkPolicy.mjs';
 import copy from './eastAfricaTradeCopy.json';
@@ -17,11 +18,11 @@ const marketPhotos = {
  },
 };
 
-export function EastAfricaTrade({country, locale}: {country:EastAfricaCountry; locale:CandidateLocale}) {
- const c = copy[locale];
+export function EastAfricaTrade({country, locale}: {country:EastAfricaCountry; locale:CandidateLocale | 'th'}) {
+ const c = (locale==='th'?thaiEastAfricaTrade:copy[locale]);
  const market = c[country];
- const {name, port} = countryCopy[country][locale];
- const prefix = candidatePrefix(locale);
+ const {name, port} = (locale==='th'?thaiEastAfrica[country]:countryCopy[country][locale]);
+ const prefix = (locale==='th'?'/th':candidatePrefix(locale));
  const images = marketPhotos[country];
  const quote = (source: 'lcl_shipping' | 'international_country', mode: string, details: string) =>
   quoteLinkProps(`${prefix}/get-a-quote/?${new URLSearchParams({

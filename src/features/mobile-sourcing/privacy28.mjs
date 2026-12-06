@@ -1,4 +1,6 @@
 export const privacyCopy = {
+ th:['สินค้าเข้าใหม่','ฟิล์มกระจกกันมอง HD 28°','มองตรงเห็นจอชัดขึ้นและบังมุมมองจากด้านข้าง ระบุรุ่นมือถือที่ต้องการสั่ง','ต่อชิ้น','ขั้นต่ำ 5,000 ชิ้น คละรุ่นมือถือได้','เพิ่มในรายการขอราคา','เพิ่มแล้ว · ดูรายการ','สินค้า','กระจกและแผ่นรอง','บรรจุภัณฑ์'],
+
   "en": [
     "New arrival",
     "28° HD privacy tempered glass",
@@ -133,6 +135,7 @@ export const privacy28 = {
 };
 
 export const privacy28OrderNotes = {
+ th: 'ยืนยันบรรจุภัณฑ์และอุปกรณ์ที่รวมในราคา 4.80 หยวนต่อชิ้น ขอวิธีวัดมุม 28° และทดสอบกับมือถือรุ่นที่จะสั่ง',
  en: 'Before ordering, confirm which packaging and accessories are included in ¥4.80 per piece. Ask how the advertised 28° angle is defined and check a sample on the intended phone model.',
  zh: '下单前请确认 ¥4.80/片包含的包装与配件，并向供应商确认28°的角度定义，在对应手机型号上检查样品效果。',
  es: 'Antes de comprar, confirme qué embalaje y accesorios incluye el precio de ¥4,80 por unidad. Pida la definición del ángulo anunciado de 28° y pruebe una muestra en el modelo de teléfono previsto.',

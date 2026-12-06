@@ -1,3 +1,10 @@
+import {filmGuideKind,filmGuideMeta,filmGuideText} from '../film-guide/copy';
+import {mobileMetadata} from '../mobile-sourcing/seo.mjs';
+import {mobilePageForPath} from '../mobile-sourcing/routes.mjs';
+import {copyFor as mobileCopyFor} from '../mobile-sourcing/catalog.mjs';
+import {ui as mobileUI} from '../mobile-sourcing/locales.mjs';
+import {phoneCopy, PHONE_PRODUCT_IDS} from '../screen-protectors/localization.mjs';
+import {outdoorMetadata,powerGuideMetadata} from '../outdoor-sourcing/seo.mjs';
 import powerCatalogue from '../portable-power-catalogue/catalogue.json';
 import powerCopy from '../portable-power-catalogue/th.json';
 import {acProducts} from '../outdoor-sourcing/ac-catalog.mjs';
@@ -42,7 +49,26 @@ import { dgInternationalCopy } from '../freight/dgInternationalCopy';
 import { thaiModernFreightCopy } from '../freight/locales/modern-th';
 import { thaiServiceMetadata } from '../sourcing-services/thaiCopy';
 import { thaiSearchCopy } from './copy';
-import { thaiFoodRoot, thaiKitchenPackageRoot, thaiPortMarketRoutes, thaiPreviewBasePath, thaiPreviewDestination, thaiRoutes, thaiServiceKind } from './routes.mjs';
+import { thaiCalculatorMeta } from '../screen-protectors/locales/calculator-th.mjs';
+import tricycles from '../electric-tricycles/catalogue.json';
+import utilityVehicles from '../electric-utility-vehicles/catalogue.json';
+import { tricycleThai,utilityThai } from '../electric-mobility/utility-th';
+import scooterCatalogue from '../electric-mobility/catalogue.json';
+import sparePartsCatalogue from '../electric-mobility/parts-catalogue.json';
+import { partName, partsMetadata } from '../electric-mobility/parts-i18n';
+import { scooterThai } from '../electric-mobility/scooters-th';
+import { thaiRouteCountries } from '../freight/candidate-markets/thaiRouteCountries';
+import { thaiRegionHandover } from '../freight/thaiRegionHandover';
+import { gulfCountriesThai } from '../freight/gulfCountriesThai';
+import { latinCountriesThai } from '../freight/latinCountriesThai';
+import { thaiMarketStories } from '../freight/market-locales/th';
+import { usedGoodsThaiDestinations } from '../freight/usedGoodsThai';
+import { thaiCentralAsiaCountries } from '../freight/thaiCentralAsiaCountries';
+import { thaiOtherRegions } from '../freight/thaiOtherRegions';
+import { thaiWestAfrica } from '../freight/thaiWestAfrica';
+import { thaiCentralAsia } from '../freight/thaiCentralAsia';
+import { thaiEuropeRegion } from '../freight/thaiEuropeRegion';
+import { thaiFoodRoot, thaiKitchenPackageRoot, thaiPortMarketRoutes, thaiGulfRoutes, thaiLatinRoutes, thaiEditorialMarketRoutes, thaiUsedGoodsRoutes, thaiLandCountryRoutes, thaiRouteCountryRoutes, thaiRegionRoutes, thaiPreviewBasePath, thaiPreviewDestination, thaiRoutes, thaiServiceKind } from './routes.mjs';
 
 const labels = {
   home: 'หน้าแรก',
@@ -70,7 +96,31 @@ const specialize = {
   [thaiRoutes.dangerous]: { crumb: 'ขนส่งสินค้าอันตราย', title: dgInternationalCopy.th.title, description: dgInternationalCopy.th.intro },
 };
 
+const regionalFreight = Object.fromEntries(Object.entries({...thaiRegionHandover,...thaiOtherRegions,'west-africa':thaiWestAfrica,europe:thaiEuropeRegion,'central-asia':thaiCentralAsia}).map(([slug, copy]) => [
+  thaiRegionRoutes[slug],
+  { crumb: copy.name, title: copy.title + ' | DDNZ Global', description: copy.description },
+]));
+
 const countries = {
+  ...Object.fromEntries(Object.entries(thaiRouteCountries).map(([slug,copy])=>[
+    thaiRouteCountryRoutes[slug], {name:copy.name,title:copy.title,searchTitle:copy.title+' | DDNZ Global',description:copy.intro},
+  ])),
+  ...Object.fromEntries(Object.entries(thaiCentralAsiaCountries).map(([slug,copy])=>[
+    thaiLandCountryRoutes[slug], {name:copy.name,title:copy.title,searchTitle:copy.title+' | DDNZ Global',description:copy.intro},
+  ])),
+  ...Object.fromEntries(Object.entries(usedGoodsThaiDestinations).map(([slug,copy])=>[
+    thaiUsedGoodsRoutes[slug], {name:copy.name,title:copy.title,searchTitle:copy.title+' | DDNZ Global',description:copy.intro},
+  ])),
+  ...Object.fromEntries(Object.entries(thaiEditorialMarketRoutes).map(([slug,route])=>{
+    const c=thaiMarketStories[slug as keyof typeof thaiEditorialMarketRoutes];
+    return [route,{name:c.country,title:c.heading,searchTitle:c.title,description:c.desc}];
+  })),
+  ...Object.fromEntries(Object.entries(latinCountriesThai).map(([slug,copy])=>[
+    thaiLatinRoutes[slug], {name:copy.name,title:copy.title,searchTitle:copy.title+' | DDNZ Global',description:copy.intro},
+  ])),
+  ...Object.fromEntries(Object.entries(gulfCountriesThai).map(([slug,copy])=>[
+    thaiGulfRoutes[slug], {name:copy.name,title:copy.title,searchTitle:copy.title+' | DDNZ Global',description:copy.intro},
+  ])),
   [thaiRoutes.egypt]: egyptCopy.th,
   [thaiRoutes.guatemala]: guatemalaThaiCopy,
   [thaiRoutes.newZealand]: newZealandCopy.th,
@@ -88,7 +138,15 @@ const countries = {
   ])),
 };
 
+const thaiPartsMeta = partsMetadata('th');
 const equipmentPages = {
+  [thaiRoutes.tricycles]: {copy:tricycleThai,models:tricycles.map((model,i)=>[model.code,tricycleThai.names[i]])},
+  [thaiRoutes.utilityVehicles]: {copy:utilityThai,models:utilityVehicles.map((model,i)=>[model.code,utilityThai.names[i]])},
+  [thaiRoutes.scooters]: {copy:scooterThai,models:scooterCatalogue.map((model,i)=>[model.code,scooterThai.names[i]])},
+  [thaiRoutes.scooterParts]: {
+    copy:{heading:'อะไหล่สกู๊ตเตอร์ไฟฟ้า',title:thaiPartsMeta.title,summary:thaiPartsMeta.desc},
+    models:sparePartsCatalogue.map(part=>[part.slug,part.id+' · '+partName(part,'th')]),
+  },
   [thaiRoutes.portablePower]: {
     copy: powerCopy,
     models: powerCatalogue.map((model, index) => [model.code, powerCopy.names[index]]),
@@ -136,6 +194,7 @@ export function thaiPageIdentity(route: string) {
   const special = specialize[route];
   const freightCopy = freightService ? thaiModernFreightCopy[freightService] : undefined;
   const country = countries[route];
+  const region = regionalFreight[route];
   const equipment = equipmentPages[route];
   const cooling = coolingPages[route];
   const food = route.startsWith(thaiFoodRoot) ? localizedFoodPage(thaiPreviewBasePath(route), 'th') : null;
@@ -149,6 +208,20 @@ export function thaiPageIdentity(route: string) {
   const kitchen = route === thaiRoutes.kitchen ? getLocalizedKitchenMetadata('th') : undefined;
   const coffee = route === thaiRoutes.coffee ? coffeeMeta('th') : undefined;
   const materialPath = thaiPreviewBasePath(route);
+  const mobileId = mobilePageForPath(materialPath)?.id;
+  const mobile = mobileId ? mobileMetadata(mobileId,'th') : undefined;
+  const filmGuide = [thaiRoutes.filmGuide,thaiRoutes.filmPriceGuide,thaiRoutes.filmCurvedGuide,thaiRoutes.filmVideos].includes(route)
+    ? filmGuideKind(route) : undefined;
+  const filmCalculator = route === thaiRoutes.filmCalculator;
+  const guide = filmGuide ? filmGuideMeta('th',filmGuide) : filmCalculator ? thaiCalculatorMeta : undefined;
+  const film = route === thaiRoutes.film ? 'home' : route === thaiRoutes.filmCompare ? 'compare' : undefined;
+  const screen = film ? phoneCopy('th').seo[film] : undefined;
+  const outdoor = route === thaiRoutes.outdoor ? outdoorMetadata('th') : undefined;
+  const powerGuide = route === thaiRoutes.powerGuide ? powerGuideMetadata('th') : undefined;
+  const product = mobile || screen || guide || outdoor || powerGuide;
+  const productCrumb = mobileId ? mobileCopyFor(mobileUI[mobileId],'th')
+    : film ? phoneCopy('th')[film === 'home' ? 'section' : 'compare']
+    : filmGuide ? filmGuideText('th',filmGuide).title : filmCalculator ? 'คำนวณต้นทุนฟิล์มกันรอย' : outdoor ? 'อุปกรณ์แคมป์ปิ้ง' : powerGuide ? 'คู่มือเลือกพาวเวอร์สเตชัน' : undefined;
   const merchPage = Object.hasOwn(merchandisingPages,materialPath) ? merchandisingPages[materialPath] : undefined;
   const refrigeration = route === thaiRoutes.refrigeration ? refrigerationMeta('th') : merchPage ? merchandisingMetadata(materialPath,'th') : undefined;
   const kitchenCategory = kitchenCategories.find(category => category.path === materialPath + '/');
@@ -158,22 +231,27 @@ export function thaiPageIdentity(route: string) {
   const buyer = buyerGuideForPath(route);
   const buyerCopy = buyer && buyerLocales.th.guides[buyer.id];
   const buyerParent = buyer && thaiPreviewDestination(buyerGroupPath(buyer.group));
-  const crumb = service?.breadcrumb ?? freightCopy?.title ?? special?.crumb ?? country?.title ?? food?.title ?? equipment?.copy.heading ?? cooling?.crumb ?? audio?.crumb ?? buyerCopy?.card ?? cooking?.title.split(' | ')[0] ?? categorySearch?.title.split(' | ')[0] ?? packageSearch?.title.split(' | ')[0] ?? (refrigeration ? (merchPage ? refrigerationMerchandisingCopy.th[merchPage.label] : refrigerationCopy.th.title) : kitchen ? 'อุปกรณ์ครัวเชิงพาณิชย์' : coffee ? coffeeCopy('th').nav : content.crumb);
-  const meta = service ?? (freightCopy ? { title: freightCopy.title + ' | DDNZ Global', description: freightCopy.intro } : special ?? (country ? { title: country.searchTitle, description: country.description } : food ? localizedFoodMeta(food, 'th') : equipment ? { title: equipment.copy.title, description: equipment.copy.summary } : cooling ?? audio ?? (buyer ? buyerMeta(buyer, 'th') : packageSearch ?? kitchen ?? coffee ?? refrigeration ?? categorySearch ?? cooking ?? content.meta)));
+  const crumb = productCrumb ?? service?.breadcrumb ?? freightCopy?.title ?? special?.crumb ?? region?.crumb ?? country?.title ?? food?.title ?? equipment?.copy.heading ?? cooling?.crumb ?? audio?.crumb ?? buyerCopy?.card ?? cooking?.title.split(' | ')[0] ?? categorySearch?.title.split(' | ')[0] ?? packageSearch?.title.split(' | ')[0] ?? (refrigeration ? (merchPage ? refrigerationMerchandisingCopy.th[merchPage.label] : refrigerationCopy.th.title) : kitchen ? 'อุปกรณ์ครัวเชิงพาณิชย์' : coffee ? coffeeCopy('th').nav : content.crumb);
+  const meta = product ?? service ?? (freightCopy ? { title: freightCopy.title + ' | DDNZ Global', description: freightCopy.intro } : special ?? region ?? (country ? { title: country.searchTitle, description: country.description } : food ? localizedFoodMeta(food, 'th') : equipment ? { title: equipment.copy.title, description: equipment.copy.summary } : cooling ?? audio ?? (buyer ? buyerMeta(buyer, 'th') : packageSearch ?? kitchen ?? coffee ?? refrigeration ?? categorySearch ?? cooking ?? content.meta)));
   const items = route === thaiRoutes.home ? [] : [
     { name: labels.home, path: thaiRoutes.home },
     ...(kind ? [{ name: labels.sourcing, path: thaiRoutes.sourcing }] : []),
-    ...(food || equipment || cooling || audio || packageRoute || kitchen || coffee || refrigeration || kitchenCategory || cooking ? [{ name: labels.products, path: thaiRoutes.products }] : []),
+    ...(product || food || equipment || cooling || audio || packageRoute || kitchen || coffee || refrigeration || kitchenCategory || cooking ? [{ name: labels.products, path: thaiRoutes.products }] : []),
+    ...(route===thaiRoutes.scooterParts ? [{name:scooterThai.heading,path:thaiRoutes.scooters}] : []),
     ...(food && food.kind !== 'hub' ? [{ name: foodLocales.th.ui.catalogueTitle, path: thaiFoodRoot }] : []),
+    ...(mobileId && mobileId !== 'hub' || film === 'home' ? [{name:mobileCopyFor(mobileUI.hub,'th'),path:thaiRoutes.mobile}] : []),
+    ...(film === 'compare' || filmGuide || filmCalculator ? [{name:phoneCopy('th').section,path:thaiRoutes.film}] : []),
+    ...(filmGuide && filmGuide !== 'index' ? [{name:'คู่มือสั่งฟิล์มกันรอยขายส่งจากจีน',path:thaiRoutes.filmGuide}] : []),
+    ...(powerGuide ? [{name:'อุปกรณ์แคมป์ปิ้ง',path:thaiRoutes.outdoor}] : []),
     ...(merchPage ? [{name:refrigerationMerchandisingCopy.th.refrigeration,path:thaiRoutes.refrigeration}] : []),
     ...(coffee || kitchenCategory || cooking ? [{ name:'อุปกรณ์ครัวเชิงพาณิชย์', path:thaiRoutes.kitchen }] : []),
     ...(packageSlug ? [{ name:packageCopy.th.ui.title, path:thaiKitchenPackageRoot }] : []),
     ...(buyer ? [{ name: buyerParent ? buyerLocales.th[buyer.group] : labels.products, path: buyerParent || thaiRoutes.products }] : []),
     ...(audioIndex >= 0 ? [{ name: categoryCopy.th.ui[0], path: thaiRoutes.audio }] : []),
-    ...(route === thaiRoutes.ddp || country ? [{ name: 'ขนส่งทางเรือ', path: thaiRoutes.sea }] : []),
+    ...(route === thaiRoutes.ddp || country || region ? [{ name: 'ขนส่งทางเรือ', path: thaiRoutes.sea }] : []),
     { name: crumb, path: route },
   ];
-  return { meta, crumb, items, kind, freightService, food, equipment, cooling, audio, audioIndex, buyer, packageRoute, packageSlug, kitchen, coffee, merchPage, kitchenCategory, cooking, cookingGroup };
+  return { meta, crumb, items, kind, mobileId, mobile, film, filmGuide, outdoor, powerGuide, freightService, food, equipment, cooling, audio, audioIndex, buyer, packageRoute, packageSlug, kitchen, coffee, merchPage, kitchenCategory, cooking, cookingGroup };
 }
 
 export function ThaiBreadcrumbs({ route, className }: {
@@ -192,13 +270,14 @@ export function ThaiBreadcrumbs({ route, className }: {
 }
 
 export function ThaiPageSchema({ route }: { route: string }) {
-  const { meta, crumb, items, kind, freightService, food, equipment, cooling, audio, audioIndex, packageRoute, kitchen, coffee, merchPage, kitchenCategory, cooking, cookingGroup } = thaiPageIdentity(route);
+  const { meta, crumb, items, kind, mobile, film, outdoor, freightService, food, equipment, cooling, audio, audioIndex, packageRoute, kitchen, coffee, merchPage, kitchenCategory, cooking, cookingGroup } = thaiPageIdentity(route);
   const url = ARTICLE_SITE_URL + route;
   const country = route === thaiRoutes.freight ? 'ประเทศไทย' : countries[route]?.name;
-  const isFreightService = Boolean(country || freightService || specialize[route]);
+  const region = regionalFreight[route];
+  const isFreightService = Boolean(country || region || freightService || specialize[route]);
   const isService = Boolean(kind || isFreightService);
   const page = {
-    '@type': route === thaiRoutes.quote ? 'ContactPage' : route === thaiRoutes.insights || food || equipment || cooling || audio || packageRoute || kitchen || coffee || merchPage || kitchenCategory || cooking || route===thaiRoutes.refrigeration ? 'CollectionPage' : route === thaiRoutes.about ? 'AboutPage' : 'WebPage',
+    '@type': route === thaiRoutes.quote ? 'ContactPage' : route === thaiRoutes.insights || mobile || film || outdoor || food || equipment || cooling || audio || packageRoute || kitchen || coffee || merchPage || kitchenCategory || cooking || route===thaiRoutes.refrigeration ? 'CollectionPage' : route === thaiRoutes.about ? 'AboutPage' : 'WebPage',
     '@id': url + '#webpage',
     url,
     name: meta.title,
@@ -215,6 +294,14 @@ export function ThaiPageSchema({ route }: { route: string }) {
     '@id': url + '#breadcrumb',
     itemListElement: items.map(({ name, path }, index) => ({
       '@type': 'ListItem', position: index + 1, name, item: ARTICLE_SITE_URL + path,
+    })),
+  });
+  const productList = (mobile ?? outdoor)?.schema['@graph'].find(item=>item['@type']==='ItemList');
+  if (productList) graph.push({...productList,'@id':url+'#models'});
+  if (film) graph.push({
+    '@type':'ItemList','@id':url+'#models',
+    itemListElement:PHONE_PRODUCT_IDS.map((id,index)=>({
+      '@type':'ListItem',position:index+1,name:phoneCopy('th').names[id],url:url+'#phone-product-'+id,
     })),
   });
   if (food) {
@@ -284,7 +371,7 @@ export function ThaiPageSchema({ route }: { route: string }) {
     provider: isFreightService
       ? { '@type': 'Organization', name: 'Heaven Born International Freight' }
       : { '@id': ARTICLE_SITE_URL + '/#organization' },
-    ...(country ? { areaServed: { '@type': 'Country', name: country } } : {}),
+    ...(country ? { areaServed: { '@type': 'Country', name: country } } : region ? { areaServed: { '@type': 'Place', name: region.crumb } } : {}),
   });
   if (route === thaiRoutes.home) graph.push(
     { '@type': 'Organization', '@id': ARTICLE_SITE_URL + '/#organization', name: 'DDNZ Global', url: ARTICLE_SITE_URL + '/' },

@@ -33,8 +33,82 @@ const thaiAudioRoutes = Object.fromEntries(audioCategoryPaths.map(path => [path,
 export const thaiKitchenPackageRoot = '/th' + kitchenPackagePath + '/';
 const thaiKitchenPackageRoutes = Object.fromEntries([kitchenPackagePath,...kitchenPackageScenarioPaths].map(path => [path, '/th' + path + '/']));
 
+export const thaiRegionRoutes = {
+  'middle-east': '/th/shipping-from-china-to-middle-east/',
+  'latin-america': '/th/shipping-from-china-to-latin-america/',
+  'central-asia': '/th/shipping-from-china-to-central-asia/',
+  europe: '/th/shipping-from-china-to-europe/',
+  'west-africa': '/th/shipping-from-china-to-west-africa/',
+  'central-africa': '/th/shipping-from-china-to-central-africa/',
+  'central-america': '/th/shipping-from-china-to-central-america/',
+};
+
+export const thaiRouteCountryRoutes = {
+  kenya: '/th/shipping-from-china-to-kenya/',
+  tanzania: '/th/shipping-from-china-to-tanzania/',
+  'south-africa': '/th/shipping-from-china-to-south-africa/',
+  'united-states': '/th/shipping-from-china-to-united-states/',
+  france: '/th/shipping-from-china-to-france/',
+  netherlands: '/th/shipping-from-china-to-netherlands/',
+  'united-kingdom': '/th/shipping-from-china-to-united-kingdom/',
+  australia: '/th/shipping-from-china-to-australia/',
+  canada: '/th/shipping-from-china-to-canada/',
+  japan: '/th/shipping-from-china-to-japan/',
+  'south-korea': '/th/shipping-from-china-to-south-korea/',
+  vietnam: '/th/shipping-from-china-to-vietnam/',
+  malaysia: '/th/shipping-from-china-to-malaysia/',
+  singapore: '/th/shipping-from-china-to-singapore/',
+  indonesia: '/th/shipping-from-china-to-indonesia/',
+  philippines: '/th/shipping-from-china-to-philippines/',
+};
+
+export const thaiLandCountryRoutes = {
+  kazakhstan:'/th/shipping-from-china-to-kazakhstan/',uzbekistan:'/th/shipping-from-china-to-uzbekistan/',
+  kyrgyzstan:'/th/shipping-from-china-to-kyrgyzstan/',tajikistan:'/th/shipping-from-china-to-tajikistan/',
+  turkmenistan:'/th/shipping-from-china-to-turkmenistan/',russia:'/th/shipping-from-china-to-russia/',
+};
+
+export const thaiUsedGoodsRoutes = {
+  ghana:'/th/shipping-from-china-to-ghana/',india:'/th/shipping-from-china-to-india/',
+  bangladesh:'/th/shipping-from-china-to-bangladesh/',pakistan:'/th/shipping-from-china-to-pakistan/',
+};
+
+export const thaiEditorialMarketRoutes = {
+  nigeria:'/th/shipping-from-china-to-nigeria/',peru:'/th/shipping-from-china-to-peru/',
+};
+export const thaiLatinRoutes = {
+  ecuador:'/th/shipping-from-china-to-ecuador/','dominican-republic':'/th/shipping-from-china-to-dominican-republic/',
+  mexico:'/th/shipping-from-china-to-mexico/',brazil:'/th/shipping-from-china-to-brazil/',
+  chile:'/th/shipping-from-china-to-chile/',argentina:'/th/shipping-from-china-to-argentina/',
+};
+export const thaiGulfRoutes = {
+  'saudi-arabia':'/th/shipping-from-china-to-saudi-arabia/',uae:'/th/shipping-from-china-to-uae/',
+  kuwait:'/th/shipping-from-china-to-kuwait/',bahrain:'/th/shipping-from-china-to-bahrain/',
+  qatar:'/th/shipping-from-china-to-qatar/',oman:'/th/shipping-from-china-to-oman/',
+};
 export const thaiRoutes = {
+  ...thaiGulfRoutes,
+  ...thaiLatinRoutes,
+  ...thaiEditorialMarketRoutes,
+  ...thaiUsedGoodsRoutes,
+  ...thaiLandCountryRoutes,
+  ...thaiRouteCountryRoutes,
+  ...thaiRegionRoutes,
   home: '/th/',
+  mobile: '/th/sourcing/mobile-accessories-from-china/',
+  cases: '/th/phone-cases/',
+  casesCompare: '/th/phone-cases/materials-and-pricing/',
+  straps: '/th/phone-straps-charms/',
+  film: '/th/screen-protectors/',
+  filmCompare: '/th/screen-protectors/compare/',
+  filmGuide: '/th/screen-protectors/guides/',
+  filmPriceGuide: '/th/screen-protectors/guides/price-differences/',
+  filmCurvedGuide: '/th/screen-protectors/guides/curved-glass/',
+  filmCalculator: '/th/screen-protectors/calculator/',
+  filmVideos: '/th/screen-protectors/videos/',
+  outdoor: '/th/sourcing/outdoor-products-from-china/',
+  powerGuide: '/th/portable-power/selection-guide/',
+
   freight: '/th/shipping-from-china-to-thailand/',
   egypt: '/th/shipping-from-china-to-egypt/',
   guatemala: '/th/shipping-from-china-to-guatemala/',
@@ -60,6 +134,10 @@ export const thaiRoutes = {
   ...thaiKitchenPackageRoutes,
   ...Object.fromEntries(kitchenCategoryPaths.map(path => [path, '/th'+path+'/'])),
   ...Object.fromEntries(buyerGuidePaths.map(path => [path, '/th' + path + '/'])),
+  tricycles: '/th/sourcing/electric-tricycles-from-china/',
+  utilityVehicles: '/th/sourcing/electric-utility-vehicles-from-china/',
+  scooters: '/th/sourcing/electric-scooters-from-china/',
+  scooterParts: '/th/sourcing/electric-scooter-spare-parts-from-china/',
   bicycles: '/th/sourcing/electric-bicycles-from-china/',
   homeStorage: '/th/sourcing/home-energy-storage-from-china/',
   insights: '/th/insights/',
