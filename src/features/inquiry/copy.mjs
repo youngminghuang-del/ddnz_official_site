@@ -4,6 +4,7 @@ export const portugueseInquiryMetadata = {
 };
 
 export const intentCopy = {
+ vi: ['Bạn muốn nhận báo giá cho dịch vụ nào?', 'Chọn nhu cầu để chuẩn bị thông tin cho báo giá.', 'Đặt sản xuất OEM hoặc mua sỉ', 'Cho biết loại hàng, mã sản phẩm, số lượng và quy cách.', 'Kiểm hàng và gom đơn từ nhiều xưởng', 'Dành cho đơn đã đặt. Cho biết nhà cung cấp và ngày có thể kiểm hoặc nhận hàng.', 'Vận chuyển hàng từ Trung Quốc', 'Cho biết nơi lấy hàng, điểm giao, khối lượng và kích thước nếu đã biết.', 'Đổi loại yêu cầu'],
  th: ['ต้องการขอใบเสนอราคาเรื่องใด?', 'เลือกงานที่ต้องการ เพื่อให้ทีมขอข้อมูลที่ใช้ประเมินราคาได้ตรงกับงานของคุณ', 'สั่งผลิต OEM หรือซื้อสินค้าราคาส่ง', 'แจ้งประเภทสินค้า รุ่น จำนวน และสเปกที่ต้องการ', 'ตรวจสินค้าก่อนส่งและรวมสินค้าจากหลายโรงงาน', 'สำหรับสินค้าที่สั่งแล้ว ระบุโรงงานและวันที่สินค้าพร้อมให้ตรวจหรือรับเข้าโกดัง', 'ขนส่งสินค้าจากจีน', 'ระบุเมืองต้นทาง ปลายทาง น้ำหนัก และขนาดสินค้าหรือกล่อง', 'เปลี่ยนประเภทคำขอ'],
  en: ['What do you need from China?', 'Choose your request so we can ask for the right details.', 'Buy products / wholesale & OEM', 'Share products, models, quantities and supply requirements.', 'Inspect & consolidate supplier orders', 'For goods already ordered: inspection, follow-up and consolidation in China.', 'Arrange international freight', 'For cargo ready to ship: origin, destination, weight and volume.', 'Choose a different request'],
  zh: ['您需要哪类中国采购或出口支持？', '先选择需求，我们再收集相应资料。', '产品采购／批发与OEM', '提交产品、型号、数量及供货要求。', '供应商验货与集货', '适用于已下单货物：中国验货、订单跟进与集货。', '国际货运', '适用于待运输货物：起运地、目的地、重量和体积。', '重新选择需求'],

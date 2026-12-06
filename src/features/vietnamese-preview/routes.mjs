@@ -91,3 +91,12 @@ export function vietnameseRouteFor(path) {
   const candidate = normalized === '/' ? '/vi/' : '/vi' + normalized + '/';
   return vietnameseImplementedRoutes.has(candidate) ? candidate : undefined;
 }
+
+export function isVietnameseReleaseEnabled() {
+  return import.meta.env?.VITE_DDNZ_VIETNAMESE_RELEASE === '1'
+    || (typeof process !== 'undefined' && process.env.VITE_DDNZ_VIETNAMESE_RELEASE === '1');
+}
+
+export function isVietnameseAvailable() {
+  return isVietnameseReleaseEnabled() || isVietnamesePreviewEnabled();
+}

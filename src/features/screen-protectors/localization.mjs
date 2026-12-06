@@ -1,5 +1,6 @@
 import { PRODUCTS, BASIS, cartonFacts } from './calculator.mjs';
 import { PHONE_LOCALES } from './locales/localized.mjs';
+import { isVietnameseReleaseEnabled, vietnameseRouteFor } from '../vietnamese-preview/routes.mjs';
 import {thaiPreviewDestination} from '../thai-preview/routes.mjs';
 import { productAlternates, productRouteParts } from '../../lib/productLocalization.mjs';
 
@@ -26,6 +27,8 @@ export function phoneAlternates(path) {
     || (typeof process !== 'undefined' && process.env.VITE_DDNZ_THAI_RELEASE === '1');
   const thai = includeThai && thaiPreviewDestination(productRouteParts(path).path);
   if (thai) alternates.push({hrefLang:'th',href:'https://www.ddnzglobal.com'+thai});
+  const vietnamese = isVietnameseReleaseEnabled() && vietnameseRouteFor(productRouteParts(path).path);
+  if (vietnamese) alternates.push({ hrefLang: 'vi', href: 'https://www.ddnzglobal.com' + vietnamese });
   const english = alternates.find(item => item.hrefLang === 'en');
   return english ? [...alternates, { hrefLang: 'x-default', href: english.href }] : [];
 }

@@ -1,4 +1,4 @@
-import { isVietnamesePreviewEnabled, vietnameseRouteFor } from '../vietnamese-preview/routes.mjs';
+import { isVietnameseAvailable, vietnameseRouteFor } from '../vietnamese-preview/routes.mjs';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, Globe2, Menu, X } from 'lucide-react';
 import DdnzBrand from '../../components/DdnzBrand';
@@ -29,7 +29,7 @@ type ThaiChromeProps = { page: string; articleAlternates?: ArticleHreflangSet['a
 
 function ThaiLanguageLinks({ page, inMenu = false, articleAlternates }: ThaiChromeProps & { inMenu?: boolean }) {
   const base = thaiPreviewBasePath(page);
-  const vietnameseHref = isVietnamesePreviewEnabled() ? vietnameseRouteFor(base) : undefined;
+  const vietnameseHref = isVietnameseAvailable() ? vietnameseRouteFor(base) : undefined;
   const linkClass = inMenu
     ? 'flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)] focus-visible:outline-2 focus-visible:outline-[var(--ddnz-purple)] aria-[current=page]:bg-[var(--ddnz-purple-soft)]'
     : 'underline underline-offset-4';

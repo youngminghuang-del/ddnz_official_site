@@ -34,6 +34,7 @@ class CopyParser(HTMLParser):
         if self.capture!='title':self.body.append(data)
 
 LEXICON={
+ 'vi':(r'trung quốc',r'mua|đặt|bán sỉ|tìm nguồn|kiểm hàng|gom hàng|xuất khẩu|nhập khẩu|báo giá'),
  'th':(r'จีน',r'สั่งผลิต|รับผลิต|จัดซื้อ|สั่งซื้อ|ซื้อส่ง|ขายส่ง|จัดหา|ผู้จัดจำหน่าย|นำเข้า|ส่งออก'),
  'pl':(r'chin',r'import|zakup|zamów|hurt|dostaw|kontrol|konsolid|eksport'),
  'id':(r'china|tiongkok',r'pengadaan|beli|pembelian|pemasok|impor|ekspor'),

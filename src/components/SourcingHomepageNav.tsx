@@ -33,7 +33,7 @@ import { outdoorNavigationCurrent } from '../features/outdoor-sourcing/navigatio
 import { siteNavigation } from '../config/siteNavigation';
 import { isThaiPreviewEnabled } from '../features/thai-preview/availability';
 import { thaiPreviewDestination } from '../features/thai-preview/routes.mjs';
-import { isVietnamesePreviewEnabled, vietnameseRouteFor } from '../features/vietnamese-preview/routes.mjs';
+import { isVietnameseAvailable, vietnameseRouteFor } from '../features/vietnamese-preview/routes.mjs';
 
 const languageLabels: Record<Language, string> = {
   en: 'EN',
@@ -285,7 +285,7 @@ export default function SourcingHomepageNav({
     ? articleTranslation('th') ?? thaiPreviewDestination(splitNavigationPath(location.pathname).pathname)
     : undefined;
 
-  const vietnameseHref = !articleAlternates && isVietnamesePreviewEnabled() ? vietnameseRouteFor(location.pathname) : undefined;
+  const vietnameseHref = !articleAlternates && isVietnameseAvailable() ? vietnameseRouteFor(location.pathname) : undefined;
 
   const closeDesktopDropdown = () => setOpenDropdown(null);
   const recordServiceOverviewClick = (menu: 'desktop' | 'mobile') => {

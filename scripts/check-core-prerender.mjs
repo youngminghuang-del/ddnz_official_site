@@ -1,3 +1,4 @@
+import { isVietnameseReleaseEnabled, vietnameseImplementedRoutes } from '../src/features/vietnamese-preview/routes.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -27,9 +28,16 @@ for(const route of routes){
  }
  if(route.endsWith('/insights/'))assert(html.includes('/blog/'),`${route}: article discovery missing`);
 }
+const vietnameseRoutes = routes.filter(route => route.startsWith('/vi/'));
+assert.deepEqual(new Set(vietnameseRoutes), isVietnameseReleaseEnabled() ? vietnameseImplementedRoutes : new Set(), 'Expected exactly the Vietnamese release registry');
+for (const route of vietnameseRoutes) {
+ const html = fs.readFileSync(path.join(root, route, 'index.html'), 'utf8');
+ assert(html.includes('data-core-prerender="true"'), `${route}: initial Vietnamese body missing`);
+ assert(!/<meta[^>]+name="robots"[^>]+"[^"]*noindex/i.test(html.split('</head>')[0]), `${route}: production should be indexable`);
+}
 const thaiCount = routes.filter(route => Object.values(thaiRoutes).includes(route)).length;
-assert.equal(count, 139 + thaiCount, 'Expected the existing core pages, 24 service details, and enabled Thai pages');
-if (routes.includes(thaiRoutes.home)) {
+assert.equal(count, 139 + thaiCount + vietnameseRoutes.length, 'Expected the core pages, service details and enabled locale pages');
+if (routes.includes(thaiRoutes.home) || vietnameseRoutes.length) {
  const homepageSignature = (route) => {
   const html = fs.readFileSync(path.join(root, route, 'index.html'), 'utf8');
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
@@ -40,8 +48,10 @@ if (routes.includes(thaiRoutes.home)) {
    gallery: Array.from(main.matchAll(/<figure\b[^>]*\sdata-photo-id="([^"]+)"/g), match => match[1]),
   };
  };
- assert.deepEqual(homepageSignature(thaiRoutes.home), homepageSignature('/zh-cn/'),
+ if (routes.includes(thaiRoutes.home)) assert.deepEqual(homepageSignature(thaiRoutes.home), homepageSignature('/zh-cn/'),
   'Thai homepage uses the published homepage sections and factory gallery');
+ if (vietnameseRoutes.length) assert.deepEqual(homepageSignature('/vi/'), homepageSignature('/zh-cn/'),
+  'Vietnamese homepage uses the published homepage sections and factory gallery');
 }
 
 for(const route of ['','/zh-cn','/ar','/es','/fr','/ru','/pt','/tr'].map(p=>p+'/sourcing/electric-scooter-spare-parts-from-china/')){

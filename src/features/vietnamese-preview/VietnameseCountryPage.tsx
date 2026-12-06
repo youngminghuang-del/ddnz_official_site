@@ -41,7 +41,7 @@ const faq = [
 ] as const;
 export { faq as vietnamCountryFaq };
 export default function VietnameseCountryPage() {
-  const [active, setActive] = useState(() => location.hash.slice(1) || 'quotation');
+  const [active, setActive] = useState(() => typeof window === 'undefined' ? 'quotation' : window.location.hash.slice(1) || 'quotation');
   useEffect(() => {
     const syncChapter = () => setActive(location.hash.slice(1) || 'quotation');
     window.addEventListener('hashchange', syncChapter);

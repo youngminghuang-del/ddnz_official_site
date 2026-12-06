@@ -1,3 +1,4 @@
+import VietnamesePage, {vietnamesePageMetadata} from '../src/features/vietnamese-preview/VietnameseFreightPreview';
 import ThaiPreview from '../src/features/thai-preview/ThaiPreview';
 import EcuadorFreightPage from '../src/features/freight/EcuadorFreightPage';
 import ElectricUtilityVehiclesPage from '../src/features/electric-utility-vehicles/ElectricUtilityVehiclesPage';
@@ -65,6 +66,13 @@ export function renderFreightShell(route: string, body: string) {
   return shell.replace(slot, () => body);
 }
 
+
+export function renderVietnamesePage(route: string) {
+  return {
+    ...vietnamesePageMetadata(route),
+    body: renderToStaticMarkup(<MemoryRouter initialEntries={[route]}><VietnamesePage /></MemoryRouter>),
+  };
+}
 
 export function renderThaiPage(route: string) {
   return renderToStaticMarkup(<MemoryRouter initialEntries={[route]}><LanguageProvider initialLanguage="en"><ThaiPreview pathname={route} /></LanguageProvider></MemoryRouter>);

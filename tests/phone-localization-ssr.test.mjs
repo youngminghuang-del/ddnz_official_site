@@ -10,7 +10,7 @@ import { ROUTES } from '../src/features/screen-protectors/routes.mjs';
 import { PHONE_PRODUCT_IDS, phoneCopy, phoneMoney, localizedPhonePath } from '../src/features/screen-protectors/localization.mjs';
 import { PRODUCTS } from '../src/features/screen-protectors/calculator.mjs';
 const thaiRelease = process.env.VITE_DDNZ_THAI_RELEASE === '1';
-const expectedAlternates = ['en', 'zh-cn', 'es', 'ar', 'ru', 'fr', 'pt', 'tr', ...(thaiRelease ? ['th'] : []), 'x-default'];
+const expectedAlternates = ['en', 'zh-cn', 'es', 'ar', 'ru', 'fr', 'pt', 'tr', ...(thaiRelease ? ['th'] : []), ...(process.env.VITE_DDNZ_VIETNAMESE_RELEASE === '1' ? ['vi'] : []), 'x-default'];
 const reactText = value => renderToStaticMarkup(React.createElement(React.Fragment,null,value));
 const { default: Content } = await tsImport('../src/features/screen-protectors/LocalizedScreenProtectorContent.jsx', import.meta.url);
 const { PlanCardFixture } = await tsImport('./phone-localization-fixture.jsx', import.meta.url);

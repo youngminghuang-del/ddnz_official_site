@@ -1,3 +1,5 @@
+import { viQuotePreview, viTradeCategories, viTradeCopy, viTradeReadiness, viTradeServices } from '../features/inquiry/viQuoteCopy';
+import { vietnameseDestinationNames } from '../features/vietnamese-preview/homeLocale';
 import { thaiQuotePreview, thaiTradeCategories, thaiTradeCopy, thaiTradeReadiness, thaiTradeServices } from '../features/inquiry/thaiQuoteCopy';
 import { thaiDestinations } from '../features/thai-preview/homeLocale';
 import { DDNZ_INQUIRY_FORM } from '../config/inquiryForm';
@@ -40,7 +42,7 @@ import { localPreviewCopy } from '../local-preview/locales';
 
 declare const __LOCAL_CANDIDATE__: boolean;
 
-type TradeLanguage = Language | 'th';
+type TradeLanguage = Language | 'th' | 'vi';
 type InquiryMode = 'sourcing' | 'existing';
 
 type InquiryCopy = {
@@ -141,6 +143,7 @@ const EN_COPY: InquiryCopy = {
 
 const LOCALIZED_COPY: Record<TradeLanguage, Partial<InquiryCopy>> = {
   th: thaiTradeCopy,
+  vi: viTradeCopy,
   en: {},
   zh: {
     badgeSourcing: 'DDNZ 产品采购需求', badgeExisting: 'DDNZ 验货与集货需求',
@@ -266,6 +269,7 @@ const LOCALIZED_COPY: Record<TradeLanguage, Partial<InquiryCopy>> = {
 
 const CATEGORY_LABELS: Record<TradeLanguage, Record<string, string>> = {
   th: thaiTradeCategories,
+  vi: viTradeCategories,
   en: { kitchen: 'Commercial kitchen', audio: 'Audio & speakers', mobile: 'Mobile accessories', other: 'Other products' },
   zh: { kitchen: '商用餐厨', audio: '音响设备', mobile: '手机配件', other: '其他产品' },
   ru: { kitchen: 'Проф. кухни', audio: 'Аудио и колонки', mobile: 'Мобильные аксессуары', other: 'Другие товары' },
@@ -278,6 +282,7 @@ const CATEGORY_LABELS: Record<TradeLanguage, Record<string, string>> = {
 
 const SERVICE_LABELS: Record<TradeLanguage, { sourcing: Array<[string, string]>; existing: Array<[string, string]> }> = {
   th: thaiTradeServices,
+  vi: viTradeServices,
   en: { sourcing: [['Supplier shortlist', 'Search and initial factory screening'], ['Samples & specs', 'Sample coordination and specification checks'], ['Price comparison', 'Comparable quotations and commercial review'], ['Full sourcing + export', 'Supplier coordination through consolidated delivery']], existing: [['Supplier follow-up', 'Production and readiness coordination'], ['On-site inspection', 'QC checklist, photos and report'], ['Order consolidation', 'Collect orders from multiple suppliers'], ['Export & freight', 'Documents, booking and destination delivery']] },
   zh: { sourcing: [['供应商筛选', '搜索并初步核验工厂'], ['样品与规格', '样品协调和规格检查'], ['价格比较', '统一口径报价与商务核对'], ['采购＋出口全流程', '从供应商协调到集货交付']], existing: [['供应商跟单', '生产进度与完工协调'], ['现场验货', '质量清单、照片和报告'], ['订单集货', '统一收集多家供应商货物'], ['出口与货运', '单证、订舱和目的地交付']] },
   ru: { sourcing: [['Подбор поставщиков', 'Поиск и первичная проверка фабрик'], ['Образцы и спецификации', 'Координация образцов и проверка параметров'], ['Сравнение цен', 'Сопоставимые предложения и условия'], ['Закупка и экспорт', 'От поставщика до сборной доставки']], existing: [['Контроль поставщика', 'Производство и готовность'], ['Инспекция на месте', 'Чек-лист, фото и отчет'], ['Консолидация', 'Сбор заказов у разных поставщиков'], ['Экспорт и доставка', 'Документы, бронирование и перевозка']] },
@@ -290,6 +295,7 @@ const SERVICE_LABELS: Record<TradeLanguage, { sourcing: Array<[string, string]>;
 
 const READINESS_LABELS: Record<TradeLanguage, { sourcing: string[]; existing: string[] }> = {
   th: thaiTradeReadiness,
+  vi: viTradeReadiness,
   en: { sourcing: ['Sample / trial order', 'Small mixed order', 'Bulk / container order', 'Need quantity advice'], existing: ['Not ordered yet', 'In production', 'Ready for inspection', 'Ready for collection'] },
   zh: { sourcing: ['样品 / 试单', '小批量混合订单', '大货 / 整柜订单', '需要数量建议'], existing: ['尚未下单', '生产中', '可安排验货', '可安排提货'] },
   ru: { sourcing: ['Образец / пробный заказ', 'Небольшой смешанный заказ', 'Опт / контейнер', 'Нужна рекомендация'], existing: ['Еще не заказано', 'В производстве', 'Готово к инспекции', 'Готово к забору'] },
@@ -316,13 +322,13 @@ const PRODUCT_EXAMPLES: Partial<Record<Language, [string, string]>> = {
   tr: ['Örnek: altı gözlü endüstriyel ocak, 220–240 V, paslanmaz çelik, ilk sipariş 20 adet', 'Örnek: üç hoparlör tedarikçisi, üretim bitmek üzere, teslim almadan önce denetim gerekli'],
 };
 
-export default function TradeSupportInquiry({ locale, context }: { locale?: 'th'; context?: URLSearchParams } = {}) {
+export default function TradeSupportInquiry({ locale, context }: { locale?: 'th' | 'vi'; context?: URLSearchParams } = {}) {
   const { language: siteLanguage } = useLanguage();
   const language: TradeLanguage = locale ?? siteLanguage;
   const location = useLocation();
   const [formState, formspreeSubmit] = useForm(DDNZ_INQUIRY_FORM);
   const copy = { ...EN_COPY, ...LOCALIZED_COPY[language] };
-  if (language !== 'th') {
+  if (language !== 'th' && language !== 'vi') {
     copy.badgeSourcing=roleExtras[language]?.quoteStep[0]||(language==='zh'?'产品批发与OEM报价':'Wholesale & OEM product quotation');
     copy.headlineSourcing=productSelectorCopy[language].title;
     copy.introSourcing=getLocalizedHomeFaqs(language)[0].answer;
@@ -333,13 +339,13 @@ export default function TradeSupportInquiry({ locale, context }: { locale?: 'th'
   }
   const [isLocalPreview, setIsLocalPreview] = useState(typeof __LOCAL_CANDIDATE__ !== 'undefined' && __LOCAL_CANDIDATE__);
   useEffect(() => { if (!isProductionHost(currentHostname())) setIsLocalPreview(true); }, []);
-  const previewCopy = language === 'th' ? thaiQuotePreview : localPreviewCopy[language];
+  const previewCopy = language === 'th' ? thaiQuotePreview : language === 'vi' ? viQuotePreview : localPreviewCopy[language];
   const params = useMemo(() => context ?? quoteParamsForLocation(location.search, location.pathname), [context, location.search, location.pathname, location.key]);
   const leadGoal = params.get('leadGoal') || 'Product Sourcing';
   const mode: InquiryMode = leadGoal.toLowerCase().includes('inspection') ? 'existing' : 'sourcing';
   const initialCategory = params.get('industry') || 'Commercial Kitchen Equipment';
   const destinationParam = params.get('dest') || params.get('destinationText') || params.get('country') || '';
-  const initialDestination = language === 'th' ? thaiDestinations[destinationParam] ?? destinationParam : destinationParam;
+  const initialDestination = language === 'th' ? thaiDestinations[destinationParam] ?? destinationParam : language === 'vi' ? vietnameseDestinationNames[destinationParam] ?? destinationParam : destinationParam;
   const attributedSubcategory = params.get('subcategory') || '';
   const attribution = readAttribution(params.toString());
   const leadSource = params.get('source') || attribution.source || attribution.utm_source || 'quote_page';
@@ -347,7 +353,8 @@ export default function TradeSupportInquiry({ locale, context }: { locale?: 'th'
   const [step, setStep] = useState(1);
   const [category, setCategory] = useState(initialCategory);
   const [destination, setDestination] = useState(initialDestination);
-  const [productDetails, setProductDetails] = useState('');
+  const vietnameseBrief = language === 'vi' ? params.get('overviewBrief') || params.get('productScope') || params.get('notes') : '';
+  const [productDetails, setProductDetails] = useState(vietnameseBrief || '');
   const [services, setServices] = useState<string[]>([]);
   const [readiness, setReadiness] = useState('');
   const [timeline, setTimeline] = useState('');
@@ -429,7 +436,7 @@ export default function TradeSupportInquiry({ locale, context }: { locale?: 'th'
     setStep(1);
     setCategory(initialCategory);
     setDestination(initialDestination);
-    setProductDetails(params.get('_ddnz_handoff') ? (incomingFilmPlan?.brief || params.get('overviewBrief') || params.get('productScope') || params.get('notes') || storedProductDetails).slice(0, 5000) : ['products_index','sourcing_services','kitchen_category','restaurant_kitchen_package','audio_speakers','refrigeration_equipment_product','film_guide','startup_plan'].includes(leadSource) && params.get('overviewBrief') ? params.get('overviewBrief')!.slice(0, 5000) : leadSource === 'food_processing' ? (params.get('notes') || params.get('productScope') || '').slice(0, 5000) : incomingFilmPlan?.brief || storedProductDetails);
+    setProductDetails(params.get('_ddnz_handoff') ? (incomingFilmPlan?.brief || params.get('overviewBrief') || params.get('productScope') || params.get('notes') || storedProductDetails).slice(0, 5000) : ['products_index','sourcing_services','kitchen_category','restaurant_kitchen_package','audio_speakers','refrigeration_equipment_product','film_guide','startup_plan'].includes(leadSource) && params.get('overviewBrief') ? params.get('overviewBrief')!.slice(0, 5000) : leadSource === 'food_processing' ? (params.get('notes') || params.get('productScope') || '').slice(0, 5000) : incomingFilmPlan?.brief || vietnameseBrief?.slice(0, 5000) || storedProductDetails);
     setServices([]);
     setReadiness('');
     setTimeline('');
@@ -744,7 +751,7 @@ export default function TradeSupportInquiry({ locale, context }: { locale?: 'th'
                     </div>
 
                     <input type="hidden" name="Inquiry_Type" value={mode === 'sourcing' ? 'Product Sourcing Brief' : 'Supplier Inspection & Consolidation Brief'} />
-                    {language === 'th' && <input type="hidden" name="Language" value={language} />}
+                    {(language === 'th' || language === 'vi') && <input type="hidden" name="Language" value={language} />}
                     <input type="hidden" name="Lead_Goal" value={leadGoal} />
                     <input type="hidden" name="Product_Category" value={category} />
                     <input type="hidden" name="Product_Subcategory" value={attributedSubcategory} />
