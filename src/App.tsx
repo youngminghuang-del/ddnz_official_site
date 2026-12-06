@@ -484,8 +484,17 @@ export function preparePrerenderedRoute(pathname: string) {
 
 const ThaiPreview = includesThaiPreview ? preparablePage(() => import('./features/thai-preview/ThaiPreview')) : null;
 const thaiPreviewPaths = new Set(Object.values(thaiRoutes));
+const VietnameseFreightPreview = import.meta.env.VITE_DDNZ_VIETNAMESE_PREVIEW === '1'
+  ? lazy(() => import('./features/vietnamese-preview/VietnameseFreightPreview'))
+  : null;
+const vietnamesePreviewPaths = new Set(['/vi/shipping-from-china-to-vietnam/', '/vi/get-a-quote/']);
 
 export default function App() {
+  if (VietnameseFreightPreview && typeof window !== 'undefined'
+    && ['127.0.0.1', 'localhost', '[::1]'].includes(window.location.hostname)
+    && vietnamesePreviewPaths.has(window.location.pathname.replace(/\/?$/, '/'))) {
+    return <Suspense fallback={<p lang="vi">Đang tải…</p>}><VietnameseFreightPreview /></Suspense>;
+  }
   if (ThaiPreview && typeof window !== 'undefined' && isThaiPreviewEnabled() && thaiPreviewPaths.has(window.location.pathname.replace(/\/?$/, '/'))) {
     return <Suspense fallback={<p lang="th">กำลังโหลด…</p>}><Router><LanguageProvider initialLanguage="en" syncBrowser={false}><ThaiPreview /></LanguageProvider></Router></Suspense>;
   }
