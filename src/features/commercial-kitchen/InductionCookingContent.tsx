@@ -1,3 +1,6 @@
+import type { ReactNode } from 'react';
+import { vietnameseHomePath } from '../vietnamese-preview/homeLocale';
+import { vietnameseInductionCatalogue, vietnameseInductionUse } from './locales/planning/induction-vi.mjs';
 import { ThaiBreadcrumbs } from '../thai-preview/pageIdentity';
 import { thaiRoutes } from '../thai-preview/routes.mjs';
 import { SharedKitchenListBar, sharedKitchenListHref } from './components/SharedKitchenList';
@@ -19,24 +22,25 @@ const useEntries = [
   { anchor: large.anchor, image: large.models[0].image },
 ];
 
-export default function InductionCookingContent({ locale = 'en', onAdd, count = 0, status = '' }: {
-  locale?: InductionLocale;
+export default function InductionCookingContent({ locale = 'en', onAdd, count = 0, status = '', breadcrumbs }: {
+  locale?: InductionLocale | 'vi';
+  breadcrumbs?: ReactNode;
   onAdd?: (id: string) => void;
   count?: number;
   status?: string;
 }) {
-  const text = copy[locale];
+  const text = locale==='vi'?vietnameseInductionUse:copy[locale];
   const [home, products, kitchen, current, breadcrumb] = text.labels;
   const homePath = locale === 'en' ? '/' : `/${locale === 'zh' ? 'zh-cn' : locale}/`;
-  const kitchenPath = localizedProductPath(KITCHEN_PATH, locale);
+  const kitchenPath = locale==='vi'?vietnameseHomePath(KITCHEN_PATH):localizedProductPath(KITCHEN_PATH, locale);
   const listPath = sharedKitchenListHref(locale);
   return <main id="main-content" className="ddnz-kitchen kitchen-brand induction-page" lang={locale === 'zh' ? 'zh-CN' : locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
-    {locale==='th'?<ThaiBreadcrumbs route={thaiRoutes.induction} className="kitchen-breadcrumb wrap" />:<nav className="kitchen-breadcrumb wrap" aria-label={breadcrumb}><ol>
+    {breadcrumbs ?? (locale==='th'?<ThaiBreadcrumbs route={thaiRoutes.induction} className="kitchen-breadcrumb wrap" />:<nav className="kitchen-breadcrumb wrap" aria-label={breadcrumb}><ol>
       <li><a href={homePath}>{home}</a></li>
       <li><a href={localizedProductPath('/products/', locale)}>{products}</a></li>
       <li><a href={kitchenPath}>{kitchen}</a></li>
       <li aria-current="page">{current}</li>
-    </ol></nav>}
+    </ol></nav>)}
     <section className="section wrap induction-intro-section">
       <div className="induction-intro-copy">
         <h1>{text.heading}</h1>
@@ -47,7 +51,7 @@ export default function InductionCookingContent({ locale = 'en', onAdd, count = 
         </div>
       </div>
       <figure className="induction-hero-photo">
-        <img src={heroModel.image} alt={catalogueCopy[locale].multiNames[sixZoneModelIndex]}
+        <img src={heroModel.image} alt={(locale==='vi'?vietnameseInductionCatalogue:catalogueCopy[locale]).multiNames[sixZoneModelIndex]}
           width="1536" height="1024" fetchPriority="high" />
         <figcaption><bdi>{heroModel.model}</bdi></figcaption>
       </figure>

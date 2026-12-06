@@ -1,23 +1,26 @@
+import type { ReactNode } from 'react';
+import { vietnameseInductionCatalogue, vietnameseInductionUse } from './locales/planning/induction-vi.mjs';
 import { ThaiBreadcrumbs } from '../thai-preview/pageIdentity';
 import { SharedKitchenListBar } from './components/SharedKitchenList';
 import InductionCatalogue from './components/InductionCatalogue';
-import { cookingSelectionBreadcrumb, cookingSelections } from './data/cookingSelectionPages.mjs';
+import { cookingSelectionBreadcrumb, cookingSelectionText, cookingSelections } from './data/cookingSelectionPages.mjs';
 import { roundSteamerOpeningOptions } from './data/inductionModels.mjs';
 import catalogueCopy from './locales/planning/induction-catalogue.json';
 import navigationCopy from './locales/planning/induction-use.json';
 
-export default function CookingSelectionContent({ group, locale, onAdd, count = 0, status = '' }: {
+export default function CookingSelectionContent({ group, locale, onAdd, count = 0, status = '', breadcrumbs }: {
   group: keyof typeof cookingSelections;
-  locale: keyof typeof catalogueCopy;
+  locale: keyof typeof catalogueCopy | 'vi';
+  breadcrumbs?: ReactNode;
   onAdd?: (id: string) => void;
   count?: number;
   status?: string;
 }) {
-  const { copy, id, models } = cookingSelections[group];
-  const text = copy[locale];
+  const { id, models } = cookingSelections[group];
+  const text = cookingSelectionText(group, locale);
   const breadcrumb = cookingSelectionBreadcrumb(group, locale);
   const heroModel = models[1];
-  const names = 'doors' in text ? text.doors : catalogueCopy[locale].noodleNames;
+  const names = 'doors' in text ? text.doors : (locale==='vi'?vietnameseInductionCatalogue:catalogueCopy[locale]).noodleNames;
   const modelEntries = models.map((model, index) => ({
     model, name: names[index], target: 'model-' + model.id,
   }));
@@ -32,10 +35,10 @@ export default function CookingSelectionContent({ group, locale, onAdd, count = 
   const installationId = id + '-installation';
   return <main id="main-content" className={`ddnz-kitchen kitchen-brand induction-page ${id}-page`}
     lang={locale === 'zh' ? 'zh-CN' : locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
-    {locale==='th'?<ThaiBreadcrumbs route={breadcrumb.at(-1)[1]} className="kitchen-breadcrumb wrap" />:<nav className="kitchen-breadcrumb wrap" aria-label={navigationCopy[locale].labels[4]}><ol>
+    {breadcrumbs ?? (locale==='th'?<ThaiBreadcrumbs route={breadcrumb.at(-1)[1]} className="kitchen-breadcrumb wrap" />:<nav className="kitchen-breadcrumb wrap" aria-label={(locale==='vi'?vietnameseInductionUse:navigationCopy[locale]).labels[4]}><ol>
       {breadcrumb.slice(0, -1).map(([name, path]) => <li key={path}><a href={path}>{name}</a></li>)}
       <li aria-current="page">{text.label}</li>
-    </ol></nav>}
+    </ol></nav>)}
     <section className="section wrap induction-intro-section">
       <div className="induction-intro-copy">
         <h1>{text.heading}</h1>

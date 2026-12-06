@@ -295,7 +295,7 @@ const regionalProjections: Record<OceanRegion, GeoProjection> = {
 };
 
 /** Regional network view: exact port nodes, illustrative corridors, never a sailing schedule. */
-export function RegionalFreightMap({ region, locale = 'en', title, description, europeGateway, keyboardScroll = false }: { region: OceanRegion; locale?: Language | 'th'; title?: string; description?: string; europeGateway?: 'valencia' | 'hamburg'; keyboardScroll?: boolean }) {
+export function RegionalFreightMap({ region, locale = 'en', title, description, europeGateway, keyboardScroll = false }: { region: OceanRegion; locale?: Language | 'th' | 'vi'; title?: string; description?: string; europeGateway?: 'valencia' | 'hamburg'; keyboardScroll?: boolean }) {
   const network = regionalNetwork[region];
   const gateway = region === 'europe' ? europeGateway : undefined;
   const nodeIds = gateway ? ['south-china', gateway] : network.nodes;
@@ -303,11 +303,15 @@ export function RegionalFreightMap({ region, locale = 'en', title, description, 
   const nodes = [...worldNodes, ...additionalRegionNodes].filter(node => nodeIds.includes(node.id)).map(node => node.id === 'south-china'
     ? { ...node, label: 'Shenzhen', code: 'SOUTH CHINA', labelDx: 20, labelDy: 34 }
     : {...node});
-  const originCodes: Record<Language|'th',string[]> = {th:['จีนตอนใต้','จีนตะวันออก','จีนตอนเหนือ'],en:['SOUTH CHINA','EAST CHINA','NORTH CHINA'],zh:['华南','华东','华北'],es:['SUR DE CHINA','ESTE DE CHINA','NORTE DE CHINA'],pt:['SUL DA CHINA','LESTE DA CHINA','NORTE DA CHINA'],fr:['SUD DE LA CHINE','EST DE LA CHINE','NORD DE LA CHINE'],ru:['ЮГ КИТАЯ','ВОСТОК КИТАЯ','СЕВЕР КИТАЯ'],ar:['جنوب الصين','شرق الصين','شمال الصين'],tr:['GÜNEY ÇİN','DOĞU ÇİN','KUZEY ÇİN']};
+  const originCodes: Record<Language|'th'|'vi',string[]> = {vi:['MIỀN NAM TRUNG QUỐC','MIỀN ĐÔNG TRUNG QUỐC','MIỀN BẮC TRUNG QUỐC'],th:['จีนตอนใต้','จีนตะวันออก','จีนตอนเหนือ'],en:['SOUTH CHINA','EAST CHINA','NORTH CHINA'],zh:['华南','华东','华北'],es:['SUR DE CHINA','ESTE DE CHINA','NORTE DE CHINA'],pt:['SUL DA CHINA','LESTE DA CHINA','NORTE DA CHINA'],fr:['SUD DE LA CHINE','EST DE LA CHINE','NORD DE LA CHINE'],ru:['ЮГ КИТАЯ','ВОСТОК КИТАЯ','СЕВЕР КИТАЯ'],ar:['جنوب الصين','شرق الصين','شمال الصين'],tr:['GÜNEY ÇİN','DOĞU ÇİN','KUZEY ÇİN']};
   for (const node of nodes) { const index=['south-china','ningbo','qingdao'].indexOf(node.id); if(index>=0)node.code=originCodes[locale][index]; }
   if (locale === 'th') {
     const names: Record<string, string> = { 'south-china': 'เซินเจิ้น', ningbo: 'หนิงโป', qingdao: 'ชิงเต่า', lagos: 'ลากอส', tema: 'เตมา', abidjan: 'อาบีจาน', valencia: 'บาเลนเซีย', hamburg: 'ฮัมบูร์ก' };
     for (const node of nodes) node.label = names[node.id] ?? node.label;
+  }
+  if(locale==='vi') {
+    const names:Record<string,string> = {'south-china':'Thâm Quyến',ningbo:'Ninh Ba',qingdao:'Thanh Đảo'};
+    for(const node of nodes) node.label=names[node.id]??node.label;
   }
   const clipId = `regional-${region}-clip`;
   const projection = regionalProjections[region];

@@ -43,7 +43,7 @@ export const categories = [
     scope: 'Bếp, thiết bị sơ chế, tủ mát, tủ đông và máy làm đá.',
     details: 'Gửi thực đơn, sản lượng theo ca, nguồn điện và mặt bằng. Đối chiếu kích thước lắp đặt, công suất và phụ kiện đi kèm.',
     image: '/images/product-showcase/kitchen/kitchen-product-range-sanitized.webp',
-    links: [['Xem thiết bị bếp', '/sourcing/commercial-kitchen-equipment-from-china/'], ['Xem thiết bị lạnh', '/refrigeration-equipment/'], ['Chọn bộ thiết bị bếp nhà hàng', '/sourcing/restaurant-kitchen-packages-from-china/'], ['Xem máy pha cà phê công nghiệp', '/sourcing/commercial-coffee-machines-from-china/'],
+    links: [['Xem thiết bị bếp', '/sourcing/commercial-kitchen-equipment-from-china/'], ['Xem thiết bị lạnh', '/refrigeration-equipment/'], ['Thiết bị bếp cho đại lý', '/sourcing/kitchen-equipment-for-distributors/'], ['Thiết bị cho dự án nhà hàng', '/sourcing/restaurant-project-equipment/'], ['Chọn bộ thiết bị bếp nhà hàng', '/sourcing/restaurant-kitchen-packages-from-china/'], ['Xem máy pha cà phê công nghiệp', '/sourcing/commercial-coffee-machines-from-china/'],
       ['Tủ mát trưng bày bánh', '/sourcing/commercial-refrigerated-bakery-display-cases-from-china/'], ['Khay lạnh nguyên liệu để bàn', '/sourcing/commercial-refrigerated-ingredient-rails-from-china/']],
   },
   {
@@ -63,7 +63,7 @@ export const categories = [
     scope: 'Ốp lưng, kính cường lực, dây đeo, cáp và củ sạc.',
     details: 'Lập danh sách theo mẫu máy, màu, số lượng mỗi mã và quy cách đóng gói để kiểm mẫu và đặt bổ sung.',
     image: '/images/product-showcase/mobile/family-phone-cases-v1.webp',
-    links: [['Xem danh mục phụ kiện', '/sourcing/mobile-accessories-from-china/'], ['So sánh kính cường lực', '/screen-protectors/compare/'], ['Hướng dẫn mua kính cường lực', '/screen-protectors/guides/']],
+    links: [['Xem danh mục phụ kiện', '/sourcing/mobile-accessories-from-china/'], ['So sánh kính cường lực', '/screen-protectors/compare/'], ['Hướng dẫn mua kính cường lực', '/screen-protectors/guides/'], ['Mua sỉ kính cho cửa hàng', '/screen-protectors/wholesale-for-stores/'], ['Đặt kính nhãn riêng', '/screen-protectors/private-label/']],
   },
   {
     id: 'outdoor-products',

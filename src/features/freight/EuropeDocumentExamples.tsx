@@ -1,6 +1,7 @@
 import type { Language } from '../../i18n/translations';
 
-const labels: Record<Language | 'th', [string, string, string, string, string]> = {
+const labels: Record<Language | 'th' | 'vi', [string, string, string, string, string]> = {
+  vi: ['Đối chiếu ba chứng từ đường biển','Trường dữ liệu giả định để minh họa','Hóa đơn thương mại','Phiếu đóng gói','Vận đơn đường biển'],
   th: ['เทียบข้อมูลในเอกสารขนส่งทางเรือ 3 ฉบับ', 'ช่องข้อมูลและตัวเลขสมมติสำหรับฝึกตรวจเอกสาร', 'ใบกำกับสินค้าพาณิชย์', 'บัญชีบรรจุหีบห่อ', 'ใบตราส่งสินค้าทางเรือ'],
   en: ['Three shipping documents to cross-check', 'Sample fields · Illustrative only', 'Commercial invoice', 'Packing list', 'Ocean bill of lading'],
   zh: ['三份海运单证怎么对照', '字段示意 · 使用虚构数据', '商业发票', '装箱单', '海运提单'],
@@ -12,7 +13,8 @@ const labels: Record<Language | 'th', [string, string, string, string, string]> 
   tr: ['Karşılaştırılacak üç deniz taşımacılığı belgesi', 'Örnek alanlar · Kurgusal veriler', 'Ticari fatura', 'Çeki listesi', 'Deniz konşimentosu'],
 };
 
-const comparison: Record<Language | 'th', string> = {
+const comparison: Record<Language | 'th' | 'vi', string> = {
+  vi: 'A · Đối chiếu số hóa đơn và 60 sản phẩm giữa hóa đơn và phiếu đóng gói. B · So 12 thùng và 240 kg cả bì giữa phiếu và vận đơn. 60 sản phẩm được đóng trong 12 thùng.',
   th: 'A · เทียบเลขใบกำกับและจำนวนสินค้า 60 ชิ้นระหว่างใบกำกับกับบัญชีบรรจุหีบห่อ B · เทียบจำนวน 12 กล่องและน้ำหนักรวม 240 กก. ระหว่างบัญชีบรรจุหีบห่อกับใบตราส่ง ในตัวอย่างนี้สินค้า 60 ชิ้นบรรจุอยู่ใน 12 กล่อง',
   en: 'A · Match the invoice reference and 60 units on the invoice and packing list. B · Then match 12 cartons and 240 kg gross on the packing list and bill of lading. The 60 units are packed into 12 cartons.',
   zh: 'A · 先对照商业发票和装箱单上的发票编号与 60 件商品。B · 再核对装箱单和海运提单上的 12 箱及 240 千克毛重。60 件是商品数量，12 箱是外包装件数。',
@@ -39,7 +41,7 @@ const samples = [
   },
 ];
 
-export default function EuropeDocumentExamples({ locale }: { locale: Language | 'th' }) {
+export default function EuropeDocumentExamples({ locale }: { locale: Language | 'th' | 'vi' }) {
   const [heading, sampleLabel, ...titles] = labels[locale];
 
   return (

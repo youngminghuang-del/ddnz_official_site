@@ -1,3 +1,4 @@
+import { vietnameseEastAfrica, vietnameseEastAfricaRates } from './africa-vi';
 import { thaiEastAfrica,thaiEastAfricaRateLabels } from './africa-th';
 import {Clock3, Ship} from 'lucide-react';
 import copy from './eastAfricaCopy.json';
@@ -20,11 +21,11 @@ const labels = {
 } as const;
 const carrierSchedule = 'https://www.cma-cgm.com/ebusiness/schedules/line-services/flyer/kilima';
 
-export function EastAfricaFreightReference({country, locale}: {country:EastAfricaCountry; locale:CandidateLocale | 'th'}) {
- const c = (locale==='th'?thaiEastAfricaRateLabels.guide:guide[locale]);
- const {port} = (locale==='th'?thaiEastAfrica[country]:copy[country][locale]);
+export function EastAfricaFreightReference({country, locale}: {country:EastAfricaCountry; locale:CandidateLocale | 'th' | 'vi'}) {
+ const c = (locale==='vi'?vietnameseEastAfricaRates.guide:locale==='th'?thaiEastAfricaRateLabels.guide:guide[locale]);
+ const {port} = (locale==='vi'?vietnameseEastAfrica[country]:locale==='th'?thaiEastAfrica[country]:copy[country][locale]);
  const r = references[country];
- const [transit, median, expiry] = (locale==='th'?thaiEastAfricaRateLabels.labels:labels[locale]);
+ const [transit, median, expiry] = (locale==='vi'?vietnameseEastAfricaRates.labels:locale==='th'?thaiEastAfricaRateLabels.labels:labels[locale]);
  const money = new Intl.NumberFormat(locale === 'zh' ? 'zh-CN' : locale);
  return <section id="cost-transit" className="gulf-section candidate-market-guide" aria-labelledby="cost-transit-title">
   <h2 id="cost-transit-title">{c.costTitle.replace('{port}',port)}</h2>

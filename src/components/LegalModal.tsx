@@ -7,7 +7,7 @@ export type LegalType = 'privacy' | 'terms' | null;
 
 interface LegalModalProps {
   type: LegalType;
-  locale?: 'th';
+  locale?: 'th' | 'vi';
   onClose: () => void;
 }
 
@@ -21,6 +21,7 @@ export default function LegalModal({ type, locale, onClose }: LegalModalProps) {
     es: { back: 'Volver al inicio', privacy: 'Política de privacidad', terms: 'Términos de servicio', officialNote: 'El texto jurídico oficial se proporciona en inglés.' },
     ar: { back: 'العودة إلى الصفحة الرئيسية', privacy: 'سياسة الخصوصية', terms: 'شروط الخدمة', officialNote: 'النص القانوني الرسمي متاح باللغة الإنجليزية.' },
     pt: { back: 'Voltar ao início', privacy: 'Política de privacidade', terms: 'Termos de serviço', officialNote: 'O texto jurídico oficial é fornecido em inglês.' },
+    vi: {back:'Quay lại trang trước',privacy:'Chính sách quyền riêng tư',terms:'Điều khoản dịch vụ',officialNote:'Văn bản pháp lý chính thức bằng tiếng Anh.'},
     th: { back: 'กลับไปยังหน้าก่อนหน้า', privacy: 'นโยบายความเป็นส่วนตัว', terms: 'ข้อกำหนดการให้บริการ', officialNote: 'ข้อความทางกฎหมายฉบับทางการเป็นภาษาอังกฤษ' },
     tr: { back: 'Ana sayfaya dön', privacy: 'Gizlilik politikası', terms: 'Hizmet şartları', officialNote: 'Resmî hukuki metin İngilizce olarak sunulmaktadır.' },
   }[locale ?? language];

@@ -53,14 +53,26 @@ const vietnameseAudioStartup = [
  'Nhờ so nhà cung cấp và báo giá',
 ];
 
+const vietnameseStartupItems = {
+  0:['Chọn thiết bị cần cho ngày mở quán','Bắt đầu từ thực đơn, suất giờ cao điểm và diện tích thực.','Chia bếp nóng, lạnh, sơ chế và rửa theo menu|Tách thiết bị phải có ngày mở khỏi phần mở rộng|Gửi menu, cỡ, điện nước, nơi nhận và ngân sách','Có thể mở bếp giao món với ít máy?','Có thể nếu đủ công suất và phù hợp vệ sinh. Kiểm hoạt động lạnh, hút và vị trí với bên lắp.','Xem bộ thiết bị nhà hàng'],
+  1:['Giữ cấu hình bếp trong ngân sách','So báo giá xưởng theo cùng thực đơn, sản lượng, cấu hình và phạm vi giao.','Tách máy cần ngày đầu và máy để tăng công suất|Tách hàng, đóng, kiểm, vận chuyển và phí tại nơi nhận|So điện, lối vệ sinh, phụ tùng và kiện trước khi chọn giá thấp','Có thể hỏi theo ngân sách cho trước?','Nêu đồng tiền và phần đã tính vào ngân sách như máy, vận chuyển hoặc lắp.','So mẫu và thông số bếp'],
+  2:['Chọn kính chống nhìn trộm mua sỉ từ Trung Quốc','Chọn theo máy của khách, cách dán và ngân sách bổ sung.','Ghi số theo máy rồi thử độ rõ, riêng tư, cảm ứng, độ vừa và khả năng lắp ốp|So hộp thường, hộp bán lẻ, bộ khung và đồ vệ sinh|Mức tham khảo OG28 là 1.000 chiếc mỗi đơn và 100 mỗi mẫu máy. Mẫu 001 và Titan tham khảo 500 mỗi mẫu máy. Xác nhận trước khi đặt','Cửa hàng mới nên thử kính chống nhìn trộm nào?','Dùng mẫu máy bán thực tế, duyệt mẫu kính và so MOQ, đóng hộp cùng chất lượng lô sau.','Xem mẫu kính và số lượng tối thiểu'],
+  4:['Chọn thiết bị Trung Quốc cho quán cà phê nhỏ','Tính số cốc mỗi giờ cao điểm và chỗ đặt trước.','Chọn máy pha, xay, nước lọc, tủ sữa, chậu và bàn theo menu|Thêm máy đá, máy xay sinh tố, tủ bánh hoặc thiết bị món nhẹ khi cần|Tách tiền máy, kiện và cước khỏi sửa mặt bằng, điện nước và lắp','Có thể dùng bộ khởi đầu để mở quán nhỏ?','Dùng sơ đồ bàn cách bố trí. Chốt cấu hình, giá và danh sách hàng theo báo giá.','Xem bố trí quán cà phê'],
+  5:['Lập bộ thiết bị cho quầy bar và cocktail','Tính đồ uống, lượng đá và nhịp phục vụ theo thực đơn mở bán.','Tách sản lượng đá, sức chứa, tủ mát dưới quầy, máy rửa ly và chậu|Bổ sung máy xay, máy ép, dụng cụ và tủ theo món|Kiểm thoát nước, chất lượng nước, nguồn, độ ồn, vệ sinh và lắp','Làm sao giảm chi phí lô đầu của quầy bar?','So menu gọn và bộ cơ bản với phần mở rộng. Tính lượng đá và khu lạnh rồi gửi nơi nhận, menu và ngân sách.','So máy làm đá công nghiệp'],
+  6:vietnameseAudioStartup,
+};
+for (const [index,item] of Object.entries(vietnameseStartupItems)) {
+  if (index!=='6') item[2]=item[2].split('|');
+}
+
 export default function StartupBuyingContent({kind,locale='en',compact=false}) {
  const lang=language(locale);
  const thai = lang === 'th';
  const vi = lang==='vi';
- const copy = vi ? {items:{6:vietnameseAudioStartup},cta:'Lập yêu cầu mua hàng'} : thai ? thaiStartupCopy : startupCopy[lang];
+ const copy = vi ? {items:vietnameseStartupItems,cta:'Lập yêu cầu mua hàng'} : thai ? thaiStartupCopy : startupCopy[lang];
  const indexes=kind==='restaurant-projects'?[0,1,4,5]:kind==='phone-stores'?[2]:kind==='hub'?[3]:kind==='audio'?[6]:kind==='cases'?[7]:[];
  if(!copy||!indexes.length)return null;
- if (compact && !thai) {
+ if (compact && !thai && !vi) {
   const es = lang === 'es';
   return <section className="dealer-plans" aria-labelledby="project-budget-heading">
    <div id={startupRoutes[0][1]} className="scroll-mt-28">
@@ -85,7 +97,7 @@ export default function StartupBuyingContent({kind,locale='en',compact=false}) {
     <p className="mt-4 max-w-4xl leading-7">{intro}</p>
     <ol className="mt-6 list-decimal space-y-4 ps-6 leading-7">{steps.map(step=><li key={step}>{step}</li>)}</ol>
     <h3 className="mt-7 text-xl font-bold">{question}</h3><p className="mt-3 max-w-4xl leading-7">{answer}</p>
-    <div className="mt-6 flex flex-wrap items-center gap-5"><a className="font-semibold text-purple-900 underline underline-offset-4" {...detail}>{label}{detail.hrefLang==='en' ? ' (ภาษาอังกฤษ)' : ''} →</a><a className="rounded-xl ddnz-action px-5 py-3 font-bold text-white" {...(vi?quoteLinkProps(`${quote}?${query}`):{href:`${quote}?${query}`})}>{copy.cta} →</a></div>
+    <div className="mt-6 flex flex-wrap items-center gap-5"><a className="font-semibold text-purple-900 underline underline-offset-4" {...detail}>{label}{detail.hrefLang==='en' ? (vi?' (tiếng Anh)':' (ภาษาอังกฤษ)') : ''} →</a><a className="rounded-xl ddnz-action px-5 py-3 font-bold text-white" {...(vi?quoteLinkProps(`${quote}?${query}`):{href:`${quote}?${query}`})}>{copy.cta} →</a></div>
    </section>;
   })}
  </div>;
