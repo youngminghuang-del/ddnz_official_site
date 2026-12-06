@@ -292,6 +292,7 @@ export const QUOTE_ENUMS = Object.freeze({
     "small-cafe-budget"
   ],
   "phoneLocale": [
+    "vi",
     "ar",
     "en",
     "es",

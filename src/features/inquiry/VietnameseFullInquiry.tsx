@@ -42,7 +42,7 @@ export default function VietnameseFullInquiry() {
   }
 
   return <LanguageProvider initialLanguage="en" syncBrowser={false}>
-    <main>
+    <main id="main-content">
       {intent ? <>
         <div className="gulf-container pt-4">
           <button type="button" onClick={reset} className="min-h-11 text-sm font-semibold text-purple-800 underline">{intentCopy.vi[8]}</button>

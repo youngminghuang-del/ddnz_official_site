@@ -641,7 +641,7 @@ export default function TradeSupportInquiry({ locale, context }: { locale?: 'th'
           {!submitted ? (
             <form onSubmit={submitForm} onChange={() => { if (isLocalPreview) setLocalPayload(null); }} data-candidate-validated="true" noValidate>
               {isLocalPreview ? <p role="note" className="border-b border-slate-200 bg-slate-50 px-5 py-3 text-sm font-semibold leading-6 text-slate-700 sm:px-8">{previewCopy.notice}</p> : null}
-              <InquiryPlanCard plan={filmPlan} missing={['screen_protector_planner', 'screen_protector_localized'].includes(leadSource) && !filmPlan && !filmAttachmentRemoved} onRemove={() => {
+              <InquiryPlanCard plan={filmPlan} source={leadSource} missing={['screen_protector_planner', 'screen_protector_localized'].includes(leadSource) && !filmPlan && !filmAttachmentRemoved} onRemove={() => {
                 try { window.sessionStorage.removeItem(HANDOFF_KEY); } catch { /* Storage may be restricted. */ }
                 if (productDetails === filmPlan?.brief) setProductDetails('');
                 setFilmPlan(null);
@@ -765,13 +765,13 @@ export default function TradeSupportInquiry({ locale, context }: { locale?: 'th'
 
                     <div className="mt-5 grid gap-4">
                       <div><label htmlFor="trade-name" className="text-sm font-bold text-[var(--ddnz-ink)]">{copy.name}</label><input ref={nameRef} id="trade-name" name="name" type="text" value={name} onChange={(event) => { markStarted(); setName(event.target.value); setError(''); }} className="mt-2 min-h-12 w-full rounded-xl border border-slate-200 px-4 text-base outline-none focus:border-[var(--ddnz-purple)] focus:ring-2 focus:ring-[var(--ddnz-purple)]/15" placeholder={copy.namePlaceholder} autoComplete="name" /></div>
-                      <div><label htmlFor="trade-email" className="text-sm font-bold text-[var(--ddnz-ink)]">{copy.email}</label><input ref={emailRef} id="trade-email" name="email" type="email" value={email} onChange={(event) => { markStarted(); setEmail(event.target.value); setError(''); }} className="mt-2 min-h-12 w-full rounded-xl border border-slate-200 px-4 text-base outline-none focus:border-[var(--ddnz-purple)] focus:ring-2 focus:ring-[var(--ddnz-purple)]/15" placeholder={copy.emailPlaceholder} autoComplete="email" inputMode="email" /><ValidationError prefix={copy.email} field="email" errors={formState.errors} className="mt-1 text-xs text-red-600" /></div>
+                      <div><label htmlFor="trade-email" className="text-sm font-bold text-[var(--ddnz-ink)]">{copy.email}</label><input ref={emailRef} id="trade-email" name="email" type="email" value={email} onChange={(event) => { markStarted(); setEmail(event.target.value); setError(''); }} className="mt-2 min-h-12 w-full rounded-xl border border-slate-200 px-4 text-base outline-none focus:border-[var(--ddnz-purple)] focus:ring-2 focus:ring-[var(--ddnz-purple)]/15" placeholder={copy.emailPlaceholder} autoComplete="email" inputMode="email" />{language !== 'vi' && <ValidationError prefix={copy.email} field="email" errors={formState.errors} className="mt-1 text-xs text-red-600" />}</div>
                       <div><label htmlFor="trade-phone" className="text-sm font-bold text-[var(--ddnz-ink)]">{copy.phone}</label><input id="trade-phone" name="phone" type="tel" value={phone} onChange={(event) => { markStarted(); setPhone(event.target.value); setError(''); }} className="mt-2 min-h-12 w-full rounded-xl border border-slate-200 px-4 text-base outline-none focus:border-[var(--ddnz-purple)] focus:ring-2 focus:ring-[var(--ddnz-purple)]/15" placeholder={copy.phonePlaceholder} autoComplete="tel" inputMode="tel" /></div>
                       <p className="-mt-1 text-xs font-semibold text-slate-500">{copy.contactHint}</p>
                       <div><label htmlFor="trade-notes" className="text-sm font-bold text-[var(--ddnz-ink)]">{copy.notes}</label><textarea id="trade-notes" name="message" rows={3} value={notes} onChange={(event) => setNotes(event.target.value)} className="mt-2 w-full resize-y rounded-xl border border-slate-200 px-4 py-3 text-base outline-none focus:border-[var(--ddnz-purple)] focus:ring-2 focus:ring-[var(--ddnz-purple)]/15" placeholder={copy.notesPlaceholder} /></div>
                     </div>
-                    {language === 'pt' ? formState.errors && (
-                      <p role="alert" className="mt-3 text-sm text-red-600">Não foi possível enviar a solicitação. Confira os dados de contato e tente novamente.</p>
+                    {language === 'pt' || language === 'vi' ? formState.errors && (
+                      <p role="alert" className="mt-3 text-sm text-red-600">{language === 'vi' ? viQuotePreview.sendError : 'Não foi possível enviar a solicitação. Confira os dados de contato e tente novamente.'}</p>
                     ) : <ValidationError errors={formState.errors} className="mt-3 text-sm text-red-600" />}
                   </div>
                 ) : null}

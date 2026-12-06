@@ -4,6 +4,7 @@ export const viQuotePreview = {
   resultTitle: 'Đã kiểm tra biểu mẫu',
   resultText: 'Bạn có thể xem dữ liệu đã nhập bên dưới.',
   review: 'Xem lại dữ liệu thử nghiệm',
+  sendError: 'Chưa gửi được yêu cầu. Vui lòng kiểm tra thông tin liên hệ và thử lại.'
 };
 
 export const viTradeCopy = {

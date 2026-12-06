@@ -45,10 +45,10 @@ export function readHandoff(storage, search, now = Date.now(), displayLocale = u
     try {
       const raw = storage.getItem(HANDOFF_KEY);
       const plan = raw && raw.length <= 100_000 ? validateLocalizedHandoff(JSON.parse(raw), now) : null;
-      if (!plan || plan.locale !== query.get('phoneLocale') || plan.state.destination !== query.get('dest')) return null;
+      if (!plan || plan.locale !== query.get('phoneLocale') || plan.state.destination !== (plan.locale === 'vi' ? query.get('destinationText') || query.get('dest') : query.get('dest'))) return null;
       // Bind the source query to the saved plan first. A quote-page language
       // change may then translate labels without changing buyer-entered text.
-      return ['zh','es','ar','ru','fr','pt','tr','th'].includes(displayLocale)
+      return ['zh','es','ar','ru','fr','pt','tr','th','vi'].includes(displayLocale)
         ? validateLocalizedHandoff({ ...plan, locale: displayLocale }, now) : plan;
     } catch { return null; }
   }

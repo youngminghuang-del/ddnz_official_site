@@ -366,6 +366,7 @@ const popularOriginOptions = [
   { code: 'YW', nameZh: '义乌', nameEn: 'Yiwu', flag: '🇨🇳' }
 ];
 
+const viOriginNames: Record<string, string> = { GZ: 'Quảng Châu', SZ: 'Thâm Quyến', NB: 'Ninh Ba', SH: 'Thượng Hải', QD: 'Thanh Đảo', YW: 'Nghĩa Ô' };
 const thaiOriginNames: Record<string, string> = {
   GZ: 'กว่างโจว', SZ: 'เซินเจิ้น', NB: 'หนิงโป', SH: 'เซี่ยงไฮ้', QD: 'ชิงเต่า', YW: 'อี้อู',
 };
@@ -572,6 +573,7 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
     return funnelTranslations[lang]?.[key] || funnelTranslations['en']?.[key] || key;
   };
   const headlineCopy: Record<string, { before: string; accent: string; after: string }> = {
+    vi: { before: 'Yêu cầu báo giá', accent: 'vận chuyển hàng', after: 'từ Trung Quốc' },
     th: { before: 'ขอราคา', accent: 'ขนส่งสินค้าจากจีน', after: '' },
     en: { before: 'Request a', accent: 'China Export', after: 'Estimate' },
     zh: { before: '获取', accent: '中国出口物流', after: '初步方案' },
@@ -584,6 +586,7 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
   };
   const quoteHeadline = headlineCopy[language] || headlineCopy.en;
   const destinationPrefillCopy: Record<string, string> = {
+    vi: 'Điểm giao được lấy từ lộ trình đã chọn. Bạn có thể chỉnh sửa.',
     th: 'ปลายทางมาจากเส้นทางที่เลือก สามารถแก้ไขได้',
     en: 'Destination automatically selected and highlighted based on your route',
     zh: '根据您浏览的航线已为您自动预选和高亮目的地',
@@ -699,7 +702,7 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
   const originShortcuts = (
     <div className="flex flex-wrap gap-2.5">
       {popularOriginOptions.map((o) => {
-        const oName = thai ? thaiOriginNames[o.code] : language === 'zh' ? o.nameZh : o.nameEn;
+        const oName = thai ? thaiOriginNames[o.code] : vietnamese ? viOriginNames[o.code] : language === 'zh' ? o.nameZh : o.nameEn;
         const isSelected = origin === oName;
         return (
           <button
@@ -1297,7 +1300,7 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
                                   className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#0b4f8a] focus:ring-2 focus:ring-sky-100 outline-none transition-all placeholder-slate-400 font-bold text-base"
                                   placeholder={ft('namePlaceholder')}
                                 />
-                                {language !== 'pt' && <ValidationError prefix="Name" field="name" errors={state.errors} className="text-red-500 text-xs mt-1" />}
+                                {language !== 'pt' && !vietnamese && <ValidationError prefix="Name" field="name" errors={state.errors} className="text-red-500 text-xs mt-1" />}
                               </div>
 
                               {/* Contact Email */}
@@ -1321,7 +1324,7 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
                                   }`}
                                   placeholder={ft('emailPlaceholder')}
                                 />
-                                {language !== 'pt' && <ValidationError prefix="Email" field="email" errors={state.errors} className="text-red-500 text-xs mt-1" />}
+                                {language !== 'pt' && !vietnamese && <ValidationError prefix="Email" field="email" errors={state.errors} className="text-red-500 text-xs mt-1" />}
                               </div>
 
                               {/* Phone / WeChat / WhatsApp */}
@@ -1345,7 +1348,7 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
                                   }`}
                                   placeholder={ft('phonePlaceholder')}
                                 />
-                                {language !== 'pt' && <ValidationError prefix="Phone" field="phone" errors={state.errors} className="text-red-500 text-xs mt-1" />}
+                                {language !== 'pt' && !vietnamese && <ValidationError prefix="Phone" field="phone" errors={state.errors} className="text-red-500 text-xs mt-1" />}
                               </div>
 
                             </div>
@@ -1402,8 +1405,8 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
                             </details>
 
                             <p className="text-xs leading-relaxed text-slate-500">{readiness.next}</p>
-                            {language === 'pt' ? state.errors && (
-                              <p role="alert" className="text-sm font-semibold text-red-700">Não foi possível enviar o pedido de cotação. Confira o contato informado e tente novamente.</p>
+                            {language === 'pt' || vietnamese ? state.errors && (
+                              <p role="alert" className="text-sm font-semibold text-red-700">{vietnamese ? viQuotePreview.sendError : 'Não foi possível enviar o pedido de cotação. Confira o contato informado e tente novamente.'}</p>
                             ) : <ValidationError errors={state.errors} className="text-sm font-semibold text-red-700" />}
 
                             {/* Live Submission Button */}
