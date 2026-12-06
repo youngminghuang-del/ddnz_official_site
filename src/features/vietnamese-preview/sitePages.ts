@@ -68,7 +68,8 @@ export const categories = [
     scope: 'Trạm điện di động, tấm pin mặt trời gập, tủ lạnh ô tô và máy lạnh di động.',
     details: 'Tính thời gian chạy theo mức tiêu thụ thực tế. Kiểm tra nguồn sạc, kích thước kiện và giấy tờ pin trước khi đặt vận chuyển.',
     image: '/images/product-showcase/index/outdoor-portable-energy-brand-neutral-v1.webp',
-    links: [['Xem thiết bị dã ngoại', '/sourcing/outdoor-products-from-china/'], ['Tính nhu cầu nguồn điện', '/portable-power/selection-guide/']],
+    links: [['Xem thiết bị dã ngoại', '/sourcing/outdoor-products-from-china/'], ['Tính nhu cầu nguồn điện', '/portable-power/selection-guide/'],
+      ['Máy lạnh di động', '/sourcing/portable-air-conditioners-from-china/'], ['Tủ lạnh máy nén di động', '/sourcing/portable-compressor-fridges-from-china/']],
   },
   {
     id: 'food-processing-machinery',

@@ -41,7 +41,8 @@ export const vietnamesePortMarketRoutes = ['italy','morocco','belgium','poland',
 export const vietnameseLandMarketRoutes = ['kazakhstan','uzbekistan','kyrgyzstan','tajikistan','turkmenistan','russia']
  .map(country => '/vi/shipping-from-china-to-' + country + '/');
 export const vietnameseCentralAsiaRoute = '/vi/shipping-from-china-to-central-asia/';
-export const vietnameseImplementedRoutes = new Set([...Object.values(vietnameseRoutes), ...vietnameseFoodRoutes, ...vietnameseMerchandisingRoutes, ...vietnameseFilmGuideRoutes, ...vietnameseFreightMarketRoutes, ...vietnameseCoastalMarketRoutes, ...vietnamesePortMarketRoutes, ...vietnameseLandMarketRoutes, vietnameseCentralAsiaRoute]);
+export const vietnameseCoolingRoutes = {ac:thaiRoutes.portableAc.replace(/^\/th\//,'/vi/'),fridge:thaiRoutes.portableFridge.replace(/^\/th\//,'/vi/')};
+export const vietnameseImplementedRoutes = new Set([...Object.values(vietnameseRoutes), ...vietnameseFoodRoutes, ...vietnameseMerchandisingRoutes, ...vietnameseFilmGuideRoutes, ...vietnameseFreightMarketRoutes, ...vietnameseCoastalMarketRoutes, ...vietnamesePortMarketRoutes, ...vietnameseLandMarketRoutes, vietnameseCentralAsiaRoute, ...Object.values(vietnameseCoolingRoutes)]);
 export const vietnamesePlannedRoutes = new Set(Object.values(thaiRoutes).map(path => path.replace(/^\/th\//, '/vi/')));
 vietnamesePlannedRoutes.add('/vi/shipping-from-china-to-portugal/');
 
