@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import { thaiRoutes } from '../src/features/thai-preview/routes.mjs';
 import { buyerQuestions } from '../src/features/search-intent/buyer-questions.mjs';
 const root=path.resolve(process.argv[2] || 'dist');
 const routes=[...fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
@@ -26,7 +27,23 @@ for(const route of routes){
  }
  if(route.endsWith('/insights/'))assert(html.includes('/blog/'),`${route}: article discovery missing`);
 }
-assert.equal(count,115,'Expected existing core pages plus eight scooter spare-parts catalogues');
+const thaiCount = routes.filter(route => Object.values(thaiRoutes).includes(route)).length;
+assert.equal(count, 139 + thaiCount, 'Expected the existing core pages, 24 service details, and enabled Thai pages');
+if (routes.includes(thaiRoutes.home)) {
+ const homepageSignature = (route) => {
+  const html = fs.readFileSync(path.join(root, route, 'index.html'), 'utf8');
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+  assert(main, `${route}: missing homepage main content`);
+  return {
+   sections: Array.from(main.matchAll(/<section\b[^>]*\sid="([^"]+)"/g), match => match[1]),
+   headings: Array.from(main.matchAll(/<h[12]\b/g), match => match[0]),
+   gallery: Array.from(main.matchAll(/<figure\b[^>]*\sdata-photo-id="([^"]+)"/g), match => match[1]),
+  };
+ };
+ assert.deepEqual(homepageSignature(thaiRoutes.home), homepageSignature('/zh-cn/'),
+  'Thai homepage uses the published homepage sections and factory gallery');
+}
+
 for(const route of ['','/zh-cn','/ar','/es','/fr','/ru','/pt','/tr'].map(p=>p+'/sourcing/electric-scooter-spare-parts-from-china/')){
  const html=fs.readFileSync(path.join(root,route,'index.html'),'utf8');
  assert.equal((html.match(/class="sp-card"/g)||[]).length,17,`${route}: pictured parts catalogue`);
@@ -38,5 +55,22 @@ for (const locale of ['', 'zh-cn/', 'ru/', 'fr/', 'es/', 'ar/', 'pt/', 'tr/']) {
  const html = fs.readFileSync(path.join(root, route, 'index.html'), 'utf8');
  assert(html.includes('data-core-prerender="true"'), `${route}: enquiry content must be pre-rendered`);
  assert(html.includes('<main>') && html.includes('id="get-a-quote"'), `${route}: missing enquiry body`);
+}
+const sourcingDetails = [
+ ['supplier-search', 'supplier_search_service'],
+ ['inspection-quality-control', 'quality_control_service'],
+ ['consolidation-export', 'consolidation_export_service'],
+];
+for (const locale of ['', 'zh-cn/', 'ru/', 'fr/', 'es/', 'ar/', 'pt/', 'tr/']) {
+ for (const [kind, source] of sourcingDetails) {
+  const route = `${locale}sourcing-services/${kind}`;
+  const html = fs.readFileSync(path.join(root, route, 'index.html'), 'utf8');
+  assert(html.includes('data-core-prerender="true"') && html.includes('sd-service-request'), `${route}: initial request guidance required`);
+  assert(html.includes('id="service-scope"') && html.includes('service-process-list'), `${route}: initial service scope and process required`);
+  assert(html.includes('data-quote-context=') && html.includes(source), `${route}: service quote context required`);
+  if (kind === 'inspection-quality-control') {
+   assert(html.includes('id="inspection-evidence"') && html.includes('href="/sourcing-services/#retail-case"'), `${route}: evidence and case discovery must be visible`);
+  }
+ }
 }
 console.log(`Verified ${count} core pages: visible HTML, unique H1, buyer answers, article discovery and internal links.`);

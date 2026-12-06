@@ -182,5 +182,28 @@
     "griddleNote": "Tedarikçi verileri. Sıcaklık aralığı: 50–300°C. 220 / 380 V alternatif versiyonları belirtir; faz, frekans ve bağlantıyı teyit edin. Pişirme yüzeyi ölçülerine kalınlık dahil değildir.",
     "fryerIntro": "Çin’den ticari elektrikli fritöz tedarik edin: hazne başına 4–11 L kapasiteli tek ve çift hazneli modelleri ve 8 L yağ tahliye vanalı modeli karşılaştırın.",
     "griddleIntro": "Çin’den ticari elektrikli ızgara tedarik edin: 8, 12 ve 16 mm plakaları, pişirme yüzeylerini ve bir ila dört kontrol bölgesini karşılaştırın."
+  },
+  "th": {
+    "title": "รุ่นอื่นสำหรับเปรียบเทียบ",
+    "model": "รุ่น",
+    "capacity": "ความจุอ่าง",
+    "surface": "พื้นที่ปรุง",
+    "dimensions": "ขนาดภายนอก",
+    "power": "กำลังไฟ",
+    "voltage": "แรงดันตามสเปก",
+    "thickness": "ความหนาแผ่น",
+    "controls": "ชุดควบคุม",
+    "add": "เพิ่มรุ่นเพื่อขอราคา",
+    "selected": "รุ่นที่เลือก",
+    "quantity": "จำนวน",
+    "remove": "นำออก",
+    "single": "อ่างเดี่ยว",
+    "twin": "อ่างคู่",
+    "drain": "รุ่นวาล์วถ่ายน้ำมัน",
+    "chrome": "แผ่นเรียบชุบโครเมียม",
+    "fryerNote": "ข้อมูลจากแค็ตตาล็อกผู้จัดหา ยืนยันขนาดและระบบไฟปลายทาง รุ่น DF-12L ระบุความจุ 8 L ใช้ระดับเติมตามคู่มือ",
+    "griddleNote": "ช่วงอุณหภูมิ 50–300°C เลือกรุ่นไฟ 220 หรือ 380 V แล้วตรวจจำนวนเฟส ความถี่ และการต่อ ขนาดพื้นที่ปรุงแยกจากความหนาแผ่น",
+    "fryerIntro": "เทียบรุ่นอ่างเดี่ยวและคู่ 4–11 L ต่ออ่าง รวมตัวเลือก 8 L มีวาล์วถ่ายน้ำมัน",
+    "griddleIntro": "เทียบแผ่นเรียบหนา 8, 12 และ 16 mm พื้นที่ปรุง และตัวควบคุมหนึ่งถึงสี่ชุด"
   }
 }

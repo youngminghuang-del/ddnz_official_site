@@ -10,6 +10,10 @@ export const navigationPrefixes: Record<Language, string> = {
   en: '', zh: '/zh-cn', ru: '/ru', fr: '/fr', es: '/es', ar: '/ar', pt: '/pt', tr: '/tr',
 };
 
+export const siteLanguageNames: Record<Language, string> = {
+  en: 'English', zh: '中文', ru: 'Русский', fr: 'Français', es: 'Español', ar: 'العربية', pt: 'Português', tr: 'Türkçe',
+};
+
 export const allNavigationLanguages = Object.keys(navigationPrefixes) as Language[];
 export const freightDestinationLanguages: Language[] = [...allNavigationLanguages];
 const fullyLocalizedFreightServicePaths = new Set([
@@ -54,6 +58,7 @@ export function isNavigationLanguage(value: unknown): value is Language {
 export function supportedNavigationLanguages(path: string): Language[] {
   const route = splitNavigationPath(path).pathname;
   if (route === hotCookingPath) return ['zh'];
+  if (route === '/shipping-from-china-to-portugal') return ['en', 'zh', 'pt'];
   if (route === '/shipping-from-china-to-sri-lanka' || route === '/shipping-from-china-to-greece') return ['en', 'zh'];
   if(route==='/shipping-from-china-to-ecuador') return allNavigationLanguages;
   if(route==='/services/ddp-shipping-from-china') return allNavigationLanguages;

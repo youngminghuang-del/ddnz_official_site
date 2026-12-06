@@ -19,3 +19,9 @@ test('zero main rates do not imply free transport; fee currency is never guessed
 });
 test('conflicting supplier transit times remain unconfirmed in the public reference',()=>{const s=source();s.rows[0].flags.push('航程显示不一致');const d=exportCustomerFreight(s);assert.equal(d.rows[0].days,null);assert.equal(validateCustomerFreight(d,'2026-10-30').rows[0].days,null);});
 test('all eight public locales retain sea-only scope',()=>{for(const l of ['en','zh','es','fr','ru','ar','pt','tr'])assert.equal(customerRatesAllowed(l,'ghana'),true);assert.equal(customerRatesAllowed('ar','russia'),false);assert.equal(customerRatesAllowed('en','central-asia'),false);assert.equal(customerRatesAllowed('id','ghana'),false);});
+
+test('the Thai freight preview can read the public Thailand reference only', () => {
+ assert.equal(customerRatesAllowed('th', 'thailand'), true);
+ assert.equal(customerRatesAllowed('th', 'singapore'), false);
+ assert.equal(customerRatesAllowed('th', 'europe'), false);
+});

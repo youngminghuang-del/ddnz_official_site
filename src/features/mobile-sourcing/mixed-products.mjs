@@ -9,10 +9,10 @@ import { productById as mobileProductById, copyFor } from './catalog.mjs';
 import { PRODUCTS } from '../screen-protectors/calculator.mjs';
 const t=(en,es,ar)=>({en,es,ar});
 export const mixedCopy={
- title:t('Your mobile accessories order','Su pedido de accesorios para móviles','طلب إكسسوارات الهاتف'),
+ title:t('Your mobile accessories order','Su pedido de accesorios para celular','طلب إكسسوارات الهاتف'),
  addModel:t('Add another model / colour','Añadir otro modelo / color','إضافة طراز أو لون آخر'),
  scope:t('Minimums apply to each product and model. Combining products does not reduce a supplier’s minimum. Samples, mixed models, custom packaging, inspection and destination shipping require confirmation.','Los mínimos se aplican por producto y modelo. Combinar productos no reduce el mínimo del proveedor. Las muestras, modelos combinados, embalaje personalizado, inspección y envío al destino requieren confirmación.','تطبق الحدود الدنيا على كل منتج وطراز. جمع المنتجات لا يخفض الحد الأدنى للمورد. تخضع العينات وخلط الطرازات والتغليف المخصص والفحص والشحن إلى الوجهة للتأكيد.'),
- perModel:t('pieces per phone model','piezas por modelo de móvil','قطعة لكل طراز هاتف'),
+ perModel:t('pieces per phone model','piezas por modelo de celular','قطعة لكل طراز هاتف'),
  perProduct:t('pieces across this product only','piezas de este producto únicamente','قطعة من هذا المنتج فقط'),
  pending:t('Minimum by model / colour and mixed-order terms: to confirm.','Mínimo por modelo / color y condiciones del pedido combinado: por confirmar.','الحد الأدنى لكل طراز أو لون وشروط الطلب المختلط: للتأكيد.'),
  below:t('Below this product’s published minimum; supplier approval is required.','Por debajo del mínimo publicado de este producto; requiere aprobación del proveedor.','أقل من الحد الأدنى المنشور لهذا المنتج؛ يلزم موافقة المورد.'),

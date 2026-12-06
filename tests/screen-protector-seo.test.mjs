@@ -10,6 +10,7 @@ import { screenProtectorMetadata, SCREEN_PROTECTOR_SEO, SITE_ORIGIN, renderScree
 import { renderScreenProtectorHtml, prepareScreenProtectorSeo, parseArguments } from '../scripts/prepare-screen-protector-seo.mjs';
 import { screenProtectorBreadcrumbs, renderScreenProtectorBreadcrumbs, SCREEN_PROTECTOR_NEXT_STEPS } from '../src/features/screen-protectors/browsing.mjs';
 
+const alternateCount = process.env.VITE_DDNZ_THAI_RELEASE === '1' ? 10 : 9;
 const shell = '<!doctype html><html lang="zh" dir="rtl"><head><meta charset="utf-8"><title>Old home</title><meta name="description" content="Old"><meta name="robots" content="index"><meta property="og:title" content="Old"><link rel="canonical" href="https://wrong.invalid/"><link rel="alternate" hreflang="zh" href="https://wrong.invalid/zh"><script type="application/ld+json">{"@type":"VideoObject"}</script><script type="module" src="/assets/main.js"></script><link rel="stylesheet" href="/assets/main.css"></head><body><div id="root"><div>Old homepage body</div></div></body></html>';
 const baseSitemap = '<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.ddnzglobal.com/old-page</loc><lastmod>2026-08-22</lastmod></url></urlset>';
 
@@ -65,7 +66,7 @@ test('every static route names the product and exposes contextual sourcing next 
       assert.ok(html.includes(`href="${ROUTES[target]}/">${escapeHtml(label)}`), `${page} links to ${target}`);
     }
     assert.doesNotMatch(html, /href="#(?:home|products|guides|prices|curves|videos|calculator|quote)"|kitchen/);
-    assert.equal((html.match(/hreflang=/g) || []).length, page === 'quote' ? 0 : 9);
+    assert.equal((html.match(/hreflang=/g) || []).length, page === 'quote' ? 0 : alternateCount);
   }
 });
 
@@ -79,7 +80,7 @@ test('static HTML replaces inherited homepage body and metadata without changing
     assert.match(html, /src="\/assets\/main.js"/);
     assert.match(html, /href="\/assets\/main.css"/);
     assert.doesNotMatch(html, /Old home|Old homepage body|wrong.invalid|VideoObject|display:\s*none/);
-    assert.equal((html.match(/hreflang=/g) || []).length, pathname === ROUTES.quote ? 0 : 9);
+    assert.equal((html.match(/hreflang=/g) || []).length, pathname === ROUTES.quote ? 0 : alternateCount);
     assert.match(html, /data-static-fallback="screen-protectors"/);
   }
   assert.throws(() => renderScreenProtectorHtml('<html></html>', ROUTES.home), /complete head/);
@@ -113,7 +114,7 @@ test('sitemap merge is additive, idempotent and preserves every old entry verbat
   assert.ok(merged.includes('<url><loc>https://www.ddnzglobal.com/old-page</loc><lastmod>2026-08-22</lastmod></url>'));
   assert.equal((merged.match(/<loc>/g) || []).length, 8);
   assert.doesNotMatch(merged, /screen-protectors\/brief/);
-  assert.equal((merged.match(/hreflang=/g) || []).length, 63);
+  assert.equal((merged.match(/hreflang=/g) || []).length, 7 * alternateCount);
   assert.equal(appendScreenProtectorSitemap(merged), merged);
   assert.match(merged, /<loc>https:\/\/www.ddnzglobal.com\/screen-protectors\/videos\/<\/loc>/);
   const oneOldPhoneEntry = baseSitemap.replace('</urlset>', '<url><loc>https://www.ddnzglobal.com/screen-protectors/</loc><lastmod>2026-08-22</lastmod></url></urlset>');

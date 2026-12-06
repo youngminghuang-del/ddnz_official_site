@@ -6,6 +6,18 @@ export const caseFactoryCopy = {
 };
 
 export const caseFactoryCopies = {
+ th:{
+  eyebrow:'DDNZ · ผลิตเคสและส่งออกจากจีน',heading:'สั่งเคสมือถือจากจีน ราคาขายส่งและงาน OEM',
+  intro:'เลือกเคสมือถือจากโรงงานในจีน แยกแบบ รุ่นมือถือ สี และจำนวน DDNZ ระบุงานผลิตเอง รายการจัดหาเสริม และแพ็กเกจในใบเสนอราคา',
+  description:'สั่งซื้อเคสมือถือขายส่งจากจีนหรือทำแบรนด์ OEM เลือกแบบ รุ่น สี และแพ็ก ตรวจยอดขั้นต่ำและตัวอย่างก่อนขอราคาโรงงาน',
+  scopeEyebrow:'โรงงานของเรา · ขอราคาแยกรุ่น',scopeHeading:'จากเลือกแบบถึงขอราคาโรงงาน',
+  scopeIntro:'DDNZ ผลิตเคสและประสานส่งออก ระบุขอบเขตผลิตและสินค้าเสริมของแต่ละรายการในใบเสนอราคา',
+  checklist:'แจ้งรหัสแบบ รุ่นมือถือ สีและจำนวนต่อบรรทัด ระบุตำแหน่งโลโก้ แพ็ก และตัวอย่างที่ต้องการ ยอดขั้นต่ำของสต็อก งานพิมพ์ และงานทำกล่องแยกยืนยันตามรุ่น',
+  machineAlt:'เครื่องขึ้นรูปเคสมือถือในโรงงาน',machineCaption:'ตัวอย่างการขึ้นรูปเคส ยืนยันขั้นตอนของแบบที่จะสั่งกับโรงงาน',
+  packAlt:'ตัวอย่างกล่องเคสขายปลีก',packCaption:'ตรวจรุ่นมือถือ ฉลาก อุปกรณ์ที่รวม และตำแหน่งแบรนด์ก่อนผลิตกล่อง',
+  quote:'ขอราคาโรงงาน',styles:'ดูแบบเคส',
+ },
+
   "zh": {
     "eyebrow": "DDNZ / 手机壳制造与出口",
     "heading": "中国手机壳制造与批发供货。",
@@ -24,9 +36,9 @@ export const caseFactoryCopies = {
   },
   "es": {
     "eyebrow": "DDNZ / FABRICACIÓN Y EXPORTACIÓN DE FUNDAS",
-    "heading": "Fabricación y mayoreo de fundas desde China.",
-    "intro": "DDNZ fabrica y exporta fundas desde China. Indique cantidades por modelo de celular y color; la cotización distingue las referencias de fabricación propia, los modelos complementarios y el empaque.",
-    "description": "Fundas de China con DDNZ: fabricación y mayoreo. Confirme mínimos por modelo y color y solicite una cotización de fábrica con empaque.",
+    "heading": "Fundas para celular al por mayor desde China",
+    "intro": "DDNZ fabrica y exporta fundas para celular desde China. Arme su pedido por modelo y color. La cotización de fábrica detalla qué fundas fabricamos, qué modelos podemos incluir y las opciones de empaque.",
+    "description": "Fundas para celular al por mayor desde China. Compare materiales y modelos, confirme el pedido mínimo por color y solicite una cotización de fábrica.",
     "scopeEyebrow": "FÁBRICA PROPIA / COTIZACIÓN POR MODELO",
     "scopeHeading": "De la funda elegida a la cotización de fábrica.",
     "scopeIntro": "DDNZ integra fabricación de fundas y suministro para exportación. La cotización identifica el alcance de fabricación de cada referencia y los modelos complementarios del pedido.",
@@ -72,9 +84,9 @@ export const caseFactoryCopies = {
   },
   "pt": {
     "eyebrow": "DDNZ / FABRICAÇÃO E EXPORTAÇÃO DE CAPAS",
-    "heading": "Fabricação e atacado de capas da China.",
+    "heading": "Capas para celular da China no atacado",
     "intro": "A DDNZ fabrica e exporta capas da China. Informe quantidades por modelo de celular e cor; a cotação distingue fabricação própria, modelos complementares e embalagem.",
-    "description": "Capas da China com a DDNZ: fabricação e atacado. Confirme mínimos por modelo e cor e solicite uma cotação de fábrica com embalagem.",
+    "description": "Compre capas para celular da China no atacado. Confira materiais, modelos e quantidades mínimas por cor e peça uma cotação de fábrica com embalagem.",
     "scopeEyebrow": "FÁBRICA PRÓPRIA / COTAÇÃO POR MODELO",
     "scopeHeading": "Da capa escolhida à cotação de fábrica.",
     "scopeIntro": "A DDNZ integra fabricação de capas e fornecimento para exportação. A cotação identifica o escopo de fabricação de cada referência e os modelos complementares do pedido.",

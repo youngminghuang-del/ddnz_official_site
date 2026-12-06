@@ -1,3 +1,4 @@
+import { thaiCompanyStrength } from './thaiCompanyCopy';
 import {roleExtras} from '../product-positioning/ProductSupply';
 import { useLanguage } from '../../contexts/LanguageContext';
 export const strengthCopy = {
@@ -162,7 +163,7 @@ export const strengthCopy = {
     ]
   ]
 } as const;
-export default function CompanyStrength() {
- const {language}=useLanguage(); const c=strengthCopy[language];
- return <section className="about-strength"><div className="about-inner"><h2>{c[0]}</h2><div className="about-strength-grid">{[c[6],roleExtras[language]?.supply.pillars[0]||c[7],c[8]].map((item,i)=><article key={item[0]}><span className="about-eyebrow">0{i+1}</span><h3>{item[0]}</h3><p>{item[1]}</p></article>)}</div></div></section>;
+export default function CompanyStrength({ locale }: { locale?: 'th' } = {}) {
+ const {language}=useLanguage(); const c=locale==='th'?thaiCompanyStrength:strengthCopy[language];
+ return <section className="about-strength"><div className="about-inner"><h2>{c[0]}</h2><div className="about-strength-grid">{[c[6],(locale==='th'?c[7]:roleExtras[language]?.supply.pillars[0]||c[7]),c[8]].map((item,i)=><article key={item[0]}><span className="about-eyebrow">0{i+1}</span><h3>{item[0]}</h3><p>{item[1]}</p></article>)}</div></div></section>;
 }

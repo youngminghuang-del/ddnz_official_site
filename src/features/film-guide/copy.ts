@@ -1,6 +1,7 @@
 import zh from './locales/zh.json';import es from './locales/es.json';import ar from './locales/ar.json';import ru from './locales/ru.json';import fr from './locales/fr.json';import pt from './locales/pt.json';import tr from './locales/tr.json';
+import th from './locales/th.json';
 import {foodPrefix,foodLanguages} from '../food-processing/localization';
-export const filmGuideCopy={zh,es,ar,ru,fr,pt,tr};export type FilmGuideLocale=keyof typeof filmGuideCopy;
+export const filmGuideCopy={zh,es,ar,ru,fr,pt,tr,th};export type FilmGuideLocale=keyof typeof filmGuideCopy;
 export const filmGuidePath='/screen-protectors/guides';
 export type FilmGuideKind='index'|'price-differences'|'curved-glass'|'videos';
 export const filmGuideRoute=(kind:FilmGuideKind='index')=>kind==='videos'?'/screen-protectors/videos':filmGuidePath+(kind==='index'?'':'/'+kind);

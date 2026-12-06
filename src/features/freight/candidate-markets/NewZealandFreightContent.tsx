@@ -1,3 +1,5 @@
+import { ThaiBreadcrumbs } from '../../thai-preview/pageIdentity';
+import { thaiRoutes } from '../../thai-preview/routes.mjs';
 import { Fragment } from 'react';
 import { ArrowDown } from 'lucide-react';
 import { CountryGatewayMap } from '../../../components/FreightRouteMap';
@@ -15,20 +17,20 @@ const sources = [
 
 export default function NewZealandFreightContent({ locale }: {locale: keyof typeof newZealandCopy}) {
   const copy = newZealandCopy[locale];
-  const prefix = candidatePrefix(locale);
-  const trail = candidateTrail('new-zealand', locale);
+  const prefix = locale === 'th' ? '/th' : candidatePrefix(locale);
+  const trail = locale === 'th' ? [] : candidateTrail('new-zealand', locale);
 
   return (
-    <main id="main-content" className="country-editorial gulf-page candidate-freight" lang={locale === 'zh' ? 'zh-CN' : 'en'} data-country-cargo-planning="new-zealand">
+    <main id="main-content" className="country-editorial gulf-page candidate-freight" lang={locale === 'zh' ? 'zh-CN' : locale} data-country-cargo-planning="new-zealand">
       <div className="gulf-wrap">
-        <nav className="gulf-breadcrumb" aria-label={copy.breadcrumb} data-freight-breadcrumb>
+        {locale === 'th' ? <ThaiBreadcrumbs route={thaiRoutes.newZealand} className="gulf-breadcrumb" /> : <nav className="gulf-breadcrumb" aria-label={copy.breadcrumb} data-freight-breadcrumb>
           {trail.map((item, index) => (
             <Fragment key={item.path}>
               {index > 0 && <span aria-hidden="true"> / </span>}
               {index === trail.length - 1 ? <span aria-current="page">{item.name}</span> : <a href={item.path}>{item.name}</a>}
             </Fragment>
           ))}
-        </nav>
+        </nav>}
         <header className="gulf-hero">
           <div className="gulf-hero-copy">
             <h1>{copy.title}</h1>

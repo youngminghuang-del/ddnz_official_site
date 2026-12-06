@@ -3,8 +3,11 @@ import visualCopy from './latinDoorVisualCopy.json';
 import type {EcuadorLocale} from './ecuadorCopy';
 
 type EcuadorPhoto = 'measurement' | 'consolidation';
-export function EcuadorProcessPhoto({kind,locale}: {kind:EcuadorPhoto;locale:EcuadorLocale}) {
-  const labels=visualCopy[locale];
+export function EcuadorProcessPhoto({kind,locale}: {kind:EcuadorPhoto;locale:EcuadorLocale | 'th'}) {
+  const labels=locale==='th'?{
+    measurement:'วัดขนาดลังเครื่องจักรก่อนรับสินค้า',measurementCaption:'ตรวจขนาดและน้ำหนักหลังบรรจุแล้วส่งข้อมูลให้ผู้จัดรถและจองตู้',
+    consolidation:'รวมสินค้าจากหลายโรงงานก่อนส่งออก',consolidationCaption:'เทียบรุ่น ขนาด และน้ำหนักบนบัญชีรวมก่อนปิดตู้',
+  }:visualCopy[locale];
   const src='/images/freight/ecuador/'+kind;
   return <figure className="ecuador-process-photo">
     <a href={src+'.webp'} target="_blank" rel="noreferrer" aria-label={labels[kind]}>

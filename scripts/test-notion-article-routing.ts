@@ -4,6 +4,7 @@ import {
   articleAbsoluteUrl,
   articleLanguageSwitchPath,
   articleRoutePath,
+  articleTranslationPath,
   canonicalSitePath,
   canonicalSiteUrl,
   findArticleByRoute,
@@ -140,13 +141,31 @@ await check('switches to a real translated route and never invents a missing art
   );
 });
 
-await check('current 21-article snapshot produces no invented translation alternates', () => {
-  assert.ok(notionBlogPosts.length >= 21, 'the current 21-article baseline must not shrink unexpectedly');
+await check('pairs a published Thai article with its original even if the slugs differ', () => {
+  const original = translatedPosts[0];
+  const thai = { id: 'th-id', slug: 'khumue-phunamkhao', language: 'th-TH', translationGroup: 'Buyer Guide 01', status: 'Published' };
+  const draft = { ...thai, status: 'Draft' };
+  assert.equal(normalizeArticleLocale(thai.language), 'th');
+  assert.equal(articleTranslationPath(original, [...translatedPosts, draft], 'th'), undefined);
+  const articles = [...translatedPosts, thai];
+  assert.equal(articleTranslationPath(original, articles, 'th'), '/th/blog/khumue-phunamkhao/');
+  assert.equal(articleTranslationPath(thai, articles, 'en'), '/blog/shared-guide/');
+  assert.equal(findArticleByRoute(articles, 'en', thai.slug), undefined);
+  assert.equal(findArticleByRoute(articles, 'th', thai.slug)?.id, 'th-id');
+  assert.deepEqual(getArticleHreflangSet(thai, articles), getArticleHreflangSet(original, articles));
+});
+
+await check('published snapshot alternates only point to known articles in their declared language', () => {
+  assert.ok(notionBlogPosts.length >= 21, 'the current baseline must not shrink unexpectedly');
   for (const post of notionBlogPosts) {
     const set = getArticleHreflangSet(post, notionBlogPosts);
-    assert.equal(set.alternates.length, 1, `${post.slug || post.id} must remain self-only`);
-    assert.equal(set.alternates[0].href, articleAbsoluteUrl(post));
+    assert.ok(set.alternates.some(item => item.href === articleAbsoluteUrl(post)));
     assert.equal(articleRoutePath(post).startsWith('//'), false);
+    for (const item of set.alternates) {
+      const original = notionBlogPosts.find(candidate => articleAbsoluteUrl(candidate) === item.href);
+      assert.ok(original && normalizeArticleLocale(original.language) === item.hrefLang);
+      assert.deepEqual(getArticleHreflangSet(original, notionBlogPosts), set);
+    }
   }
 });
 

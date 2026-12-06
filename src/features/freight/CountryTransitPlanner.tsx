@@ -11,11 +11,11 @@ export default function CountryTransitPlanner({country,locale}:{country:keyof ty
  const p:Profile=profiles[country],u=countryTransitUi(locale),t=tableCopy[locale as keyof typeof tableCopy] || tableCopy.en;
  const names=new Intl.DisplayNames([locale==='zh'?'zh-CN':locale],{type:'region'}),name=names.of(p.iso)||country;
  const prefix=locale==='en'?'':locale==='zh'?'/zh-cn':`/${locale}`;
- const warehouse={en:'warehouse',zh:'仓库',es:'almacén',fr:'entrepôt',ru:'склад',pt:'armazém',tr:'depo',ar:'مستودع'}[locale] || 'warehouse';
+ const warehouse={th:'คลังสินค้า',en:'warehouse',zh:'仓库',es:'almacén',fr:'entrepôt',ru:'склад',pt:'armazém',tr:'depo',ar:'مستودع'}[locale] || 'warehouse';
  const routeText=(route:string)=>route.replace('China departure','China').replace(/\b(China|Russia|Kazakhstan|Uzbekistan)\b/g,n=>names.of(({China:'CN',Russia:'RU',Kazakhstan:'KZ',Uzbekistan:'UZ'} as Record<string,string>)[n])||n).replaceAll('warehouse',warehouse);
  const modeLabel=(mode:string)=>mode==='fcl'?t[5]:mode==='lcl'?t[6]:mode==='air'?t[7]:u.modes[mode as keyof typeof u.modes];
  const rowNote=(scope:string)=>u.scopes[scope as keyof typeof u.scopes];
- const businessDays:Record<string,string>={en:'business days',zh:'工作日',es:'días laborables',ar:'أيام عمل',fr:'jours ouvrés',ru:'рабочих дней',pt:'dias úteis',tr:'iş günü'};
+ const businessDays:Record<string,string>={th:'วันทำการ',en:'business days',zh:'工作日',es:'días laborables',ar:'أيام عمل',fr:'jours ouvrés',ru:'рабочих дней',pt:'dias úteis',tr:'iş günü'};
  const dayLabel=(row:TransitRow)=>row.dayUnit==='business'?businessDays[locale]||businessDays.en:t[8];
  const quote=(row:TransitRow)=>quoteLinkProps(`${prefix}/get-a-quote/?${new URLSearchParams({leadGoal:'Freight Export',source:row.mode==='air'?'air_freight':row.mode.startsWith('road')||row.mode==='rail'?'central_asia_route_builder':'international_country',destinationText:`${name} · ${routeText(row.route).split(' → ').at(-1)}`,notes:`${modeLabel(row.mode)} · ${routeText(row.route)}\n${rowNote(row.scope)}${row.dayUnit==='business'?` · ${row.days.join('–')} ${dayLabel(row)}`:''}\n${u.stages}`})}`);
  return <section className="route-depth freight-transit" id="freight-route-options" data-country-transit={country} lang={locale==='zh'?'zh-CN':locale} dir={locale==='ar'?'rtl':'ltr'} aria-labelledby="route-depth-heading"><div className="route-depth-inner">

@@ -1,3 +1,4 @@
+import {ThaiBreadcrumbs} from '../thai-preview/pageIdentity';
 import {buildQuoteHref} from '../../lib/quoteLinks';
 import {quoteLinkProps} from '../../lib/quoteLinkPolicy.mjs';
 import {compactCoolers, merchandisingPages} from './merchandisingModels.mjs';
@@ -68,6 +69,7 @@ export function MerchandisingContent({path, locale = 'en'}:{path:keyof typeof me
   const bakery = path === bakeryDisplayPath;
   return <main id="main-content" lang={locale === 'zh' ? 'zh-CN' : locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} className="ddnz-catalogue ddnz-page bg-slate-50 text-slate-900">
     <div className="mx-auto max-w-7xl space-y-14 px-6 py-10 md:space-y-20 md:py-14">
+      {locale==='th' && <ThaiBreadcrumbs route={localizedProductPath(path,locale)} className="text-sm" />}
       <header className="grid items-center gap-8 lg:grid-cols-[1fr_0.86fr]">
         <div>
           <a className={linkStyle} href={localizedProductPath(refrigeration, locale)}>{t.refrigeration}</a>

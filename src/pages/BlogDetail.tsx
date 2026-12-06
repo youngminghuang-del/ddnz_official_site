@@ -16,6 +16,7 @@ import { mobileArticleDiscovery } from '../data/mobileArticleDiscovery.mjs';
 import { kitchenArticleDiscovery } from '../data/kitchenArticleDiscovery.mjs';
 import SourcingHomepageNav from '../components/SourcingHomepageNav';
 import Footer from '../components/Footer';
+import { ThaiSiteFooter, ThaiSiteHeader } from '../features/thai-preview/ThaiSiteChrome';
 import { useLanguage } from '../contexts/LanguageContext';
 import SchemaMarkup from '../components/SchemaMarkup';
 import SEO from '../components/SEO';
@@ -36,9 +37,9 @@ export default function BlogDetail() {
   const progressSent = useRef(new Set<number>());
   const { language: navigationLanguage } = useLanguage();
   const location = useLocation();
-  const language = location.pathname.startsWith('/pl/blog/') ? 'pl' : location.pathname.startsWith('/id/blog/') ? 'id' : navigationLanguage;
+  const language = location.pathname.startsWith('/th/blog/') ? 'th' : location.pathname.startsWith('/pl/blog/') ? 'pl' : location.pathname.startsWith('/id/blog/') ? 'id' : navigationLanguage;
   useEffect(() => {
-    if (language === 'pl') document.documentElement.lang = 'pl';
+    if (language === 'pl' || language === 'th') document.documentElement.lang = language;
   }, [language]);
   // Indonesian is authored for articles; the rest of the site retains its existing navigation.
   const prefix = language === 'id' || language === 'pl' ? '' : articleLocalePrefix(language);
@@ -180,7 +181,8 @@ export default function BlogDetail() {
           governed: Boolean(post.governed),
         }}
       />
-      <SourcingHomepageNav />
+      {language === 'th' ? <ThaiSiteHeader page={postPath} articleAlternates={articleHreflang.alternates} />
+        : <SourcingHomepageNav articleAlternates={articleHreflang.alternates} />}
 
       <ArticleReadingContent
         post={post}
@@ -197,7 +199,7 @@ export default function BlogDetail() {
         })}
       />
 
-      <Footer />
+      {language === 'th' ? <ThaiSiteFooter page={postPath} articleAlternates={articleHreflang.alternates} /> : <Footer />}
 
 
     </div>

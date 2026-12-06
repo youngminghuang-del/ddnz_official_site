@@ -1,17 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import type { Language } from '../../i18n/translations';
-import { factoryGalleryCopy, factoryPhotos as photos } from './homeFactoryGalleryCopy';
+import { factoryGalleryCopy, factoryPhotos as photos, type FactoryCopy } from './homeFactoryGalleryCopy';
 import './home-factory-gallery.css';
 
 const media = '/media/home-factory-gallery/';
 
-export default function HomeFactoryGallery({ language }: { language: Language }) {
+type GalleryProps = { language: Language; localizedCopy?: never } | { language: 'th'; localizedCopy: FactoryCopy };
+
+export default function HomeFactoryGallery({ language, localizedCopy }: GalleryProps) {
   const section = useRef<HTMLElement>(null);
   const zoom = useRef<HTMLDialogElement>(null);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const [active, setActive] = useState<number | null>(null);
-  const copy = factoryGalleryCopy[language];
+  const copy = language === 'th' ? localizedCopy : factoryGalleryCopy[language];
   const rtl = language === 'ar';
   const number = new Intl.NumberFormat(rtl ? 'ar-u-nu-arab' : language);
   const current = active === null ? null : photos[active];

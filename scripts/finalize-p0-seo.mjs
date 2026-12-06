@@ -13,11 +13,21 @@ for(const route of routes){
  const rawTitle=html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]||'';
  const decoded=rawTitle.replace(/&(?:amp|quot|apos|lt|gt|#39);/g,m=>({'&amp;':'&','&quot;':'\"','&apos;':"'",'&#39;':"'",'&lt;':'<','&gt;':'>'}[m]));
  // Freight metadata is generated with the same reviewed data as its JSON-LD.
- const title=/\/shipping-from-china-to-[^/]+\/$/.test(route)?decoded:resolveSeoTitle(route,decoded);
+ const title=route.startsWith('/th/') || /\/shipping-from-china-to-[^/]+\/$/.test(route)?decoded:resolveSeoTitle(route,decoded);
  if(title){html=html.replace(/<title>[\s\S]*?<\/title>/i,`<title>${esc(title)}</title>`).replace(/(<meta\s+(?:property|name)="(?:og:title|twitter:title)"\s+content=")[^"]*("[^>]*>)/g,(_,a,b)=>a+esc(title)+b);titles++;}
  if(!html.includes('data-crawlable-languages="true"')){
   const suffix=route.replace(/^\/(zh-cn|es|ar|ru|fr|pt|tr|id)(?=\/)/,'');
-  const links=locales.map((lang,i)=>{const desired=(lang?'/'+lang:'')+suffix;const target=available.has(desired)?desired:(lang?'/'+lang:'')+'/insights/';if(!available.has(target))throw new Error(`Language destination missing ${target}`);return `<a href="${target}" lang="${lang||'en'}" style="text-decoration:underline">${names[i]}</a>`;}).join('');
+  const declaredAlternates = /hreflang="th"/.test(html)
+   ? [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)]
+      .filter(([, lang]) => lang !== 'x-default')
+   : [];
+  const additionalLanguageNames = { th: 'ไทย', id: 'Bahasa Indonesia', pl: 'Polski' };
+  const links = declaredAlternates.length ? declaredAlternates.map(([, lang, href]) => {
+   const target = new URL(href).pathname;
+   const name = additionalLanguageNames[lang] || names[locales.indexOf(lang === 'en' ? '' : lang.toLowerCase())] || lang;
+   if (!available.has(target)) throw new Error(`Language destination missing ${target}`);
+   return `<a href="${esc(target)}" lang="${lang}" hreflang="${lang}" style="text-decoration:underline">${esc(name)}</a>`;
+  }).join('') : locales.map((lang,i)=>{const desired=(lang?'/'+lang:'')+suffix;const target=available.has(desired)?desired:(lang?'/'+lang:'')+'/insights/';if(!available.has(target))throw new Error(`Language destination missing ${target}`);return `<a href="${target}" lang="${lang||'en'}" style="text-decoration:underline">${names[i]}</a>`;}).join('');
   const nav=`<nav data-crawlable-languages="true" aria-label="Languages" style="display:flex;flex-wrap:wrap;justify-content:center;gap:20px;padding:24px">${links}</nav>`;
   // Keep SSR navigation inside the React root so mounting the real footer replaces it.
   html=/<div id="root"/.test(html) && /<\/div>\s*<\/body>/.test(html) ? html.replace(/<\/div>(\s*<\/body>)/,`${nav}</div>$1`) : html.replace('</body>',nav+'</body>');navs++;

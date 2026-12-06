@@ -395,11 +395,11 @@
       "Apenas motor · pneu excluído"
     ],
     "wagon": {
-      "heading": "Carrinhos elétricos de campismo por grosso da China",
-      "intro": "Transporte equipamento de campismo com um carrinho dobrável de assistência elétrica. Compare estrutura, dimensões dobradas, abertura traseira e bateria antes da encomenda por grosso.",
-      "name": "Carrinho elétrico dobrável de campismo de 24 V",
-      "label": "Transporte de equipamento de campismo",
-      "note": "Confirme carga útil, pesos líquido/bruto, embalagem, capacidade da bateria, carregador e fornecimento. O equipamento de campismo nas fotografias não está incluído. Seleção para transporte de mercadorias.",
+      "heading": "Carrinhos elétricos de camping da China no atacado",
+      "intro": "Compare estrutura, dimensões fechado, abertura traseira e bateria do carrinho dobrável com assistência elétrica antes de pedir uma cotação no atacado.",
+      "name": "Carrinho elétrico dobrável para camping de 24 V",
+      "label": "Para transportar equipamentos de camping",
+      "note": "Confirme a carga útil, os pesos líquido e bruto, a embalagem, a capacidade da bateria e o carregador. Consulte o que acompanha o carrinho. Os equipamentos de camping nas fotos são ilustrativos.",
       "fields": [
         "Motores",
         "Tensão de funcionamento",
@@ -415,11 +415,11 @@
       "images": [
         "Vista geral do carrinho",
         "Abertura traseira · equipamento excluído",
-        "Dobragem e arrumação na bagageira",
+        "Dobra e armazenamento no porta-malas",
         "Instalação e remoção da bateria",
         "Roda e estrutura dobrável"
       ],
-      "nav": "Carrinho elétrico de campismo"
+      "nav": "Carrinho elétrico para camping"
     },
     "motor": {
       "heading": "Motores de cubo de substituição para trotinetes elétricas",

@@ -31,6 +31,10 @@ export const additionalNodes = [
   { id:'dar-es-salaam', region:'africa', coordinates:[39.29,-6.83], destination:'Tanzania', en:'Dar es Salaam', zh:'达累斯萨拉姆', badge:[41,52] },
   { id:'kampala', region:'africa', coordinates:[32.582,0.347], destination:'Uganda', en:'Kampala', zh:'坎帕拉', badge:[-33,-24] },
   { id:'puerto-quetzal', region:'latin-america', coordinates:[-90.79,13.92], destination:'Guatemala', en:'Puerto Quetzal', zh:'克察尔港', badge:[25,28] },
+  { id:'le-havre', region:'europe', coordinates:[0.16,49.48], destination:'France', en:'Le Havre', zh:'勒阿弗尔', badge:[-40,23] },
+  { id:'genoa', region:'europe', coordinates:[8.95,44.4167], destination:'Italy', en:'Genoa', zh:'热那亚', badge:[34,36] },
+  { id:'sines', region:'europe', coordinates:[-8.875,37.95], destination:'Portugal', en:'Sines', zh:'锡尼什', badge:[-40,16] },
+  { id:'ambarli', region:'europe', coordinates:[28.7,40.9667], destination:'Turkey', en:'Ambarlı', zh:'安巴尔勒', badge:[35,8] },
 ] as const;
 
 export type CountryFreightGuide = {
@@ -54,4 +58,9 @@ export const recentCountryGuides: readonly CountryFreightGuide[] = [
   { node:'kampala', country:'uganda', en:'Uganda', zh:'乌干达' },
   { node:'puerto-quetzal', country:'guatemala', en:'Guatemala', zh:'危地马拉' },
   { node:'los-angeles', country:'united-states', en:'United States', zh:'美国' },
+  { node:'southampton', country:'united-kingdom', en:'United Kingdom', zh:'英国' },
+  { node:'le-havre', country:'france', en:'France', zh:'法国' },
+  { node:'genoa', country:'italy', en:'Italy', zh:'意大利' },
+  { node:'sines', country:'portugal', en:'Portugal', zh:'葡萄牙' },
+  { node:'ambarli', country:'turkey', en:'Türkiye', zh:'土耳其' },
 ] as const;

@@ -1,6 +1,7 @@
 import {translatedTree,translatedText} from '../site-localization/translate.mjs';
 import type { Language } from '../../i18n/translations';
 import { freightPrefix } from './regions';
+import { thaiInternalLink } from '../thai-preview/routes.mjs';
 
 type Context = 'middle-east' | 'west-africa' | 'latin-america' | 'central-asia' | 'nigeria';
 type Locale = 'en' | 'zh' | 'es';
@@ -95,16 +96,64 @@ const content: Record<Context, Record<Locale, Content>> = {
   },
 };
 
-export default function OriginDestinationOpportunities({ context, locale }: { context: Context; locale: Language }) {
-  const c: Content = ['en','zh','es'].includes(locale) ? content[context][locale as 'en'|'zh'|'es'] : translatedTree(content[context].en,locale);
-  const prefix = freightPrefix(locale);
-  const linkLabel = locale === 'zh' ? '查看目的国方案' : locale === 'es' ? 'Ver ruta del país' : translatedText('Review country route',locale);
-  const planLabel = locale === 'zh' ? '起运方案' : locale === 'es' ? 'PLAN DE ORIGEN' : translatedText('ORIGIN PLAN',locale);
+const thaiWestAfrica: Content = {
+  kicker:'แหล่งซื้อในจีนกับจุดรับในแอฟริกาตะวันตก',
+  heading:'เทียบจุดรวมสินค้ากับที่อยู่รับจริง',
+  intro:'ค่าใช้จ่ายเริ่มจากโรงงานและสิ้นสุดที่จุดส่งมอบ ให้เทียบสองจุดนี้พร้อมท่าเรือก่อนจอง',
+  cards:[
+    {title:'กว่างโจว → ไนจีเรีย · เครื่องใช้ไฟฟ้า', question:'จะรวมกล่องจากหลายโรงงานเป็นเที่ยวเดียวได้อย่างไร?', answer:'ตรวจรุ่น ป้ายกล่อง และวันพร้อมส่งของแต่ละโรงงาน ตกลงว่าผู้นำเข้ารับที่ท่า คลัง หรือที่อยู่ในลากอส', destination:'nigeria'},
+    {title:'เซินเจิ้น / ตงก่วน → ไนจีเรีย · อิเล็กทรอนิกส์', question:'สินค้าหลายรุ่นต้องแยกข้อมูลอะไรบ้าง?', answer:'แยกรุ่น แหล่งจ่ายไฟ และข้อมูลแบตเตอรี่ก่อนรวมสินค้า จากนั้นตรวจเอกสารนำเข้าแยกตามชนิดสินค้า', destination:'nigeria'},
+    {title:'อี้อู → กานา · สินค้าค้าส่งหลายชนิด', question:'รวมออเดอร์ที่อี้อูคุ้มค่ารับสินค้าเพิ่มหรือไม่?', answer:'จัดกลุ่มออเดอร์ตามโรงงานและวิธีบรรจุ แล้วเทียบค่ารับสินค้าฝั่งจีนกับแผนรับของที่กานา', destination:'ghana'},
+  ],
+  note:'ใช้วางแผนตามประเภทสินค้าและวันพร้อมส่ง โปรดยืนยันเที่ยวเรือจริงก่อนจอง',
+};
+
+const thaiCentralAsia: Content = {
+  kicker:'แหล่งซื้อในจีนกับจุดรับในเอเชียกลาง',
+  heading:'เมืองที่รับสินค้ามีผลต่อค่ารถก่อนถึงด่าน',
+  intro:'เทียบต้นทุนรับจากโรงงาน การจัดวางบนรถ เอกสารผ่านแดน และจุดที่ลูกค้ารับช่วงต่อด้วยข้อมูลชุดเดียวกัน',
+  cards:[
+    {title:'อี้อู → คาซัคสถาน · สินค้าค้าส่งหลายชนิด', question:'รวมออเดอร์ย่อยให้ผ่านด่านได้อย่างไร?', answer:'เทียบใบกำกับ ป้ายกล่อง น้ำหนัก และวันพร้อมส่งแยกตามโรงงานก่อนเลือกคลังรวมสินค้าและรถหรือรถไฟ', destination:'kazakhstan'},
+    {title:'หย่งคัง → อุซเบกิสถาน · อุปกรณ์โลหะ', question:'สินค้าโลหะหนักต้องแจ้งอะไร?', answer:'วัดฐานพาเลต น้ำหนักรวม และช่องให้รถยกทำงาน ตกลงวิธีกั้นและยึดก่อนออกจากคลัง', destination:'uzbekistan'},
+    {title:'จินหัว → เอเชียกลาง · สินค้าหลายโรงงาน', question:'ให้รถวนรับรอบเดียวหรือทยอยส่ง?', answer:'เรียงที่อยู่และวันพร้อมรับ แล้วเทียบค่ารถในจีน ค่าส่งต่อที่ด่าน และค่ารับจากคลังปลายทางแยกกัน'},
+  ],
+  note:'ภาพดุมล้อและภาพบรรทุกที่เจียวโจวเป็นคนละงาน ใช้ดูวิธีเตรียมสินค้าและส่งมอบ',
+};
+
+const thaiMiddleEast: Content = {
+  kicker:'แหล่งผลิตในจีนกับจุดรับในตะวันออกกลาง',
+  heading:'ใช้เมืองโรงงานเลือกท่าจีน และใช้ที่อยู่ปลายทางวางแผนรถช่วงต่อ',
+  intro:'แจ้งที่ตั้งโรงงานกับประเภทสินค้าก่อนเลือกท่า ใช้ขอบเขตส่งมอบเดียวกันเวลาเทียบราคา',
+  cards:[
+    {title:'ฝอซาน → ซาอุดีอาระเบีย · อุปกรณ์ครัว',question:'รวมอุปกรณ์หลายแบบจากฝอซานอย่างไร?',answer:'ส่งรายการเครื่อง ขนาดลัง ระบบไฟ และวิธีบรรจุ ให้ผู้นำเข้าตรวจเอกสารเฉพาะสินค้าก่อนรวบรวม',destination:'saudi-arabia'},
+    {title:'เซินเจิ้น → สหรัฐอาหรับเอมิเรตส์ · อิเล็กทรอนิกส์',question:'ต้องตรวจอะไรบ้างก่อนบรรจุ?',answer:'ยืนยันรุ่น ระบบจ่ายไฟ แบตเตอรี่ และป้ายกล่อง แล้วเทียบท่าจีนตอนใต้กับที่อยู่รับจริง',destination:'uae'},
+    {title:'กว่างโจว → ประเทศอ่าวอาหรับ · หลายโรงงาน',question:'ส่งพร้อมกันได้หรือไม่?',answer:'เทียบวันพร้อมส่ง จำนวนกล่อง และน้ำหนักรวม หากโรงงานใดพร้อมช้าให้ขอเทียบแผนแยกส่ง'},
+  ],
+  note:'ตรวจท่าโหลดจากเส้นทางและวันพร้อมส่งจริง โดยเริ่มจากเมืองที่รับสินค้า',
+};
+const thaiLatinAmerica: Content = {
+  kicker:'แหล่งซื้อในจีนกับจุดรับในลาตินอเมริกา',
+  heading:'วางแผนต้นทางจากประเภทสินค้าและประเทศรับ',
+  intro:'เทียบที่ตั้งโรงงาน ขนาดและน้ำหนัก เอกสารนำเข้า และจุดรับสินค้าเพื่อเลือกตู้และท่า',
+  cards:[
+    {title:'ฝอซาน → เปรู · กระเบื้อง',question:'ทำไมต้องชั่งน้ำหนักก่อนขอราคา?',answer:'เก็บจำนวนพาเลต น้ำหนักรวม ปริมาตร และรูปตอนบรรจุ เทียบเต็มตู้กับแผนปล่อยที่กายาโอและรถส่งต่อ',destination:'peru'},
+    {title:'อี้อู → เม็กซิโก · สต็อกค้าปลีกหลายชนิด',question:'ตรวจรายการจากหลายโรงงานอย่างไร?',answer:'รวบรวมชื่อสินค้า จำนวนกล่อง และมูลค่าแยกตามรายการ แล้วเลือกจุดรวมสินค้าและท่าที่ใช้เปรียบเทียบ',destination:'mexico'},
+    {title:'เซินเจิ้น → บราซิล · อิเล็กทรอนิกส์',question:'ใครตรวจเอกสารสินค้าและผู้นำเข้า?',answer:'ระบุรุ่นและบริษัทผู้นำเข้าก่อนจอง ให้ผู้นำเข้าตรวจข้อกำหนดก่อนเทียบค่ารับสินค้าและท่าออก',destination:'brazil'},
+  ],
+  note:'ภาพกระเบื้องใช้ดูการบรรจุต้นทางที่จีน สำหรับการปล่อยและรับสินค้าในเปรู ให้ตรวจเอกสารของเที่ยวจริง',
+};
+const thaiOriginPlans = {'west-africa':thaiWestAfrica,'central-asia':thaiCentralAsia,'middle-east':thaiMiddleEast,'latin-america':thaiLatinAmerica};
+
+export default function OriginDestinationOpportunities({ context, locale }: { context: Context; locale: Language } | { context:keyof typeof thaiOriginPlans; locale:'th' }) {
+  const c: Content = locale==='th' ? thaiOriginPlans[context] : ['en','zh','es'].includes(locale) ? content[context][locale as 'en'|'zh'|'es'] : translatedTree(content[context].en,locale);
+  const prefix = locale==='th' ? '/th' : freightPrefix(locale);
+  const linkLabel = locale === 'th' ? 'ดูเส้นทางขนส่งของประเทศนี้' : locale === 'zh' ? '查看目的国方案' : locale === 'es' ? 'Ver ruta del país' : translatedText('Review country route',locale);
+  const planLabel = locale === 'th' ? 'แผนรับสินค้าต้นทาง' : locale === 'zh' ? '起运方案' : locale === 'es' ? 'PLAN DE ORIGEN' : translatedText('ORIGIN PLAN',locale);
   return <section className="freight-origin-opportunities" aria-label={c.heading}>
     <div className="freight-origin-opportunities-head"><p className="freight-kicker">{c.kicker}</p><h2>{c.heading}</h2><p>{c.intro}</p></div>
     <div className="freight-origin-opportunities-grid">{c.cards.map((card, index) => <article key={card.title}>
       <span>0{index + 1} / {planLabel}</span><h3>{card.title}</h3><strong>{card.question}</strong><p>{card.answer}</p>
-      {card.destination && <a href={`${prefix}/shipping-from-china-to-${card.destination}/`}>{linkLabel} ↗</a>}
+      {card.destination && <a {...(locale==='th' ? thaiInternalLink(`/shipping-from-china-to-${card.destination}/`) : {href:`${prefix}/shipping-from-china-to-${card.destination}/`})}>{linkLabel} ↗</a>}
     </article>)}</div><p className="freight-origin-opportunities-note">{c.note}</p>
   </section>;
 }

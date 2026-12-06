@@ -5,6 +5,9 @@ import ProgressiveSection, { experienceCopy } from '../product-experience/Progre
 import ProductSeries from '../product-series/ProductSeries';
 import { seriesModels, seriesCopy } from '../product-series/models.mjs';
 import { coffeeCopy, coffeePath, coffeePrefix, coffeeSchema } from './data.mjs';
+import { ThaiBreadcrumbs } from '../thai-preview/pageIdentity';
+import { thaiRoutes } from '../thai-preview/routes.mjs';
+import { thaiCoffeeSelection } from './th.mjs';
 import selectionCopy from './selection-copy.json';
 
 const coffeeModels = seriesModels.filter(model => model.family === 'coffee');
@@ -17,7 +20,7 @@ const machineTypes = [
 export default function CoffeeContent({ locale = 'en' }: { locale?: string }) {
   const lang = locale === 'zh-cn' ? 'zh' : locale;
   const copy = coffeeCopy(lang);
-  const selection = selectionCopy[lang as keyof typeof selectionCopy] ?? selectionCopy.en;
+  const selection = lang === 'th' ? thaiCoffeeSelection : selectionCopy[lang as keyof typeof selectionCopy] ?? selectionCopy.en;
   const groups = machineTypes.map(({ key, image, modelIds }) => ({
     id: `coffee-type-${key}`,
     title: selection[key][0],
@@ -28,7 +31,7 @@ export default function CoffeeContent({ locale = 'en' }: { locale?: string }) {
 
   return (
     <main id="main-content" className="coffee-page" lang={lang === 'zh' ? 'zh-CN' : lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(coffeeSchema(lang)).replace(/</g, '\\u003c') }} />
+      {lang === "th" ? <ThaiBreadcrumbs route={thaiRoutes.coffee} className="thai-wrap py-4 text-sm" /> : <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(coffeeSchema(lang)).replace(/</g, '\\u003c') }} />}
       <section className="coffee-hero catalogue-hero">
         <div>
           <CatalogueHeroHeading text={copy.title} language={lang} />
@@ -63,7 +66,7 @@ export default function CoffeeContent({ locale = 'en' }: { locale?: string }) {
         <a className="coffee-selected-link" href="#coffee-model-request">{seriesCopy(lang).selected} ↓</a>
       </section>
 
-      <ProductSeries family="coffee" locale={lang} standalone canonicalPath={coffeePath + '/'} catalogueGroups={groups} />
+      <ProductSeries family="coffee" locale={lang} emitSchema={lang!=='th'} standalone canonicalPath={coffeePath + '/'} catalogueGroups={groups} />
 
       <section className="coffee-plan">
         <h2>{copy.plan}</h2>

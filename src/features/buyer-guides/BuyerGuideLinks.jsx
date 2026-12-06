@@ -2,7 +2,7 @@ import React from 'react';
 import { buyerGuides, buyerLocales, buyerLocale } from './data.mjs';
 import { localizedProductPath } from '../../lib/productLocalization.mjs';
 
-export default function BuyerGuideLinks({ group, locale = 'en', exclude = null, onAction = (_id, _action) => {} }) {
+export default function BuyerGuideLinks({ group = null, locale = 'en', exclude = null, onAction = (_id, _action) => {} }) {
   const lang = buyerLocale(locale), copy = buyerLocales[lang];
   return <section className="buyer-links" lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} aria-label={copy.entryTitle}>
     <div className="buyer-links-heading"><h2>{copy.entryTitle}</h2><p>{copy.entryIntro}</p></div>

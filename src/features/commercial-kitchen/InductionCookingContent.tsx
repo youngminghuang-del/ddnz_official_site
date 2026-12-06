@@ -1,3 +1,5 @@
+import { ThaiBreadcrumbs } from '../thai-preview/pageIdentity';
+import { thaiRoutes } from '../thai-preview/routes.mjs';
 import { SharedKitchenListBar, sharedKitchenListHref } from './components/SharedKitchenList';
 import InductionCatalogue from './components/InductionCatalogue';
 import { KITCHEN_PATH } from './data/discovery.mjs';
@@ -29,12 +31,12 @@ export default function InductionCookingContent({ locale = 'en', onAdd, count = 
   const kitchenPath = localizedProductPath(KITCHEN_PATH, locale);
   const listPath = sharedKitchenListHref(locale);
   return <main id="main-content" className="ddnz-kitchen kitchen-brand induction-page" lang={locale === 'zh' ? 'zh-CN' : locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
-    <nav className="kitchen-breadcrumb wrap" aria-label={breadcrumb}><ol>
+    {locale==='th'?<ThaiBreadcrumbs route={thaiRoutes.induction} className="kitchen-breadcrumb wrap" />:<nav className="kitchen-breadcrumb wrap" aria-label={breadcrumb}><ol>
       <li><a href={homePath}>{home}</a></li>
       <li><a href={localizedProductPath('/products/', locale)}>{products}</a></li>
       <li><a href={kitchenPath}>{kitchen}</a></li>
       <li aria-current="page">{current}</li>
-    </ol></nav>
+    </ol></nav>}
     <section className="section wrap induction-intro-section">
       <div className="induction-intro-copy">
         <h1>{text.heading}</h1>

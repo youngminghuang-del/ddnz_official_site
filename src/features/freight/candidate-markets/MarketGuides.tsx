@@ -7,6 +7,7 @@ import eastAfricaCopy from './eastAfricaCopy.json';
 import guide from './marketGuideCopy.json';
 import evidence from './usEvidenceCopy.json';
 import { UsFreightPhoto } from './UsFreightPhotos';
+import { thaiUsEvidence } from './us-th';
 import { UsFreightReference } from './UsFreightReference';
 import { candidateCopy, isEastAfrica, isSeaCandidate, seaCountryCopy, seaMarketBadges, type StandardCandidateCountry, type CandidateLocale } from './model';
 
@@ -48,10 +49,18 @@ const policy = {
  netherlands: { entry: 'T1', tax: 'Article 23', taxTitle: 'nlTax', taxBody: 'nlTaxBody', marking: 'CE', markTitle: 'euMark', markBody: 'euMarkBody' },
 } as const;
 
-export function MarketRateOverview({ country, locale, rows }: {
- country: StandardCandidateCountry; locale: CandidateLocale; rows: readonly MarketRateRow[];
+type MarketRatePresentation = {
+ copy: Pick<typeof guide.en, 'costTitle' | 'sailing' | 'days' | 'routes' | 'main' | 'reference' | 'origins' | 'scope' | 'other'>;
+ port: string;
+ originLabel: string;
+ originName: (origin: string) => string;
+};
+
+export function MarketRateOverview({ country, locale, rows, presentation }: {
+ country: StandardCandidateCountry; locale: CandidateLocale | 'th'; rows: readonly MarketRateRow[]; presentation?: MarketRatePresentation;
 }) {
- const c = guide[locale];
+ const siteLocale = locale === 'th' ? 'en' : locale;
+ const c = presentation?.copy ?? guide[siteLocale];
  const selected = rows.filter(row => row.country === country);
  const numerals = new Intl.NumberFormat(locale === 'zh' ? 'zh-CN' : locale, { maximumFractionDigits: 2 });
  const range = (values: (number | null)[]) => {
@@ -63,9 +72,9 @@ export function MarketRateOverview({ country, locale, rows }: {
  };
  const origins = locale === 'zh' ? originNames : originNamesEn;
  const originCodes = [...new Set(selected.map(row => row.origin))];
- const originLabels = originCodes.map(origin => origins[origin] || origin);
+ const originLabels = originCodes.map(origin => presentation?.originName(origin) ?? (origins[origin] || origin));
  return <section id="cost-transit" className="gulf-section candidate-market-guide" aria-labelledby="cost-transit-title">
-  <h2 id="cost-transit-title">{country === 'united-states' ? evidence[locale].title : c.costTitle.replace('{port}', country === 'south-africa' ? southAfricaCopy[locale].durban : isEastAfrica(country) ? eastAfricaCopy[country][locale].port : ports[country][locale])}</h2>
+  <h2 id="cost-transit-title">{country === 'united-states' ? (locale==='th'?thaiUsEvidence.title:evidence[siteLocale].title) : c.costTitle.replace('{port}', presentation?.port ?? (country === 'south-africa' ? southAfricaCopy[siteLocale].durban : isEastAfrica(country) ? eastAfricaCopy[country][siteLocale].port : ports[country][siteLocale]))}</h2>
   {selected.length>0 && <>
    <div className="candidate-rate-summary">
     <div className="candidate-rate-transit">
@@ -81,7 +90,7 @@ export function MarketRateOverview({ country, locale, rows }: {
    <p className="candidate-market-sample">{c.reference} · {c.origins} <bdi>{originLabels.join(' / ')}</bdi></p>
    {originCodes.length > 1 && <table className="candidate-port-comparison">
     <caption>{c.origins}</caption>
-    <thead><tr><th scope="col">{candidateCopy(country,locale).origin}</th><th scope="col">{c.sailing}</th><th scope="col"><bdi>20GP · USD</bdi></th></tr></thead>
+    <thead><tr><th scope="col">{presentation?.originLabel ?? candidateCopy(country,siteLocale).origin}</th><th scope="col">{c.sailing}</th><th scope="col"><bdi>20GP · USD</bdi></th></tr></thead>
     <tbody>{originCodes.map((origin,i) => {
      const group = selected.filter(row => row.origin === origin);
      return <tr key={origin}><th scope="row"><bdi>{originLabels[i]}</bdi></th><td><bdi>{range(group.map(row => row.days))}</bdi> {c.days}</td><td><bdi>{range(group.map(row => row.prices['20GP']))}</bdi></td></tr>;

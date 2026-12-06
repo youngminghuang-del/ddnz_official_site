@@ -1,6 +1,7 @@
 import { ZoomIn } from 'lucide-react';
 import { COMPANY } from '../../config/companyIdentity';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { useThaiHomepage } from '../thai-preview/homeLocale';
 import { companyCopy } from './copy';
 import RegistrationTranslation, { type RegistrationField } from './RegistrationTranslation';
 
@@ -29,9 +30,10 @@ function registrationFields(company: RegisteredCompany): RegistrationField[] {
   ];
 }
 
-export function RegistrationImage({ company, sizes }: { company: RegisteredCompany; sizes: string }) {
+export function RegistrationImage({ company, sizes, locale }: { company: RegisteredCompany; sizes: string; locale?: 'th' }) {
   const { language } = useLanguage();
-  const label = companyCopy[language].image;
+  const thaiHome = useThaiHomepage();
+  const label = locale==='th'||thaiHome ? 'ภาพเอกสารทะเบียนบริษัท' : companyCopy[language].image;
   const asset = `/images/company/${company.id}-registry-20260929`;
   return (
     <>
@@ -55,7 +57,7 @@ export function RegistrationImage({ company, sizes }: { company: RegisteredCompa
 
 export function HomeRegistrationDocuments() {
   const { language } = useLanguage();
-  const copy = companyCopy[language];
+  const copy = useThaiHomepage() ? {records: 'ข้อมูลทะเบียนบริษัท', source: 'อ้างอิงข้อมูลทะเบียนบริษัทในจีนตามวันที่ระบุในเอกสาร'} : companyCopy[language];
   return (
     <div className="home-registration">
       <h3>{copy.records}</h3>

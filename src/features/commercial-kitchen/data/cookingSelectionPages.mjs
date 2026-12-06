@@ -13,6 +13,7 @@ export const cookingSelections = {
   round: { path: soupBunCookerPath, models: roundCookerModels, copy: roundCopy, id: 'soup-bun-cooker' },
 };
 
+/** @param {string} path @returns {keyof typeof cookingSelections | undefined} */
 export function cookingSelectionGroup(path) {
   if (path === steamCabinetPath) return 'steam';
   if (path === noodleCookerPath) return 'noodle';
@@ -43,7 +44,7 @@ export function getCookingSelectionPage(group, language = 'en') {
 }
 
 export const cookingSelectionPages = Object.entries(cookingSelections).flatMap(([group, { copy }]) =>
-  Object.keys(copy).map(locale => getCookingSelectionPage(group, locale)));
+  Object.keys(copy).filter(locale => locale !== 'th').map(locale => getCookingSelectionPage(group, locale)));
 
 export function cookingSelectionSchema(group, locale) {
   const { models } = cookingSelections[group];

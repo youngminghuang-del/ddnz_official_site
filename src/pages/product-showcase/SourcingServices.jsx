@@ -1,28 +1,25 @@
 import SourcingLocations from '../../features/sourcing-locations/SourcingLocations';
 import SourcingTrust from '../../features/company-identity/SourcingTrust';
-import { entryKeywords } from '../../features/search-intent/entry-keywords.mjs';
+import ServiceOverview from '../../features/sourcing-services/ServiceOverview';
+import ServicePhotoStrip from '../../features/sourcing-services/ServicePhotoStrip';
+import ServiceProcessList from '../../features/sourcing-services/ServiceProcessList';
+import { servicePhotoPlacement } from '../../features/sourcing-services/servicePhotoSelection';
 import BuyerDecisionContent from '../../features/search-intent/BuyerDecisionContent';
 import RetailCasePreview from "./RetailCasePreview";
 import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
-  Boxes,
   Check,
   CheckCircle2,
-  ChevronRight,
   ClipboardCheck,
   FileCheck2,
   Globe2,
   Layers3,
   Menu,
-  PackageCheck,
   Plane,
-  SearchCheck,
   ShieldCheck,
-  Ship,
   ShoppingBag,
   Store,
-  Truck,
   Users,
   X,
 } from "lucide-react";
@@ -74,47 +71,35 @@ const COMPARISON_ROWS = [
 ];
 
 const CONTROL_STEPS = [
-  ["01", "Buyer brief", "Products, SKU mix, quantities, destination and buying stage.", "Requirement matrix"],
-  ["02", "Supplier verification", "Identity, capability, commercial fit and production role.", "Supplier review note"],
-  ["03", "Comparable offers", "Specifications, inclusions, MOQ and assumptions aligned.", "Comparable offer table"],
-  ["04", "Sample approval", "Reference, model, finish and acceptance points recorded.", "Approval record"],
-  ["05", "Production follow-up", "Milestones, changes, open items and corrective actions tracked.", "Milestone & exception log"],
-  ["06", "QC & pack-out", "Order-specific checks, quantities, labels and packing evidence.", "QC & pack-out file"],
-  ["07", "Export handoff", "Release status, documents and freight requirements coordinated.", "Release & freight handoff"],
-];
+  ["Buyer brief", "Products, SKU mix, quantities, destination and buying stage.", "Requirement matrix"],
+  ["Supplier verification", "Identity, capability, commercial fit and production role.", "Supplier review note"],
+  ["Comparable offers", "Specifications, inclusions, MOQ and assumptions aligned.", "Comparable offer table"],
+  ["Sample approval", "Reference, model, finish and acceptance points recorded.", "Approval record"],
+  ["Production follow-up", "Milestones, changes, open items and corrective actions tracked.", "Milestone & exception log"],
+  ["QC & pack-out", "Order-specific checks, quantities, labels and packing evidence.", "QC & pack-out file"],
+  ["Export handoff", "Release status, documents and freight requirements coordinated.", "Release & freight handoff"],
+].map(([title, summary, record]) => ({ title, summary, record }));
 
 const EVIDENCE = [
   {
     number: "01",
     title: "Factory & supplier review",
     copy: "Identity, role, production fit and open questions returned as a sourcing record.",
-    image: "/images/product-showcase/kitchen/kitchen-factory-inspection-sanitized.webp",
-    alt: "Sanitized factory inspection scene used as supplier review evidence",
-    position: "50% 52%",
   },
   {
     number: "02",
     title: "Sample & specification lock",
     copy: "The selected reference, material, color and key acceptance points stay connected.",
-    image: "/images/product-showcase/mobile/custom-material-case-v1.webp",
-    alt: "Phone case material and color samples used for approval review",
-    position: "50% 50%",
   },
   {
     number: "03",
     title: "Production & quality evidence",
     copy: "Order-specific production checks make issues visible before the release decision.",
-    image: "/images/product-showcase/mobile/phone-case-machine-proof-v1.webp",
-    alt: "Phone case production machine used as production evidence",
-    position: "50% 50%",
   },
   {
     number: "04",
     title: "Pack-out review",
     copy: "Retail pack, quantities, markings and carton readiness are recorded together.",
-    image: "/images/product-showcase/mobile/phone-case-packout-proof-v2.webp",
-    alt: "Retail phone case packaging used for pack-out review",
-    position: "50% 50%",
   },
 ];
 
@@ -152,65 +137,6 @@ function Header({ menuOpen, setMenuOpen }) {
         </nav>
       )}
     </header>
-  );
-}
-
-function ControlDesk() {
-  return (
-    <div className="ss-control-desk" aria-label="Example China-side sourcing control file">
-      <div className="ss-desk-head">
-        <div><span className="ss-status-dot" /><strong>EXAMPLE CHINA-SIDE CONTROL FILE</strong></div>
-        <small>Representative retail brief</small>
-      </div>
-      <div className="ss-desk-brief">
-        <span><ShoppingBag size={18} /></span>
-        <div><small>BUYER BRIEF</small><strong>Mixed phone-case range</strong><p>Lower quantity per SKU · multiple colorways · air replenishment</p></div>
-        <small className="ss-brief-basis">INPUT BASIS</small>
-      </div>
-      <div className="ss-desk-grid">
-        <article>
-          <small>01 · COMPARE</small>
-          <strong>Quote variables aligned</strong>
-          <ul className="ss-record-list">
-            <li><Check size={12} />Material &amp; device fit</li>
-            <li><Check size={12} />MOQ by color</li>
-            <li><Check size={12} />Retail-pack inclusions</li>
-          </ul>
-        </article>
-        <article>
-          <small>02 · APPROVE</small>
-          <strong>Sample acceptance record</strong>
-          <ul className="ss-record-list">
-            <li><Check size={12} />Reference image</li>
-            <li><Check size={12} />Material &amp; color</li>
-            <li><Check size={12} />Fit &amp; feature checks</li>
-          </ul>
-        </article>
-        <article>
-          <small>03 · FOLLOW</small>
-          <strong>Milestones returned</strong>
-          <ol className="ss-stage-list">
-            <li><i />Pre-production</li>
-            <li><i />In-line review</li>
-            <li><i />Final review</li>
-          </ol>
-        </article>
-        <article>
-          <small>04 · RELEASE</small>
-          <strong>Release file</strong>
-          <div className="ss-release-items">
-            <span><ClipboardCheck size={13} />QC findings</span>
-            <span><Boxes size={13} />SKU quantities</span>
-            <span><PackageCheck size={13} />Pack-out</span>
-            <span><Truck size={13} />Freight handoff</span>
-          </div>
-        </article>
-      </div>
-      <div className="ss-desk-return">
-        <ShieldCheck size={18} />
-        <div><strong>Expected buyer record</strong><span>Comparison</span><span>Approval</span><span>QC</span><span>Handoff</span></div>
-      </div>
-    </div>
   );
 }
 
@@ -288,36 +214,7 @@ export function SourcingServices() {
       <SourcingHomepageNav />
 
       <main id="main">
-        <section className="ss-hero" aria-labelledby="ss-title">
-          <div className="ss-hero-copy">
-            <p className="ss-kicker">MANUFACTURING · OEM/ODM · EXPORT SUPPORT</p>
-            <h1 id="ss-title">{entryKeywords.en.servicesTitle}</h1>
-            <p>{entryKeywords.en.servicesIntro}</p>
-            <div className="ss-hero-actions">
-              <a className="ss-primary" href="/get-a-quote/?leadGoal=Product+Sourcing&source=services_product">Get a wholesale quote <ArrowRight size={17} /></a>
-              <button className="ss-text-button" type="button" onClick={() => scrollTo("paths")}>Existing supplier support <ArrowRight size={16} /></button>
-            </div>
-            <p>
-              <a href="/sourcing-services/supplier-search/">Compare suppliers</a>
-              {' · '}<a href="/sourcing-services/inspection-quality-control/">Arrange quality inspection</a>
-              {' · '}<a href="/sourcing-services/consolidation-export/">Consolidate orders for export</a>
-            </p>
-            <div className="ss-proof-row" aria-label="DDNZ sourcing service principles">
-              <span><Boxes size={20} /><b>Mixed-SKU</b><small>retail flexibility</small></span>
-              <span><SearchCheck size={20} /><b>Comparable</b><small>supplier offers</small></span>
-              <span><FileCheck2 size={20} /><b>Recorded</b><small>approval evidence</small></span>
-              <span><PackageCheck size={20} /><b>Accountable</b><small>release handoff</small></span>
-            </div>
-          </div>
-          <ControlDesk />
-        </section>
-
-        <section className="ss-principle-strip" aria-label="Service positioning">
-          <span><SearchCheck size={18} /> Marketplaces can help discovery</span>
-          <span><ShieldCheck size={18} /> Verification comes before commitment</span>
-          <span><ClipboardCheck size={18} /> Approvals stay tied to the order</span>
-          <span><Globe2 size={18} /> Destination needs enter the brief early</span>
-        </section>
+        <ServiceOverview language="en" />
 
         <section className="ss-section ss-paths" id="paths" aria-labelledby="paths-title">
           <div className="ss-split-heading">
@@ -358,21 +255,13 @@ export function SourcingServices() {
 
         <SourcingLocations />
 
-        <section className="ss-control" id="control" aria-labelledby="control-title">
+        <section className="ss-control service-process" id="control" aria-labelledby="control-title">
           <div className="ss-section">
             <div className="ss-control-heading">
               <div><p className="ss-kicker">THE DDNZ CONTROL PATH</p><h2 id="control-title">Seven gates between a product idea and a release decision.</h2></div>
               <p>The buyer keeps the commercial decision. DDNZ structures the China-side information, evidence and follow-up needed to make that decision.</p>
             </div>
-            <div className="ss-control-grid">
-              {CONTROL_STEPS.map(([number, title, copy, output], index) => (
-                <article key={number}>
-                  <div className="ss-control-top"><span>{number}</span>{index < CONTROL_STEPS.length - 1 && <ChevronRight size={18} />}</div>
-                  <h3>{title}</h3><p>{copy}</p>
-                  <div className="ss-step-output"><small>RETURNED RECORD</small><strong>{output}</strong></div>
-                </article>
-              ))}
-            </div>
+            <ServiceProcessList steps={CONTROL_STEPS} recordLabel="RETURNED RECORD" />
             <div className="ss-control-output"><FileCheck2 size={22} /><p><strong>Control output</strong><span>A sourcing file that records assumptions, approvals, exceptions and release status—rather than relying on chat history alone.</span></p></div>
           </div>
         </section>
@@ -383,9 +272,9 @@ export function SourcingServices() {
             <p>Evidence depth changes by product and order. The principle stays the same: each record should support a real buyer decision.</p>
           </div>
           <div className="ss-evidence-grid">
-            {EVIDENCE.map((item) => (
+            {EVIDENCE.map((item, index) => (
               <article key={item.number}>
-                <figure><img src={item.image} alt={item.alt} style={{ objectPosition: item.position }} loading="lazy" /><figcaption>{item.number}</figcaption></figure>
+                <ServicePhotoStrip ids={servicePhotoPlacement.enEvidence[index]} slot={`en-evidence-${index + 1}`} />
                 <h3>{item.title}</h3><p>{item.copy}</p>
               </article>
             ))}
@@ -443,11 +332,12 @@ export function SourcingServices() {
               <button className="ss-text-button" type="button" onClick={() => setSubmitted(false)}>Edit request</button>
             </div>
           )}
+          <ServicePhotoStrip ids={servicePhotoPlacement.brief[0]} slot="brief-1" layout="reference" />
         </section>
 
         <section className="ss-handoff" aria-label="Sourcing and freight handoff">
-          <div><Globe2 size={24} /><p><strong>DDNZ structures the China-side sourcing file</strong><span>Supplier comparison, approvals, production evidence and release coordination</span></p></div>
-          <div><Plane size={21} /><Ship size={21} /><p><strong>Freight begins after sourcing release</strong><span>Air, sea or mixed-mode requirements are captured in the brief</span></p></div>
+          <div><Globe2 size={24} /><p><strong>DDNZ structures the China-side sourcing file</strong><span>Supplier comparison, approvals, production evidence and release coordination</span></p><ServicePhotoStrip ids={servicePhotoPlacement.enHandoff[0]} slot="en-handoff-1" layout="compact" /></div>
+          <div><Plane size={21} /><p><strong>Heaven Born handles international freight</strong><span>Request transport for an existing order or arrange freight alongside DDNZ sourcing.</span></p><ServicePhotoStrip ids={servicePhotoPlacement.enHandoff[1]} slot="en-handoff-2" layout="compact" /></div>
         </section>
       <SourcingTrust/>
       <BuyerDecisionContent page="sourcing-services" />

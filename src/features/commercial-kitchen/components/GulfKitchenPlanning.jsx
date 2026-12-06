@@ -1,3 +1,5 @@
+import th from '../locales/planning/th-gulf.json';
+import { thaiInternalLink } from '../../thai-preview/routes.mjs';
 import EquipmentConfiguration from './EquipmentConfiguration';
 import zh from '../locales/planning/zh-gulf.json';
 import fr from '../locales/planning/fr-gulf.json';
@@ -9,7 +11,7 @@ import FactoryProductionEvidence from './FactoryProductionEvidence';
 import React from 'react';
 import en from '../locales/gulf/en.mjs';
 import ar from '../locales/gulf/ar.mjs';
-const copies = { en, ar, zh, fr, es, pt, ru, tr };
+const copies = { th, en, ar, zh, fr, es, pt, ru, tr };
 export function GulfKitchenEntry({ locale = 'en', href = '#commercial-kitchen-gulf' }) {
   locale = locale === 'zh-cn' ? 'zh' : locale;
   const t = copies[locale];
@@ -27,6 +29,6 @@ export default function GulfKitchenPlanning({ locale = 'en', equipmentHref = '#c
       <div><div className="gulf-kitchen-origin"><h3>{t.originTitle}</h3><p>{t.origin}</p></div><ol className="gulf-kitchen-steps">{t.points.map((point,index)=><li key={point.title}><span className="gulf-step-number" aria-hidden="true"><bdi>{String(index+1).padStart(2,'0')}</bdi></span><div><h3>{point.title}</h3><p>{point.text}</p></div></li>)}</ol></div>
     </div>
     <div className="gulf-kitchen-brief"><div><h3>{t.briefTitle}</h3><p>{t.brief}</p></div><a className="button primary" href={requestHref}>{t.request} <span aria-hidden="true">↓</span></a></div>
-    <nav className="gulf-kitchen-related" aria-label={t.eyebrow}><a href={`${prefix}/sourcing/commercial-ice-machines-from-china/`}>{t.ice || (locale === 'ar' ? 'قارن صانعات الثلج التجارية' : 'Compare commercial ice machines')} <span aria-hidden="true">↗</span></a><a href={`${prefix}/sourcing/restaurant-kitchen-packages-from-china/`}>{t.package} <span aria-hidden="true">↗</span></a><a href={`${prefix}/shipping-from-china-to-saudi-arabia/`}>{t.freight} <span aria-hidden="true">↗</span></a></nav>
+    <nav className="gulf-kitchen-related" aria-label={t.eyebrow}><a {...(locale==='th'?thaiInternalLink('/sourcing/commercial-ice-machines-from-china/'):{href:prefix+'/sourcing/commercial-ice-machines-from-china/'})}>{t.ice || (locale === 'ar' ? 'قارن صانعات الثلج التجارية' : 'Compare commercial ice machines')} <span aria-hidden="true">↗</span></a><a {...(locale==='th'?thaiInternalLink('/sourcing/restaurant-kitchen-packages-from-china/'):{href:prefix+'/sourcing/restaurant-kitchen-packages-from-china/'})}>{t.package} <span aria-hidden="true">↗</span></a><a {...(locale==='th'?thaiInternalLink('/shipping-from-china-to-saudi-arabia/'):{href:prefix+'/shipping-from-china-to-saudi-arabia/'})}>{t.freight} <span aria-hidden="true">↗</span></a></nav>
   </section><EquipmentConfiguration locale={locale} gulf/>{showEvidence&&<FactoryProductionEvidence locale={locale}/>}</>;
 }

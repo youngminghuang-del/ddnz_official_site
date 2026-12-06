@@ -17,6 +17,9 @@ export default function ProductSeries({family,locale='en',onAdd,onCompare,standa
  useEffect(()=>{try{setSelected(standalone?cleanList(JSON.parse(localStorage.getItem('ddnz-kitchen-list-v1')||'{}'),catalog):cleanSeriesSelection(JSON.parse(localStorage.getItem('ddnz-model-series-'+family)||'{}'),family));}catch{}},[family,standalone]);
  function quantity(key:string,value:number){setSelected(prev=>{const next=standalone?cleanList({...prev,[key]:value},catalog):cleanSeriesSelection({...prev,[key]:value},family);try{localStorage.setItem(standalone?'ddnz-kitchen-list-v1':'ddnz-model-series-'+family,JSON.stringify(next));}catch{}return next;});}
  const chosen=allModels.filter(m=>selected[m.id]);
+ const sample = lang === 'th'
+   ? { label: 'ขอตัวอย่าง', note: 'ขอตัวอย่าง โปรดยืนยันความพร้อม ค่าตัวอย่าง และระยะเวลาเตรียม' }
+   : { label: 'Request sample', note: 'Sample request. Please confirm availability, sample cost and lead time.' };
  const prefix=lang==='en'?'':`/${lang==='zh'?'zh-cn':lang}`;
  const schema={'@context':'https://schema.org','@type':'ItemList',name:family==='coffee'?c.coffeeTitle:c.speakerTitle,numberOfItems:models.length,itemListElement:models.map((m,i)=>({'@type':'ListItem',position:i+1,name:`${m.model} ${c.names[m.index]}`,image:'https://www.ddnzglobal.com'+m.image,url:`https://www.ddnzglobal.com${prefix}${canonicalPath||(family==='coffee'?'/sourcing/commercial-kitchen-equipment-from-china/':'/sourcing/audio-speakers-from-china/')}#series-model-${m.id}`}))};
  const otherModels = catalogueGroups ? models.filter(model => !catalogueGroups.some(group => group.modelIds.includes(model.id))) : [];
@@ -26,7 +29,7 @@ export default function ProductSeries({family,locale='en',onAdd,onCompare,standa
  <div className="product-series-copy"><p className="product-series-code"><bdi>{m.model}</bdi></p><ModelHeading>{c.names[m.index]}</ModelHeading><p>{c.uses[m.index]}</p><dl>{specs.slice(0,3).map(s=><div key={s.key}><dt>{s.label}</dt><dd><bdi>{s.value}</bdi></dd></div>)}</dl>
  <details><summary>{c.details}</summary><dl>{specs.slice(3).map(s=><div key={s.key}><dt>{s.label}</dt><dd><bdi>{s.value}</bdi></dd></div>)}</dl><p>{c.notes[m.index]}</p><small>{c.caption}</small></details>
  <div className="product-series-actions">{onAdd&&<button type="button" onClick={()=>{onAdd(m.id);setNotice(`${m.model} · ${c.add}`);}}>{c.add} +</button>}{onCompare&&<button className="series-secondary" type="button" onClick={()=>onCompare(m.id)}>{c.compare}</button>}<a href={seriesQuote(lang,family,{[m.id]:1})}>{c.quote} ↗</a>
- {offerSpeakerSamples&&<a aria-label={`Request sample for ${m.model}`} {...quoteLinkProps(seriesQuote(lang,family,{[m.id]:1},'Sample request. Please confirm availability, sample cost and lead time.'))}>Request sample ↗</a>}</div>
+ {offerSpeakerSamples&&<a aria-label={lang === 'th' ? `${sample.label} · ${m.model}` : `Request sample for ${m.model}`} {...quoteLinkProps(seriesQuote(lang,family,{[m.id]:1},sample.note))}>{sample.label} ↗</a>}</div>
  {standalone&&<button className="series-secondary" type="button" aria-pressed={comparison.includes(m.id)} onClick={()=>setComparison(prev=>prev.includes(m.id)?prev.filter(v=>v!==m.id):[...prev.slice(-2),m.id])}>{c.compare} · {m.model}</button>}
  {((family==='speaker')||standalone)&&<label className="product-series-quantity">{c.quantity}<input aria-label={`${m.model} ${c.quantity}`} type="number" min="0" max="99" step="1" value={selected[m.id]||0} onChange={e=>quantity(m.id,Number(e.target.value))}/></label>}
  </div></article>;})}</div>;

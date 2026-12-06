@@ -6,5 +6,13 @@
   "pt": ["Compare chapas pela espessura da placa", "Compare a área de cocção e as zonas de temperatura em cada grupo.", "A confirmar", "Especificações e cotação", "Zonas de temperatura", "Superfície de cocção"],
   "ar": ["قارن الشوايات المسطحة حسب سماكة الصفيحة", "قارن أبعاد سطح الطهي ومناطق ضبط الحرارة داخل كل مجموعة.", "يُؤكَّد لاحقًا", "المواصفات وطلب السعر", "مناطق ضبط الحرارة", "سطح الطهي"],
   "ru": ["Сравните жарочные поверхности по толщине плиты", "В каждой группе сравните размеры рабочей поверхности и количество температурных зон.", "Уточняется", "Характеристики и запрос цены", "Температурные зоны", "Рабочая поверхность"],
-  "tr": ["Elektrikli ızgaraları plaka kalınlığına göre karşılaştırın", "Her grupta pişirme yüzeyi ölçülerini ve sıcaklık bölgelerini karşılaştırın.", "Teyit edilecek", "Teknik özellikler ve teklif", "Sıcaklık bölgeleri", "Pişirme yüzeyi"]
+  "tr": ["Elektrikli ızgaraları plaka kalınlığına göre karşılaştırın", "Her grupta pişirme yüzeyi ölçülerini ve sıcaklık bölgelerini karşılaştırın.", "Teyit edilecek", "Teknik özellikler ve teklif", "Sıcaklık bölgeleri", "Pişirme yüzeyi"],
+  "th": [
+    "เทียบเตาแผ่นเรียบตามความหนา",
+    "ตรวจขนาดแผ่นและโซนความร้อนแต่ละกลุ่ม",
+    "รอยืนยัน",
+    "ดูสเปกและขอราคา",
+    "โซนควบคุมอุณหภูมิ",
+    "พื้นที่ปรุง"
+  ]
 }

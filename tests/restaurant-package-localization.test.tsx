@@ -9,7 +9,7 @@ import {libraryOrder} from '../src/features/commercial-kitchen/data/restaurant-s
 import LocalizedPackageContent from '../src/features/commercial-kitchen/LocalizedPackageContent';
 import {navigationPath,supportedNavigationLanguages} from '../src/lib/productLanguageRouting';
 const shape=(x:unknown,p=''):string[]=>x&&typeof x==='object'?Object.entries(x).flatMap(([k,v])=>shape(v,`${p}.${k}`)):[p];
-test('49 restaurant package pages have complete native schedules, utilities, paths and metadata alternates',()=>{
+test('56 restaurant package pages have complete native schedules, utilities, paths and metadata alternates',()=>{
  for(const locale of Object.keys(packageCopy) as PackageLocale[]){const c=packageCopy[locale];assert.deepEqual(shape(c),shape(packageCopy.zh));
  for(const [i,path] of restaurantPackagePaths.entries()){
  const slug=i?libraryOrder[i-1]:undefined,html=renderToStaticMarkup(<LocalizedPackageContent locale={locale} slug={slug}/>);
@@ -17,7 +17,7 @@ test('49 restaurant package pages have complete native schedules, utilities, pat
  const s=c.scenarios[i?i-1:0];assert.equal(s.equipment.length,7);assert.equal(s.utilities.length,4);
  assert.ok(html.includes(slug==='casual-dining'?'small-kitchen-layout':slug==='cafe-light-meals'?'cafe-layout':'E07'));
  assert.ok(html.includes(slug==='casual-dining'||slug==='cafe-light-meals'?'package-rfq':'get-a-quote'));assert.ok(!html.includes('SCENARIO BRIEF'));
- assert.equal(packageAlternates(path).length,8);assert.equal(supportedNavigationLanguages(path).length,8);assert.equal(navigationPath(path,locale),`/${locale==='zh'?'zh-cn':locale}${path}/`);
+ assert.equal(packageAlternates(path).length,8);assert.equal(supportedNavigationLanguages(path).length,8);if(locale==='th') assert.ok(html.includes('data-thai-breadcrumb')); else assert.equal(navigationPath(path,locale),`/${locale==='zh'?'zh-cn':locale}${path}/`);
  }
  }
 });

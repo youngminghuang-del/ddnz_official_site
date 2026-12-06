@@ -1,6 +1,7 @@
 import { PRODUCTS, BASIS, cartonFacts } from './calculator.mjs';
 import { PHONE_LOCALES } from './locales/localized.mjs';
-import { productAlternates } from '../../lib/productLocalization.mjs';
+import {thaiPreviewDestination} from '../thai-preview/routes.mjs';
+import { productAlternates, productRouteParts } from '../../lib/productLocalization.mjs';
 
 export const PHONE_PRODUCT_IDS = Object.freeze(['og28', '001', 'titan-hd', 'titan-privacy']);
 export const LOCALIZED_INQUIRY_SOURCE = 'screen_protector_localized';
@@ -21,6 +22,10 @@ export function localizedPhonePath(locale, page = 'home') {
 }
 export function phoneAlternates(path) {
   const alternates = productAlternates(path);
+  const includeThai = import.meta.env?.VITE_DDNZ_THAI_RELEASE === '1'
+    || (typeof process !== 'undefined' && process.env.VITE_DDNZ_THAI_RELEASE === '1');
+  const thai = includeThai && thaiPreviewDestination(productRouteParts(path).path);
+  if (thai) alternates.push({hrefLang:'th',href:'https://www.ddnzglobal.com'+thai});
   const english = alternates.find(item => item.hrefLang === 'en');
   return english ? [...alternates, { hrefLang: 'x-default', href: english.href }] : [];
 }
@@ -44,7 +49,7 @@ export function localizedProduct(locale, id) {
 export function parsePhoneQuantity(locale, value) {
   phoneCopy(locale);
   if (typeof value === 'number') return Number.isSafeInteger(value) ? value : NaN;
-  let text = String(value ?? '').trim().replace(/[٠-٩]/g, char => String(char.charCodeAt(0) - 0x660)).replace(/[۰-۹]/g, char => String(char.charCodeAt(0) - 0x6f0));
+  let text = String(value ?? '').trim().replace(/[๐-๙]/g, char => String(char.charCodeAt(0) - 0x0e50)).replace(/[٠-٩]/g, char => String(char.charCodeAt(0) - 0x660)).replace(/[۰-۹]/g, char => String(char.charCodeAt(0) - 0x6f0));
   const grouped = ['es','pt','tr'].includes(locale) ? /^\d{1,3}(?:\.\d{3})+$/ : ['fr','ru'].includes(locale)?/^\d{1,3}(?:[ \u00a0\u202f]\d{3})+$/:/^\d{1,3}(?:٬\d{3})+$|^\d{1,3}(?:,\d{3})+$/;
   if (grouped.test(text)) text = text.replace(/[.٬, \u00a0\u202f]/g, '');
   return /^\d+$/.test(text) && Number.isSafeInteger(Number(text)) ? Number(text) : NaN;
@@ -56,7 +61,7 @@ export const emptyPhoneDraft = () => ({ rows: [], destination: '', notes: '' });
 export function restoreLocalizedDraft(saved, locale) {
   phoneCopy(locale);
   const draft = saved?.draft;
-  if (!['zh','es','ar','ru','fr','pt','tr'].includes(saved?.locale) || !Array.isArray(draft?.rows) || draft.rows.length > BASIS.maxRows
+  if (!Object.hasOwn(PHONE_LOCALES,saved?.locale) || !Array.isArray(draft?.rows) || draft.rows.length > BASIS.maxRows
     || !draft.rows.every(row => row && PHONE_PRODUCT_IDS.includes(row.product) && typeof row.model === 'string'
       && row.model.length <= 80 && ['string', 'number'].includes(typeof row.qty))
     || typeof draft.destination !== 'string' || draft.destination.length > 120
@@ -124,7 +129,7 @@ export function localizedQuoteHref(locale, destination = '', { attached = true }
   return `/${locale==='zh'?'zh-cn':locale}/get-a-quote/?${params}`;
 }
 export function validateLocalizedHandoff(value, now = Date.now()) {
-  if (value?.version !== 2 || value.source !== LOCALIZED_INQUIRY_SOURCE || !['zh','es','ar','ru','fr','pt','tr'].includes(value.locale)
+  if (value?.version !== 2 || value.source !== LOCALIZED_INQUIRY_SOURCE || !Object.hasOwn(PHONE_LOCALES,value.locale)
     || !Number.isFinite(value.createdAt) || now - value.createdAt > 86400000 || value.createdAt > now + 60000) return null;
   const result = validateLocalizedSelection(value.locale, value.state);
   if (!result.valid) return null;

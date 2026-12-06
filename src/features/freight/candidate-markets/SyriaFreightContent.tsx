@@ -2,6 +2,8 @@ import { Fragment } from 'react';
 import { ArrowDown, ArrowUpRight, Ship, Truck } from 'lucide-react';
 import { CountryGatewayMap } from '../../../components/FreightRouteMap';
 import { quoteLinkProps } from '../../../lib/quoteLinkPolicy.mjs';
+import { ThaiBreadcrumbs } from '../../thai-preview/pageIdentity';
+import { thaiRoutes } from '../../thai-preview/routes.mjs';
 import { candidatePrefix, candidateTrail } from './model';
 import { beirutSchedule, syriaCopy, syriaPhotoSource, syriaSources } from './syriaCopy';
 
@@ -14,20 +16,20 @@ const photoPaths = [
 
 export default function SyriaFreightContent({ locale }: { locale: keyof typeof syriaCopy }) {
   const copy = syriaCopy[locale];
-  const prefix = candidatePrefix(locale);
-  const trail = candidateTrail('syria', locale);
+  const prefix = locale === 'th' ? '/th' : candidatePrefix(locale);
+  const trail = locale === 'th' ? null : candidateTrail('syria', locale);
 
   return (
-    <main id="main-content" className="country-editorial gulf-page candidate-freight" lang={locale === 'zh' ? 'zh-CN' : 'en'} data-country-cargo-planning="syria">
+    <main id="main-content" className="country-editorial gulf-page candidate-freight" lang={locale === 'zh' ? 'zh-CN' : locale} data-country-cargo-planning="syria">
       <div className="gulf-wrap">
-        <nav className="gulf-breadcrumb" aria-label={copy.breadcrumb} data-freight-breadcrumb>
+        {trail ? <nav className="gulf-breadcrumb" aria-label={copy.breadcrumb} data-freight-breadcrumb>
           {trail.map((item, index) => (
             <Fragment key={item.path}>
               {index > 0 && <span aria-hidden="true"> / </span>}
               {index === trail.length - 1 ? <span aria-current="page">{item.name}</span> : <a href={item.path}>{item.name}</a>}
             </Fragment>
           ))}
-        </nav>
+        </nav> : <ThaiBreadcrumbs route={thaiRoutes.syria} className="gulf-breadcrumb" />}
         <header className="gulf-hero">
           <div className="gulf-hero-copy">
             <h1>{copy.title}</h1>
@@ -53,6 +55,7 @@ export default function SyriaFreightContent({ locale }: { locale: keyof typeof s
                 source: 'international_country',
                 destinationText: destination,
                 notes,
+                ...(locale === 'th' && { deliveryScope: scope === 'damascus' ? 'door' : 'terminal' }),
               });
               return (
                 <article key={scope}>

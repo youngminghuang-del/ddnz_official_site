@@ -1,3 +1,6 @@
+import { thaiQuotePreview, thaiTradeCategories, thaiTradeCopy, thaiTradeReadiness, thaiTradeServices } from '../features/inquiry/thaiQuoteCopy';
+import { thaiDestinations } from '../features/thai-preview/homeLocale';
+import { DDNZ_INQUIRY_FORM } from '../config/inquiryForm';
 import InquirySourceFields from '../features/inquiry/InquirySourceFields';
 import {roleExtras,productSelectorCopy} from '../features/product-positioning/ProductSupply';
 import {getLocalizedHomeFaqs} from '../data/homeFaqData';
@@ -37,6 +40,7 @@ import { localPreviewCopy } from '../local-preview/locales';
 
 declare const __LOCAL_CANDIDATE__: boolean;
 
+type TradeLanguage = Language | 'th';
 type InquiryMode = 'sourcing' | 'existing';
 
 type InquiryCopy = {
@@ -135,7 +139,8 @@ const EN_COPY: InquiryCopy = {
   successNext: 'For an urgent order, you can continue on WhatsApp with the same brief.', whatsapp: 'Continue on WhatsApp',
 };
 
-const LOCALIZED_COPY: Record<Language, Partial<InquiryCopy>> = {
+const LOCALIZED_COPY: Record<TradeLanguage, Partial<InquiryCopy>> = {
+  th: thaiTradeCopy,
   en: {},
   zh: {
     badgeSourcing: 'DDNZ 产品采购需求', badgeExisting: 'DDNZ 验货与集货需求',
@@ -228,8 +233,8 @@ const LOCALIZED_COPY: Record<Language, Partial<InquiryCopy>> = {
     successTitle: 'تم استلام الموجز', successText: 'تم تحويل الطلب إلى فريق DDNZ في الصين. سنراجع النطاق قبل طلب المعلومات الناقصة.', successNext: 'للطلب العاجل يمكن المتابعة عبر واتساب.', whatsapp: 'المتابعة عبر واتساب',
   },
   pt: {
-    badgeSourcing: 'Brief de sourcing DDNZ', badgeExisting: 'Brief de inspeção e consolidação DDNZ',
-    headlineSourcing: 'Conte-nos o que você precisa comprar na China', headlineExisting: 'Coloque seus pedidos sob uma equipe responsável na China',
+    badgeSourcing: 'Cotação de compra · DDNZ', badgeExisting: 'Inspeção e consolidação · DDNZ',
+    headlineSourcing: 'Conte-nos o que você precisa comprar na China', headlineExisting: 'Solicite inspeção ou consolidação na China',
     introSourcing: 'Informe o produto, destino e objetivo do pedido. Avaliaremos fornecedores, especificações e a rota de exportação.', introExisting: 'Descreva o que já foi pedido e a situação atual. Definiremos inspeção, acompanhamento, consolidação e exportação.',
     trustOrigin: 'Equipe de controle em Guangzhou', trustReply: 'Análise em 1 dia útil', trustPrivacy: 'Suas informações são privadas',
     stepLabel: 'Etapa', scopeStep: 'Produto', readinessStep: 'Preparação', contactStep: 'Contato',
@@ -237,10 +242,10 @@ const LOCALIZED_COPY: Record<Language, Partial<InquiryCopy>> = {
     category: 'Categoria do produto', destination: 'Mercado de destino', destinationPlaceholder: 'País ou mercado principal', productSourcing: 'Produto ou especificação', productExisting: 'Resumo dos pedidos',
     servicesTitleSourcing: 'Que apoio você precisa na China?', servicesTitleExisting: 'Quais serviços você precisa?', servicesHint: 'Selecione todas as opções necessárias.', readinessTitleSourcing: 'Volume esperado', readinessTitleExisting: 'Situação atual do pedido',
     timeline: 'Prazo desejado', timelinePlaceholder: 'Selecione um prazo', timelineFast: 'Em até 30 dias', timelineQuarter: '1–3 meses', timelinePlanning: 'Planejando / comparando', timelineFlexible: 'Ainda não sei',
-    contactTitle: 'Onde devemos enviar a análise?', contactDesc: 'Informe seu nome e uma forma de contato. Confirmaremos depois os detalhes que faltarem.', name: 'Nome / empresa', namePlaceholder: 'Seu nome ou empresa', email: 'E-mail comercial', phone: 'Telefone / WhatsApp', notes: 'Outras informações (opcional)', contactHint: 'E-mail ou telefone / WhatsApp—um é suficiente.',
-    back: 'Voltar', continue: 'Continuar', submitSourcing: 'Enviar brief de sourcing', submitExisting: 'Enviar brief de inspeção', submitting: 'Enviando…',
+    contactTitle: 'Onde devemos enviar a análise?', contactDesc: 'Informe seu nome e uma forma de contato. Confirmaremos depois os detalhes que faltarem.', name: 'Nome / empresa', namePlaceholder: 'Seu nome ou empresa', email: 'E-mail comercial', phone: 'Telefone / WhatsApp', notes: 'Outras informações (opcional)', contactHint: 'Informe pelo menos um contato: e-mail, telefone ou WhatsApp.',
+    back: 'Voltar', continue: 'Continuar', submitSourcing: 'Enviar solicitação de cotação', submitExisting: 'Enviar solicitação de inspeção', submitting: 'Enviando…',
     scopeError: 'Selecione uma categoria, descreva o produto ou pedido e informe o mercado.', servicesError: 'Selecione pelo menos um serviço e uma opção de preparação.', contactError: 'Informe seu nome e e-mail ou telefone / WhatsApp.', emailError: 'Informe um e-mail válido.',
-    successTitle: 'Brief recebido', successText: 'Sua solicitação foi encaminhada à equipe DDNZ na China. Avaliaremos o escopo antes de pedir informações adicionais.', successNext: 'Para um pedido urgente, continue pelo WhatsApp.', whatsapp: 'Continuar no WhatsApp',
+    successTitle: 'Solicitação recebida', successText: 'Sua solicitação foi encaminhada à equipe DDNZ na China. Avaliaremos o escopo antes de pedir informações adicionais.', successNext: 'Para um pedido urgente, continue pelo WhatsApp.', whatsapp: 'Continuar no WhatsApp',
   },
   tr: {
     badgeSourcing: 'DDNZ tedarik talebi', badgeExisting: 'DDNZ denetim ve konsolidasyon talebi',
@@ -259,7 +264,8 @@ const LOCALIZED_COPY: Record<Language, Partial<InquiryCopy>> = {
   },
 };
 
-const CATEGORY_LABELS: Record<Language, Record<string, string>> = {
+const CATEGORY_LABELS: Record<TradeLanguage, Record<string, string>> = {
+  th: thaiTradeCategories,
   en: { kitchen: 'Commercial kitchen', audio: 'Audio & speakers', mobile: 'Mobile accessories', other: 'Other products' },
   zh: { kitchen: '商用餐厨', audio: '音响设备', mobile: '手机配件', other: '其他产品' },
   ru: { kitchen: 'Проф. кухни', audio: 'Аудио и колонки', mobile: 'Мобильные аксессуары', other: 'Другие товары' },
@@ -270,25 +276,27 @@ const CATEGORY_LABELS: Record<Language, Record<string, string>> = {
   tr: { kitchen: 'Endüstriyel mutfak', audio: 'Ses ve hoparlör', mobile: 'Mobil aksesuarlar', other: 'Diğer ürünler' },
 };
 
-const SERVICE_LABELS: Record<Language, { sourcing: Array<[string, string]>; existing: Array<[string, string]> }> = {
+const SERVICE_LABELS: Record<TradeLanguage, { sourcing: Array<[string, string]>; existing: Array<[string, string]> }> = {
+  th: thaiTradeServices,
   en: { sourcing: [['Supplier shortlist', 'Search and initial factory screening'], ['Samples & specs', 'Sample coordination and specification checks'], ['Price comparison', 'Comparable quotations and commercial review'], ['Full sourcing + export', 'Supplier coordination through consolidated delivery']], existing: [['Supplier follow-up', 'Production and readiness coordination'], ['On-site inspection', 'QC checklist, photos and report'], ['Order consolidation', 'Collect orders from multiple suppliers'], ['Export & freight', 'Documents, booking and destination delivery']] },
   zh: { sourcing: [['供应商筛选', '搜索并初步核验工厂'], ['样品与规格', '样品协调和规格检查'], ['价格比较', '统一口径报价与商务核对'], ['采购＋出口全流程', '从供应商协调到集货交付']], existing: [['供应商跟单', '生产进度与完工协调'], ['现场验货', '质量清单、照片和报告'], ['订单集货', '统一收集多家供应商货物'], ['出口与货运', '单证、订舱和目的地交付']] },
   ru: { sourcing: [['Подбор поставщиков', 'Поиск и первичная проверка фабрик'], ['Образцы и спецификации', 'Координация образцов и проверка параметров'], ['Сравнение цен', 'Сопоставимые предложения и условия'], ['Закупка и экспорт', 'От поставщика до сборной доставки']], existing: [['Контроль поставщика', 'Производство и готовность'], ['Инспекция на месте', 'Чек-лист, фото и отчет'], ['Консолидация', 'Сбор заказов у разных поставщиков'], ['Экспорт и доставка', 'Документы, бронирование и перевозка']] },
   fr: { sourcing: [['Sélection fournisseurs', 'Recherche et présélection des usines'], ['Échantillons & specs', 'Coordination et contrôle des spécifications'], ['Comparaison des prix', 'Offres comparables et revue commerciale'], ['Sourcing + export', 'Coordination jusqu’à la livraison groupée']], existing: [['Suivi fournisseur', 'Production et préparation'], ['Inspection sur site', 'Checklist QC, photos et rapport'], ['Consolidation', 'Collecte auprès de plusieurs fournisseurs'], ['Export & fret', 'Documents, réservation et livraison']] },
   es: { sourcing: [['Selección de proveedores', 'Búsqueda y evaluación inicial'], ['Muestras y especificaciones', 'Coordinación y comprobación'], ['Comparación de precios', 'Cotizaciones comparables y revisión'], ['Compra + exportación', 'Coordinación hasta la entrega consolidada']], existing: [['Seguimiento de proveedor', 'Producción y preparación'], ['Inspección en origen', 'Checklist, fotos e informe'], ['Consolidación', 'Recogida de varios proveedores'], ['Exportación y transporte', 'Documentos, reserva y entrega']] },
   ar: { sourcing: [['قائمة الموردين', 'البحث والفحص الأولي للمصانع'], ['العينات والمواصفات', 'تنسيق العينات وفحص المواصفات'], ['مقارنة الأسعار', 'عروض قابلة للمقارنة ومراجعة تجارية'], ['التوريد والتصدير', 'التنسيق حتى التسليم المجمع']], existing: [['متابعة المورد', 'الإنتاج والجاهزية'], ['فحص في الموقع', 'قائمة جودة وصور وتقرير'], ['تجميع الطلبات', 'جمع البضائع من عدة موردين'], ['التصدير والشحن', 'المستندات والحجز والتسليم']] },
-  pt: { sourcing: [['Seleção de fornecedores', 'Busca e avaliação inicial de fábricas'], ['Amostras e especificações', 'Coordenação de amostras e conferência'], ['Comparação de preços', 'Cotações comparáveis e análise comercial'], ['Sourcing + exportação', 'Coordenação até a entrega consolidada']], existing: [['Acompanhamento do fornecedor', 'Produção e preparação'], ['Inspeção no local', 'Checklist de qualidade, fotos e relatório'], ['Consolidação de pedidos', 'Coleta em vários fornecedores'], ['Exportação e transporte', 'Documentos, reserva e entrega']] },
+  pt: { sourcing: [['Seleção de fornecedores', 'Busca e avaliação inicial de fábricas'], ['Amostras e especificações', 'Coordenação de amostras e conferência'], ['Comparação de preços', 'Cotações comparáveis e análise comercial'], ['Compras e exportação', 'Coordenação até a entrega consolidada']], existing: [['Acompanhamento do fornecedor', 'Produção e preparação'], ['Inspeção no local', 'Checklist de qualidade, fotos e relatório'], ['Consolidação de pedidos', 'Coleta em vários fornecedores'], ['Exportação e transporte', 'Documentos, reserva e entrega']] },
   tr: { sourcing: [['Tedarikçi kısa listesi', 'Arama ve ilk fabrika taraması'], ['Numune ve özellikler', 'Numune koordinasyonu ve kontroller'], ['Fiyat karşılaştırması', 'Karşılaştırılabilir teklifler ve ticari inceleme'], ['Tam tedarik + ihracat', 'Tedarikçiden konsolide teslimata koordinasyon']], existing: [['Tedarikçi takibi', 'Üretim ve hazırlık koordinasyonu'], ['Yerinde denetim', 'Kalite listesi, fotoğraf ve rapor'], ['Sipariş konsolidasyonu', 'Birden fazla tedarikçiden toplama'], ['İhracat ve nakliye', 'Belgeler, rezervasyon ve teslimat']] },
 };
 
-const READINESS_LABELS: Record<Language, { sourcing: string[]; existing: string[] }> = {
+const READINESS_LABELS: Record<TradeLanguage, { sourcing: string[]; existing: string[] }> = {
+  th: thaiTradeReadiness,
   en: { sourcing: ['Sample / trial order', 'Small mixed order', 'Bulk / container order', 'Need quantity advice'], existing: ['Not ordered yet', 'In production', 'Ready for inspection', 'Ready for collection'] },
   zh: { sourcing: ['样品 / 试单', '小批量混合订单', '大货 / 整柜订单', '需要数量建议'], existing: ['尚未下单', '生产中', '可安排验货', '可安排提货'] },
   ru: { sourcing: ['Образец / пробный заказ', 'Небольшой смешанный заказ', 'Опт / контейнер', 'Нужна рекомендация'], existing: ['Еще не заказано', 'В производстве', 'Готово к инспекции', 'Готово к забору'] },
   fr: { sourcing: ['Échantillon / essai', 'Petite commande mixte', 'Commande en gros / conteneur', 'Conseil sur la quantité'], existing: ['Pas encore commandé', 'En production', 'Prêt pour inspection', 'Prêt à collecter'] },
   es: { sourcing: ['Muestra / pedido de prueba', 'Pedido mixto pequeño', 'Pedido a granel / contenedor', 'Necesito orientación'], existing: ['Aún no pedido', 'En producción', 'Listo para inspección', 'Listo para recogida'] },
   ar: { sourcing: ['عينة / طلب تجريبي', 'طلب مختلط صغير', 'طلب بالجملة / حاوية', 'أحتاج نصيحة للكمية'], existing: ['لم يتم الطلب بعد', 'قيد الإنتاج', 'جاهز للفحص', 'جاهز للاستلام'] },
-  pt: { sourcing: ['Amostra / pedido teste', 'Pedido misto pequeno', 'Pedido a granel / contêiner', 'Preciso de orientação de quantidade'], existing: ['Ainda não comprado', 'Em produção', 'Pronto para inspeção', 'Pronto para coleta'] },
+  pt: { sourcing: ['Amostra ou pedido de teste', 'Pedido misto pequeno', 'Pedido em volume ou contêiner completo', 'Preciso de orientação de quantidade'], existing: ['Ainda não comprado', 'Em produção', 'Pronto para inspeção', 'Pronto para coleta'] },
   tr: { sourcing: ['Numune / deneme siparişi', 'Küçük karma sipariş', 'Toplu / konteyner siparişi', 'Miktar önerisi gerekli'], existing: ['Henüz sipariş verilmedi', 'Üretimde', 'Denetime hazır', 'Teslim almaya hazır'] },
 };
 
@@ -308,26 +316,30 @@ const PRODUCT_EXAMPLES: Partial<Record<Language, [string, string]>> = {
   tr: ['Örnek: altı gözlü endüstriyel ocak, 220–240 V, paslanmaz çelik, ilk sipariş 20 adet', 'Örnek: üç hoparlör tedarikçisi, üretim bitmek üzere, teslim almadan önce denetim gerekli'],
 };
 
-export default function TradeSupportInquiry() {
-  const { language } = useLanguage();
+export default function TradeSupportInquiry({ locale, context }: { locale?: 'th'; context?: URLSearchParams } = {}) {
+  const { language: siteLanguage } = useLanguage();
+  const language: TradeLanguage = locale ?? siteLanguage;
   const location = useLocation();
-  const [formState, formspreeSubmit] = useForm('mdabvqbd');
+  const [formState, formspreeSubmit] = useForm(DDNZ_INQUIRY_FORM);
   const copy = { ...EN_COPY, ...LOCALIZED_COPY[language] };
-  copy.badgeSourcing=roleExtras[language]?.quoteStep[0]||(language==='zh'?'产品批发与OEM报价':'Wholesale & OEM product quotation');
-  copy.headlineSourcing=productSelectorCopy[language].title;
-  copy.introSourcing=getLocalizedHomeFaqs(language)[0].answer;
-  copy.scopeTitleSourcing=productSelectorCopy[language].sourcingDesc;
-  copy.scopeDescSourcing=roleExtras[language]?.quoteStep[1]||(language==='zh'?'提供产品型号、数量、配置与供货要求。':'Share models, quantities, configurations and supply requirements.');
-  const examples = PRODUCT_EXAMPLES[language];
-  if (examples) { copy.productPlaceholderSourcing = examples[0]; copy.productPlaceholderExisting = examples[1]; }
+  if (language !== 'th') {
+    copy.badgeSourcing=roleExtras[language]?.quoteStep[0]||(language==='zh'?'产品批发与OEM报价':'Wholesale & OEM product quotation');
+    copy.headlineSourcing=productSelectorCopy[language].title;
+    copy.introSourcing=getLocalizedHomeFaqs(language)[0].answer;
+    copy.scopeTitleSourcing=productSelectorCopy[language].sourcingDesc;
+    copy.scopeDescSourcing=roleExtras[language]?.quoteStep[1]||(language==='zh'?'提供产品型号、数量、配置与供货要求。':'Share models, quantities, configurations and supply requirements.');
+    const examples = PRODUCT_EXAMPLES[language];
+    if (examples) { copy.productPlaceholderSourcing = examples[0]; copy.productPlaceholderExisting = examples[1]; }
+  }
   const [isLocalPreview, setIsLocalPreview] = useState(typeof __LOCAL_CANDIDATE__ !== 'undefined' && __LOCAL_CANDIDATE__);
   useEffect(() => { if (!isProductionHost(currentHostname())) setIsLocalPreview(true); }, []);
-  const previewCopy = localPreviewCopy[language] || localPreviewCopy.en;
-  const params = useMemo(() => quoteParamsForLocation(location.search, location.pathname), [location.search, location.pathname, location.key]);
+  const previewCopy = language === 'th' ? thaiQuotePreview : localPreviewCopy[language];
+  const params = useMemo(() => context ?? quoteParamsForLocation(location.search, location.pathname), [context, location.search, location.pathname, location.key]);
   const leadGoal = params.get('leadGoal') || 'Product Sourcing';
   const mode: InquiryMode = leadGoal.toLowerCase().includes('inspection') ? 'existing' : 'sourcing';
   const initialCategory = params.get('industry') || 'Commercial Kitchen Equipment';
-  const initialDestination = params.get('dest') || params.get('destinationText') || params.get('country') || '';
+  const destinationParam = params.get('dest') || params.get('destinationText') || params.get('country') || '';
+  const initialDestination = language === 'th' ? thaiDestinations[destinationParam] ?? destinationParam : destinationParam;
   const attributedSubcategory = params.get('subcategory') || '';
   const attribution = readAttribution(params.toString());
   const leadSource = params.get('source') || attribution.source || attribution.utm_source || 'quote_page';
@@ -732,6 +744,7 @@ export default function TradeSupportInquiry() {
                     </div>
 
                     <input type="hidden" name="Inquiry_Type" value={mode === 'sourcing' ? 'Product Sourcing Brief' : 'Supplier Inspection & Consolidation Brief'} />
+                    {language === 'th' && <input type="hidden" name="Language" value={language} />}
                     <input type="hidden" name="Lead_Goal" value={leadGoal} />
                     <input type="hidden" name="Product_Category" value={category} />
                     <input type="hidden" name="Product_Subcategory" value={attributedSubcategory} />
@@ -745,12 +758,14 @@ export default function TradeSupportInquiry() {
 
                     <div className="mt-5 grid gap-4">
                       <div><label htmlFor="trade-name" className="text-sm font-bold text-[var(--ddnz-ink)]">{copy.name}</label><input ref={nameRef} id="trade-name" name="name" type="text" value={name} onChange={(event) => { markStarted(); setName(event.target.value); setError(''); }} className="mt-2 min-h-12 w-full rounded-xl border border-slate-200 px-4 text-base outline-none focus:border-[var(--ddnz-purple)] focus:ring-2 focus:ring-[var(--ddnz-purple)]/15" placeholder={copy.namePlaceholder} autoComplete="name" /></div>
-                      <div><label htmlFor="trade-email" className="text-sm font-bold text-[var(--ddnz-ink)]">{copy.email}</label><input ref={emailRef} id="trade-email" name="email" type="email" value={email} onChange={(event) => { markStarted(); setEmail(event.target.value); setError(''); }} className="mt-2 min-h-12 w-full rounded-xl border border-slate-200 px-4 text-base outline-none focus:border-[var(--ddnz-purple)] focus:ring-2 focus:ring-[var(--ddnz-purple)]/15" placeholder={copy.emailPlaceholder} autoComplete="email" inputMode="email" /><ValidationError prefix="Email" field="email" errors={formState.errors} className="mt-1 text-xs text-red-600" /></div>
+                      <div><label htmlFor="trade-email" className="text-sm font-bold text-[var(--ddnz-ink)]">{copy.email}</label><input ref={emailRef} id="trade-email" name="email" type="email" value={email} onChange={(event) => { markStarted(); setEmail(event.target.value); setError(''); }} className="mt-2 min-h-12 w-full rounded-xl border border-slate-200 px-4 text-base outline-none focus:border-[var(--ddnz-purple)] focus:ring-2 focus:ring-[var(--ddnz-purple)]/15" placeholder={copy.emailPlaceholder} autoComplete="email" inputMode="email" /><ValidationError prefix={copy.email} field="email" errors={formState.errors} className="mt-1 text-xs text-red-600" /></div>
                       <div><label htmlFor="trade-phone" className="text-sm font-bold text-[var(--ddnz-ink)]">{copy.phone}</label><input id="trade-phone" name="phone" type="tel" value={phone} onChange={(event) => { markStarted(); setPhone(event.target.value); setError(''); }} className="mt-2 min-h-12 w-full rounded-xl border border-slate-200 px-4 text-base outline-none focus:border-[var(--ddnz-purple)] focus:ring-2 focus:ring-[var(--ddnz-purple)]/15" placeholder={copy.phonePlaceholder} autoComplete="tel" inputMode="tel" /></div>
                       <p className="-mt-1 text-xs font-semibold text-slate-500">{copy.contactHint}</p>
                       <div><label htmlFor="trade-notes" className="text-sm font-bold text-[var(--ddnz-ink)]">{copy.notes}</label><textarea id="trade-notes" name="message" rows={3} value={notes} onChange={(event) => setNotes(event.target.value)} className="mt-2 w-full resize-y rounded-xl border border-slate-200 px-4 py-3 text-base outline-none focus:border-[var(--ddnz-purple)] focus:ring-2 focus:ring-[var(--ddnz-purple)]/15" placeholder={copy.notesPlaceholder} /></div>
                     </div>
-                    <ValidationError errors={formState.errors} className="mt-3 text-sm text-red-600" />
+                    {language === 'pt' ? formState.errors && (
+                      <p role="alert" className="mt-3 text-sm text-red-600">Não foi possível enviar a solicitação. Confira os dados de contato e tente novamente.</p>
+                    ) : <ValidationError errors={formState.errors} className="mt-3 text-sm text-red-600" />}
                   </div>
                 ) : null}
 

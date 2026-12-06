@@ -1,9 +1,14 @@
 import { repairedInternalHref } from './retiredRoutes.mjs';
 import { QUOTE_ENUMS } from './quoteLinkEnums.mjs';
 const BASE = 'https://www.ddnzglobal.com';
-const PATH = /^\/(?:zh-cn\/|es\/|ar\/|ru\/|fr\/|pt\/|tr\/)?get-a-quote\/?$/;
+const PATH = /^\/(?:zh-cn\/|es\/|ar\/|ru\/|fr\/|pt\/|tr\/|th\/)?get-a-quote\/?$/;
 const PREFIX = 'ddnz_quote_context_v2:';
 const TTL = 10 * 60 * 1000;
+const THAI_RATE_CONTEXT = {
+  origin: /^[A-Z ,.-]{1,40}$/,
+  port: /^LAEM CHABANG(?: SSP| KERRY)?$/,
+  reference: /^FCL26Q4-\d{4}$/,
+};
 const TEXT_KEYS = new Set(['overviewBrief','productScope','industry','notes','article','country','projectNeed','buyingStage','orderVolume','sourcingPath','buyerType','skuCount','quantityPerSku','freightPreference','destinationText','originText','utm_source','utm_medium','utm_campaign','utm_content','utm_term']);
 let memoryDraft = null;
 function baseUrl() { return typeof window === 'undefined' ? BASE : window.location.origin; }
@@ -25,6 +30,7 @@ export function sanitizeQuoteContext(input) {
       else if (key === 'dest') out.destinationText = value;
       else if (key === 'subcategory') out.productScope = [out.productScope,value].filter(Boolean).join('\n').slice(0,8000);
     } else if (key === 'entryPage' && /^\/(?!\/)[^?#@\\\s]{0,499}$/.test(value)) out[key] = value;
+    else if (Object.hasOwn(THAI_RATE_CONTEXT, key) && THAI_RATE_CONTEXT[key].test(value)) out[key] = value;
     else if (TEXT_KEYS.has(key)) out[key] = value;
   }
   return out;

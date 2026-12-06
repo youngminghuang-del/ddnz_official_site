@@ -1,3 +1,6 @@
+import { thaiPreviewBasePath, thaiPreviewDestination, thaiRoutes } from '../src/features/thai-preview/routes.mjs';
+import { thaiPageIdentity } from '../src/features/thai-preview/pageIdentity';
+import { navigationStyles } from './lib/site-shell-styles.mjs';
 import { southConeChineseBuyer } from '../src/features/freight/southConeChineseBuyer';
 import { kitchenHeroItems } from '../src/features/commercial-kitchen/data/catalogueNavigation.mjs';
 import {partsMetadata} from '../src/features/electric-mobility/parts-i18n';
@@ -30,6 +33,7 @@ import {ddpPath,doorDeliveryMetadata} from '../src/features/freight/DoorDelivery
 import { freightServiceSchema } from '../src/features/freight/freightServiceSchema';
 import commercialIceMachineSchema from '../src/data/commercial-ice-machine-schema.json';
 import { inquiryPageSchema } from '../src/features/inquiry/schema.mjs';
+import { portugueseInquiryMetadata } from '../src/features/inquiry/copy.mjs';
 import {schemaCanonicalUrl} from '../src/lib/schemaGraph.mjs';
 import { legacyIndexRedirects } from '../src/lib/retiredRoutes.mjs';
 import commercialDishwasherSchema from '../src/data/commercial-dishwasher-schema.json';
@@ -160,6 +164,7 @@ import { getLocalizedHomeFaqs, type HomeFaqLanguage } from '../src/data/homeFaqD
 import {
   articleAbsoluteUrl,
   canonicalSitePath,
+  canonicalSiteUrl,
   findArticleByRoute,
   getArticleHreflangSet,
   localizedSiteUrl,
@@ -627,9 +632,9 @@ const seoDataMatrix: Record<string, Record<string, SEOItem>> = {
       keywords: 'عرض توريد من الصين, طلب فحص الصين, عرض شحن الصين, تجميع الشحنات'
     },
     pt: {
-      title: 'Solicite suporte de sourcing, inspeção ou frete | DDNZ',
-      desc: 'Envie dados do produto, fornecedor, destino ou carga para avaliar sourcing, inspeção, consolidação ou frete internacional da China.',
-      keywords: 'solicitação de sourcing China, cotação de inspeção, consolidação China, cotação de frete China'
+      title: portugueseInquiryMetadata.title,
+      desc: portugueseInquiryMetadata.description,
+      keywords: 'cotação de produtos da China, busca de fornecedores, inspeção na China, cotação de frete da China'
     },
     tr: {
       title: 'Çin tedarik, denetim veya navlun desteği talep edin | DDNZ',
@@ -716,7 +721,7 @@ const seoDataMatrix: Record<string, Record<string, SEOItem>> = {
     'zh-cn': { title: '中国验货与质量控制 | DDNZ Global', desc: '依据约定型号、数量和验货清单协调中国现场检查，提供可追溯的照片、功能、标签与包装证据。', keywords: '中国验货, 中国质量控制, 出货前验货, 供应商质检', image: '/images/operations/warehouse-quality-inspection-candid-v1.webp' },
     ru: { title: 'Инспекция и контроль качества в Китае | DDNZ', desc: 'Организуйте инспекцию товара в Китае по согласованной модели, количеству и чек-листу.', keywords: 'инспекция товара Китай, контроль качества, предотгрузочная инспекция', image: '/images/operations/warehouse-quality-inspection-candid-v1.webp' },
     fr: { title: 'Inspection et contrôle qualité en Chine | DDNZ', desc: 'Coordonnez l’inspection en Chine selon le modèle, la quantité et la checklist convenus.', keywords: 'inspection produit Chine, contrôle qualité Chine, inspection avant expédition', image: '/images/operations/warehouse-quality-inspection-candid-v1.webp' },
-    es: { title: 'Inspección y control de calidad en China | DDNZ', desc: 'Coordine la inspección en China según el modelo, la cantidad y la lista acordados.', keywords: 'inspección producto China, control calidad China, inspección preembarque', image: '/images/operations/warehouse-quality-inspection-candid-v1.webp' },
+    es: { title: 'Inspección y control de calidad en China | DDNZ', desc: 'Inspección de calidad en China durante la producción o antes del embarque. Acuerde el muestreo, las pruebas y el informe con fotos por lote.', keywords: 'inspección producto China, control calidad China, inspección preembarque', image: '/images/operations/warehouse-quality-inspection-candid-v1.webp' },
     ar: { title: 'الفحص ومراقبة الجودة في الصين | DDNZ', desc: 'نسق فحص المنتجات في الصين وفق النموذج والكمية وقائمة الفحص المتفق عليها.', keywords: 'فحص المنتجات الصين, مراقبة الجودة الصين, فحص ما قبل الشحن', image: '/images/operations/warehouse-quality-inspection-candid-v1.webp' },
     pt: { title: 'Inspeção e controle de qualidade na China | DDNZ', desc: 'Coordene a inspeção na China conforme o modelo, a quantidade e a lista de verificação acordados.', keywords: 'inspeção de produto China, controle de qualidade China, inspeção pré-embarque', image: '/images/operations/warehouse-quality-inspection-candid-v1.webp' },
     tr: { title: 'Çin’de denetim ve kalite kontrol | DDNZ', desc: 'Ürün denetimini kararlaştırılan model, adet ve kontrol listesine göre Çin’de koordine edin.', keywords: 'Çin ürün denetimi, Çin kalite kontrol, sevkiyat öncesi denetim', image: '/images/operations/warehouse-quality-inspection-candid-v1.webp' },
@@ -802,7 +807,7 @@ const countryNames: Record<string, Record<string, string>> = {
 };
 
 for(const country of newMarkets){const m=marketInfo(country);countryNames[country]=Object.fromEntries(['en','zh-cn','es','ar','fr','ru','pt','tr'].map(l=>[l,new Intl.DisplayNames([l==='zh-cn'?'zh-CN':l],{type:'region'}).of(m.iso)!]));seoDataMatrix[`shipping-from-china-to-${country}`]=Object.fromEntries(['en','zh-cn','es','ar','fr','ru','pt','tr'].map(l=>{const x=newMarketMetadata(country,(l==='zh-cn'?'zh':l) as NewMarketLocale);return [l,{title:x.title+' | DDNZ',desc:x.description,keywords:''}];}));}
-seoDataMatrix['shipping-from-china-to-central-africa']=Object.fromEntries(['en','zh-cn','es','ar','fr','ru','pt','tr'].map(l=>{const m=regionPageMetadata('central-africa',(l==='zh-cn'?'zh':l) as NewMarketLocale);return [l,{title:m.title,desc:m.desc,keywords:''}];}));
+seoDataMatrix['shipping-from-china-to-central-africa']=Object.fromEntries(['en','zh-cn','es','ar','fr','ru','pt','tr'].map(l=>{const m=regionPageMetadata('central-africa',(l==='zh-cn'?'zh':l) as Exclude<NewMarketLocale, 'th'>);return [l,{title:m.title,desc:m.desc,keywords:''}];}));
 const countryRouteSlugs = Object.keys(countryNames);
 const candidateRateRows = customerFreightPeriodActive()
  ? validateCustomerFreight(JSON.parse(fs.readFileSync(path.join('public',customerFreightEndpoint),'utf8'))).rows
@@ -876,6 +881,14 @@ for (const [locale, copy] of Object.entries(positioning)) {
 const sourceHtmlPath = path.join(distDir, 'index.html');
 
 // Helper to replace or inject tags securely in the HTML string
+const thaiRelease = process.env.VITE_DDNZ_THAI_RELEASE === '1';
+const thaiSourceLanguages = new Map<string, readonly string[]>();
+
+function thaiAlternate(relPath: string) {
+  const thaiPath = thaiRelease ? thaiPreviewDestination('/' + relPath) : undefined;
+  return thaiPath ? { hrefLang: 'th', href: canonicalSiteUrl(thaiPath) } : undefined;
+}
+
 function injectSeoMeta(
   htmlContent: string,
   lang: string,
@@ -883,13 +896,14 @@ function injectSeoMeta(
   seo: SEOItem,
   articleHreflang?: ArticleHreflangSet,
 ): string {
-  const freightInfo=freightPageInfo('/'+relPath,lang);
+  const freightInfo=lang==='th' ? undefined : freightPageInfo('/'+relPath,lang);
   if(freightInfo) seo={...seo,title:freightInfo.title,desc:freightInfo.description};
   let output = htmlContent;
 
   // 1. Update <html lang="..."> attribute
   const htmlLangMap: Record<string, string> = {
     'en': 'en',
+    'th': 'th',
     'zh-cn': 'zh-CN',
     'ru': 'ru',
     'fr': 'fr',
@@ -944,7 +958,7 @@ function injectSeoMeta(
   const optimizeDesc = (descStr: string, langCode: string) => {
     const cleanDesc = descStr.trim();
     const maxLength = langCode === 'zh' || langCode === 'zh-cn' ? 78 : 155;
-    if (cleanDesc.length <= maxLength) return cleanDesc;
+    if (langCode === 'th' || cleanDesc.length <= maxLength) return cleanDesc;
     const candidate = cleanDesc.slice(0, maxLength - 1);
     const lastSpace = candidate.lastIndexOf(' ');
     const completeText = lastSpace > maxLength * 0.72 ? candidate.slice(0, lastSpace) : candidate;
@@ -974,7 +988,9 @@ function injectSeoMeta(
   if (seo.dateModified) output = setOgMetaTag(output, 'article:modified_time', seo.dateModified);
 
   // 3. Set Canonical Link
-  const canonicalUrl = localizedSiteUrl(lang, relPath);
+  const thai = thaiAlternate(relPath);
+  const canonicalUrl = lang === 'th' && thai ? thai.href : localizedSiteUrl(lang, relPath);
+  if (lang === 'th') output = setOgMetaTag(output, 'og:locale', 'th_TH');
   output = setOgMetaTag(output, 'og:url', canonicalUrl);
   output = setOgMetaTag(output, 'twitter:url', canonicalUrl);
   const canonRegex = /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i;
@@ -1004,12 +1020,14 @@ function injectSeoMeta(
     : ptTrLocalizedPages.has(relPath)
       ? ['en', 'zh-cn', 'ru', 'fr', 'es', 'ar', 'pt', 'tr']
       : ['en', 'zh-cn', 'ru', 'fr', 'es', 'ar'];
-  const alternates = articleHreflang?.alternates || alternateLanguages.map((code) => ({
+  const publishedLocales = thaiSourceLanguages.get(relPath) ?? alternateLanguages;
+  const alternates: Array<{ hrefLang: string; href: string }> = articleHreflang?.alternates || publishedLocales.map((code) => ({
     hrefLang: code === 'pt' && relPath === 'shipping-from-china-to-brazil' ? 'pt-BR' : normalizeArticleLocale(code),
     href: localizedSiteUrl(code, relPath),
   }));
+  if (thai) alternates.push(thai);
   const defaultUrl = articleHreflang?.xDefaultUrl
-    || localizedSiteUrl(alternateLanguages.includes('en') ? 'en' : lang, relPath);
+    || localizedSiteUrl(publishedLocales.includes('en') ? 'en' : thai ? publishedLocales[0] : lang, relPath);
   const newHreflangTags = `
     <!-- Language alternates -->
     <link rel="alternate" hreflang="x-default" href="${defaultUrl}" />
@@ -1022,6 +1040,8 @@ ${alternates.map((alternate) => `    <link rel="alternate" hreflang="${alternate
 
   // Inject the new page-specific ones before </head>
   output = output.replace(/<\/head>/i, `${newHreflangTags}</head>`);
+
+  if (lang === 'th' && !relPath.startsWith('blog/')) return output;
 
   // 5. Add crawlable route-level structured data to the static HTML. React
   // enhances this after hydration, but search engines should not need to run
@@ -1626,6 +1646,7 @@ function injectStaticRouteContent(
   htmlContent: string,
   lang: string,
   relPath: string,
+  freightServiceStyles: string,
   post?: Record<string, any>,
 ) {
   if(lang==='en' && '/'+relPath+'/'===smallKitchenPath) return htmlContent.replace('<div id="root"></div>',`<div id="root">${renderToStaticMarkup(createElement(SmallKitchenPlanningContent,{locale:'en'}))}</div>`);
@@ -1714,11 +1735,8 @@ function injectStaticRouteContent(
   if (relPath===ddpPath || freightReleasePaths.includes(relPath) || modernizedFreightServicePaths.some(path => path === relPath)) {
     const language = (lang === 'zh-cn' ? 'zh' : lang) as Language;
     const body = renderToStaticMarkup(createElement(FreightReleaseContent, {path: relPath, language}));
-    const sheets = ['freight.css'];
-    if (body.includes('freight-service-front')) sheets.push('gulf-stories.css', 'freight-service-front.css');
-    const css = sheets.map(file => fs.readFileSync(path.resolve('src/features/freight', file), 'utf8')).join('\n');
     const schema = JSON.stringify(freightServiceSchema(relPath, language, freightReleaseMetadata(relPath, language))).replace(/</g, '\\u003c');
-    return htmlContent.replace(/<script id="schema-jsonld-static-page"[^>]*>[\s\S]*?<\/script>/g, '').replace('</head>', '<style>'+css+'</style><script id="schema-jsonld-static-page" type="application/ld+json">'+schema+'</script></head>').replace('<div id="root"></div>', '<div id="root" dir="'+(lang === 'ar' ? 'rtl' : 'ltr')+'">'+body+'</div>');
+    return htmlContent.replace(/<script id="schema-jsonld-static-page"[^>]*>[\s\S]*?<\/script>/g, '').replace('</head>', freightServiceStyles+'<script id="schema-jsonld-static-page" type="application/ld+json">'+schema+'</script></head>').replace('<div id="root"></div>', '<div id="root" dir="'+(lang === 'ar' ? 'rtl' : 'ltr')+'">'+body+'</div>');
   }
   if (relPath === 'services/dangerous-goods-shipping-from-china' || (relPath === 'services/sea-freight' && ['ru','fr','ar','pt','tr'].includes(lang))) {
     const content = relPath === 'services/sea-freight'
@@ -1989,6 +2007,11 @@ function run() {
     string, { file: string; name?: string; imports?: string[]; css?: string[] }
   >;
 
+  const navigation = navigationStyles(manifest, distDir);
+  const serviceStyles = manifest['src/pages/FreightReleasePage.tsx']?.css;
+  if (!serviceStyles?.length) throw new Error('Missing initial freight service styles');
+  const freightServiceStyles = serviceStyles.map(file => `<link rel="stylesheet" href="/${file}">`).join('');
+
   const basePaths = [
     ...Object.keys(merchandisingPages).map(path => ({path:path.slice(1),priority:'0.8',changefreq:'monthly',languages:overviewLanguages})),
     {path:'sourcing/electric-utility-vehicles-from-china',priority:'0.8',changefreq:'monthly',languages:overviewLanguages},
@@ -2070,6 +2093,8 @@ function run() {
     }
   }
 
+  if (!thaiRelease) blogPosts = blogPosts.filter(post => normalizeArticleLocale(post.language) !== 'th');
+
   basePaths.push(...Object.keys(latinDoorMarkets).map(market=>({path:'shipping-from-china-to-'+market,priority:'0.8',changefreq:'monthly',languages:candidateStaticLanguages})));
   basePaths.push(...candidateSlugs.map(country=>({path:`shipping-from-china-to-${country}`,priority:'0.8',changefreq:'monthly',languages:candidateLocalesFor(country).map(locale => locale === 'zh' ? 'zh-cn' : locale)})));
   const allPaths: Array<{ path: string; priority: string; changefreq: string; lastmod?: string; languages?: string[] }> = [...basePaths, ...countryPaths];
@@ -2086,10 +2111,35 @@ function run() {
   });
 
   const languages = ['en', 'zh-cn', 'ru', 'fr', 'es', 'ar'] as const;
+  if (thaiRelease) {
+    for (const route of Object.values(thaiRoutes)) {
+      const base = thaiPreviewBasePath(route).slice(1);
+      const matches = allPaths.filter(entry => entry.path === base);
+      if (matches.length !== 1) throw new Error(`Expected a single language group for ${route}`);
+      const entry = matches[0];
+      // English phone catalogues are finalized by the overlay later in the pipeline.
+      const existingLocales = (base === 'screen-protectors' || base.startsWith('screen-protectors/'))
+        ? overviewLanguages : entry.languages || languages;
+      if (new Set(existingLocales).size < 2) throw new Error(`Thai equivalent requires an existing multilingual group: ${route}`);
+      thaiSourceLanguages.set(base, existingLocales);
+      entry.languages = [...existingLocales, 'th'];
+    }
+  }
 
   // Now, pre-render EVERY path for EVERY language!
   allPaths.forEach((entry) => {
     (entry.languages || languages).forEach((lang) => {
+      if (lang === 'th' && !entry.path.startsWith('blog/')) {
+        const thai = thaiPreviewDestination('/' + entry.path);
+        if (!thai) throw new Error(`No Thai content for ${entry.path}`);
+        const { meta: copy } = thaiPageIdentity(thai);
+        const target = path.join(distDir, thai);
+        fs.mkdirSync(target, { recursive: true });
+        fs.writeFileSync(path.join(target, 'index.html'), injectSeoMeta(originalHtml, lang, entry.path, {
+          title: copy.title, desc: copy.description, keywords: '',
+        }), 'utf-8');
+        return;
+      }
       // Find or build the SEO metadata
       let seo: SEOItem | undefined = seoDataMatrix[entry.path]?.[lang];
       const merchandisingPath = ('/' + entry.path) as keyof typeof merchandisingPages;
@@ -2248,24 +2298,19 @@ function run() {
       }
 
       const localizedHtml = injectSeoMeta(originalHtml, lang, entry.path, seo, articleHreflang);
-      const crawlableHtml = injectStaticRouteContent(localizedHtml, lang, entry.path, routePost);
+      const crawlableHtml = injectStaticRouteContent(localizedHtml, lang, entry.path, freightServiceStyles, routePost);
       const targetFilePath = path.join(targetDir, 'index.html');
       const mobileHub = entry.path === 'sourcing/mobile-accessories-from-china' && (lang === 'en' || lang === 'fr');
       if (mobileHub) {
         const routeEntry = 'src/features/mobile-sourcing/MobileSourcingPage.tsx';
         const route = manifest[routeEntry];
-        const navigation = route?.imports?.map(key => manifest[key])
-          .find(chunk => chunk?.name === 'SourcingHomepageNav' || chunk?.css?.some(file =>
-            fs.readFileSync(path.join(distDir, file), 'utf8').includes('.ddnz-brand{--brand-width:')));
-        if (!route?.file || !navigation?.css?.length) {
-          throw new Error(`Missing route bundle or navigation stylesheet in Vite manifest: ${routeEntry}`);
-        }
+        if (!route?.file) throw new Error(`Missing route bundle in Vite manifest: ${routeEntry}`);
         const links = [
           `<link rel="modulepreload" crossorigin href="/${route.file}">`,
-          ...navigation.css.map(file => `<link rel="preload" as="style" crossorigin href="/${file}">`),
+          ...navigation.map(file => `<link rel="preload" as="style" crossorigin href="/${file}">`),
         ];
         // Match the interactive layout before the route stylesheets arrive.
-        const files = new Set([...navigation.css, ...(route.css || [])]);
+        const files = new Set([...navigation, ...(route.css || [])]);
         const styles = [...files].map(file => fs.readFileSync(path.join(distDir, file), 'utf-8'));
         links.push(`<style>${styles.join('\n')}</style>`);
         fs.writeFileSync(targetFilePath, crawlableHtml.replace('</head>', `${links.join('\n')}\n</head>`), 'utf-8');
@@ -2301,12 +2346,16 @@ function run() {
       const postSlugOrId = entry.path.startsWith('blog/') ? entry.path.replace('blog/', '') : '';
       const routePost = postSlugOrId ? findArticleByRoute(blogPosts, lang, postSlugOrId) : undefined;
       const articleHreflang = routePost ? getArticleHreflangSet(routePost, blogPosts) : undefined;
-      const loc = routePost ? articleAbsoluteUrl(routePost) : localizedSiteUrl(lang, entry.path);
+      const thai = thaiAlternate(entry.path);
+      const loc = routePost ? articleAbsoluteUrl(routePost) : lang === 'th' && thai ? thai.href : localizedSiteUrl(lang, entry.path);
       const alternateLanguages = entry.path===inductionRelPath?overviewLanguages:entry.path===hotCookingRelPath?['zh-cn']:entry.path==='sourcing/electric-scooter-spare-parts-from-china'?overviewLanguages:entry.path===ddpPath?['en','zh-cn','es','fr','ru','ar','pt','tr']:['sourcing/home-energy-storage-from-china','sourcing/electric-bicycles-from-china','sourcing/electric-tricycles-from-china','sourcing/electric-utility-vehicles-from-china','sourcing/portable-power-stations-from-china','sourcing/electric-scooters-from-china'].includes(entry.path)?overviewLanguages:(['products','sourcing-services'].includes(entry.path) || foodProcessingRoutes.includes('/'+entry.path) || kitchenCategories.some(c=>c.path===`/${entry.path}/`) || restaurantPackagePaths.includes('/'+entry.path) || '/'+entry.path===audioPath || ('/'+entry.path===filmGuidePath || entry.path.startsWith('screen-protectors/guides/') || entry.path==='screen-protectors/videos') || '/'+entry.path===refrigerationPath || buyerGuideForPath('/'+entry.path)) ? overviewLanguages : hasProductTranslation(`/${entry.path}`, 'en') ? overviewLanguages : entry.path.startsWith('blog/') ? [lang] : (entry.languages || languages);
-      const alternates = articleHreflang?.alternates || alternateLanguages.map((code) => ({
+      const publishedLocales = thaiSourceLanguages.get(entry.path) ?? alternateLanguages;
+      const alternates: Array<{ hrefLang: string; href: string }> = articleHreflang?.alternates || publishedLocales.filter(code => code !== 'th').map((code) => ({
         hrefLang: code === 'pt' && entry.path === 'shipping-from-china-to-brazil' ? 'pt-BR' : normalizeArticleLocale(code),
         href: localizedSiteUrl(code, entry.path),
       }));
+
+      if (thai) alternates.push(thai);
 
       // Determine priority: localized subpages can have slightly lower priority or same
       const priorityVal = lang === 'en' ? entry.priority : (parseFloat(entry.priority) - 0.1).toFixed(1);
@@ -2314,7 +2363,7 @@ function run() {
       xml += '  <url>\n';
       xml += `    <loc>${loc}</loc>\n`;
       const defaultUrl = articleHreflang?.xDefaultUrl
-        || localizedSiteUrl(alternateLanguages.includes('en') ? 'en' : lang, entry.path);
+        || localizedSiteUrl(publishedLocales.includes('en') ? 'en' : thai ? publishedLocales[0] : lang, entry.path);
       xml += `    <xhtml:link rel="alternate" hreflang="x-default" href="${defaultUrl}" />\n`;
       alternates.forEach((alternate) => {
         xml += `    <xhtml:link rel="alternate" hreflang="${alternate.hrefLang}" href="${alternate.href}" />\n`;

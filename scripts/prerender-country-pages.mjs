@@ -3,39 +3,67 @@ import path from 'node:path';
 import { build } from 'esbuild';
 import { createRequire } from 'node:module';
 import os from 'node:os';
-const root=process.cwd();
-const sitemap=fs.readFileSync(path.join(root,'dist/sitemap.xml'),'utf8');
-const candidates=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname).filter(p=>/\/shipping-from-china-to-[^/]+\/$/.test(p));
-// Shared freight styles may be split into their own chunks as country templates reuse them.
-// Keep static HTML styled before JavaScript loads, including specialized country bodies.
-const sharedStyles=fs.readdirSync(path.join(root,'dist/assets')).filter(f=>/^(freight|gulf-stories|market-stories)-.*\.css$/.test(f));
-for (const route of candidates) {
- const file=path.join(root,'dist',route,'index.html');
- let html=fs.readFileSync(file,'utf8');
- for (const css of sharedStyles) if(!html.includes(`/assets/${css}`))html=html.replace('</head>',`<link rel="stylesheet" href="/assets/${css}"></head>`);
- fs.writeFileSync(file,html);
-}
-const targets=candidates.filter(p=>/<div id="root">\s*<\/div>|data-country-prerender="true"/.test(fs.readFileSync(path.join(root,'dist',p,'index.html'),'utf8')));
-const temporary=fs.mkdtempSync(path.join(os.tmpdir(),'ddnz-country-ssr-'));
-const bundle=path.join(temporary,'renderer.cjs');
+import { freightShellStyles } from './lib/site-shell-styles.mjs';
+import { freightFooterPattern, freightHeaderPattern, freightPageStylesheetPattern, freightStaticRoutes } from './lib/freight-static-routes.mjs';
+
+const root = process.cwd();
+const dist = path.join(root, 'dist');
+const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
+const routes = freightStaticRoutes(sitemap);
+const assets = fs.readdirSync(path.join(dist, 'assets'));
+const countryStyles = assets.filter(file => /^(freight|gulf-stories|market-stories)-.*\.css$/.test(file));
+const legacyStyles = assets.filter(file => /^GulfFreightPage-.*\.css$/.test(file));
+const manifest = JSON.parse(fs.readFileSync(path.join(dist, '.vite/manifest.json'), 'utf8'));
+const shellStyles = freightShellStyles(manifest, dist).map(file => `/${file}`);
+const stylesheet = (html, href) => html.includes(`href="${href}"`)
+  ? html : html.replace('</head>', `<link rel="stylesheet" href="${href}"></head>`);
+const staticRoot = /(<div id="root"[^>]*>)([\s\S]*)(<\/div>\s*<\/body>)/;
+const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'ddnz-country-ssr-'));
 try {
- await build({entryPoints:[path.join(root,'scripts/render-country-pages.tsx')],outfile:bundle,bundle:true,platform:'node',format:'cjs',jsx:'automatic',loader:{'.css':'empty'},define:{'import.meta.env':JSON.stringify({DEV:false,PROD:true,MODE:'production',BASE_URL:'/'})},logLevel:'warning'});
- const {renderCountryPage}=createRequire(import.meta.url)(bundle);
- const outputs=[];
- for(const route of targets){
-  const file=path.join(root,'dist',route,'index.html');
-  const html=fs.readFileSync(file,'utf8');
-  const rendered=renderCountryPage(route);
-  if((rendered.match(/<h1\b/g)||[]).length!==1 || !rendered.includes('data-country-cargo-planning'))throw new Error(`Missing rendered main/H1: ${route}`);
-  // Motion's initial hidden state must not hide the no-JavaScript document.
-  const visible=rendered.replace(/opacity:0(?=[;" ])/g,'opacity:1');
-  const original=html.replace(/<div id="root" data-country-prerender="true">[\s\S]*<\/div>(?=\s*<\/body>)/,'<div id="root"></div>');
-  let output=original.replace('<div id="root"></div>',`<div id="root" data-country-prerender="true">${visible}</div>`);
-  for(const css of fs.readdirSync(path.join(root,'dist/assets')).filter(f=>/^(freight|GulfFreightPage)-.*\.css$/.test(f))){
-   if(!output.includes(`/assets/${css}`))output=output.replace('</head>',`<link rel="stylesheet" href="/assets/${css}"></head>`);
+  const bundle = path.join(temporary, 'renderer.cjs');
+  await build({ entryPoints: [path.join(root, 'scripts/render-country-pages.tsx')], outfile: bundle, bundle: true, platform: 'node', format: 'cjs', jsx: 'automatic', loader: { '.css': 'empty' }, define: { 'import.meta.env': JSON.stringify({ DEV: false, PROD: true, MODE: 'production', BASE_URL: '/', VITE_DDNZ_THAI_RELEASE: process.env.VITE_DDNZ_THAI_RELEASE }) }, logLevel: 'warning' });
+  const { renderCountryPage, renderFreightShell } = createRequire(import.meta.url)(bundle);
+  const outputs = [];
+  let rendered = 0;
+  let wrapped = 0;
+  for (const route of routes) {
+    const file = path.join(dist, route, 'index.html');
+    let html = fs.readFileSync(file, 'utf8');
+    if (!staticRoot.test(html)) throw new Error(`Missing freight root: ${route}`);
+    const isCountry = /\/shipping-from-china-to-[^/]+\/$/.test(route);
+    const needsBody = isCountry && /<div id="root">\s*<\/div>|data-country-prerender="true"/.test(html);
+    if (needsBody) {
+      const body = renderCountryPage(route).replace(/opacity:0(?=[;" ])/g, 'opacity:1');
+      if ((body.match(/<h1\b/g) || []).length !== 1 || !body.includes('data-country-cargo-planning')) {
+        throw new Error(`Missing rendered main/H1: ${route}`);
+      }
+      html = html.replace(staticRoot, (_full, _opening, _body, closing) =>
+        `<div id="root" data-country-prerender="true">${body}${closing}`);
+      rendered++;
+    }
+    const hasHeader = freightHeaderPattern.test(html);
+    const hasFooter = freightFooterPattern.test(html);
+    if (hasHeader !== hasFooter) throw new Error(`Incomplete existing freight shell: ${route}`);
+    if (!hasHeader) {
+      html = html.replace(staticRoot, (_full, opening, body, closing) =>
+        opening + renderFreightShell(route, body.replace(/<nav data-crawlable-languages="true"[^>]*>[\s\S]*?<\/nav>/, '')) + closing);
+      wrapped++;
+    }
+    for (const href of shellStyles) html = stylesheet(html, href);
+    if (isCountry) {
+      for (const css of [...countryStyles, ...(needsBody ? legacyStyles : [])]) html = stylesheet(html, `/assets/${css}`);
+    }
+    const headEnd = html.indexOf('</head>');
+    const head = html.slice(0, headEnd);
+    const pageStyles = new Set();
+    const body = html.slice(headEnd).replace(freightPageStylesheetPattern, link => {
+      if (!head.includes(link)) pageStyles.add(link);
+      return '';
+    });
+    outputs.push([file, head + [...pageStyles].join('') + body]);
   }
-  outputs.push([file,output]);
- }
- for(const [file,output] of outputs)fs.writeFileSync(file,output);
- console.log(`Country pre-render: ${targets.length} existing routes; client page components and locale data reused.`);
-} finally {fs.rmSync(temporary,{recursive:true,force:true});}
+  for (const [file, output] of outputs) fs.writeFileSync(file, output);
+  console.log(`Freight pre-render: ${rendered} legacy country bodies and ${wrapped} new shared shells across ${routes.length} routes.`);
+} finally {
+  fs.rmSync(temporary, { recursive: true, force: true });
+}

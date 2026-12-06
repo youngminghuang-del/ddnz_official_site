@@ -1,37 +1,65 @@
 import {ClipboardList, Clock3, ReceiptText, ShieldCheck, Ship} from 'lucide-react';
 import {CountryGatewayMap} from '../../../components/FreightRouteMap';
 import {quoteLinkProps} from '../../../lib/quoteLinkPolicy.mjs';
-import {candidateInfo, candidatePrefix, candidateTrail, sharedCopy, candidateLanguage, type CandidateLocale} from './model';
+import {candidatePrefix, candidateTrail, sharedCopy, candidateLanguage, type CandidateLocale} from './model';
 import {portMarketCopy, portMarketLabels, portMarkets, type PortMarketCountry} from './portMarkets';
+import { ThaiBreadcrumbs } from '../../thai-preview/pageIdentity';
+import { thaiInternalLink, thaiPortMarketRoutes, thaiRoutes } from '../../thai-preview/routes.mjs';
+import { portMarketThaiCopy } from './portMarketThaiCopy';
 import guide from './marketGuideCopy.json';
 import scenarios from './quoteScenarioCopy.json';
 
+const thaiLabels = {
+  onPage: 'หัวข้อในหน้านี้',
+  documents: 'เตรียมสินค้าที่โรงงาน',
+  arrivalLink: 'รับสินค้าปลายทาง',
+  providerBody: 'DDNZ ประสานงานต้นทางในจีน ทีม Heaven Born ประเมินและให้บริการขนส่งตามขอบเขตที่ตกลง',
+  ask: 'ขอใบเสนอราคา',
+};
+const thaiScenario = {
+  title: 'ดูค่าขนส่งและเวลาเดินเรือ',
+  port: 'รับสินค้าเองที่ท่าเรือ',
+  portQuote: 'ขอราคาถึงท่าเรือ',
+  door: 'ส่งต่อถึงที่อยู่ผู้รับ',
+  doorQuote: 'ขอราคาส่งถึงคลัง',
+};
+const thaiGuide = {
+  costNav: 'ค่าขนส่งและเวลาเดินเรือ',
+  rulesNav: 'เอกสารนำเข้า',
+  rulesTitle: 'ตรวจเอกสารและขั้นตอนนำเข้า',
+  days: 'วัน',
+};
+
 const customsIcons = [ClipboardList, ReceiptText, ShieldCheck];
 
-export function PortMarketContent({country, locale}: {country: PortMarketCountry; locale: CandidateLocale}) {
-  const c = portMarketCopy[country][locale];
+export function PortMarketContent({country, locale}: {country: PortMarketCountry; locale: CandidateLocale | 'th'}) {
+  const thai = locale === 'th';
+  const c = thai ? portMarketThaiCopy[country] : portMarketCopy[country][locale];
   const labels = portMarketLabels[locale];
   const market = portMarkets[country];
-  const common = sharedCopy[locale];
-  const scenario = scenarios[locale];
-  const page = candidateInfo(country, locale);
-  const prefix = candidatePrefix(locale);
-  const currency = new Intl.NumberFormat(candidateLanguage(locale));
-  const breadcrumb = candidateTrail(country, locale);
-  const connection = country === 'morocco' ? portMarketCopy.morocco[locale].connection : null;
+  const common = thai ? thaiLabels : sharedCopy[locale];
+  const scenario = thai ? thaiScenario : scenarios[locale];
+  const pageGuide = thai ? thaiGuide : guide[locale];
+  const prefix = thai ? '/th' : candidatePrefix(locale);
+  const countryLanguage = thai ? 'th' : candidateLanguage(locale);
+  const currency = new Intl.NumberFormat(countryLanguage);
+  const breadcrumb = thai ? [] : candidateTrail(country, locale);
+  const connection = 'connection' in c ? c.connection : null;
+  const factory = thai ? thaiInternalLink(market.factoryPath) : { href: prefix + market.factoryPath };
   const quote = (destinationText: string, notes: string, door = false) => {
     const params = new URLSearchParams({leadGoal: 'Freight Export', source: 'international_country', destinationText, notes});
+    if (thai) params.set('deliveryScope', door ? 'warehouse' : 'terminal');
     if (door && 'doorAssessment' in market) params.set('deliveryAssessment', '1');
     return quoteLinkProps(`${prefix}/get-a-quote/?${params}`);
   };
 
-  return <main id="main-content" className="country-editorial gulf-page candidate-freight" lang={page.language} dir={locale === 'ar' ? 'rtl' : 'ltr'} data-country-cargo-planning={country}>
+  return <main id="main-content" className="country-editorial gulf-page candidate-freight" lang={countryLanguage} dir={locale === 'ar' ? 'rtl' : 'ltr'} data-country-cargo-planning={country}>
     <div className="gulf-wrap">
-      <nav className="gulf-breadcrumb" aria-label={common.breadcrumb} data-freight-breadcrumb>
+      {thai ? <ThaiBreadcrumbs route={thaiPortMarketRoutes[country]} className="gulf-breadcrumb" /> : <nav className="gulf-breadcrumb" aria-label={sharedCopy[locale].breadcrumb} data-freight-breadcrumb>
         {breadcrumb.map((item, i) => i === breadcrumb.length - 1
           ? <span key={item.path} aria-current="page">{item.name}</span>
           : <span key={item.path}><a href={item.path}>{item.name}</a><span aria-hidden="true"> / </span></span>)}
-      </nav>
+      </nav>}
       <header className="gulf-hero">
         <div className="gulf-hero-copy" data-whatsapp-clear>
           <h1>{c.title}</h1>
@@ -41,8 +69,8 @@ export function PortMarketContent({country, locale}: {country: PortMarketCountry
         <div className="candidate-hero-map" data-whatsapp-clear><CountryGatewayMap country={country} locale={locale} destination={c.name}/></div>
       </header>
       <nav className="gulf-chapters" aria-label={common.onPage}>
-        <a href="#cost-transit">{guide[locale].costNav}</a>
-        <a href="#import-rules">{guide[locale].rulesNav}</a>
+        <a href="#cost-transit">{pageGuide.costNav}</a>
+        <a href="#import-rules">{pageGuide.rulesNav}</a>
         <a href="#factory-handoff">{common.documents}</a>
         <a href="#arrival">{common.arrivalLink}</a>
       </nav>
@@ -58,7 +86,7 @@ export function PortMarketContent({country, locale}: {country: PortMarketCountry
               <h3>{name}</h3>
               <dl>
                 <div><dt><Clock3 size={18} aria-hidden="true"/>{labels.transit}</dt>
-                  <dd><strong><bdi>{port.days}</bdi> {guide[locale].days}</strong>
+                  <dd><strong><bdi>{port.days}</bdi> {pageGuide.days}</strong>
                     <span><bdi>{port.shanghai ? labels.shanghai : labels.china}</bdi> · <bdi>{name}</bdi></span>
                     <a href={port.transitUrl}><bdi>{port.transitSource}</bdi> ↗</a></dd></div>
                 <div><dt><Ship size={18} aria-hidden="true"/>{labels.rate}</dt>
@@ -74,7 +102,7 @@ export function PortMarketContent({country, locale}: {country: PortMarketCountry
         <p className="candidate-market-sample">{labels.scope}{'transitBasis' in c && ` ${c.transitBasis}`}</p>
       </section>
       <section className="gulf-section candidate-market-guide" id="import-rules" aria-labelledby="import-rules-title">
-        <h2 id="import-rules-title">{guide[locale].rulesTitle}</h2>
+        <h2 id="import-rules-title">{pageGuide.rulesTitle}</h2>
         <div className="candidate-policy-grid">{market.customsBadges.map((badge, i) => {
           const Icon = customsIcons[i];
           return <article key={badge}>
@@ -88,7 +116,7 @@ export function PortMarketContent({country, locale}: {country: PortMarketCountry
         <div>
           <h2 id="factory-handoff-title">{c.factoryTitle}</h2>
           {c.factory.map(text => <p key={text}>{text}</p>)}
-          <a className="candidate-scenario-cta" href={prefix + market.factoryPath}>{c.factoryLink} ↗</a>
+          <a className="candidate-scenario-cta" {...factory}>{c.factoryLink}{thai && 'hrefLang' in factory && factory.hrefLang === 'en' ? ' (ภาษาอังกฤษ)' : ''} ↗</a>
         </div>
         <figure>
           <img {...market.photo} loading="lazy" decoding="async" alt={c.photo}/>
@@ -102,6 +130,10 @@ export function PortMarketContent({country, locale}: {country: PortMarketCountry
         <details className="candidate-scenario-details"><summary>{c.faq[0]}</summary><p>{c.faq[1]}</p></details>
         <p data-freight-provider>{common.providerBody}</p>
         <a className="gulf-cta" {...quote(c.name, c.intro)}>{common.ask} ↗</a>
+        {thai && <div className="candidate-related">
+          <a href={thaiRoutes.sea}>ขนส่งทางเรือแบบเต็มตู้ (FCL) ↗</a>
+          <a href={thaiRoutes.lcl}>ขนส่งทางเรือแบบไม่เต็มตู้ (LCL) ↗</a>
+        </div>}
       </section>
     </div>
   </main>;

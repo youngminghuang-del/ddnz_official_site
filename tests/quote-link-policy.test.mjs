@@ -14,11 +14,23 @@ test('freight origins survive local handoff without entering the quote URL',()=>
  clearQuoteContext('/zh-cn/get-a-quote/');
 });
 globalThis.window={location:{origin:'https://www.ddnzglobal.com'},sessionStorage:store(),localStorage:store()};
-test('eight languages emit plain links and retain multilingual briefs outside href',()=>{
- for(const locale of ['', 'zh-cn/','ar/','fr/','ru/','es/','pt/','tr/']){
+test('nine languages emit plain links and retain multilingual briefs outside href',()=>{
+ for(const locale of ['', 'zh-cn/','ar/','fr/','ru/','es/','pt/','tr/','th/']){
   const p=quoteLinkProps(`/${locale}get-a-quote/?overviewBrief=${encodeURIComponent('需求 طلب русский & quote "')}&leadGoal=Product+Sourcing&source=products_index`);
   assert.equal(p.href,`/${locale}get-a-quote/`);assert.match(JSON.parse(p['data-quote-context']).overviewBrief,/需求 طلب русский/);
  }
+});
+test('Thai FCL rate fields reach the quote form without entering the URL', () => {
+ const details = {scenario:'fcl-reference', origin:'YANTIAN', port:'LAEM CHABANG SSP', container:'40HQ', reference:'FCL26Q4-0123'};
+ const link = quoteLinkProps('/th/get-a-quote/?' + new URLSearchParams(details));
+ assert.equal(link.href, '/th/get-a-quote/');
+ saveQuoteContext(link.href, JSON.parse(link['data-quote-context']));
+ const context = quoteParamsForLocation('', link.href);
+ for (const [name, value] of Object.entries(details)) assert.equal(context.get(name), value);
+ clearQuoteContext(link.href);
+
+ const invalid = sanitizeQuoteContext({origin:'<img>', port:'unknown port', container:'8ft', reference:'other'});
+ for (const field of ['origin','port','container','reference']) assert.equal(invalid[field], undefined);
 });
 test('external links, hashes, downloads and non-quote parameters are unchanged',()=>{
  for(const s of ['https://other.test/get-a-quote/?notes=x','#form','mailto:sales@example.com','/manual.pdf?download=1','/sourcing/mobile/?model=CK-129'])assert.deepEqual(quoteLinkProps(s),{href:s});

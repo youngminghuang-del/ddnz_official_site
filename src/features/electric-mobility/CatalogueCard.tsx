@@ -3,7 +3,7 @@ import {buildQuoteHref} from '../../lib/quoteLinks';
 import catalogue from './catalogue.json';
 import type {Language} from '../../i18n/translations';
 type Product=Pick<typeof catalogue[number],'id'|'code'|'title'|'category'|'label'|'specs'|'gallery'|'enTitle'|'enSpecs'>;
-export function CatalogueCard({product:p,zh,source='electric_mobility_catalogue',language,ui,note}:{product:Product & {enLabel?:string};zh:boolean;source?:string;language?:Language;ui?:string[];note?:string}){
+export function CatalogueCard({product:p,zh,source='electric_mobility_catalogue',language,ui,note}:{product:Product & {enLabel?:string};zh:boolean;source?:string;language?:Language | 'th';ui?:string[];note?:string}){
  const text=(index:number,en:string,cn:string)=>ui?.[index]||(zh?cn:en);
  const [index,setIndex]=useState(0),[opened,setOpened]=useState(false),[zoom,setZoom]=useState(false);
  const dialog=useRef<HTMLDialogElement>(null),g=p.gallery[index],title=zh?p.title:p.enTitle;

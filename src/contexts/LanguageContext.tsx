@@ -10,7 +10,7 @@ type LanguageContextType = {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export const LanguageProvider: React.FC<{ children: React.ReactNode; initialLanguage?: Language }> = ({ children, initialLanguage }) => {
+export const LanguageProvider: React.FC<{ children: React.ReactNode; initialLanguage?: Language; syncBrowser?: boolean }> = ({ children, initialLanguage, syncBrowser = true }) => {
   const [language, setLanguageState] = useState<Language>(() => {
     if (initialLanguage) return initialLanguage;
     if (typeof window === 'undefined') return 'en';
@@ -23,21 +23,23 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode; initialLang
   });
 
   useEffect(() => {
+    if (!syncBrowser) return;
     try {
       localStorage.setItem('language', language);
     } catch { /* Preference persistence is optional. */ }
     document.documentElement.lang = language === 'zh' ? 'zh-CN' : language;
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
-  }, [language]);
+  }, [language, syncBrowser]);
 
   const setLanguage = useCallback((lang: Language) => {
     setLanguageState(lang);
+    if (!syncBrowser) return;
     try {
       localStorage.setItem('language', lang);
     } catch { /* Navigation remains usable without storage. */ }
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  }, []);
+  }, [syncBrowser]);
 
   const t = (path: string): any => {
     const keys = path.split('.');

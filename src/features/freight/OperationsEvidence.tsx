@@ -1,3 +1,5 @@
+import { thaiOperationsEvidence } from '../sourcing-services/thaiCopy';
+import { thaiInternalLink, thaiServiceRoutes } from '../thai-preview/routes.mjs';
 import { useEffect } from 'react';
 import type { Language } from '../../i18n/translations';
 import './freight.css';
@@ -20,14 +22,14 @@ const copy: Record<Language, EvidenceCopy> = {
   tr: { kicker: 'Çin çıkış operasyonları', receivingTitle: 'Teslim alma koli işaretleriyle başlar.', loadingTitle: 'Bir sevkiyat kapladığı hacimden fazlasıdır.', receivingVideo: 'Teslim alma ve etiket kontrolü, sessiz video', receivingCaption: 'Teslim alma · Koli işaretleri ve etiketler', loadingAlt: 'Konteyner içinde karışık koli, çuval ve paletler', loadingCaption: 'Karışık yükleme · Koli, çuval ve palet', seaLink: 'Denizyolu taşımacılığını inceleyin', consolidationLink: 'Konsolidasyon ve teslimi inceleyin', receiving: [['Teslim listesini eşleştir','Tedarikçi, sipariş, koli işareti ve sayıyı eşleştirin; farkları ayrı kaydedin.'],['Teslim alma ile kontrolü ayır','Sayım ve etiket kontrolü ürün açma veya işlev testinin yerine geçmez.'],['Teslimi onayla','Eksik, ambalaj farkı ve açık konuları uzlaştırın; şimdi sevk edilecekleri belirleyin.']], loading: [['Hacmin ötesine bak','Koli, çuval, palet ve sandıkların istif koşulları farklıdır.'],['Plan ile kaydı ayır','Simülasyon planlar; fotoğraf gerçek durumu kaydeder.'],['Teklif kapsamını netleştir','Alım, depolama, yeniden paketleme, yükleme ve varış ücretlerini doğrulayın.']] },
 };
 
-export default function OperationsEvidence({ locale = 'en', receiving = false }: { locale?: Language; receiving?: boolean }) {
+export default function OperationsEvidence({ locale = 'en', receiving = false }: { locale?: Language | 'th'; receiving?: boolean }) {
   const sectionId = receiving ? 'receiving-record' : 'loading-proof-title';
   useEffect(() => {
     if (window.location.hash !== `#${sectionId}`) return;
     const frame = requestAnimationFrame(() => document.getElementById(sectionId)?.scrollIntoView({ block: 'start' }));
     return () => cancelAnimationFrame(frame);
   }, [sectionId]);
-  const t = copy[locale];
+  const t = locale === 'th' ? thaiOperationsEvidence : copy[locale];
   const steps = receiving ? t.receiving : t.loading;
   return <section className="freight-editorial freight-evidence" id={sectionId} lang={locale === 'zh' ? 'zh-CN' : locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
     <div className="freight-wrap freight-section">
@@ -39,7 +41,7 @@ export default function OperationsEvidence({ locale = 'en', receiving = false }:
           <figcaption>{receiving ? t.receivingCaption : t.loadingCaption}</figcaption>
         </figure>
         <div>{steps.map(([title, body], i) => <article className="freight-check" key={title}><span>0{i + 1}</span><div><h3>{title}</h3><p>{body}</p></div></article>)}
-          <div className="freight-links"><a href={`${prefix[locale]}/${receiving ? 'services/sea-freight/' : 'sourcing-services/consolidation-export/'}`}>{receiving ? t.seaLink : t.consolidationLink} →</a></div>
+          <div className="freight-links"><a href={locale === 'th' ? (receiving ? thaiInternalLink('/services/sea-freight/').href : thaiServiceRoutes['consolidation-export']) : `${prefix[locale]}/${receiving ? 'services/sea-freight/' : 'sourcing-services/consolidation-export/'}`} hrefLang={locale === 'th' ? 'th' : undefined}>{receiving ? t.seaLink : t.consolidationLink} →</a></div>
         </div>
       </div>
     </div>

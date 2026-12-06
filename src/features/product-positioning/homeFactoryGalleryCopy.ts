@@ -13,7 +13,7 @@ export const factoryPhotos = [
 ] as const;
 
 type FactoryPhotoId = (typeof factoryPhotos)[number]['id'];
-type FactoryCopy = {
+export type FactoryCopy = {
   title: string;
   intro: readonly [string, string, string];
   footer: string;

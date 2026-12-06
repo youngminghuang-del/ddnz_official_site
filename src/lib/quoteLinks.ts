@@ -1,5 +1,6 @@
 import type { Language } from '../i18n/translations';
 import { appendAttribution, readAttribution, type Attribution } from './attribution';
+import { thaiRoutes } from '../features/thai-preview/routes.mjs';
 import { canonicalSitePath } from './notionArticleRouting';
 
 export type QuoteIntent = 'Product Sourcing' | 'Supplier Inspection & Consolidation' | 'Freight Export';
@@ -17,7 +18,7 @@ const PREFIX_BY_LANGUAGE: Record<Language, string> = {
 
 type QuoteLinkOptions = {
   intent: QuoteIntent;
-  language?: Language;
+  language?: Language | 'th';
   source: string;
   industry?: string;
   destination?: string;
@@ -41,6 +42,6 @@ export function buildQuoteHref({
   if (destination) params.set('dest', destination);
   if (article) params.set('article', article);
   if (subcategory) params.set('subcategory', subcategory);
-  const quotePath = canonicalSitePath(`${PREFIX_BY_LANGUAGE[language]}/get-a-quote`);
+  const quotePath = language === 'th' ? thaiRoutes.quote : canonicalSitePath(`${PREFIX_BY_LANGUAGE[language]}/get-a-quote`);
   return appendAttribution(`${quotePath}?${params.toString()}`, attribution);
 }

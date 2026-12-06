@@ -2,6 +2,8 @@ import React, {useEffect,useState,useRef} from 'react';
 import {ArrowDown,ArrowUpRight,ArrowRight,BatteryFull,Plug,Sun,Usb,Cable,Check,Info,Tent,Laptop,Store} from 'lucide-react';
 import {copy,L,sources} from './catalog.mjs';
 import {guideUI} from './guide-copy.mjs';
+import {ThaiBreadcrumbs} from '../thai-preview/pageIdentity';
+import {thaiRoutes} from '../thai-preview/routes.mjs';
 import PowerSceneHero from './PowerSceneHero.jsx';
 import PowerDeviceCards, {PowerSourceVisual} from './PowerDeviceLab.jsx';
 import PowerModelMatches from './PowerModelMatches.jsx';
@@ -40,9 +42,9 @@ export default function PowerGuideContent({locale='en',onAction=(_action,_detail
  const meter=(ratio,kind)=><div className={'opg-meter '+(ratio>1?'is-over':'')} role="img" aria-label={`${kind}: ${f(ratio*100)}%`}><span style={{width:`${Math.min(100,ratio*100)}%`}}/></div>;
  const selectedPort=ports[m.id][['ac','dc','usb'].indexOf(port)];
  return <main id="main-content" className="ods opg" lang={locale} dir={locale==='ar'?'rtl':'ltr'}><div className="ods-wrap">
-  <nav className="ods-breadcrumb" aria-label={tr('Breadcrumb','Ruta de navegación','مسار التصفح')}><a href={catalogue}>{tr('Outdoor products','Productos outdoor','المنتجات الخارجية')}</a><span>/</span><span>{tr('Power guide','Guía de energía','دليل الطاقة')}</span></nav>
+  {locale==='th' ? <ThaiBreadcrumbs route={thaiRoutes.powerGuide} className="ods-breadcrumb"/> : <nav className="ods-breadcrumb" aria-label={tr('Breadcrumb','Ruta de navegación','مسار التصفح')}><a href={catalogue}>{tr('Outdoor products','Productos outdoor','المنتجات الخارجية')}</a><span>/</span><span>{tr('Power guide','Guía de energía','دليل الطاقة')}</span></nav>}
   <PowerSceneHero locale={locale} sceneId={sceneId} model={m} rows={plan.rows} onScenario={choosePreset} onModel={chooseModel} onAction={onAction} onEditRow={editRow} catalogue={catalogue}/>
-  <div className="ods-actions"><a className="ods-text-link" href={localizedProductPath('/sourcing/portable-power-stations-from-china',locale)}>{{zh:'查看便携电源产品与批发配置',en:'Explore portable power products and wholesale configurations',fr:'Voir les stations portables et les configurations de gros',es:'Ver estaciones portátiles y configuraciones al por mayor',pt:'Ver estações portáteis e configurações por atacado',tr:'Taşınabilir güç ürünlerini ve toptan yapılandırmaları inceleyin',ru:'Посмотреть портативные станции и оптовые комплектации',ar:'استعرض محطات الطاقة المحمولة وتجهيزات الجملة'}[locale]} <ArrowUpRight size={18}/></a></div>
+  <div className="ods-actions"><a className="ods-text-link" href={localizedProductPath('/sourcing/portable-power-stations-from-china',locale)}>{{th:'ดูพาวเวอร์สเตชันและสเปกสำหรับสั่งขายส่ง',zh:'查看便携电源产品与批发配置',en:'Explore portable power products and wholesale configurations',fr:'Voir les stations portables et les configurations de gros',es:'Ver estaciones portátiles y configuraciones al por mayor',pt:'Ver estações portáteis e configurações por atacado',tr:'Taşınabilir güç ürünlerini ve toptan yapılandırmaları inceleyin',ru:'Посмотреть портативные станции и оптовые комплектации',ar:'استعرض محطات الطاقة المحمولة وتجهيزات الجملة'}[locale]} <ArrowUpRight size={18}/></a></div>
   <nav className="ods-section-nav" aria-label={t('eyebrow')}>{sections.map((id,i)=><a key={id} href={'#'+id}><small>0{i+1}</small> {c(guideUI.nav[navOrder[i]])}</a>)}</nav>
   <div className="opg-mobile-shortcuts"><a href="#appliance-plan">{c(launchCopy.appliances)}</a><a href="#power-plan-result">{c(launchCopy.result)} <ArrowDown size={15}/></a></div>
   {locale === 'en' && (
@@ -55,7 +57,7 @@ export default function PowerGuideContent({locale='en',onAction=(_action,_detail
         <div className="rounded-xl border border-slate-200 p-4"><strong>About 4 hours</strong><p>400 Wh ÷ 100 W of steady load</p></div>
       </div>
       <p>Check continuous output and startup surge separately. Actual runtime varies with output losses, idle draw, temperature and the load’s duty cycle.</p>
-      <a className="ods-text-link" href="#appliance-plan">Estimate runtime for your appliances ↓</a>
+      <a className="ods-text-link" href="#appliance-plan">{tr('Estimate runtime for your appliances','Estime la autonomía de sus aparatos','قدّر مدة تشغيل أجهزتك')} ↓</a>
     </section>
   )}
   <section id="appliance-plan" className="ods-section"><header className="ods-section-header"><div><p className="ods-eyebrow">01 / Wh ÷ W = h</p><h2>{c(sceneCopy.lab)}</h2><p>{c(sceneCopy.labIntro)}</p></div></header>

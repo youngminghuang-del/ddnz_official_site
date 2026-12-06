@@ -50,8 +50,8 @@
     "款式参考图，实际设备以报价确认为准。"
   ],
   "es": [
-    "Formatos de refrigeración para tu compra",
-    "Elige el formato y especifica temperatura, capacidad y alimentación. Las fotos muestran productos SNOWVA y BERJAYA de Al Nasser como referencia; el modelo suministrado desde China se confirma en la cotización.",
+    "Formatos de refrigeración comercial",
+    "Elija el formato e indique la temperatura, la capacidad y la alimentación eléctrica. Las fotos muestran productos SNOWVA y BERJAYA de Al Nasser como referencia; el modelo suministrado desde China se confirma en la cotización.",
     "Consultar este formato",
     "Imágenes: Al Nasser",
     "Armario refrigerado para bebidas",
@@ -198,5 +198,30 @@
     "مساحة تحضير أطول مع تخزين مبرد",
     "حدد مقاس الصواني والحرارة والرطوبة",
     "صورة مرجعية للتصميم؛ تُؤكَّد المعدات النهائية في عرض السعر."
+  ],
+  "th": [
+    "รูปแบบอุปกรณ์เย็นสำหรับจัดทำบรีฟ",
+    "เลือกรูปแบบตู้ แล้วระบุอุณหภูมิ ความจุ และระบบไฟ ภาพ SNOWVA และ BERJAYA จาก Al Nasser ใช้อ้างอิงสไตล์ สเปกจากจีนจะยืนยันในใบเสนอราคา",
+    "สอบถามตู้รูปแบบนี้",
+    "แหล่งภาพ Al Nasser",
+    "ตู้แช่เครื่องดื่มบานกระจก",
+    "ตู้โชว์ผักผลไม้บานกระจก",
+    "ตู้โชว์แช่แข็งบานกระจก",
+    "ตู้เย็นโชว์แบบเปิดหน้า",
+    "ตู้เก็บแบบประตูเดียว",
+    "ตู้เก็บแบบสองประตู",
+    "โต๊ะเย็นสองประตู",
+    "โต๊ะเย็นสามประตู",
+    "ตู้เก็บช็อกโกแลต",
+    "สำหรับเครื่องดื่มและอาหารแพ็ก",
+    "สำหรับโชว์ผักและผลไม้",
+    "สำหรับขายปลีกอาหารแช่แข็ง",
+    "สำหรับคาเฟ่และจุดหยิบพร้อมจ่าย",
+    "เก็บวัตถุดิบในครัว เลือกแช่เย็นหรือแช่แข็ง",
+    "ตู้เก็บขนาดใหญ่ เลือกแช่เย็นหรือแช่แข็ง",
+    "โต๊ะเตรียมพร้อมช่องเย็นด้านล่าง",
+    "สำหรับแนวเตรียมยาวพร้อมที่เก็บเย็น",
+    "ระบุขนาดถาด อุณหภูมิ และความชื้น",
+    "ภาพอ้างอิง ยืนยันรุ่นในใบเสนอราคา"
   ]
 }

@@ -22,11 +22,23 @@ const servicePhotos = {
   ],
 } satisfies Record<string, readonly FreightPhoto[]>;
 
-export function seaCoverPhotoCopy(locale: Language) {
-  return serviceCopy[locale].seaCover;
+const thaiPhotoCopy = {
+  seaCover: { alt: 'งานบรรทุกตู้ที่โรงงานต้นทางในจีน', caption: 'ภาพงานบรรทุกตู้จากต้นทางในจีน' },
+  photos: {
+    'sea-yantian-port': { alt: 'ท่าเทียบเรือตู้สินค้าที่เหยียนเถียน', caption: 'ท่าเรือตู้สินค้าเหยียนเถียน', detail: 'เช็กท่าเทียบเรือและวันปิดรับตามใบจอง' },
+    'sea-carton-label-check': { alt: 'ตรวจฉลากบนกล่องก่อนส่งออก', caption: 'ตรวจรหัสกล่องกับรายการบรรจุ', detail: 'เก็บข้อมูลจำนวนกล่องและรหัสอ้างอิงก่อนส่งมอบ' },
+    'door-carton-count': { alt: 'พนักงานนับกล่องก่อนส่งมอบ', caption: 'นับกล่องก่อนส่งถึงผู้รับ', detail: 'เทียบจำนวนที่ส่งกับเอกสารรับมอบ' },
+    'door-liftgate-unloading': { alt: 'กำลังลงสินค้าจากรถที่มีลิฟต์ท้าย', caption: 'ลงสินค้าด้วยลิฟต์ท้ายรถ', detail: 'ตรวจทางเข้ารถ พื้นที่จอด และน้ำหนักพาเลตก่อนนัดส่ง' },
+    'ph-receiving-check': { alt: 'พนักงานคลังจดจำนวนกล่องขณะรับสินค้า', caption: 'ตรวจจำนวนที่คลังปลายทาง', detail: 'ตกลงผู้ตรวจนับ ผู้เซ็นรับ และผู้ประสานเมื่อจำนวนไม่ตรง' },
+  },
+};
+export function seaCoverPhotoCopy(locale: Language | 'th') {
+  return locale === 'th' ? thaiPhotoCopy.seaCover : serviceCopy[locale].seaCover;
 }
 
 export function FreightServicePhotos({ service, locale }: { service: keyof typeof servicePhotos; locale: string }) {
+  if (locale === 'th') return <FreightPhotoStory entries={servicePhotos[service]}
+    copy={{ credit: 'เครดิตภาพ', adjustment: 'ปรับขนาดและครอบภาพ', photos: thaiPhotoCopy.photos }} />;
   if (!Object.hasOwn(serviceCopy, locale)) return null;
   const language = locale as Language;
   const { credit, adjustment, photos } = routeCopy[language];

@@ -1,3 +1,5 @@
+import { includesThaiRelease } from '../features/thai-preview/availability';
+import { thaiPreviewDestination } from '../features/thai-preview/routes.mjs';
 import {freightPageInfo,freightPageSchema} from '../features/freight/freightPageSchema';
 import { resolveSeoTitle } from '../lib/seoTitle.mjs';
 import type { Language } from '../i18n/translations';
@@ -16,7 +18,7 @@ interface SEOProps {
   type?: 'website' | 'article';
   publishedTime?: string;
   modifiedTime?: string;
-  contentLanguage?: Language | 'id' | 'pl';
+  contentLanguage?: Language | 'id' | 'pl' | 'th';
 }
 
 export default function SEO({
@@ -163,7 +165,8 @@ export default function SEO({
         ]
       : []),
   ];
-  const finalAlternates = (alternateUrls || defaultAlternates)
+  const thaiHref = includesThaiRelease ? thaiPreviewDestination('/' + cleanSuffix) : undefined;
+  const finalAlternates = [...(alternateUrls || defaultAlternates), ...(thaiHref ? [{ hrefLang: 'th', href: thaiHref }] : [])]
     .filter((item) => item.hrefLang !== 'x-default')
     .map((item) => ({ ...item, href: canonicalSiteUrl(item.href) }));
   const defaultAlternate = finalAlternates.find((item) => item.hrefLang === 'en') || finalAlternates[0];

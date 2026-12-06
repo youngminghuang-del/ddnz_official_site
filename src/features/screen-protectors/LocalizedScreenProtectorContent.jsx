@@ -1,3 +1,5 @@
+import {ThaiBreadcrumbs} from '../thai-preview/pageIdentity';
+import { thaiRoutes } from '../thai-preview/routes.mjs';
 import BearFeature from '../mobile-sourcing/BearFeature.jsx';
 import {renderFilmNavigator} from '../mobile-sourcing/bear-gallery.mjs';
 import OFoldFeature from '../mobile-sourcing/OFoldFeature.jsx';
@@ -27,7 +29,7 @@ export default function LocalizedScreenProtectorContent({ locale, page = 'home',
   const originalCopy = phoneCopy(locale);
   const lang=locale==='zh-cn'?'zh':locale;
   const newCopy=privacyPageCopy[lang];
-  const copy = {...originalCopy,intro:newCopy[1],compareIntro:newCopy[1],explore:newCopy[2],productsTitle:newCopy[3],heroCaption:privacyCopy[lang][1],imageAlt:privacyCopy[lang][1]};
+  const copy = lang === 'th' ? originalCopy : {...originalCopy,intro:newCopy[1],compareIntro:['es', 'pt'].includes(lang) ? originalCopy.compareIntro : newCopy[1],explore:newCopy[2],productsTitle:newCopy[3],heroCaption:privacyCopy[lang][1],imageAlt:privacyCopy[lang][1]};
   const reportAction = createScreenProtectorActionReporter(onAction);
   localizedPhonePath(locale, page); // Validate both SSR props before rendering.
   const [draft, setDraft] = useState(emptyPhoneDraft);
@@ -96,12 +98,12 @@ export default function LocalizedScreenProtectorContent({ locale, page = 'home',
       <a href={localizedPhonePath(locale, 'compare')} aria-current={page === 'compare' ? 'page' : undefined}>{copy.compare}</a>
       <a href="#phone-inquiry">{copy.prepare}</a><a href={mixedBriefPath(locale)}>{copyFor(mixedCopy.title,locale)}</a>
     </nav>
-    <main>
-      <nav className="breadcrumbs" aria-label={copy.breadcrumb}><ol>
+    <main id={lang==='th'?'main-content':undefined}>
+      {lang==='th' ? <ThaiBreadcrumbs route={page==='compare'?thaiRoutes.filmCompare:thaiRoutes.film} className="breadcrumbs"/> : <nav className="breadcrumbs" aria-label={copy.breadcrumb}><ol>
         <li><a href={`/${locale==='zh'?'zh-cn':locale}/`}>{copy.home}</a></li>
         <li>{page === 'home' ? <span aria-current="page">{copy.section}</span> : <a href={localizedPhonePath(locale)}>{copy.section}</a>}</li>
         {page === 'compare' && <li><span aria-current="page">{copy.compare}</span></li>}
-      </ol></nav>
+      </ol></nav>}
       <header className={`phone-local-hero ${page === 'compare' ? 'phone-local-hero-compact' : 'catalogue-hero'}`}>
         <div><p className="eyebrow">{copy.eyebrow}</p><h1>{page === 'home' ? copy.title : copy.compareTitle}</h1>
           <p className="lede">{page === 'home' ? copy.intro : copy.compareIntro}</p>
@@ -113,11 +115,12 @@ export default function LocalizedScreenProtectorContent({ locale, page = 'home',
       {page === 'home' && <section className="phone-local-steps" aria-labelledby="phone-steps-title"><h2 id="phone-steps-title">{copy.stepsTitle}</h2><ol>{copy.steps.map(([title, text], i) => <li key={title}><span aria-hidden="true">{phoneNumber(locale, i + 1)}</span><h3>{title}</h3><p>{text}</p></li>)}</ol></section>}
       {page==='compare'&&<div dangerouslySetInnerHTML={{__html:renderLocalizedEntry('films',locale)}}/>}
       <section id="phone-products" aria-labelledby="phone-products-title">
+        {lang==='th' && <span id="price-comparison" />}
         <h2 id="phone-products-title">{page === 'home' ? copy.productsTitle : copy.compare}</h2>
         <p className="phone-local-price-note">{localText(copy.reference, { date: phoneReferenceDate(locale) })}<br />{copy.priceScope}</p>
         <div className="phone-local-products">{PHONE_PRODUCT_IDS.map(id => {
           const item = localizedProduct(locale, id), p = item.product;
-          return <article className="phone-local-product" id={`phone-product-${id}`} key={id}>
+          return <article className="phone-local-product" id={`phone-product-${id}`} key={id}>{lang==='th' && <span id={`film-product-${id}`} />}
             <figure><img src={item.image} width="700" height="700" alt={item.name} loading="lazy" /></figure>
             <div className="phone-local-product-body"><p className="eyebrow">{item.label}</p><h3><bdi dir="auto">{item.name}</bdi></h3>
               <p className="phone-local-price"><bdi dir="ltr">{phoneMoney(locale, p.price)}</bdi> <span>{copy.perPiece}</span></p>
@@ -173,9 +176,9 @@ export default function LocalizedScreenProtectorContent({ locale, page = 'home',
         <noscript><p>{copy.noScript} <a href={localizedQuoteHref(locale, '', { attached: false })}>{copy.manual}</a></p></noscript>
       </section>
       <aside className="phone-local-resources" aria-labelledby="phone-resources-title"><h2 id="phone-resources-title">{copy.resources}</h2><ul>
-        <li><a href={localizedProductPath('/screen-protectors/guides',locale)}>{copy.guidesEnglish}</a></li>
-        <li><a href={localizedProductPath('/screen-protectors/videos',locale)}>{copy.videosEnglish}</a></li>
-        <li><a href={localizedProductPath('/screen-protectors/calculator',locale)}>{copy.calculatorEnglish}</a></li>
+        <li><a href={localizedProductPath('/screen-protectors/guides',locale)}>{lang==='th'?'คู่มือสั่งฟิล์มกันรอย':copy.guidesEnglish}</a></li>
+        <li><a href={localizedProductPath('/screen-protectors/videos',locale)}>{lang==='th'?'วิดีโอขั้นตอนการผลิต':copy.videosEnglish}</a></li>
+        <li><a href={localizedProductPath('/screen-protectors/calculator',locale)}>{lang==='th'?'คำนวณต้นทุนถึงคลังอิสตันบูล':copy.calculatorEnglish}</a></li>
       </ul><p>{copy.istanbul}</p></aside>
     </main>
   </div>;

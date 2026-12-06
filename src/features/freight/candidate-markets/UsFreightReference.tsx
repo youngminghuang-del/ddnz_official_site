@@ -1,5 +1,6 @@
 import {Clock3, Ship} from 'lucide-react';
 import {candidateLanguage, type CandidateLocale} from './model';
+import { thaiUsEvidence,thaiUsPortNames } from './us-th';
 import evidence from './usEvidenceCopy.json';
 import {localizedPacificPort} from '../locales/index.mjs';
 
@@ -30,14 +31,14 @@ const samples = [
  },
 ] as const;
 
-export function UsFreightReference({locale}: {locale: CandidateLocale}) {
- const c = evidence[locale];
- const number = new Intl.NumberFormat(candidateLanguage(locale));
+export function UsFreightReference({locale}: {locale: CandidateLocale | 'th'}) {
+ const c = (locale==='th'?thaiUsEvidence:evidence[locale]);
+ const number = new Intl.NumberFormat((locale==='th'?'th':candidateLanguage(locale)));
  return <div data-us-freight-reference>
   <p>{c.lead}</p>
   <div className="candidate-us-freight-samples">
    {samples.map(sample => {
-    const port = localizedPacificPort(sample.port, locale);
+    const port = locale==='th'?thaiUsPortNames[sample.port]:localizedPacificPort(sample.port, locale);
     const railOnly = 'railOnly' in sample;
     return <article key={sample.port} data-us-rate-sample={sample.port}>
      <h3>{port}</h3>

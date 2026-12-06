@@ -7,10 +7,11 @@ export type LegalType = 'privacy' | 'terms' | null;
 
 interface LegalModalProps {
   type: LegalType;
+  locale?: 'th';
   onClose: () => void;
 }
 
-export default function LegalModal({ type, onClose }: LegalModalProps) {
+export default function LegalModal({ type, locale, onClose }: LegalModalProps) {
   const { language } = useLanguage();
   const labels = {
     en: { back: 'Back to Home', privacy: 'Privacy Policy', terms: 'Terms of Service', officialNote: 'The official legal text is provided in English.' },
@@ -20,8 +21,9 @@ export default function LegalModal({ type, onClose }: LegalModalProps) {
     es: { back: 'Volver al inicio', privacy: 'Política de privacidad', terms: 'Términos de servicio', officialNote: 'El texto jurídico oficial se proporciona en inglés.' },
     ar: { back: 'العودة إلى الصفحة الرئيسية', privacy: 'سياسة الخصوصية', terms: 'شروط الخدمة', officialNote: 'النص القانوني الرسمي متاح باللغة الإنجليزية.' },
     pt: { back: 'Voltar ao início', privacy: 'Política de privacidade', terms: 'Termos de serviço', officialNote: 'O texto jurídico oficial é fornecido em inglês.' },
+    th: { back: 'กลับไปยังหน้าก่อนหน้า', privacy: 'นโยบายความเป็นส่วนตัว', terms: 'ข้อกำหนดการให้บริการ', officialNote: 'ข้อความทางกฎหมายฉบับทางการเป็นภาษาอังกฤษ' },
     tr: { back: 'Ana sayfaya dön', privacy: 'Gizlilik politikası', terms: 'Hizmet şartları', officialNote: 'Resmî hukuki metin İngilizce olarak sunulmaktadır.' },
-  }[language];
+  }[locale ?? language];
   const content = {
     privacy: {
       title: labels.privacy,
@@ -66,7 +68,7 @@ export default function LegalModal({ type, onClose }: LegalModalProps) {
             <p className="-mt-8 mb-10 text-sm font-semibold text-violet-100">{labels.officialNote}</p>
             {language === 'zh' && <p className="mb-8 text-white">{COMPANY.zh}（{COMPANY.en}）</p>}
 
-            <div className="space-y-10">
+            <div className="space-y-10" lang="en">
               {content[type].sections.map((section, idx) => (
                 <section key={idx}>
                   <h2 className="text-xl font-semibold text-white mb-4">{section.title}</h2>

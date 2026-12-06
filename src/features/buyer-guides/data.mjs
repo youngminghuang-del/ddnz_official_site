@@ -8,7 +8,9 @@ import es from './locales/es.json' with { type: 'json' };
 import ar from './locales/ar.json' with { type: 'json' };
 import { buyerGuidePaths, localizedProductPath, productRouteParts } from '../../lib/productLocalization.mjs';
 
-export const buyerLocales = { en, es, ar, zh, ru, fr, pt, tr };
+import th from './locales/th.mjs';
+
+export const buyerLocales = { en, es, ar, zh, ru, fr, pt, tr, th };
 export const buyerGuides = [
   { id: 'kitchen-distributors', path: buyerGuidePaths[0], group: 'kitchen', image: '/commercial-kitchen-media/ddnz-products/ice-49-ddnz-v1.webp', modelIds: ['ice-49', 'ZH-101V'] },
   { id: 'restaurant-projects', path: buyerGuidePaths[1], group: 'kitchen', image: '/commercial-kitchen-media/kitchen-hero.webp', modelIds: ['cold-7', 'ZH-818'] },

@@ -2,6 +2,7 @@ import React from 'react';
 
 type Item = { src: string; label: string; href: string };
 const copy: Record<string, [string, string]> = {
+ th: ['ดูรุ่นและรายละเอียด', 'ดูรุ่น'],
  en: ['Explore models & details', 'View model'], zh: ['查看型号与产品细节', '查看型号'],
  es: ['Explorar modelos y detalles', 'Ver modelo'], fr: ['Modèles et détails', 'Voir le modèle'],
  pt: ['Modelos e detalhes', 'Ver modelo'], ru: ['Модели и детали', 'Смотреть модель'],
@@ -27,4 +28,4 @@ export const heroRanges = {
  utility: {src:'/images/electric-utility-vehicles/delivery-main.webp',label:'FW-D01',items:[['delivery-main','FW-D01'],['comfort-main','FW-S01'],['bench-main','FW-S02']].map(([image,label])=>({src:`/images/electric-utility-vehicles/${image}.webp`,label,href:'#'+label.toLowerCase()}))}
 };
 
-export const kitchenHeroLabels = {"en": ["Ice machines", "Cooking equipment", "Juicers"], "zh": ["制冰机", "商用炉具", "商用榨汁机"], "es": ["Máquinas de hielo", "Equipos de cocción", "Exprimidores"], "fr": ["Machines à glaçons", "Matériel de cuisson", "Extracteurs de jus"], "pt": ["Máquinas de gelo", "Equipamentos de cocção", "Espremedores"], "ru": ["Льдогенераторы", "Тепловое оборудование", "Соковыжималки"], "tr": ["Buz makineleri", "Pişirme ekipmanları", "Meyve sıkacakları"], "ar": ["آلات صنع الثلج", "معدات الطهي", "العصارات"]};
+export const kitchenHeroLabels = {th:["เครื่องทำน้ำแข็ง","อุปกรณ์ปรุงอาหาร","เครื่องสกัดน้ำผลไม้"],"en": ["Ice machines", "Cooking equipment", "Juicers"], "zh": ["制冰机", "商用炉具", "商用榨汁机"], "es": ["Máquinas de hielo", "Equipos de cocción", "Exprimidores"], "fr": ["Machines à glaçons", "Matériel de cuisson", "Extracteurs de jus"], "pt": ["Máquinas de gelo", "Equipamentos de cocção", "Espremedores"], "ru": ["Льдогенераторы", "Тепловое оборудование", "Соковыжималки"], "tr": ["Buz makineleri", "Pişirme ekipmanları", "Meyve sıkacakları"], "ar": ["آلات صنع الثلج", "معدات الطهي", "العصارات"]};
