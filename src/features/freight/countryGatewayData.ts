@@ -9,6 +9,7 @@ import eastAfricaCopy from './candidate-markets/eastAfricaCopy.json';
 import sharedCopy from './candidate-markets/sharedCopy.json';
 import { portMarketThaiCopy } from './candidate-markets/portMarketThaiCopy';
 import {isPortMarketCountry, portMarketCopy} from './candidate-markets/portMarkets';
+import {vietnamesePortMarkets} from '../vietnamese-preview/portMarkets';
 
 type Port = readonly [name: string, chinese: string, longitude: number, latitude: number, lookup?: string];
 type Bounds = [west: number, south: number, east: number, north: number];
@@ -302,7 +303,7 @@ export function countryGatewayLabels(country: string, language: Language | 'th' 
    title: country === 'uganda' ? 'Cửa khẩu, thành phố nhận và sân bay' : 'Cảng và điểm giao hàng',
    note: 'Vị trí gần đúng để tham khảo. Xác nhận bến và nơi bàn giao theo từng lô.',
    ports: countryGateways[country].ports.map(([name, , longitude, latitude], index) => ({
-    name: names[country]?.[index] ?? name, coordinates: [longitude, latitude] as [number, number],
+    name: (isPortMarketCountry(country) ? vietnamesePortMarkets[country].ports[index] : names[country]?.[index]) ?? name, coordinates: [longitude, latitude] as [number, number],
    })),
   };
  }

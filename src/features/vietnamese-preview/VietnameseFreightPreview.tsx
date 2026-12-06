@@ -7,6 +7,8 @@ import HomepageSections from '../../pages/HomepageSections';
 import LocalizedCountryFreightContent, { vietnameseFreightTrail } from '../freight/candidate-markets/LocalizedCountryFreightContent';
 import CoastalMarketContent from '../freight/candidate-markets/CoastalMarketContent';
 import { getCoastalMarketCopy, type CoastalMarket } from '../freight/candidate-markets/coastalMarketCopy';
+import { PortMarketContent } from '../freight/candidate-markets/PortMarketContent';
+import type { PortMarketCountry } from '../freight/candidate-markets/portMarkets';
 import { localizedCountryMarket } from '../freight/candidate-markets/country-locales';
 import type { CandidateCountry } from '../freight/candidate-markets/model';
 import FilmGuideContent from '../film-guide/FilmGuideContent';
@@ -27,15 +29,22 @@ import VietnameseSitePage, { VietnameseSiteHeader, VietnameseSiteFooter, vietnam
 import { sitePages } from './sitePages';
 import VietnameseCountryPage, { vietnamCountryFaq } from './VietnameseCountryPage';
 import VietnameseCorePages, { vietnameseLabels, vietnamesePageCopy } from './VietnameseCorePages';
-import { vietnameseRoutes as route, vietnameseFoodRoutes, vietnameseFilmGuideRoutes, vietnameseFreightMarketRoutes, vietnameseCoastalMarketRoutes, vietnameseRouteFor } from './routes.mjs';
+import { vietnameseRoutes as route, vietnameseFoodRoutes, vietnameseFilmGuideRoutes, vietnameseFreightMarketRoutes, vietnameseCoastalMarketRoutes, vietnamesePortMarketRoutes, vietnameseRouteFor } from './routes.mjs';
+import { vietnamesePortMarkets } from './portMarkets';
 import '../freight/freight.css';
 import '../freight/gulf-stories.css';
 import '../freight/candidate-markets/candidate.css';
 import './preview.css';
 import { freightDescription, freightTitle, modes, quotePath, scopes } from './copy';
 
-const quoteTitle = 'Yêu cầu báo giá vận chuyển Trung Quốc – Việt Nam';
+const quoteTitle = 'Yêu cầu báo giá vận chuyển từ Trung Quốc';
 const site = 'https://www.ddnzglobal.com';
+
+function portForPath(path: string) {
+  if (!vietnamesePortMarketRoutes.includes(path)) return null;
+  const country = path.slice('/vi/shipping-from-china-to-'.length, -1) as PortMarketCountry;
+  return { country, copy: vietnamesePortMarkets[country] };
+}
 
 function coastalForPath(path: string) {
   if (!vietnameseCoastalMarketRoutes.includes(path)) return null;
@@ -84,14 +93,17 @@ function PreviewMeta({ path }: { path: string }) {
   const homepage = path === route.home;
   const freightMarket = marketForPath(path);
   const coastal = coastalForPath(path);
-  const destination = coastal?.copy.name ?? freightMarket?.market.name ?? (country ? 'Việt Nam' : null);
-  const marketCountry = coastal?.country ?? freightMarket?.country;
-  const marketFaq = coastal?.copy.faq ?? freightMarket?.market.copy.questions;
+  const port = portForPath(path);
+  const market = coastal ? { country: coastal.country, destination: coastal.copy.name, title: coastal.copy.searchTitle, description: coastal.copy.description, faq: coastal.copy.faq }
+    : port ? { country: port.country, destination: port.copy.name, title: port.copy.title, description: port.copy.intro, faq: [port.copy.faq] }
+    : freightMarket ? { country: freightMarket.country, destination: freightMarket.market.name, title: freightMarket.market.copy.title, description: freightMarket.market.copy.intro, faq: freightMarket.market.copy.questions }
+    : null;
+  const destination = market?.destination ?? (country ? 'Việt Nam' : null);
   const food = foodForPath(path);
   const guide = vietnameseFilmGuideRoutes.includes(path) ? filmGuideText('vi', filmGuideKind(path)) : null;
   const page = sitePages[path];
-  const title = coastal?.copy.searchTitle ?? (freightMarket ? freightMarket.market.copy.title : guide ? guide.title : food ? food.title : homepage ? vietnameseHomeMeta.heading : country ? freightTitle : quote ? quoteTitle : calculator ? vietnameseCalculatorMeta.title.replace(' | DDNZ', '') : (page ?? vietnamesePageCopy[path]).title);
-  const description = coastal?.copy.description ?? (freightMarket ? freightMarket.market.copy.intro : guide ? guide.intro : food ? food.intro : homepage ? vietnameseHomeMeta.description : country ? freightDescription : quote ? 'Chuẩn bị yêu cầu mua hàng, kiểm hàng hoặc vận chuyển từ Trung Quốc bằng tiếng Việt.' : calculator ? vietnameseCalculatorMeta.description : (page ?? vietnamesePageCopy[path]).description);
+  const title = market?.title ?? (guide ? guide.title : food ? food.title : homepage ? vietnameseHomeMeta.heading : country ? freightTitle : quote ? quoteTitle : calculator ? vietnameseCalculatorMeta.title.replace(' | DDNZ', '') : (page ?? vietnamesePageCopy[path]).title);
+  const description = market?.description ?? (guide ? guide.intro : food ? food.intro : homepage ? vietnameseHomeMeta.description : country ? freightDescription : quote ? 'Chuẩn bị yêu cầu mua hàng, kiểm hàng hoặc vận chuyển từ Trung Quốc bằng tiếng Việt.' : calculator ? vietnameseCalculatorMeta.description : (page ?? vietnamesePageCopy[path]).description);
   useEffect(() => {
     document.documentElement.lang = 'vi';
     document.documentElement.dir = 'ltr';
@@ -110,7 +122,7 @@ function PreviewMeta({ path }: { path: string }) {
   }, [title, description]);
   const parent = country || [route.lcl,route.air,route.ddp].some(item=>item===path) ? route.sea
     : [route.supplier,route.inspection,route.consolidation].some(item=>item===path) ? route.sourcing : '';
-  const crumbs = marketCountry && destination ? vietnameseFreightTrail(marketCountry, destination).map(item=>[item.name,item.path]) : guide ? guideCrumbs(path, guide.title) : food ? foodCrumbs(path, food.title) : page ? vietnameseSiteBreadcrumbs(path).map(crumb=>[crumb.name,crumb.path]) : [['Trang chủ', route.home], ...(parent ? [[vietnameseLabels[parent],parent]] : []),
+  const crumbs = market ? vietnameseFreightTrail(market.country, market.destination).map(item=>[item.name,item.path]) : guide ? guideCrumbs(path, guide.title) : food ? foodCrumbs(path, food.title) : page ? vietnameseSiteBreadcrumbs(path).map(crumb=>[crumb.name,crumb.path]) : [['Trang chủ', route.home], ...(parent ? [[vietnameseLabels[parent],parent]] : []),
     ...(path===route.home ? [] : [[country ? 'Việt Nam' : calculator ? 'Tính chi phí kính cường lực' : vietnameseLabels[path], path]])];
   const schema = {
     '@context':'https://schema.org', '@graph':[
@@ -122,7 +134,7 @@ function PreviewMeta({ path }: { path: string }) {
       ...(food ? localizedFoodSchema(food, 'vi')['@graph'].filter(item=>item['@type']==='ItemList') : []),
       ...(homepage ? [{ '@type':'FAQPage', mainEntity:getLocalizedHomeFaqs('vi').map(({ question, answer }) =>
         ({ '@type':'Question', name:question, acceptedAnswer:{ '@type':'Answer', text:answer } })) }] : []),
-      ...(marketFaq?.length ? [{'@type':'FAQPage',mainEntity:marketFaq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}] : []),
+      ...(market?.faq?.length ? [{'@type':'FAQPage',mainEntity:market.faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}] : []),
       ...(country ? [{'@type':'FAQPage',mainEntity:vietnamCountryFaq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}] : []),
     ],
   };
@@ -216,6 +228,7 @@ export default function VietnameseFreightPreview() {
   const path = vietnameseRouteFor(location.pathname) ?? route.home;
   const freightMarket = marketForPath(path);
   const coastal = coastalForPath(path);
+  const port = portForPath(path);
   const food = foodForPath(path);
   const guide = vietnameseFilmGuideRoutes.includes(path) ? filmGuideText('vi', filmGuideKind(path)) : null;
   return <div className="ddnz-home vi-freight" lang="vi">
@@ -227,6 +240,7 @@ export default function VietnameseFreightPreview() {
     </LanguageProvider></BrowserRouter> : path === route.quote ? <QuotePage /> : path === route.country ? <VietnameseCountryPage />
       : freightMarket ? <LocalizedCountryFreightContent key={path} locale="vi" {...freightMarket} />
       : coastal ? <CoastalMarketContent key={path} country={coastal.country} locale="vi" />
+      : port ? <PortMarketContent key={path} country={port.country} locale="vi" />
       : food ? <LocalizedFoodContent key={path} page={food} locale="vi" breadcrumbs={
         <ViCatalogueBreadcrumbs items={foodCrumbs(path, food.title)} className="fp-breadcrumb" path={path}/>
       } />
