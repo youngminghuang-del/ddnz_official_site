@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { localizableProductPaths, productContentLanguages, localizedProductPath, productAlternates } from '../src/lib/productLocalization.mjs';
-import { thaiPreviewBasePath, thaiRoutes } from '../src/features/thai-preview/routes.mjs';
+import { thaiRoutes } from '../src/features/thai-preview/routes.mjs';
 import { legacyIndexRedirects } from '../src/lib/retiredRoutes.mjs';
 
 const projectRoot = process.cwd();
@@ -46,33 +46,42 @@ const urls = matchAll(sitemap, /<loc>([^<]+)<\/loc>/g);
 const sitemapAlternates = matchAll(sitemap, /<xhtml:link\s+[^>]*href="([^"]+)"\s*\/>/g);
 const thaiRelease = process.env.VITE_DDNZ_THAI_RELEASE === '1';
 const thaiAlternates = new Map();
+const alternateEntries = new Map();
+for (const [, entry] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+  const loc = entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
+  if (!loc) continue;
+  const cluster = Object.fromEntries([...entry.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)]
+    .map(([, language, href]) => [language, href]));
+  alternateEntries.set(loc, cluster);
+}
+
 for (const thaiPath of Object.values(thaiRoutes)) {
-  const base = thaiPreviewBasePath(thaiPath);
-  const cluster = Object.fromEntries(['en', 'zh-cn', 'ru', 'fr', 'es', 'ar', 'pt', 'tr', 'th'].map(language => {
-    const prefix = language === 'en' ? '' : '/' + language;
-    const pathname = base === '/' ? prefix + '/' : prefix + base + '/';
-    return [language, 'https://www.ddnzglobal.com' + pathname];
-  }));
+  const url = 'https://www.ddnzglobal.com' + thaiPath;
+  const cluster = alternateEntries.get(url);
   if (!thaiRelease) {
-    if (urls.includes(cluster.th)) failures.push(`${thaiPath}: Thai route present in the default sitemap`);
+    if (cluster) failures.push(`${thaiPath}: Thai route present in the default sitemap`);
     continue;
   }
-  cluster['x-default'] = cluster.en;
-  for (const url of Object.values(cluster)) {
-    if (!urls.includes(url)) failures.push(`${url}: missing from the Thai language group sitemap`);
-    thaiAlternates.set(url, cluster);
+  if (!cluster || cluster.th !== url || !cluster['x-default'] || new Set(Object.values(cluster)).size < 3) {
+    failures.push(`${thaiPath}: missing a Thai language group with two existing source languages`);
+    continue;
+  }
+  for (const href of new Set(Object.values(cluster))) {
+    const equivalent = alternateEntries.get(href);
+    if (!equivalent || Object.keys(equivalent).length !== Object.keys(cluster).length ||
+        Object.entries(cluster).some(([language, target]) => equivalent[language] !== target)) {
+      failures.push(`${href}: hreflang set differs from the Thai group in the sitemap`);
+    }
+    thaiAlternates.set(href, cluster);
   }
 }
 
-for (const [, entry] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
-  const loc = entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
+for (const [loc, cluster] of alternateEntries) {
   if (!loc || !new URL(loc).pathname.startsWith('/th/blog/')) continue;
   if (!thaiRelease) {
     failures.push(`${loc}: Thai article present in the default sitemap`);
     continue;
   }
-  const cluster = Object.fromEntries([...entry.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)]
-    .map(([, language, href]) => [language, href]));
   if (cluster.th !== loc || !cluster['x-default']) {
     failures.push(`${loc}: Thai article missing its self or x-default alternate`);
   }
@@ -123,6 +132,7 @@ for (const absoluteUrl of urls) {
     .map((match) => ({ language: match[1], href: match[2] }));
   const thaiCluster = thaiAlternates.get(absoluteUrl);
   if (thaiCluster) {
+    if (alternates.length !== Object.keys(thaiCluster).length) failures.push(`${url.pathname}: HTML and sitemap Thai alternate counts differ`);
     for (const [language, href] of Object.entries(thaiCluster)) {
       if (!alternates.some(item => item.language === language && item.href === href)) {
         failures.push(`${url.pathname}: missing reciprocal ${language} alternate ${href}`);

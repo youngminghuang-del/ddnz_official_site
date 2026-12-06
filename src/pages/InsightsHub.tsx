@@ -11,6 +11,8 @@ import SEO from "../components/SEO";
 import type { BlogPost } from "../types/content";
 import { trackEvent } from "../lib/analytics";
 import { articleRoutePath, normalizeArticleLocale, type ArticleLocale } from "../lib/notionArticleRouting";
+import { ThaiBreadcrumbs, thaiInsightsMeta } from '../features/thai-preview/pageIdentity';
+import { thaiRoutes } from '../features/thai-preview/routes.mjs';
 import { DdnzEyebrow } from "../components/DdnzUi";
 
 const articleLanguages: Record<ArticleLocale, string> = {
@@ -20,6 +22,7 @@ const articleLanguages: Record<ArticleLocale, string> = {
 };
 
 const topicLabels = {
+  th: ['จัดซื้อ', 'ขนส่งสำหรับโครงการ', 'ตลาด', 'การวางแผนซัพพลายเชน', 'ข้อกำหนดการนำเข้าและส่งออก', 'ขนส่ง', 'ขนส่งทางรถไฟ'],
   en: ['Sourcing', 'Project logistics', 'Markets', 'Supply chain strategy', 'Compliance', 'Logistics', 'Rail freight'],
   zh: ['采购', '项目物流', '市场', '供应链策略', '合规', '物流', '铁路运输'],
   es: ['Abastecimiento', 'Logística de proyectos', 'Mercados', 'Estrategia de cadena de suministro', 'Cumplimiento', 'Logística', 'Transporte ferroviario'],
@@ -36,8 +39,12 @@ const availableLanguages = [...new Set(posts.map(post => normalizeArticleLocale(
   .sort((a, b) => articleLanguages[a].localeCompare(articleLanguages[b]));
 const availableTopics = new Map(posts.filter(topicKey).map(post => [topicKey(post), post.category.trim()]));
 
-export default function InsightsHub() {
-  const { language, t } = useLanguage();
+export default function InsightsHub({ locale }: { locale?: 'th' } = {}) {
+  const { language: siteLanguage, t } = useLanguage();
+  const language = locale ?? siteLanguage;
+  const thai = language === 'th';
+  const Content = thai ? 'main' : 'div';
+  const Results = thai ? 'section' : 'main';
   const [selectedCategory, setSelectedCategory] = useState("");
   const [selectedLanguage, setSelectedLanguage] = useState<string>("all");
   const [page, setPage] = useState(1);
@@ -92,7 +99,7 @@ export default function InsightsHub() {
     },
   };
 
-  const currentSEO = { ...(seoMetrics[language] || seoMetrics.en), title: positioning[language].insightsTitle, desc: positioning[language].insightsDescription };
+  const currentSEO = { ...(seoMetrics[siteLanguage] || seoMetrics.en), title: positioning[siteLanguage].insightsTitle, desc: positioning[siteLanguage].insightsDescription };
 
   useEffect(() => {
     trackEvent('insights_hub_view', {
@@ -104,14 +111,17 @@ export default function InsightsHub() {
   }, []);
 
   const allLanguages = ({
+    th: 'ทุกภาษา',
     zh: '全部语言', fr: 'Toutes les langues', ru: 'Все языки', es: 'Todos los idiomas',
     ar: 'جميع اللغات', pt: 'Todos os idiomas', tr: 'Tüm diller', en: 'All languages',
   })[language];
   const clearFilters = ({
+    th: 'ล้างตัวกรอง',
     zh: '清除筛选', fr: 'Effacer les filtres', ru: 'Сбросить фильтры', es: 'Borrar filtros',
     ar: 'مسح عوامل التصفية', pt: 'Limpar filtros', tr: 'Filtreleri temizle', en: 'Clear filters',
   })[language];
   const noResults = ({
+    th: 'ไม่พบบทความที่ตรงกับตัวกรอง',
     zh: '没有符合当前筛选条件的文章。', fr: 'Aucun article ne correspond aux filtres.',
     ru: 'Нет статей, соответствующих фильтрам.', es: 'Ningún artículo coincide con los filtros.',
     ar: 'لا توجد مقالات تطابق عوامل التصفية.', pt: 'Nenhum artigo corresponde aos filtros.',
@@ -134,6 +144,7 @@ export default function InsightsHub() {
   const featured = items.filter(post => post.listingThumbnailUrl || post.thumbnailUrl).slice(0, 3);
   const remaining = items.filter(post => !featured.includes(post));
   const controls = ({
+    th: ['ค้นหาบทความ','ก่อนหน้า','ถัดไป','บทความเพิ่มเติม','ทุกหัวข้อ'],
     zh: ['搜索文章','上一页','下一页','更多文章','全部主题'], en: ['Search articles','Previous','Next','More articles','All topics'],
     es: ['Buscar artículos','Anterior','Siguiente','Más artículos','Todos los temas'], ar: ['ابحث في المقالات','السابق','التالي','مقالات أخرى','جميع المواضيع'],
     fr: ['Rechercher un article','Précédent','Suivant','Autres articles','Tous les thèmes'], ru: ['Поиск статей','Назад','Далее','Другие статьи','Все темы'],
@@ -150,7 +161,7 @@ export default function InsightsHub() {
     </span>;
   };
   const feature = (post: BlogPost, lead = false) => (
-    <Link key={post.id} to={articleRoutePath(post)} className={'group flex min-w-0 flex-col overflow-hidden rounded-xl bg-[#302039] text-white hover:bg-[#442953] focus-visible:outline focus-visible:outline-2' + (lead ? ' sm:grid sm:grid-cols-[1fr_1fr]' : '')}>
+    <Link key={post.id} to={articleRoutePath(post)} reloadDocument={thai} hrefLang={thai ? normalizeArticleLocale(post.language) : undefined} className={'group flex min-w-0 flex-col overflow-hidden rounded-xl bg-[#302039] text-white hover:bg-[#442953] focus-visible:outline focus-visible:outline-2' + (lead ? ' sm:grid sm:grid-cols-[1fr_1fr]' : '')}>
       <div className={lead ? 'relative h-44 sm:h-auto sm:min-h-56' : 'relative h-24 sm:h-32'}>
         <img src={post.listingThumbnailUrl || post.thumbnailUrl} srcSet={post.listingThumbnailSrcSet} sizes={lead ? '(min-width: 640px) 50vw, 100vw' : '(min-width: 640px) 30vw, 50vw'} alt="" width={960} height={540} loading={lead ? 'eager' : 'lazy'} decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover" />
       </div>
@@ -165,25 +176,25 @@ export default function InsightsHub() {
 
   return (
     <div className="ddnz-home flex min-h-screen flex-col justify-between bg-[#fbfaf7] font-sans text-slate-900">
-      <SEO title={currentSEO.title} description={currentSEO.desc} keywords={currentSEO.keywords} />
-      <div>
-        <SourcingHomepageNav />
+      {!thai && <SEO title={currentSEO.title} description={currentSEO.desc} keywords={currentSEO.keywords} />}
+      <Content id={thai ? 'main-content' : undefined}>
+        {!thai && <SourcingHomepageNav />}
 
         {/* Page Header */}
         <section className="ddnz-ribbon-surface relative overflow-hidden border-b border-slate-200 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           <div className="relative z-10 mx-auto max-w-7xl">
-            <DdnzEyebrow>{t('insights.hubLabel')}</DdnzEyebrow>
+            {thai ? <ThaiBreadcrumbs route={thaiRoutes.insights} className="text-sm" /> : <DdnzEyebrow>{t('insights.hubLabel')}</DdnzEyebrow>}
             <h1 className="mt-5 text-[clamp(2rem,4vw,3.5rem)] font-black leading-[1.03] tracking-[-0.05em] text-[var(--ddnz-ink)]">
-              {positioning[language].insightsHeading}
+              {thai ? 'คู่มือจัดซื้อ ตรวจสินค้า และขนส่งจากจีน' : positioning[siteLanguage].insightsHeading}
             </h1>
             <p className="mt-4 max-w-3xl text-base font-medium leading-relaxed text-slate-600 md:text-lg">
-              {positioning[language].insightsDescription}
+              {thai ? thaiInsightsMeta.description : positioning[siteLanguage].insightsDescription}
             </p>
           </div>
         </section>
 
         {/* Filters and Blog list */}
-        <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        <Results className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
           <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-[2fr_1fr_1fr]">
             <input aria-label={controls[0]} type="search" value={query} placeholder={controls[0]} onChange={event => { setQuery(event.target.value); setPage(1); }} className="col-span-2 min-h-11 min-w-0 rounded-lg border border-slate-300 bg-white px-3 text-base sm:col-span-1" />
             <select aria-label={allLanguages} value={selectedLanguage} onChange={event => { setSelectedLanguage(event.target.value); setPage(1); }} className="min-h-11 min-w-0 rounded-lg border border-slate-300 bg-white px-2 text-base">
@@ -203,7 +214,7 @@ export default function InsightsHub() {
           {remaining.length > 0 && <section className="mt-5">
             <h2 className="mb-2 text-lg font-bold">{controls[3]}</h2>
             <ul className="divide-y divide-slate-200 border-y border-slate-200">{remaining.map(post => <li key={post.id}>
-              <Link to={articleRoutePath(post)} className="flex items-center justify-between gap-4 px-2 py-3 hover:bg-purple-50 focus-visible:outline focus-visible:outline-2">
+              <Link to={articleRoutePath(post)} reloadDocument={thai} hrefLang={thai ? normalizeArticleLocale(post.language) : undefined} className="flex items-center justify-between gap-4 px-2 py-3 hover:bg-purple-50 focus-visible:outline focus-visible:outline-2">
                 <div className="min-w-0">{metadata(post)}<p dir="auto" lang={normalizeArticleLocale(post.language)} className="font-semibold">{post.title}</p></div>
                 <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 rtl:rotate-180" />
               </Link>
@@ -222,10 +233,10 @@ export default function InsightsHub() {
             <button type="button" disabled={page >= pageCount} onClick={() => changePage(page + 1)} className="min-h-11 rounded-lg border px-3 disabled:opacity-40">{controls[2]}</button>
           </div>}
         <BuyerDecisionContent page="insights" locale={language} />
-      </main>
-      </div>
+      </Results>
+      </Content>
 
-      <Footer />
+      {!thai && <Footer />}
     </div>
   );
 }

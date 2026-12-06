@@ -4,6 +4,7 @@ import CountryFreightHero from '../freight/candidate-markets/CountryFreightHero'
 import { SeaDeliveryOptions, SeaEvidenceGallery } from '../freight/candidate-markets/SeaDeliverySections';
 import { thailandDeliveryCopy } from '../freight/candidate-markets/thailandDeliveryCopy';
 import { thaiFreightOptions, thaiFreightScenarios, thaiSearchCopy } from './copy';
+import { ThaiBreadcrumbs } from './pageIdentity';
 import ThaiFreightRates from './ThaiFreightRates';
 import { thaiRoutes, thaiServiceRoutes } from './routes.mjs';
 import '../freight/freight.css';
@@ -103,9 +104,7 @@ export default function ThaiFreightPage() {
   return (
     <main id="main-content" className="country-editorial gulf-page candidate-freight thai-country-freight" lang="th" data-country-cargo-planning="thailand">
       <div className="gulf-wrap">
-        <nav className="gulf-breadcrumb" aria-label="เส้นทางหน้าเว็บ" data-freight-breadcrumb>
-          <a href={thaiRoutes.home}>หน้าแรก</a><span aria-hidden="true"> / </span><span aria-current="page">ขนส่งจากจีนมาไทย</span>
-        </nav>
+        <ThaiBreadcrumbs route={thaiRoutes.freight} className="gulf-breadcrumb" />
         <CountryFreightHero map={<CountryGatewayMap country="thailand" locale="th" destination="ประเทศไทย" />}>
           <p className="gulf-eyebrow">ประเทศไทย · แหลมฉบัง</p>
           <h1>{thaiSearchCopy.freight.heading}</h1>

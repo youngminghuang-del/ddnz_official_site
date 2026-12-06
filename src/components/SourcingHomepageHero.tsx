@@ -261,7 +261,7 @@ export default function SourcingHomepageHero() {
               <button type="button" onClick={() => scrollToBrief('sourcing')} className="ddnz-button ddnz-button-primary">
                 {copy.primary}<ArrowRight className="h-5 w-5" aria-hidden="true" />
               </button>
-              <>{supply?<a href={thai ? thaiHomePath('/products/') : navigationPath('/products/',language)} hrefLang={thai ? 'en' : undefined} className="ddnz-button ddnz-button-secondary">{supply.catalogue}{thai ? ' (อังกฤษ)' : ''}</a>:<button type="button" onClick={() => goToQuote('freight')} className="ddnz-button ddnz-button-secondary">{copy.freight}</button>}</>
+              <>{supply?<a href={thai ? thaiHomePath('/products/') : navigationPath('/products/',language)} hrefLang={thai ? 'th' : undefined} className="ddnz-button ddnz-button-secondary">{supply.catalogue}</a>:<button type="button" onClick={() => goToQuote('freight')} className="ddnz-button ddnz-button-secondary">{copy.freight}</button>}</>
             </div>
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" data-analytics-tracked="true" onClick={() => trackEvent('whatsapp_click', { cta_location: 'homepage_hero' })} className="home-intro-whatsapp">
               <MessageCircle className="h-5 w-5" aria-hidden="true" />{copy.whatsapp}<ArrowRight className="h-4 w-4" aria-hidden="true" />

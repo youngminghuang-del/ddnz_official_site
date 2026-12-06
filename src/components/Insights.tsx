@@ -1,3 +1,4 @@
+import { thaiRoutes } from '../features/thai-preview/routes.mjs';
 import { useThaiHomepage } from '../features/thai-preview/homeLocale';
 import { latestHomepagePosts } from '../lib/homepageArticles';
 import { ArrowRight, CalendarDays } from 'lucide-react';
@@ -200,11 +201,11 @@ export default function Insights() {
             ))}
 
             <Link
-              to={canonicalSitePath(`${prefix}/insights`)}
-              reloadDocument={thai} hrefLang={thai ? 'en' : undefined}
+              to={thai ? thaiRoutes.insights : canonicalSitePath(`${prefix}/insights`)}
+              reloadDocument={thai} hrefLang={thai ? 'th' : undefined}
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#0B4F8A] px-6 py-3 text-sm font-black text-white transition-colors hover:bg-[#083E6D] active:scale-[0.98]"
             >
-              {content.viewAll}
+              {thai ? 'ดูบทความและคู่มือทั้งหมด' : content.viewAll}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

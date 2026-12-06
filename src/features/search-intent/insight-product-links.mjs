@@ -1,4 +1,5 @@
 const copy={
+ th:['เปรียบเทียบอุปกรณ์','วางแผนต้นทุนและกำไร','เคสมือถือ','สายคล้องและของแต่ง','สินค้าเอาต์ดอร์','ทำไมใบเสนอราคาฟิล์มกันรอยต่างกัน?','เทียบชนิดกระจก รุ่นโทรศัพท์ บรรจุภัณฑ์ และจำนวนสั่งก่อนดูราคา ใช้สเปกตัวอย่างและเงื่อนไขเดียวกันในการสั่งเพิ่ม','เทียบฟิล์มกันรอย','ดูปัจจัยที่ทำให้ราคาต่างกัน'],
  en:['Compare equipment','Plan your margin','Phone cases','Straps & charms','Outdoor products','Why do screen protector quotations differ?','Compare glass type, phone model, packaging and order quantity before judging the price. Keep sample and reorder requirements consistent.','Compare screen protectors','Understand price differences'],
  zh:['比较设备','测算利润','手机壳','挂绳与挂饰','户外用品','手机保护膜报价为什么不同？','比较玻璃类型、适配机型、包装和起订量，再判断价格差异。样品与后续补货也应保持相同要求。','比较手机膜','了解价格差异'],
  es:['Comparar equipos','Calcular el margen','Fundas para celulares','Correas y adornos','Productos para exterior','¿Por qué varían las cotizaciones de protectores de pantalla?','Compare el vidrio, el modelo de teléfono, el embalaje y la cantidad del pedido. Mantenga los mismos requisitos para las muestras y la reposición.','Comparar protectores','Entender las diferencias de precio'],

@@ -17,10 +17,11 @@ const sourcingLinks = [
 ];
 const siteLinks = [
   { href: thaiRoutes.home, label: 'หน้าแรก' },
-  { href: thaiRoutes.home + '#product-categories', label: 'สินค้าและ OEM' },
-  sourcingLinks[0],
+  { href: thaiRoutes.products, label: 'สินค้าและ OEM' },
+  { href: thaiRoutes.sourcing, label: 'บริการจัดซื้อ' },
   { href: thaiRoutes.home + '#home-freight', label: 'บริการขนส่ง' },
   { href: thaiRoutes.freight, label: 'ขนส่งจากจีนมาไทย' },
+  { href: thaiRoutes.insights, label: 'คู่มือ' },
 ];
 
 type ThaiChromeProps = { page: string; articleAlternates?: ArticleHreflangSet['alternates'] };
@@ -137,13 +138,15 @@ export function ThaiSiteFooter({ page, articleAlternates }: ThaiChromeProps) {
           <details className="ddnz-footer__group">
             <summary>สั่งผลิตและซื้อส่ง<ChevronDown size={17} aria-hidden="true" /></summary>
             <nav aria-label="สั่งผลิตและซื้อส่ง"><ul>
-              <li><a href={thaiRoutes.home + '#product-categories'}>กลุ่มสินค้าหลักจากโรงงานจีน</a></li>
+              <li><a href={thaiRoutes.products}>กลุ่มสินค้าหลักจากโรงงานจีน</a></li>
+              <li><a href={thaiRoutes.insights}>บทความและคู่มือจัดซื้อ</a></li>
               <li><a href={thaiRoutes.home + '#preview-process'}>ขั้นตอนตั้งแต่ผลิตจนถึงส่งออก</a></li>
             </ul></nav>
           </details>
           <details className="ddnz-footer__group">
             <summary>บริการจัดซื้อจากจีน<ChevronDown size={17} aria-hidden="true" /></summary>
             <nav aria-label="บริการจัดซื้อจากจีน"><ul>
+              <li><a href={thaiRoutes.sourcing}>ดูบริการจัดซื้อทั้งหมด</a></li>
               {sourcingLinks.map(({ href, label }) => <li key={href}><a href={href}>{label}</a></li>)}
             </ul></nav>
           </details>

@@ -10,10 +10,12 @@ import { ArrowRight, Check } from 'lucide-react';
 import HomepageMain from '../../pages/HomepageMain';
 import HomepageSections from '../../pages/HomepageSections';
 import { ThaiHomepageScope, thaiDestinations, thaiIndustries } from './homeLocale';
-import { thaiFreightOptions, thaiFreightScenarios, thaiSearchCopy } from './copy';
-import { thaiRoutes, thaiServiceKind } from './routes.mjs';
-import SourcingServicePage, { type SourcingServiceKind } from '../../pages/SourcingServicePage';
-import { thaiServiceMetadata } from '../sourcing-services/thaiCopy';
+import { thaiFreightOptions, thaiFreightScenarios } from './copy';
+import { thaiRoutes } from './routes.mjs';
+import SourcingServicePage from '../../pages/SourcingServicePage';
+import InsightsHub from '../../pages/InsightsHub';
+import LocalizedOverviewContent from '../overview/LocalizedOverviewContent';
+import { ThaiBreadcrumbs, ThaiPageSchema, thaiPageIdentity } from './pageIdentity';
 import { ThaiSiteFooter, ThaiSiteHeader } from './ThaiSiteChrome';
 import ThaiFreightPage from './ThaiFreightPage';
 import { thaiFreightReference } from './ThaiFreightRates';
@@ -54,6 +56,7 @@ function ThaiQuote({ search, liveInquiry }: { search: string; liveInquiry: boole
       : null;
   const industry = params.get('industry') || '';
   const market = params.get('dest') || '';
+  const buyingBrief = params.get('overviewBrief')?.slice(0, 8000) || '';
   const marketName = thaiDestinations[market] ?? market;
   const industryName = thaiIndustries[industry] ?? industry;
   const [kind, setKind] = useState(goal === 'Supplier Inspection & Consolidation'
@@ -161,7 +164,7 @@ function ThaiQuote({ search, liveInquiry }: { search: string; liveInquiry: boole
         {kind === 'freight' && <label>เมืองรับสินค้าในจีน<input name="Origin" placeholder="เช่น กว่างโจว" defaultValue={rate?.origin} /></label>}
         <label>เมืองและรหัสไปรษณีย์ปลายทาง<input key={kind} name="Destination" {...fieldError('Destination')} defaultValue={kind === 'freight' ? (rate?.destination || deliveryOption?.city || marketName || 'ประเทศไทย') : marketName || 'ประเทศไทย'} required /></label>
       </div>
-      <label>{kind === 'freight' ? 'รายละเอียดสินค้า จำนวน ขนาดและน้ำหนัก' : kind === 'inspection' ? 'รายละเอียดสินค้า โรงงาน และงานที่ต้องการให้ตรวจ' : scenario === 'oem' ? 'ประเภทสินค้า สเปกและจำนวนสั่งผลิต' : 'ชื่อสินค้า รุ่นและจำนวนที่ต้องการ'}<textarea name="message" {...fieldError('message')} rows={4} required /></label>
+      <label>{kind === 'freight' ? 'รายละเอียดสินค้า จำนวน ขนาดและน้ำหนัก' : kind === 'inspection' ? 'รายละเอียดสินค้า โรงงาน และงานที่ต้องการให้ตรวจ' : scenario === 'oem' ? 'ประเภทสินค้า สเปกและจำนวนสั่งผลิต' : 'ชื่อสินค้า รุ่นและจำนวนที่ต้องการ'}<textarea name="message" {...fieldError('message')} rows={4} defaultValue={kind === 'products' ? buyingBrief : undefined} required /></label>
       <label>ชื่อผู้ติดต่อ<input name="name" {...fieldError('name')} autoComplete="name" required /></label>
       <div className="thai-fields">
         <label>อีเมล<input name="email" type="email" autoComplete="email" {...fieldError('email')} /></label>
@@ -186,12 +189,9 @@ export default function ThaiPreview({
   const location = useLocation();
   const query = search ?? location.search;
   const page = path(pathname ?? location.pathname);
-  const serviceKind = thaiServiceKind(page) as SourcingServiceKind | undefined;
+  const { kind: serviceKind, meta: searchCopy } = thaiPageIdentity(page);
   const isFreight = page === thaiRoutes.freight;
   const isQuote = page === thaiRoutes.quote;
-  const searchCopy = serviceKind
-    ? thaiServiceMetadata[serviceKind]
-    : isQuote ? thaiSearchCopy.quote : isFreight ? thaiSearchCopy.freight : thaiSearchCopy.home;
 
   useEffect(() => {
     document.documentElement.lang = 'th';
@@ -205,9 +205,12 @@ export default function ThaiPreview({
 
   return <div className="ddnz-home thai-site" lang="th">
     <a className="ddnz-skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
+    <ThaiPageSchema route={page} />
     <ThaiSiteHeader page={page} />
-    {serviceKind ? <SourcingServicePage kind={serviceKind} locale="th" /> : isFreight ? <ThaiFreightPage /> : isQuote
-      ? <main id="main-content" className="thai-preview"><ThaiInquiry key={query} search={query} liveInquiry={liveInquiry} /></main>
+    {serviceKind ? <SourcingServicePage kind={serviceKind} locale="th" /> : page === thaiRoutes.sourcing || page === thaiRoutes.products
+      ? <LocalizedOverviewContent kind={page === thaiRoutes.products ? 'products' : 'sourcing-services'} locale="th" />
+      : page === thaiRoutes.insights ? <InsightsHub locale="th" /> : isFreight ? <ThaiFreightPage /> : isQuote
+      ? <main id="main-content" className="thai-preview"><ThaiBreadcrumbs route={thaiRoutes.quote} className="thai-wrap pt-5 text-sm" /><ThaiInquiry key={query} search={query} liveInquiry={liveInquiry} /></main>
       : <ThaiHomepageScope.Provider value>
           <HomepageMain><HomepageSections /></HomepageMain>
         </ThaiHomepageScope.Provider>}

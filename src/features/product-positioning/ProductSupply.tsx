@@ -36,7 +36,7 @@ export function ProductSupplyRange(){
  const c=thai ? thaiSupply : supplyPositioning[language];
  const localPath=(path:string,englishOnly=false)=>thai ? thaiHomePath(path) : englishOnly?path:navigationPath(path,language);
  return <section id="product-categories" className="supply-range" aria-labelledby="supply-range-heading"><div className="supply-inner">
-  <div className="supply-range-heading"><div><p className="supply-eyebrow">DDNZ GLOBAL</p><h2 id="supply-range-heading">{c.range}</h2><p>{c.rangeIntro}</p></div><a href={localPath('/products/')} hrefLang={thai ? 'en' : undefined}>{c.catalogue}{thai ? ' (อังกฤษ)' : ''} →</a></div>
+  <div className="supply-range-heading"><div><p className="supply-eyebrow">DDNZ GLOBAL</p><h2 id="supply-range-heading">{c.range}</h2><p>{c.rangeIntro}</p></div><a href={localPath('/products/')} hrefLang={thai ? 'th' : undefined}>{c.catalogue} →</a></div>
   <div className="supply-product-grid">{products.map((p,index)=>{
    const text=thai ? thaiSupply.products[index] : language==='en'||language==='zh'?p[language]:roleExtras[language]!.products[index],Icon=p.icon||BatteryCharging;
    const href=p.path?localPath(p.path,p.englishOnly):buildQuoteHref({intent:'Product Sourcing',language,source:'home_product_'+p.id,subcategory:p.en[0]});

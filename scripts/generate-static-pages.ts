@@ -1,6 +1,5 @@
-import { thaiPreviewBasePath, thaiPreviewDestination, thaiRoutes, thaiServiceKind } from '../src/features/thai-preview/routes.mjs';
-import { thaiServiceMetadata } from '../src/features/sourcing-services/thaiCopy';
-import { thaiSearchCopy } from '../src/features/thai-preview/copy';
+import { thaiPreviewBasePath, thaiPreviewDestination, thaiRoutes } from '../src/features/thai-preview/routes.mjs';
+import { thaiPageIdentity } from '../src/features/thai-preview/pageIdentity';
 import { navigationStyles } from './lib/site-shell-styles.mjs';
 import { southConeChineseBuyer } from '../src/features/freight/southConeChineseBuyer';
 import { kitchenHeroItems } from '../src/features/commercial-kitchen/data/catalogueNavigation.mjs';
@@ -882,6 +881,7 @@ const sourceHtmlPath = path.join(distDir, 'index.html');
 
 // Helper to replace or inject tags securely in the HTML string
 const thaiRelease = process.env.VITE_DDNZ_THAI_RELEASE === '1';
+const thaiSourceLanguages = new Map<string, readonly string[]>();
 
 function thaiAlternate(relPath: string) {
   const thaiPath = thaiRelease ? thaiPreviewDestination('/' + relPath) : undefined;
@@ -1019,13 +1019,14 @@ function injectSeoMeta(
     : ptTrLocalizedPages.has(relPath)
       ? ['en', 'zh-cn', 'ru', 'fr', 'es', 'ar', 'pt', 'tr']
       : ['en', 'zh-cn', 'ru', 'fr', 'es', 'ar'];
-  const alternates: Array<{ hrefLang: string; href: string }> = articleHreflang?.alternates || alternateLanguages.map((code) => ({
+  const publishedLocales = thaiSourceLanguages.get(relPath) ?? alternateLanguages;
+  const alternates: Array<{ hrefLang: string; href: string }> = articleHreflang?.alternates || publishedLocales.map((code) => ({
     hrefLang: code === 'pt' && relPath === 'shipping-from-china-to-brazil' ? 'pt-BR' : normalizeArticleLocale(code),
     href: localizedSiteUrl(code, relPath),
   }));
   if (thai) alternates.push(thai);
   const defaultUrl = articleHreflang?.xDefaultUrl
-    || localizedSiteUrl(alternateLanguages.includes('en') ? 'en' : lang, relPath);
+    || localizedSiteUrl(publishedLocales.includes('en') ? 'en' : thai ? publishedLocales[0] : lang, relPath);
   const newHreflangTags = `
     <!-- Language alternates -->
     <link rel="alternate" hreflang="x-default" href="${defaultUrl}" />
@@ -1039,21 +1040,7 @@ ${alternates.map((alternate) => `    <link rel="alternate" hreflang="${alternate
   // Inject the new page-specific ones before </head>
   output = output.replace(/<\/head>/i, `${newHreflangTags}</head>`);
 
-  if (lang === 'th' && !relPath.startsWith('blog/')) {
-    const type = relPath === 'get-a-quote' ? 'ContactPage' : 'WebPage';
-    const schema = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': type,
-      '@id': canonicalUrl + '#webpage',
-      url: canonicalUrl,
-      name: seo.title,
-      description: optimizedDesc,
-      inLanguage: 'th',
-      isPartOf: { '@id': 'https://www.ddnzglobal.com/#website' },
-    }).replace(/</g, '\\u003c');
-    return output.replace('</head>', () => `<script id="schema-jsonld-static-page" type="application/ld+json">${schema}</script>
-</head>`);
-  }
+  if (lang === 'th' && !relPath.startsWith('blog/')) return output;
 
   // 5. Add crawlable route-level structured data to the static HTML. React
   // enhances this after hydration, but search engines should not need to run
@@ -2129,7 +2116,10 @@ function run() {
       const matches = allPaths.filter(entry => entry.path === base);
       if (matches.length !== 1) throw new Error(`Expected a single language group for ${route}`);
       const entry = matches[0];
-      entry.languages = [...(entry.languages || languages), 'th'];
+      const existingLocales = entry.languages || languages;
+      if (new Set(existingLocales).size < 2) throw new Error(`Thai equivalent requires an existing multilingual group: ${route}`);
+      thaiSourceLanguages.set(base, existingLocales);
+      entry.languages = [...existingLocales, 'th'];
     }
   }
 
@@ -2139,8 +2129,7 @@ function run() {
       if (lang === 'th' && !entry.path.startsWith('blog/')) {
         const thai = thaiPreviewDestination('/' + entry.path);
         if (!thai) throw new Error(`No Thai content for ${entry.path}`);
-        const kind = thaiServiceKind(thai) as keyof typeof thaiServiceMetadata | undefined;
-        const copy = kind ? thaiServiceMetadata[kind] : thaiSearchCopy[thai === thaiRoutes.home ? 'home' : thai === thaiRoutes.freight ? 'freight' : 'quote'];
+        const { meta: copy } = thaiPageIdentity(thai);
         const target = path.join(distDir, thai);
         fs.mkdirSync(target, { recursive: true });
         fs.writeFileSync(path.join(target, 'index.html'), injectSeoMeta(originalHtml, lang, entry.path, {
@@ -2357,7 +2346,8 @@ function run() {
       const thai = thaiAlternate(entry.path);
       const loc = routePost ? articleAbsoluteUrl(routePost) : lang === 'th' && thai ? thai.href : localizedSiteUrl(lang, entry.path);
       const alternateLanguages = entry.path===inductionRelPath?overviewLanguages:entry.path===hotCookingRelPath?['zh-cn']:entry.path==='sourcing/electric-scooter-spare-parts-from-china'?overviewLanguages:entry.path===ddpPath?['en','zh-cn','es','fr','ru','ar','pt','tr']:['sourcing/home-energy-storage-from-china','sourcing/electric-bicycles-from-china','sourcing/electric-tricycles-from-china','sourcing/electric-utility-vehicles-from-china','sourcing/portable-power-stations-from-china','sourcing/electric-scooters-from-china'].includes(entry.path)?overviewLanguages:(['products','sourcing-services'].includes(entry.path) || foodProcessingRoutes.includes('/'+entry.path) || kitchenCategories.some(c=>c.path===`/${entry.path}/`) || restaurantPackagePaths.includes('/'+entry.path) || '/'+entry.path===audioPath || ('/'+entry.path===filmGuidePath || entry.path.startsWith('screen-protectors/guides/') || entry.path==='screen-protectors/videos') || '/'+entry.path===refrigerationPath || buyerGuideForPath('/'+entry.path)) ? overviewLanguages : hasProductTranslation(`/${entry.path}`, 'en') ? overviewLanguages : entry.path.startsWith('blog/') ? [lang] : (entry.languages || languages);
-      const alternates: Array<{ hrefLang: string; href: string }> = articleHreflang?.alternates || alternateLanguages.filter(code => code !== 'th').map((code) => ({
+      const publishedLocales = thaiSourceLanguages.get(entry.path) ?? alternateLanguages;
+      const alternates: Array<{ hrefLang: string; href: string }> = articleHreflang?.alternates || publishedLocales.filter(code => code !== 'th').map((code) => ({
         hrefLang: code === 'pt' && entry.path === 'shipping-from-china-to-brazil' ? 'pt-BR' : normalizeArticleLocale(code),
         href: localizedSiteUrl(code, entry.path),
       }));
@@ -2370,7 +2360,7 @@ function run() {
       xml += '  <url>\n';
       xml += `    <loc>${loc}</loc>\n`;
       const defaultUrl = articleHreflang?.xDefaultUrl
-        || localizedSiteUrl(alternateLanguages.includes('en') ? 'en' : lang, entry.path);
+        || localizedSiteUrl(publishedLocales.includes('en') ? 'en' : thai ? publishedLocales[0] : lang, entry.path);
       xml += `    <xhtml:link rel="alternate" hreflang="x-default" href="${defaultUrl}" />\n`;
       alternates.forEach((alternate) => {
         xml += `    <xhtml:link rel="alternate" hreflang="${alternate.hrefLang}" href="${alternate.href}" />\n`;

@@ -1,4 +1,5 @@
 import React from 'react';
+import { thaiInternalLink } from '../thai-preview/routes.mjs';
 import { navigationPath } from '../../lib/productLanguageRouting';
 import { startupCopy, startupRoutes } from './startup-copy.mjs';
 
@@ -14,12 +15,29 @@ const detailPaths = [
 ];
 const language = locale => locale === 'zh-cn' ? 'zh' : locale;
 
+const thaiStartupLinks = [
+ 'วางแผนอุปกรณ์สำหรับเปิดร้านอาหาร',
+ 'จัดชุดอุปกรณ์ครัวตามงบ',
+ 'เลือกฟิล์มกันมองสำหรับร้านมือถือ',
+ 'เลือกสินค้าอุปกรณ์มือถือสำหรับล็อตแรก',
+ 'เลือกอุปกรณ์สำหรับเปิดร้านกาแฟขนาดเล็ก',
+ 'วางแผนอุปกรณ์บาร์และร้านค็อกเทล',
+ 'เลือกซื้อลำโพงปาร์ตี้ในงบที่กำหนด',
+ 'วางแผนสั่งเคสมือถือไปขายบนมาร์เก็ตเพลส',
+];
+
 export function StartupBuyingLinks({locale='en'}) {
  const lang=language(locale), copy=startupCopy[lang];
- if(!copy)return null;
+ if(!copy && lang !== 'th')return null;
+ const heading = lang==='th' ? 'วางแผนสั่งสินค้าล็อตแรกตามประเภทธุรกิจ' : copy.heading;
+ const labels = lang==='th' ? thaiStartupLinks : copy.items.map(item=>item[0]);
  return <section data-startup-links="true" className="mx-auto max-w-7xl px-5 py-12 text-slate-900" dir={lang==='ar'?'rtl':'ltr'} aria-labelledby="startup-links-title">
-  <h2 id="startup-links-title" className="text-3xl font-bold">{copy.heading}</h2>
-  <div className="mt-6 grid gap-4 md:grid-cols-2">{copy.items.map((item,i)=><a key={startupRoutes[i][1]} className="rounded-xl border border-slate-300 bg-white p-5 font-semibold text-purple-900 underline underline-offset-4" href={`${navigationPath(startupRoutes[i][0],lang)}#${startupRoutes[i][1]}`}>{item[0]} →</a>)}</div>
+  <h2 id="startup-links-title" className="text-3xl font-bold">{heading}</h2>
+  <div className="mt-6 grid gap-4 md:grid-cols-2">{labels.map((label,i)=>{
+   const [path, anchor] = startupRoutes[i];
+   const link = lang==='th' ? thaiInternalLink(path+'#'+anchor) : {href:navigationPath(path,lang)+'#'+anchor};
+   return <a key={anchor} className="rounded-xl border border-slate-300 bg-white p-5 font-semibold text-purple-900 underline underline-offset-4" {...link}>{label}{link.hrefLang==='en'?' (ภาษาอังกฤษ)':''} →</a>;
+  })}</div>
  </section>;
 }
 

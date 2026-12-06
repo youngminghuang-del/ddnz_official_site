@@ -4,6 +4,7 @@ import csv
 import json
 import re
 import xml.etree.ElementTree as ET
+from collections import defaultdict
 from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
@@ -103,6 +104,10 @@ class Page(HTMLParser):
         self.nontext = 0
         self.title = []
         self.description = ""
+        self.crumbs = []
+        self.crumb_item = None
+        self.crumb_nav = False
+        self.duplicate_alternates = set()
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -110,6 +115,10 @@ class Page(HTMLParser):
             self.lang = a.get("lang", "")
         if tag == "head":
             self.in_head = True
+        if tag == "nav" and "data-thai-breadcrumb" in a:
+            self.crumb_nav = True
+        if self.crumb_nav and (tag == "a" or a.get("aria-current") == "page"):
+            self.crumb_item = (tag, a.get("href"), [])
         if tag == "title" and self.in_head:
             self.in_title = True
         if tag in {"script", "style"}:
@@ -124,7 +133,10 @@ class Page(HTMLParser):
         if tag == "link" and a.get("rel") == "canonical":
             self.canonicals.append(a.get("href"))
         if tag == "link" and a.get("rel") == "alternate" and a.get("hreflang"):
-            self.alternates[a["hreflang"].lower()] = a.get("href")
+            language = a["hreflang"].lower()
+            if language in self.alternates:
+                self.duplicate_alternates.add(language)
+            self.alternates[language] = a.get("href")
         if tag == "meta" and a.get("name") == "robots":
             self.robots.append(a.get("content", ""))
         if tag == "meta" and a.get("name") == "description":
@@ -135,6 +147,12 @@ class Page(HTMLParser):
             self.links.append((a["href"], a.get("hreflang", "").lower(), bool(self.main_depth)))
 
     def handle_endtag(self, tag):
+        if self.crumb_item and tag == self.crumb_item[0]:
+            _, path, text = self.crumb_item
+            self.crumbs.append(("".join(text).strip(), path))
+            self.crumb_item = None
+        if tag == "nav" and self.crumb_nav:
+            self.crumb_nav = False
         if tag == "main" and self.main_depth:
             self.main_depth -= 1
         if tag == "head":
@@ -145,10 +163,51 @@ class Page(HTMLParser):
             self.nontext -= 1
 
     def handle_data(self, data):
+        if self.crumb_item:
+            self.crumb_item[2].append(data)
         if self.main_depth and not self.nontext:
             self.main_text.append(data)
         if self.in_title:
             self.title.append(data)
+
+
+def schema_checks(path, html, page, family):
+    try:
+        scripts = re.findall(
+            r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
+            html, re.I | re.S,
+        )
+        graphs = [json.loads(script) for script in scripts]
+        nodes = [node for graph in graphs for node in graph.get("@graph", [graph])]
+    except (ValueError, TypeError, AttributeError):
+        return ["malformed JSON-LD"]
+    url = SITE + path
+    entity = [node for node in nodes if node.get("url") == url and node.get("inLanguage") == "th"]
+    if len(entity) != 1:
+        return ["expected exactly one Thai page entity at its canonical URL"]
+    issues = []
+    page_entity = entity[0]
+    breadcrumbs = [node for node in nodes if node.get("@type") == "BreadcrumbList"]
+    if path == "/th/":
+        if breadcrumbs or page.crumbs:
+            issues.append("homepage must have no ancestry trail")
+    elif len(breadcrumbs) != 1 or len(page.crumbs) < 2:
+        issues.append("missing or duplicate breadcrumb trail")
+    else:
+        breadcrumb = breadcrumbs[0]
+        positions = [
+            {"@type": "ListItem", "position": order, "name": name, "item": urljoin(url, href or url)}
+            for order, (name, href) in enumerate(page.crumbs, 1)
+        ]
+        if breadcrumb.get("itemListElement") != positions or page_entity.get("breadcrumb") != {"@id": breadcrumb.get("@id")}:
+            issues.append("visible Thai breadcrumb and structured breadcrumb differ")
+        if page.crumbs[-1][1] is not None:
+            issues.append("current breadcrumb links to itself")
+    if family in {"freight services", "freight routes", "buyer services"} and path != "/th/sourcing-services/":
+        services = [node for node in nodes if node.get("@type") == "Service"]
+        if len(services) != 1 or page_entity.get("mainEntity") != {"@id": services[0].get("@id")}:
+            issues.append("expected one Service connected to the Thai page entity")
+    return issues
 
 
 def audit(candidate_root, production, groups, index):
@@ -161,11 +220,15 @@ def audit(candidate_root, production, groups, index):
         page.feed(source.read_text(encoding="utf-8"))
         return page
 
+    contextual_inbound = defaultdict(set)
+    source_switches = defaultdict(set)
     thai_chars = re.compile(r"[ก-๛]")
     issues = []
     english_handoffs = set()
     for path in sorted(production.keys() - index.keys()):
         issues.append((path, "production URL missing from candidate sitemap"))
+    for unexpected in sorted(path for path in index if path.startswith("/th/") and path not in groups):
+        issues.append((unexpected, "Thai URL outside the existing multilingual scope"))
     for thai, group in groups.items():
         if thai not in index:
             issues.append((thai, "Thai URL missing from candidate sitemap"))
@@ -174,6 +237,11 @@ def audit(candidate_root, production, groups, index):
         if page is None:
             issues.append((thai, "missing static HTML"))
             continue
+        if group["family"] != "articles":
+            html = (candidate_root / thai.lstrip("/") / "index.html").read_text(encoding="utf8")
+            issues.extend((thai, issue) for issue in schema_checks(thai, html, page, group["family"]))
+        if page.duplicate_alternates:
+            issues.append((thai, "duplicate HTML hreflang"))
         h1_count = page.h1_count if group["family"] == "articles" else page.main_h1
         if page.lang != "th" or page.main_count != 1 or h1_count != 1:
             issues.append((thai, "expected Thai document language, one main, and one static H1"))
@@ -191,6 +259,10 @@ def audit(candidate_root, production, groups, index):
                 not existing or existing.alternates.get("th") != SITE + thai or
                 index.get(path, {}).get("th") != thai):
                 issues.append((thai, f"no reciprocal Thai alternate for {path}"))
+            elif any(urljoin(SITE + path, href) == SITE + thai for href, _, _ in existing.links):
+                source_switches[thai].add(path)
+            else:
+                issues.append((thai, f"language switch is missing from {path}"))
         equivalent = set(page.alternates.values())
         for href, lang, within_main in page.links:
             absolute = urlsplit(urljoin(SITE + thai, href))
@@ -210,11 +282,25 @@ def audit(candidate_root, production, groups, index):
                     issues.append((thai, f"broken Thai link: {href}"))
                 elif absolute.fragment and unquote(absolute.fragment) not in translated.anchor_ids:
                     issues.append((thai, f"Thai anchor absent from the static target: {href}"))
+                elif within_main and target_path != thai:
+                    contextual_inbound[target_path].add(thai)
             elif within_main and SITE + target_path not in equivalent:
                 local = "/th" + base(target_path)
+                if translated is None and local in groups:
+                    issues.append((thai, f"missing fallback page: {href}"))
                 if local in groups:
-                    english_handoffs.add((thai, href, lang or "unspecified"))
-    return issues, sorted(english_handoffs)
+                    local_page = load(local) if local in index else None
+                    if local_page and (not absolute.fragment or unquote(absolute.fragment) in local_page.anchor_ids):
+                        issues.append((thai, f"existing Thai destination bypassed: {href}"))
+                    else:
+                        english_handoffs.add((thai, href, lang or "unspecified"))
+    inbound = {}
+    for thai in sorted(set(groups) & set(index)):
+        inbound[thai] = {
+            "other_language_switches": sorted(source_switches[thai]),
+            "thai_contextual_sources": sorted(contextual_inbound[thai]),
+        }
+    return issues, sorted(english_handoffs), inbound
 
 
 def main():
@@ -226,8 +312,10 @@ def main():
     args = parser.parse_args()
     production = sitemap(args.production_sitemap)
     index = sitemap(args.candidate / "sitemap.xml")
-    groups = production_groups(production)
-    issues, handoffs = audit(args.candidate, production, groups, index)
+    all_groups = production_groups(production)
+    groups = {route: group for route, group in all_groups.items() if len(group["members"]) > 1}
+    excluded = {route: group for route, group in all_groups.items() if route not in groups}
+    issues, handoffs, inbound = audit(args.candidate, production, groups, index)
     args.output.mkdir(parents=True, exist_ok=True)
     counts = {}
     with (args.output / "泰语页面清单.csv").open("w", encoding="utf-8-sig", newline="") as file:
@@ -241,15 +329,19 @@ def main():
                              " | ".join(match["members"])])
     report = {
         "production_urls": len(production),
-        "production_groups": len(groups),
+        "production_groups": len(all_groups),
+        "scope_groups": len(groups),
+        "excluded_single_language_articles": sum(group["family"] == "articles" for group in excluded.values()),
+        "excluded_single_language_pages": sorted(group["source"] for group in excluded.values() if group["family"] != "articles"),
         "thai_in_candidate": sum(route in index for route in groups),
         "groups_by_family": counts,
         "candidate_routes_outside_production": sorted(set(index) - set(production) - set(groups)),
         "issues": sorted(set(issues)),
         "thai_content_links_outside_thai": handoffs,
+        "thai_inbound_links": inbound,
     }
     (args.output / "覆盖与链接检查.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
-    print(json.dumps({k: v for k, v in report.items() if k not in {"issues", "thai_content_links_outside_thai"}},
+    print(json.dumps({k: v for k, v in report.items() if k not in {"issues", "thai_content_links_outside_thai", "thai_inbound_links"}},
                      ensure_ascii=False, indent=2))
     print(f"{len(report['issues'])} coverage issues, {len(handoffs)} Thai content links to other language pages.")
     if not args.inventory and (issues or handoffs):

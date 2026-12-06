@@ -2,9 +2,30 @@ import { Maximize2 } from 'lucide-react';
 import type { SourcingServiceLocale } from './copy';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { servicePhotos, type ServicePhotoId } from './servicePhotoSelection';
-import { photoLabels, servicePhotoAlt } from './servicePhotoCopy';
+import { photoLabels, servicePhotoAlt, thaiPhotoLabels } from './servicePhotoCopy';
 
 const thaiPhotoDescriptions: Partial<Record<ServicePhotoId, string>> = {
+  '02': 'พนักงานบนสายประกอบลำโพง',
+  '04': 'พื้นที่ผลิตฟิล์มกันรอยของ DZColors',
+  '05': 'เครื่องและแท่นจับสำหรับพิมพ์ลายเคสมือถือ',
+  '08': 'ชั่งน้ำแข็งที่ได้ระหว่างทดสอบกำลังผลิต',
+  '09': 'ทีมงานกำลังตรวจรายละเอียดและสเปกที่ผู้ซื้อต้องการ',
+  '11': 'ตรวจอุปกรณ์ที่ติดตั้งเทียบกับสเปก',
+  '12': 'ตรวจบรรจุภัณฑ์และกล่องนอก',
+  '13': 'ผลิตอุปกรณ์ครัวร้านอาหารในโรงงาน',
+  '21': 'พนักงานโกดังนับกล่องบนพาเลต',
+  '22': 'เคสโทรศัพท์ที่แยกตามรุ่น',
+  '23': 'ตัวอย่างเคสโทรศัพท์ในตู้แสดงสินค้า',
+  '29': 'บรรทุกกล่องอุปกรณ์มือถือเข้าตู้',
+  '30': 'พนักงานตรวจสินค้าบริเวณประตูตู้',
+  '33': 'สินค้าภายในตู้ที่บรรทุกแล้ว',
+  '36': 'ดุมล้อที่แพ็กและยึดบนพาเลต',
+  '37': 'พื้นที่ทำงานในสำนักงาน DDNZ',
+  '38': 'ภาพทีม DDNZ',
+  '42': 'ตู้สินค้าบนรถไฟในอาคารถ่ายลำที่อาลาซานโข่ว',
+  '46': 'ตัวอย่างการจัดชุดอุปกรณ์ครัวร้านอาหาร',
+  '49': 'พนักงานเก็บรายละเอียดหมวกในโรงงาน',
+  '52': 'ชั่งตัวอย่างที่จับโทรศัพท์แม่เหล็กสี่แบบด้วยวิธีเดียวกัน',
   '01': 'พื้นที่ผลิตอุปกรณ์ครัวร้านอาหาร',
   '07': 'ตรวจฟิล์มกันรอยใต้โคมไฟที่โรงงาน',
   '24': 'ถ่ายภาพสิ่งของภายในกล่องเพื่อบันทึกการตรวจ',
@@ -21,13 +42,15 @@ export function servicePhotoDescription(id: ServicePhotoId, language: SourcingSe
     : servicePhotoAlt[id][alternateLanguages[language]];
 }
 
-export default function ServicePhotoStrip({ ids, slot, layout = 'standard' }: {
+export default function ServicePhotoStrip({ ids, slot, layout = 'standard', locale }: {
+  locale?: SourcingServiceLocale;
   ids: readonly ServicePhotoId[];
   slot: string;
   layout?: 'standard' | 'compact' | 'reference' | 'inset';
 }) {
-  const { language } = useLanguage();
-  const labels = photoLabels[language];
+  const { language: siteLanguage } = useLanguage();
+  const language = locale ?? siteLanguage;
+  const labels = language === 'th' ? thaiPhotoLabels : photoLabels[language];
   const sizes = {
     compact: '(max-width: 640px) 44vw, (max-width: 1000px) 23vw, 320px',
     inset: '(max-width: 760px) 192px, 280px',

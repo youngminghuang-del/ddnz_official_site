@@ -34,6 +34,13 @@ export const servicePhotoAlt: Record<ServicePhotoId, TranslatedPhoto> = {
   '52': ['Pesaje de cuatro soportes magnéticos con el mismo método', 'Pesée de quatre supports magnétiques selon la même méthode', 'Четыре магнитные подставки взвешены одним методом', 'وزن أربع عينات حوامل مغناطيسية بالطريقة نفسها', 'Pesagem de quatro suportes magnéticos pelo mesmo método', 'Dört manyetik telefon standının aynı yöntemle tartılması'],
 };
 
+export const thaiPhotoLabels = {
+  kind: ['ขนส่งทางเรือ', 'ขนส่งทางอากาศ', 'ขนส่งทางรถไฟ'],
+  open: 'เปิดภาพขนาดเต็ม',
+  mobile: 'อุปกรณ์เสริมมือถือ',
+  kitchen: 'อุปกรณ์ครัวร้านอาหาร',
+};
+
 export const photoLabels: Record<Language, {
   kind: [sea: string, air: string, rail: string];
   open: string;

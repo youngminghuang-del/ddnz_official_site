@@ -35,6 +35,7 @@ import { buildQuoteHref } from '../lib/quoteLinks';
 import type { QuoteIntent } from '../lib/quoteLinks';
 import { trackEvent } from '../lib/utils';
 
+import { ThaiBreadcrumbs } from '../features/thai-preview/pageIdentity';
 import { thaiServiceShared, thaiServiceMetadata } from '../features/sourcing-services/thaiCopy';
 import { serviceCopy, type SourcingServiceKind, type SourcingServiceLocale } from '../features/sourcing-services/copy';
 export type { SourcingServiceKind } from '../features/sourcing-services/copy';
@@ -185,7 +186,7 @@ export default function SourcingServicePage({ kind, locale }: { kind: SourcingSe
         canonicalPath={canonicalPath}
         image={config.image}
       />}
-      <SchemaMarkup type="Service" data={{
+      {!thai && <><SchemaMarkup type="Service" data={{
         name: copy.eyebrow,
         serviceType: copy.eyebrow,
         description,
@@ -198,7 +199,7 @@ export default function SourcingServicePage({ kind, locale }: { kind: SourcingSe
       <SchemaMarkup type="BreadcrumbList" data={{ items: breadcrumbs ? breadcrumbs.map(({ name, path }) => ({ name, url: `https://www.ddnzglobal.com${path}` })) : [
         { name: shared.home, url: `https://www.ddnzglobal.com${localePrefix[language] || '/'}` },
         { name: copy.eyebrow, url: `https://www.ddnzglobal.com${canonicalPath}` },
-      ] }} />
+      ] }} /></>}
 
       {!thai && <SourcingHomepageNav />}
 
@@ -211,17 +212,18 @@ export default function SourcingServicePage({ kind, locale }: { kind: SourcingSe
           <div className="sd-hero-wash absolute inset-0 bg-[radial-gradient(circle_at_18%_8%,rgba(118,60,156,.34),transparent_35rem),radial-gradient(circle_at_92%_88%,rgba(201,79,47,.24),transparent_28rem)]" aria-hidden="true" />
           <div className="sd-hero-inner relative mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1.05fr_.75fr] lg:items-center lg:px-8 lg:py-24">
             <div>
-              <nav aria-label={thai ? 'เส้นทางเมนู' : 'Breadcrumb'} className="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-300">
+              {thai ? <ThaiBreadcrumbs route={location.pathname.replace(/\/?$/, '/')} className="text-xs font-bold text-slate-300" /> :
+              <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-300">
                 {breadcrumbs ? breadcrumbs.map(({ name, path }, index) => (
                   <span key={path} className="inline-flex gap-2">
                     {index > 0 && <span aria-hidden="true">/</span>}
                     {index === breadcrumbs.length - 1 ? <span aria-current="page">{name}</span> : <Link to={path}>{name}</Link>}
                   </span>
                 )) : <>
-                <Link to={localePrefix[language] || '/'} reloadDocument={thai} className="hover:text-white">{shared.home}</Link>
-                <span aria-hidden="true">/</span><Link to={thai ? '/sourcing-services/' : `${localePrefix[language]}/sourcing-services/`} reloadDocument={thai} hrefLang={thai ? 'en' : undefined}>{shared.services}{thai ? ' (อังกฤษ)' : ''}</Link>
+                <Link to={localePrefix[language] || '/'} className="hover:text-white">{shared.home}</Link>
+                <span aria-hidden="true">/</span><Link to={`${localePrefix[language]}/sourcing-services/`}>{shared.services}</Link>
                 </>}
-              </nav>
+              </nav>}
               {!aligned && <div className="mt-8"><DdnzEyebrow icon={ServiceIcon} dark={!aligned}>{copy.eyebrow}</DdnzEyebrow></div>}
               <h1 className="mt-5 max-w-[18ch] text-[clamp(2.5rem,5.5vw,4.75rem)] font-black leading-[1.02] tracking-[-0.055em] text-balance">{copy.title}</h1>
               <p className="mt-6 max-w-2xl text-base font-medium leading-8 text-slate-200 sm:text-lg">{copy.intro}</p>
@@ -257,7 +259,7 @@ export default function SourcingServicePage({ kind, locale }: { kind: SourcingSe
           </div>
         </header>
         {aligned && <nav className="sd-service-nav" aria-label={shared.services}>
-          <Link to={thai ? '/sourcing-services/' : `${localePrefix[language]}/sourcing-services/`} reloadDocument={thai} hrefLang={thai ? 'en' : undefined}>{shared.services}{thai ? ' (อังกฤษ)' : ''} ↗</Link>
+          <Link to={`${localePrefix[language]}/sourcing-services/`} reloadDocument={thai}>{shared.services} ↗</Link>
           {(Object.keys(serviceConfig) as SourcingServiceKind[]).map((service) => <Link key={service} aria-current={kind === service ? 'page' : undefined} to={`${localePrefix[language]}/sourcing-services/${service}/`} reloadDocument={thai}>{serviceCopy[service][language].eyebrow}</Link>)}
         </nav>}
 

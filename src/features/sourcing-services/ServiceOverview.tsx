@@ -2,13 +2,15 @@ import { ArrowRight, ClipboardCheck, Factory, SearchCheck, Ship } from 'lucide-r
 import { canonicalSitePath } from '../../lib/notionArticleRouting';
 import { navigationPath } from '../../lib/productLanguageRouting';
 import { trackEvent } from '../../lib/analytics';
-import type { Language } from '../../i18n/translations';
+import type { SourcingServiceLocale } from './copy';
+import { thaiServiceOverview } from './thaiCopy';
+import { thaiInternalLink } from '../thai-preview/routes.mjs';
 import { factoryGalleryCopy } from '../product-positioning/homeFactoryGalleryCopy';
 import { entryKeywords } from '../search-intent/entry-keywords.mjs';
 import { serviceOverviewCopy, type ServicePath } from './serviceOverviewCopy';
 import ServicePhotoStrip, { servicePhotoDescription } from './ServicePhotoStrip';
 import { servicePhotoPlacement, servicePhotos } from './servicePhotoSelection';
-import { photoLabels } from './servicePhotoCopy';
+import { photoLabels, thaiPhotoLabels } from './servicePhotoCopy';
 import './service-overview.css';
 
 const wholesaleQuote = '/get-a-quote/?leadGoal=Product+Sourcing&source=sourcing_services';
@@ -39,28 +41,32 @@ function recordServiceAction(action: ServicePath, placement: 'hero' | 'service_c
   });
 }
 
-export default function ServiceOverview({ language }: { language: Language }) {
-  const copy = serviceOverviewCopy[language];
-  const href = (path: string) => canonicalSitePath(navigationPath(path, language));
-  const factory = factoryGalleryCopy[language];
+export default function ServiceOverview({ language }: { language: SourcingServiceLocale }) {
+  const copy = language === 'th' ? thaiServiceOverview : serviceOverviewCopy[language];
+  const link = (path: string) => language === 'th'
+    ? thaiInternalLink(path)
+    : { href: canonicalSitePath(navigationPath(path, language)), hrefLang: undefined };
+  const title = language === 'th' ? 'บริการจัดซื้อจากจีนสำหรับร้านค้าส่งและผู้นำเข้า' : entryKeywords[language].servicesTitle;
+  const photoKinds = language === 'th' ? thaiPhotoLabels.kind : photoLabels[language].kind;
+  const factoryTitle = language === 'th' ? 'ดูภาพการผลิตจริงในโรงงาน' : factoryGalleryCopy[language].title;
 
   return (
     <>
       <header className="service-overview-hero ddnz-ribbon-surface" aria-labelledby="service-overview-title">
         <div className="service-overview-layout">
           <div>
-            <h1 id="service-overview-title">{entryKeywords[language].servicesTitle}</h1>
+            <h1 id="service-overview-title">{title}</h1>
             <p>{copy.intro}</p>
             <div className="service-overview-actions">
-              <a className="service-overview-primary" href={href(wholesaleQuote)} onClick={() => recordServiceAction('wholesale', 'hero')}>
+              <a className="service-overview-primary" {...link(wholesaleQuote)} onClick={() => recordServiceAction('wholesale', 'hero')}>
                 {copy.wholesale} <ArrowRight size={18} aria-hidden="true" />
               </a>
-              <a className="service-overview-secondary" href={href(supplierSearch)} onClick={() => recordServiceAction('supplier_search', 'hero')}>
+              <a className="service-overview-secondary" {...link(supplierSearch)} onClick={() => recordServiceAction('supplier_search', 'hero')}>
                 {copy.cards.supplier_search[2]}
               </a>
             </div>
           </div>
-          <a className="service-overview-photo" data-service-photo-slot="hero-1" href={href('/#preview-accountability')}>
+          <a className="service-overview-photo" data-service-photo-slot="hero-1" {...link('/#preview-accountability')}>
             <img
               src={heroPhoto.src}
               srcSet={heroPhoto.srcSet}
@@ -71,7 +77,7 @@ export default function ServiceOverview({ language }: { language: Language }) {
               alt={servicePhotoDescription(heroId, language)}
               data-service-photo={heroId}
             />
-            <span>{factory.title} <ArrowRight size={18} aria-hidden="true" /></span>
+            <span>{factoryTitle} <ArrowRight size={18} aria-hidden="true" /></span>
           </a>
         </div>
       </header>
@@ -89,8 +95,8 @@ export default function ServiceOverview({ language }: { language: Language }) {
                   <ul>
                     {paths.map((path, linkIndex) => (
                       <li key={path}>
-                        <a href={href(path)} onClick={() => recordServiceAction(id, 'service_cards', linkIndex)}>
-                          {labels[linkIndex]} <ArrowRight size={16} aria-hidden="true" />
+                        <a {...link(path)} onClick={() => recordServiceAction(id, 'service_cards', linkIndex)}>
+                          {labels[linkIndex]}{link(path).hrefLang === 'en' ? ' (ภาษาอังกฤษ)' : ''} <ArrowRight size={16} aria-hidden="true" />
                         </a>
                       </li>
                     ))}
@@ -99,8 +105,8 @@ export default function ServiceOverview({ language }: { language: Language }) {
                 <div className={`service-card-photos service-card-photos--${id}`}>
                   {photoSlots.map(index => (
                     <div className="service-card-photo-group" key={index}>
-                      <ServicePhotoStrip ids={servicePhotoPlacement.services[index]} slot={`services-${index + 1}`} layout="compact" />
-                      {id === 'freight' && <p className="service-card-photo-label">{photoLabels[language].kind[index - 6]}</p>}
+                      <ServicePhotoStrip ids={servicePhotoPlacement.services[index]} slot={`services-${index + 1}`} layout="compact" locale={language} />
+                      {id === 'freight' && <p className="service-card-photo-label">{photoKinds[index - 6]}</p>}
                     </div>
                   ))}
                 </div>
