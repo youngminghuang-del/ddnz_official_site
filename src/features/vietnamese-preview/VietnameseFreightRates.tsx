@@ -2,7 +2,6 @@ import FreightRatePreview, { type FreightRatePresentation } from '../freight/rat
 import { MarketRateOverview } from '../freight/candidate-markets/MarketGuides';
 import type { StandardCandidateCountry } from '../freight/candidate-markets/model';
 import { vietnamDestination, vietnameseQuoteHref } from './quoteContext';
-import '../freight/rates/rates.css';
 
 const origins: Record<string, string> = {
   NANSHA: 'Nam Sa (Quảng Châu)', SHEKOU: 'Xà Khẩu (Thâm Quyến)', YANTIAN: 'Diêm Điền (Thâm Quyến)',

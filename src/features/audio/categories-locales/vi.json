@@ -1,0 +1,54 @@
+{
+  "names": ["Tai nghe", "Loa để bàn và loa máy tính", "Loa di động và ngoài trời", "Loa tiệc và karaoke", "Loa hi-fi gia đình và loa kệ sách"],
+  "titles": [
+    "Đặt mua sỉ tai nghe từ Trung Quốc",
+    "Đặt mua sỉ loa để bàn và loa máy tính từ Trung Quốc",
+    "Đặt mua sỉ loa Bluetooth di động từ Trung Quốc",
+    "Đặt mua sỉ loa tiệc và karaoke từ Trung Quốc",
+    "Tìm nguồn loa hi-fi gia đình và loa kệ sách từ Trung Quốc"
+  ],
+  "intros": [
+    "So tai nghe TWS, tai nghe chụp và tai nghe chơi game cho cửa hàng phụ kiện, nhãn riêng và nhà bán trên Amazon. Thử độ vừa, gọi thoại và sạc trước khi chốt nhóm hàng đầu tiên.",
+    "Mua cặp loa USB, soundbar nhỏ và cặp loa có ampli từ Trung Quốc cho cửa hàng máy tính và nhà bán online. Chọn theo chỗ để, cổng kết nối và tổng chi phí hộp bán lẻ.",
+    "Chọn loa Bluetooth từ Trung Quốc cho du lịch, dã ngoại và quà tặng. So loa nhỏ, boombox có tay xách và loa phòng tắm theo cách dùng và cân nặng sau đóng.",
+    "Mua loa tiệc và bộ karaoke từ Trung Quốc cho cửa hàng giải trí và nhà bán Noon hoặc Jumia. So bộ hai micro cỡ nhỏ với loa sự kiện theo công suất định mức và phụ kiện.",
+    "Chọn loa kệ sách có ampli và bộ stereo gia đình từ Trung Quốc cho cửa hàng âm thanh. So cổng nguồn phát, hoàn thiện thùng và kết quả nghe thử cùng điều kiện."
+  ],
+  "packNames": [
+    ["Bộ tai nghe cho cửa hàng phụ kiện", "Bộ ra mắt tai nghe nhãn riêng"],
+    ["Bộ phụ kiện PC phổ thông", "Bộ âm thanh cho bàn làm việc"],
+    ["Bộ loa di động phổ thông", "Bộ loa du lịch và ngoài trời"],
+    ["Bộ quà tặng karaoke gia đình", "Bộ loa tiệc cho đại lý"],
+    ["Bộ stereo chủ động gia đình", "Cấu hình bộ loa kệ sách thụ động"]
+  ],
+  "packBodies": [
+    ["So TWS và tai nghe chụp ở hai mức giá. Chốt mức đặt tối thiểu, số theo màu và hộp riêng từng mẫu.", "Chọn mẫu duyệt, vị trí logo, thiết kế hộp, dây sạc và phương án đệm thay. Duyệt mẫu trước khi in hàng loạt."],
+    ["So cặp USB 2.0 với soundbar nhỏ cho eBay, Shopee hoặc cửa hàng PC. Tách SKU và ghi rõ cổng.", "Ghép cặp loa có ampli với đúng adapter và dây nối hai loa. Kiểm chỗ để, chiều dài dây và bảo vệ từng bộ khi gửi."],
+    ["So loa RGB nhỏ và loa phòng tắm. Giới hạn màu đơn đầu và tính cước theo chiếc có thể bán.", "So boombox và loa có kẹp. Hỏi dây đeo, cáp sạc, thử pin và hồ sơ chống nước theo mẫu."],
+    ["Chốt một loa karaoke nhỏ, hai micro tương thích, dây sạc và hộp quà.", "So loa RGB lớn với karaoke nhỏ. Tách giá micro thay và tính cước kiện hỗn hợp theo thành phố."],
+    ["Chốt cặp loa có ampli, dây nối, điều khiển và adapter. Chỉ thêm dây nguồn phát sau khi kiểm cổng.", "Chọn cặp loa thụ động và ampli riêng. Chốt tương thích điện, dây, phích và bên thử cả hệ thống."]
+  ],
+  "questions": [
+    "Có thể tìm tai nghe nhãn riêng cho Amazon không?",
+    "Cổng USB của loa có luôn truyền âm thanh không?",
+    "So nhà cung cấp loa ngoài trời phổ thông thế nào?",
+    "Công suất quảng cáo cao hơn có luôn tốt hơn không?",
+    "Loa kệ sách chủ động và thụ động thay thế được cho nhau không?"
+  ],
+  "answers": [
+    "Gửi thị trường, mẫu, số lượng và hộp. So mẫu, chứng từ pin và mức đặt logo theo đúng sản phẩm và nơi bán.",
+    "Một số mẫu dùng USB để cấp điện và nhận âm thanh qua giắc 3,5 mm. Gửi danh sách cổng PC và thử mẫu đã chọn.",
+    "Dùng cùng điều kiện thử pin, phụ kiện, hộp và phạm vi cước. Kiểm hồ sơ chống nước của mẫu và tính chi phí giao mỗi chiếc.",
+    "Tách công suất đỉnh với công suất liên tục. So công suất định mức, méo, chế độ pin và micro trên cùng điều kiện.",
+    "Loa chủ động có ampli. Loa thụ động cần ampli rời. Chốt cổng, trở kháng và phạm vi bộ trước khi đặt."
+  ],
+  "ui": ["Âm thanh và loa", "So nhóm sản phẩm", "Lập đơn thử", "Câu hỏi khi mua", "Xem nhóm âm thanh khác", "Yêu cầu báo giá mua sỉ", "Kế hoạch theo kênh bán", "Xem các nhóm âm thanh"],
+  "channel": [
+    "Amazon / eBay · Tai nghe TWS nhãn riêng, hộp bán lẻ và thông số hộp sạc.",
+    "eBay / Shopee / Mercado Libre · Loa USB nhỏ, kết nối PC đã kiểm và đóng bảo vệ từng bộ.",
+    "Jumia / Noon · Loa Bluetooth di động phổ thông, nhiều màu và gom từ Trung Quốc.",
+    "Noon / Jumia / TikTok Shop · Bộ karaoke hai micro và loa tiệc RGB kèm video minh họa.",
+    "Amazon / cửa hàng âm thanh · Cặp loa kệ sách chủ động, thử cổng nguồn phát, chọn cặp mẫu và dự trù điều khiển thay."
+  ],
+  "note": "Các mẫu và cấu hình dùng để hỏi giá. Xác nhận nguồn cung, giá USD hoặc CNY, mức đặt, nhãn, hồ sơ và thời gian theo từng mẫu."
+}

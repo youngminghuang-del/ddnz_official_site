@@ -52,7 +52,10 @@ export const categories = [
     scope: 'Loa kéo, loa karaoke, loa để bàn, tai nghe và mẫu đặt nhãn riêng.',
     details: 'Đối chiếu công suất, loa thành phần, thời lượng pin, kết nối và phụ kiện trong hộp trước khi duyệt mẫu.',
     image: '/images/product-showcase/index/audio-speakers-category.webp',
-    links: [['Xem danh mục âm thanh', '/sourcing/audio-speakers-from-china/']],
+    links: [['Xem danh mục âm thanh', '/sourcing/audio-speakers-from-china/'],
+      ['Tai nghe chụp tai và tai nghe nhét tai', '/sourcing/audio-speakers-from-china/headphones-earbuds/'],
+      ['Loa để bàn và loa máy tính', '/sourcing/audio-speakers-from-china/desktop-pc-speakers/'],
+      ['Loa Hi-Fi và loa bookshelf', '/sourcing/audio-speakers-from-china/home-hifi-bookshelf-speakers/']],
   },
   {
     id: 'mobile-accessories',

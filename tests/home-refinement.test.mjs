@@ -14,7 +14,8 @@ test('homepage reads introduction, field photo, products, then brief in DOM orde
 });
 test('brief is local navigation with preserved intent, category, destination and attribution', () => {
   assert.match(hero, /data-candidate-validated="true" onSubmit=\{\(event\) => \{ event.preventDefault\(\); goToQuote\(intent\); \}\}/);
-  for (const value of ['Product Sourcing', 'Supplier Inspection & Consolidation', 'Freight Export', 'homepage_sourcing_selector', "params.set('dest', market)", 'appendAttribution', 'homepage_intent_submit', 'homepage_category_select']) assert.ok(hero.includes(value), value);
+  for (const value of ['Product Sourcing', 'Supplier Inspection & Consolidation', 'Freight Export', 'homepage_sourcing_selector', 'appendAttribution', 'homepage_intent_submit', 'homepage_category_select']) assert.ok(hero.includes(value), value);
+  assert.match(hero, /params\.set\(vietnamese \? 'destinationText' : 'dest', vietnamese \? vietnameseDestinationNames\[market\] \?\? market : market\)/);
   assert.doesNotMatch(hero, /fetch\(|formspree|method="post"/);
   assert.match(hero, /<Link to=\{canonicalSitePath\('\/products'\)\} hrefLang="en"/);
   assert.equal((hero.match(/href: navigationPath\(/g) || []).length, 4);
