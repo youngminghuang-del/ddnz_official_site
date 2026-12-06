@@ -1,3 +1,4 @@
+import { thaiInternalLink } from '../thai-preview/routes.mjs';
 import { seriesModels, seriesCopy } from '../product-series/models.mjs';
 import { coffeeCopy, coffeePath, coffeePrefix } from './data.mjs';
 
@@ -12,7 +13,7 @@ export default function CoffeeDirectory({
   categoryCard?: boolean;
 }) {
   const copy = coffeeCopy(locale);
-  const path = coffeePrefix(locale) + coffeePath + '/';
+  const path = locale === 'th' ? thaiInternalLink(coffeePath).href : coffeePrefix(locale) + coffeePath + '/';
   const shortcuts = <nav className={compact || categoryCard ? 'coffee-model-shortcuts' : undefined}>
     {coffeeModels.map(model => {
       const anchor = 'series-model-' + model.id;
@@ -43,7 +44,7 @@ export default function CoffeeDirectory({
   }
 
   return <section id="coffee-machine-catalogue" className="coffee-directory">
-    <h2><a href={path}>{copy.nav} ↗</a></h2>
+    <h2><a href={path}>{locale === 'th' ? 'เครื่องชงกาแฟสำหรับคาเฟ่' : copy.nav} ↗</a></h2>
     <p>{seriesCopy(locale).coffeeIntro}</p>
     {shortcuts}
   </section>;

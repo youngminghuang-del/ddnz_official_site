@@ -806,7 +806,7 @@ const countryNames: Record<string, Record<string, string>> = {
 };
 
 for(const country of newMarkets){const m=marketInfo(country);countryNames[country]=Object.fromEntries(['en','zh-cn','es','ar','fr','ru','pt','tr'].map(l=>[l,new Intl.DisplayNames([l==='zh-cn'?'zh-CN':l],{type:'region'}).of(m.iso)!]));seoDataMatrix[`shipping-from-china-to-${country}`]=Object.fromEntries(['en','zh-cn','es','ar','fr','ru','pt','tr'].map(l=>{const x=newMarketMetadata(country,(l==='zh-cn'?'zh':l) as NewMarketLocale);return [l,{title:x.title+' | DDNZ',desc:x.description,keywords:''}];}));}
-seoDataMatrix['shipping-from-china-to-central-africa']=Object.fromEntries(['en','zh-cn','es','ar','fr','ru','pt','tr'].map(l=>{const m=regionPageMetadata('central-africa',(l==='zh-cn'?'zh':l) as NewMarketLocale);return [l,{title:m.title,desc:m.desc,keywords:''}];}));
+seoDataMatrix['shipping-from-china-to-central-africa']=Object.fromEntries(['en','zh-cn','es','ar','fr','ru','pt','tr'].map(l=>{const m=regionPageMetadata('central-africa',(l==='zh-cn'?'zh':l) as Exclude<NewMarketLocale, 'th'>);return [l,{title:m.title,desc:m.desc,keywords:''}];}));
 const countryRouteSlugs = Object.keys(countryNames);
 const candidateRateRows = customerFreightPeriodActive()
  ? validateCustomerFreight(JSON.parse(fs.readFileSync(path.join('public',customerFreightEndpoint),'utf8'))).rows

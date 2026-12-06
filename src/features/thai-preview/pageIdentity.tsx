@@ -1,3 +1,8 @@
+import { buyerGuideForPath, buyerLocales, buyerMeta, buyerGroupPath } from '../buyer-guides/data.mjs';
+import { thaiNewMarketCopy } from '../freight/new-markets/thaiCopy';
+import { coffeeMeta, coffeeCopy } from '../coffee/data.mjs';
+import { getLocalizedKitchenMetadata } from '../commercial-kitchen/data/localization.mjs';
+import { packageMeta, packageCopy } from '../commercial-kitchen/packageLocalization';
 import { audioMeta } from '../audio/copy';
 import { audioCategoryMeta, audioCategorySchema, categoryCopy, categoryIndex } from '../audio/categories';
 import { seriesCopy, seriesListItems, seriesModels } from '../product-series/models.mjs';
@@ -24,7 +29,7 @@ import { dgInternationalCopy } from '../freight/dgInternationalCopy';
 import { thaiModernFreightCopy } from '../freight/locales/modern-th';
 import { thaiServiceMetadata } from '../sourcing-services/thaiCopy';
 import { thaiSearchCopy } from './copy';
-import { thaiFoodRoot, thaiPortMarketRoutes, thaiPreviewBasePath, thaiRoutes, thaiServiceKind } from './routes.mjs';
+import { thaiFoodRoot, thaiKitchenPackageRoot, thaiPortMarketRoutes, thaiPreviewBasePath, thaiPreviewDestination, thaiRoutes, thaiServiceKind } from './routes.mjs';
 
 const labels = {
   home: 'หน้าแรก',
@@ -60,6 +65,10 @@ const countries = {
   [thaiRoutes.sriLanka]: coastalThaiCopy['sri-lanka'],
   [thaiRoutes.uganda]: ugandaCopy.th,
   [thaiRoutes.syria]: syriaCopy.th,
+  ...Object.fromEntries(Object.entries(thaiNewMarketCopy).map(([slug, copy]) => [
+    thaiRoutes[slug],
+    {name: copy.name, title: copy.title, searchTitle: copy.title + ' | DDNZ Global', description: copy.intro},
+  ])),
   ...Object.fromEntries(Object.entries(portMarketThaiCopy).map(([country, copy]) => [
     thaiPortMarketRoutes[country],
     {name: copy.name, title: copy.title, searchTitle: copy.title + ' | DDNZ Global', description: copy.intro},
@@ -101,18 +110,29 @@ export function thaiPageIdentity(route: string) {
   const audio = route === thaiRoutes.audio
     ? { crumb: categoryCopy.th.ui[0], ...audioMeta('th') }
     : audioIndex >= 0 ? { crumb: categoryCopy.th.names[audioIndex], ...audioCategoryMeta(audioIndex, 'th') } : undefined;
-  const crumb = service?.breadcrumb ?? freightCopy?.title ?? special?.crumb ?? country?.title ?? food?.title ?? equipment?.copy.heading ?? audio?.crumb ?? content.crumb;
-  const meta = service ?? (freightCopy ? { title: freightCopy.title + ' | DDNZ Global', description: freightCopy.intro } : special ?? (country ? { title: country.searchTitle, description: country.description } : food ? localizedFoodMeta(food, 'th') : equipment ? { title: equipment.copy.title, description: equipment.copy.summary } : audio ?? content.meta));
+  const packageRoute = route.startsWith(thaiKitchenPackageRoot) ? thaiPreviewBasePath(route) : null;
+  const packageSearch = packageRoute ? packageMeta(packageRoute, 'th') : null;
+  const packageSlug = packageRoute && route !== thaiKitchenPackageRoot ? packageRoute.split('/').at(-1) : undefined;
+  const kitchen = route === thaiRoutes.kitchen ? getLocalizedKitchenMetadata('th') : undefined;
+  const coffee = route === thaiRoutes.coffee ? coffeeMeta('th') : undefined;
+  const buyer = buyerGuideForPath(route);
+  const buyerCopy = buyer && buyerLocales.th.guides[buyer.id];
+  const buyerParent = buyer && thaiPreviewDestination(buyerGroupPath(buyer.group));
+  const crumb = service?.breadcrumb ?? freightCopy?.title ?? special?.crumb ?? country?.title ?? food?.title ?? equipment?.copy.heading ?? audio?.crumb ?? buyerCopy?.card ?? packageSearch?.title.split(' | ')[0] ?? (kitchen ? 'อุปกรณ์ครัวเชิงพาณิชย์' : coffee ? coffeeCopy('th').nav : content.crumb);
+  const meta = service ?? (freightCopy ? { title: freightCopy.title + ' | DDNZ Global', description: freightCopy.intro } : special ?? (country ? { title: country.searchTitle, description: country.description } : food ? localizedFoodMeta(food, 'th') : equipment ? { title: equipment.copy.title, description: equipment.copy.summary } : audio ?? (buyer ? buyerMeta(buyer, 'th') : packageSearch ?? kitchen ?? coffee ?? content.meta)));
   const items = route === thaiRoutes.home ? [] : [
     { name: labels.home, path: thaiRoutes.home },
     ...(kind ? [{ name: labels.sourcing, path: thaiRoutes.sourcing }] : []),
-    ...(food || equipment || audio ? [{ name: labels.products, path: thaiRoutes.products }] : []),
+    ...(food || equipment || audio || packageRoute || kitchen || coffee ? [{ name: labels.products, path: thaiRoutes.products }] : []),
     ...(food && food.kind !== 'hub' ? [{ name: foodLocales.th.ui.catalogueTitle, path: thaiFoodRoot }] : []),
+    ...(coffee ? [{ name:'อุปกรณ์ครัวเชิงพาณิชย์', path:thaiRoutes.kitchen }] : []),
+    ...(packageSlug ? [{ name:packageCopy.th.ui.title, path:thaiKitchenPackageRoot }] : []),
+    ...(buyer ? [{ name: buyerParent ? buyerLocales.th[buyer.group] : labels.products, path: buyerParent || thaiRoutes.products }] : []),
     ...(audioIndex >= 0 ? [{ name: categoryCopy.th.ui[0], path: thaiRoutes.audio }] : []),
     ...(route === thaiRoutes.ddp || country ? [{ name: 'ขนส่งทางเรือ', path: thaiRoutes.sea }] : []),
     { name: crumb, path: route },
   ];
-  return { meta, crumb, items, kind, freightService, food, equipment, audio, audioIndex };
+  return { meta, crumb, items, kind, freightService, food, equipment, audio, audioIndex, buyer, packageRoute, packageSlug, kitchen, coffee };
 }
 
 export function ThaiBreadcrumbs({ route, className }: {
@@ -131,13 +151,13 @@ export function ThaiBreadcrumbs({ route, className }: {
 }
 
 export function ThaiPageSchema({ route }: { route: string }) {
-  const { meta, crumb, items, kind, freightService, food, equipment, audio, audioIndex } = thaiPageIdentity(route);
+  const { meta, crumb, items, kind, freightService, food, equipment, audio, audioIndex, packageRoute, kitchen, coffee } = thaiPageIdentity(route);
   const url = ARTICLE_SITE_URL + route;
   const country = route === thaiRoutes.freight ? 'ประเทศไทย' : countries[route]?.name;
   const isFreightService = Boolean(country || freightService || specialize[route]);
   const isService = Boolean(kind || isFreightService);
   const page = {
-    '@type': route === thaiRoutes.quote ? 'ContactPage' : route === thaiRoutes.insights || food || equipment || audio ? 'CollectionPage' : route === thaiRoutes.about ? 'AboutPage' : 'WebPage',
+    '@type': route === thaiRoutes.quote ? 'ContactPage' : route === thaiRoutes.insights || food || equipment || audio || packageRoute || kitchen ? 'CollectionPage' : route === thaiRoutes.about ? 'AboutPage' : 'WebPage',
     '@id': url + '#webpage',
     url,
     name: meta.title,
@@ -167,6 +187,17 @@ export function ThaiPageSchema({ route }: { route: string }) {
       itemListElement: seriesListItems(seriesModels.filter(model => model.family === 'speaker'), 'th', thaiPreviewBasePath(route) + '/'),
     } : audioCategorySchema(audioIndex, 'th')['@graph'].find(item => item['@type'] === 'ItemList');
     if (catalogue) graph.push({ ...catalogue, '@id': url + '#models' });
+  }
+  if (coffee) graph.push({
+    '@type':'ItemList',
+    '@id':url + '#models',
+    name:seriesCopy('th').coffeeTitle,
+    itemListElement:seriesListItems(seriesModels.filter(model => model.family === 'coffee'), 'th', thaiPreviewBasePath(route) + '/'),
+  });
+  if (kitchen) {
+    const [catalogue, faq] = kitchen.structuredData['@graph'];
+    if (catalogue.mainEntity) graph.push({ ...catalogue.mainEntity, '@id': url + '#models' });
+    if (faq) graph.push(faq);
   }
   if (equipment) graph.push({
     '@type': 'ItemList',

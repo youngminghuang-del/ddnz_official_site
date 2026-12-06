@@ -42,6 +42,11 @@ async function fixture() {
   await fs.copyFile(path.join(root, 'src/features/mobile-sourcing/routes.mjs'), path.join(project, 'src/features/mobile-sourcing/routes.mjs'));
   await fs.mkdir(path.join(project, 'src/features/audio'), { recursive: true });
   await fs.copyFile(path.join(root, 'src/features/audio/category-routes.mjs'), path.join(project, 'src/features/audio/category-routes.mjs'));
+  await fs.mkdir(path.join(project, 'src/features/thai-preview'), { recursive: true });
+  await fs.mkdir(path.join(project, 'src/features/freight/new-markets'), { recursive: true });
+  for (const file of ['src/features/thai-preview/routes.mjs','src/features/buyer-guides/routes.mjs','src/features/freight/new-markets/markets.json']) {
+    await fs.copyFile(path.join(root,file),path.join(project,file));
+  }
   await fs.copyFile(path.join(root, 'src/lib/productLocalization.mjs'), path.join(project, 'src/lib/productLocalization.mjs'));
   await fs.writeFile(path.join(project, 'dist/index.html'), shell);
   await fs.writeFile(path.join(project, 'dist/sitemap.xml'), sitemap);

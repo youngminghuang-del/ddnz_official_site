@@ -1,11 +1,18 @@
 import React, { useState } from 'react';
+import { thaiKitchenModelNames } from './restaurant-project-th.mjs';
 import launch from '../commercial-kitchen/data/launch.mjs';
 import products from '../commercial-kitchen/data/products.mjs';
 import { getLocalizedKitchenProducts, getLocalizedKitchenAssortments } from '../commercial-kitchen/data/localization.mjs';
 import { localizedProductPath } from '../../lib/productLocalization.mjs';
 import { kitchenModelHref } from '../commercial-kitchen/data/categories.mjs';
 
+const thaiAssortments = [
+  { name:'ชุดเริ่มต้นอุปกรณ์ปรุงอาหารตั้งโต๊ะ', description:'เตาทอดอ่างเดี่ยว อ่างคู่ และเตาแผ่นเรียบสำหรับทดลองจำหน่าย' },
+  { name:'ชุดเริ่มต้นอุปกรณ์แช่เย็นและเครื่องดื่ม', description:'เครื่องทำน้ำแข็งสองระดับกำลังผลิต ตู้เย็น โต๊ะเตรียมอาหาร และเครื่องสกัดน้ำผลไม้' }
+];
+
 export const dealerStarterCopy = {
+  th: ['จัดชุดอุปกรณ์ล็อตแรก', 'ปรับจำนวนตามลูกค้าของคุณ ใส่ 0 หากยังไม่ต้องการรุ่นนั้น', 'จำนวน', 'จำนวนรุ่น', 'ใช้ชุดนี้ขอราคา', 'จำนวนเริ่มต้นใช้วางแผน โปรดยืนยันขั้นต่ำ ขนาดกล่อง น้ำหนักรวม อะไหล่ ระยะเวลาเติมสินค้า และประกันแยกตามรุ่น', 'ดูราคาอ้างอิงและคำนวณกำไรขั้นต้นเป็น CNY', 'จัดชุดล็อตแรก', 'ล้างรายการที่เลือก', 'ชุดอุปกรณ์ที่เลือก'],
   en: ['Build your first order', 'Adjust quantities to fit your customer mix. Use zero to leave an item out.', 'Qty', 'Quantity for', 'Use this starter order', 'Starter quantities are editable examples. Ask for each model’s confirmed minimum, packing dimensions and gross weight, spare-parts pack, replenishment lead time and warranty terms.', 'Check dated retail references and estimate landed margin', 'Build a starter order', 'Remove starter order', 'Starter order'],
   es: ['Prepare su primer pedido', 'Ajuste las cantidades a sus clientes. Use cero para excluir un modelo.', 'Cant.', 'Cantidad de', 'Usar este pedido inicial', 'Las cantidades son orientativas. Confirme el mínimo por modelo, las medidas y el peso bruto del embalaje, los repuestos, el plazo de reposición y la garantía.', 'Consultar referencias de venta y estimar el margen', 'Preparar un pedido inicial', 'Quitar el pedido inicial', 'Pedido inicial'],
   pt: ['Monte seu primeiro pedido', 'Ajuste as quantidades ao perfil dos seus clientes. Use zero para excluir um modelo.', 'Qtd.', 'Quantidade de', 'Usar este pedido inicial', 'As quantidades são sugestões editáveis. Confirme o mínimo por modelo, as dimensões e o peso bruto da embalagem, as peças de reposição, o prazo de reposição e a garantia.', 'Consultar referências de varejo e estimar a margem', 'Montar um pedido inicial', 'Remover pedido inicial', 'Pedido inicial'],
@@ -19,8 +26,8 @@ export const dealerStarterCopy = {
 export default function DealerStarterPlans({ locale, onSelect }) {
   const [title, intro, quantity, quantityFor, usePlan, scope, margin] = dealerStarterCopy[locale];
   const catalogue = localizedProductPath('/sourcing/commercial-kitchen-equipment-from-china', locale);
-  const localizedProducts = locale === 'en' ? products : getLocalizedKitchenProducts(locale);
-  const assortments = locale === 'en' ? launch.assortments : getLocalizedKitchenAssortments(locale);
+  const localizedProducts = locale === 'th' ? products.map(product => ({ ...product, name: thaiKitchenModelNames[product.id] ?? product.name })) : locale === 'en' ? products : getLocalizedKitchenProducts(locale);
+  const assortments = locale === 'th' ? launch.assortments.map((plan,index) => ({...plan,...thaiAssortments[index]})) : locale === 'en' ? launch.assortments : getLocalizedKitchenAssortments(locale);
   const plans = assortments.map(plan => ({
     ...plan,
     items: plan.items.map(item => ({ ...item, product: localizedProducts.find(product => product.id === item.productId) })),

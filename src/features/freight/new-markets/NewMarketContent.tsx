@@ -1,3 +1,6 @@
+import {ThaiBreadcrumbs} from '../../thai-preview/pageIdentity';
+import {thaiInternalLink} from '../../thai-preview/routes.mjs';
+import {ThaiMarketRatePreview} from '../../thai-preview/ThaiFreightRates';
 import transitNotes from './transitNotes.json';
 import procurementLinks from './procurementLinks.json';
 import {newMarketMetadata,getMarketHandover,marketCopy,marketInfo,marketPrefix,type NewMarket,type NewMarketLocale} from './model';
@@ -17,23 +20,28 @@ const documentExamplesLink: Record<NewMarketLocale, string> = {
   fr: 'Comparer les exemples de documents maritimes',
   ar: 'قارن أمثلة وثائق الشحن البحري',
   pt: 'Comparar exemplos de documentos marítimos',
+  th: 'ดูตัวอย่างเอกสารขนส่งทางเรือ',
   tr: 'Örnek deniz taşımacılığı belgelerini karşılaştırın',
 };
 
 export default function NewMarketContent({country,locale}:{country:NewMarket;locale:NewMarketLocale}){
- const c=marketCopy(locale),m=marketInfo(country),meta=newMarketMetadata(country,locale),prefix=marketPrefix(locale),region=m.region==='latin-america'?c.latin:m.region==='west-africa'?c.west:m.region==='central-africa'?c.central:marketRegions[m.region as keyof typeof marketRegions][locale].name;
+ const thai=locale==='th';
+ const c=marketCopy(locale),m=marketInfo(country),meta=newMarketMetadata(country,locale),prefix=marketPrefix(locale),region=m.region==='latin-america'?c.latin:m.region==='west-africa'?c.west:m.region==='central-africa'?c.central:marketRegions[m.region as keyof typeof marketRegions][thai?'en':locale].name;
+ const regionLabel=thai?({europe:'ยุโรป','central-america':'อเมริกากลาง'}[m.region] ?? region):region;
+ const localizedPath=(path:string)=>thai?thaiInternalLink(path):{href:prefix+path};
+ const procurementCopy=thai?['จัดซื้อสินค้าจากจีน','อุปกรณ์ครัว','อุปกรณ์มือถือ','เครื่องจักรแปรรูปอาหาร']:procurementLinks[locale];
  const handover=getMarketHandover(country,locale);
  const quoteFor=(destinationText:string,notes:string)=>quoteLinkProps(`${prefix}/get-a-quote/?${new URLSearchParams({leadGoal:'Freight Export',source:'international_country',destinationText,notes})}`);
- const quote=quoteFor(`${meta.name} · ${m.port}`,handover?.quoteNotes??`${c.boundary}\n${m.notes[locale]}`);
+ const quote=quoteFor(`${meta.name} · ${m.port}`,handover?.quoteNotes??`${c.boundary}\n${m.notes[thai?'en':locale]}`);
  const isEurope = country === 'spain' || country === 'germany';
- const procurement = <><h2>{procurementLinks[locale][0]}</h2><div className="new-market-product-links">{['commercial-kitchen-equipment','mobile-accessories','food-processing-machinery'].map((slug,i)=><a key={slug} href={`${prefix}/sourcing/${slug}-from-china/`}>{procurementLinks[locale][i+1]} ↗</a>)}</div></>;
+ const procurement = <><h2>{procurementCopy[0]}</h2><div className="new-market-product-links">{['commercial-kitchen-equipment','mobile-accessories','food-processing-machinery'].map((slug,i)=><a key={slug} {...localizedPath(`/sourcing/${slug}-from-china/`)}>{procurementCopy[i+1]} ↗</a>)}</div></>;
  return (
    <main id="main-content" className={`country-editorial gulf-page market-country-freight ${isEurope ? 'europe-country-freight' : ''}`} data-country-cargo-planning={country} lang={locale === 'zh' ? 'zh-CN' : locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
     <div className="gulf-wrap">
-     <FreightBreadcrumbs path={meta.path} locale={locale} className="gulf-breadcrumb" />
+     {thai?<ThaiBreadcrumbs route={meta.path} className="gulf-breadcrumb" />:<FreightBreadcrumbs path={meta.path} locale={locale} className="gulf-breadcrumb" />}
      <header className="gulf-hero">
       <div className="gulf-hero-copy">
-       <p className="gulf-eyebrow">{region} · <bdi dir="ltr">{m.port}</bdi></p>
+       <p className="gulf-eyebrow">{regionLabel} · <bdi dir="ltr">{m.port}</bdi></p>
        <h1>{meta.title}</h1>
        <p className="gulf-lede">{handover?.subtitle ?? meta.description}</p>
        <div className="gulf-actions">
@@ -53,10 +61,10 @@ export default function NewMarketContent({country,locale}:{country:NewMarket;loc
      </nav>
      <div id={`${country}-transit`}>
       <CountryTransitPlanner country={country} locale={locale} />
-      {country in transitNotes && <p className="new-market-compare">{transitNotes[country as keyof typeof transitNotes][locale]}</p>}
+      {country in transitNotes && <p className="new-market-compare">{thai ? (country==='benin'?'ตัวอย่าง 5–10 วันทำการถึงสนามบิน แยกพิธีการและส่งปลายทาง':'ช่วง LCL 60–90 วันอ้างอิงตัวอย่างรวมสินค้าผ่านรอตเทอร์ดาม โปรดตรวจท่าเปลี่ยนถ่ายและช่วงเวลาที่นับก่อนจอง') : transitNotes[country as keyof typeof transitNotes][locale]}</p>}
       <p className="new-market-compare"><strong>{handover?.compareTitle ?? c.compare}</strong> {handover?.compareText ?? c.compareText}</p>
-      {country === 'senegal' && <p className="new-market-compare">{senegalScopes[locale]}</p>}
-      <FreightRatePreview context={country} locale={locale} />
+      {country === 'senegal' && <p className="new-market-compare">{thai?'ท่าดาการ์และสนามบิน DSS ใช้แผนรับต่างกัน ให้ตรวจท่าหรือสนามบินจริงและแยกปล่อยสินค้าจากส่งถึงที่':senegalScopes[locale]}</p>}
+      {thai?<ThaiMarketRatePreview country={country} name={meta.name}/>:<FreightRatePreview context={country} locale={locale} />}
      </div>
      <section id={`${country}-preparation`} className="gulf-section">
       <h2>{handover?.preparationTitle ?? c.brief}</h2>
@@ -69,8 +77,8 @@ export default function NewMarketContent({country,locale}:{country:NewMarket;loc
       <div className="gulf-reading">
        <h3>{c.sources}</h3>
        <p><a href={m.source} target="_blank" rel="noreferrer"><bdi dir="ltr">{m.gateway}</bdi> ↗</a></p>
-       <p><a href={`${prefix}/shipping-from-china-to-${m.region}/`}>{region} ↗</a></p>
-       {isEurope && <p><a href={`${prefix}/shipping-from-china-to-europe/#europe-documents`}>{documentExamplesLink[locale]}</a></p>}
+       <p><a {...localizedPath(`/shipping-from-china-to-${m.region}/`)}>{regionLabel} ↗</a></p>
+       {isEurope && <p><a {...localizedPath('/shipping-from-china-to-europe/#europe-documents')}>{documentExamplesLink[locale]}</a></p>}
       </div>
      </section>
      {handover && <section className="gulf-section" aria-labelledby="west-africa-photo-heading">

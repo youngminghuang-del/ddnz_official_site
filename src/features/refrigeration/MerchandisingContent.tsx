@@ -137,8 +137,20 @@ export function RefrigerationMerchandising({locale = 'en'}:{locale?:Merchandisin
   </section>;
 }
 
-export function BakeryFrontCounter({locale = 'en'}:{locale?:MerchandisingLocale}) {
-  const t = copy[locale];
+const thaiBakeryCounter = {
+  frontTitle:'จัดหน้าร้านเบเกอรีให้ต่อกับจุดเตรียม',
+  frontBody:'แยกตู้โชว์ขนม จุดเครื่องดื่ม และจุดเตรียมเย็นตามเมนู ปริมาณ และเวลาที่อาหารอยู่หน้าร้าน',
+  dessertTitle:'ตู้โชว์เบเกอรีและขนม', dessertBody:'เลือกอุณหภูมิและรูปแบบตู้ตามขนมที่จะขาย ตรวจทางเปิดเติมของและตำแหน่งมองจากฝั่งลูกค้า',
+  dessertAlt:'ภาพตัวอย่างตู้โชว์ขนมเบเกอรี', dessertLink:'ดูตู้โชว์เบเกอรีแบบทำความเย็น',
+  coffeeTitle:'จุดกาแฟและเครื่องดื่มเย็น', coffeeBody:'จัดเครื่องชง เครื่องบด และเครื่องทำน้ำแข็งตามยอดช่วงพีค แยกการผลิตน้ำแข็งจากการเก็บและใช้งานที่บาร์',
+  coffeeAlt:'ตัวอย่างตำแหน่งอุปกรณ์ที่บาร์กาแฟ', iceLink:'เทียบเครื่องทำน้ำแข็ง',
+  prepTitle:'เตรียมหน้าและวัตถุดิบเย็น', prepBody:'เทียบขนาดถาด GN และช่วงอุณหภูมิ ตรวจพื้นที่หยิบวัตถุดิบ ทำความสะอาด และเติมของ',
+  prepAlt:'ภาพตัวอย่างรางแช่เย็นสำหรับเตรียมวัตถุดิบ', railLink:'ดูรางวัตถุดิบแช่เย็น',
+  sceneCaption:'ภาพประกอบการวางตำแหน่ง', coffeeLink:'ดูเครื่องชงกาแฟ', shopQuote:'ขอราคาชุดอุปกรณ์ร้าน'
+};
+
+export function BakeryFrontCounter({locale = 'en'}:{locale?:MerchandisingLocale | 'th'}) {
+  const t = locale === 'th' ? thaiBakeryCounter : copy[locale];
   const stations = [
     {
       title:t.dessertTitle,

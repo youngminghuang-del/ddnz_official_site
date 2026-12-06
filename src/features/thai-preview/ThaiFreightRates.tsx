@@ -90,6 +90,22 @@ export function thaiFreightReference(params: URLSearchParams) {
   };
 }
 
+export function ThaiMarketRatePreview({country,name}:{country:string;name:string}) {
+  const localized: FreightRatePresentation = {
+    ...presentation,
+    countryName: () => name,
+    quoteHref: ({origin,port,container,reference:row}) => {
+      const query = new URLSearchParams({
+        leadGoal:'Freight Export', source:'international_country', shipmentType:'FCL',
+        destinationText:name+' · '+port, originText:presentation.originName(origin), container,
+        notes:[reference,row].filter(Boolean).join(' · '),
+      });
+      return thaiRoutes.quote+'?'+query;
+    },
+  };
+  return <FreightRatePreview context={country} locale="th" presentation={localized}/>;
+}
+
 export default function ThaiFreightRates() {
   return <FreightRatePreview context="thailand" locale="th" presentation={presentation}
     renderOverview={payload => (

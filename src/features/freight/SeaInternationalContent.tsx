@@ -1,3 +1,4 @@
+import { thaiNewMarketCopy } from './new-markets/thaiCopy';
 import { ThaiBreadcrumbs } from '../thai-preview/pageIdentity';
 import { thaiInternalLink, thaiRoutes } from '../thai-preview/routes.mjs';
 import { FreightServiceBreadcrumb, FreightServiceIntro } from './FreightServiceIntro';
@@ -78,7 +79,15 @@ export default function SeaInternationalContent({locale}:{locale:LclExtraLocale}
   <section id="destination-records" className="freight-wrap freight-section"><h2>{c.arrivalTitle}</h2><div className="freight-arrival-films"><figure><video controls playsInline muted preload="none" src="/media/freight-additions-20260918/uganda.mp4" poster="/media/freight-additions-20260918/uganda.jpg" aria-label={c.arrival}/><figcaption>{c.arrival}</figcaption></figure></div></section>
   <section id="mixed-loads" className="freight-dark"><div className="freight-wrap freight-section"><h2>{c.mixedTitle}</h2><p className="freight-intro">{c.mixed}</p><a className="freight-cta" href={`${prefix}/services/lcl-shipping-from-china/#lcl-field-record`}>{c.lclLink} ↗</a></div></section>
   <section id="load-planning" className="freight-wrap freight-section"><div className="freight-planning-layout"><div><h2>{c.planTitle}</h2><p className="freight-intro">{c.plan}</p><a className="freight-cta" href={quote}>{c.quote} ↗</a></div><figure><a href={`${base}load-plan.png`} target="_blank" rel="noreferrer"><img src={`${base}load-plan.webp`} alt={c.simulation} loading="lazy"/></a><figcaption>{c.simulation}</figcaption></figure></div></section>
-  <section id="freight-destinations" className="freight-destination-band"><div className="freight-wrap freight-section"><h2>{c.destTitle}</h2>{regionLanguageNote&&<p className="mt-4">{regionLanguageNote}</p>}<div className="freight-destination-links">{['latin-america','west-africa','middle-east'].map((id,i)=><a key={id} {...(thai?thaiInternalLink(`/shipping-from-china-to-${id}/`):{href:`${regionPrefix}/shipping-from-china-to-${id}/`,hrefLang:regionLanguageNote?'en':locale})}>{c.destinations[i]}{thai && thaiInternalLink(`/shipping-from-china-to-${id}/`).hrefLang==='en'?' (ภาษาอังกฤษ)':''} ↗</a>)}</div><a className="freight-specialist-link" href={`${prefix}/services/dangerous-goods-shipping-from-china/`}>{c.specialist} →</a></div></section>
+  {thai && <section id="thai-freight-destination-directory" className="freight-wrap freight-section" aria-labelledby="thai-freight-destination-heading">
+   <h2 id="thai-freight-destination-heading">ดูเส้นทางและจุดรับสินค้าตามประเทศ</h2>
+   <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+     {Object.entries(thaiNewMarketCopy).map(([slug,{name}]) => <a key={slug}
+       className="ddnz-control flex min-h-11 items-center border ddnz-line bg-white px-4 py-2 font-semibold text-purple-800"
+       {...thaiInternalLink('/shipping-from-china-to-'+slug+'/')}>{name} <span aria-hidden="true" className="ms-auto">↗</span></a>)}
+   </div>
+ </section>}
+ <section id="freight-destinations" className="freight-destination-band"><div className="freight-wrap freight-section"><h2>{c.destTitle}</h2>{regionLanguageNote&&<p className="mt-4">{regionLanguageNote}</p>}<div className="freight-destination-links">{['latin-america','west-africa','middle-east'].map((id,i)=><a key={id} {...(thai?thaiInternalLink(`/shipping-from-china-to-${id}/`):{href:`${regionPrefix}/shipping-from-china-to-${id}/`,hrefLang:regionLanguageNote?'en':locale})}>{c.destinations[i]}{thai && thaiInternalLink(`/shipping-from-china-to-${id}/`).hrefLang==='en'?' (ภาษาอังกฤษ)':''} ↗</a>)}</div><a className="freight-specialist-link" href={`${prefix}/services/dangerous-goods-shipping-from-china/`}>{c.specialist} →</a></div></section>
   <section id="rfq-form-section" className="freight-wrap freight-section freight-close"><h2>{c.close}</h2><p>{booking.brief}</p><p>{lclInternationalCopy[locale].scope}</p><a className="freight-cta" href={quote}>{c.quote} ↗</a><small>{c.signature}</small></section>
  <DoorDeliveryLink locale={locale} context="services/sea-freight"/><PacificCountryLinks locale={locale}/></main>;
 }

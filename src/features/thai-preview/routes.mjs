@@ -1,3 +1,6 @@
+import newMarkets from '../freight/new-markets/markets.json' with {type:'json'};
+import { kitchenPackagePath, kitchenPackageScenarioPaths } from '../commercial-kitchen/routes.mjs';
+import { buyerGuidePaths } from '../buyer-guides/routes.mjs';
 import { audioCategoryPaths, audioCategoryRoot } from '../audio/category-routes.mjs';
 import { foodProcessingRoutes } from '../food-processing/pages.mjs';
 
@@ -26,6 +29,9 @@ const thaiFoodRoutes = Object.fromEntries(foodProcessingRoutes.map(path => [path
 
 const thaiAudioRoutes = Object.fromEntries(audioCategoryPaths.map(path => [path, '/th' + path + '/']));
 
+export const thaiKitchenPackageRoot = '/th' + kitchenPackagePath + '/';
+const thaiKitchenPackageRoutes = Object.fromEntries([kitchenPackagePath,...kitchenPackageScenarioPaths].map(path => [path, '/th' + path + '/']));
+
 export const thaiRoutes = {
   home: '/th/',
   freight: '/th/shipping-from-china-to-thailand/',
@@ -39,8 +45,12 @@ export const thaiRoutes = {
   quote: '/th/get-a-quote/',
   sourcing: '/th/sourcing-services/',
   products: '/th/products/',
+  kitchen: '/th/sourcing/commercial-kitchen-equipment-from-china/',
+  coffee: '/th/sourcing/commercial-coffee-machines-from-china/',
   audio: '/th' + audioCategoryRoot + '/',
   ...thaiAudioRoutes,
+  ...thaiKitchenPackageRoutes,
+  ...Object.fromEntries(buyerGuidePaths.map(path => [path, '/th' + path + '/'])),
   bicycles: '/th/sourcing/electric-bicycles-from-china/',
   homeStorage: '/th/sourcing/home-energy-storage-from-china/',
   insights: '/th/insights/',
@@ -55,6 +65,7 @@ export const thaiRoutes = {
   warehouse: '/th/services/warehouse-services/',
   ...thaiServiceRoutes,
   ...thaiPortMarketRoutes,
+  ...Object.fromEntries(Object.keys(newMarkets).map(country => [country, '/th/shipping-from-china-to-'+country+'/'])),
   ...thaiFoodRoutes,
 };
 

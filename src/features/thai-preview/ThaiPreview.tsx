@@ -1,4 +1,11 @@
-import { useEffect } from 'react';
+import { isNewMarket } from '../freight/new-markets/model';
+import NewMarketContent from '../freight/new-markets/NewMarketContent';
+import CoffeeContent from '../coffee/CoffeeContent';
+import LocalizedKitchenContent from '../commercial-kitchen/LocalizedKitchenContent.jsx';
+import LocalizedPackageContent from '../commercial-kitchen/LocalizedPackageContent';
+import BuyerGuideContent from '../buyer-guides/BuyerGuideContent.jsx';
+import LegalModal from '../../components/LegalModal';
+import { useEffect, useState } from 'react';
 import ThaiFullInquiry from '../inquiry/ThaiFullInquiry';
 import { useLocation } from 'react-router-dom';
 import HomepageMain from '../../pages/HomepageMain';
@@ -36,6 +43,11 @@ import '../electric-mobility/electric-mobility.css';
 import '../electric-bicycles/electric-bicycles.css';
 import '../home-storage/home-storage.css';
 import '../../pages/product-showcase/sourcing-services.css';
+import '../buyer-guides/buyer-guides.css';
+import '../commercial-kitchen/styles/kitchen.css';
+import '../commercial-kitchen/styles/localized-kitchen.css';
+import '../freight/market-preparation.css';
+import '../freight/gulf-stories.css';
 import './thai-preview.css';
 
 const path = (name: string) => name.replace(/\/?$/, '/');
@@ -43,9 +55,10 @@ const path = (name: string) => name.replace(/\/?$/, '/');
 export default function ThaiPreview({ pathname }: { pathname?: string } = {}) {
   const location = useLocation();
   const page = path(pathname ?? location.pathname);
-  const { kind: serviceKind, freightService, meta: searchCopy, food, audioIndex } = thaiPageIdentity(page);
+  const { kind: serviceKind, freightService, meta: searchCopy, food, audioIndex, buyer, packageRoute, packageSlug } = thaiPageIdentity(page);
   const destination = page.match(/^\/th\/shipping-from-china-to-([^/]+)\/$/)?.[1] ?? '';
   const isFreight = page === thaiRoutes.freight;
+  const [privacy, setPrivacy] = useState(false);
   const isQuote = page === thaiRoutes.quote;
 
   useEffect(() => {
@@ -64,10 +77,15 @@ export default function ThaiPreview({ pathname }: { pathname?: string } = {}) {
     <ThaiSiteHeader page={page} />
     {page === thaiRoutes.audio ? <AudioContent locale="th" />
       : audioIndex >= 0 ? <AudioCategoryContent index={audioIndex} locale="th" />
+      : page === thaiRoutes.coffee ? <CoffeeContent locale="th" />
+      : page === thaiRoutes.kitchen ? <LocalizedKitchenContent locale="th" activeAnchor={location.hash} />
+      : packageRoute ? <LocalizedPackageContent key={packageRoute} locale="th" slug={packageSlug} />
+      : buyer ? <BuyerGuideContent key={buyer.id} guide={buyer} modelQuery={location.search} locale="th" onPrivacy={() => setPrivacy(true)} />
       : serviceKind ? <SourcingServicePage kind={serviceKind} locale="th" /> : food ? <LocalizedFoodContent page={food} locale="th" /> : freightService ? <ModernFreightServiceContent path={freightService} language="th" />
       : page === thaiRoutes.sea ? <SeaInternationalContent locale="th" />
       : page === thaiRoutes.lcl ? <LclInternationalContent locale="th" />
       : page === thaiRoutes.dangerous ? <DgInternationalContent locale="th" />
+      : isNewMarket(destination) ? <NewMarketContent country={destination} locale="th" />
       : isPortMarketCountry(destination) ? <PortMarketContent country={destination} locale="th" />
       : page === thaiRoutes.bicycles ? <LocalizedBicyclesPage language="th" />
       : page === thaiRoutes.homeStorage ? <LocalizedStoragePage language="th" />
@@ -86,5 +104,6 @@ export default function ThaiPreview({ pathname }: { pathname?: string } = {}) {
           <HomepageMain><HomepageSections /></HomepageMain>
         </ThaiHomepageScope.Provider>}
     <ThaiSiteFooter page={page} />
+    {privacy && <LegalModal locale="th" type="privacy" onClose={() => setPrivacy(false)} />}
   </div>;
 }

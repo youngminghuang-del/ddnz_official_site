@@ -160,7 +160,9 @@ for (const absoluteUrl of urls) {
 
   if (localizedProductRoutes.includes(url.pathname)) {
     const expected = productAlternates(url.pathname);
-    if (alternates.length !== expected.length + 1) failures.push(`${url.pathname}: expected one en/es/ar cluster and x-default`);
+    if (alternates.length !== expected.length + 1 + Number(Boolean(thaiCluster))) {
+      failures.push(`${url.pathname}: expected the original language cluster plus Thai when registered and x-default`);
+    }
     for (const alternate of expected) {
       if (!urls.includes(alternate.href)) failures.push(`${url.pathname}: translated alternate missing from sitemap: ${alternate.href}`);
       if (!alternates.some(item => item.language === alternate.hrefLang && item.href === alternate.href)) failures.push(`${url.pathname}: missing or incorrect ${alternate.hrefLang} alternate`);

@@ -1,3 +1,5 @@
+import { buyerGuidePaths } from '../features/buyer-guides/routes.mjs';
+import { thaiPreviewDestination } from '../features/thai-preview/routes.mjs';
 import { merchandisingPaths } from '../features/refrigeration/merchandisingRoutes.mjs';
 import {audioCategoryPaths} from '../features/audio/category-routes.mjs';
 import { inductionCookingPath, steamCabinetPath, noodleCookerPath, soupBunCookerPath, hotCookingPath, kitchenCategoryPaths, kitchenPackagePath, kitchenPackageScenarioPaths } from '../features/commercial-kitchen/routes.mjs';
@@ -10,12 +12,7 @@ export const outdoorPath = '/sourcing/outdoor-products-from-china';
 export const overviewProductPaths = Object.freeze(['/sourcing/commercial-coffee-machines-from-china',...audioCategoryPaths,'/products', '/sourcing-services', '/sourcing/audio-speakers-from-china','/refrigeration-equipment','/screen-protectors/guides','/screen-protectors/guides/price-differences','/screen-protectors/guides/curved-glass','/screen-protectors/videos']);
 export const overviewContentLanguages = Object.freeze(['en','zh','es','ar','ru','fr','pt','tr']);
 export const productContentLanguages = Object.freeze(['en','zh','es','ar','ru','fr','pt','tr']);
-export const buyerGuidePaths = Object.freeze([
-  '/sourcing/kitchen-equipment-for-distributors',
-  '/sourcing/restaurant-project-equipment',
-  '/screen-protectors/wholesale-for-stores',
-  '/screen-protectors/private-label',
-]);
+export { buyerGuidePaths };
 export const localizableProductPaths = Object.freeze([
   '/sourcing/electric-tricycles-from-china','/sourcing/electric-utility-vehicles-from-china',
   '/sourcing/commercial-kitchen-equipment-from-china',
@@ -24,11 +21,12 @@ export const localizableProductPaths = Object.freeze([
 export function productRouteParts(path = '/') {
   const [, raw, suffix = ''] = String(path).match(/^([^?#]*)([?#].*)?$/s);
   const normalized = raw.replace(/\/+$/, '') || '/';
-  const match = normalized.match(/^\/(zh-cn|es|ar|ru|fr|pt|tr)(?=\/|$)/);
+  const match = normalized.match(/^\/(zh-cn|es|ar|ru|fr|pt|tr|th)(?=\/|$)/);
   return { path: match ? normalized.slice(match[0].length) || '/' : normalized, locale: match?.[1] === 'zh-cn' ? 'zh' : match?.[1] || 'en', suffix };
 }
 export function hasProductTranslation(path, locale) {
   const base = productRouteParts(path).path;
+  if (locale === 'th') return Boolean(thaiPreviewDestination(base));
   if (base === inductionCookingPath || base === steamCabinetPath || base === noodleCookerPath || base === soupBunCookerPath) return overviewContentLanguages.includes(locale === 'zh-cn' ? 'zh' : locale);
   if (merchandisingPaths.includes(base)) return overviewContentLanguages.includes(locale === 'zh-cn' ? 'zh' : locale);
   if (base === hotCookingPath) return ['zh', 'zh-cn'].includes(locale);

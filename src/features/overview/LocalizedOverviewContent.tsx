@@ -1,3 +1,4 @@
+import BuyerGuideLinks from '../buyer-guides/BuyerGuideLinks.jsx';
 import { thaiOverviewCopy } from './locales/th';
 import { ThaiBreadcrumbs } from '../thai-preview/pageIdentity';
 import { thaiInternalLink, thaiRoutes } from '../thai-preview/routes.mjs';
@@ -61,6 +62,7 @@ export default function LocalizedOverviewContent({kind,locale}: {kind:OverviewKi
     </div></header> : <ServiceOverview language={locale} />}
     <div className="mx-auto max-w-7xl space-y-16 px-6 py-16">
       {product && locale==='zh' && <><PortablePowerEntry zh/><ElectricBicyclesEntry zh/><HomeStorageEntry zh/><ScooterCatalogueEntry zh/></>}
+      {product && locale==='th' && <BuyerGuideLinks locale="th" />}
       {product ? <>
         <section id="categories" aria-labelledby="overview-categories"><h2 id="overview-categories" className="text-3xl font-bold">{u.categories}</h2><div className="mt-8 grid gap-7 md:grid-cols-2">
           {categories.map((category,i)=><article key={category.id} id={category.id} className="overflow-hidden ddnz-radius-card border ddnz-line bg-white">
