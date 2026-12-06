@@ -290,14 +290,25 @@ export function countryGatewayLabels(country: string, language: Language | 'th' 
  }
  if (language === 'vi') {
   const names: Record<string, readonly string[]> = {
+   australia: ['Sydney · Cảng Botany'],
+   canada: ['Cảng Vancouver'],
    egypt: ['Cảng Alexandria', 'Cảng El Dekheila', 'Cairo'],
    guatemala: ['Cảng Puerto Quetzal', 'Thành phố Guatemala (giao đường bộ)'],
    greece: ['Cảng Piraeus', 'Cảng Thessaloniki'],
+   france: ['Cảng Le Havre'],
+   indonesia: ['Jakarta · JICT (UTC1)', 'Jakarta · NPCT1'],
+   japan: ['Cảng Tokyo'],
+   malaysia: ['Port Klang · Westports', 'Port Klang · Northport'],
+   netherlands: ['Cảng Rotterdam'],
    'new-zealand': ['Cảng Auckland', 'Cảng Tauranga', 'Cảng Lyttelton'],
    portugal: ['Cảng Sines', 'Cảng Leixões', 'Lisbon'],
+   philippines: ['Manila North', 'Manila South'],
+   singapore: ['Cảng Singapore'],
+   'south-korea': ['Cảng Busan'],
    'sri-lanka': ['Cảng Colombo', 'Kandy (giao đường bộ)'],
    syria: ['Cảng Latakia', 'Cảng Tartus', 'Damascus (giao đường bộ)'],
    uganda: ['Cửa khẩu Malaba', 'Kampala', 'Sân bay quốc tế Entebbe (EBB)'],
+   'united-kingdom': ['Cảng Southampton'],
   };
   if (Object.hasOwn(inlandGateways,country)) {
    return {

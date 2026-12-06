@@ -3,6 +3,7 @@ import type {GulfLocale} from './gulfLocale';
 import type {UsedGoodsCountry} from './UsedGoodsContent';
 import mapData from './usedGoodsPortMaps.json';
 const translations={
+ vi:{title:'Cảng tham khảo để lập phương án',note:'Xác nhận bến và nơi lấy của chuyến thực tế trước khi đặt.',map:'Mở cảng trên Google Maps',official:'Cơ quan cảng',source:'Nguồn bản đồ'},
  th:{title:'ท่าเรือสำหรับวางแผนปลายทาง',note:'ท่าเรือบนแผนที่ใช้เทียบทางเลือก ให้ยืนยันเทอร์มินัลและจุดรับของเที่ยวจริงก่อนจอง',map:'ดูท่าเรือใน Google Maps',official:'หน่วยงานท่าเรือ',source:'ที่มาของแผนที่'},
  en:{title:'Ports for destination planning',note:'Major ports for reference. Confirm the actual receiving port before booking.',map:'Open port on Google Maps',official:'Port authority',source:'Map source'},
  zh:{title:'目的港规划参考',note:'主要港口位置参考，实际接货港口在订舱前确认。',map:'在 Google 地图查看港口',official:'港口官方资料',source:'地图来源'},
@@ -13,7 +14,7 @@ const translations={
  ru:{title:'Порты для планирования доставки',note:'Основные порты показаны для справки. Уточните фактический порт выгрузки до бронирования перевозки.',map:'Открыть порт в Google Maps',official:'Портовая администрация',source:'Источник карты'},
  ar:{title:'موانئ مرجعية لتخطيط الشحن',note:'تُعرض الموانئ الرئيسية كمرجع للتخطيط. تحقق من ميناء التفريغ الفعلي قبل حجز الشحنة.',map:'عرض الميناء على خرائط Google',official:'هيئة الميناء',source:'مصدر الخريطة'},
 };
-export default function UsedGoodsPortMap({country,locale}:{country:UsedGoodsCountry;locale:GulfLocale | 'th'}){
+export default function UsedGoodsPortMap({country,locale}:{country:UsedGoodsCountry;locale:GulfLocale | 'th' | 'vi'}){
  const id=useId(),d=mapData[country],t=translations[locale];
  return <section className="used-port-map" data-destination-map aria-labelledby={`${id}-heading`}>
  <header><h3 id={`${id}-heading`}>{t.title}</h3><p>{t.note}</p></header>

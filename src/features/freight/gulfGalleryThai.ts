@@ -15,3 +15,21 @@ export const omanGalleryThai = {
   captions:['ตรวจว่าชิ้นส่วนใดถอดส่งแยก','บันทึกขนาดรวมก่อนวางแผนถอด','เทียบแต่ละชิ้นกับบัญชีบรรจุ','ตรวจการป้องกันผิวและมุมก่อนย้าย','ตรวจขนาด น้ำหนัก และการซ้อนหลังบรรจุ','ตกลงจุดยกและอุปกรณ์ลงสินค้า'],
   choose:'เลือกรูปโต๊ะและการบรรจุ',
 };
+
+export const qatarGalleryVietnamese = {
+  group:{
+    production:['Sản xuất và phân loại','Đối chiếu hình thêu, cắt chỉ, định hình và chia theo màu trước khi đóng.'],
+    style:['Chốt kiểu dáng mũ','So thân, các mảnh vải và vành với mẫu muốn đặt.'],
+    packing:['Mẫu đóng thùng mũ','Xác nhận kích thước thùng và trọng lượng cả bì sau khi đóng. Số liệu dưới ảnh theo mẫu đang xem.'],
+  },
+  title:['Máy thêu','Cắt chỉ và hoàn thiện','Định hình mũ','Lót giữ dáng bên trong','Phân nhóm và cho vào túi','Mẫu đóng 1 chiếc','Mẫu đóng 25 chiếc','Mẫu đóng 100 chiếc','Mẫu đóng 150 chiếc','Mẫu đóng 200 chiếc','So sánh dáng mũ','Chi tiết vành mũ'],
+  captions:['Chốt hình, vị trí và màu chỉ trước khi thêu.','Thống nhất tiêu chí hoàn thiện và số lượng theo màu.','Chốt dáng trước khi đóng.','Thống nhất loại lót giữ dáng.','Đối chiếu màu và mẫu với đơn mua và phiếu đóng gói.','','','','','','So dáng với mẫu và kiểm chi tiết mảnh vải cùng xưởng.','Xác nhận chiều dài, độ cong và mép vành.'],
+  caps:'Số mũ',carton:'Kích thước ngoài của thùng',cm:'cm',weight:'Trọng lượng sản phẩm',full:'Xem ảnh đầy đủ',
+};
+
+export const omanGalleryVietnamese = {
+  heading:'Bàn bi-a và các bộ phận trước khi đóng',
+  alt:['Bàn bi-a đã lắp','Bàn bi-a nhìn chéo','Khung bàn đã quấn bảo vệ','Bộ phận mặt bàn đã bọc mép','Các kiện khung bàn xếp chồng','Bộ phận mặt bàn đặt đứng'],
+  captions:['Đối chiếu bộ phận tháo để gửi riêng.','Ghi kích thước tổng trước khi lên phương án tháo.','So từng bộ phận với phiếu đóng gói.','Kiểm bảo vệ bề mặt và góc trước khi di chuyển.','Kiểm kích thước, trọng lượng và khả năng xếp chồng.','Chốt điểm nâng và thiết bị dỡ hàng.'],
+  choose:'Chọn ảnh bàn và cách đóng kiện',
+};

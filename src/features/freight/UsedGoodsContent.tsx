@@ -1,3 +1,7 @@
+import { Fragment } from 'react';
+import { vietnameseUsedGoods,vietnameseUsedGoodsDestinations } from '../vietnamese-preview/locales/used-goods';
+import { vietnameseRoutes } from '../vietnamese-preview/routes.mjs';
+import { vietnameseQuoteProps } from '../vietnamese-preview/quoteContext';
 import { ThaiBreadcrumbs } from '../thai-preview/pageIdentity';
 import { thaiUsedGoodsRoutes } from '../thai-preview/routes.mjs';
 import { usedGoodsThai, usedGoodsThaiDestinations } from './usedGoodsThai';
@@ -13,8 +17,8 @@ import {quoteLinkProps} from '../../lib/quoteLinkPolicy.mjs';
 import {FreightPhotoStory} from './FreightPhotoStory';
 import {usedGoodsBuyerCopy} from './usedGoodsBuyerCopy';
 
-type UsedGoodsLocale = GulfLocale | 'th';
-const copy = {...existingCopy,th:usedGoodsThai};
+type UsedGoodsLocale = GulfLocale | 'th' | 'vi';
+const copy = {...existingCopy,th:usedGoodsThai,vi:vietnameseUsedGoods};
 
 export type UsedGoodsCountry='ghana'|'india'|'bangladesh'|'pakistan';
 export const usedGoodsCountries:UsedGoodsCountry[]=['ghana','india','bangladesh','pakistan'];
@@ -34,6 +38,7 @@ export const usedGoodsResources:Record<UsedGoodsCountry,UsedGoodsResource[]>={
  pakistan:[{name:'Federal Board of Revenue',href:'https://www.fbr.gov.pk/',logo:root+'official/pakistan-fbr.png'},{name:'Ministry of Commerce',href:'https://www.commerce.gov.pk/policies/'},{name:'Trade Information Portal of Pakistan',href:'https://tipp.gov.pk/'}],
 };
 const importNotes:Record<UsedGoodsLocale,string[]>={
+ vi:usedGoodsCountries.map(country=>vietnameseUsedGoodsDestinations[country].compliance),
  th:Object.values(usedGoodsThaiDestinations).map(item=>item.compliance),
  en:['Exclude prohibited used items and confirm GSA inspection and importer requirements before loading.','Confirm the applicable DGFT classification and import authorisation before booking worn clothing.','Confirm the current CCIE notice, eligible importer, permitted product categories and shipment window before loading.','Confirm PCT classification, current import policy and customs valuation with the importer before booking.'],
  zh:['排除禁止进口的二手品类，并在装载前确认GSA查验及进口方要求。','二手服装订舱前，确认适用的DGFT商品归类及进口授权。','装载前确认当前CCIE通知、合资格进口方、允许的产品类别及出运时间窗口。','订舱前与进口方确认PCT商品归类、当前进口政策及海关估价要求。'],
@@ -44,7 +49,7 @@ const importNotes:Record<UsedGoodsLocale,string[]>={
  ru:['Исключите товары, запрещённые к ввозу в подержанном состоянии, и до загрузки уточните требования GSA к проверке груза и требования к импортёру.','До бронирования перевозки бывшей в употреблении одежды уточните применимую классификацию DGFT и необходимое разрешение на импорт.','До загрузки проверьте действующее уведомление CCIE, право импортёра на ввоз, разрешённые категории товаров и сроки отгрузки.','До бронирования перевозки согласуйте с импортёром классификацию PCT и уточните действующие правила импорта и требования к определению таможенной стоимости.'],
  ar:['استبعد السلع التي يُحظر استيرادها مستعملة، وتحقق من متطلبات فحص GSA والمتطلبات الخاصة بالمستورد قبل التحميل.','تحقق من تصنيف DGFT وترخيص الاستيراد المطبقين قبل حجز شحنة الملابس المستعملة.','تحقق من إشعار CCIE الساري وأهلية المستورد وفئات المنتجات المسموح بها والمهلة المحددة للشحن قبل التحميل.','تحقق مع المستورد من تصنيف PCT وسياسة الاستيراد السارية ومتطلبات تحديد القيمة الجمركية قبل حجز الشحنة.'],
 };
-const destinationForms:Partial<Record<GulfLocale,string[]>>={
+const destinationForms:Partial<Record<UsedGoodsLocale,string[]>>={
  fr:['le Ghana','l’Inde','le Bangladesh','le Pakistan'],
  pt:['Gana','a Índia','Bangladesh','o Paquistão'],
  es:['Ghana','la India','Bangladés','Pakistán'],
@@ -52,6 +57,7 @@ const destinationForms:Partial<Record<GulfLocale,string[]>>={
 };
 function destinationName(country:UsedGoodsCountry,locale:UsedGoodsLocale){const i=usedGoodsCountries.indexOf(country);return destinationForms[locale]?.[i]??copy[locale].countries[i];}
 export function usedGoodsMetadata(country:UsedGoodsCountry,locale:UsedGoodsLocale='en'){
+ if(locale==='vi'){const c=vietnameseUsedGoodsDestinations[country];return {title:c.title+' | DDNZ Global',description:c.intro,heading:c.title};}
  if(locale==='th'){const c=usedGoodsThaiDestinations[country];return {title:c.title+' | DDNZ Global',description:c.intro,heading:c.title};}
  const d=copy[locale], authored=usedGoodsBuyerCopy(country,locale);
  const heading=authored?.title ?? d.heading.replace('{country}',destinationName(country,locale));
@@ -64,11 +70,19 @@ function GoodsGallery({country,locale}:{country:UsedGoodsCountry;locale:UsedGood
  return <div className="used-gallery market-gallery"><figure id={id}><img src={src} alt={`${d.ui[photo.label]} · ${index+1}`} loading="lazy"/><figcaption><b>{d.ui[photo.label]}</b><p>{d.ui.photoNote}</p><a href={src} target="_blank" rel="noreferrer">{d.ui.full} ↗</a></figcaption></figure>
  <div className="used-gallery-controls market-gallery-controls" role="group" aria-label={d.ui.choose}>{files.map((item,i)=><button key={item.file} type="button" aria-controls={id} aria-pressed={index===i} onClick={()=>setIndex(i)}><img src={root+item.file.replace('.jpg','-thumb.jpg')} alt="" loading="lazy"/><span>{d.ui[item.label]} {i+1}</span></button>)}</div></div>;
 }
+export function vietnameseUsedGoodsTrail(country:UsedGoodsCountry) {
+ return [
+  {name:'Trang chủ',path:vietnameseRoutes.home},
+  {name:'Vận tải biển',path:vietnameseRoutes.sea},
+  {name:vietnameseUsedGoodsDestinations[country].name,path:'/vi/shipping-from-china-to-'+country+'/'},
+ ];
+}
 export default function UsedGoodsContent({country,locale='en',resources=usedGoodsResources[country]}:{country:UsedGoodsCountry;locale?:UsedGoodsLocale;resources?:UsedGoodsResource[]}){
  const d=copy[locale],u=d.ui,i=usedGoodsCountries.indexOf(country),m=media[country],meta=usedGoodsMetadata(country,locale);
- const thai = locale==='th';
- const profile = usedGoodsThaiDestinations[country];
- const prefix = thai ? '/th' : gulfLanguagePrefix(locale);
+ const thai=locale==='th',vi=locale==='vi',localized=thai||vi;
+ const profile=vi ? vietnameseUsedGoodsDestinations[country] : usedGoodsThaiDestinations[country];
+ const prefix=vi ? '/vi' : thai ? '/th' : gulfLanguagePrefix(locale);
+ const headlineQuote=vi ? vietnameseQuoteProps({source:'country_cargo_planning',destination:profile.name}) : null;
  const quote=buildQuoteHref({language:locale,intent:'Freight Export',source:'country_cargo_planning',destination:thai?profile.name:names[country]});
  const stages=[u.sorting,u.packingVideo,u.cargoVideo,u.loading];
  const authored=usedGoodsBuyerCopy(country,locale);
@@ -76,15 +90,19 @@ export default function UsedGoodsContent({country,locale='en',resources=usedGood
  const paras=authored?.paragraphs ?? d.paras;
  const faq=authored?.faq ?? d.questions.map((q,n)=>[q,d.answers[n]]);
  const quotePath=prefix+'/get-a-quote/';
- return <main id="main-content" className="freight-editorial used-goods country-editorial" lang={thai?'th':gulfLanguageTag(locale)} dir={locale==='ar'?'rtl':'ltr'} data-country-cargo-planning="true">
- <div className="used-wrap">{thai && <ThaiBreadcrumbs route={thaiUsedGoodsRoutes[country]} className="gulf-breadcrumb" />}<header className="used-hero"><div className="used-hero-copy"><p className="used-kicker">{u.china} → <bdi>{d.countries[i]}</bdi></p><h1>{meta.heading}</h1><p>{thai?profile.intro:authored?.subtitle ?? d.intro}</p><a className="used-cta" href={quote}>{u.request} ↗</a></div><figure className="used-hero-image"><img src={root+m.hero} alt={u[m.heroLabel]} fetchPriority="high"/><figcaption><span>{u.record}</span><strong>{u[m.heroLabel]}</strong></figcaption></figure></header>
- {thai ? <section className="used-section"><h2>เทียบค่าถึงท่ากับส่งถึงที่</h2><p>{profile.arrival}</p>
+ return <main id="main-content" className="freight-editorial used-goods country-editorial" lang={localized?locale:gulfLanguageTag(locale)} dir={locale==='ar'?'rtl':'ltr'} data-country-cargo-planning="true">
+ <div className="used-wrap">{vi ? <nav className="gulf-breadcrumb" aria-label="Đường dẫn">
+  {vietnameseUsedGoodsTrail(country).map(({name,path},n)=><Fragment key={path}>{n>0&&<span aria-hidden="true"> / </span>}
+    {n===2?<span aria-current="page">{name}</span>:<a href={path}>{name}</a>}
+  </Fragment>)}
+ </nav> : thai && <ThaiBreadcrumbs route={thaiUsedGoodsRoutes[country]} className="gulf-breadcrumb" />}<header className="used-hero"><div className="used-hero-copy"><p className="used-kicker">{u.china} → <bdi>{d.countries[i]}</bdi></p><h1>{meta.heading}</h1><p>{localized?profile.intro:authored?.subtitle ?? d.intro}</p><a className="used-cta" {...(headlineQuote ?? {href:quote})}>{u.request} ↗</a></div><figure className="used-hero-image"><img src={root+m.hero} alt={u[m.heroLabel]} fetchPriority="high"/><figcaption><span>{u.record}</span><strong>{u[m.heroLabel]}</strong></figcaption></figure></header>
+ {localized ? <section className="used-section"><h2>{vi?'So chi phí nhận ở cảng và giao tận nơi':'เทียบค่าถึงท่ากับส่งถึงที่'}</h2><p>{profile.arrival}</p>
    <div className="freight-region-actions">{profile.options.map((label,n)=><a key={label} className="used-cta" {...quoteLinkProps(quotePath+'?'+new URLSearchParams({leadGoal:'Freight Export',source:'country_cargo_planning',destinationText:n===0?profile.name+' · '+profile.port:profile.name,notes:profile.arrival,deliveryScope:n===0?'terminal':'door',freightRoute:'1'}))}>{label} ↗</a>)}</div>
  </section> : <RoutePlanningDepth country={country} locale={locale}/>}
  <FreightChapters items={chapters.map((label,n)=>({label,id:`used-section-${n+1}`}))} ariaLabel={u.chapters} reading={`${u.reading} · `}/>
  <ol className="used-journey" aria-label={u.prepare}>{stages.map((s,n)=><li key={s}><bdi>0{n+1}</bdi><span>{s}</span></li>)}</ol>
  <section id="used-section-1" className="used-section used-preparation" tabIndex={-1} aria-labelledby="used-heading-1"><div className="used-preparation-copy"><span className="used-kicker">01 / {u.record}</span><h2 id="used-heading-1">{chapters[0]}</h2><p className="used-lead">{authored?.focus ?? d.focus[i]}</p><p>{paras[0]}</p><h3>{u.categories}</h3><p>{paras[1]}</p></div>
- <figure className="used-video market-gallery"><video controls playsInline preload="none" poster={`${root}${m.video}-poster.jpg`} aria-label={u[m.label]}><source src={`${root}${m.video}.mp4`} type="video/mp4"/><track kind="captions" src={thai?`/media/th/used-goods-${m.video}.vtt`:`${root}${m.video}.${locale}.vtt`} srcLang={thai?'th':gulfLanguageTag(locale)} label={thai?'ไทย':gulfLanguageNames[locale]} default/></video><figcaption><strong>{u[m.label]}</strong><p>{u.silent} {u.photoNote}</p></figcaption></figure>
+ <figure className="used-video market-gallery"><video controls playsInline preload="none" poster={`${root}${m.video}-poster.jpg`} aria-label={u[m.label]}><source src={`${root}${m.video}.mp4`} type="video/mp4"/><track kind="captions" src={localized?`/media/${locale}/used-goods-${m.video}.vtt`:`${root}${m.video}.${locale}.vtt`} srcLang={localized?locale:gulfLanguageTag(locale)} label={vi?'Tiếng Việt':thai?'ไทย':gulfLanguageNames[locale]} default/></video><figcaption><strong>{u[m.label]}</strong><p>{u.silent} {u.photoNote}</p></figcaption></figure>
  </section>
  <section id="used-section-2" className="used-section" tabIndex={-1} aria-labelledby="used-heading-2"><span className="used-kicker">02 / {u.packing}</span><h2 id="used-heading-2">{chapters[1]}</h2><p>{paras[2]}</p><dl className="used-stats">{[[u.gross,'80 kg'],[u.container,'45HC'],[u.total,'28 MT'],[u.bales,'352']].map(([label,value])=><div key={label}><dt>{label}</dt><dd><bdi>{value}</bdi></dd></div>)}</dl><p className="used-note">{d.notes[0]} {d.notes[1]}</p><GoodsGallery country={country} locale={locale}/>
  {authored && <div aria-labelledby="used-scenario-photos-heading">
@@ -96,7 +114,7 @@ export default function UsedGoodsContent({country,locale='en',resources=usedGood
  <UsedGoodsPortMap country={country} locale={locale}/></section>
  <section id="used-section-4" className="used-section" tabIndex={-1} aria-labelledby="used-heading-4"><span className="used-kicker">04 / {u.prepare}</span><h2 id="used-heading-4">{chapters[3]}</h2><p>{paras[4]}</p><h3>{u.faq}</h3><div className="used-faq">{faq.map(([q,answer])=><details key={q}><summary>{q}</summary><p>{answer}</p></details>)}</div>{authored ? <div className="gulf-split" data-market-quote-options>
   {authored.options.map(option=><a key={option.label} className="used-cta" {...quoteLinkProps(`${quotePath}?${new URLSearchParams({leadGoal:'Freight Export',source:'country_cargo_planning',destinationText:option.destination,notes:option.notes})}`)}>{option.label} ↗</a>)}
- </div> : <a className="used-cta" href={quote}>{u.request} ↗</a>}</section>
+ </div> : <a className="used-cta" {...(headlineQuote ?? {href:quote})}>{u.request} ↗</a>}</section>
  <nav className="used-related" aria-label={u.related}><h2>{u.related}</h2><div>{usedGoodsCountries.filter(c=>c!==country).map(c=><a key={c} href={`${prefix}/shipping-from-china-to-${c}/`}>{d.heading.replace('{country}',destinationName(c,locale))} →</a>)}</div></nav>
  </div><FreightRelatedLinks country={country} locale={locale}/></main>;
 }

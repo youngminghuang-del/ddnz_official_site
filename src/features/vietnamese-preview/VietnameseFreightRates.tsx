@@ -1,5 +1,6 @@
 import FreightRatePreview, { type FreightRatePresentation } from '../freight/rates/FreightRatePreview';
 import { MarketRateOverview } from '../freight/candidate-markets/MarketGuides';
+import type { StandardCandidateCountry } from '../freight/candidate-markets/model';
 import { vietnamDestination, vietnameseQuoteHref } from './quoteContext';
 import '../freight/rates/rates.css';
 
@@ -66,9 +67,32 @@ const overview = {
   main: 'Cước biển (USD/container)', reference: period, origins: 'Cảng xếp hàng tham khảo', scope,
   other: 'Hàng lẻ cần số kiện, kg và m³ để báo giá riêng. Hàng không cần kích thước từng kiện và trọng lượng thực.',
 };
-export default function VietnameseFreightRates() {
-  return <FreightRatePreview context="vietnam" locale="vi" presentation={presentation} renderOverview={payload =>
-    <MarketRateOverview country="vietnam" locale="vi" rows={payload?.rows ?? []}
-      presentation={{ port: 'Cát Lái', originLabel: 'Cảng đi', originName, copy: overview }} />
+type Market = { country: string; name: string; port: string };
+function marketPresentation(market:Market):FreightRatePresentation {
+  return {
+    ...presentation,
+    copy: {...presentation.copy,heading:'Cước biển tham khảo tới '+market.port},
+    countryName: () => market.name,
+    portName: port => port,
+    routeName: (route, port) => {
+      if (/^direct/i.test(route)) return 'Tàu đi thẳng';
+      const via=route.replace(/^Transfer\s*/i,'').trim();
+      return via && via.toUpperCase()!==port.toUpperCase() ? 'Nối chuyến qua '+via : 'Xác nhận cảng nối chuyến';
+    },
+    quoteHref: ({origin,port,container,reference}) => vietnameseQuoteHref({
+      mode:'fcl', scope:'port', origin:originName(origin), destination:port ? market.name+' · '+port : market.name, container,
+      notes:reference ? reference+' · Cước tham khảo '+period : undefined,
+    }),
+  };
+}
+export function VietnamesePublishedRateTable({market}:{market:Market}) {
+  return <FreightRatePreview context={market.country} locale="vi" presentation={marketPresentation(market)} />;
+}
+export default function VietnameseFreightRates({market}: {market?:(Market & {country:StandardCandidateCountry})} = {}) {
+  const country=market?.country ?? 'vietnam';
+  const copy=market ? marketPresentation(market) : presentation;
+  return <FreightRatePreview context={country} locale="vi" presentation={copy} renderOverview={payload =>
+    <MarketRateOverview country={country} locale="vi" rows={payload?.rows ?? []}
+      presentation={{ port: market?.port ?? 'Cát Lái', originLabel: 'Cảng đi', originName, copy: overview }} />
   } />;
 }
