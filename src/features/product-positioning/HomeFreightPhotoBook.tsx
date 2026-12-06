@@ -4,13 +4,14 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 const operation = '/images/operations/';
 const evidence = '/media/evidence/2026-08-14/';
 const photos = [
-  { src: operation + 'container-loading-forklift-anonymized.jpg', position: '52% 54%', en: 'Forklift loading', zh: '叉车装柜', th: 'ใช้รถยกบรรทุกสินค้าเข้าตู้' },
-  { src: operation + 'warehouse-receiving-count-candid-v1.webp', position: '48% 51%', en: 'Cargo receiving', zh: '入仓清点', th: 'ตรวจนับสินค้าเข้าคลัง' },
-  { src: operation + 'lithium-battery-pallet-lashing-anonymized.webp', position: '50% 56%', en: 'Pallet securing', zh: '柜内货物固定', th: 'ยึดพาเลตในตู้ให้แน่น' },
-  { src: evidence + 'mobile-accessories-container-loading-04-redacted.webp', position: '48% 64%', en: 'Container handover', zh: '装柜交接', th: 'ส่งมอบตู้หลังบรรจุสินค้า' },
+  { src: operation + 'container-loading-forklift-anonymized.jpg', position: '52% 54%', vi: 'Xếp hàng vào container bằng xe nâng', en: 'Forklift loading', zh: '叉车装柜', th: 'ใช้รถยกบรรทุกสินค้าเข้าตู้' },
+  { src: operation + 'warehouse-receiving-count-candid-v1.webp', position: '48% 51%', vi: 'Nhận và kiểm đếm kiện tại kho', en: 'Cargo receiving', zh: '入仓清点', th: 'ตรวจนับสินค้าเข้าคลัง' },
+  { src: operation + 'lithium-battery-pallet-lashing-anonymized.webp', position: '50% 56%', vi: 'Chằng giữ pallet trong container', en: 'Pallet securing', zh: '柜内货物固定', th: 'ยึดพาเลตในตู้ให้แน่น' },
+  { src: evidence + 'mobile-accessories-container-loading-04-redacted.webp', position: '48% 64%', vi: 'Bàn giao container sau khi đóng hàng', en: 'Container handover', zh: '装柜交接', th: 'ส่งมอบตู้หลังบรรจุสินค้า' },
 ] as const;
 
 const labels = {
+  vi: { title:'Ảnh thực tế tại đầu đi ở Trung Quốc', previous:'Ảnh trước', next:'Ảnh tiếp theo' },
   th: { title:'ภาพขนส่งจริงที่ต้นทางในจีน', previous:'ภาพก่อนหน้า', next:'ภาพถัดไป' },
   en: { title:'China-origin freight photos', previous:'Previous photo', next:'Next photo' },
   zh: { title:'中国起运端实拍', previous:'上一张实拍', next:'下一张实拍' },

@@ -1,5 +1,12 @@
 import { Fragment, useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { BrowserRouter } from 'react-router-dom';
+import { LanguageProvider } from '../../contexts/LanguageContext';
+import HomepageMain from '../../pages/HomepageMain';
+import HomepageSections from '../../pages/HomepageSections';
+import { getLocalizedHomeFaqs } from '../../data/homeFaqData';
+import { vietnameseHomeMeta } from './homeCopy';
+import { VietnameseHomepageScope } from './homeLocale';
 import LocalizedCalculator from '../screen-protectors/LocalizedCalculator.jsx';
 import { vietnameseCalculatorMeta } from '../screen-protectors/locales/calculator-vi.mjs';
 import { readHandoff } from '../screen-protectors/handoff.mjs';
@@ -24,9 +31,10 @@ function PreviewMeta({ path }: { path: string }) {
   const country = path === route.country;
   const quote = path === route.quote;
   const calculator = path === route.filmCalculator;
+  const homepage = path === route.home;
   const page = sitePages[path];
-  const title = country ? freightTitle : quote ? quoteTitle : calculator ? vietnameseCalculatorMeta.title.replace(' | DDNZ', '') : (page ?? vietnamesePageCopy[path]).title;
-  const description = country ? freightDescription : quote ? 'Chuẩn bị yêu cầu mua hàng, kiểm hàng hoặc vận chuyển từ Trung Quốc bằng tiếng Việt.' : calculator ? vietnameseCalculatorMeta.description : (page ?? vietnamesePageCopy[path]).description;
+  const title = homepage ? vietnameseHomeMeta.heading : country ? freightTitle : quote ? quoteTitle : calculator ? vietnameseCalculatorMeta.title.replace(' | DDNZ', '') : (page ?? vietnamesePageCopy[path]).title;
+  const description = homepage ? vietnameseHomeMeta.description : country ? freightDescription : quote ? 'Chuẩn bị yêu cầu mua hàng, kiểm hàng hoặc vận chuyển từ Trung Quốc bằng tiếng Việt.' : calculator ? vietnameseCalculatorMeta.description : (page ?? vietnamesePageCopy[path]).description;
   useEffect(() => {
     document.documentElement.lang = 'vi';
     document.documentElement.dir = 'ltr';
@@ -52,6 +60,8 @@ function PreviewMeta({ path }: { path: string }) {
       { '@type':quote ? 'ContactPage' : country ? 'Service' : page?.kind ?? 'WebPage', name:title, description,
         url:site+path, inLanguage:'vi', ...(country && { areaServed:'Vietnam', provider:{'@type':'Organization',name:'Heaven Born'} }) },
       ...(crumbs.length ? [{ '@type':'BreadcrumbList', itemListElement:crumbs.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item:site+item})) }] : []),
+      ...(homepage ? [{ '@type':'FAQPage', mainEntity:getLocalizedHomeFaqs('vi').map(({ question, answer }) =>
+        ({ '@type':'Question', name:question, acceptedAnswer:{ '@type':'Answer', text:answer } })) }] : []),
       ...(country ? [{'@type':'FAQPage',mainEntity:vietnamCountryFaq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}] : []),
     ],
   };
@@ -115,7 +125,7 @@ function QuotePage() {
         <label>Phạm vi giao hàng<select name="scope" defaultValue={initialScope}><option value="">Cần tư vấn</option>{scopes.map(scope=><option key={scope.id} value={scope.id}>{scope.title}</option>)}</select></label></>}
         <label>{freight ? 'Nơi lấy hàng tại Trung Quốc' : 'Nơi đặt hàng hoặc nơi kiểm hàng (nếu có)'}<input name="origin" maxLength={200} defaultValue={params.get('originText') ?? ''} placeholder="Ví dụ: Quảng Châu" /></label>
         <label>Cảng, sân bay hoặc địa chỉ nhận<input name="destination" required maxLength={240} defaultValue={params.get('destinationText') || (initialScope==='door' ? '' : initialMode?.destination) || ''} placeholder="Ví dụ: kho tại TP. Hồ Chí Minh" /></label>
-        <label className="vi-freight-wide">Mô tả hàng hóa<textarea name="cargo" required maxLength={1500} defaultValue={params.get('productScope') ?? (filmPlan ? 'Kính cường lực điện thoại' : '')} rows={3} placeholder="Tên hàng, cách đóng gói và lưu ý vận chuyển" /></label>
+        <label className="vi-freight-wide">Mô tả hàng hóa<textarea name="cargo" required maxLength={1500} defaultValue={params.get('productScope') ?? (filmPlan ? 'Kính cường lực điện thoại' : params.get('industry') ?? '')} rows={3} placeholder="Tên hàng, cách đóng gói và lưu ý vận chuyển" /></label>
         {freight?<><label>Loại container<select name="container" defaultValue={params.get('container') ?? ''}><option value="">Chưa xác định hoặc gửi hàng lẻ</option>{['20GP','40GP','40HQ'].map(size=><option key={size}>{size}</option>)}</select></label><label>Số kiện<input name="packages" type="number" min="1" step="1" inputMode="numeric" /></label>
         <label>Trọng lượng cả bì (kg)<input name="weight" type="number" min="0.01" step="any" inputMode="decimal" /></label>
         <label>Thể tích (m³)<input name="volume" type="number" min="0.001" step="any" inputMode="decimal" /></label></>:<label>Số lượng theo mã<input name="quantity" maxLength={160} /></label>}
@@ -137,7 +147,11 @@ export default function VietnameseFreightPreview() {
   const path = vietnameseRouteFor(location.pathname) ?? route.home;
   return <div className="ddnz-home vi-freight" lang="vi">
     <PreviewMeta path={path} /><VietnameseSiteHeader path={path} />
-    {path === route.quote ? <QuotePage /> : path === route.country ? <VietnameseCountryPage />
+    {path === route.home ? <BrowserRouter><LanguageProvider initialLanguage="en" syncBrowser={false}>
+      <VietnameseHomepageScope.Provider value>
+        <HomepageMain><HomepageSections /></HomepageMain>
+      </VietnameseHomepageScope.Provider>
+    </LanguageProvider></BrowserRouter> : path === route.quote ? <QuotePage /> : path === route.country ? <VietnameseCountryPage />
       : path === route.filmCalculator ? <LocalizedCalculator locale="vi" breadcrumbs={
         <nav className="gulf-breadcrumb" aria-label="Đường dẫn"><a href={route.home}>Trang chủ</a>
           <span aria-hidden="true"> / </span><span aria-current="page">Tính chi phí kính cường lực</span>

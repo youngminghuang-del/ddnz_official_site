@@ -80,23 +80,6 @@ export const categories = [
 ] as const;
 
 export const sitePages: Readonly<Partial<Record<string, SitePage>>> = {
-  [homePath]: {
-    title: 'Đặt sản xuất, mua sỉ và vận chuyển hàng từ Trung Quốc',
-    description: 'DDNZ hỗ trợ chọn hàng, tìm nhà máy, kiểm hàng và gom hàng tại Trung Quốc. Trao đổi với Heaven Born về cước đến Cát Lái, Tân Sơn Nhất hoặc giao đến kho tại Việt Nam.',
-    crumb: 'Trang chủ',
-    kind: 'WebPage',
-    photo: fieldPhoto('ddnz-team-960.webp', 'Đội ngũ DDNZ tại Trung Quốc'),
-    sections: [
-      { title: 'Chọn nhóm hàng theo nhu cầu kinh doanh', text: 'Tìm thiết bị cho cửa hàng, nhà phân phối hoặc dự án. Chuẩn bị danh sách mẫu, tiêu chí kỹ thuật và số lượng để so sánh báo giá cùng phạm vi.', links: [['Xem danh mục hàng và OEM', productsPath]] },
-      { title: 'Tìm nguồn hàng và kiểm soát đơn mua', points: [
-        ['Bắt đầu từ yêu cầu của bạn', 'Nếu chưa chốt nhà cung cấp, gửi thông số, số lượng và mẫu tham chiếu để làm rõ tiêu chí chọn xưởng.'],
-        ['Đã có nhà cung cấp', 'Gửi thông tin đơn mua và ngày sẵn hàng để đánh giá phần kiểm hàng, gom hàng hoặc giao cho đơn vị vận chuyển.'],
-      ], links: Object.values(services), photo: fieldPhoto('spec-discussion-720.webp', 'Trao đổi mẫu và thông số kỹ thuật tại Trung Quốc') },
-      { title: 'Vận chuyển từ Trung Quốc về Việt Nam', text: 'So sánh hàng nguyên container (FCL), hàng lẻ đường biển (LCL) và hàng không. Xác định nhận tại cảng, sân bay hay giao tới kho. Heaven Born xác nhận lịch, chỗ và cước theo từng lô.', links: [['Xem tuyến Việt Nam', '/vi/shipping-from-china-to-vietnam/']], photo: fieldPhoto('fcl-loading-960.webp', 'Đóng hàng vào container tại đầu Trung Quốc') },
-      { title: 'Theo dõi từ lúc duyệt mẫu đến khi bàn giao', text: 'Thống nhất mẫu được duyệt, lịch sản xuất, tiêu chí nghiệm thu và trách nhiệm tại từng điểm bàn giao trước khi hàng rời xưởng.', links: [['Xem quy trình làm việc', workflowPath], ['Tìm hiểu về DDNZ', aboutPath], ['Đọc bài viết và hướng dẫn', insightsPath]] },
-    ],
-    quote: { source: 'homepage_v2', leadGoal: 'Product Sourcing' },
-  },
   [productsPath]: {
     title: 'Danh mục hàng mua sỉ và đặt sản xuất từ Trung Quốc',
     description: 'So sánh thiết bị bếp công nghiệp, thiết bị lạnh, loa, phụ kiện điện thoại, thiết bị dã ngoại và máy chế biến thực phẩm theo thông số, số lượng và điều kiện đặt hàng.',

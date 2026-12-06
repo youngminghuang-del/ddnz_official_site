@@ -93,6 +93,14 @@
 }
 
 @media (max-width: 420px) {
-  .vi-site-header > a { max-width: 8rem; min-width: 0; }
-  .vi-site-header > a img { max-width: 100%; }
+  header.ddnz-home .vi-site-header .ddnz-brand { --brand-width: clamp(136px, 42vw, 165px); }
+}
+
+.phone-localized[data-localized-calculator="vi"] {
+  overflow-x: clip;
+}
+
+.phone-localized[data-localized-calculator="vi"] :is(pre, .route-card) {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
