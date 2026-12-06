@@ -1,5 +1,6 @@
 import {translatedTree,translatedText} from '../site-localization/translate.mjs';
 import type { Language } from '../../i18n/translations';
+import { vietnameseHomeLink } from '../vietnamese-preview/homeLocale';
 import { freightPrefix } from './regions';
 import { thaiInternalLink } from '../thai-preview/routes.mjs';
 
@@ -142,18 +143,29 @@ const thaiLatinAmerica: Content = {
   ],
   note:'ภาพกระเบื้องใช้ดูการบรรจุต้นทางที่จีน สำหรับการปล่อยและรับสินค้าในเปรู ให้ตรวจเอกสารของเที่ยวจริง',
 };
+const vietnameseCentralAsia: Content = {
+  kicker:'Nơi mua tại Trung Quốc và nơi nhận tại Trung Á',
+  heading:'Thành phố lấy hàng ảnh hưởng chi phí trước cửa khẩu',
+  intro:'So chi phí lấy từ xưởng, cách xếp xe, hồ sơ qua biên giới và điểm khách tiếp quản trên cùng dữ liệu.',
+  cards:[
+    {title:'Nghĩa Ô → Kazakhstan · hàng sỉ nhiều loại',question:'Gom các đơn nhỏ để qua cửa khẩu như thế nào?',answer:'Đối chiếu hóa đơn, mã kiện, trọng lượng và ngày sẵn theo xưởng. Sau đó chọn kho gom và phương tiện.',destination:'kazakhstan'},
+    {title:'Vĩnh Khang → Uzbekistan · thiết bị kim loại',question:'Cần báo gì cho lô kim loại nặng?',answer:'Đo đáy pallet, trọng lượng cả bì và khoảng luồn càng. Chốt chèn và chằng trước khi xuất.',destination:'uzbekistan'},
+    {title:'Kim Hoa → Trung Á · hàng từ nhiều xưởng',question:'Gom một lượt hay chia chuyến?',answer:'Xếp theo địa chỉ và ngày sẵn. So phí xe tại Trung Quốc, phí sang ở cửa khẩu và phí nhận tại kho cuối theo từng phần.'},
+  ],
+  note:'Ảnh pallet moay-ơ và ảnh xếp tại Giao Châu là của hai lô khác nhau, dùng đối chiếu cách chuẩn bị và bàn giao.',
+};
 const thaiOriginPlans = {'west-africa':thaiWestAfrica,'central-asia':thaiCentralAsia,'middle-east':thaiMiddleEast,'latin-america':thaiLatinAmerica};
 
-export default function OriginDestinationOpportunities({ context, locale }: { context: Context; locale: Language } | { context:keyof typeof thaiOriginPlans; locale:'th' }) {
-  const c: Content = locale==='th' ? thaiOriginPlans[context] : ['en','zh','es'].includes(locale) ? content[context][locale as 'en'|'zh'|'es'] : translatedTree(content[context].en,locale);
-  const prefix = locale==='th' ? '/th' : freightPrefix(locale);
-  const linkLabel = locale === 'th' ? 'ดูเส้นทางขนส่งของประเทศนี้' : locale === 'zh' ? '查看目的国方案' : locale === 'es' ? 'Ver ruta del país' : translatedText('Review country route',locale);
-  const planLabel = locale === 'th' ? 'แผนรับสินค้าต้นทาง' : locale === 'zh' ? '起运方案' : locale === 'es' ? 'PLAN DE ORIGEN' : translatedText('ORIGIN PLAN',locale);
+export default function OriginDestinationOpportunities({ context, locale }: { context: Context; locale: Language } | { context:keyof typeof thaiOriginPlans; locale:'th' } | { context:'central-asia'; locale:'vi' }) {
+  const c: Content = locale==='vi' ? vietnameseCentralAsia : locale==='th' ? thaiOriginPlans[context] : ['en','zh','es'].includes(locale) ? content[context][locale as 'en'|'zh'|'es'] : translatedTree(content[context].en,locale);
+  const prefix = locale==='vi' ? '/vi' : locale==='th' ? '/th' : freightPrefix(locale);
+  const linkLabel = locale === 'vi' ? 'Xem tuyến đến quốc gia này' : locale === 'th' ? 'ดูเส้นทางขนส่งของประเทศนี้' : locale === 'zh' ? '查看目的国方案' : locale === 'es' ? 'Ver ruta del país' : translatedText('Review country route',locale);
+  const planLabel = locale === 'vi' ? 'Lấy hàng tại Trung Quốc' : locale === 'th' ? 'แผนรับสินค้าต้นทาง' : locale === 'zh' ? '起运方案' : locale === 'es' ? 'PLAN DE ORIGEN' : translatedText('ORIGIN PLAN',locale);
   return <section className="freight-origin-opportunities" aria-label={c.heading}>
     <div className="freight-origin-opportunities-head"><p className="freight-kicker">{c.kicker}</p><h2>{c.heading}</h2><p>{c.intro}</p></div>
     <div className="freight-origin-opportunities-grid">{c.cards.map((card, index) => <article key={card.title}>
       <span>0{index + 1} / {planLabel}</span><h3>{card.title}</h3><strong>{card.question}</strong><p>{card.answer}</p>
-      {card.destination && <a {...(locale==='th' ? thaiInternalLink(`/shipping-from-china-to-${card.destination}/`) : {href:`${prefix}/shipping-from-china-to-${card.destination}/`})}>{linkLabel} ↗</a>}
+      {card.destination && <a {...(locale==='vi' ? vietnameseHomeLink(`/shipping-from-china-to-${card.destination}/`) : locale==='th' ? thaiInternalLink(`/shipping-from-china-to-${card.destination}/`) : {href:`${prefix}/shipping-from-china-to-${card.destination}/`})}>{linkLabel} ↗</a>}
     </article>)}</div><p className="freight-origin-opportunities-note">{c.note}</p>
   </section>;
 }

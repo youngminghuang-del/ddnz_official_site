@@ -299,6 +299,13 @@ export function countryGatewayLabels(country: string, language: Language | 'th' 
    syria: ['Cảng Latakia', 'Cảng Tartus', 'Damascus (giao đường bộ)'],
    uganda: ['Cửa khẩu Malaba', 'Kampala', 'Sân bay quốc tế Entebbe (EBB)'],
   };
+  if (Object.hasOwn(inlandGateways,country)) {
+   return {
+    title: country === 'kazakhstan' ? 'Cửa khẩu và thành phố giao hàng' : 'Thành phố giao hàng',
+    note: 'Vị trí gần đúng để tham khảo. Xác nhận cửa khẩu, nơi sang hàng và địa chỉ nhận theo từng lô.',
+    ports: inlandGateways[country].points.map(([name,longitude,latitude]) => ({name:inlandCities[name].en,coordinates:[longitude,latitude] as [number,number]})),
+   };
+  }
   return {
    title: country === 'uganda' ? 'Cửa khẩu, thành phố nhận và sân bay' : 'Cảng và điểm giao hàng',
    note: 'Vị trí gần đúng để tham khảo. Xác nhận bến và nơi bàn giao theo từng lô.',

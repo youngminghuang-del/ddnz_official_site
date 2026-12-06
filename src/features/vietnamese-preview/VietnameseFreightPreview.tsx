@@ -9,6 +9,11 @@ import CoastalMarketContent from '../freight/candidate-markets/CoastalMarketCont
 import { getCoastalMarketCopy, type CoastalMarket } from '../freight/candidate-markets/coastalMarketCopy';
 import { PortMarketContent } from '../freight/candidate-markets/PortMarketContent';
 import type { PortMarketCountry } from '../freight/candidate-markets/portMarkets';
+import ThaiCentralAsiaCountryContent from '../freight/ThaiCentralAsiaCountryContent';
+import CentralAsiaOverviewContent from '../freight/CentralAsiaOverviewContent';
+import type { ThaiCentralAsiaCountry } from '../freight/thaiCentralAsiaCountries';
+import { vietnameseCentralAsia } from './centralAsia';
+import { vietnameseLandMarkets } from './landMarkets';
 import { localizedCountryMarket } from '../freight/candidate-markets/country-locales';
 import type { CandidateCountry } from '../freight/candidate-markets/model';
 import FilmGuideContent from '../film-guide/FilmGuideContent';
@@ -33,7 +38,7 @@ import VietnameseSitePage, { VietnameseSiteHeader, VietnameseSiteFooter, vietnam
 import { sitePages } from './sitePages';
 import VietnameseCountryPage, { vietnamCountryFaq } from './VietnameseCountryPage';
 import VietnameseCorePages, { vietnameseLabels, vietnamesePageCopy } from './VietnameseCorePages';
-import { vietnameseRoutes as route, vietnameseFoodRoutes, vietnameseMerchandisingRoutes, vietnameseFilmGuideRoutes, vietnameseFreightMarketRoutes, vietnameseCoastalMarketRoutes, vietnamesePortMarketRoutes, vietnameseRouteFor } from './routes.mjs';
+import { vietnameseRoutes as route, vietnameseFoodRoutes, vietnameseMerchandisingRoutes, vietnameseFilmGuideRoutes, vietnameseFreightMarketRoutes, vietnameseCoastalMarketRoutes, vietnamesePortMarketRoutes, vietnameseLandMarketRoutes, vietnameseCentralAsiaRoute, vietnameseRouteFor } from './routes.mjs';
 import { vietnameseHomePath } from './homeLocale';
 import { vietnamesePortMarkets } from './portMarkets';
 import '../freight/freight.css';
@@ -49,6 +54,12 @@ function portForPath(path: string) {
   if (!vietnamesePortMarketRoutes.includes(path)) return null;
   const country = path.slice('/vi/shipping-from-china-to-'.length, -1) as PortMarketCountry;
   return { country, copy: vietnamesePortMarkets[country] };
+}
+
+function landForPath(path: string) {
+  if (!vietnameseLandMarketRoutes.includes(path)) return null;
+  const country = path.slice('/vi/shipping-from-china-to-'.length, -1) as ThaiCentralAsiaCountry;
+  return { country, copy: vietnameseLandMarkets[country] };
 }
 
 function coastalForPath(path: string) {
@@ -109,23 +120,25 @@ const merchandisingCrumbs = (path: string, label: string) => [
 
 function PreviewMeta({ path }: { path: string }) {
   const country = path === route.country;
+  const central = path === vietnameseCentralAsiaRoute ? vietnameseCentralAsia : null;
   const quote = path === route.quote;
   const calculator = path === route.filmCalculator;
   const homepage = path === route.home;
   const freightMarket = marketForPath(path);
   const coastal = coastalForPath(path);
   const port = portForPath(path);
+  const land = landForPath(path);
   const market = coastal ? { country: coastal.country, destination: coastal.copy.name, title: coastal.copy.searchTitle, description: coastal.copy.description, faq: coastal.copy.faq }
     : port ? { country: port.country, destination: port.copy.name, title: port.copy.title, description: port.copy.intro, faq: [port.copy.faq] }
     : freightMarket ? { country: freightMarket.country, destination: freightMarket.market.name, title: freightMarket.market.copy.title, description: freightMarket.market.copy.intro, faq: freightMarket.market.copy.questions }
     : null;
-  const destination = market?.destination ?? (country ? 'Việt Nam' : null);
+  const destination = market?.destination ?? land?.copy.name ?? central?.name ?? (country ? 'Việt Nam' : null);
   const food = foodForPath(path);
   const merchandising = merchandisingForPath(path);
   const guide = vietnameseFilmGuideRoutes.includes(path) ? filmGuideText('vi', filmGuideKind(path)) : null;
   const page = sitePages[path];
-  const title = market?.title ?? merchandising?.title ?? (guide ? guide.title : food ? food.title : homepage ? vietnameseHomeMeta.heading : country ? freightTitle : quote ? quoteTitle : calculator ? vietnameseCalculatorMeta.title.replace(' | DDNZ', '') : (page ?? vietnamesePageCopy[path]).title);
-  const description = market?.description ?? merchandising?.description ?? (guide ? guide.intro : food ? food.intro : homepage ? vietnameseHomeMeta.description : country ? freightDescription : quote ? 'Chuẩn bị yêu cầu mua hàng, kiểm hàng hoặc vận chuyển từ Trung Quốc bằng tiếng Việt.' : calculator ? vietnameseCalculatorMeta.description : (page ?? vietnamesePageCopy[path]).description);
+  const title = market?.title ?? land?.copy.title ?? central?.title ?? merchandising?.title ?? (guide ? guide.title : food ? food.title : homepage ? vietnameseHomeMeta.heading : country ? freightTitle : quote ? quoteTitle : calculator ? vietnameseCalculatorMeta.title.replace(' | DDNZ', '') : (page ?? vietnamesePageCopy[path]).title);
+  const description = market?.description ?? land?.copy.intro ?? central?.description ?? merchandising?.description ?? (guide ? guide.intro : food ? food.intro : homepage ? vietnameseHomeMeta.description : country ? freightDescription : quote ? 'Chuẩn bị yêu cầu mua hàng, kiểm hàng hoặc vận chuyển từ Trung Quốc bằng tiếng Việt.' : calculator ? vietnameseCalculatorMeta.description : (page ?? vietnamesePageCopy[path]).description);
   useEffect(() => {
     document.documentElement.lang = 'vi';
     document.documentElement.dir = 'ltr';
@@ -144,7 +157,7 @@ function PreviewMeta({ path }: { path: string }) {
   }, [title, description]);
   const parent = country || [route.lcl,route.air,route.ddp].some(item=>item===path) ? route.sea
     : [route.supplier,route.inspection,route.consolidation].some(item=>item===path) ? route.sourcing : '';
-  const crumbs = market ? vietnameseFreightTrail(market.country, market.destination).map(item=>[item.name,item.path]) : merchandising ? merchandisingCrumbs(path,vietnameseMerchandising[merchandising.page.label]) : guide ? guideCrumbs(path, guide.title) : food ? foodCrumbs(path, food.title) : page ? vietnameseSiteBreadcrumbs(path).map(crumb=>[crumb.name,crumb.path]) : [['Trang chủ', route.home], ...(parent ? [[vietnameseLabels[parent],parent]] : []),
+  const crumbs = land || central ? [['Trang chủ',route.home],['Vận tải biển',route.sea],['Trung Á',vietnameseCentralAsiaRoute],...(land ? [[land.copy.name,path]] : [])] : market ? vietnameseFreightTrail(market.country, market.destination).map(item=>[item.name,item.path]) : merchandising ? merchandisingCrumbs(path,vietnameseMerchandising[merchandising.page.label]) : guide ? guideCrumbs(path, guide.title) : food ? foodCrumbs(path, food.title) : page ? vietnameseSiteBreadcrumbs(path).map(crumb=>[crumb.name,crumb.path]) : [['Trang chủ', route.home], ...(parent ? [[vietnameseLabels[parent],parent]] : []),
     ...(path===route.home ? [] : [[country ? 'Việt Nam' : calculator ? 'Tính chi phí kính cường lực' : vietnameseLabels[path], path]])];
   const schema = {
     '@context':'https://schema.org', '@graph':[
@@ -160,6 +173,7 @@ function PreviewMeta({ path }: { path: string }) {
       ...(homepage ? [{ '@type':'FAQPage', mainEntity:getLocalizedHomeFaqs('vi').map(({ question, answer }) =>
         ({ '@type':'Question', name:question, acceptedAnswer:{ '@type':'Answer', text:answer } })) }] : []),
       ...(market?.faq?.length ? [{'@type':'FAQPage',mainEntity:market.faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}] : []),
+      ...(central ? [{'@type':'FAQPage',mainEntity:central.faqs.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}] : []),
       ...(country ? [{'@type':'FAQPage',mainEntity:vietnamCountryFaq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}] : []),
     ],
   };
@@ -254,6 +268,7 @@ export default function VietnameseFreightPreview() {
   const freightMarket = marketForPath(path);
   const coastal = coastalForPath(path);
   const port = portForPath(path);
+  const land = landForPath(path);
   const food = foodForPath(path);
   const merchandising = merchandisingForPath(path);
   const freightDestinations = path === route.sea ? [
@@ -272,6 +287,8 @@ export default function VietnameseFreightPreview() {
       : freightMarket ? <LocalizedCountryFreightContent key={path} locale="vi" {...freightMarket} />
       : coastal ? <CoastalMarketContent key={path} country={coastal.country} locale="vi" />
       : port ? <PortMarketContent key={path} country={port.country} locale="vi" />
+      : land ? <ThaiCentralAsiaCountryContent key={path} country={land.country} locale="vi" />
+      : path === vietnameseCentralAsiaRoute ? <CentralAsiaOverviewContent locale="vi" />
       : merchandising ? <MerchandisingContent key={path} path={merchandising.key} locale="vi" breadcrumbs={
         <ViCatalogueBreadcrumbs items={merchandisingCrumbs(path,vietnameseMerchandising[merchandising.page.label])} className="text-sm" path={path}/>
       } />

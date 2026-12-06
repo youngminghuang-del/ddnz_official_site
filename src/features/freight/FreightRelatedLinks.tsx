@@ -1,5 +1,6 @@
 import { freightPrefix } from './regions';
 import { thaiInternalLink } from '../thai-preview/routes.mjs';
+import { vietnameseHomeLink } from '../vietnamese-preview/homeLocale';
 
 const groups: Record<string, Record<string, string>> = {
  'latin-america': {mexico:'MX',brazil:'BR',argentina:'AR',peru:'PE',chile:'CL'},
@@ -11,6 +12,7 @@ const groups: Record<string, Record<string, string>> = {
 // South Asia has country pages, but no published regional overview route.
 const regions = ['latin-america','west-africa','middle-east','central-asia'];
 const labels: Record<string, string[]> = {
+ vi:['Tiếp tục chuẩn bị lô hàng','Điểm đến cùng khu vực','Tuyến theo khu vực','Dịch vụ vận tải','Mỹ Latinh','Tây Phi','Trung Đông','Trung Á','Vận tải biển từ Trung Quốc','Hàng lẻ đường biển từ Trung Quốc','Về tuyến theo khu vực'],
  en:['Continue planning your shipment','Related destinations','Regional overviews','Freight services','Latin America','West Africa','Middle East','Central Asia','Sea freight from China','LCL shipping from China','Back to the regional overview'],
  zh:['继续规划您的货运线路','同地区国家线路','地区货运总览','货运服务','拉丁美洲','西非','中东','中亚','中国出发海运','中国出发拼箱','返回地区总览'],
  es:['Continúe planificando su envío','Destinos relacionados','Guías regionales','Servicios de transporte','América Latina','África Occidental','Oriente Medio','Asia Central','Transporte marítimo desde China','Envíos LCL desde China','Volver a la guía regional'],
@@ -29,7 +31,7 @@ export default function FreightRelatedLinks({country,region,locale}: {country?:s
  const parent = country ? Object.keys(groups).find(key=>country in groups[key]) : region;
  if (!parent) return null;
  const names = new Intl.DisplayNames([lang==='zh'?'zh-CN':lang], {type:'region'});
- const link = (path:string) => lang === 'th' ? thaiInternalLink(path) : { href: prefix + path };
+ const link = (path:string) => lang === 'vi' ? vietnameseHomeLink(path) : lang === 'th' ? thaiInternalLink(path) : { href: prefix + path };
  const href = (slug:string)=>link(`/shipping-from-china-to-${slug}/`);
  return <section id="freight-related-routes" className="freight-related-links" lang={lang==='zh'?'zh-CN':lang} dir={lang==='ar'?'rtl':'ltr'} data-related-country={country} data-related-region={region} aria-labelledby="freight-related-heading">
   <div className="freight-related-inner"><p className="freight-related-kicker">DDNZ · {c[3]}</p><h2 id="freight-related-heading">{c[0]}</h2>

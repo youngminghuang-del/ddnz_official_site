@@ -12,6 +12,7 @@ import {countryNamesEn} from './rates/copy.mjs';
 import {countryNames,regionCountries} from './rates/model.mjs';
 import {thaiInternalLink,thaiRoutes} from '../thai-preview/routes.mjs';
 import {quoteLinkProps} from '../../lib/quoteLinkPolicy.mjs';
+import {vietnameseRoutes} from '../vietnamese-preview/routes.mjs';
 export const ddpPath='services/ddp-shipping-from-china';
 const landLabels:Record<string,string>={russia:'俄罗斯',kazakhstan:'哈萨克斯坦',kyrgyzstan:'吉尔吉斯斯坦',uzbekistan:'乌兹别克斯坦',tajikistan:'塔吉克斯坦',turkmenistan:'土库曼斯坦','central-asia':'中亚'};
 const deliveryLabels:Record<string,string>={...countryNames,...landLabels,'middle-east':'中东','west-africa':'西非','latin-america':'拉美','services/sea-freight':'整柜海运','services/lcl-shipping-from-china':'海运拼箱','services/air-freight':'空运','services/amazon-fba':'FBA入仓','services/warehouse-services':'仓储集货'};
@@ -23,7 +24,12 @@ export function doorQuote(context='含税清关到门方案评估',locale='zh'){
  const source=landLabels[context]?'land_door_delivery':context==='services/air-freight'?'air_freight':context==='services/warehouse-services'?'warehouse_services':'international_country';
  return quoteLinkProps(`${en?'':'/zh-cn'}/get-a-quote/?${new URLSearchParams({leadGoal:'Freight Export',source,destinationText:destination,deliveryAssessment:'1',notes:en?`${label}. Please assess DDP, DAP or another door-delivery arrangement for this shipment. Confirm the country, city, postcode, address, goods, HS code if known, value/currency, packing, gross weight/volume, special cargo, shipping date, trade terms, importer and clearance/tax/delivery/unloading scope.`:`${label}。请分别核对DDP、DAP或其他交付方案的可承接范围。需要确认：目的国家/城市/邮编及地址、品名及用途、HS编码、货值与币种、件数/毛重/体积、是否含电池或受限品、预计出运日期、贸易条款、进口主体及资质、清关/税费/派送/卸货范围。`})}`);
 }
-export function DoorDeliveryLink({locale,context='国际运输'}:{locale:string;context?:string}){
+export function DoorDeliveryLink({locale,context='国际运输',destination}:{locale:string;context?:string;destination?:string}){
+ if(locale==='vi'){
+  const params=new URLSearchParams({leadGoal:'Freight Export', source:landLabels[context]?'land_door_delivery':'international_country', deliveryAssessment:'1',freightRoute:'1',deliveryScope:'door'});
+  if(destination) params.set('destinationText',destination);
+  return <aside className="ddp-support" data-door-delivery-support><div><p className="freight-kicker">Phạm vi giao đến địa chỉ</p><h2>Cần xác nhận gì trước khi giao tới kho?</h2><p>Gửi tên hàng và địa chỉ để xem riêng thủ tục nhập khẩu, thuế, phí cảng hoặc cửa khẩu, phí xe và công dỡ. Heaven Born xử lý theo phạm vi đã thống nhất.</p></div><div className="freight-links"><a href={vietnameseRoutes.ddp}>So sánh DDP và DAP ↗</a><a {...quoteLinkProps(vietnameseRoutes.quote+'?'+params)}>Gửi thông tin để đánh giá giao tận nơi ↗</a></div></aside>;
+ }
  if(locale==='th'){
   const related=thaiInternalLink('/services/ddp-shipping-from-china/');
   const source=context==='services/air-freight'?'air_freight':context==='services/warehouse-services'?'warehouse_services':'international_country';

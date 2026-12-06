@@ -38,7 +38,10 @@ export const vietnameseCoastalMarketRoutes = ['sri-lanka','greece','portugal']
  .map(country => '/vi/shipping-from-china-to-' + country + '/');
 export const vietnamesePortMarketRoutes = ['italy','morocco','belgium','poland','sweden','turkey']
  .map(country => '/vi/shipping-from-china-to-' + country + '/');
-export const vietnameseImplementedRoutes = new Set([...Object.values(vietnameseRoutes), ...vietnameseFoodRoutes, ...vietnameseMerchandisingRoutes, ...vietnameseFilmGuideRoutes, ...vietnameseFreightMarketRoutes, ...vietnameseCoastalMarketRoutes, ...vietnamesePortMarketRoutes]);
+export const vietnameseLandMarketRoutes = ['kazakhstan','uzbekistan','kyrgyzstan','tajikistan','turkmenistan','russia']
+ .map(country => '/vi/shipping-from-china-to-' + country + '/');
+export const vietnameseCentralAsiaRoute = '/vi/shipping-from-china-to-central-asia/';
+export const vietnameseImplementedRoutes = new Set([...Object.values(vietnameseRoutes), ...vietnameseFoodRoutes, ...vietnameseMerchandisingRoutes, ...vietnameseFilmGuideRoutes, ...vietnameseFreightMarketRoutes, ...vietnameseCoastalMarketRoutes, ...vietnamesePortMarketRoutes, ...vietnameseLandMarketRoutes, vietnameseCentralAsiaRoute]);
 export const vietnamesePlannedRoutes = new Set(Object.values(thaiRoutes).map(path => path.replace(/^\/th\//, '/vi/')));
 vietnamesePlannedRoutes.add('/vi/shipping-from-china-to-portugal/');
 
