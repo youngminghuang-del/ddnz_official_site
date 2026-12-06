@@ -1,4 +1,8 @@
-import { outdoorPath, productRouteParts } from '../../lib/productLocalization.mjs';
+import {vietnameseRouteFor} from '../vietnamese-preview/routes.mjs';
+import { localizedProductPath, outdoorPath, productRouteParts } from '../../lib/productLocalization.mjs';
+
+export const outdoorProductPath=(path,locale)=>locale==='vi' ? vietnameseRouteFor(path) ?? localizedProductPath(path,'en') : localizedProductPath(path,locale);
+
 
 export const outdoorCategories = Object.freeze(['all', 'power', 'solar', 'cold']);
 export function outdoorCategoryFromSearch(search = '') {

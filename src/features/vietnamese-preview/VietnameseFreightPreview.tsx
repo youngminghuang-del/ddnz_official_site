@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState, type ComponentProps, type FormEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { BrowserRouter } from 'react-router-dom';
+import { BrowserRouter, useLocation, useNavigate } from 'react-router-dom';
 import { LanguageProvider } from '../../contexts/LanguageContext';
 import HomepageMain from '../../pages/HomepageMain';
 import HomepageSections from '../../pages/HomepageSections';
@@ -80,6 +80,13 @@ import {scooterVietnamese} from '../electric-mobility/scooters-vi';
 import scooters from '../electric-mobility/catalogue.json';
 import LocalizedScreenProtectorContent from '../screen-protectors/LocalizedScreenProtectorContent';
 import {phoneCopy} from '../screen-protectors/localization.mjs';
+import OutdoorContent from '../outdoor-sourcing/OutdoorContent';
+import PowerGuideContent from '../outdoor-sourcing/PowerGuideContent';
+import {outdoorMetadata,powerGuideMetadata} from '../outdoor-sourcing/seo.mjs';
+import {outdoorCategoryFromSearch,outdoorCategorySearch} from '../outdoor-sourcing/navigation.mjs';
+import '../outdoor-sourcing/outdoor.css';
+import '../outdoor-sourcing/power-guide.css';
+import '../catalogue-additions/supplements.css';
 import LocalizedKitchenContent from '../commercial-kitchen/LocalizedKitchenContent';
 import {getLocalizedKitchenMetadata} from '../commercial-kitchen/data/localization.mjs';
 import LocalizedCategoryContent from '../commercial-kitchen/LocalizedCategoryContent';
@@ -325,6 +332,7 @@ function PreviewMeta({ path }: { path: string }) {
   const calculator = path === route.filmCalculator;
   const films = path === route.filmCompare ? phoneCopy('vi').seo.compare : path === route.filmHome ? phoneCopy('vi').seo.home : null;
   const category = vietnameseKitchenCategory(path);
+  const outdoor = path === route.outdoor ? outdoorMetadata('vi') : path === route.powerGuide ? powerGuideMetadata('vi') : null;
   const kitchenPage = path === route.kitchen ? getLocalizedKitchenMetadata('vi') : null;
   const categoryPage = category ? categoryMeta(category,'vi') : null;
   const coldPage = path === route.refrigeration ? vietnameseRefrigeration : null;
@@ -363,8 +371,8 @@ function PreviewMeta({ path }: { path: string }) {
   const models = modelCatalogues[path];
   const guide = vietnameseFilmGuideRoutes.includes(path) ? filmGuideText('vi', filmGuideKind(path)) : null;
   const page = sitePages[path];
-  const title = market?.title ?? regional?.copy.title ?? land?.copy.title ?? central?.title ?? centralRegion?.copy.title ?? editorial?.copy.title.replace(/ \| DDNZ$/,'') ?? merchandising?.title ?? cooling?.title ?? audio?.title ?? kitchenPackage?.title ?? models?.copy.title.replace(/ \| DDNZ(?: Global)?$/,'') ?? coffee?.title.replace(/ \| DDNZ$/,'') ?? audioRoot?.title.replace(/ \| DDNZ$/,'') ?? thailand?.title ?? buyer?.title.replace(/ \| DDNZ$/,'') ?? cooking?.page.title.replace(/ \| DDNZ$/,'') ?? films?.title.replace(/ \| DDNZ$/,'') ?? kitchenPage?.title.replace(/ \| DDNZ$/,'') ?? categoryPage?.title.replace(/ \| DDNZ$/,'') ?? coldPage?.title ?? scootersPage?.title.replace(/ \| DDNZ Global$/,'') ?? parts?.title.replace(/ \| DDNZ$/,'') ?? (guide ? guide.title : food ? food.title : homepage ? vietnameseHomeMeta.heading : country ? freightTitle : quote ? quoteTitle : calculator ? vietnameseCalculatorMeta.title.replace(' | DDNZ', '') : (page ?? vietnamesePageCopy[path]).title);
-  const description = market?.description ?? regional?.copy.intro ?? land?.copy.intro ?? central?.description ?? centralRegion?.copy.description ?? editorial?.copy.desc ?? merchandising?.description ?? cooling?.description ?? audio?.description ?? kitchenPackage?.description ?? models?.copy.summary ?? coffee?.description ?? audioRoot?.description ?? thailand?.description ?? buyer?.description ?? cooking?.page.description ?? films?.description ?? kitchenPage?.description ?? categoryPage?.description ?? coldPage?.intro ?? scootersPage?.summary ?? parts?.desc ?? (guide ? guide.intro : food ? food.intro : homepage ? vietnameseHomeMeta.description : country ? freightDescription : quote ? 'Chuẩn bị yêu cầu mua hàng, kiểm hàng hoặc vận chuyển từ Trung Quốc bằng tiếng Việt.' : calculator ? vietnameseCalculatorMeta.description : (page ?? vietnamesePageCopy[path]).description);
+  const title = market?.title ?? regional?.copy.title ?? land?.copy.title ?? central?.title ?? centralRegion?.copy.title ?? editorial?.copy.title.replace(/ \| DDNZ$/,'') ?? merchandising?.title ?? cooling?.title ?? audio?.title ?? kitchenPackage?.title ?? models?.copy.title.replace(/ \| DDNZ(?: Global)?$/,'') ?? coffee?.title.replace(/ \| DDNZ$/,'') ?? audioRoot?.title.replace(/ \| DDNZ$/,'') ?? thailand?.title ?? buyer?.title.replace(/ \| DDNZ$/,'') ?? cooking?.page.title.replace(/ \| DDNZ$/,'') ?? films?.title.replace(/ \| DDNZ$/,'') ?? outdoor?.title.replace(/ \| DDNZ(?: Global)?$/,'') ?? kitchenPage?.title.replace(/ \| DDNZ$/,'') ?? categoryPage?.title.replace(/ \| DDNZ$/,'') ?? coldPage?.title ?? scootersPage?.title.replace(/ \| DDNZ Global$/,'') ?? parts?.title.replace(/ \| DDNZ$/,'') ?? (guide ? guide.title : food ? food.title : homepage ? vietnameseHomeMeta.heading : country ? freightTitle : quote ? quoteTitle : calculator ? vietnameseCalculatorMeta.title.replace(' | DDNZ', '') : (page ?? vietnamesePageCopy[path]).title);
+  const description = market?.description ?? regional?.copy.intro ?? land?.copy.intro ?? central?.description ?? centralRegion?.copy.description ?? editorial?.copy.desc ?? merchandising?.description ?? cooling?.description ?? audio?.description ?? kitchenPackage?.description ?? models?.copy.summary ?? coffee?.description ?? audioRoot?.description ?? thailand?.description ?? buyer?.description ?? cooking?.page.description ?? films?.description ?? outdoor?.description ?? kitchenPage?.description ?? categoryPage?.description ?? coldPage?.intro ?? scootersPage?.summary ?? parts?.desc ?? (guide ? guide.intro : food ? food.intro : homepage ? vietnameseHomeMeta.description : country ? freightDescription : quote ? 'Chuẩn bị yêu cầu mua hàng, kiểm hàng hoặc vận chuyển từ Trung Quốc bằng tiếng Việt.' : calculator ? vietnameseCalculatorMeta.description : (page ?? vietnamesePageCopy[path]).description);
   useEffect(() => {
     document.documentElement.lang = 'vi';
     document.documentElement.dir = 'ltr';
@@ -383,11 +391,11 @@ function PreviewMeta({ path }: { path: string }) {
   }, [title, description]);
   const parent = country || [route.lcl,route.air,route.ddp].some(item=>item===path) ? route.sea
     : [route.supplier,route.inspection,route.consolidation].some(item=>item===path) ? route.sourcing : '';
-  const crumbs = kitchenPage ? coolingCrumbs(path,'Thiết bị bếp công nghiệp') : categoryPage ? coolingCrumbs(path,categoryPage.title.replace(/ \| DDNZ$/,'')) : films ? [['Trang chủ',route.home],['Kính cường lực điện thoại',route.filmHome],...(path===route.filmCompare?[['So sánh kính cường lực',path]]:[])] : coldPage ? coolingCrumbs(path,'Thiết bị làm lạnh thương mại') : scootersPage ? coolingCrumbs(path,'Xe scooter điện') : parts ? scooterPartsCrumbs : cooking ? cooking.crumbs : buyer ? buyerCrumbs(path,buyer) : thailand ? vietnameseFreightTrail('thailand',thailand.name).map(item=>[item.name,item.path]) : editorial ? vietnameseEditorialTrail(editorial.country) : centralRegion ? vietnameseRegionTrail(centralRegion.region) : regionalTrail ? regionalTrail.map(item=>[item.name,item.path]) : land || central ? [['Trang chủ',route.home],['Vận tải biển',route.sea],['Trung Á',vietnameseCentralAsiaRoute],...(land ? [[land.copy.name,path]] : [])] : market ? vietnameseFreightTrail(market.country, market.destination).map(item=>[item.name,item.path]) : merchandising ? merchandisingCrumbs(path,vietnameseMerchandising[merchandising.page.label]) : cooling ? coolingCrumbs(path,cooling.label) : audio ? audioCrumbs(path,audio.label) : kitchenPackage ? kitchenPackageCrumbs(path,kitchenPackage.label) : models ? coolingCrumbs(path,models.label) : coffee ? coolingCrumbs(path,'Máy pha cà phê công nghiệp') : audioRoot ? coolingCrumbs(path,'Loa và thiết bị âm thanh') : guide ? guideCrumbs(path, guide.title) : food ? foodCrumbs(path, food.title) : page ? vietnameseSiteBreadcrumbs(path).map(crumb=>[crumb.name,crumb.path]) : [['Trang chủ', route.home], ...(parent ? [[vietnameseLabels[parent],parent]] : []),
+  const crumbs = outdoor ? [['Trang chủ',route.home],['Thiết bị dã ngoại',route.outdoor],...(path===route.powerGuide?[['Hướng dẫn chọn trạm điện',path]]:[])] : kitchenPage ? coolingCrumbs(path,'Thiết bị bếp công nghiệp') : categoryPage ? coolingCrumbs(path,categoryPage.title.replace(/ \| DDNZ$/,'')) : films ? [['Trang chủ',route.home],['Kính cường lực điện thoại',route.filmHome],...(path===route.filmCompare?[['So sánh kính cường lực',path]]:[])] : coldPage ? coolingCrumbs(path,'Thiết bị làm lạnh thương mại') : scootersPage ? coolingCrumbs(path,'Xe scooter điện') : parts ? scooterPartsCrumbs : cooking ? cooking.crumbs : buyer ? buyerCrumbs(path,buyer) : thailand ? vietnameseFreightTrail('thailand',thailand.name).map(item=>[item.name,item.path]) : editorial ? vietnameseEditorialTrail(editorial.country) : centralRegion ? vietnameseRegionTrail(centralRegion.region) : regionalTrail ? regionalTrail.map(item=>[item.name,item.path]) : land || central ? [['Trang chủ',route.home],['Vận tải biển',route.sea],['Trung Á',vietnameseCentralAsiaRoute],...(land ? [[land.copy.name,path]] : [])] : market ? vietnameseFreightTrail(market.country, market.destination).map(item=>[item.name,item.path]) : merchandising ? merchandisingCrumbs(path,vietnameseMerchandising[merchandising.page.label]) : cooling ? coolingCrumbs(path,cooling.label) : audio ? audioCrumbs(path,audio.label) : kitchenPackage ? kitchenPackageCrumbs(path,kitchenPackage.label) : models ? coolingCrumbs(path,models.label) : coffee ? coolingCrumbs(path,'Máy pha cà phê công nghiệp') : audioRoot ? coolingCrumbs(path,'Loa và thiết bị âm thanh') : guide ? guideCrumbs(path, guide.title) : food ? foodCrumbs(path, food.title) : page ? vietnameseSiteBreadcrumbs(path).map(crumb=>[crumb.name,crumb.path]) : [['Trang chủ', route.home], ...(parent ? [[vietnameseLabels[parent],parent]] : []),
     ...(path===route.home ? [] : [[country ? 'Việt Nam' : calculator ? 'Tính chi phí kính cường lực' : vietnameseLabels[path], path]])];
   const schema = {
     '@context':'https://schema.org', '@graph':[
-      { '@type':quote ? 'ContactPage' : destination ? 'Service' : food || merchandising || cooling || audio || kitchenPackage || models || coffee || audioRoot || cooking || parts || scootersPage || coldPage || films || category || kitchenPage ? 'CollectionPage' : page?.kind ?? 'WebPage', name:title, description,
+      { '@type':quote ? 'ContactPage' : destination ? 'Service' : food || merchandising || cooling || audio || kitchenPackage || models || coffee || audioRoot || cooking || parts || scootersPage || coldPage || films || category || kitchenPage || outdoor ? 'CollectionPage' : page?.kind ?? 'WebPage', name:title, description,
         url:site+path, inLanguage:'vi', ...(destination && {
           areaServed: destination, provider:{'@type':'Organization',name:'Heaven Born'},
         }) },
@@ -502,6 +510,13 @@ function QuotePage() {
   </div></main>;
 }
 
+function VietnameseOutdoor({onPrivacy}:{onPrivacy:()=>void}) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  return <OutdoorContent locale="vi" category={outdoorCategoryFromSearch(location.search)} onPrivacy={onPrivacy}
+    onCategoryChange={(category:string,hash:string)=>navigate({pathname:location.pathname,search:outdoorCategorySearch(location.search,category),hash})}/>;
+}
+
 export default function VietnameseFreightPreview() {
   const path = vietnameseRouteFor(location.pathname) ?? route.home;
   const [privacy,setPrivacy] = useState(false);
@@ -562,6 +577,8 @@ export default function VietnameseFreightPreview() {
       : land ? <ThaiCentralAsiaCountryContent key={path} country={land.country} locale="vi" />
       : path === vietnameseCentralAsiaRoute ? <CentralAsiaOverviewContent locale="vi" />
       : path === route.filmHome || path === route.filmCompare ? <LocalizedScreenProtectorContent key={path} locale="vi" page={path===route.filmCompare?'compare':'home'} />
+      : path === route.outdoor ? <BrowserRouter><VietnameseOutdoor onPrivacy={()=>setPrivacy(true)} /></BrowserRouter>
+      : path === route.powerGuide ? <PowerGuideContent locale="vi" />
       : path === route.kitchen ? <LocalizedKitchenContent locale="vi" activeAnchor={location.hash} />
       : category ? <LocalizedCategoryContent key={path} locale="vi" category={category} breadcrumbs={
         <ViCatalogueBreadcrumbs items={coolingCrumbs(path,categoryMeta(category,'vi').title.replace(/ \| DDNZ$/,''))} className="kitchen-breadcrumb wrap" path={path}/>

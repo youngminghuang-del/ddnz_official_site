@@ -1,0 +1,10 @@
+{
+  "heading":"Xe kéo gấp có trợ lực cho hoạt động ngoài trời",
+  "intro":"So kích thước khi mở và gấp, dung tích thùng và bộ pin. Xác nhận tải trọng, địa hình và điều kiện thử theo cấu hình.",
+  "nav":"Xe kéo gấp",
+  "name":"Xe kéo gấp có trợ lực",
+  "label":"Xe kéo 260 L, nguồn 24 V",
+  "note":"Xác nhận tải trọng, độ dốc, phụ kiện và dung lượng pin của mẫu đặt. Chốt quy cách kiện và phụ tùng trước khi đặt lô.",
+  "fields":["Công suất động cơ","Điện áp","Kích thước khi mở","Kích thước khi gấp","Dung tích thùng","Khung và vải","Pin","Tải trọng","Khối lượng máy","Quy cách kiện"],
+  "images":["Xe kéo mở","Xe có hàng","Xe ở trạng thái gấp","Pin tháo rời","Chi tiết bánh xe"]
+}

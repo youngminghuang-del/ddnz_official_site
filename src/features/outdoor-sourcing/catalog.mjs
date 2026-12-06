@@ -1,3 +1,5 @@
+import powerVietnameseLabels from './guide-vi.json' with {type:'json'};
+import {outdoorVietnameseProducts} from './vi-copy.mjs';
 import powerThaiLabels from './guide-th.json' with {type:'json'};
 import {outdoorThaiLabels, outdoorThaiProducts} from './thai-copy.mjs';
 import {translatedText,localeCode} from '../site-localization/translate.mjs';
@@ -7,7 +9,7 @@ export function copy(value, locale = 'en') {
  const source = typeof value === 'string' ? value : value?.en || '';
  return value?.[localeCode(locale)] || (locale === 'th'
   ? outdoorThaiLabels[source] ?? powerThaiLabels[source] ?? translatedText(source, locale)
-  : translatedText(source, locale));
+  : locale === 'vi' ? powerVietnameseLabels[source] ?? translatedText(source,locale) : translatedText(source, locale));
 }
 export const FX = Object.freeze({date:'2026-09-11',cnyPerJpy:7.7762/178.56,cnyPerUsd:7.7762/1.1592,url:'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html'});
 const cny = value => Math.round((value * FX.cnyPerJpy + Number.EPSILON) * 100) / 100;
@@ -84,7 +86,8 @@ for (const product of outdoorProducts) {
  const thai = outdoorThaiProducts[product.id];
  if (!thai) continue;
  ['name','use','shared','charging','packing','conditions'].forEach((key,index) => {
-  if (thai[index]) product[key] = {...product[key], th:thai[index]};
+  const vi=outdoorVietnameseProducts[product.id]?.[index];
+  if (thai[index] || vi) product[key] = {...product[key], th:thai[index], vi};
  });
 }
 export const getProduct = id => outdoorProducts.find(p=>p.id===id);

@@ -20,6 +20,8 @@ export const vietnameseRoutes = {
   audio: '/vi/sourcing/audio-speakers-from-china/',
   coffee: '/vi/sourcing/commercial-coffee-machines-from-china/',
   scooters: '/vi/sourcing/electric-scooters-from-china/',
+  outdoor: '/vi/sourcing/outdoor-products-from-china/',
+  powerGuide: '/vi/portable-power/selection-guide/',
   kitchen: '/vi/sourcing/commercial-kitchen-equipment-from-china/',
   iceMachines: '/vi/sourcing/commercial-ice-machines-from-china/',
   electricFryers: '/vi/sourcing/commercial-electric-fryers-from-china/',

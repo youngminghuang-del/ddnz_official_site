@@ -1,5 +1,6 @@
 import React, {useEffect,useState,useRef} from 'react';
 import {ArrowDown,ArrowUpRight,ArrowRight,BatteryFull,Plug,Sun,Usb,Cable,Check,Info,Tent,Laptop,Store} from 'lucide-react';
+import {outdoorProductPath} from './navigation.mjs';
 import {copy,L,sources} from './catalog.mjs';
 import {guideUI} from './guide-copy.mjs';
 import {ThaiBreadcrumbs} from '../thai-preview/pageIdentity';
@@ -11,7 +12,7 @@ import {emptyPowerDraft,readPowerDraft,savePowerDraft} from './power-draft.mjs';
 import {launchCopy} from './power-launch-copy.mjs';
 import {sceneCopy} from './power-scenes.mjs';
 import {powerModels,powerModel,devices,presets,loadPreset,analysePlan,capacityPercent,chargeFloor,guideHandoff} from './power-guide.mjs';
-import {localizedProductPath,outdoorPath} from '../../lib/productLocalization.mjs';
+import {outdoorPath} from '../../lib/productLocalization.mjs';
 const sections=['appliance-plan','power-numbers','energy-flow','charging-guide','buying-checks'];
 const navOrder=[2,0,1,3,4];
 const uniqueModels=powerModels.filter(p=>p.id!=='sanhe-bg');
@@ -36,7 +37,7 @@ export default function PowerGuideContent({locale='en',onAction=(_action,_detail
  const chooseModel=(id,action='model_select')=>{setModelId(id);onAction(action,{modelId:id});};
  const resetDraft=()=>{applyDraft(emptyPowerDraft());setSaveStatus('resetDone');onAction('draft_reset');};
  const enterBrief=()=>onAction('brief_open',{modelId});
- const m=powerModel(modelId),result=analysePlan(m,plan.rows,plan.hours,eff),f=(n,d=1)=>Number(n).toLocaleString(locale,{maximumFractionDigits:d}),catalogue=localizedProductPath(outdoorPath,locale),handoff=guideHandoff(m,result,locale,catalogue,draft),floor=m.pvMax?chargeFloor(m,panel,yieldPct):null;
+ const m=powerModel(modelId),result=analysePlan(m,plan.rows,plan.hours,eff),f=(n,d=1)=>Number(n).toLocaleString(locale,{maximumFractionDigits:d}),catalogue=outdoorProductPath(outdoorPath,locale),handoff=guideHandoff(m,result,locale,catalogue,draft),floor=m.pvMax?chargeFloor(m,panel,yieldPct):null;
  const editRow=(id,key,value)=>{setPlan(p=>({...p,rows:p.rows.map(r=>r.id===id?{...r,[key]:value}:r)}));setScenario('');if(key==='on')onAction('device_toggle',{deviceId:id});};
  const choosePreset=id=>{setSceneId(id);setScenario(id);setPlan(loadPreset(id));onAction('scene_select',{sceneId:id});};
  const meter=(ratio,kind)=><div className={'opg-meter '+(ratio>1?'is-over':'')} role="img" aria-label={`${kind}: ${f(ratio*100)}%`}><span style={{width:`${Math.min(100,ratio*100)}%`}}/></div>;
@@ -44,7 +45,7 @@ export default function PowerGuideContent({locale='en',onAction=(_action,_detail
  return <main id="main-content" className="ods opg" lang={locale} dir={locale==='ar'?'rtl':'ltr'}><div className="ods-wrap">
   {locale==='th' ? <ThaiBreadcrumbs route={thaiRoutes.powerGuide} className="ods-breadcrumb"/> : <nav className="ods-breadcrumb" aria-label={tr('Breadcrumb','Ruta de navegación','مسار التصفح')}><a href={catalogue}>{tr('Outdoor products','Productos outdoor','المنتجات الخارجية')}</a><span>/</span><span>{tr('Power guide','Guía de energía','دليل الطاقة')}</span></nav>}
   <PowerSceneHero locale={locale} sceneId={sceneId} model={m} rows={plan.rows} onScenario={choosePreset} onModel={chooseModel} onAction={onAction} onEditRow={editRow} catalogue={catalogue}/>
-  <div className="ods-actions"><a className="ods-text-link" href={localizedProductPath('/sourcing/portable-power-stations-from-china',locale)}>{{th:'ดูพาวเวอร์สเตชันและสเปกสำหรับสั่งขายส่ง',zh:'查看便携电源产品与批发配置',en:'Explore portable power products and wholesale configurations',fr:'Voir les stations portables et les configurations de gros',es:'Ver estaciones portátiles y configuraciones al por mayor',pt:'Ver estações portáteis e configurações por atacado',tr:'Taşınabilir güç ürünlerini ve toptan yapılandırmaları inceleyin',ru:'Посмотреть портативные станции и оптовые комплектации',ar:'استعرض محطات الطاقة المحمولة وتجهيزات الجملة'}[locale]} <ArrowUpRight size={18}/></a></div>
+  <div className="ods-actions"><a className="ods-text-link" href={outdoorProductPath('/sourcing/portable-power-stations-from-china',locale)}>{{vi:'Xem trạm điện và cấu hình bán sỉ',th:'ดูพาวเวอร์สเตชันและสเปกสำหรับสั่งขายส่ง',zh:'查看便携电源产品与批发配置',en:'Explore portable power products and wholesale configurations',fr:'Voir les stations portables et les configurations de gros',es:'Ver estaciones portátiles y configuraciones al por mayor',pt:'Ver estações portáteis e configurações por atacado',tr:'Taşınabilir güç ürünlerini ve toptan yapılandırmaları inceleyin',ru:'Посмотреть портативные станции и оптовые комплектации',ar:'استعرض محطات الطاقة المحمولة وتجهيزات الجملة'}[locale]} <ArrowUpRight size={18}/></a></div>
   <nav className="ods-section-nav" aria-label={t('eyebrow')}>{sections.map((id,i)=><a key={id} href={'#'+id}><small>0{i+1}</small> {c(guideUI.nav[navOrder[i]])}</a>)}</nav>
   <div className="opg-mobile-shortcuts"><a href="#appliance-plan">{c(launchCopy.appliances)}</a><a href="#power-plan-result">{c(launchCopy.result)} <ArrowDown size={15}/></a></div>
   {locale === 'en' && (
