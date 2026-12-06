@@ -12,6 +12,7 @@ import {audioCategoryPaths} from './features/audio/category-routes.mjs';
 import { BrowserRouter as Router, Navigate, Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ComponentType } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
+import { sitePages as vietnameseSitePages } from './features/vietnamese-preview/sitePages';
 import { includesThaiPreview, isThaiPreviewEnabled } from './features/thai-preview/availability';
 import { thaiRoutes } from './features/thai-preview/routes.mjs';
 const CandidateFreightPage = preparablePage(() => import('./features/freight/candidate-markets/CandidatePage'));
@@ -488,12 +489,20 @@ const VietnameseFreightPreview = import.meta.env.VITE_DDNZ_VIETNAMESE_PREVIEW ==
   ? lazy(() => import('./features/vietnamese-preview/VietnameseFreightPreview'))
   : null;
 const vietnamesePreviewPaths = new Set(['/vi/shipping-from-china-to-vietnam/', '/vi/get-a-quote/']);
+const VietnameseSitePage = import.meta.env.VITE_DDNZ_VIETNAMESE_PREVIEW === '1'
+  ? lazy(() => import('./features/vietnamese-preview/VietnameseSitePage'))
+  : null;
 
 export default function App() {
-  if (VietnameseFreightPreview && typeof window !== 'undefined'
-    && ['127.0.0.1', 'localhost', '[::1]'].includes(window.location.hostname)
-    && vietnamesePreviewPaths.has(window.location.pathname.replace(/\/?$/, '/'))) {
-    return <Suspense fallback={<p lang="vi">Đang tải…</p>}><VietnameseFreightPreview /></Suspense>;
+  if ((VietnameseSitePage || VietnameseFreightPreview) && typeof window !== 'undefined'
+    && ['127.0.0.1', 'localhost', '[::1]'].includes(window.location.hostname)) {
+    const path = window.location.pathname.replace(/\/?$/, '/');
+    if (VietnameseSitePage && Object.hasOwn(vietnameseSitePages, path)) {
+      return <Suspense fallback={<p lang="vi">Đang tải…</p>}><VietnameseSitePage path={path} /></Suspense>;
+    }
+    if (VietnameseFreightPreview && vietnamesePreviewPaths.has(path)) {
+      return <Suspense fallback={<p lang="vi">Đang tải…</p>}><VietnameseFreightPreview /></Suspense>;
+    }
   }
   if (ThaiPreview && typeof window !== 'undefined' && isThaiPreviewEnabled() && thaiPreviewPaths.has(window.location.pathname.replace(/\/?$/, '/'))) {
     return <Suspense fallback={<p lang="th">กำลังโหลด…</p>}><Router><LanguageProvider initialLanguage="en" syncBrowser={false}><ThaiPreview /></LanguageProvider></Router></Suspense>;
