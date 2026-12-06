@@ -7,10 +7,13 @@ import { ThaiHomepageScope } from './homeLocale';
 import { isPortMarketCountry } from '../freight/candidate-markets/portMarkets';
 import { PortMarketContent } from '../freight/candidate-markets/PortMarketContent';
 import { thaiRoutes } from './routes.mjs';
+import LocalizedBicyclesPage from '../electric-bicycles/LocalizedBicyclesPage';
+import LocalizedStoragePage from '../home-storage/LocalizedStoragePage';
 import LocalizedFoodContent from '../food-processing/LocalizedFoodContent';
 import SourcingServicePage from '../../pages/SourcingServicePage';
 import EgyptFreightContent from '../freight/candidate-markets/EgyptFreightContent';
 import GuatemalaFreightContent from '../freight/candidate-markets/GuatemalaFreightContent';
+import CoastalMarketContent from '../freight/candidate-markets/CoastalMarketContent';
 import UgandaFreightContent from '../freight/candidate-markets/UgandaFreightContent';
 import SyriaFreightContent from '../freight/candidate-markets/SyriaFreightContent';
 import NewZealandFreightContent from '../freight/candidate-markets/NewZealandFreightContent';
@@ -27,6 +30,10 @@ import { ThaiBreadcrumbs, ThaiPageSchema, thaiPageIdentity } from './pageIdentit
 import { ThaiSiteFooter, ThaiSiteHeader } from './ThaiSiteChrome';
 import ThaiFreightPage from './ThaiFreightPage';
 import '../food-processing/food-processing.css';
+import '../electric-mobility/electric-mobility.css';
+import '../electric-bicycles/electric-bicycles.css';
+import '../home-storage/home-storage.css';
+import '../../pages/product-showcase/sourcing-services.css';
 import './thai-preview.css';
 
 const path = (name: string) => name.replace(/\/?$/, '/');
@@ -58,6 +65,9 @@ export default function ThaiPreview({ pathname }: { pathname?: string } = {}) {
       : page === thaiRoutes.lcl ? <LclInternationalContent locale="th" />
       : page === thaiRoutes.dangerous ? <DgInternationalContent locale="th" />
       : isPortMarketCountry(destination) ? <PortMarketContent country={destination} locale="th" />
+      : page === thaiRoutes.bicycles ? <LocalizedBicyclesPage language="th" />
+      : page === thaiRoutes.homeStorage ? <LocalizedStoragePage language="th" />
+      : destination === 'greece' || destination === 'sri-lanka' ? <CoastalMarketContent country={destination} locale="th" />
       : page === thaiRoutes.uganda ? <UgandaFreightContent locale="th" />
       : page === thaiRoutes.egypt ? <EgyptFreightContent locale="th" />
       : page === thaiRoutes.guatemala ? <GuatemalaFreightContent locale="th" />

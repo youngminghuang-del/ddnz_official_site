@@ -2,11 +2,18 @@ import { Fragment } from 'react';
 import { ArrowDown } from 'lucide-react';
 import { CountryGatewayMap } from '../../../components/FreightRouteMap';
 import { getCoastalMarketCopy, type CoastalMarket } from './coastalMarketCopy';
+import { ThaiBreadcrumbs } from '../../thai-preview/pageIdentity';
+import { thaiRoutes } from '../../thai-preview/routes.mjs';
 import { candidatePrefix, candidateTrail } from './model';
 import { SeaDeliveryOptions, SeaEvidenceGallery } from './SeaDeliverySections';
 
 const sections = ['quotation', 'cost-transit', 'preparation', 'route-photos'] as const;
 const labels = {
+  th: {
+    breadcrumb: 'เส้นทางหน้าเว็บ', nav: 'หัวข้อในหน้านี้', sections: ['ขอราคา', 'ค่าขนส่งและเส้นทาง', 'ตรวจข้อมูลก่อนจอง', 'ภาพอ้างอิง'],
+    faq: 'คำถามที่พบบ่อย', final: 'ส่งรายละเอียดเพื่อขอราคา',
+    provider: 'Heaven Born ประเมินงานขนส่งระหว่างประเทศ DDNZ ประสานงานจัดซื้อและส่งมอบสินค้าต้นทางในจีน',
+  },
   pt: {
     breadcrumb: 'Percurso de navegação', nav: 'Nesta página', sections: ['Cotação', 'Custos e itinerário', 'Confirmar antes do embarque', 'Fotografias'],
     faq: 'Perguntas frequentes', final: 'Envie os dados para obter uma cotação',
@@ -27,20 +34,21 @@ const labels = {
 export default function CoastalMarketContent({ country, locale }: { country: CoastalMarket; locale: keyof typeof labels }) {
   const copy = getCoastalMarketCopy(country, locale);
   const label = labels[locale];
-  const prefix = candidatePrefix(locale);
-  const trail = candidateTrail(country, locale);
+  const thai = locale === 'th';
+  const prefix = thai ? '/th' : candidatePrefix(locale);
+  const trail = thai ? [] : candidateTrail(country, locale);
 
   return (
     <main id="main-content" className="country-editorial gulf-page candidate-freight" lang={locale === 'zh' ? 'zh-CN' : locale} data-country-cargo-planning={country}>
       <div className="gulf-wrap">
-        <nav className="gulf-breadcrumb" aria-label={label.breadcrumb} data-freight-breadcrumb>
+        {thai ? <ThaiBreadcrumbs route={country==='greece'?thaiRoutes.greece:thaiRoutes.sriLanka} className="gulf-breadcrumb" /> : <nav className="gulf-breadcrumb" aria-label={label.breadcrumb} data-freight-breadcrumb>
           {trail.map((item, index) => (
             <Fragment key={item.path}>
               {index > 0 && <span aria-hidden="true"> / </span>}
               {index === trail.length - 1 ? <span aria-current="page">{item.name}</span> : <a href={item.path}>{item.name}</a>}
             </Fragment>
           ))}
-        </nav>
+        </nav>}
         <header className="gulf-hero">
           <div className="gulf-hero-copy">
             <h1>{copy.title}</h1>

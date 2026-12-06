@@ -56,9 +56,18 @@ export function FieldStory({ steps, inspection, locale }: { steps: string[][]; i
   </div>;
 }
 
-export function FieldReveal() {
+const thaiRevealCopy = {
+  revealAria: 'งานส่งออกของ DDNZ',
+  revealAlt: 'ทีม DDNZ บรรจุสินค้าเพื่อส่งออก',
+  revealKicker: 'เตรียมสินค้าและส่งออกจากจีน',
+  revealTitle: 'รวมหลายคำสั่งซื้อในเที่ยวเดียว',
+  revealBody: 'ทีมเดียวประสานการจัดซื้อ บรรจุ และส่งออก',
+  revealLink: 'ดูว่าผู้ซื้อห้ารายรวมสินค้าลงตู้เดียวอย่างไร',
+};
+
+export function FieldReveal({ locale }: { locale?: 'th' } = {}) {
   const { language } = useLanguage();
-  const t = motionCopy[language];
+  const t = locale === 'th' ? thaiRevealCopy : motionCopy[language];
   const root = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = root.current;
@@ -78,11 +87,11 @@ export function FieldReveal() {
   return <section ref={root} className="fm-reveal" aria-label={t.revealAria}>
     <figure data-service-photo-slot="en-export-2">
       <img src={loading.src} srcSet={loading.srcSet} sizes="(max-width: 760px) 94vw, 850px"
-        alt={servicePhotoDescription(loadingId, language)} width={loading.width} height={loading.height}
+        alt={servicePhotoDescription(loadingId, locale ?? language)} width={loading.width} height={loading.height}
         loading="lazy" decoding="async" data-service-photo={loadingId} />
       <figcaption><small>{t.revealKicker}</small><h2>{t.revealTitle}</h2><p>{t.revealBody}</p><a href="#retail-case">{t.revealLink} ↗</a></figcaption>
     </figure>
-    <ServicePhotoStrip ids={servicePhotoPlacement.enExport[0]} slot="en-export-1" />
+    <ServicePhotoStrip ids={servicePhotoPlacement.enExport[0]} slot="en-export-1" locale={locale} />
   </section>;
 }
 export function FieldGallery() {

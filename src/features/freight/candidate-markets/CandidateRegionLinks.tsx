@@ -53,13 +53,14 @@ const thaiSeaGroups = [
   ['ขนส่งทางเรือไปแอฟริกา', [...eastAfricaSlugs, 'uganda', 'egypt']],
   ['ขนส่งทางเรือไปตะวันออกกลาง', ['syria']],
   ['ขนส่งทางเรือไปอเมริกากลาง', ['guatemala']],
-  ['เส้นทางอื่น', ['italy', ...northernPortMarkets, 'morocco', 'turkey', 'south-africa']],
+  ['ขนส่งทางเรือไปเอเชียใต้', ['sri-lanka']],
+  ['เส้นทางอื่น', ['italy', 'greece', ...northernPortMarkets, 'morocco', 'turkey', 'south-africa']],
 ] as const;
 const thaiSeaCountryCodes: Record<string, string> = {
   'united-states':'US', canada:'CA', australia:'AU', 'new-zealand':'NZ', japan:'JP', 'south-korea':'KR',
   vietnam:'VN', malaysia:'MY', singapore:'SG', thailand:'TH', indonesia:'ID', philippines:'PH',
   kenya:'KE', tanzania:'TZ', uganda:'UG', egypt:'EG', italy:'IT', belgium:'BE', poland:'PL', sweden:'SE',
-  syria:'SY', guatemala:'GT', morocco:'MA', turkey:'TR', 'south-africa':'ZA',
+  greece:'GR', 'sri-lanka':'LK', syria:'SY', guatemala:'GT', morocco:'MA', turkey:'TR', 'south-africa':'ZA',
 };
 const thaiRegions = new Intl.DisplayNames(['th'], { type: 'region' });
 

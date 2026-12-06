@@ -207,6 +207,14 @@ def schema_checks(path, html, page, family):
         services = [node for node in nodes if node.get("@type") == "Service"]
         if len(services) != 1 or page_entity.get("mainEntity") != {"@id": services[0].get("@id")}:
             issues.append("expected one Service connected to the Thai page entity")
+    for catalogue in (node for node in nodes if node.get("@type") == "ItemList"):
+        entries = catalogue.get("itemListElement", [])
+        if not entries or [entry.get("position") for entry in entries] != list(range(1, len(entries) + 1)):
+            issues.append("ItemList positions are missing or out of sequence")
+        for entry in entries:
+            target = urlsplit(entry.get("url", ""))
+            if target._replace(fragment="").geturl() != url or unquote(target.fragment) not in page.anchor_ids:
+                issues.append(f"ItemList entry does not point to a model on the Thai page: {entry.get('url', '')}")
     return issues
 
 
