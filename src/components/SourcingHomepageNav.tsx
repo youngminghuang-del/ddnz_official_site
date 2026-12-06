@@ -20,6 +20,8 @@ import { appendAttribution } from '../lib/attribution';
 import { trackEvent } from '../lib/utils';
 import {
   articleLanguageSwitchPath,
+  normalizeArticleLocale,
+  type ArticleHreflangSet,
   findArticleByRoute,
 } from '../lib/notionArticleRouting';
 import type { BlogPost } from '../types/content';
@@ -226,10 +228,12 @@ export default function SourcingHomepageNav({
   showFreightExecutor = false,
   quotePath,
   supportedLanguages,
+  articleAlternates,
 }: {
   showFreightExecutor?: boolean;
   quotePath?: string;
   supportedLanguages?: Language[];
+  articleAlternates?: ArticleHreflangSet['alternates'];
 }) {
   const { language, setLanguage } = useLanguage();
   const location = useLocation();
@@ -272,7 +276,13 @@ export default function SourcingHomepageNav({
   const isHomeRoute = normalizedPath === (prefix || '/');
   const isProcessPage = /\/how-we-work\/?$/.test(location.pathname);
   const isHomePage = isHomeRoute;
-  const thaiHref = isThaiPreviewEnabled() ? thaiPreviewDestination(splitNavigationPath(location.pathname).pathname) : undefined;
+  const articleTranslation = (locale: string) => {
+    const href = articleAlternates?.find(link => link.hrefLang === normalizeArticleLocale(locale))?.href;
+    return href ? new URL(href).pathname : undefined;
+  };
+  const thaiHref = isThaiPreviewEnabled()
+    ? articleTranslation('th') ?? thaiPreviewDestination(splitNavigationPath(location.pathname).pathname)
+    : undefined;
 
   const closeDesktopDropdown = () => setOpenDropdown(null);
   const recordServiceOverviewClick = (menu: 'desktop' | 'mobile') => {
@@ -386,7 +396,7 @@ export default function SourcingHomepageNav({
 
   const languageHref = (nextLanguage: Language) => {
     const suffix = splitNavigationPath(location.pathname).pathname.replace(/^\/id(?=\/blog\/)/, "");
-    return navigationPath(/^\/blog\//.test(suffix) ? '/insights' : suffix, nextLanguage) + location.search + (/^\/blog\//.test(suffix) ? '' : location.hash);
+    return (articleTranslation(nextLanguage) ?? navigationPath(/^\/blog\//.test(suffix) ? '/insights' : suffix, nextLanguage)) + location.search + (/^\/blog\//.test(suffix) ? '' : location.hash);
   };
 
   const switchLanguage = async (nextLanguage: Language) => {
@@ -394,7 +404,9 @@ export default function SourcingHomepageNav({
     let destination = navigationPath(suffix, nextLanguage);
 
     const blogMatch = suffix.match(/^\/blog\/([^/]+)\/?$/);
-    if (blogMatch) {
+    const matchingArticle = articleTranslation(nextLanguage);
+    if (matchingArticle) destination = matchingArticle;
+    else if (blogMatch) {
       destination = navigationPath('/insights', nextLanguage);
       try {
         const { default: notionBlogPosts } = await import('../data/notionBlogData.json');

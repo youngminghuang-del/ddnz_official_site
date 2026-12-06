@@ -14,6 +14,7 @@ import { articleRoutePath, normalizeArticleLocale, type ArticleLocale } from "..
 import { DdnzEyebrow } from "../components/DdnzUi";
 
 const articleLanguages: Record<ArticleLocale, string> = {
+  th: 'ไทย',
   en: 'English', es: 'Español', ar: 'العربية', fr: 'Français', 'zh-cn': '中文',
   ru: 'Русский', pt: 'Português', tr: 'Türkçe', pl: 'Polski', id: 'Bahasa Indonesia',
 };

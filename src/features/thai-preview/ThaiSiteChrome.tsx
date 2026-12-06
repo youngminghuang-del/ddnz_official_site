@@ -5,6 +5,7 @@ import { SiteFooterContacts, SiteFooterFrame } from '../../components/Footer';
 import { FreightExecutorRibbon, SiteHeaderFrame } from '../../components/SiteHeaderFrame';
 import { COMPANY } from '../../config/companyIdentity';
 import { navigationPath, siteLanguageNames, supportedNavigationLanguages } from '../../lib/productLanguageRouting';
+import type { ArticleHreflangSet } from '../../lib/notionArticleRouting';
 import { thaiPreviewBasePath, thaiRoutes } from './routes.mjs';
 
 const freightRole = 'DDNZ · ผลิตและส่งออก | HB · ให้บริการขนส่ง';
@@ -17,11 +18,20 @@ const siteLinks = [
   { href: thaiRoutes.freight, label: 'ขนส่งจากจีนมาไทย' },
 ];
 
-function ThaiLanguageLinks({ page, inMenu = false }: { page: string; inMenu?: boolean }) {
+type ThaiChromeProps = { page: string; articleAlternates?: ArticleHreflangSet['alternates'] };
+
+function ThaiLanguageLinks({ page, inMenu = false, articleAlternates }: ThaiChromeProps & { inMenu?: boolean }) {
   const base = thaiPreviewBasePath(page);
   const linkClass = inMenu
     ? 'flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)] focus-visible:outline-2 focus-visible:outline-[var(--ddnz-purple)] aria-[current=page]:bg-[var(--ddnz-purple-soft)]'
     : 'underline underline-offset-4';
+  if (articleAlternates) return <>{articleAlternates.map(({ hrefLang, href }) => {
+    const lang = hrefLang === 'zh-cn' ? 'zh' : hrefLang;
+    const name = lang === 'th' ? 'ไทย' : lang === 'id' ? 'Bahasa Indonesia' : lang === 'pl' ? 'Polski' : siteLanguageNames[lang];
+    const path = new URL(href).pathname;
+    return <a key={hrefLang} href={path} hrefLang={hrefLang} lang={hrefLang} className={linkClass}
+      aria-current={path === page ? 'page' : undefined} data-native-navigation>{name}</a>;
+  })}</>;
   return <>
     {supportedNavigationLanguages(base).map(language => {
       const lang = language === 'zh' ? 'zh-CN' : language;
@@ -31,7 +41,7 @@ function ThaiLanguageLinks({ page, inMenu = false }: { page: string; inMenu?: bo
   </>;
 }
 
-export function ThaiSiteHeader({ page }: { page: string }) {
+export function ThaiSiteHeader({ page, articleAlternates }: ThaiChromeProps) {
   const [openMenu, setOpenMenu] = useState<'language' | 'site' | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const languageButton = useRef<HTMLButtonElement>(null);
@@ -78,7 +88,7 @@ export function ThaiSiteHeader({ page }: { page: string }) {
             </button>
             <nav id="thai-language-menu" aria-label="ภาษา" hidden={!languagesOpen}
               className="absolute end-0 top-full z-50 mt-3 grid max-h-[calc(100dvh-100px)] w-64 max-w-[calc(100vw-2rem)] grid-cols-2 gap-1 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2 shadow-xl">
-              <ThaiLanguageLinks page={page} inMenu />
+              <ThaiLanguageLinks page={page} inMenu articleAlternates={articleAlternates} />
             </nav>
           </div>
           <button ref={menuButton} type="button" aria-label={siteOpen ? 'ปิดเมนู' : 'เปิดเมนู'} aria-expanded={siteOpen} aria-controls="thai-mobile-navigation"
@@ -102,7 +112,7 @@ export function ThaiSiteHeader({ page }: { page: string }) {
   );
 }
 
-export function ThaiSiteFooter({ page }: { page: string }) {
+export function ThaiSiteFooter({ page, articleAlternates }: ThaiChromeProps) {
   return (
     <SiteFooterFrame language="th">
       <div className="ddnz-footer__inner">
@@ -139,7 +149,7 @@ export function ThaiSiteFooter({ page }: { page: string }) {
         </div>
       </div>
       <nav data-crawlable-languages="true" aria-label="ภาษา" className="flex flex-wrap justify-center gap-x-5 gap-y-3 px-6 py-5 text-sm">
-        <ThaiLanguageLinks page={page} />
+        <ThaiLanguageLinks page={page} articleAlternates={articleAlternates} />
       </nav>
     </SiteFooterFrame>
   );

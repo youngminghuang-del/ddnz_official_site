@@ -64,6 +64,27 @@ for (const thaiPath of Object.values(thaiRoutes)) {
   }
 }
 
+for (const [, entry] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+  const loc = entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
+  if (!loc || !new URL(loc).pathname.startsWith('/th/blog/')) continue;
+  if (!thaiRelease) {
+    failures.push(`${loc}: Thai article present in the default sitemap`);
+    continue;
+  }
+  const cluster = Object.fromEntries([...entry.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)]
+    .map(([, language, href]) => [language, href]));
+  if (cluster.th !== loc || !cluster['x-default']) {
+    failures.push(`${loc}: Thai article missing its self or x-default alternate`);
+  }
+  for (const href of Object.values(cluster)) {
+    if (!urls.includes(href) || !new URL(href).pathname.includes('/blog/')) {
+      failures.push(`${loc}: Thai article alternate is not a published article: ${href}`);
+    } else {
+      thaiAlternates.set(href, cluster);
+    }
+  }
+}
+
 const duplicateUrls = urls.filter((url, index) => urls.indexOf(url) !== index);
 
 if (duplicateUrls.length) failures.push(`Duplicate sitemap URLs: ${[...new Set(duplicateUrls)].join(', ')}`);

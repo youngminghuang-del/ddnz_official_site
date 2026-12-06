@@ -1038,7 +1038,7 @@ ${alternates.map((alternate) => `    <link rel="alternate" hreflang="${alternate
   // Inject the new page-specific ones before </head>
   output = output.replace(/<\/head>/i, `${newHreflangTags}</head>`);
 
-  if (lang === 'th') {
+  if (lang === 'th' && !relPath.startsWith('blog/')) {
     const type = relPath === 'get-a-quote' ? 'ContactPage' : 'WebPage';
     const schema = JSON.stringify({
       '@context': 'https://schema.org',
@@ -2104,6 +2104,8 @@ function run() {
     }
   }
 
+  if (!thaiRelease) blogPosts = blogPosts.filter(post => normalizeArticleLocale(post.language) !== 'th');
+
   basePaths.push(...Object.keys(latinDoorMarkets).map(market=>({path:'shipping-from-china-to-'+market,priority:'0.8',changefreq:'monthly',languages:candidateStaticLanguages})));
   basePaths.push(...candidateSlugs.map(country=>({path:`shipping-from-china-to-${country}`,priority:'0.8',changefreq:'monthly',languages:candidateLocalesFor(country).map(locale => locale === 'zh' ? 'zh-cn' : locale)})));
   const allPaths: Array<{ path: string; priority: string; changefreq: string; lastmod?: string; languages?: string[] }> = [...basePaths, ...countryPaths];
@@ -2133,7 +2135,7 @@ function run() {
   // Now, pre-render EVERY path for EVERY language!
   allPaths.forEach((entry) => {
     (entry.languages || languages).forEach((lang) => {
-      if (lang === 'th') {
+      if (lang === 'th' && !entry.path.startsWith('blog/')) {
         const thai = thaiPreviewDestination('/' + entry.path);
         if (!thai) throw new Error(`No Thai content for ${entry.path}`);
         const copy = thaiSearchCopy[thai === thaiRoutes.home ? 'home' : thai === thaiRoutes.freight ? 'freight' : 'quote'];

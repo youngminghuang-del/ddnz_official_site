@@ -96,6 +96,7 @@ class Page(HTMLParser):
         self.main_count = 0
         self.main_depth = 0
         self.main_text = []
+        self.h1_count = 0
         self.main_h1 = 0
         self.in_head = False
         self.in_title = False
@@ -116,8 +117,10 @@ class Page(HTMLParser):
         if tag == "main":
             self.main_count += 1
             self.main_depth += 1
-        if tag == "h1" and self.main_depth:
-            self.main_h1 += 1
+        if tag == "h1":
+            self.h1_count += 1
+            if self.main_depth:
+                self.main_h1 += 1
         if tag == "link" and a.get("rel") == "canonical":
             self.canonicals.append(a.get("href"))
         if tag == "link" and a.get("rel") == "alternate" and a.get("hreflang"):
@@ -171,7 +174,8 @@ def audit(candidate_root, production, groups, index):
         if page is None:
             issues.append((thai, "missing static HTML"))
             continue
-        if page.lang != "th" or page.main_count != 1 or page.main_h1 != 1:
+        h1_count = page.h1_count if group["family"] == "articles" else page.main_h1
+        if page.lang != "th" or page.main_count != 1 or h1_count != 1:
             issues.append((thai, "expected Thai document language, one main, and one static H1"))
         if page.canonicals != [SITE + thai] or any("noindex" in token.lower() for token in page.robots):
             issues.append((thai, "wrong canonical or noindex"))
