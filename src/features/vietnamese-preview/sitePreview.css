@@ -44,7 +44,7 @@
   background: #fff;
 }
 
-.vi-site-nav :is(summary, a):focus-visible, .vi-site :is(button, a, input, select):focus-visible {
+.vi-site-header :is(summary, a):focus-visible, .vi-site :is(button, a, input, select):focus-visible {
   outline: 2px solid #63408d;
   outline-offset: 3px;
 }
@@ -87,5 +87,5 @@
 }
 
 @media (max-width: 420px) {
-  .vi-site-nav > a { max-width: 8rem; }
+  .vi-site-header > a { max-width: 8rem; }
 }

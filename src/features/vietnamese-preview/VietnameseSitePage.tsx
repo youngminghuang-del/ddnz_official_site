@@ -1,19 +1,22 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import DdnzBrand from '../../components/DdnzBrand';
 import { SiteFooterContacts, SiteFooterFrame } from '../../components/Footer';
-import { SiteHeaderFrame } from '../../components/SiteHeaderFrame';
-import { ARTICLE_SITE_URL, articleRoutePath, normalizeArticleLocale } from '../../lib/notionArticleRouting';
+import { FreightExecutorRibbon, SiteHeaderFrame } from '../../components/SiteHeaderFrame';
+import { articleRoutePath, normalizeArticleLocale } from '../../lib/notionArticleRouting';
 import { navigationPath, siteLanguageNames, supportedNavigationLanguages } from '../../lib/productLanguageRouting';
 import { thaiPreviewDestination } from '../thai-preview/routes.mjs';
 import articleData from '../../data/notionBlogData.json';
-import { freightPath, quotePath } from './copy';
+import { vietnameseRoutes } from './routes.mjs';
+import { vietnameseQuoteProps } from './quoteContext';
 import {
-  aboutPath, categories, consolidationPath, homePath, insightsPath,
+  aboutPath, airPath, categories, fbaPath, seaPath, specialCargoPath, warehousePath, consolidationPath, homePath, insightsPath,
   inspectionPath, productsPath, sitePages, sourcingPath, supplierPath,
   workflowPath, type ContentSection,
 } from './sitePages';
 import './sitePreview.css';
+
+const { country: freightPath, quote: quotePath } = vietnameseRoutes;
 
 const siteLinks = [
   ['Trang chủ', homePath],
@@ -25,6 +28,17 @@ const siteLinks = [
 
 const actionClass = 'ddnz-control ddnz-action inline-flex min-h-11 items-center justify-center gap-2 px-5 py-3 font-bold text-white';
 const linkClass = 'inline-flex min-h-11 items-center gap-2 font-semibold text-purple-900 underline underline-offset-4';
+export function vietnameseSiteBreadcrumbs(path: string) {
+  if (path === homePath || !sitePages[path]) return [];
+  const page = sitePages[path];
+  const parent = page.parent;
+  return [
+    { name: 'Trang chủ', path: homePath },
+    ...(parent ? [{ name: sitePages[parent]?.crumb ?? 'Vận tải biển', path: parent }] : []),
+    { name: page.crumb, path },
+  ];
+}
+
 const languageLabels = { ...siteLanguageNames, 'zh-cn': '中文', id: 'Bahasa Indonesia', pl: 'Polski', th: 'ไทย' };
 const publishedArticles = articleData.filter(article => article.status.trim().toLowerCase() === 'published');
 
@@ -45,7 +59,7 @@ export function VietnameseSiteHeader({ path }: { path: string }) {
   return <>
     <a className="ddnz-skip-link" href="#main-content">Chuyển đến nội dung chính</a>
     <SiteHeaderFrame language="vi">
-      <div className="vi-site-nav mx-auto flex min-h-[72px] max-w-[1536px] items-center justify-between gap-2 px-4 sm:px-8">
+      <div className="vi-site-header mx-auto flex min-h-[72px] max-w-[1536px] items-center justify-between gap-2 px-4 sm:px-8">
         <a href={homePath} aria-label="DDNZ Global · Trang chủ"><DdnzBrand /></a>
         <nav className="hidden flex-wrap gap-x-5 xl:flex" aria-label="Điều hướng chính">
           {siteLinks.map(([label, href]) => <a className={linkClass} href={href} key={href} aria-current={href === path ? 'page' : undefined}>{label}</a>)}
@@ -65,6 +79,8 @@ export function VietnameseSiteHeader({ path }: { path: string }) {
           <a className={actionClass + ' hidden xl:inline-flex'} href={quotePath}>Yêu cầu báo giá</a>
         </div>
       </div>
+      {(path.startsWith('/vi/services/') || path.startsWith('/vi/shipping-from-china-to-')) &&
+        <FreightExecutorRibbon label="DDNZ · Chuẩn bị xuất khẩu tại Trung Quốc | Heaven Born · Vận chuyển quốc tế" />}
     </SiteHeaderFrame>
   </>;
 }
@@ -87,7 +103,7 @@ export function VietnameseSiteFooter({ path }: { path: string }) {
         {([
           ['Mua hàng và đặt sản xuất', [['Sản phẩm và OEM', productsPath], ['Về DDNZ', aboutPath], ['Quy trình làm việc', workflowPath], ['Bài viết và hướng dẫn', insightsPath]]],
           ['Dịch vụ tại Trung Quốc', [['Tìm nguồn hàng', sourcingPath], ['Tìm nhà máy', supplierPath], ['Kiểm hàng', inspectionPath], ['Gom hàng và xuất khẩu', consolidationPath]]],
-          ['Vận chuyển', [['Trung Quốc – Việt Nam', freightPath], ['So sánh điểm nhận hàng', freightPath + '#arrival']]],
+          ['Vận chuyển', [['Trung Quốc – Việt Nam', freightPath], ['Vận tải biển', seaPath], ['Vận tải hàng không', airPath], ['Kho và gom hàng', warehousePath], ['Giao tới kho Amazon FBA', fbaPath], ['Hàng nguy hiểm và hàng có pin', specialCargoPath], ['So sánh điểm nhận hàng', freightPath + '#arrival']]],
         ] as const).map(([title, links]) => <details className="ddnz-footer__group" key={title}>
           <summary>{title}<ChevronDown size={17} aria-hidden="true" /></summary>
           <nav aria-label={title}><ul>{links.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}</ul></nav>
@@ -129,12 +145,6 @@ function ArticleIndex() {
   </section>;
 }
 
-export function vietnameseSiteQuoteHref(source: string, leadGoal: string, productScope?: string) {
-  const query = new URLSearchParams({ source, leadGoal });
-  if (productScope) query.set('productScope', productScope);
-  return quotePath + '?' + query;
-}
-
 function ProductCategories() {
   return <section aria-labelledby="vi-category-heading" className="vi-site-section">
     <h2 id="vi-category-heading">Nhóm hàng từ nhà máy Trung Quốc</h2>
@@ -144,9 +154,11 @@ function ProductCategories() {
         <div className="space-y-3 p-5 sm:p-7">
           <h3>{category.title}</h3><p>{category.scope}</p><p>{category.details}</p>
           <div className="flex flex-wrap gap-x-5">
+            {category.id === 'mobile-accessories' &&
+              <a className={linkClass} href={vietnameseRoutes.filmCalculator}>Tính chi phí kính cường lực</a>}
             {category.links.map(([label, href]) => <a className={linkClass} key={href} href={href} hrefLang="en">{label} (tiếng Anh)</a>)}
           </div>
-          <a className={actionClass} href={vietnameseSiteQuoteHref('products_index', 'Product Sourcing', category.title)}>Hỏi giá nhóm hàng này <ArrowRight size={18} aria-hidden="true" /></a>
+          <a className={actionClass} {...vietnameseQuoteProps({ source: 'products_index', intent: 'Product Sourcing', productScope: category.title })}>Hỏi giá nhóm hàng này <ArrowRight size={18} aria-hidden="true" /></a>
         </div>
       </article>)}
     </div>
@@ -180,40 +192,11 @@ function PageSection({ section }: { section: ContentSection }) {
 
 export default function VietnameseSitePage({ path }: { path: string }) {
   const page = sitePages[path];
-  useEffect(() => {
-    document.documentElement.lang = 'vi';
-    document.documentElement.dir = 'ltr';
-    document.title = `${page.title} | DDNZ Global`;
-    for (const [name, value] of Object.entries({ robots: 'noindex, nofollow', description: page.description })) {
-      const element = document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`) ?? document.createElement('meta');
-      element.name = name;
-      element.content = value;
-      if (!element.isConnected) document.head.append(element);
-    }
-    document.querySelectorAll('link[rel="canonical"], link[hreflang]').forEach(element => element.remove());
-  }, [page]);
+  if (!page) return null;
+  const crumbs = vietnameseSiteBreadcrumbs(path);
+  const quote = page.quote && vietnameseQuoteProps({ source: page.quote.source, intent: page.quote.leadGoal });
 
-  const crumbs = path === homePath ? [] : [
-    { name: 'Trang chủ', path: homePath },
-    ...(page.parent ? [{ name: sitePages[page.parent].crumb, path: page.parent }] : []),
-    { name: page.crumb, path },
-  ];
-  const schema = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      { '@type': page.kind, url: ARTICLE_SITE_URL + path, name: page.title, description: page.description, inLanguage: 'vi' },
-      ...(crumbs.length ? [{
-        '@type': 'BreadcrumbList', itemListElement: crumbs.map((crumb, index) => ({
-          '@type': 'ListItem', position: index + 1, name: crumb.name, item: ARTICLE_SITE_URL + crumb.path,
-        })),
-      }] : []),
-    ],
-  };
-  const quoteHref = page.quote && vietnameseSiteQuoteHref(page.quote.source, page.quote.leadGoal);
-
-  return <>
-    <script type="application/ld+json">{JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
-    <VietnameseSiteHeader path={path} />
+  return (
     <main id="main-content" lang="vi" className="vi-site ddnz-home ddnz-page">
       <header className="ddnz-ribbon-surface border-b border-slate-200">
         <div className="vi-site-wrap">
@@ -229,7 +212,7 @@ export default function VietnameseSitePage({ path }: { path: string }) {
             <div>
               <h1>{page.title}</h1>
               <p className="my-6 max-w-4xl text-lg leading-8">{page.description}</p>
-              {quoteHref && <a className={actionClass} href={quoteHref}>{page.quote?.label || 'Yêu cầu báo giá'} <ArrowRight size={18} aria-hidden="true" /></a>}
+              {quote && <a className={actionClass} {...quote}>{page.quote?.label || 'Yêu cầu báo giá'} <ArrowRight size={18} aria-hidden="true" /></a>}
             </div>
             {page.photo && <ContentPhoto photo={page.photo} eager />}
           </div>
@@ -241,6 +224,5 @@ export default function VietnameseSitePage({ path }: { path: string }) {
         {path === insightsPath && <ArticleIndex />}
       </div>
     </main>
-    <VietnameseSiteFooter path={path} />
-  </>;
+  );
 }

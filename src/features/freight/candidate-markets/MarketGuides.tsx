@@ -57,9 +57,9 @@ type MarketRatePresentation = {
 };
 
 export function MarketRateOverview({ country, locale, rows, presentation }: {
- country: StandardCandidateCountry; locale: CandidateLocale | 'th'; rows: readonly MarketRateRow[]; presentation?: MarketRatePresentation;
+ country: StandardCandidateCountry; locale: CandidateLocale | 'th' | 'vi'; rows: readonly MarketRateRow[]; presentation?: MarketRatePresentation;
 }) {
- const siteLocale = locale === 'th' ? 'en' : locale;
+ const siteLocale = locale === 'th' || locale === 'vi' ? 'en' : locale;
  const c = presentation?.copy ?? guide[siteLocale];
  const selected = rows.filter(row => row.country === country);
  const numerals = new Intl.NumberFormat(locale === 'zh' ? 'zh-CN' : locale, { maximumFractionDigits: 2 });
@@ -98,7 +98,7 @@ export function MarketRateOverview({ country, locale, rows, presentation }: {
    </table>}
    <p>{c.scope}</p>
   </>}
-  {country === 'united-states' && <UsFreightReference locale={locale} />}
+  {country === 'united-states' && locale !== 'vi' && <UsFreightReference locale={locale} />}
   <p>{c.other}</p>
  </section>;
 }

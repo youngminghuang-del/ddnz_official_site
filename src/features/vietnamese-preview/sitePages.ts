@@ -1,3 +1,5 @@
+import { vietnameseRoutes as routes } from './routes.mjs';
+
 type ContentLink = readonly [label: string, path: string];
 type Photo = readonly [path: string, caption: string];
 type Point = readonly [title: string, detail: string];
@@ -19,21 +21,12 @@ type SitePage = {
   quote?: { source: string; leadGoal: string; label?: string };
 };
 
-export const sourcingPath = '/vi/sourcing-services/';
-export const productsPath = '/vi/products/';
-export const homePath = '/vi/';
-export const workflowPath = '/vi/how-we-work/';
-export const aboutPath = '/vi/about/';
-export const insightsPath = '/vi/insights/';
-export const seaPath = '/vi/services/sea-freight/';
-export const airPath = '/vi/services/air-freight/';
-export const lclPath = '/vi/services/lcl-shipping-from-china/';
-export const fbaPath = '/vi/services/amazon-fba/';
-export const warehousePath = '/vi/services/warehouse-services/';
-export const specialCargoPath = '/vi/services/dangerous-goods-shipping-from-china/';
-export const supplierPath = sourcingPath + 'supplier-search/';
-export const inspectionPath = sourcingPath + 'inspection-quality-control/';
-export const consolidationPath = sourcingPath + 'consolidation-export/';
+export const {
+  sourcing: sourcingPath, products: productsPath, home: homePath, workflow: workflowPath,
+  about: aboutPath, insights: insightsPath, sea: seaPath, air: airPath, lcl: lclPath,
+  fba: fbaPath, warehouse: warehousePath, specialCargo: specialCargoPath, supplier: supplierPath,
+  inspection: inspectionPath, consolidation: consolidationPath,
+} = routes;
 
 const fieldPhoto = (filename: string, caption: string): Photo => ['/media/sourcing-overview/' + filename, caption];
 
@@ -86,7 +79,7 @@ export const categories = [
   },
 ] as const;
 
-export const sitePages: Readonly<Record<string, SitePage>> = {
+export const sitePages: Readonly<Partial<Record<string, SitePage>>> = {
   [homePath]: {
     title: 'Đặt sản xuất, mua sỉ và vận chuyển hàng từ Trung Quốc',
     description: 'DDNZ hỗ trợ chọn hàng, tìm nhà máy, kiểm hàng và gom hàng tại Trung Quốc. Trao đổi với Heaven Born về cước đến Cát Lái, Tân Sơn Nhất hoặc giao đến kho tại Việt Nam.',

@@ -265,7 +265,17 @@ const thaiGatewayNames: Record<string, readonly string[]> = {
  syria: ['ท่าเรือลาตาเกีย', 'ท่าเรือทาร์ทูส', 'ดามัสกัส (ส่งต่อทางบก)'],
 };
 
-export function countryGatewayLabels(country: string, language: Language | 'th') {
+export function countryGatewayLabels(country: string, language: Language | 'th' | 'vi') {
+ if (language === 'vi' && country === 'vietnam') {
+  return {
+   title: 'Cảng và đầu mối nhận hàng',
+   note: 'Vị trí trên bản đồ dùng để tham khảo. Xác nhận bến dỡ hàng và điểm nhận theo từng chuyến.',
+   ports: countryGateways.vietnam.ports.map(([name, , longitude, latitude]) => ({
+    name: /CAT LAI/i.test(name) ? 'Cảng Cát Lái' : /VUNG TAU/i.test(name) ? 'Vũng Tàu' : name,
+    coordinates: [longitude, latitude] as [number, number],
+   })),
+  };
+ }
  const thaiNames = isPortMarketCountry(country) ? portMarketThaiCopy[country].ports
   : Object.hasOwn(thaiGatewayNames,country) ? thaiGatewayNames[country] : undefined;
  if (language === 'th' && thaiNames) {
@@ -277,7 +287,7 @@ export function countryGatewayLabels(country: string, language: Language | 'th')
    })),
   };
  }
- const locale = language === 'th' ? 'en' : language;
+ const locale = (language === 'th' || language === 'vi') ? 'en' : language;
  if (country === 'kazakhstan' && locale === 'ru') {
   return {
    title: 'Погранпереходы и города доставки',

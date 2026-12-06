@@ -1,0 +1,38 @@
+import { thaiRoutes } from '../thai-preview/routes.mjs';
+
+const base = path => path.replace(/\/+$/, '') || '/';
+export const vietnameseRoutes = {
+  home: '/vi/',
+  country: '/vi/shipping-from-china-to-vietnam/',
+  quote: '/vi/get-a-quote/',
+  filmCalculator: '/vi/screen-protectors/calculator/',
+  products: '/vi/products/',
+  sourcing: '/vi/sourcing-services/',
+  about: '/vi/about/',
+  workflow: '/vi/how-we-work/',
+  insights: '/vi/insights/',
+  sea: '/vi/services/sea-freight/',
+  lcl: '/vi/services/lcl-shipping-from-china/',
+  air: '/vi/services/air-freight/',
+  ddp: '/vi/services/ddp-shipping-from-china/',
+  warehouse: '/vi/services/warehouse-services/',
+  fba: '/vi/services/amazon-fba/',
+  specialCargo: '/vi/services/dangerous-goods-shipping-from-china/',
+  supplier: '/vi/sourcing-services/supplier-search/',
+  inspection: '/vi/sourcing-services/inspection-quality-control/',
+  consolidation: '/vi/sourcing-services/consolidation-export/',
+};
+const implemented = new Set(Object.values(vietnameseRoutes));
+export const vietnamesePlannedRoutes = new Set(Object.values(thaiRoutes).map(path => path.replace(/^\/th\//, '/vi/')));
+vietnamesePlannedRoutes.add('/vi/shipping-from-china-to-portugal/');
+
+export function isVietnamesePreviewEnabled() {
+  return import.meta.env?.VITE_DDNZ_VIETNAMESE_PREVIEW === '1' && typeof window !== 'undefined'
+    && ['127.0.0.1', 'localhost', '[::1]'].includes(window.location.hostname);
+}
+
+export function vietnameseRouteFor(path) {
+  const normalized = base(path).replace(/^\/(?:vi|zh-cn|th|es|ar|ru|fr|pt|tr)(?=\/|$)/, '') || '/';
+  const candidate = normalized === '/' ? '/vi/' : '/vi' + normalized + '/';
+  return implemented.has(candidate) ? candidate : undefined;
+}

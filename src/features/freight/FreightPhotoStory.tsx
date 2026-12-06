@@ -34,7 +34,7 @@ export function FreightPhotoStory({ entries, copy }: { entries: readonly Freight
           <p>{detail}</p>
           {credit && <details>
             <summary>{copy.credit}</summary>
-            <p><a href={credit.source}><bdi>{credit.name} · Wikimedia Commons</bdi></a> · <a href={`https://creativecommons.org/licenses/${credit.licensePath}/`}><bdi>{credit.license}</bdi></a>. {copy.adjustment}</p>
+            <p><a href={credit.source}><bdi>{credit.name} · Wikimedia Commons</bdi></a> · <a href={`https://creativecommons.org/${credit.licensePath.startsWith('zero/') ? 'publicdomain' : 'licenses'}/${credit.licensePath}/`}><bdi>{credit.license}</bdi></a>. {copy.adjustment}</p>
           </details>}
         </figcaption>
       </figure>;

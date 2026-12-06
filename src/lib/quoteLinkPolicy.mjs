@@ -1,7 +1,7 @@
 import { repairedInternalHref } from './retiredRoutes.mjs';
 import { QUOTE_ENUMS } from './quoteLinkEnums.mjs';
 const BASE = 'https://www.ddnzglobal.com';
-const PATH = /^\/(?:zh-cn\/|es\/|ar\/|ru\/|fr\/|pt\/|tr\/|th\/)?get-a-quote\/?$/;
+const PATH = /^\/(?:zh-cn\/|es\/|ar\/|ru\/|fr\/|pt\/|tr\/|th\/|vi\/)?get-a-quote\/?$/;
 const PREFIX = 'ddnz_quote_context_v2:';
 const TTL = 10 * 60 * 1000;
 const THAI_RATE_CONTEXT = {
