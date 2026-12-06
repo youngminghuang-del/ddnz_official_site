@@ -17,15 +17,15 @@ for(const route of routes){
  if(title){html=html.replace(/<title>[\s\S]*?<\/title>/i,`<title>${esc(title)}</title>`).replace(/(<meta\s+(?:property|name)="(?:og:title|twitter:title)"\s+content=")[^"]*("[^>]*>)/g,(_,a,b)=>a+esc(title)+b);titles++;}
  if(!html.includes('data-crawlable-languages="true"')){
   const suffix=route.replace(/^\/(zh-cn|es|ar|ru|fr|pt|tr|id)(?=\/)/,'');
-  const articleAlternates = route.includes('/blog/') && /hreflang="th"/.test(html)
+  const declaredAlternates = /hreflang="th"/.test(html)
    ? [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)]
       .filter(([, lang]) => lang !== 'x-default')
    : [];
-  const articleLanguageNames = { th: 'ไทย', id: 'Bahasa Indonesia', pl: 'Polski' };
-  const links = articleAlternates.length ? articleAlternates.map(([, lang, href]) => {
+  const additionalLanguageNames = { th: 'ไทย', id: 'Bahasa Indonesia', pl: 'Polski' };
+  const links = declaredAlternates.length ? declaredAlternates.map(([, lang, href]) => {
    const target = new URL(href).pathname;
-   const name = articleLanguageNames[lang] || names[locales.indexOf(lang === 'en' ? '' : lang)] || lang;
-   if (!available.has(target)) throw new Error(`Article translation destination missing ${target}`);
+   const name = additionalLanguageNames[lang] || names[locales.indexOf(lang === 'en' ? '' : lang.toLowerCase())] || lang;
+   if (!available.has(target)) throw new Error(`Language destination missing ${target}`);
    return `<a href="${esc(target)}" lang="${lang}" hreflang="${lang}" style="text-decoration:underline">${esc(name)}</a>`;
   }).join('') : locales.map((lang,i)=>{const desired=(lang?'/'+lang:'')+suffix;const target=available.has(desired)?desired:(lang?'/'+lang:'')+'/insights/';if(!available.has(target))throw new Error(`Language destination missing ${target}`);return `<a href="${target}" lang="${lang||'en'}" style="text-decoration:underline">${names[i]}</a>`;}).join('');
   const nav=`<nav data-crawlable-languages="true" aria-label="Languages" style="display:flex;flex-wrap:wrap;justify-content:center;gap:20px;padding:24px">${links}</nav>`;

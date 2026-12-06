@@ -3,6 +3,8 @@ import { ArrowDown, ArrowUpRight, ClipboardList, Plane, Ship, Truck } from 'luci
 import { CountryGatewayMap } from '../../../components/FreightRouteMap';
 import { quoteLinkProps } from '../../../lib/quoteLinkPolicy.mjs';
 import { candidatePrefix, candidateTrail } from './model';
+import { ThaiBreadcrumbs } from '../../thai-preview/pageIdentity';
+import { thaiRoutes } from '../../thai-preview/routes.mjs';
 import { ugandaCopy } from './ugandaCopy';
 
 const chapters = ['quotation', 'cost-transit', 'preparation', 'uganda-photos'] as const;
@@ -25,21 +27,22 @@ const sources = [
 
 export default function UgandaFreightContent({ locale }: { locale: keyof typeof ugandaCopy }) {
   const copy = ugandaCopy[locale];
-  const prefix = candidatePrefix(locale);
-  const lang = locale === 'zh' ? 'zh-CN' : 'en';
-  const breadcrumb = candidateTrail('uganda', locale);
+  const thai = locale === 'th';
+  const prefix = thai ? '/th' : candidatePrefix(locale);
+  const lang = locale === 'zh' ? 'zh-CN' : locale;
+  const breadcrumb = thai ? [] : candidateTrail('uganda', locale);
 
   return (
     <main id="main-content" className="country-editorial gulf-page candidate-freight" lang={lang} data-country-cargo-planning="uganda">
       <div className="gulf-wrap">
-        <nav className="gulf-breadcrumb" aria-label={copy.breadcrumb} data-freight-breadcrumb>
+        {thai ? <ThaiBreadcrumbs route={thaiRoutes.uganda} className="gulf-breadcrumb" /> : <nav className="gulf-breadcrumb" aria-label={copy.breadcrumb} data-freight-breadcrumb>
           {breadcrumb.map((item, index) => (
             <Fragment key={item.path}>
               {index > 0 && <span aria-hidden="true"> / </span>}
               {index === breadcrumb.length - 1 ? <span aria-current="page">{item.name}</span> : <a href={item.path}>{item.name}</a>}
             </Fragment>
           ))}
-        </nav>
+        </nav>}
         <header className="gulf-hero">
           <div className="gulf-hero-copy">
             <p className="gulf-eyebrow">{copy.kicker}</p>
@@ -60,6 +63,7 @@ export default function UgandaFreightContent({ locale }: { locale: keyof typeof 
             {routes.map(([scope, source, Icon], index) => {
               const {title, description, action, destination, notes} = copy.routes[index];
               const params = new URLSearchParams({leadGoal:'Freight Export', source, destinationText:destination, notes});
+              if (thai) params.set('deliveryScope', scope === 'warehouse' ? 'warehouse' : 'terminal');
               return (
                 <article key={scope}>
                   <Icon size={25} aria-hidden="true"/>

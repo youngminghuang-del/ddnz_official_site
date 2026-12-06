@@ -1,7 +1,10 @@
 import { ARTICLE_SITE_URL } from '../../lib/notionArticleRouting';
+import { foodLocales, localizedFoodPage, localizedFoodMeta, localizedFoodSchema } from '../food-processing/localization';
 import { thaiOverviewCopy } from '../overview/locales/th';
+import { portMarketThaiCopy } from '../freight/candidate-markets/portMarketThaiCopy';
 import { egyptCopy } from '../freight/candidate-markets/egyptCopy';
 import { guatemalaThaiCopy } from '../freight/candidate-markets/guatemalaCopy';
+import { ugandaCopy } from '../freight/candidate-markets/ugandaCopy';
 import { syriaCopy } from '../freight/candidate-markets/syriaCopy';
 import { newZealandCopy } from '../freight/candidate-markets/newZealandCopy';
 import { thaiWorkflow } from '../sourcing-services/thaiWorkflow';
@@ -13,7 +16,7 @@ import { dgInternationalCopy } from '../freight/dgInternationalCopy';
 import { thaiModernFreightCopy } from '../freight/locales/modern-th';
 import { thaiServiceMetadata } from '../sourcing-services/thaiCopy';
 import { thaiSearchCopy } from './copy';
-import { thaiRoutes, thaiServiceKind } from './routes.mjs';
+import { thaiFoodRoot, thaiPortMarketRoutes, thaiPreviewBasePath, thaiRoutes, thaiServiceKind } from './routes.mjs';
 
 const labels = {
   home: 'หน้าแรก',
@@ -45,7 +48,12 @@ const countries = {
   [thaiRoutes.egypt]: egyptCopy.th,
   [thaiRoutes.guatemala]: guatemalaThaiCopy,
   [thaiRoutes.newZealand]: newZealandCopy.th,
+  [thaiRoutes.uganda]: ugandaCopy.th,
   [thaiRoutes.syria]: syriaCopy.th,
+  ...Object.fromEntries(Object.entries(portMarketThaiCopy).map(([country, copy]) => [
+    thaiPortMarketRoutes[country],
+    {name: copy.name, title: copy.title, searchTitle: copy.title + ' | DDNZ Global', description: copy.intro},
+  ])),
 };
 
 export function thaiPageIdentity(route: string) {
@@ -66,15 +74,18 @@ export function thaiPageIdentity(route: string) {
   const special = specialize[route];
   const freightCopy = freightService ? thaiModernFreightCopy[freightService] : undefined;
   const country = countries[route];
-  const crumb = service?.breadcrumb ?? freightCopy?.title ?? special?.crumb ?? country?.title ?? content.crumb;
-  const meta = service ?? (freightCopy ? { title: freightCopy.title + ' | DDNZ Global', description: freightCopy.intro } : special ?? (country ? { title: country.searchTitle, description: country.description } : content.meta));
+  const food = route.startsWith(thaiFoodRoot) ? localizedFoodPage(thaiPreviewBasePath(route), 'th') : null;
+  const crumb = service?.breadcrumb ?? freightCopy?.title ?? special?.crumb ?? country?.title ?? food?.title ?? content.crumb;
+  const meta = service ?? (freightCopy ? { title: freightCopy.title + ' | DDNZ Global', description: freightCopy.intro } : special ?? (country ? { title: country.searchTitle, description: country.description } : food ? localizedFoodMeta(food, 'th') : content.meta));
   const items = route === thaiRoutes.home ? [] : [
     { name: labels.home, path: thaiRoutes.home },
     ...(kind ? [{ name: labels.sourcing, path: thaiRoutes.sourcing }] : []),
+    ...(food ? [{ name: labels.products, path: thaiRoutes.products }] : []),
+    ...(food && food.kind !== 'hub' ? [{ name: foodLocales.th.ui.catalogueTitle, path: thaiFoodRoot }] : []),
     ...(route === thaiRoutes.ddp || country ? [{ name: 'ขนส่งทางเรือ', path: thaiRoutes.sea }] : []),
     { name: crumb, path: route },
   ];
-  return { meta, crumb, items, kind, freightService };
+  return { meta, crumb, items, kind, freightService, food };
 }
 
 export function ThaiBreadcrumbs({ route, className }: {
@@ -93,13 +104,13 @@ export function ThaiBreadcrumbs({ route, className }: {
 }
 
 export function ThaiPageSchema({ route }: { route: string }) {
-  const { meta, crumb, items, kind, freightService } = thaiPageIdentity(route);
+  const { meta, crumb, items, kind, freightService, food } = thaiPageIdentity(route);
   const url = ARTICLE_SITE_URL + route;
   const country = route === thaiRoutes.freight ? 'ประเทศไทย' : countries[route]?.name;
   const isFreightService = Boolean(country || freightService || specialize[route]);
   const isService = Boolean(kind || isFreightService);
   const page = {
-    '@type': route === thaiRoutes.quote ? 'ContactPage' : route === thaiRoutes.insights ? 'CollectionPage' : route === thaiRoutes.about ? 'AboutPage' : 'WebPage',
+    '@type': route === thaiRoutes.quote ? 'ContactPage' : route === thaiRoutes.insights || food ? 'CollectionPage' : route === thaiRoutes.about ? 'AboutPage' : 'WebPage',
     '@id': url + '#webpage',
     url,
     name: meta.title,
@@ -118,6 +129,10 @@ export function ThaiPageSchema({ route }: { route: string }) {
       '@type': 'ListItem', position: index + 1, name, item: ARTICLE_SITE_URL + path,
     })),
   });
+  if (food) {
+    const models = localizedFoodSchema(food, 'th')['@graph'].find(item => item['@type'] === 'ItemList');
+    if (models) graph.push({ ...models, '@id': url + '#models' });
+  }
   if (isService) graph.push({
     '@type': 'Service',
     '@id': url + '#service',

@@ -1,3 +1,5 @@
+import { foodProcessingRoutes } from '../food-processing/pages.mjs';
+
 export const thaiServiceRoutes = {
   'supplier-search': '/th/sourcing-services/supplier-search/',
   'inspection-quality-control': '/th/sourcing-services/inspection-quality-control/',
@@ -9,11 +11,24 @@ export function thaiServiceKind(pathname) {
   return Object.keys(thaiServiceRoutes).find(kind => thaiServiceRoutes[kind] === path);
 }
 
+export const thaiPortMarketRoutes = {
+  belgium: '/th/shipping-from-china-to-belgium/',
+  italy: '/th/shipping-from-china-to-italy/',
+  morocco: '/th/shipping-from-china-to-morocco/',
+  poland: '/th/shipping-from-china-to-poland/',
+  sweden: '/th/shipping-from-china-to-sweden/',
+  turkey: '/th/shipping-from-china-to-turkey/',
+};
+
+export const thaiFoodRoot = '/th' + foodProcessingRoutes[0] + '/';
+const thaiFoodRoutes = Object.fromEntries(foodProcessingRoutes.map(path => [path, '/th' + path + '/']));
+
 export const thaiRoutes = {
   home: '/th/',
   freight: '/th/shipping-from-china-to-thailand/',
   egypt: '/th/shipping-from-china-to-egypt/',
   guatemala: '/th/shipping-from-china-to-guatemala/',
+  uganda: '/th/shipping-from-china-to-uganda/',
   syria: '/th/shipping-from-china-to-syria/',
   newZealand: '/th/shipping-from-china-to-new-zealand/',
   quote: '/th/get-a-quote/',
@@ -30,6 +45,8 @@ export const thaiRoutes = {
   fba: '/th/services/amazon-fba/',
   warehouse: '/th/services/warehouse-services/',
   ...thaiServiceRoutes,
+  ...thaiPortMarketRoutes,
+  ...thaiFoodRoutes,
 };
 
 export function thaiPreviewDestination(pathname) {

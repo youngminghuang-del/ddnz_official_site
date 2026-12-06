@@ -4,10 +4,14 @@ import { useLocation } from 'react-router-dom';
 import HomepageMain from '../../pages/HomepageMain';
 import HomepageSections from '../../pages/HomepageSections';
 import { ThaiHomepageScope } from './homeLocale';
+import { isPortMarketCountry } from '../freight/candidate-markets/portMarkets';
+import { PortMarketContent } from '../freight/candidate-markets/PortMarketContent';
 import { thaiRoutes } from './routes.mjs';
+import LocalizedFoodContent from '../food-processing/LocalizedFoodContent';
 import SourcingServicePage from '../../pages/SourcingServicePage';
 import EgyptFreightContent from '../freight/candidate-markets/EgyptFreightContent';
 import GuatemalaFreightContent from '../freight/candidate-markets/GuatemalaFreightContent';
+import UgandaFreightContent from '../freight/candidate-markets/UgandaFreightContent';
 import SyriaFreightContent from '../freight/candidate-markets/SyriaFreightContent';
 import NewZealandFreightContent from '../freight/candidate-markets/NewZealandFreightContent';
 import LocalizedDoorDeliveryContent from '../freight/LocalizedDoorDeliveryContent';
@@ -22,6 +26,7 @@ import LocalizedOverviewContent from '../overview/LocalizedOverviewContent';
 import { ThaiBreadcrumbs, ThaiPageSchema, thaiPageIdentity } from './pageIdentity';
 import { ThaiSiteFooter, ThaiSiteHeader } from './ThaiSiteChrome';
 import ThaiFreightPage from './ThaiFreightPage';
+import '../food-processing/food-processing.css';
 import './thai-preview.css';
 
 const path = (name: string) => name.replace(/\/?$/, '/');
@@ -29,7 +34,8 @@ const path = (name: string) => name.replace(/\/?$/, '/');
 export default function ThaiPreview({ pathname }: { pathname?: string } = {}) {
   const location = useLocation();
   const page = path(pathname ?? location.pathname);
-  const { kind: serviceKind, freightService, meta: searchCopy } = thaiPageIdentity(page);
+  const { kind: serviceKind, freightService, meta: searchCopy, food } = thaiPageIdentity(page);
+  const destination = page.match(/^\/th\/shipping-from-china-to-([^/]+)\/$/)?.[1] ?? '';
   const isFreight = page === thaiRoutes.freight;
   const isQuote = page === thaiRoutes.quote;
 
@@ -47,10 +53,12 @@ export default function ThaiPreview({ pathname }: { pathname?: string } = {}) {
     <a className="ddnz-skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
     <ThaiPageSchema route={page} />
     <ThaiSiteHeader page={page} />
-    {serviceKind ? <SourcingServicePage kind={serviceKind} locale="th" /> : freightService ? <ModernFreightServiceContent path={freightService} language="th" />
+    {serviceKind ? <SourcingServicePage kind={serviceKind} locale="th" /> : food ? <LocalizedFoodContent page={food} locale="th" /> : freightService ? <ModernFreightServiceContent path={freightService} language="th" />
       : page === thaiRoutes.sea ? <SeaInternationalContent locale="th" />
       : page === thaiRoutes.lcl ? <LclInternationalContent locale="th" />
       : page === thaiRoutes.dangerous ? <DgInternationalContent locale="th" />
+      : isPortMarketCountry(destination) ? <PortMarketContent country={destination} locale="th" />
+      : page === thaiRoutes.uganda ? <UgandaFreightContent locale="th" />
       : page === thaiRoutes.egypt ? <EgyptFreightContent locale="th" />
       : page === thaiRoutes.guatemala ? <GuatemalaFreightContent locale="th" />
       : page === thaiRoutes.syria ? <SyriaFreightContent locale="th" />

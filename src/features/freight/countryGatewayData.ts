@@ -7,6 +7,7 @@ import { egyptCopy } from './candidate-markets/egyptCopy';
 import southAfricaCopy from './candidate-markets/southAfricaCopy.json';
 import eastAfricaCopy from './candidate-markets/eastAfricaCopy.json';
 import sharedCopy from './candidate-markets/sharedCopy.json';
+import { portMarketThaiCopy } from './candidate-markets/portMarketThaiCopy';
 import {isPortMarketCountry, portMarketCopy} from './candidate-markets/portMarkets';
 
 type Port = readonly [name: string, chinese: string, longitude: number, latitude: number, lookup?: string];
@@ -258,14 +259,16 @@ const thaiGatewayNames: Record<string, readonly string[]> = {
  egypt: egyptCopy.th.places,
  guatemala: ['ท่าเรือเกตซัล', 'กัวเตมาลาซิตี (ส่งทางบก)'],
  'new-zealand': ['ออกแลนด์', 'ทอรังกา', 'ลิตเทลตัน'],
+ uganda: ['ด่านมาลาบา', 'กัมปาลา', 'สนามบินนานาชาติเอนเทบเบ (EBB)'],
  syria: ['ท่าเรือลาตาเกีย', 'ท่าเรือทาร์ทูส', 'ดามัสกัส (ส่งต่อทางบก)'],
 };
 
 export function countryGatewayLabels(country: string, language: Language | 'th') {
- const thaiNames = Object.hasOwn(thaiGatewayNames,country) ? thaiGatewayNames[country] : undefined;
+ const thaiNames = isPortMarketCountry(country) ? portMarketThaiCopy[country].ports
+  : Object.hasOwn(thaiGatewayNames,country) ? thaiGatewayNames[country] : undefined;
  if (language === 'th' && thaiNames) {
   return {
-   title: 'ท่าเรือและจุดรับสินค้า',
+   title: country === 'uganda' ? 'ด่าน เมืองปลายทาง และสนามบิน' : 'ท่าเรือและจุดรับสินค้า',
    note: 'ตำแหน่งโดยประมาณสำหรับวางแผน โปรดยืนยันท่าเทียบเรือและที่อยู่ส่งมอบตามการจองจริง',
    ports: countryGateways[country].ports.map(([name, , longitude, latitude], index) => ({
     name: thaiNames[index] ?? name, coordinates: [longitude, latitude] as [number, number],

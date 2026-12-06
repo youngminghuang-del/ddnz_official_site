@@ -7,6 +7,8 @@ import React, { useState } from 'react';
 import { machines, packages, machineById, money, selectionTotals, packageSelection, foodProcessingPath } from './catalog.mjs';
 import { categoryPages, categoryPath, packagePath } from './pages.mjs';
 import { foodLocales, foodPrefix, localizedFoodInquiry, type FoodLocale } from './localization';
+import { ThaiBreadcrumbs } from '../thai-preview/pageIdentity';
+import { thaiOverviewCopy } from '../overview/locales/th';
 import { overviewCopy } from '../overview/copy';
 import { serviceCopy } from '../sourcing-services/copy';
 
@@ -21,7 +23,7 @@ export default function LocalizedFoodContent({page,locale}:{page:any;locale:Food
  const isSpanishBakery = locale === 'es' && page.category?.slug === 'dough-and-bakery-machinery';
  const isSpanishMeat = locale === 'es' && page.category?.slug === 'meat-processing-machinery';
  const hero=[machineById.h20,machineById['jr-gg22'],machineById['dq-ps300-copper']];
- const c=foodLocales[locale],u=c.ui,o=overviewCopy[locale],prefix=foodPrefix(locale);
+ const c=foodLocales[locale],u=c.ui,o=locale==='th'?thaiOverviewCopy:overviewCopy[locale],prefix=foodPrefix(locale);
  const [selection,setSelection]=useState<Record<string,number>>(()=>page.bundle?packageSelection(page.bundle):{});
  const [grinders,setGrinders]=useState<Record<string,number>>({});
  const gc=grinderCopy[locale],grinderCount=Object.values(cleanGrinderSelection(grinders)).reduce((a,b)=>a+b,0);
@@ -50,7 +52,7 @@ export default function LocalizedFoodContent({page,locale}:{page:any;locale:Food
   </a>;
  };
  return <main id="main-content" className="fp-page" lang={locale==='zh'?'zh-CN':locale} dir={locale==='ar'?'rtl':'ltr'}><div className="fp-wrap">
- <nav className="fp-breadcrumb" aria-label={u.products}><a href={`${prefix}/products/`}>{u.products}</a><span>/</span><a href={localLink(foodProcessingPath)}>{u.catalogueTitle}</a></nav>
+ {locale==='th'?<ThaiBreadcrumbs route={localLink(page.path)} className="fp-breadcrumb" />:<nav className="fp-breadcrumb" aria-label={u.products}><a href={`${prefix}/products/`}>{u.products}</a><span>/</span><a href={localLink(foodProcessingPath)}>{u.catalogueTitle}</a></nav>}
  <section className={'fp-hero'+(page.kind==='hub'?' catalogue-hero':'')}><div><p className="fp-overline">{u.source}</p><h1>{page.title}</h1><p className="fp-lead">{page.intro}</p><div className="fp-actions"><a className="fp-primary" href="#equipment">{u.compare}</a><a className="fp-secondary" href="#your-list">{u.list}</a></div></div>{page.kind==='hub'?<CatalogueHeroMedia onNavigate={()=>setFamily('all')} src={'/food-processing-media/'+hero[0].image+'.webp'} alt={hero[0].model} label={hero[0].model} language={locale} items={hero.map(m=>({src:'/food-processing-media/'+m.image+'.webp',label:m.model,href:'#machine-'+m.id}))}/>:isSpanishBakery ? (
    <div className="grid min-w-0 grid-cols-2 gap-3" aria-label="Equipos para preparar masa">
      {[
