@@ -1,4 +1,5 @@
 import React from 'react';
+import CafeStationPlan from './CafeStationPlan.jsx';
 
 const projectReference = {
   en: {
@@ -26,10 +27,12 @@ export default function KitchenProjectBriefStart({ locale, onUse }) {
   return <section id="project-brief-start" className="buyer-reading buyer-page-depth" aria-labelledby="project-brief-start-title">
     <h2 id="project-brief-start-title">{c.title}</h2><p>{c.intro}</p>
     <div className="buyer-page-depth-grid">
-      {c.cases.map(([title, description]) => <article key={title}>
+      {c.cases.map(([title, description], index) => <article key={title}>
         <h3>{title}</h3><p>{description}</p>
+        {index === 0 && <a href="#cafe-station-plan" className="buyer-secondary cafe-plan-jump">{locale === 'zh' ? '查看吧台分区' : 'See the counter layout'} <span aria-hidden="true">↓</span></a>}
         <a href="#buyer-brief" className="buyer-secondary" onClick={() => onUse(`${title}\n${description}`)}>{c.label} <span aria-hidden="true">↓</span></a>
       </article>)}
     </div>
+    <CafeStationPlan locale={locale} />
   </section>;
 }

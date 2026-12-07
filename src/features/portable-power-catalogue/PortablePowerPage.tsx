@@ -4,6 +4,7 @@ import SourcingHomepageNav from '../../components/SourcingHomepageNav';
 import Footer from '../../components/Footer';
 import SEO from '../../components/SEO';
 import PurchaseHero from '../product-purchase/PurchaseHero.jsx';
+import PowerHeroGallery from './PowerHeroGallery.jsx';
 import { CatalogueCard } from '../electric-mobility/ElectricScootersPage';
 import catalogue from './catalogue.json';
 import { powerPurchaseMeta, powerRating, powerSpec } from './purchase-data.mjs';
@@ -12,7 +13,8 @@ import LocalizedPowerPage, { powerAlternates, powerLanguages } from './Localized
 import './portable-power-catalogue.css';
 
 export const portablePowerPath = '/sourcing/portable-power-stations-from-china';
-const heroImage = '/images/portable-power-catalogue/h1-main.webp';
+const heroModel = catalogue.find(model => model.code === 'PP-H01')!;
+const heroImage = heroModel.gallery[0].web;
 
 export default function PortablePowerPage() {
   const { pathname } = useLocation();
@@ -51,7 +53,7 @@ function PowerCatalogue({ zh }: { zh: boolean }) {
       <div className="purchase-start purchase-start-power power-purchase-overview">
         <PurchaseHero title={t('Portable power stations for wholesale and OEM', '中国便携电源批发与 OEM 询价')}
           description={t('Source portable power stations from China. Compare rated output, stored energy and outlet configurations, then request a bulk price by model and destination.', '从中国采购便携电源。比较额定输出、储电容量和插座配置，再按型号、数量和目的市场询批量价。')}
-          image={heroImage} caption="PP-H01 · 1200 W / 1120 Wh" contain>
+          image={heroImage} caption="PP-H01 · 1200 W / 1120 Wh" media={<PowerHeroGallery model={heroModel} zh={zh} />}>
           <div className="purchase-actions">
             <a className="purchase-action primary" href="#power-models">{t('Choose a model for a bulk quote', '选型号并询批量价')} <span aria-hidden="true">↓</span></a>
             <a className="purchase-action" href={`${guide}#appliance-plan`}>{t('Size by appliance load', '按设备负载估算')} <span aria-hidden="true">→</span></a>
@@ -70,7 +72,12 @@ function PowerCatalogue({ zh }: { zh: boolean }) {
           <div className="purchase-model-grid">
             {shown.map(model => {
               const { watts, wh } = powerRating(model);
+              const photo = model.gallery[0];
               return <article key={model.id}>
+                <div className="power-comparison-image">
+                  <img src={photo.thumb} alt={`${model.code} · ${zh ? photo.title : photo.enTitle}`} width="180" height="180" loading="lazy" decoding="async" />
+                  {/illustration/i.test(photo.enTitle) && <span>{t('Illustration', '外观示意')}</span>}
+                </div>
                 <h3>{model.code} · {zh ? model.label : model.enLabel}</h3>
                 <div className="purchase-model-ratings"><bdi>{watts} W</bdi><bdi>{wh} Wh</bdi></div>
                 <p>{powerSpec(model, 'AC waveform', zh)}</p>

@@ -1,3 +1,4 @@
+import FridgePowerIllustration from './FridgePowerIllustration.jsx';
 import React, {useEffect,useState,useRef} from 'react';
 import {ArrowDown,ArrowUpRight,ArrowRight,BatteryFull,Plug,Sun,Usb,Cable,Check,Info,Tent,Laptop,Store} from 'lucide-react';
 import {outdoorProductPath} from './navigation.mjs';
@@ -42,16 +43,20 @@ export default function PowerGuideContent({locale='en',onAction=(_action,_detail
  const enterBrief=()=>onAction('brief_open',{modelId});
  const m=powerModel(modelId),result=analysePlan(m,plan.rows,plan.hours,eff),f=(n,d=1)=>Number(n).toLocaleString(locale,{maximumFractionDigits:d}),catalogue=outdoorProductPath(outdoorPath,locale),handoff=guideHandoff(m,result,locale,catalogue,draft),floor=m.pvMax?chargeFloor(m,panel,yieldPct):null;
  const wholesalePilot=locale==='en'||locale==='zh';
+ const fridgeRow=plan.rows.find(row=>row.id==='fridge');
+ const fridgeOnly=wholesalePilot&&fridgeRow?.on&&plan.rows.every(row=>row.id==='fridge'||!row.on);
+ const runtimeField=<label className="ods-field"><span>{t('duration')}</span><input id="power-target-hours" inputMode="decimal" value={plan.hours} onChange={e=>{setPlan(p=>({...p,hours:e.target.value}));setScenario('');}}/><small>0–168 h</small></label>;
  const wholesaleHref=outdoorProductPath('/sourcing/portable-power-stations-from-china',locale)+'#bulk-quote-from-guide';
  const openWholesale=()=>{try{savePowerDraft(window.sessionStorage,draft);}catch{}enterBrief();};
  const editRow=(id,key,value)=>{setPlan(p=>({...p,rows:p.rows.map(r=>r.id===id?{...r,[key]:value}:r)}));setScenario('');if(key==='on')onAction('device_toggle',{deviceId:id});};
  const choosePreset=id=>{setSceneId(id);setScenario(id);setPlan(loadPreset(id));onAction('scene_select',{sceneId:id});};
  const meter=(ratio,kind)=><div className={'opg-meter '+(ratio>1?'is-over':'')} role="img" aria-label={`${kind}: ${f(ratio*100)}%`}><span style={{width:`${Math.min(100,ratio*100)}%`}}/></div>;
  const startFridgePlan=()=>{
+  onAction('device_toggle',{deviceId:'fridge'});
+  if(fridgeOnly){document.getElementById('power-watts-fridge')?.focus();return;}
   focusFridge.current=true;
   setScenario('');
   setPlan(loadFridgePlan());
-  onAction('device_toggle',{deviceId:'fridge'});
  };
  const selectedPort=ports[m.id][['ac','dc','usb'].indexOf(port)];
  return <main id="main-content" className="ods opg" lang={locale} dir={locale==='ar'?'rtl':'ltr'}><div className="ods-wrap">
@@ -78,24 +83,40 @@ export default function PowerGuideContent({locale='en',onAction=(_action,_detail
     </section>
   )}
   <section id="appliance-plan" className="ods-section"><header className="ods-section-header"><div><p className="ods-eyebrow">01 / Wh ÷ W = h</p><h2>{c(sceneCopy.lab)}</h2><p>{c(sceneCopy.labIntro)}</p></div></header>
-   {wholesalePilot && <section id={fridgePowerGuideId} className="mb-4 scroll-mt-28 rounded-xl border border-slate-200 bg-white p-4" aria-labelledby="fridge-power-heading">
-    <h3 id="fridge-power-heading" className="text-lg font-bold">{locale==='zh'?'按冰箱负载选择便携电源':'Size a power station for a refrigerator'}</h3>
-    <p className="mt-2">{locale==='zh'
-      ? '用压缩机运行时的实测 W 和实际运行时长估算容量。冰箱通电 8 小时与压缩机运行 8 小时是两个不同条件。'
-      : 'Use measured watts while the compressor is running and the hours it actually runs. Eight hours plugged in can include shorter compressor run time.'}</p>
-    <ul className="mt-2 list-disc space-y-1 ps-5">
-      <li>{locale==='zh' ? '铭牌上的 Wh／24 h 或 kWh／24 h 表示一天的能耗，可用于校验耗电量。运行功率一栏需要 W。' : 'A Wh/24 h or kWh/24 h label is useful for checking energy use. The running-load field takes W.'}</li>
-      <li>{locale==='zh' ? '确定是 AC 插座还是 DC 供电，按冰箱铭牌确认电压和接口。压缩机启动需求要单独用样机核对。' : 'Match AC or DC, the fridge voltage and its connector. Confirm compressor startup demand separately on a sample.'}</li>
-    </ul>
-    <button className="ods-text-link mt-2 min-h-11" type="button" onClick={startFridgePlan}>
-      {locale==='zh'?'开始冰箱单设备估算':'Start a fridge-only estimate'} <ArrowDown size={16} aria-hidden="true"/>
-    </button>
+   {wholesalePilot && <section id={fridgePowerGuideId} className="fridge-estimate-entry mb-4 scroll-mt-28 rounded-xl border border-slate-200 bg-white p-4" aria-labelledby="fridge-power-heading">
+    <div className="fridge-estimate-instructions">
+      <div>
+        <h3 id="fridge-power-heading" className="text-lg font-bold">{locale==='zh'?'按冰箱负载选择便携电源':'Size a power station for a refrigerator'}</h3>
+        <p className="mt-2">{locale==='zh'
+          ? '填写压缩机运行时的实测功率和实际运转时长。'
+          : 'Use measured running watts and actual compressor run time.'}</p>
+      </div>
+      <button className="ods-button fridge-estimate-start" type="button" onClick={startFridgePlan}>
+        {locale==='zh'?'开始冰箱单设备估算':'Start a fridge-only estimate'} <ArrowDown size={16} aria-hidden="true"/>
+      </button>
+    </div>
+    {fridgeOnly && <div className="fridge-estimate-fields">
+      <label className="ods-field">
+        <span>{locale==='zh'?'冰箱运行功率（W）':'Fridge running power (W)'}</span>
+        <input id="power-watts-fridge" inputMode="decimal" value={fridgeRow.watts} onChange={e=>editRow('fridge','watts',e.target.value)}/>
+      </label>
+      {runtimeField}
+      <label className="ods-field">
+        <span>{locale==='zh'?'冰箱数量':'Number of fridges'}</span>
+        <input id="power-count-fridge" inputMode="numeric" value={fridgeRow.count} onChange={e=>editRow('fridge','count',e.target.value)}/>
+      </label>
+      <label className="fridge-estimate-toggle">
+        <input id="power-device-fridge" type="checkbox" checked={fridgeRow.on} onChange={e=>editRow('fridge','on',e.target.checked)}/>
+        <span>{locale==='zh'?'计入冰箱负载':'Include fridge load'}</span>
+      </label>
+    </div>}
+    <FridgePowerIllustration locale={locale} />
    </section>}
    <div className="opg-draft-tools"><p role="status">{ready?c(launchCopy[saveStatus]):''}</p><button type="button" onClick={resetDraft}>{c(launchCopy.reset)}</button></div>
    <div className="opg-presets">{presets.map((p,i)=>{const Icon=[Tent,Laptop,Store][i];return <button type="button" key={p.id} aria-pressed={scenario===p.id} onClick={()=>choosePreset(p.id)}><Icon/><span>{c(p.name)}</span><small>{p.hours} h</small></button>;})}</div>{scenario?<p className="ods-note">{c(presets.find(p=>p.id===scenario).note)}</p>:<p className="ods-note">{c(sceneCopy.custom)}</p>}
    <p className="ods-note opg-lab-assumptions">{t('applianceNote')}</p>
-   <div className="opg-planner opg-device-planner"><div className="opg-lab-main"><div className={'opg-lab-status'+(result.status==='complete'?(result.overload?' is-over':result.shortfall?' is-short':''):'')}><span>{t('runtime')}<strong>{result.status==='complete'&&!result.overload?f(result.hours)+' '+t('hours'):result.status==='complete'?t('overload'):'—'}</strong>{result.status==='complete'?<small>{t('duration')}: {f(result.targetHours)} h</small>:null}</span><bdi>{result.status==='complete'?f(result.watts)+' / '+f(m.watts)+' W':'—'}</bdi></div><PowerDeviceCards rows={plan.rows} locale={locale} onEdit={editRow}/>
-<div className="opg-plan-controls"><label className="ods-field"><span>{t('duration')}</span><input id="power-target-hours" inputMode="decimal" value={plan.hours} onChange={e=>{setPlan(p=>({...p,hours:e.target.value}));setScenario('');}}/><small>0–168 h</small></label><label className="ods-field"><span>{t('efficiency')}</span><input id="power-usable-percent" inputMode="decimal" value={eff} onChange={e=>setEff(e.target.value)}/><small>50–95%</small></label></div></div>
+   <div className="opg-planner opg-device-planner"><div className="opg-lab-main"><div className={'opg-lab-status'+(result.status==='complete'?(result.overload?' is-over':result.shortfall?' is-short':''):'')}><span>{t('runtime')}<strong>{result.status==='complete'&&!result.overload?f(result.hours)+' '+t('hours'):result.status==='complete'?t('overload'):'—'}</strong>{result.status==='complete'?<small>{t('duration')}: {f(result.targetHours)} h</small>:null}</span><bdi>{result.status==='complete'?f(result.watts)+' / '+f(m.watts)+' W':'—'}</bdi></div><PowerDeviceCards rows={fridgeOnly?plan.rows.filter(row=>row.id!=='fridge'):plan.rows} locale={locale} onEdit={editRow}/>
+<div className="opg-plan-controls">{!fridgeOnly&&runtimeField}<label className="ods-field"><span>{t('efficiency')}</span><input id="power-usable-percent" inputMode="decimal" value={eff} onChange={e=>setEff(e.target.value)}/><small>50–95%</small></label></div></div>
    <aside id="power-plan-result" className={'opg-plan-result opg-lab-result'+(result.status==='complete'&&result.overload?' is-over':'')} aria-live="polite"><p className="ods-eyebrow">{t('result')}</p><label className="ods-field opg-result-model"><span>{t('choose')}</span><select id="power-plan-model" value={modelId} onChange={e=>chooseModel(e.target.value)}>{powerModels.map(p=><option key={p.id} value={p.id}>{p.model}</option>)}</select></label><PowerSourceVisual model={m} rows={plan.rows} result={result} locale={locale}/>{result.status==='complete'?<><div className="opg-runtime-number"><span>{t('runtime')}</span><strong>{result.overload?'—':f(result.hours)} <small>{result.overload?'':t('hours')}</small></strong></div><div className="opg-result-metric"><span>{t('load')}</span><bdi>{f(result.watts)} / {f(m.watts)} W</bdi>{meter(result.powerRatio,t('load'))}<p className={result.overload?'opg-bad':'opg-ok'}>{result.overload?t('overload'):t('within')}</p></div><div className="opg-result-metric"><span>{t('energy')}</span><bdi>{f(result.energy)} / {f(result.usable)} Wh</bdi>{meter(result.energyRatio,t('energy'))}<p className={result.shortfall?'opg-bad':'opg-ok'}>{result.shortfall?t('shortfall'):t('enough')}</p></div><a className="opg-compare-link" href="#power-model-matches">{c(launchCopy.comparisonLink)} <ArrowDown size={15}/></a><small>{t('usable')}: <bdi>{f(result.usable)} Wh</bdi></small>{result.starting?<p className="opg-result-note">{t('startCheck')}</p>:null}<a className="ods-button" href={wholesalePilot?wholesaleHref:handoff} onClick={wholesalePilot?openWholesale:enterBrief}>{wholesalePilot?(locale==='zh'?'带入负载方案，获取批量报价':'Use this load plan for a wholesale quote'):t('send')}<ArrowUpRight size={18}/></a></>:<p className="opg-result-note">{t('incomplete')}</p>}</aside></div><p className="ods-note">{t('formula')}</p><PowerModelMatches rows={plan.rows} hours={plan.hours} eff={eff} modelId={modelId} onChoose={id=>chooseModel(id,'compare_select')} locale={locale}/>
   </section>
   <section id="power-numbers" className="ods-section"><header className="ods-section-header"><div><p className="ods-eyebrow">02 / {m.model}</p><h2>{t('numbers')}</h2></div></header>

@@ -18,7 +18,6 @@
 .purchase-start .purchase-hero-description { color: var(--purchase-muted); max-width: 58ch; margin: 14px 0 17px; font-size: clamp(.98rem, 1.37vw, 1.12rem); line-height: 1.58; }
 .purchase-hero-media { min-width: 0; align-self: center; margin: 0; }
 .purchase-hero-media img { display: block; width: 100%; height: auto; aspect-ratio: 1.38; object-fit: cover; background: var(--purchase-tint); }
-.purchase-hero-media-contain img { object-fit: contain; padding: 13px; }
 .purchase-hero-media figcaption { color: #fff; background: var(--purchase-deep); padding: 6px 11px; font-size: .75rem; }
 .purchase-tasks { display: grid; gap: 5px; }
 .purchase-tasks > a, .purchase-action, .purchase-text-link { min-height: 44px; align-items: center; }
@@ -82,3 +81,84 @@
 .coffee-page #coffee-known-models h3 { margin-block: 12px 4px; }
 .ods #outdoor-energy-buying .buyer-page-depth-grid article { border-color: #cbd8d0; background: #eef4f0; color: #253a32; }
 .ods #outdoor-energy-buying a { color: #205a4c; margin-inline-end: 8px; }
+
+.power-hero-gallery { align-self: center; margin: 0; min-width: 0; background: #e3e7e4; color: #172f29; }
+.power-hero-stage { position: relative; overflow: hidden; aspect-ratio: 6 / 5; background: #e2e3e3; }
+.power-hero-stage > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.power-hero-stage[data-view="outputs"] > img { position: absolute; width: 160%; max-width: none; height: auto; left: -22%; top: -66%; }
+.power-hero-identity { display: flex; justify-content: space-between; align-items: center; gap: 8px 14px; flex-wrap: wrap; padding: 9px 12px; background: #183d34; color: white; }
+.power-hero-identity > div { display: grid; gap: 2px; }
+.power-hero-identity > div strong { font-size: 1rem; letter-spacing: .025em; }
+.power-hero-identity > div span, .power-hero-ratings dt { font-size: .7rem; line-height: 1.3; }
+.power-hero-ratings { display: flex; gap: 10px 14px; flex-wrap: wrap; margin: 0; font-variant-numeric: tabular-nums; }
+.power-hero-ratings dd { font-weight: 740; font-size: clamp(.9rem, 2vw, 1.13rem); margin: 0; }
+.power-hero-ratings dt { color: #d1e1db; }
+.power-hero-views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 7px; }
+.power-catalogue-page .power-hero-views button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; min-width: 0; border: 1px solid #bac9c0; background: #f9fbf9; color: #1a322b; font-size: .76rem; font-weight: 660; line-height: 1.2; cursor: pointer; padding: 3px; }
+.power-hero-views button[aria-pressed="true"] { border-color: #205a4c; box-shadow: inset 0 -2px #205a4c; }
+.power-hero-views img { flex-shrink: 0; width: 31px; height: 31px; object-fit: contain; }
+.power-hero-views button span { white-space: nowrap; }
+.power-hero-views button[data-view='outputs'] img { object-fit: cover; object-position: center; }
+.power-comparison-image { position: relative; display: grid; place-items: center; min-height: 105px; margin: -2px -2px 8px; background: #e6ebe7; }
+.power-comparison-image img { width: 104px; height: 104px; object-fit: contain; mix-blend-mode: multiply; }
+.power-comparison-image span { position: absolute; bottom: 3px; right: 4px; padding: 2px 4px; background: #f8faf9; color: #3c534b; font-size: .66rem; line-height: 1.25; }
+
+.fridge-estimate-entry { --fridge-ink: #173a31; --fridge-line: #bbcec5; }
+.fridge-estimate-instructions { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 12px; }
+.fridge-estimate-instructions > div { flex: 2 1 300px; }
+.fridge-estimate-instructions p { max-width: 58ch; }
+.fridge-estimate-start { white-space: normal; }
+.fridge-estimate-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; padding-top: 13px; align-items: start; max-width: 540px; }
+.fridge-estimate-fields .ods-field { min-width: 0; font-size: .85rem; }
+.fridge-estimate-fields .ods-field input { width: 100%; min-height: 44px; font-size: 1rem; }
+.fridge-estimate-toggle { display: flex; align-items: center; align-self: end; gap: 8px; min-height: 44px; font-size: .82rem; }
+.ods .fridge-estimate-toggle input { flex: none; width: 16px; height: 16px; accent-color: #205a4c; }
+.fridge-estimate-visual { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 9px; margin-top: 12px; align-items: start; }
+.fridge-example-plate { margin: 0; color: var(--fridge-ink); background: #edf3ef; border: 1px solid var(--fridge-line); padding: 9px 11px; }
+.fridge-example-plate figcaption { font-size: .9rem; font-weight: 740; margin-bottom: 4px; }
+.fridge-example-plate dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 0; }
+.fridge-example-plate dl > div { padding: 5px 7px; background: #fff; border: 1px solid var(--fridge-line); }
+.fridge-example-plate dt, .fridge-example-plate dd span { font-size: .75rem; line-height: 1.35; }
+.fridge-example-plate dd { display: grid; gap: 1px; margin: 3px 0 0; }
+.fridge-example-plate dd strong { font-size: clamp(.98rem, 2.3vw, 1.35rem); font-variant-numeric: tabular-nums; }
+.fridge-example-plate p { margin: 5px 0 0; font-size: .76rem; line-height: 1.4; }
+.fridge-port-details { border: 1px solid var(--fridge-line); background: #f8faf8; }
+.fridge-port-details summary { min-height: 44px; padding: 11px; color: var(--fridge-ink); font-weight: 700; cursor: pointer; }
+.fridge-port-details figure { margin: 0; }
+.fridge-port-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #e0e2e0; }
+.fridge-port-photo img { position: absolute; width: 165%; max-width: none; height: auto; left: -27%; top: -72%; }
+.fridge-port-tag { position: absolute; display: grid; place-items: center; min-width: 31px; padding: 2px 4px; border: 1px solid #deeee7; font-size: .69rem; letter-spacing: .025em; font-weight: 750; color: #fff; background: #205a4c; box-shadow: 0 0 0 2px #205a4c; }
+.fridge-port-ac { left: 20%; top: 75%; }
+.fridge-port-dc { left: 64%; top: 37%; }
+.fridge-port-details figcaption { padding: 6px 10px 8px; font-size: .78rem; line-height: 1.4; color: var(--fridge-ink); }
+
+.cafe-station-plan { background: #f7f2e8; color: #302920; border: 1px solid #d9ccba; margin-top: 12px; padding: clamp(10px, 1.8vw, 21px); scroll-margin-top: 9rem; }
+.cafe-station-plan > h3 { margin: 0 0 3px; color: #38291e; font-size: clamp(1.14rem, 2.1vw, 1.53rem); }
+.cafe-station-plan > p { margin: 0 0 9px; font-size: .9rem; }
+.cafe-plan-jump { margin-inline-end: 12px; }
+.cafe-plan-content { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 9px; align-items: stretch; }
+.cafe-plan-map { padding: 7px; border: 1px solid #c9b8a0; background: #fffaf2; display: grid; align-content: center; }
+.cafe-plan-back { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cafe-plan-station { display: grid; align-content: center; justify-items: start; gap: 3px; min-width: 0; min-height: 55px; padding: 5px; color: #283429; text-decoration: none; border: 1px solid #aebaab; background: #deece4; }
+.cafe-plan-station span, .cafe-plan-legend li > span { display: inline-grid; place-items: center; width: 20px; height: 20px; font-size: .68rem; font-weight: 720; background: #4d3828; color: white; border-radius: 50%; }
+.cafe-plan-station strong { font-size: .78rem; line-height: 1.2; overflow-wrap: anywhere; }
+.cafe-plan-ice { background: #e3eaf0; border-color: #a2b4c4; }
+.cafe-plan-water { background: #dceaea; border-color: #91adaf; }
+.cafe-plan-coffee { justify-self: center; min-width: 40%; background: #ecd4bc; color: #3b2619; border-color: #b48b67; }
+.cafe-plan-aisle { padding: 6px 3px; text-align: center; font-size: .74rem; color: #6a5847; }
+.cafe-plan-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; list-style: none; padding: 0; margin: 0; }
+.cafe-plan-legend li { border: 1px solid #d9ccba; background: #fffdf8; display: flex; align-items: start; gap: 5px; padding: 6px; scroll-margin-top: 9rem; }
+.cafe-plan-legend li:target { border-color: #813521; box-shadow: inset 0 0 0 1px #813521; }
+.cafe-plan-legend li > span { flex-shrink: 0; }
+.cafe-plan-legend strong { font-size: .79rem; color: #38291e; }
+.cafe-plan-legend p { font-size: .73rem; line-height: 1.4; margin: 2px 0 0; }
+.cafe-plan-full summary { width: fit-content; min-height: 44px; padding-top: 10px; cursor: pointer; color: #813521; font-weight: 700; }
+.cafe-plan-full img { display: block; max-width: 640px; width: 100%; height: auto; }
+.cafe-plan-station:focus-visible, .cafe-plan-full summary:focus-visible, .fridge-port-details summary:focus-visible { outline: 3px solid #3d6661; outline-offset: 3px; }
+@media (max-width: 650px) {
+  .fridge-estimate-visual, .cafe-plan-content { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 369px) {
+  .power-catalogue-page .power-hero-views button { flex-direction: column; padding: 3px 1px 5px; }
+  .power-hero-views img { width: 24px; height: 24px; }
+}
