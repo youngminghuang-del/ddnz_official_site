@@ -55,7 +55,7 @@
   },
   "es": {
     "name": "Turquía",
-    "title": "Envíos de China a Turquía",
+    "title": "Flete marítimo de China a Turquía | Ambarlı e İzmit",
     "intro": "Compara el flete marítimo de China a Ambarlı y İzmit. Pide una cotización aparte para la entrega en un almacén de Estambul o Kocaeli con el código postal.",
     "ports": [
       "Ambarlı",
@@ -82,7 +82,7 @@
   },
   "fr": {
     "name": "Turquie",
-    "title": "Expédition de Chine vers la Turquie",
+    "title": "Fret maritime Chine–Turquie | Ambarlı et İzmit",
     "intro": "Comparez le fret maritime de Chine vers Ambarlı et İzmit. Demandez un devis séparé pour un entrepôt à Istanbul ou Kocaeli en indiquant son code postal.",
     "ports": [
       "Ambarlı",
@@ -109,7 +109,7 @@
   },
   "ru": {
     "name": "Турция",
-    "title": "Доставка грузов из Китая в Турцию",
+    "title": "Морская доставка из Китая в Турцию | Амбарлы и Измит",
     "intro": "Сравните морские перевозки из Китая в Амбарлы и Измит. Для доставки на склад в Стамбуле или Коджаэли запросите отдельный расчёт по почтовому индексу.",
     "ports": [
       "Амбарлы",
@@ -136,7 +136,7 @@
   },
   "ar": {
     "name": "تركيا",
-    "title": "الشحن من الصين إلى تركيا",
+    "title": "الشحن البحري من الصين إلى تركيا | أمبارلي وإزميت",
     "intro": "قارن الشحن البحري من الصين إلى أمبارلي وإزميت. اطلب سعراً منفصلاً للتوصيل إلى مستودع في إسطنبول أو كوجالي باستخدام الرمز البريدي.",
     "ports": [
       "أمبارلي",
@@ -163,7 +163,7 @@
   },
   "pt": {
     "name": "Turquia",
-    "title": "Transporte da China para a Turquia",
+    "title": "Frete marítimo da China para a Turquia | Ambarlı e İzmit",
     "intro": "Compare o frete marítimo da China para Ambarlı e İzmit. Solicite uma cotação separada para um armazém em Istambul ou Kocaeli com o código postal.",
     "ports": [
       "Ambarlı",

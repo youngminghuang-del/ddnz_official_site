@@ -142,7 +142,7 @@ export const portMarketThaiCopy: Readonly<Record<PortMarketCountry, PortMarketCo
   },
   turkey: {
     name: 'ตุรกี',
-    title: 'ขนส่งสินค้าจากจีนไปตุรกี',
+    title: 'ขนส่งทางเรือจากจีนไปตุรกี | อัมบาร์ลึและอิซมิต',
     intro: 'เทียบค่าขนส่งทางเรือจากจีนไปอัมบาร์ลึและอิซมิต ใช้รหัสไปรษณีย์เพื่อขอราคาส่งถึงคลังในอิสตันบูลหรือโคจาเอลีแยกต่างหาก',
     ports: ['อัมบาร์ลึ (Ambarlı)', 'อิซมิต (İzmit)'],
     inland: 'อิสตันบูล',

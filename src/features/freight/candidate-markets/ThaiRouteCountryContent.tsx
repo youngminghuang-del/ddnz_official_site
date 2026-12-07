@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+import CountryBuyerGuide, { countryBuyerGuide } from './CountryBuyerGuide';
 import { vietnameseRouteCountries } from '../../vietnamese-preview/locales/route-countries';
 import { vietnameseHomeLink } from '../../vietnamese-preview/homeLocale';
 import { vietnameseRoutes } from '../../vietnamese-preview/routes.mjs';
@@ -51,6 +52,7 @@ export default function ThaiRouteCountryContent({ country, locale = 'th' }: { co
   const internalLink = vi ? vietnameseHomeLink : thaiInternalLink;
   const trail = vi ? vietnameseFreightTrail(country,c.name) : [];
   const quotePath = vi ? vietnameseRoutes.quote : thaiRoutes.quote;
+  const buyerGuide = countryBuyerGuide(country, locale);
   const european = Boolean(c.badges);
   const american = country==='united-states';
   const eastAfrica = isEastAfrica(country);
@@ -85,6 +87,7 @@ export default function ThaiRouteCountryContent({ country, locale = 'th' }: { co
       </header>
       <nav className="gulf-chapters" aria-label={vi ? 'Trong trang này' : 'หัวข้อในหน้านี้'}>
         <a href="#quotation">{vi ? 'Phạm vi báo giá' : 'แบบขอราคา'}</a><a href="#cost-transit">{vi ? 'Cước và thời gian' : 'ค่าขนส่งและระยะเวลา'}</a><a href="#routes">{vi ? 'Phương thức vận tải' : 'วิธีขนส่ง'}</a>
+        {buyerGuide && <a href="#quote-planning">{buyerGuide.nav}</a>}
         {(eastAfrica || southAfrica) && <><a href="#air-freight">{vi ? 'Hàng không' : 'ทางอากาศ'}</a><a href="#local-trade">{vi ? 'Mua sỉ cho nhà phân phối' : 'จัดซื้อสำหรับตัวแทนจำหน่าย'}</a></>}
         <a href="#import-rules">{vi ? 'Thủ tục nhập khẩu' : 'พิธีการนำเข้า'}</a><a href="#preparation">{vi ? 'Chứng từ trước khi gửi' : 'เอกสารก่อนส่ง'}</a><a href="#arrival">{vi ? 'Nhận hàng tại điểm đến' : 'รับสินค้าปลายทาง'}</a>
       </nav>
@@ -107,6 +110,7 @@ export default function ThaiRouteCountryContent({ country, locale = 'th' }: { co
           </article>
         </div>
       </section>
+      {buyerGuide && <CountryBuyerGuide country={country} locale={locale} prefix={vi ? '/vi' : '/th'} />}
       {eastAfrica ? <EastAfricaFreightReference country={country} locale={locale} /> : southAfrica
         ? <SouthAfricaFreightReference locale={locale} />
         : vi ? <VietnameseFreightRates market={{country,name:c.name,port:c.port}} /> : <ThaiMarketRatePreview country={country} name={c.name} overview={{country,port:c.port}} />}

@@ -1,11 +1,11 @@
 import { ArrowUpRight } from 'lucide-react';
 import { quoteLinkProps } from '../../../lib/quoteLinkPolicy.mjs';
-import { buyerGuideSources, countryBuyerGuideCopy, type BuyerGuideCountry } from './countryBuyerGuideCopy';
+import { buyerGuideSources, countryBuyerGuideCopy, type BuyerGuide, type BuyerGuideCountry } from './countryBuyerGuideCopy';
 
-export function countryBuyerGuide(country: string, locale: string) {
-  return Object.hasOwn(countryBuyerGuideCopy, country)
-    ? countryBuyerGuideCopy[country as BuyerGuideCountry][locale]
-    : undefined;
+export function countryBuyerGuide(country: string, locale: string): BuyerGuide | undefined {
+  if (!Object.hasOwn(countryBuyerGuideCopy, country)) return;
+  const guides: Partial<Record<string, BuyerGuide>> = countryBuyerGuideCopy[country as BuyerGuideCountry];
+  return Object.hasOwn(guides, locale) ? guides[locale] : undefined;
 }
 
 export default function CountryBuyerGuide({ country, locale, prefix }: {
