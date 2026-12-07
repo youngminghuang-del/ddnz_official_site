@@ -1,0 +1,254 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-pallet-volume/#webpage",
+      "name": "Çin’den Ambarlı’ya parsiyel yük paletlenince 4 m³ nasıl 4,8 m³ oldu?",
+      "description": "Çin’den Ambarlı’ya parsiyel yükte 4 m³, paletlemeden sonra nasıl 4,8 m³ olur? Depo ölçüsünü, W/M hesabını ve değişen ücretleri kontrol edin.",
+      "inLanguage": "tr",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-pallet-volume/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-pallet-volume/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-pallet-volume/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-pallet-volume/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Huang Matthew"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-pallet-volume/#article",
+      "headline": "Çin’den Ambarlı’ya parsiyel yük paletlenince 4 m³ nasıl 4,8 m³ oldu?",
+      "description": "Çin’den Ambarlı’ya parsiyel yükte 4 m³, paletlemeden sonra nasıl 4,8 m³ olur? Depo ölçüsünü, W/M hesabını ve değişen ücretleri kontrol edin.",
+      "inLanguage": "tr",
+      "creativeWorkStatus": "Published",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-pallet-volume/#webpage"
+      },
+      "citation": [
+        "https://www.dhl.com/content/dam/dhl/global/dhl-global-forwarding/documents/pdf/dhl-dgf-ofr-lcl-packaging-guidelines.pdf#page=4",
+        "https://www.dhl.com/discover/en-ie/logistics-advice/essential-guides/pallet-shipping",
+        "https://www.dhl.com/au-en/home/global-forwarding/freight-forwarding-education-center/the-cost-drivers-of-lcl-rates.html",
+        "https://terms.maersk.com/LCL",
+        "https://www.uclertedarik.com/",
+        "https://wantechnology.com.tr/",
+        "https://www.perpa.com.tr/company",
+        "https://lasiad.org.tr/lalelinin-kalbinde-uyelerimizle-guclu-baglarimizi-pekistiriyoruz/"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-pallet-volume/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-pallet-volume/#image-remeasure"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-pallet-volume/#image-quote"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-pallet-volume/",
+      "datePublished": "2026-12-07T18:55:19+08:00",
+      "dateModified": "2026-12-07T18:55:19+08:00",
+      "author": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-pallet-volume/#faq",
+      "inLanguage": "tr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Yeni teklifte 4,80 m³ görürsem önce neyi kontrol edeyim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Palet listesindeki boy, en ve yüksekliği metreye çevirip her satırı ayrı çarpın. Sonra hacimleri toplayın. Palet numaraları fotoğraflarla eşleşiyorsa ve toplam doğruysa eski ve yeni teklifin ücret birimlerini yan yana kontrol edin."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hacim artarsa ücretlendirilen miktar her zaman artar mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Teklif W/M esaslıysa önce iki hesapta da hacim ile ağırlığın hangisinin yüksek olduğuna bakın. Ardından asgari miktarı ve yuvarlamayı kontrol edin. Örneğin bir satır en az 5 W/M üzerinden fiyatlanıyorsa o satır hem 4,00 hem 4,80 W/M hesabında 5 W/M üzerinden ücretlendirilir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Üstüne yük konamayan bir palet varsa neyi yazılı isteyeyim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Palet numarasını ve neden istiflenemediğini bildirin. Acenteden o hatta yükü kabul ettiğini ve varsa ek ücretin palet başına mı, ayrılan alana göre mi hesaplandığını teklif üzerinde teyit etmesini isteyin."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mağaza ve depo farklı adreslerdeyse hangisini teklife yazayım?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yükü ilk teslim alacak adresi yazın. Örneğin Tahtakale’deki mağazanıza gitmeden önce İkitelli’deki deponuzda sayım yapacaksanız depoya teslim teklifi isteyin. İki adrese birden teslim gerekiyorsa koli veya palet sayısını adreslere bölüp ikinci durağı ayrıca fiyatlatın."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-pallet-volume/#pallet-measurements",
+      "name": "Beş fabrikadan gelen 4 m³, dört palette nasıl 4,8 m³ oluyor?",
+      "numberOfItems": 5,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "P01",
+          "description": "Jinhua · 12 koli · 1,00 m³ · 120 × 100 × 100 cm · 1,20 m³ · 240 kg",
+          "url": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-pallet-volume/#pallet-measurements-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "P02",
+          "description": "Yiwu · 7 koli + Yongkang · 5 koli · 0,55 + 0,45 m³ · 120 × 100 × 100 cm · 1,20 m³ · 260 kg",
+          "url": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-pallet-volume/#pallet-measurements-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "P03",
+          "description": "Şanghay · 10 koli · 1,00 m³ · 120 × 100 × 100 cm · 1,20 m³ · 280 kg",
+          "url": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-pallet-volume/#pallet-measurements-3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "P04",
+          "description": "Weifang · 16 koli · 1,00 m³ · 120 × 100 × 100 cm · 1,20 m³ · 500 kg",
+          "url": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-pallet-volume/#pallet-measurements-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Toplam",
+          "description": "5 fabrika · 50 koli · 4,00 m³ · 4 palet · 4,80 m³ · 1.280 kg",
+          "url": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-pallet-volume/#pallet-measurements-5"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-pallet-volume/#quote-comparison",
+      "name": "Yeni teklifte hangi masraflar yeniden hesaplanır?",
+      "numberOfItems": 4,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Deniz navlunu",
+          "description": "120 USD/W/M · 480 USD · 576 USD · +96 USD",
+          "url": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-pallet-volume/#quote-comparison-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ambarlı’da terminal elleçleme (THC)",
+          "description": "35 USD/W/M · 140 USD · 168 USD · +28 USD",
+          "url": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-pallet-volume/#quote-comparison-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Konşimento evrak ücreti",
+          "description": "40 USD/konşimento · 40 USD · 40 USD · 0 USD",
+          "url": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-pallet-volume/#quote-comparison-3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Bu üç kalemin toplamı",
+          "description": "Aynı birim fiyatlarla · 660 USD · 784 USD · +124 USD",
+          "url": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-pallet-volume/#quote-comparison-4"
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-pallet-volume/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-ambarli-lcl-pallet-volume/ambarli-lcl-four-pallets.webp",
+      "description": "Ambarlı etiketli dört streçli palet, toplama deposunda sevke hazır bekliyor",
+      "width": 1600,
+      "height": 900,
+      "digitalSourceType": {
+        "@type": "IPTCDigitalSourceEnumeration",
+        "@id": "https://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+      },
+      "url": "https://www.ddnzglobal.com/images/posts/china-ambarli-lcl-pallet-volume/ambarli-lcl-four-pallets.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-pallet-volume/#image-remeasure",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-ambarli-lcl-pallet-volume/measure-finished-pallet.webp",
+      "description": "Depo çalışanı, platform kantarındaki yükün yüksekliğini palet tabanından koli tepesine kadar ölçüyor",
+      "width": 1600,
+      "height": 900,
+      "digitalSourceType": {
+        "@type": "IPTCDigitalSourceEnumeration",
+        "@id": "https://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+      },
+      "url": "https://www.ddnzglobal.com/images/posts/china-ambarli-lcl-pallet-volume/measure-finished-pallet.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-pallet-volume/#image-quote",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-ambarli-lcl-pallet-volume/check-revised-lcl-quote.webp",
+      "description": "Örnek palet formunda 4,80 m³ ve 1.280 kg, revize teklifte 660 USD’den 784 USD’ye çıkan ara toplam",
+      "width": 1600,
+      "height": 900,
+      "digitalSourceType": {
+        "@type": "IPTCDigitalSourceEnumeration",
+        "@id": "https://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+      },
+      "url": "https://www.ddnzglobal.com/images/posts/china-ambarli-lcl-pallet-volume/check-revised-lcl-quote.webp"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-pallet-volume/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ddnzglobal.com/tr/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Çin’den Ambarlı’ya parsiyel yük paletlenince 4 m³ nasıl 4,8 m³ oldu?",
+          "item": "https://www.ddnzglobal.com/tr/blog/china-ambarli-lcl-pallet-volume/"
+        }
+      ]
+    }
+  ]
+}
