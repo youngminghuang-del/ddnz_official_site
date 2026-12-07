@@ -1,0 +1,71 @@
+.purchase-start {
+  --purchase-paper: #f8f5ef;
+  --purchase-ink: #211e1a;
+  --purchase-muted: #5c554e;
+  --purchase-line: #d8cfc3;
+  --purchase-accent: #8b3928;
+  --purchase-deep: #392b23;
+  --purchase-tint: #efe5d8;
+  color: var(--purchase-ink);
+  font-family: 'Avenir Next', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+.purchase-start-power { --purchase-paper: #f1f5f3; --purchase-line: #cad7ce; --purchase-ink: #182c28; --purchase-muted: #40564f; --purchase-accent: #205a4c; --purchase-deep: #183d34; --purchase-tint: #e3ece7; }
+.purchase-start-kitchen { max-width: 1250px; margin-inline: auto; }
+.purchase-hero { display: grid; gap: 15px; padding: clamp(16px, 3vw, 44px); border: 1px solid var(--purchase-line); background: var(--purchase-paper); }
+.purchase-hero-copy { min-width: 0; align-self: center; }
+.purchase-start .purchase-hero h1 { color: var(--purchase-ink); max-width: 16ch; margin: 0; font-size: clamp(2rem, 4.35vw, 4.65rem); font-weight: 740; line-height: 1.06; letter-spacing: -.045em; text-wrap: balance; }
+[lang='zh-CN'] .purchase-start .purchase-hero h1, [lang='zh'] .purchase-start .purchase-hero h1 { line-height: 1.17; letter-spacing: -.03em; }
+.purchase-start .purchase-hero-description { color: var(--purchase-muted); max-width: 58ch; margin: 14px 0 17px; font-size: clamp(.98rem, 1.37vw, 1.12rem); line-height: 1.58; }
+.purchase-hero-media { min-width: 0; align-self: center; margin: 0; }
+.purchase-hero-media img { display: block; width: 100%; height: auto; aspect-ratio: 1.38; object-fit: cover; background: var(--purchase-tint); }
+.purchase-hero-media-contain img { object-fit: contain; padding: 13px; }
+.purchase-hero-media figcaption { color: #fff; background: var(--purchase-deep); padding: 6px 11px; font-size: .75rem; }
+.purchase-tasks { display: grid; gap: 5px; }
+.purchase-tasks > a, .purchase-action, .purchase-text-link { min-height: 44px; align-items: center; }
+.purchase-tasks > a, .purchase-action { display: flex; justify-content: space-between; gap: 12px; padding: 8px 11px; background: #ffffff85; color: var(--purchase-deep); border: 1px solid var(--purchase-line); border-radius: 4px; text-decoration: none; }
+.purchase-tasks > a:first-child, .purchase-action.primary { color: #fff; background: var(--purchase-deep); border-color: var(--purchase-deep); }
+.purchase-tasks > a:hover, .purchase-action:hover { color: white; background: var(--purchase-accent); border-color: var(--purchase-accent); }
+.purchase-tasks small { display: block; margin-top: 1px; line-height: 1.4; font-size: .8rem; }
+.purchase-start :is(a, button):focus-visible { outline: 3px solid var(--purchase-accent); outline-offset: 3px; }
+.purchase-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.purchase-action { font-weight: 700; }
+.purchase-text-link { display: inline-flex; flex-wrap: wrap; gap: 4px 8px; color: var(--purchase-accent); font-weight: 730; text-decoration: underline; text-underline-offset: 3px; }
+.purchase-briefs, .purchase-single-grid { display: grid; gap: 12px; }
+.purchase-briefs { margin-top: 14px; }
+.purchase-briefs > section { padding: clamp(13px, 2.4vw, 28px); background: var(--purchase-tint); }
+.purchase-briefs > section:nth-child(2) { border: 1px solid var(--purchase-line); background: var(--purchase-paper); }
+.purchase-start .purchase-briefs h2, .purchase-start .purchase-single h2, .purchase-start .purchase-model-heading { margin: 0; color: var(--purchase-ink); font-size: clamp(1.29rem, 2.55vw, 2.35rem); line-height: 1.16; letter-spacing: -.027em; }
+.purchase-briefs p, .purchase-single p { margin: 6px 0; color: var(--purchase-muted); }
+.purchase-single, .purchase-models { padding: clamp(19px, 3.7vw, 44px) 0; scroll-margin-top: 9rem; }
+.purchase-single-grid > article { display: grid; grid-template-columns: minmax(64px, 29%) 1fr; gap: 10px; align-items: center; padding: 10px; border: 1px solid var(--purchase-line); }
+.purchase-single-grid img { width: 100%; height: auto; object-fit: contain; }
+.purchase-single-grid h3 { margin: 0; color: var(--purchase-ink); font-size: 1rem; }
+.purchase-single-grid p { font-size: .86rem; }
+.purchase-scenarios { display: grid; border-bottom: 1px solid var(--purchase-line); }
+.purchase-scenarios a { padding: 11px; min-height: 44px; color: var(--purchase-deep); display: grid; grid-template-columns: 1fr auto; text-decoration: none; }
+.purchase-scenarios a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.purchase-scenarios a span:last-child { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.purchase-scenarios a small { color: var(--purchase-muted); }
+.purchase-models > p { color: var(--purchase-muted); margin: 5px 0 13px; }
+.purchase-model-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 9px; }
+.purchase-model-grid > article { min-width: 0; padding: 12px; border: 1px solid var(--purchase-line); background: var(--purchase-paper); }
+.purchase-model-grid h3 { font-size: 1rem; margin: 0 0 4px; color: var(--purchase-ink); }
+.purchase-model-grid p { margin: 3px 0; color: var(--purchase-muted); font-size: .86rem; }
+.purchase-model-actions { display: flex; flex-wrap: wrap; gap: 5px 13px; }
+.purchase-model-actions a { min-height: 44px; display: inline-flex; align-items: center; color: var(--purchase-accent); font-weight: 730; font-size: .84rem; text-decoration: underline; text-underline-offset: 3px; }
+.purchase-model-ratings { display: flex; flex-wrap: wrap; column-gap: 16px; font-weight: 740; font-variant-numeric: tabular-nums; }
+.purchase-power-quote .power-wholesale-panel { width: 100%; max-width: none; margin: 0 auto; border-color: #cad7ce; background: #eef4f0; border-radius: 4px; }
+@media (min-width: 620px) {
+  .purchase-briefs { grid-template-columns: 1.15fr 1fr; }
+  .purchase-single-grid, .purchase-scenarios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .purchase-scenarios a:first-child { border-right: 1px solid var(--purchase-line); }
+}
+@media (min-width: 900px) {
+  .purchase-hero { grid-template-columns: 1.1fr 1fr; gap: clamp(18px, 4vw, 56px); }
+  .purchase-hero-media img { aspect-ratio: 1.26; }
+}
+@media (max-width: 370px) {
+  .purchase-start .purchase-hero h1 { font-size: 1.8rem; max-width: none; }
+  .purchase-start .purchase-hero-description { margin-block: 9px 12px; }
+  .purchase-tasks > a { padding-block: 6px; }
+}

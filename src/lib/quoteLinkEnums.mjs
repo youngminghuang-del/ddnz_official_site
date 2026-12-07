@@ -332,6 +332,7 @@ export const QUOTE_ENUMS = Object.freeze({
     "PP-C01", "PP-C02", "PP-M01", "PP-H01", "PP-S01", "PP-H02", "PP-W01",
     "CK-129",
     "CK-136",
+    "coffee-fr-e139", "coffee-g3200d", "coffee-ys-3120gm", "coffee-f11-big-plus", "coffee-ky168", "coffee-kyt2",
     "KB-D55-4",
     "ZH-101V",
     "ZH-102V",

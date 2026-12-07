@@ -1,14 +1,14 @@
 import KitchenManufacturing from './KitchenManufacturing';
-import { coffeeEquipmentPath, marginHref, equipmentFilters, kitchenHeroItems, legacyHotGroups } from './data/catalogueNavigation.mjs';
+import { coffeeEquipmentPath, marginHref, equipmentFilters, legacyHotGroups } from './data/catalogueNavigation.mjs';
 import { coffeePath } from '../coffee/data.mjs';
 import { seriesModels } from '../product-series/models.mjs';
-import CatalogueHeroMedia from '../../components/catalogue-hero/CatalogueHeroMedia';
+import KitchenPurchaseStart from './KitchenPurchaseStart.jsx';
 import React,{useState,useEffect,useRef} from 'react';
 import { quoteLinkProps } from '../../lib/quoteLinkPolicy.mjs';
 import { Link, useLocation } from 'react-router-dom';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { kitchenFaq } from './data/discovery.mjs';
-import { kitchenPilotPaths, orderSupportPaths } from './data/purchase-paths.mjs';
+import { orderSupportPaths } from './data/purchase-paths.mjs';
 import { requestedKitchenModel } from './data/categories.mjs';
 import './styles/category.css';
 
@@ -90,12 +90,7 @@ export default function KitchenContent({onPrivacy,onExplore=(_action)=>{}}){
    <a href="#commercial-kitchen-list" className="kitchen-subnav-list">Your list <span>{count}</span></a>
  </nav><main id="commercial-kitchen-top">
  <nav className="kitchen-breadcrumb wrap" aria-label="Breadcrumb"><ol><li><Link to={homePath}>Home</Link></li><li><Link to="/products/">Products</Link></li><li aria-current="page">Commercial kitchen equipment</li></ol></nav>
- <section className="hero wrap catalogue-hero"><div className="hero-copy"><p className="eyebrow">DDNZ / MANUFACTURING & EXPORT</p><h1>Commercial kitchen equipment.<br/><em>Wholesale from China.</em></h1><p className="hero-description">DDNZ is a China-based manufacturer and exporter. Our commercial kitchen range includes equipment from specialist manufacturers. Compare {products.length} models and request a quote by model, configuration, quantity and destination.</p><nav className="kitchen-purchase-paths kitchen-purchase-illustrated" aria-label="Choose your purchasing task">
- {kitchenPilotPaths.map(({href,label,description,image})=><a href={href} key={href} data-discovery-link="kitchen-journey"><img src={image} alt="" width="64" height="48" decoding="async"/><div><strong>{label}</strong><span>{description}</span></div><Arrow diagonal={!href.startsWith('#')}/></a>)}
- </nav></div>
- <CatalogueHeroMedia src="/commercial-kitchen-media/kitchen-hero.webp" alt="Commercial kitchen application" scene items={kitchenHeroItems}/>
-
- </section>
+ <KitchenPurchaseStart />
 
  <section id="commercial-kitchen-equipment" className="section wrap"><div className="section-heading"><div><p className="eyebrow">01 / THE EQUIPMENT EDIT</p><h2>Compare commercial<br/>kitchen equipment.</h2></div><p>Start with what your customers use. Compare core specifications and add the models you want to your sourcing list.</p></div>
  <span id="kitchen-induction-range" className="catalogue-anchor"/>

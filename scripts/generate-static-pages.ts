@@ -1,9 +1,11 @@
+import { powerPurchaseMeta } from '../src/features/portable-power-catalogue/purchase-data.mjs';
 import {isVietnameseReleaseEnabled, vietnameseImplementedRoutes, vietnameseRouteFor} from '../src/features/vietnamese-preview/routes.mjs';
 import { thaiPreviewBasePath, thaiPreviewDestination, thaiRoutes } from '../src/features/thai-preview/routes.mjs';
 import { thaiPageIdentity } from '../src/features/thai-preview/pageIdentity';
 import { navigationStyles } from './lib/site-shell-styles.mjs';
 import { southConeChineseBuyer } from '../src/features/freight/southConeChineseBuyer';
-import { kitchenHeroItems } from '../src/features/commercial-kitchen/data/catalogueNavigation.mjs';
+import KitchenPurchaseStart from '../src/features/commercial-kitchen/KitchenPurchaseStart.jsx';
+import { kitchenPurchaseOverview } from '../src/features/commercial-kitchen/data/purchaseOverview.mjs';
 import {partsMetadata} from '../src/features/electric-mobility/parts-i18n';
 import {customerFreightEndpoint,customerFreightPeriodActive,validateCustomerFreight} from '../src/features/freight/rates/public-feed.mjs';
 import CandidateContent from '../src/features/freight/candidate-markets/CandidateContent';
@@ -67,7 +69,6 @@ import ArticleReadingContent from '../src/features/article-reading/ArticleReadin
 import { articleUi, readingLocale, buildPrimaryCta, normalizeNotionLinks } from '../src/features/article-reading/model';
 import egyptLclSchema from '../src/data/egypt-lcl-schema.json';
 import solarCableSchema from '../src/data/solar-cable-schema.json';
-import CatalogueHeroMedia, { kitchenHeroLabels } from '../src/components/catalogue-hero/CatalogueHeroMedia';
 import indonesiaKitchenCostSchema from '../src/data/indonesia-kitchen-cost-schema.json';
 import utilityVehicleCopies from '../src/features/electric-utility-vehicles/locales.json';
 import tricycleCopies from '../src/features/electric-tricycles/locales.json';
@@ -1861,8 +1862,7 @@ function injectStaticRouteContent(
     htmlContent = htmlContent.replace('</head>', `<script id="schema-jsonld-static-page" type="application/ld+json">${JSON.stringify(meta.schema).replace(/</g, '\\u003c')}</script></head>`);
   } else if (relPath === 'sourcing/commercial-kitchen-equipment-from-china' && lang === 'en') {
     staticBody = renderKitchenStaticContent(kitchenProducts, kitchenLaunch,
-      renderToStaticMarkup(createElement(CatalogueHeroMedia, {src:'/commercial-kitchen-media/kitchen-hero.webp',
-        alt:'Commercial kitchen application',scene:true,items:kitchenHeroItems})));
+      renderToStaticMarkup(createElement(KitchenPurchaseStart)));
     staticBody = staticBody.replace('<h2 id="commercial-kitchen-list">',
       heading => renderToStaticMarkup(createElement(KitchenManufacturing)) + heading);
     htmlContent = htmlContent.replace(/<script id="schema-jsonld-static-page"[^>]*>[\s\S]*?<\/script>/, `<script id="schema-jsonld-static-page" type="application/ld+json">${JSON.stringify(kitchenStructuredData(kitchenLaunch)).replace(/</g, '\\u003c')}</script>`);
@@ -2193,6 +2193,10 @@ function run() {
       if (lang !== 'en' && ('/'+entry.path===filmGuidePath || entry.path.startsWith('screen-protectors/guides/') || entry.path==='screen-protectors/videos')) { const meta=filmGuideMeta((lang==='zh-cn'?'zh':lang) as FilmGuideLocale,filmGuideKind(entry.path)); seo={title:meta.title,desc:meta.description,keywords:''}; }
       if(entry.path==='sourcing/portable-power-stations-from-china') seo={title:lang==='zh-cn'?'中国便携电源批发与OEM定制 | DDNZ Global':'Wholesale Portable Power Stations from China | DDNZ Global',desc:lang==='zh-cn'?'比较300W、500W和1200W便携电源的储电容量、输出波形、接口及充电配置，询问中国批发与OEM出口订单。':'Compare 300W, 500W and 1200W portable power stations from China. Explore capacity, waveform, ports and charging for wholesale and OEM orders.',keywords:'',image:'/images/portable-power-catalogue/h1-main.webp'};
       if(entry.path==='sourcing/portable-power-stations-from-china' && Object.hasOwn(powerCatalogueLocales,lang)){const copy=powerCatalogueLocales[lang as keyof typeof powerCatalogueLocales];seo={title:copy.title,desc:copy.summary,keywords:'',image:'/images/portable-power-catalogue/h1-main.webp'};}
+      if(entry.path==='sourcing/portable-power-stations-from-china' && (lang === 'en' || lang === 'zh-cn')) {
+        const { title, description } = powerPurchaseMeta[lang === 'en' ? 'en' : 'zh'];
+        seo = { ...seo, title, desc: description };
+      }
       if(entry.path==='sourcing/electric-utility-vehicles-from-china'){const copy=utilityVehicleCopies[(lang==='zh-cn'?'zh':lang) as keyof typeof utilityVehicleCopies];seo={title:copy.title,desc:copy.summary,keywords:'',image:'/images/electric-utility-vehicles/delivery-main.webp'};}
       if(entry.path==='sourcing/electric-tricycles-from-china'){const copy=tricycleCopies[(lang==='zh-cn'?'zh':lang) as keyof typeof tricycleCopies];seo={title:copy.title,desc:copy.summary,keywords:'',image:'/images/electric-tricycles/wide-main.webp'};}
       if(entry.path==='sourcing/electric-bicycles-from-china') seo={title:lang==='zh-cn'?'中国电动单车批发与OEM定制 | DDNZ Global':'Wholesale Electric Bicycles from China | DDNZ Global',desc:lang==='zh-cn'?'比较折叠、胖胎和26英寸电助力单车，按电池、制动与车架配置询问中国批发与OEM出口订单。':'Compare folding, fat-tyre and trekking electric bicycles from China. Request model-specific wholesale and OEM configurations.',keywords:'',image:'/images/electric-bicycles/b1-hero.webp'};
@@ -2204,6 +2208,10 @@ function run() {
       if(entry.path==='sourcing/electric-scooters-from-china' && Object.hasOwn(scooterCatalogueLocales,lang)){const copy=scooterCatalogueLocales[lang as keyof typeof scooterCatalogueLocales];seo={title:copy.title,desc:copy.summary,keywords:'',image:'/images/electric-mobility/p1-hero.webp'};}
       if (foodProcessingRoutes.includes('/'+entry.path)) { const locale = (lang === 'zh-cn' ? 'zh' : lang) as FoodLocale; const meta = lang === 'en' ? foodPageMeta(foodPage('/'+entry.path)) : localizedFoodMeta(localizedFoodPage('/'+entry.path,locale),locale); seo = {title:meta.title,desc:meta.description,keywords:'',image:meta.image}; }
       if (['sourcing/outdoor-products-from-china','portable-power/selection-guide','sourcing/portable-compressor-fridges-from-china','sourcing/portable-air-conditioners-from-china'].includes(entry.path)) {const meta=entry.path==='sourcing/portable-air-conditioners-from-china'?acMetadata(lang):entry.path==='sourcing/portable-compressor-fridges-from-china'?fridgeMetadata(lang):entry.path==='portable-power/selection-guide'?powerGuideMetadata(lang):outdoorMetadata(lang);seo={title:meta.title,desc:meta.description,keywords:'',image:meta.image};}
+      if (entry.path === 'sourcing/commercial-kitchen-equipment-from-china' && lang === 'en') {
+        const { title, description } = kitchenPurchaseOverview.en;
+        seo = { ...seo, title, desc: description };
+      }
       if (entry.path === 'sourcing/commercial-kitchen-equipment-from-china' && lang !== 'en') {
         const meta = getLocalizedKitchenMetadata(lang);
         seo = { title: meta.title, desc: meta.description, keywords: '', image: meta.image };

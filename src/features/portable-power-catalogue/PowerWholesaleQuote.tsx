@@ -6,16 +6,9 @@ import { navigateQuoteContext } from '../../lib/quoteLinkPolicy.mjs';
 import { readPowerDraft } from '../outdoor-sourcing/power-draft.mjs';
 import { analysePlan, fridgePowerGuideId, powerModel } from '../outdoor-sourcing/power-guide.mjs';
 import catalogue from './catalogue.json';
+import { meetsPowerEstimate, powerRating } from './purchase-data.mjs';
 
-type LoadPlan = { watts: number; targetHours: number; ratedWh: number; starting: boolean; fridge: boolean };
-
-function modelSpecs(model: typeof catalogue[number]) {
-  const lookup = (label: string) => model.enSpecs.find(([name]) => name === label)?.[1] ?? '';
-  return {
-    watts: Number.parseFloat(lookup('Rated AC output')),
-    wh: Number.parseFloat(lookup('Stored energy')),
-  };
-}
+type LoadPlan = { watts: number; targetHours: number; ratedWh: number; usablePercent: number; starting: boolean; fridge: boolean };
 
 export default function PowerWholesaleQuote({ zh, selectedModel, onSelect }: {
   zh: boolean;
@@ -31,8 +24,13 @@ export default function PowerWholesaleQuote({ zh, selectedModel, onSelect }: {
   const [configuration, setConfiguration] = useState('');
   const t = (en: string, cn: string) => zh ? cn : en;
   const model = catalogue.find(item => item.code === selectedModel);
-  const rating = model ? modelSpecs(model) : null;
-  const belowTarget = !!(load && rating && (rating.watts < load.watts || rating.wh < load.ratedWh));
+  const belowTarget = !!(load && model && !meetsPowerEstimate(model, load));
+  const available = load ? catalogue.filter(item => meetsPowerEstimate(item, load)) : catalogue;
+  const other = load ? catalogue.filter(item => !meetsPowerEstimate(item, load)) : [];
+  const options = (models: typeof catalogue) => models.map(item => {
+    const { watts, wh } = powerRating(item);
+    return <option key={item.code} value={item.code}>{item.code} · {watts} W / {wh} Wh</option>;
+  });
 
   useEffect(() => {
     if (!fromGuide) return;
@@ -44,7 +42,7 @@ export default function PowerWholesaleQuote({ zh, selectedModel, onSelect }: {
         if (result.status === 'complete') {
           setLoad({
             watts: result.watts, targetHours: result.targetHours,
-            ratedWh: Math.ceil(result.energy * reference.wh / result.usable), starting: result.starting,
+            ratedWh: Math.ceil(result.energy / (Number(draft.eff) / 100)), usablePercent: Number(draft.eff), starting: result.starting,
             fridge: draft.plan.rows.some((row: { id: string; on: boolean }) => row.id==='fridge' && row.on),
           });
         }
@@ -65,6 +63,7 @@ export default function PowerWholesaleQuote({ zh, selectedModel, onSelect }: {
       quantity && t(`Requested quantity: ${quantity} units`, `拟采购数量：${quantity} 台`),
       load && t(`Continuous load: ${load.watts} W · Target: ${load.targetHours} h · Estimated rated capacity needed: ${load.ratedWh} Wh`,
         `持续负载：${load.watts} W · 目标使用时间：${load.targetHours} 小时 · 估算额定容量需求：${load.ratedWh} Wh`),
+      load && t(`Usable-energy assumption: ${load.usablePercent}%. Check output waveform, voltage and connector.`, `按可用电量 ${load.usablePercent}% 估算。请核对输出波形、电压和接口。`),
       load?.fridge && t('Application: refrigerator power', '使用场景：冰箱供电'),
       load?.starting && t('Confirm the appliance startup load and test with a sample.', '请核对设备启动功率，并以样机测试。'),
       belowTarget && t('Chosen model is below the estimated load or capacity target. Suggest a suitable alternative.', '所选型号低于估算负载或容量需求，请推荐合适的替代型号。'),
@@ -85,6 +84,9 @@ export default function PowerWholesaleQuote({ zh, selectedModel, onSelect }: {
         <strong>{t('Load plan from the selection guide', '已带入选型方案')}</strong>
         <p>{t(`${load.watts} W running load · ${load.targetHours} h target · approx. ${load.ratedWh} Wh rated capacity needed`,
           `${load.watts} W 持续负载 · ${load.targetHours} 小时 · 估算需 ${load.ratedWh} Wh 额定容量`)}</p>
+        <p>{t(`Assumes ${load.usablePercent}% usable energy. The ratings below screen for running watts and battery capacity. Confirm waveform, voltage and connectors for your appliance.`,
+          `按 ${load.usablePercent}% 可用电量估算。下方型号只按运行功率和容量初筛，输出波形、电压与接口须另核。`)}</p>
+        {!available.length && <p role="status">{t('No catalogue model meets both estimated ratings. Ask us to recommend a configuration.', '暂无目录型号同时达到两项估算值。可以提交需求，请推荐配置。')}</p>}
         {load.starting && <p>{t('Confirm appliance startup demand with a sample.', '启动功率另按实际电器和样机核对。')}</p>}
         <button type="button" onClick={() => setLoad(null)}>{t('Remove this load plan', '移除这份选型方案')}</button>
       </div> : <a href={`${zh ? '/zh-cn' : ''}/portable-power/selection-guide/#appliance-plan`}>{t('Estimate load and runtime first', '先估算负载和使用时间')} →</a>}
@@ -98,10 +100,10 @@ export default function PowerWholesaleQuote({ zh, selectedModel, onSelect }: {
       <label>{t('Catalogue model', '目录型号')}
         <select value={selectedModel} onChange={event => onSelect(event.target.value)}>
           <option value="">{t('Help me choose a model', '请推荐合适的型号')}</option>
-          {catalogue.map(item => {
-            const { watts, wh } = modelSpecs(item);
-            return <option key={item.code} value={item.code}>{item.code} · {watts} W / {wh} Wh</option>;
-          })}
+          {load ? <>
+            {available.length > 0 && <optgroup label={t('Meets estimated W and Wh', '达到 W 与 Wh 估算值')}>{options(available)}</optgroup>}
+            {other.length > 0 && <optgroup label={t('Below the estimate', '低于估算值')}>{options(other)}</optgroup>}
+          </> : options(available)}
         </select>
       </label>
       {belowTarget && <p className="power-quote-check" role="status">{t('This model is below the estimated target. You can ask for a better match.', '此型号低于估算需求，可询问更合适的型号。')}</p>}

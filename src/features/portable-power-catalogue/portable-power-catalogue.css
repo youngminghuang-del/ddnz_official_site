@@ -21,3 +21,6 @@
 .power-wholesale-panel form button{justify-self:start;min-height:44px}
 @media(max-width:720px){.power-wholesale-panel{grid-template-columns:1fr}}
 @media(max-width:370px){.power-wholesale-fields{grid-template-columns:1fr}}
+.power-purchase-overview{width:min(calc(100% - 2rem),82rem);margin:1.2rem auto 2rem}
+.power-specifications .mobility-card{scroll-margin-top:9rem}
+.power-catalogue-page .mobility-order-grid article{padding-block-start:1.2rem}
