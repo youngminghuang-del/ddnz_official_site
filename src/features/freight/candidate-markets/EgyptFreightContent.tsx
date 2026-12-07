@@ -1,3 +1,4 @@
+import CountryBuyerGuide, { countryBuyerGuide } from './CountryBuyerGuide';
 import { CountryGatewayMap } from '../../../components/FreightRouteMap';
 import { quoteLinkProps } from '../../../lib/quoteLinkPolicy.mjs';
 import { ThaiBreadcrumbs } from '../../thai-preview/pageIdentity';
@@ -23,6 +24,7 @@ export default function EgyptFreightContent({ locale }: { locale: keyof typeof e
     notes: c.quotes[index][3],
     ...(thai && { shipmentType: 'LCL', freightRoute: '1', deliveryScope: index === 0 ? 'terminal' : 'warehouse' }),
   }));
+  const buyerGuide = countryBuyerGuide('egypt', locale);
   const chapters = [['quotation', c.quoteNav], ['cost-transit', c.costsNav], ['preparation', c.documentsNav], ['route-photos', c.photoTitle]] as const;
 
   return <main id="main-content" lang={locale} dir={arabic ? 'rtl' : 'ltr'} className="country-editorial gulf-page candidate-freight" data-country-cargo-planning="egypt">
@@ -46,6 +48,7 @@ export default function EgyptFreightContent({ locale }: { locale: keyof typeof e
         <div className="candidate-hero-map"><CountryGatewayMap country="egypt" locale={locale} destination={c.name}/></div>
       </header>
       <nav className="gulf-chapters" aria-label={thai ? 'หัวข้อในหน้านี้' : arabic ? 'أقسام الصفحة' : 'On this page'}>
+        {buyerGuide && <a href="#quote-planning">{buyerGuide.nav}</a>}
         {chapters.map(([id, label]) => <a key={id} href={'#' + id}>{label}</a>)}
       </nav>
       <section id="quotation" className="gulf-section">
@@ -58,6 +61,7 @@ export default function EgyptFreightContent({ locale }: { locale: keyof typeof e
           </article>)}
         </div>
       </section>
+      {buyerGuide && <CountryBuyerGuide country="egypt" locale={locale} prefix={prefix}/>}
       <section id="cost-transit" className="gulf-section">
         <h2>{c.costTitle}</h2>
         <div className="candidate-mode-grid">
