@@ -14,8 +14,13 @@ export default function PowerSceneHero({ locale, sceneId, model, rows, onScenari
   const device = devices.find(d => d.id === active.id), row = rows.find(r => r.id === active.id);
   const f = n => Number(n).toLocaleString(locale, { maximumFractionDigits: 1 });
   const name = id => id === 'power' ? t('power') : c(devices.find(d => d.id === id).name);
+  const heading = { en: 'Choose portable power stations for a wholesale order from China', zh: '中国便携电源批发选型指南' }[locale] || t('heading');
+  const intro = {
+    en: 'Estimate running watts and runtime from your appliance list, then carry the load plan into a wholesale quote for catalogue models.',
+    zh: '按电器清单估算持续负载和使用时间，再把选型方案带入目录型号的批量询价。',
+  }[locale] || t('intro');
   return <section className="opg-scene-hero">
-    <div className="opg-scene-heading"><div><p className="ods-eyebrow">DDNZ / {g('eyebrow')}</p><h1>{t('heading')}</h1></div><div><p>{t('intro')}</p><a className="ods-button" href="#appliance-plan">{g('plan')} <ArrowDown size={18}/></a></div></div>
+    <div className="opg-scene-heading"><div><p className="ods-eyebrow">DDNZ / {g('eyebrow')}</p><h1>{heading}</h1></div><div><p>{intro}</p><a className="ods-button" href="#appliance-plan">{g('plan')} <ArrowDown size={18}/></a></div></div>
     <div className="opg-scene-tabs" role="group" aria-label={t('start')}>{powerScenes.map((s, i) => <button type="button" key={s.id} aria-pressed={scene.id === s.id} onClick={() => { setSpot('power'); onScenario(s.id); }} data-power-scene={s.id}><img src={media + s.image.replace('.webp', '-thumb.webp')} alt="" aria-hidden="true" width="78" height="52" loading="lazy"/><span><small>0{i + 1}</small>{c(s.label)}</span><ArrowUpRight size={18} aria-hidden="true"/></button>)}</div>
     <div className="opg-scene-grid">
       <div className="opg-scene-canvas">

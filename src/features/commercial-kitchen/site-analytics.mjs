@@ -19,6 +19,6 @@ export function kitchenInquiryAnalytics(detail, preferences) {
     || !Number.isInteger(unitCount) || unitCount < productCount || unitCount > 26 * 9999) return null;
   return {
     event: detail.action === 'submit_success' ? 'generate_lead' : 'kitchen_inquiry',
-    params: { form_id: 'commercial_kitchen', inquiry_action: detail.action, product_count: productCount, unit_count: unitCount },
+    params: { form_id: 'commercial_kitchen', product_category: 'Commercial Kitchen Equipment', lead_source: 'commercial_kitchen_product', inquiry_action: detail.action, product_count: productCount, unit_count: unitCount },
   };
 }

@@ -25,6 +25,7 @@ type QuoteLinkOptions = {
   destination?: string;
   article?: string;
   subcategory?: string;
+  model?: string;
   attribution?: Attribution;
 };
 
@@ -36,6 +37,7 @@ export function buildQuoteHref({
   destination,
   article,
   subcategory,
+  model,
   attribution = readAttribution(),
 }: QuoteLinkOptions) {
   const params = new URLSearchParams({ leadGoal: intent, source });
@@ -43,6 +45,7 @@ export function buildQuoteHref({
   if (destination) params.set('dest', destination);
   if (article) params.set('article', article);
   if (subcategory) params.set('subcategory', subcategory);
+  if (model) params.set('model', model);
   const quotePath = language === 'th' ? thaiRoutes.quote : language === 'vi' ? vietnameseRoutes.quote : canonicalSitePath(`${PREFIX_BY_LANGUAGE[language]}/get-a-quote`);
   return appendAttribution(`${quotePath}?${params.toString()}`, attribution);
 }

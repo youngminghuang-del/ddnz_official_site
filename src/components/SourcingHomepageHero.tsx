@@ -9,6 +9,7 @@ import { homeSourcingLabel } from '../data/homeSourcingLabel.mjs';
 import { navigationPath } from '../lib/productLanguageRouting';
 import { positioning } from '../features/search-intent/positioning.mjs';
 import ProductDiscoveryLinks from './ProductDiscoveryLinks';
+import { additionalProductCategories, additionalProductCategoryValues, type AdditionalProductCategory } from '../features/inquiry/productQuoteCategories';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import type { LucideIcon } from 'lucide-react';
@@ -33,7 +34,7 @@ import { canonicalSitePath } from '../lib/notionArticleRouting';
 import { trackEvent } from '../lib/utils';
 
 type Intent = 'sourcing' | 'existing' | 'freight';
-type Category = 'Commercial Kitchen Equipment' | 'Audio & Speakers' | 'Mobile Accessories' | 'Outdoor Products';
+type Category = 'Commercial Kitchen Equipment' | 'Audio & Speakers' | 'Mobile Accessories' | 'Outdoor Products' | AdditionalProductCategory;
 
 type HomeCopy = {
   headline: string;
@@ -225,6 +226,7 @@ export default function SourcingHomepageHero() {
     { value: 'Audio & Speakers', label: copy.audio, Icon: Speaker },
     { value: 'Mobile Accessories', label: copy.mobile, Icon: Smartphone },
     { value: 'Outdoor Products', label: copy.outdoor, Icon: TentTree },
+    ...additionalProductCategoryValues.map(value => ({ value, label: additionalProductCategories[value][thai ? 'th' : language], Icon: Search })),
   ];
 
   const categoryCards = [

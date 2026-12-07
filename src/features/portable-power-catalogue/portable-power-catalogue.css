@@ -3,3 +3,24 @@
 .power-catalogue-page h1,.power-catalogue-page h2,.power-catalogue-page a,.power-catalogue-page button{overflow-wrap:anywhere}.power-catalogue-page[dir=rtl] .mobility-hero{background:linear-gradient(245deg,#faf6fc,#fffdf8 65%)}.power-catalogue-page[dir=rtl] .mobility-code,.power-catalogue-page[dir=rtl] dd{unicode-bidi:plaintext}
 @media(min-width:721px){.power-catalogue-page .power-product:has(>#pp-w01){grid-column:1/-1}}
 @media(min-width:1000px){.power-catalogue-page #pp-w01{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.power-catalogue-page #pp-w01 figure{min-width:0;padding:20px}.power-catalogue-page #pp-w01 .mobility-image{height:430px}.power-catalogue-page #pp-w01 .mobility-card-body{border-inline-start:1px solid var(--ddnz-brand-line)}}
+
+.power-wholesale-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(1.25rem,4vw,4rem);margin:2.5rem auto;padding:clamp(1.25rem,3vw,3rem);width:min(calc(100% - 2rem),74rem);border:1px solid #e2dbe8;border-radius:1rem;background:#f8f5fb;scroll-margin-top:6rem;position:relative}
+.power-wholesale-panel>#bulk-quote-from-guide{position:absolute;top:0;scroll-margin-top:6rem}
+.power-wholesale-panel h2{font-size:clamp(1.5rem,2.7vw,2.1rem);font-weight:700;line-height:1.16;margin:0 0 .8rem}
+.power-wholesale-panel p{margin:0 0 .8rem;line-height:1.55;color:#475569}
+.power-wholesale-panel a,.power-load-summary button{color:#652d83;text-decoration:underline;text-underline-offset:3px;font-weight:650}
+.power-load-summary{display:grid;gap:.3rem;padding:.9rem 1rem;border-left:3px solid #733f91;background:#fff}
+.power-load-summary button{justify-self:start;min-height:44px}
+.power-load-summary p,.power-wholesale-panel .power-quote-check{margin:0}
+.power-wholesale-panel .power-quote-check{color:#83430d;font-size:.9rem}
+.power-wholesale-panel form,.power-wholesale-panel label{display:grid;gap:.55rem;min-width:0}
+.power-wholesale-panel form{gap:.85rem}
+.power-wholesale-panel label{font-size:.9rem;font-weight:650}
+.power-wholesale-panel input,.power-wholesale-panel select{width:100%;min-width:0;min-height:44px;padding:.55rem .7rem;background:#fff;border:1px solid #c9bfd2;border-radius:.45rem;color:#1f2937;font-size:1rem;font-weight:400}
+.power-wholesale-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.power-wholesale-panel form button{justify-self:start;min-height:44px}
+@media(max-width:720px){.power-wholesale-panel{grid-template-columns:1fr}}
+@media(max-width:370px){.power-wholesale-fields{grid-template-columns:1fr}}
+.power-purchase-overview{width:min(calc(100% - 2rem),82rem);margin:1.2rem auto 2rem}
+.power-specifications .mobility-card{scroll-margin-top:9rem}
+.power-catalogue-page .mobility-order-grid article{padding-block-start:1.2rem}

@@ -39,7 +39,7 @@ export default function ScooterPartsPage({thaiBreadcrumbs,vietnameseBreadcrumbs}
  const selected=products.filter(p=>selection[p.id]>0),count=selected.reduce((n,p)=>n+selection[p.id],0);
  const update=(id:string,n:number)=>setSelection(old=>{const next={...old};if(!Number.isFinite(n)||n<1)delete next[id];else next[id]=Math.min(9999,Math.floor(n));return next;});
  const brief=useMemo(()=>[t('滑板车配件批发需求','Electric scooter spare parts wholesale request'),...selected.map(p=>`${p.id} · ${p.brand} ${p.models.join('/')} · ${name(p)}${spec(p)?' · '+spec(p):''} × ${selection[p.id]}`),destination.trim()?`${t('目的市场','Destination market')}: ${destination.trim()}`:'',notes.trim()?`${t('车型版本／匹配说明','Vehicle version / fitment notes')}: ${notes.trim()}`:''].filter(Boolean).join('\n'),[selected,selection,destination,notes,lang]);
- const quote=buildQuoteHref({intent:'Product Sourcing',language:lang,source:'scooter_parts_catalogue',industry:'Other',subcategory:lang==='th'?'อะไหล่สกู๊ตเตอร์ไฟฟ้า':'Electric scooter spare parts'});
+ const quote=buildQuoteHref({intent:'Product Sourcing',language:lang,source:'scooter_parts_catalogue',industry:'Electric Scooters',subcategory:lang==='th'?'อะไหล่สกู๊ตเตอร์ไฟฟ้า':'Electric scooter spare parts'});
  const quoteUrl=new URL(quote,'https://www.ddnzglobal.com');quoteUrl.searchParams.set('overviewBrief',brief);if(destination.trim())quoteUrl.searchParams.set('destinationText',destination.trim());
  const vehicleLink=(suffix='')=>vi?vietnameseHomeLink(vehiclePath+suffix):{href:prefix+vehiclePath+suffix};
  const open=(p:Product)=>{setZoom(p);dialog.current?.showModal();};

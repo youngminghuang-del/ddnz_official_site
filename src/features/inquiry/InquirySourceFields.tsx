@@ -24,6 +24,14 @@ export function directInquirySourceFields(pathname = typeof window === 'undefine
  return { Landing_Page, Inquiry_Entry_Page, Current_Page, First_Referrer_Host };
 }
 
+export function directKitchenInquirySourceFields(leadSource: string) {
+ return {
+  ...directInquirySourceFields(),
+  Product_Category: 'Commercial Kitchen Equipment',
+  Lead_Source: leadSource,
+ };
+}
+
 export default function InquirySourceFields({ params, pathname }: { params: URLSearchParams; pathname: string }) {
  return <>{Object.entries(inquirySourceFields(params, pathname)).map(([name, value]) => <input key={name} type="hidden" name={name} value={value} />)}</>;
 }

@@ -21,6 +21,18 @@ export const kitchenPurchasePaths = [
   },
 ];
 
+export const kitchenPilotPaths = [
+  { ...kitchenPurchasePaths[2], label: 'Plan a restaurant kitchen', zhLabel: '餐厅新建或改造',
+    description: 'Share your menu, layout and utilities for an equipment list and project quote.',
+    zhDescription: '按菜单、平面图及水电与排烟条件，整理设备清单和项目报价。' },
+  { ...kitchenPurchasePaths[1], label: 'Stock your distributor range', zhLabel: '经销试单或补货',
+    description: 'Build a starter mix or reorder by model, quantities and spare parts.',
+    zhDescription: '按型号、数量和配件整理试单组合或补货询价。' },
+  { ...kitchenPurchasePaths[0], label: 'Quote an individual machine', zhLabel: '比较单机并询价',
+    description: 'Compare coffee machines and other individual models by capacity and installation needs.',
+    zhDescription: '按产能和安装条件比较商用咖啡机等单机，再按型号询价。' },
+];
+
 export const orderSupportPaths = model => [
   {
     id: 'commercial-kitchen-assortments',

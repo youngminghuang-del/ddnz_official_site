@@ -25,7 +25,7 @@ const images=['Front ports','Body and vented side','Outdoor application','Handle
 export default function LocalizedPowerPage({language,breadcrumbs}:{language:keyof typeof copies | 'th' | 'vi';breadcrumbs?:ReactNode}){
  const thai=language==='th';
  const c=language==='vi'?vi:thai?thaiCopy:copies[language],ui=language==='vi'?vietnameseCommon:common[language],[category,setCategory]=useState('all');
- const quote=buildQuoteHref({intent:'Product Sourcing',language,industry:'Other',source:'portable_power_hero',subcategory:c.heading});
+ const quote=buildQuoteHref({intent:'Product Sourcing',language,industry:'Portable Power Stations',source:'portable_power_hero',subcategory:c.heading});
  const translated=catalogue.map((p,i)=>({...p,enTitle:c.names[i],enLabel:c.labels[i],enNote:c.notes[i],enSpecs:p.enSpecs.map(([k,v])=>[c.fields[fields.indexOf(k)],values.includes(v)?c.values[values.indexOf(v)]:v]),gallery:p.gallery.map(g=>({...g,enTitle:c.images[images.indexOf(g.enTitle)]}))}));
  const guide=language==='vi'?vietnameseHomeLink('/portable-power/selection-guide/'):thai?thaiInternalLink('/portable-power/selection-guide/'):{href:`/${language}/portable-power/selection-guide/`};
  return <>{language!=='th' && language!=='vi' && <><SEO title={c.title} description={c.summary} canonicalPath={`/${language}/sourcing/portable-power-stations-from-china/`} contentLanguage={language} image="/images/portable-power-catalogue/h1-main.webp" alternateUrls={powerAlternates}/><SourcingHomepageNav supportedLanguages={powerLanguages}/></>}<main id="main-content" className="mobility-page power-catalogue-page" lang={language} dir={language==='ar'?'rtl':'ltr'}>{breadcrumbs ?? (thai && <ThaiBreadcrumbs route={thaiRoutes.portablePower} className="thai-wrap py-4 text-sm" />)}

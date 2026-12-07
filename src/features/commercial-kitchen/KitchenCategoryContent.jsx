@@ -1,3 +1,4 @@
+import IcePurchaseStart, { iceModelQuoteProps } from './components/IcePurchaseStart.jsx';
 import IceSelectionGuide from './components/IceSelectionGuide';
 import griddleCopy from './locales/planning/griddle-thickness.json';
 import FryerTypeNavigation from './components/FryerTypeNavigation';
@@ -29,6 +30,7 @@ export default function KitchenCategoryContent({ category, homeHref = '/', onTra
             <button type="button" className="button primary" aria-label={`Add ${p.model} to equipment list`}
               onClick={()=>sharedList.add(p.id)} data-category-action="select_model">Add to equipment list</button>
             <a className="text-link" href={kitchenModelHref(p.id)} data-category-action="select_model">Open {p.model} in catalogue ↗</a>
+            {isIce && <a className="text-link" {...iceModelQuoteProps(p)} data-category-action="start_brief">Quote {p.model} ↗</a>}
           </div></>;
   const renderModel = p => <article id={`model-${p.id}`} className="category-model" key={p.id}>
         {category.id==='ice-machines'?<IceModelPhoto src={p.image} alt={`${p.model} ${p.name}`} model={p.model}/>:(<div className="category-model-photo"><img src={p.image} srcSet={`${p.imageSmall} 600w, ${p.image} 1200w`} sizes="(max-width: 760px) calc(100vw - 36px), (min-width: 1200px) 40vw, 46vw" alt={`${p.model} ${p.name}`} width="1200" height="900" loading="lazy"/></div>)}
@@ -49,6 +51,7 @@ export default function KitchenCategoryContent({ category, homeHref = '/', onTra
     </section>
     <nav className="category-navigation wrap" aria-label="Commercial kitchen categories">{kitchenCategories.map(item => <a key={item.id} href={item.path} aria-current={item.id === category.id ? 'page' : undefined}>{item.label}</a>)}<a href="/refrigeration-equipment/">Refrigeration</a><a href={KITCHEN_PATH}>All equipment <span aria-hidden="true">↗</span></a></nav>
     <SharedKitchenListBar count={sharedList.count} status={sharedList.status}/>
+    {isIce && <IcePurchaseStart />}
     <section id="category-models" className="section wrap">{!isIce&&<div className="section-heading"><div><p className="eyebrow">COMPARE THE RANGE</p><h2>{isFryer ? fryerTypeCopy.en.title : isGriddle ? griddleCopy.en[0] : category.comparisonTitle}</h2></div>{!isFryer&&<p>{category.comparisonCopy}</p>}</div>}
       {isIce&&<IceSelectionGuide products={products}/>}
       {isFryer ? <>

@@ -30,6 +30,7 @@ import {
   Speaker,
   Utensils,
 } from 'lucide-react';
+import { additionalProductCategories, additionalProductCategoryValues, type AdditionalProductCategory } from '../features/inquiry/productQuoteCategories';
 import { useLanguage } from '../contexts/LanguageContext';
 import type { Language } from '../i18n/translations';
 import { buildAttributedWhatsAppUrl, readAttribution } from '../lib/attribution';
@@ -310,6 +311,7 @@ const CATEGORY_OPTIONS: Array<{ value: string; key: string; Icon: LucideIcon }> 
   { value: 'Commercial Kitchen Equipment', key: 'kitchen', Icon: Utensils },
   { value: 'Audio & Speakers', key: 'audio', Icon: Speaker },
   { value: 'Mobile Accessories', key: 'mobile', Icon: Smartphone },
+  ...additionalProductCategoryValues.map(value => ({ value, key: value, Icon: Boxes })),
   { value: 'Other', key: 'other', Icon: Boxes },
 ];
 
@@ -543,7 +545,8 @@ export default function TradeSupportInquiry({ locale, context }: { locale?: 'th'
     ? CATEGORY_OPTIONS
     : [{ value: category, key: 'other', Icon: Boxes }, ...CATEGORY_OPTIONS];
   const categoryKey = CATEGORY_OPTIONS.find((option) => option.value === category)?.key;
-  const categoryDisplay = categoryKey ? CATEGORY_LABELS[language][categoryKey] : category;
+  const labelForCategory = (key: string) => additionalProductCategories[key as AdditionalProductCategory]?.[language] ?? CATEGORY_LABELS[language][key];
+  const categoryDisplay = categoryKey ? labelForCategory(categoryKey) : category;
   const whatsappUrl = buildAttributedWhatsAppUrl(
     `Hi DDNZ Global, I submitted a ${mode === 'sourcing' ? 'product sourcing' : 'supplier inspection and consolidation'} brief. Category: ${category}. Destination: ${destination || 'not confirmed'}.`,
     attribution,
@@ -606,7 +609,7 @@ export default function TradeSupportInquiry({ locale, context }: { locale?: 'th'
     }
     setError('');
     trackEvent('quote_form_submit_attempt', {
-      form_location: 'trade_support_quote_page', intent: mode, lead_goal: leadGoal, product_category: category, service_count: services.length,
+      form_location: 'trade_support_quote_page', intent: mode, lead_goal: leadGoal, product_category: category, lead_source: leadSource, service_count: services.length,
     });
     if (isLocalPreview || !isProductionHost(currentHostname())) {
       event.preventDefault();
@@ -685,7 +688,7 @@ export default function TradeSupportInquiry({ locale, context }: { locale?: 'th'
                           const selected = category === value;
                           return (
                             <button key={`${value}-${index}`} type="button" aria-pressed={selected} onClick={() => { markStarted(); setCategory(value); setError(''); }} className={`min-h-[72px] rounded-xl border p-3 text-left text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)] rtl:text-right ${selected ? 'border-[var(--ddnz-purple)] bg-[var(--ddnz-purple-soft)] text-[var(--ddnz-purple-strong)]' : 'border-slate-200 text-slate-700 hover:border-slate-300'}`}>
-                              <Icon className="mb-2 h-5 w-5" aria-hidden="true" />{value === initialCategory && !CATEGORY_OPTIONS.some((item) => item.value === value) ? value : CATEGORY_LABELS[language][key]}
+                              <Icon className="mb-2 h-5 w-5" aria-hidden="true" />{value === initialCategory && !CATEGORY_OPTIONS.some((item) => item.value === value) ? value : labelForCategory(key)}
                             </button>
                           );
                         })}
@@ -761,6 +764,7 @@ export default function TradeSupportInquiry({ locale, context }: { locale?: 'th'
                     <input type="hidden" name="Order_Readiness" value={readiness} />
                     <input type="hidden" name="Target_Timing" value={timeline} />
                     <input type="hidden" name="Lead_Source" value={leadSource} />
+                    <input type="hidden" name="Project_Need" value={params.get('projectNeed') || ''} />
                     <InquirySourceFields params={params} pathname={location.pathname} />
 
                     <div className="mt-5 grid gap-4">

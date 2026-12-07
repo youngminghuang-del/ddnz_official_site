@@ -1,3 +1,4 @@
+import { kitchenPurchaseOverview } from './purchaseOverview.mjs';
 import {seriesCopy,seriesSpecs} from '../../product-series/models.mjs';
 import {handbookCopy} from './handbookProducts.mjs';
 import vi from '../locales/vi.mjs';
@@ -138,15 +139,16 @@ export function filterKitchenProducts(products, { category = '', search = '' } =
 
 export function getLocalizedKitchenMetadata(locale) {
   const t = kitchenCopy(locale);
+  const meta = ['zh','zh-cn'].includes(locale) ? kitchenPurchaseOverview.zh : t.meta;
   const canonicalPath = locale==='vi'?'/vi'+LOCALIZED_KITCHEN_PATH:localizedProductPath(LOCALIZED_KITCHEN_PATH, locale);
   const canonicalUrl = `https://www.ddnzglobal.com${canonicalPath}`;
   const products = getLocalizedKitchenProducts(locale).filter(product =>
     (locale !== 'zh' && locale !== 'zh-cn') || !chineseCookingModelLinks.has(product.id));
   return {
-    ...t.meta, contentLanguage: locale, canonicalPath, canonicalUrl,
+    ...t.meta, title: meta.title, description: meta.description, contentLanguage: locale, canonicalPath, canonicalUrl,
     alternateUrls: productAlternates(LOCALIZED_KITCHEN_PATH), image: '/commercial-kitchen-media/kitchen-hero.webp',
     structuredData: { '@context': 'https://schema.org', '@graph': [
-      { '@type': 'CollectionPage', '@id': canonicalUrl, url: canonicalUrl, name: t.meta.title, description: t.meta.description, inLanguage: locale,
+      { '@type': 'CollectionPage', '@id': canonicalUrl, url: canonicalUrl, name: meta.title, description: meta.description, inLanguage: locale,
         mainEntity: { '@type': 'ItemList', numberOfItems: products.length, itemListElement: products.map((product, index) => ({ '@type': 'ListItem', position: index + 1, name: `${product.displayModel} ${product.name}`, url: `${canonicalUrl}#${['th','vi'].includes(locale) && product.handbookGroup ? 'catalog' : 'model'}-${product.id}` })) } },
       { '@type': 'FAQPage', '@id': `${canonicalUrl}#commercial-kitchen-faq`, inLanguage: locale, mainEntity: t.faqs.map(faq => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) },
     ] },
