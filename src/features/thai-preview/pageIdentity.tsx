@@ -248,7 +248,7 @@ export function thaiPageIdentity(route: string) {
     ...(packageSlug ? [{ name:packageCopy.th.ui.title, path:thaiKitchenPackageRoot }] : []),
     ...(buyer ? [{ name: buyerParent ? buyerLocales.th[buyer.group] : labels.products, path: buyerParent || thaiRoutes.products }] : []),
     ...(audioIndex >= 0 ? [{ name: categoryCopy.th.ui[0], path: thaiRoutes.audio }] : []),
-    ...(route === thaiRoutes.ddp || country || region ? [{ name: 'ขนส่งทางเรือ', path: thaiRoutes.sea }] : []),
+    ...(route === thaiRoutes.ddp || route === thaiRoutes.freight || country || region ? [{ name: 'ขนส่งทางเรือ', path: thaiRoutes.sea }] : []),
     { name: crumb, path: route },
   ];
   return { meta, crumb, items, kind, mobileId, mobile, film, filmGuide, outdoor, powerGuide, freightService, food, equipment, cooling, audio, audioIndex, buyer, packageRoute, packageSlug, kitchen, coffee, merchPage, kitchenCategory, cooking, cookingGroup };
