@@ -10,14 +10,14 @@ export const powerModels=[
 ].map(p=>({...getProduct(p.id),...p}));
 export const powerModel=id=>powerModels.find(p=>p.id===id)||powerModels[0];
 export const devices=[
- {id:'light',watts:10,name:L('LED light','Luz LED','إضاءة LED')},
- {id:'phone',watts:15,name:L('Phone charger','Cargador de teléfono','شاحن هاتف')},
- {id:'router',watts:12,name:L('Router','Router','جهاز توجيه')},
- {id:'laptop',watts:60,name:L('Laptop','Portátil','حاسوب محمول')},
- {id:'projector',watts:100,name:L('Projector','Proyector','جهاز عرض')},
- {id:'fridge',watts:60,surge:true,name:L('Small refrigerator','Nevera pequeña','ثلاجة صغيرة')},
- {id:'kettle',watts:1500,name:L('Electric kettle','Hervidor eléctrico','غلاية كهربائية')},
- {id:'custom',watts:100,name:L('Your other appliance','Otro aparato','جهازك الآخر')},
+ {id:'light',watts:10,name:L('LED light','Luz LED','إضاءة LED','LED 照明灯')},
+ {id:'phone',watts:15,name:L('Phone charger','Cargador de teléfono','شاحن هاتف','手机充电器')},
+ {id:'router',watts:12,name:L('Router','Router','جهاز توجيه','路由器')},
+ {id:'laptop',watts:60,name:L('Laptop','Portátil','حاسوب محمول','笔记本电脑')},
+ {id:'projector',watts:100,name:L('Projector','Proyector','جهاز عرض','投影仪')},
+ {id:'fridge',watts:60,surge:true,name:L('Small refrigerator','Nevera pequeña','ثلاجة صغيرة','小型冰箱')},
+ {id:'kettle',watts:1500,name:L('Electric kettle','Hervidor eléctrico','غلاية كهربائية','电热水壶')},
+ {id:'custom',watts:100,name:L('Your other appliance','Otro aparato','جهازك الآخر','其他设备')},
 ];
 export const presets=[
  {id:'camp',hours:4,ids:['light','phone'],name:L('An evening outdoors','Una tarde al aire libre','أمسية في الهواء الطلق'),note:L('Lighting and phone charging. Add a refrigerator to see how the energy budget changes.','Iluminación y carga de teléfono. Añada una nevera para ver cómo cambia la energía necesaria.','إضاءة وشحن هاتف. أضف ثلاجة لترى تغير الطاقة المطلوبة.')},

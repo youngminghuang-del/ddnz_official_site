@@ -6,7 +6,8 @@ import {copy,L,sources} from './catalog.mjs';
 import {guideUI} from './guide-copy.mjs';
 import {ThaiBreadcrumbs} from '../thai-preview/pageIdentity';
 import {thaiRoutes} from '../thai-preview/routes.mjs';
-import PowerSceneHero from './PowerSceneHero.jsx';
+import PowerSceneHero, {powerExampleTitle} from './PowerSceneHero.jsx';
+import PowerGuideStart from './PowerGuideStart.jsx';
 import PowerDeviceCards, {PowerSourceVisual} from './PowerDeviceLab.jsx';
 import PowerModelMatches from './PowerModelMatches.jsx';
 import {emptyPowerDraft,readPowerDraft,savePowerDraft} from './power-draft.mjs';
@@ -25,28 +26,41 @@ const ports={
  'ecoflow-max':['AC × 4 · 220 V','12.6 V · 10 A / 126 W','USB-A · 18 W / USB-C · 100 W + 30 W × 2'],
  'eboom-lxyt24':['AC × 3 · 220 V',null,'USB × 4 / Type-C × 2'],
 };
+function freshGuideDraft(wholesalePilot, fridgeMode = false) {
+ const draft = emptyPowerDraft();
+ if (wholesalePilot) {
+  draft.scenario = '';
+  draft.plan = fridgeMode ? loadFridgePlan() : {
+   hours: '',
+   rows: draft.plan.rows.map(row => ({...row, on: false})),
+  };
+ }
+ return draft;
+}
 export default function PowerGuideContent({locale='en',onAction=(_action,_details={})=>{}}){
  locale=locale==='zh-cn'?'zh':locale;
+ const zh=locale==='zh', wholesalePilot=locale==='en'||zh;
  const t=k=>copy(guideUI[k],locale),c=v=>copy(v,locale),tr=(en,es,ar)=>c(L(en,es,ar));
- const [modelId,setModelId]=useState('sanhe-st'),[port,setPort]=useState('ac'),[scenario,setScenario]=useState('camp'),[sceneId,setSceneId]=useState('camp'),[plan,setPlan]=useState(()=>loadPreset()),[eff,setEff]=useState('85'),[panel,setPanel]=useState('100'),[yieldPct,setYield]=useState('70');
+ const [initial]=useState(()=>freshGuideDraft(wholesalePilot));
+ const [modelId,setModelId]=useState(initial.modelId),[port,setPort]=useState(initial.port),[scenario,setScenario]=useState(initial.scenario),[sceneId,setSceneId]=useState(initial.sceneId),[plan,setPlan]=useState(initial.plan),[eff,setEff]=useState(initial.eff),[panel,setPanel]=useState(initial.panel),[yieldPct,setYield]=useState(initial.yieldPct);
  const [ready,setReady]=useState(false),[saveStatus,setSaveStatus]=useState('saved');
  const actionRef=useRef(onAction);actionRef.current=onAction;
  const focusFridge=useRef(false);
  useEffect(()=>{if(focusFridge.current){focusFridge.current=false;document.getElementById('power-watts-fridge')?.focus();}},[plan]);
  const applyDraft=d=>{setModelId(d.modelId);setSceneId(d.sceneId);setScenario(d.scenario);setPlan(d.plan);setEff(d.eff);setPort(d.port);setPanel(d.panel);setYield(d.yieldPct);};
- useEffect(()=>{let saved=null;try{saved=readPowerDraft(window.sessionStorage);}catch{}const d=saved||emptyPowerDraft();if(!saved&&['en','zh'].includes(locale)&&window.location.hash==='#'+fridgePowerGuideId){d.plan=loadFridgePlan();d.scenario='';}const id=new URLSearchParams(window.location.search).get('model');if(powerModels.some(m=>m.id===id)){d.modelId=id;const clean=new URL(window.location.href);clean.searchParams.delete('model');window.history.replaceState(window.history.state,'',clean.pathname+clean.search+clean.hash);}applyDraft(d);setSaveStatus(saved?'restored':'saved');setReady(true);},[]);
+ useEffect(()=>{let saved=null;try{saved=readPowerDraft(window.sessionStorage);}catch{}const d=saved||freshGuideDraft(wholesalePilot,window.location.hash==='#'+fridgePowerGuideId);const id=new URLSearchParams(window.location.search).get('model');if(powerModels.some(m=>m.id===id)){d.modelId=id;const clean=new URL(window.location.href);clean.searchParams.delete('model');window.history.replaceState(window.history.state,'',clean.pathname+clean.search+clean.hash);}applyDraft(d);setSaveStatus(saved?'restored':'saved');setReady(true);},[]);
  const draft={version:1,modelId,sceneId,scenario,plan,eff,port,panel,yieldPct};
  useEffect(()=>{if(!ready)return;let saved=false;try{saved=savePowerDraft(window.sessionStorage,draft);}catch{}if(!saved)setSaveStatus('unavailable');},[ready,modelId,sceneId,scenario,plan,eff,port,panel,yieldPct]);
  useEffect(()=>{if(!ready||typeof IntersectionObserver==='undefined')return;const target=document.getElementById('power-plan-result');const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){actionRef.current('result_view');observer.disconnect();}},{threshold:.15});if(target)observer.observe(target);return()=>observer.disconnect();},[ready]);
  const chooseModel=(id,action='model_select')=>{setModelId(id);onAction(action,{modelId:id});};
- const resetDraft=()=>{applyDraft(emptyPowerDraft());setSaveStatus('resetDone');onAction('draft_reset');};
+ const resetDraft=()=>{applyDraft(freshGuideDraft(wholesalePilot,window.location.hash==='#'+fridgePowerGuideId));setSaveStatus('resetDone');onAction('draft_reset');};
  const enterBrief=()=>onAction('brief_open',{modelId});
  const m=powerModel(modelId),result=analysePlan(m,plan.rows,plan.hours,eff),f=(n,d=1)=>Number(n).toLocaleString(locale,{maximumFractionDigits:d}),catalogue=outdoorProductPath(outdoorPath,locale),handoff=guideHandoff(m,result,locale,catalogue,draft),floor=m.pvMax?chargeFloor(m,panel,yieldPct):null;
- const wholesalePilot=locale==='en'||locale==='zh';
  const fridgeRow=plan.rows.find(row=>row.id==='fridge');
  const fridgeOnly=wholesalePilot&&fridgeRow?.on&&plan.rows.every(row=>row.id==='fridge'||!row.on);
- const runtimeField=<label className="ods-field"><span>{t('duration')}</span><input id="power-target-hours" inputMode="decimal" value={plan.hours} onChange={e=>{setPlan(p=>({...p,hours:e.target.value}));setScenario('');}}/><small>0–168 h</small></label>;
- const wholesaleHref=outdoorProductPath('/sourcing/portable-power-stations-from-china',locale)+'#bulk-quote-from-guide';
+ const runtimeField=<label className="ods-field"><span>{fridgeOnly ? (zh?'压缩机实际运行时长':'Actual compressor run time') : t('duration')}</span><input id="power-target-hours" inputMode="decimal" value={plan.hours} onChange={e=>{setPlan(p=>({...p,hours:e.target.value}));setScenario('');}}/><small>0–168 h</small></label>;
+ const wholesalePage=outdoorProductPath('/sourcing/portable-power-stations-from-china',locale);
+ const wholesaleHref=wholesalePage+'#bulk-quote-from-guide';
  const openWholesale=()=>{try{savePowerDraft(window.sessionStorage,draft);}catch{}enterBrief();};
  const editRow=(id,key,value)=>{setPlan(p=>({...p,rows:p.rows.map(r=>r.id===id?{...r,[key]:value}:r)}));setScenario('');if(key==='on')onAction('device_toggle',{deviceId:id});};
  const choosePreset=id=>{setSceneId(id);setScenario(id);setPlan(loadPreset(id));onAction('scene_select',{sceneId:id});};
@@ -58,15 +72,17 @@ export default function PowerGuideContent({locale='en',onAction=(_action,_detail
   setScenario('');
   setPlan(loadFridgePlan());
  };
+ const openFridgeEntry=()=>{
+  if(plan.rows.some(row=>row.on))return;
+  setScenario('');
+  setPlan(loadFridgePlan());
+ };
  const selectedPort=ports[m.id][['ac','dc','usb'].indexOf(port)];
  return <main id="main-content" className="ods opg" lang={locale} dir={locale==='ar'?'rtl':'ltr'}><div className="ods-wrap">
-  {locale==='th' ? <ThaiBreadcrumbs route={thaiRoutes.powerGuide} className="ods-breadcrumb"/> : <nav className="ods-breadcrumb" aria-label={tr('Breadcrumb','Ruta de navegación','مسار التصفح')}><a href={catalogue}>{tr('Outdoor products','Productos outdoor','المنتجات الخارجية')}</a><span>/</span><span>{tr('Power guide','Guía de energía','دليل الطاقة')}</span></nav>}
-  <PowerSceneHero locale={locale} sceneId={sceneId} model={m} rows={plan.rows} onScenario={choosePreset} onModel={chooseModel} onAction={onAction} onEditRow={editRow} catalogue={catalogue}/>
-  <div className="ods-actions">
-    {wholesalePilot && <a className="ods-text-link" href={'#'+fridgePowerGuideId}>
-      {locale==='zh'?'给冰箱供电怎么选？':'Sizing a power station for a fridge?'} <ArrowDown size={18} aria-hidden="true"/>
-    </a>}
-    <a className="ods-text-link" href={outdoorProductPath('/sourcing/portable-power-stations-from-china',locale)}>{{vi:'Xem trạm điện và cấu hình bán sỉ',th:'ดูพาวเวอร์สเตชันและสเปกสำหรับสั่งขายส่ง',zh:'查看便携电源产品与批发配置',en:'Explore portable power products and wholesale configurations',fr:'Voir les stations portables et les configurations de gros',es:'Ver estaciones portátiles y configuraciones al por mayor',pt:'Ver estações portáteis e configurações por atacado',tr:'Taşınabilir güç ürünlerini ve toptan yapılandırmaları inceleyin',ru:'Посмотреть портативные станции и оптовые комплектации',ar:'استعرض محطات الطاقة المحمولة وتجهيزات الجملة'}[locale]} <ArrowUpRight size={18}/></a></div>
+  {locale==='th' ? <ThaiBreadcrumbs route={thaiRoutes.powerGuide} className="ods-breadcrumb"/> : <nav className="ods-breadcrumb" aria-label={zh?'当前位置':tr('Breadcrumb','Ruta de navegación','مسار التصفح')}><a href={catalogue}>{zh?'户外产品':tr('Outdoor products','Productos outdoor','المنتجات الخارجية')}</a><span>/</span><span>{zh?'便携电源选型':tr('Power guide','Guía de energía','دليل الطاقة')}</span></nav>}
+  {wholesalePilot ? <PowerGuideStart zh={zh} fridgeId={fridgePowerGuideId} quoteHref={`${wholesalePage}#bulk-quote`} onFridge={openFridgeEntry} showingResult={result.status==='complete'}/> : <PowerSceneHero locale={locale} sceneId={sceneId} model={m} rows={plan.rows} onScenario={choosePreset} onModel={chooseModel} onAction={onAction} onEditRow={editRow} catalogue={catalogue}/>}
+  {!wholesalePilot && <div className="ods-actions">
+    <a className="ods-text-link" href={wholesalePage}>{{vi:'Xem trạm điện và cấu hình bán sỉ',th:'ดูพาวเวอร์สเตชันและสเปกสำหรับสั่งขายส่ง',fr:'Voir les stations portables et les configurations de gros',es:'Ver estaciones portátiles y configuraciones al por mayor',pt:'Ver estações portáteis e configurações por atacado',tr:'Taşınabilir güç ürünlerini ve toptan yapılandırmaları inceleyin',ru:'Посмотреть портативные станции и оптовые комплектации',ar:'استعرض محطات الطاقة المحمولة وتجهيزات الجملة'}[locale]} <ArrowUpRight size={18}/></a></div>}
   <nav className="ods-section-nav" aria-label={t('eyebrow')}>{sections.map((id,i)=><a key={id} href={'#'+id}><small>0{i+1}</small> {c(guideUI.nav[navOrder[i]])}</a>)}</nav>
   <div className="opg-mobile-shortcuts"><a href="#appliance-plan">{c(launchCopy.appliances)}</a><a href="#power-plan-result">{c(launchCopy.result)} <ArrowDown size={15}/></a></div>
   {locale === 'en' && (
@@ -82,8 +98,8 @@ export default function PowerGuideContent({locale='en',onAction=(_action,_detail
       <a className="ods-text-link" href="#appliance-plan">{tr('Estimate runtime for your appliances','Estime la autonomía de sus aparatos','قدّر مدة تشغيل أجهزتك')} ↓</a>
     </section>
   )}
-  <section id="appliance-plan" className="ods-section"><header className="ods-section-header"><div><p className="ods-eyebrow">01 / Wh ÷ W = h</p><h2>{c(sceneCopy.lab)}</h2><p>{c(sceneCopy.labIntro)}</p></div></header>
-   {wholesalePilot && <section id={fridgePowerGuideId} className="fridge-estimate-entry mb-4 scroll-mt-28 rounded-xl border border-slate-200 bg-white p-4" aria-labelledby="fridge-power-heading">
+  <section id="appliance-plan" className="ods-section"><header className="ods-section-header"><div><p className="ods-eyebrow">01 / Wh ÷ W = h</p><h2>{wholesalePilot?(zh?'设备负载估算':'Estimate your appliance load'):c(sceneCopy.lab)}</h2><p>{wholesalePilot?(zh?'勾选要同时运行的设备，填写单台功率、数量和预计使用时长。':'Select the appliances that run together and enter their watts, quantities and run time.'):c(sceneCopy.labIntro)}</p></div></header>
+   {wholesalePilot && <section id={fridgePowerGuideId} tabIndex={-1} className="fridge-estimate-entry mb-4 scroll-mt-28 rounded-xl border border-slate-200 bg-white p-4" aria-labelledby="fridge-power-heading">
     <div className="fridge-estimate-instructions">
       <div>
         <h3 id="fridge-power-heading" className="text-lg font-bold">{locale==='zh'?'按冰箱负载选择便携电源':'Size a power station for a refrigerator'}</h3>
@@ -92,7 +108,7 @@ export default function PowerGuideContent({locale='en',onAction=(_action,_detail
           : 'Use measured running watts and actual compressor run time.'}</p>
       </div>
       <button className="ods-button fridge-estimate-start" type="button" onClick={startFridgePlan}>
-        {locale==='zh'?'开始冰箱单设备估算':'Start a fridge-only estimate'} <ArrowDown size={16} aria-hidden="true"/>
+        {fridgeOnly || !plan.rows.some(row=>row.on) ? (zh?'开始冰箱单设备估算':'Start a fridge-only estimate') : (zh?'切换为冰箱单设备估算':'Switch to a fridge-only estimate')} <ArrowDown size={16} aria-hidden="true"/>
       </button>
     </div>
     {fridgeOnly && <div className="fridge-estimate-fields">
@@ -113,9 +129,14 @@ export default function PowerGuideContent({locale='en',onAction=(_action,_detail
     <FridgePowerIllustration locale={locale} />
    </section>}
    <div className="opg-draft-tools"><p role="status">{ready?c(launchCopy[saveStatus]):''}</p><button type="button" onClick={resetDraft}>{c(launchCopy.reset)}</button></div>
-   <div className="opg-presets">{presets.map((p,i)=>{const Icon=[Tent,Laptop,Store][i];return <button type="button" key={p.id} aria-pressed={scenario===p.id} onClick={()=>choosePreset(p.id)}><Icon/><span>{c(p.name)}</span><small>{p.hours} h</small></button>;})}</div>{scenario?<p className="ods-note">{c(presets.find(p=>p.id===scenario).note)}</p>:<p className="ods-note">{c(sceneCopy.custom)}</p>}
+   {wholesalePilot ? <details className="opg-example-disclosure">
+    <summary>{zh?'查看供电场景示例':'Explore example setups'}</summary>
+    <PowerSceneHero locale={locale} sceneId={sceneId} onScenario={setSceneId} onApplyExample={choosePreset} appliedExample={scenario} onAction={onAction}/>
+   </details> : <><div className="opg-presets">{presets.map((p,i)=>{const Icon=[Tent,Laptop,Store][i];return <button type="button" key={p.id} aria-pressed={scenario===p.id} onClick={()=>choosePreset(p.id)}><Icon/><span>{c(p.name)}</span><small>{p.hours} h</small></button>;})}</div>{scenario?<p className="ods-note">{c(presets.find(p=>p.id===scenario).note)}</p>:<p className="ods-note">{c(sceneCopy.custom)}</p>}</>}
    <p className="ods-note opg-lab-assumptions">{t('applianceNote')}</p>
-   <div className="opg-planner opg-device-planner"><div className="opg-lab-main"><div className={'opg-lab-status'+(result.status==='complete'?(result.overload?' is-over':result.shortfall?' is-short':''):'')}><span>{t('runtime')}<strong>{result.status==='complete'&&!result.overload?f(result.hours)+' '+t('hours'):result.status==='complete'?t('overload'):'—'}</strong>{result.status==='complete'?<small>{t('duration')}: {f(result.targetHours)} h</small>:null}</span><bdi>{result.status==='complete'?f(result.watts)+' / '+f(m.watts)+' W':'—'}</bdi></div><PowerDeviceCards rows={fridgeOnly?plan.rows.filter(row=>row.id!=='fridge'):plan.rows} locale={locale} onEdit={editRow}/>
+   <div className="opg-planner opg-device-planner"><div className="opg-lab-main" id={wholesalePilot?'power-device-list':undefined} tabIndex={wholesalePilot?-1:undefined}>
+   {wholesalePilot && <div className="opg-device-list-heading"><h3>{zh?'设备清单':'Appliance list'}</h3>{scenario && <p>{zh?'已载入示例':'Applied example'} · {powerExampleTitle(scenario,locale)}</p>}</div>}
+   <div className={'opg-lab-status'+(result.status==='complete'?(result.overload?' is-over':result.shortfall?' is-short':''):'')}><span>{t('runtime')}<strong>{result.status==='complete'&&!result.overload?f(result.hours)+' '+t('hours'):result.status==='complete'?t('overload'):'—'}</strong>{result.status==='complete'?<small>{t('duration')}: {f(result.targetHours)} h</small>:null}</span><bdi>{result.status==='complete'?f(result.watts)+' / '+f(m.watts)+' W':'—'}</bdi></div><PowerDeviceCards rows={fridgeOnly?plan.rows.filter(row=>row.id!=='fridge'):plan.rows} locale={locale} onEdit={editRow}/>
 <div className="opg-plan-controls">{!fridgeOnly&&runtimeField}<label className="ods-field"><span>{t('efficiency')}</span><input id="power-usable-percent" inputMode="decimal" value={eff} onChange={e=>setEff(e.target.value)}/><small>50–95%</small></label></div></div>
    <aside id="power-plan-result" className={'opg-plan-result opg-lab-result'+(result.status==='complete'&&result.overload?' is-over':'')} aria-live="polite"><p className="ods-eyebrow">{t('result')}</p><label className="ods-field opg-result-model"><span>{t('choose')}</span><select id="power-plan-model" value={modelId} onChange={e=>chooseModel(e.target.value)}>{powerModels.map(p=><option key={p.id} value={p.id}>{p.model}</option>)}</select></label><PowerSourceVisual model={m} rows={plan.rows} result={result} locale={locale}/>{result.status==='complete'?<><div className="opg-runtime-number"><span>{t('runtime')}</span><strong>{result.overload?'—':f(result.hours)} <small>{result.overload?'':t('hours')}</small></strong></div><div className="opg-result-metric"><span>{t('load')}</span><bdi>{f(result.watts)} / {f(m.watts)} W</bdi>{meter(result.powerRatio,t('load'))}<p className={result.overload?'opg-bad':'opg-ok'}>{result.overload?t('overload'):t('within')}</p></div><div className="opg-result-metric"><span>{t('energy')}</span><bdi>{f(result.energy)} / {f(result.usable)} Wh</bdi>{meter(result.energyRatio,t('energy'))}<p className={result.shortfall?'opg-bad':'opg-ok'}>{result.shortfall?t('shortfall'):t('enough')}</p></div><a className="opg-compare-link" href="#power-model-matches">{c(launchCopy.comparisonLink)} <ArrowDown size={15}/></a><small>{t('usable')}: <bdi>{f(result.usable)} Wh</bdi></small>{result.starting?<p className="opg-result-note">{t('startCheck')}</p>:null}<a className="ods-button" href={wholesalePilot?wholesaleHref:handoff} onClick={wholesalePilot?openWholesale:enterBrief}>{wholesalePilot?(locale==='zh'?'带入负载方案，获取批量报价':'Use this load plan for a wholesale quote'):t('send')}<ArrowUpRight size={18}/></a></>:<p className="opg-result-note">{t('incomplete')}</p>}</aside></div><p className="ods-note">{t('formula')}</p><PowerModelMatches rows={plan.rows} hours={plan.hours} eff={eff} modelId={modelId} onChoose={id=>chooseModel(id,'compare_select')} locale={locale}/>
   </section>

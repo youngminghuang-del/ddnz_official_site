@@ -105,3 +105,53 @@
     overflow-wrap: anywhere;
   }
 }
+.opg .opg-buying-start {
+  --guide-green: #153d32;
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(270px, 1fr);
+  align-items: center;
+  gap: clamp(16px, 4vw, 52px);
+  padding: clamp(20px, 3.2vw, 46px);
+  margin-bottom: 20px;
+  background: #edf3ef;
+  border: 1px solid #c7d7ce;
+  color: var(--guide-green);
+}
+.opg .opg-buying-start h1 { color: inherit; font-size: clamp(1.95rem, 4.05vw, 3.65rem); line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; margin: 0; }
+.opg:lang(zh) .opg-buying-start h1 { font-size: clamp(1.72rem, 3.63vw, 3.3rem); letter-spacing: -.022em; }
+.opg .opg-buying-start-copy > p { max-width: 57ch; margin: 13px 0 16px; color: #37544a; font-size: clamp(.95rem, 1.45vw, 1.12rem); line-height: 1.6; }
+.opg .opg-buying-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.opg :is(.opg-buying-primary, .opg-buying-secondary, .opg-example-apply) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 7px 13px; border: 1px solid #346457; border-radius: 5px; background: #183e34; color: white; font-weight: 700; text-decoration: none; }
+.opg .opg-buying-secondary { background: #f9fbfa; color: #183e34; }
+.opg :is(.opg-buying-primary, .opg-buying-secondary, .opg-example-apply):hover { background: #245b4c; color: white; }
+.opg .opg-buying-link { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; color: #205749; font-weight: 700; font-size: .9rem; text-decoration: underline; text-underline-offset: 4px; }
+.opg .opg-buying-factors { min-width: 0; padding: clamp(12px, 1.6vw, 22px); border: 1px solid #c7d7ce; background: #fcfdfc; }
+.opg .opg-buying-factors h2 { color: inherit; margin: 0 0 8px; font-size: 1.15rem; line-height: 1.35; }
+.opg .opg-buying-factors dl { margin: 0; }
+.opg .opg-buying-factors dl > div { display: grid; grid-template-columns: 45px minmax(0, 1fr); gap: 8px; align-items: center; padding-block: 6px; border-top: 1px solid #d5e0d9; }
+.opg .opg-buying-factors dt { font-size: 1.12rem; font-weight: 750; }
+.opg .opg-buying-factors dd { display: grid; margin: 0; font-size: .88rem; line-height: 1.35; }
+.opg .opg-buying-factors dd span, .opg .opg-buying-factors p { color: #37544a; }
+.opg .opg-buying-factors p { margin: 7px 0 0; font-size: .83rem; line-height: 1.4; }
+.opg .opg-example-disclosure { margin: 12px 0; border: 1px solid #c7d7ce; background: #f7faf8; padding: 0 12px; }
+.opg .opg-example-disclosure summary { cursor: pointer; min-height: 44px; padding-top: 10px; color: #205749; font-weight: 700; }
+.opg .opg-scene-examples { padding: 4px 0 12px; }
+.opg .opg-scene-examples .opg-scene-grid { grid-template-columns: minmax(0, 1.35fr) minmax(220px, 1fr); }
+.opg .opg-scene-examples .opg-scene-title { width: min(80%, 290px); }
+.opg .opg-example-detail { min-height: auto; align-self: start; }
+.opg .opg-example-apply { cursor: pointer; }
+.opg .opg-example-status { margin-top: 8px; }
+.opg #power-device-list, .opg #fridge-power { scroll-margin-top: calc(var(--ddnz-header-height, 83px) + 16px); }
+.opg .opg-device-list-heading { margin: 0 0 10px; }
+.opg .opg-device-list-heading h3 { font-size: 1.18rem; margin: 0; }
+.opg .opg-device-list-heading p { margin: 2px 0 0; }
+.opg :is(.opg-buying-start a, .opg-example-disclosure summary, .opg-example-apply, #power-device-list, #fridge-power):focus-visible { outline: 3px solid #38786a; outline-offset: 3px; }
+@media (max-width: 760px) {
+  .opg .opg-buying-start, .opg .opg-scene-examples .opg-scene-grid { grid-template-columns: minmax(0, 1fr); }
+  .opg .opg-buying-start { padding: 16px; gap: 12px; }
+  .opg .opg-buying-start h1 { text-wrap: balance; }
+}
+@media (max-width: 400px) {
+  .opg .opg-scene-examples .opg-scene-tabs img { display: none; }
+  .opg .opg-scene-examples .opg-scene-tabs button { min-height: 44px; text-align: center; }
+}
