@@ -1,3 +1,4 @@
+import CountryBuyerGuide, { countryBuyerGuide } from '../freight/candidate-markets/CountryBuyerGuide';
 import type { ReactNode } from 'react';
 import { quoteLinkProps } from '../../lib/quoteLinkPolicy.mjs';
 import { vietnameseHomeLink } from '../vietnamese-preview/homeLocale';
@@ -112,6 +113,7 @@ function ThaiQuoteScenarios({vi}:{vi:boolean}) {
 
 export default function ThaiFreightPage({locale='th',breadcrumbs}:{locale?:'th'|'vi';breadcrumbs?:ReactNode}={}) {
   const vi=locale==='vi', c=vietnameseThailand;
+  const buyerGuide = countryBuyerGuide('thailand', locale);
   const internalLink=vi?vietnameseHomeLink:thaiInternalLink;
   const actionProps=vi?vietnameseThailandQuote():{href:quoteHref()};
   const quoteAction = vi?c.quote:'ขอราคาขนส่ง';
@@ -135,9 +137,11 @@ export default function ThaiFreightPage({locale='th',breadcrumbs}:{locale?:'th'|
           </div>
         </CountryFreightHero>
         <nav className="gulf-chapters" aria-label={vi?c.chapter:"หัวข้อในหน้านี้"}>
+          {buyerGuide && <a href="#quote-planning">{buyerGuide.nav}</a>}
           {(vi?c.chapters:chapters).map(([id, label]) => <a key={id} href={'#' + id}>{label}</a>)}
         </nav>
         <ThaiQuoteScenarios vi={vi} />
+        {buyerGuide && <CountryBuyerGuide country="thailand" locale={locale} prefix="/th"/>}
         {vi?<VietnameseFreightRates market={{country:'thailand',name:c.name,port:'Laem Chabang'}}/>:<ThaiFreightRates />}
         <section id="routes" className="gulf-section">
           <h2>{vi?c.routesHeading:'เลือกวิธีขนส่งและจุดส่งมอบก่อนเทียบราคา'}</h2>

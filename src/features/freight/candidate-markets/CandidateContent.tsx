@@ -1,3 +1,4 @@
+import CountryBuyerGuide, { countryBuyerGuide } from './CountryBuyerGuide';
 import CountryFreightFrame from './CountryFreightFrame';
 import CountryFreightHero from './CountryFreightHero';
 import LocalizedCountryFreightContent from './LocalizedCountryFreightContent';
@@ -62,6 +63,7 @@ export default function CandidateContent({country,locale,initialRates=[]}:{count
  const isSouthAfrica = country === 'south-africa';
  const eastAfrica = isEastAfrica(country);
  const isUs = country === 'united-states';
+ const buyerGuide = countryBuyerGuide(country, locale);
  const thailandLocale = country === 'thailand' && (locale === 'en' || locale === 'zh') ? locale : null;
  const modes=[
   [c.fcl,c.fclBody],
@@ -81,9 +83,10 @@ export default function CandidateContent({country,locale,initialRates=[]}:{count
      </div>
      {isUs && <UsRouteNavigation locale={locale}/>}
    </CountryFreightHero>
-   <nav className="gulf-chapters" aria-label={c.onPage}><a href="#quotation">{decision?.quoteNav ?? scenarioCopy[locale].title}</a><a href="#cost-transit">{marketGuide[locale].costNav}</a><a href="#routes">{c.routes}</a>{isSouthAfrica && <><a href="#air-freight">{tradeCopy[locale].air.nav}</a><a href="#local-trade">{tradeCopy[locale].nav}</a></>}{eastAfrica && <><a href="#air-freight">{eastAfricaAirCopy[locale].nav}</a><a href="#local-trade">{eastAfricaTradeCopy[locale].nav}</a></>}<a href="#import-rules">{marketGuide[locale].rulesNav}</a><a href="#preparation">{decision?.documentNav ?? c.documents}</a><a href="#arrival">{c.arrival}</a></nav>
+   <nav className="gulf-chapters" aria-label={c.onPage}><a href="#quotation">{decision?.quoteNav ?? scenarioCopy[locale].title}</a><a href="#cost-transit">{marketGuide[locale].costNav}</a>{buyerGuide && <a href="#quote-planning">{buyerGuide.nav}</a>}<a href="#routes">{c.routes}</a>{isSouthAfrica && <><a href="#air-freight">{tradeCopy[locale].air.nav}</a><a href="#local-trade">{tradeCopy[locale].nav}</a></>}{eastAfrica && <><a href="#air-freight">{eastAfricaAirCopy[locale].nav}</a><a href="#local-trade">{eastAfricaTradeCopy[locale].nav}</a></>}<a href="#import-rules">{marketGuide[locale].rulesNav}</a><a href="#preparation">{decision?.documentNav ?? c.documents}</a><a href="#arrival">{c.arrival}</a></nav>
    {isUs && <UsRoutePlanner locale={locale} countryName={p.name} quoteFor={quoteFor}/>}
    <QuoteScenarios country={country} locale={locale}/>
+   {buyerGuide && <CountryBuyerGuide country={country} locale={locale} prefix={prefix}/>}
    {isSouthAfrica ? <SouthAfricaFreightReference locale={locale}/> : eastAfrica ? <EastAfricaFreightReference country={country} locale={locale}/> : <FreightRatePreview context={country} locale={locale} renderOverview={payload => <MarketRateOverview country={country} locale={locale} rows={payload?.rows ?? initialRates}/>}/>}
    <section id="routes" className="gulf-section"><p className="gulf-eyebrow">01 / {c.routeChoice}</p><h2>{c.routeHeading}</h2><div className="candidate-mode-grid">{modes.map(([title,text],n)=><article key={title}><span className="candidate-number">0{n+1}</span><h3>{title}</h3><p>{text}</p></article>)}</div><div className="candidate-route-note"><Ship size={25} aria-hidden="true"/><div><h3>{c.sailing}</h3><p>{c.routeText}</p><p>{c.sailingBody}</p></div></div><RoutePhotoStory country={country} locale={locale}/></section>
    {isSouthAfrica && <><SouthAfricaAirFreight locale={locale}/><SouthAfricaTrade locale={locale}/></>}

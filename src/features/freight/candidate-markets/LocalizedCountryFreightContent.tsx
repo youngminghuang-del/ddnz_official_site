@@ -1,3 +1,4 @@
+import CountryBuyerGuide, { countryBuyerGuide } from './CountryBuyerGuide';
 import { Fragment, useState } from 'react';
 import { ArrowDown } from 'lucide-react';
 import { vietnameseHomePath } from '../../vietnamese-preview/homeLocale';
@@ -73,6 +74,7 @@ export default function LocalizedCountryFreightContent({country, locale, market}
  const prefix = vi ? '/vi' : candidatePrefix(locale);
  const trail = vi ? vietnameseFreightTrail(country, name) : candidateTrail(country, locale);
  const [active,setActive] = useState('quotation');
+ const buyerGuide = countryBuyerGuide(country, locale);
  const chapters = [
   ['quotation', labels.quote],
   ['cost-transit', labels.cost],
@@ -110,6 +112,7 @@ export default function LocalizedCountryFreightContent({country, locale, market}
      <div className="candidate-hero-map"><CountryGatewayMap country={country} locale={locale} destination={name}/></div>
     </header>
     <nav className={vi ? 'gulf-chapters vi-numbered-chapters' : 'gulf-chapters'} aria-label={common.onPage}>
+     {buyerGuide && <a href="#quote-planning">{buyerGuide.nav}</a>}
      {chapters.map(([id, label], index) => <a key={id} href={'#' + id}
       aria-current={vi && active === id ? 'location' : undefined} onClick={vi ? () => setActive(id) : undefined}>
       {vi && <span aria-hidden="true">0{index + 1} · </span>}{label}</a>)}
@@ -118,6 +121,7 @@ export default function LocalizedCountryFreightContent({country, locale, market}
      <h2>{common.routeHeading}</h2>
      <SeaDeliveryOptions options={options} prefix={prefix}/>
     </section>
+    {buyerGuide && <CountryBuyerGuide country={country} locale={locale} prefix={prefix}/>}
     <section id="cost-transit" className="gulf-section">
      <h2>{labels.cost}</h2>
      <div className="candidate-mode-grid"><FreightDetails items={copy.costs}/></div>
