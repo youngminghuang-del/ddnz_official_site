@@ -21,7 +21,7 @@ export default function ProductSeries({family,locale='en',onAdd,onCompare,standa
  const sample = lang === 'th'
    ? { label: 'ขอตัวอย่าง', note: 'ขอตัวอย่าง โปรดยืนยันความพร้อม ค่าตัวอย่าง และระยะเวลาเตรียม' }
    : lang === 'vi' ? { label: 'Hỏi mua mẫu', note: 'Yêu cầu mẫu. Xác nhận có mẫu, phí và thời gian chuẩn bị.' } : { label: 'Request sample', note: 'Sample request. Please confirm availability, sample cost and lead time.' };
- const quoteFor=(selection:Record<string,number>,note?:string)=>{const href=seriesQuote(lang,family,selection,note);return lang==='vi'?quoteLinkProps(href):{href};};
+ const quoteFor=(selection:Record<string,number>,note?:string)=>quoteLinkProps(seriesQuote(lang,family,selection,note));
  const prefix=lang==='en'?'':`/${lang==='zh'?'zh-cn':lang}`;
  const schema={'@context':'https://schema.org','@type':'ItemList',name:family==='coffee'?c.coffeeTitle:c.speakerTitle,numberOfItems:models.length,itemListElement:models.map((m,i)=>({'@type':'ListItem',position:i+1,name:`${m.model} ${c.names[m.index]}`,image:'https://www.ddnzglobal.com'+m.image,url:`https://www.ddnzglobal.com${prefix}${canonicalPath||(family==='coffee'?'/sourcing/commercial-kitchen-equipment-from-china/':'/sourcing/audio-speakers-from-china/')}#series-model-${m.id}`}))};
  const otherModels = catalogueGroups ? models.filter(model => !catalogueGroups.some(group => group.modelIds.includes(model.id))) : [];

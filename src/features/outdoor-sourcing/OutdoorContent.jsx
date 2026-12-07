@@ -1,3 +1,4 @@
+import { journeyCopy } from '../product-purchase/journey-copy.mjs';
 import wagonVietnamese from '../catalogue-additions/wagon-vi.json';
 import wagonThai from '../catalogue-additions/wagon-th.json';
 import {ThaiBreadcrumbs} from '../thai-preview/pageIdentity';
@@ -7,7 +8,7 @@ import CatalogueSupplement from '../catalogue-additions/CatalogueSupplement';
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Check, Plus, BatteryCharging, Sun, Snowflake } from 'lucide-react';
 import { outdoorProducts, getProduct, priceAt, copy, sources, retailExamples, FX, L } from './catalog.mjs';
-import { readGuideHandoff, POWER_HANDOFF_KEYS } from './power-guide.mjs';
+import { readGuideHandoff, POWER_HANDOFF_KEYS, fridgePowerGuideId } from './power-guide.mjs';
 import { outdoorCategories, outdoorProductPath } from './navigation.mjs';
 import { powerGuidePath } from '../../lib/productLocalization.mjs';
 import { ui } from './copy.mjs';
@@ -46,7 +47,7 @@ export default function OutdoorContent({locale='en',category='all',onCategoryCha
     <div className="ods-hero-copy"><p className="ods-eyebrow">{t('eyebrow')}</p><h1>{t('heading')}</h1><p className="ods-lead">{t('intro')}</p><div className="ods-actions"><a className="ods-button" href="#outdoor-range">{t('browse')}<ArrowDown size={18}/></a><a className="ods-text-link" href="#buying-brief">{t('brief')}<ArrowUpRight size={18}/></a></div></div>
     <figure className="ods-hero-image"><img src={media+'outdoor-camp.webp'} alt={tr('A power station and folding solar panel in a mountain campsite catalogue scene','Estación de energía y panel plegable en una escena de camping del catálogo','محطة طاقة ولوح قابل للطي في مشهد تخييم جبلي من الكتالوج')} width="1356" height="763" fetchPriority="high"/></figure>
    </section>
-   {['en','th','vi'].includes(locale) && (
+   {['th','vi'].includes(locale) && (
      <section id="outdoor-use-cases" className="ods-section">
        <h2>{c('Choose outdoor equipment by use')}</h2>
        <div className="mt-5 grid gap-4 sm:grid-cols-3">
@@ -68,7 +69,23 @@ export default function OutdoorContent({locale='en',category='all',onCategoryCha
    <a className="ods-guide-entry" href={outdoorProductPath(powerGuidePath,locale)} aria-labelledby="outdoor-guide-title">
     <div className="ods-guide-copy"><span className="ods-guide-kicker">{tr('Interactive power guide','Guía interactiva de energía','دليل الطاقة التفاعلي')}</span><h2 id="outdoor-guide-title">{tr('Which power station fits your day?','¿Qué estación se adapta a su día?','أي محطة طاقة تناسب يومك؟')}</h2><p>{tr('Compare six models. Try your appliances. See how long they could run.','Compare seis modelos. Pruebe sus aparatos y estime cuánto durarían.','قارن ستة طرازات. جرّب أجهزتك وقدّر مدة تشغيلها.')}</p><span className="ods-guide-cta">{tr('Find your power station','Encuentre su estación','اختر محطة الطاقة المناسبة')}<ArrowUpRight size={21}/></span></div>
     <div className="ods-guide-preview" aria-hidden="true"><BatteryCharging size={68} strokeWidth={1.4}/><div className="ods-guide-numbers"><span><strong>Wh</strong><small>{tr('Capacity','Capacidad','السعة')}</small></span><span><strong>W</strong><small>{tr('Power','Potencia','القدرة')}</small></span><span><strong>h</strong><small>{tr('Runtime','Autonomía','مدة التشغيل')}</small></span></div></div>
-   </a><div className="ods-start-points"><div><BatteryCharging/><span>{tr('Select the energy & output','Elija energía y potencia','حدد الطاقة والقدرة')}<strong>Wh · W · AC / DC</strong></span></div><div><Sun/><span>{tr('Match the charging chain','Compatibilice la carga','طابق سلسلة الشحن')}<strong>V · A · {tr('connector','conector','الموصل')}</strong></span></div><div><Snowflake/><span>{tr('Measure cold performance','Mida el rendimiento del frío','قِس أداء التبريد')}<strong>°C · Wh / 24h</strong></span></div></div>
+   </a>
+   <section className="ods-section buyer-page-depth" id="outdoor-energy-buying" aria-labelledby="outdoor-energy-buying-title">
+    <h2 id="outdoor-energy-buying-title">{journeyCopy(locale,'power')('outdoorChoices','Buy a power station, a fridge or a matched pair','分别选便携电源、车载冰箱，或按负载配套')}</h2>
+    <div className="buyer-page-depth-grid">
+      <article><h3>{journeyCopy(locale,'power')('knownPower','Known power station model','已有便携电源型号')}</h3>
+        <p>{journeyCopy(locale,'power')('knownPowerIntro','Compare continuous output, stored energy and outlet configuration, then request pricing by model and quantity.','按额定输出、储电容量和插座配置比较型号，再按台数询批量价。')}</p>
+        <a href={outdoorProductPath('/sourcing/portable-power-stations-from-china/',locale)+'#power-models'}>{journeyCopy(locale,'power')('compareBulk','Compare models for bulk purchase','比较型号并询批量价')} ↗</a>
+      </article>
+      <article><h3>{journeyCopy(locale,'power')('fridgePair','Run a fridge off a power station','给车载冰箱配便携电源')}</h3>
+        <p>{journeyCopy(locale,'power')('fridgePairIntro','Start with the fridge’s measured load. Confirm voltage, connector and compressor startup before quoting both items together.','先按冰箱实测负载估算容量，再核对电压、接口和压缩机启动功率，确认后再考虑配套询价。')}</p>
+        <a href={outdoorProductPath(powerGuidePath,locale)+'#'+fridgePowerGuideId}>{journeyCopy(locale,'power')('fridgeSizing','Estimate the power needed to run a fridge','估算给冰箱供电所需的便携电源')} ↗</a>
+        <a href={outdoorProductPath('/sourcing/portable-compressor-fridges-from-china/',locale)}>{journeyCopy(locale,'power')('fridgeModels','Compare portable fridge models','查看车载冰箱型号')} ↗</a>
+      </article>
+    </div>
+    <a href={outdoorProductPath(powerGuidePath,locale)+'#charging-guide'}>{journeyCopy(locale,'power')('solarInput','Check solar input and charging','核对太阳能输入与充电配置')} ↗</a>
+   </section>
+   <div className="ods-start-points"><div><BatteryCharging/><span>{tr('Select the energy & output','Elija energía y potencia','حدد الطاقة والقدرة')}<strong>Wh · W · AC / DC</strong></span></div><div><Sun/><span>{tr('Match the charging chain','Compatibilice la carga','طابق سلسلة الشحن')}<strong>V · A · {tr('connector','conector','الموصل')}</strong></span></div><div><Snowflake/><span>{tr('Measure cold performance','Mida el rendimiento del frío','قِس أداء التبريد')}<strong>°C · Wh / 24h</strong></span></div></div>
    <nav className="ods-section-nav" aria-label={tr('Outdoor guide sections','Secciones de la guía','أقسام الدليل')}><a href="#camping-wagon">{locale==='vi'?wagonVietnamese.nav:locale==='th'?wagonThai.nav:supplementCopies[locale==='zh-cn'?'zh':locale].wagon.nav}</a>{navIds.map((id,i)=><a key={id} href={'#'+id}>{c(ui.nav[i])}</a>)}<a href="#buying-brief">{t('brief')} <span className="ods-count">{brief.rows.length}</span></a></nav>
 
    <section id="outdoor-range" className="ods-section"><span id="range-atlas"/><header className="ods-section-header"><div><p className="ods-eyebrow">01 / {t('products')}</p><h2>{t('range')}</h2><p>{t('rangeIntro')}</p></div></header>

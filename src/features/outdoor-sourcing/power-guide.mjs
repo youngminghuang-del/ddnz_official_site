@@ -10,21 +10,29 @@ export const powerModels=[
 ].map(p=>({...getProduct(p.id),...p}));
 export const powerModel=id=>powerModels.find(p=>p.id===id)||powerModels[0];
 export const devices=[
- {id:'light',watts:10,name:L('LED light','Luz LED','إضاءة LED')},
- {id:'phone',watts:15,name:L('Phone charger','Cargador de teléfono','شاحن هاتف')},
- {id:'router',watts:12,name:L('Router','Router','جهاز توجيه')},
- {id:'laptop',watts:60,name:L('Laptop','Portátil','حاسوب محمول')},
- {id:'projector',watts:100,name:L('Projector','Proyector','جهاز عرض')},
- {id:'fridge',watts:60,surge:true,name:L('Small refrigerator','Nevera pequeña','ثلاجة صغيرة')},
- {id:'kettle',watts:1500,name:L('Electric kettle','Hervidor eléctrico','غلاية كهربائية')},
- {id:'custom',watts:100,name:L('Your other appliance','Otro aparato','جهازك الآخر')},
+ {id:'light',watts:10,name:L('LED light','Luz LED','إضاءة LED','LED 照明灯')},
+ {id:'phone',watts:15,name:L('Phone charger','Cargador de teléfono','شاحن هاتف','手机充电器')},
+ {id:'router',watts:12,name:L('Router','Router','جهاز توجيه','路由器')},
+ {id:'laptop',watts:60,name:L('Laptop','Portátil','حاسوب محمول','笔记本电脑')},
+ {id:'projector',watts:100,name:L('Projector','Proyector','جهاز عرض','投影仪')},
+ {id:'fridge',watts:60,surge:true,name:L('Small refrigerator','Nevera pequeña','ثلاجة صغيرة','小型冰箱')},
+ {id:'kettle',watts:1500,name:L('Electric kettle','Hervidor eléctrico','غلاية كهربائية','电热水壶')},
+ {id:'custom',watts:100,name:L('Your other appliance','Otro aparato','جهازك الآخر','其他设备')},
 ];
 export const presets=[
  {id:'camp',hours:4,ids:['light','phone'],name:L('An evening outdoors','Una tarde al aire libre','أمسية في الهواء الطلق'),note:L('Lighting and phone charging. Add a refrigerator to see how the energy budget changes.','Iluminación y carga de teléfono. Añada una nevera para ver cómo cambia la energía necesaria.','إضاءة وشحن هاتف. أضف ثلاجة لترى تغير الطاقة المطلوبة.')},
  {id:'work',hours:4,ids:['router','laptop'],name:L('A mobile workday','Trabajo móvil','يوم عمل متنقل'),note:L('Connectivity and a laptop. Check the adapter rating or measure real consumption.','Conexión y portátil. Revise la potencia del adaptador o mida el consumo real.','اتصال وحاسوب محمول. تحقق من قدرة المحول أو قِس الاستهلاك الفعلي.')},
  {id:'stall',hours:6,ids:['light','projector'],name:L('An event or small stall','Evento o pequeño puesto','فعالية أو كشك صغير'),note:L('A simple display and lighting setup. Add refrigeration or heating loads separately.','Un equipo sencillo de proyección e iluminación. Añada refrigeración o calor por separado.','تجهيز بسيط للعرض والإضاءة. أضف أحمال التبريد أو التسخين منفصلة.')},
 ];
+export const fridgePowerGuideId = 'fridge-power';
+
 export function loadPreset(id='camp'){const p=presets.find(x=>x.id===id)||presets[0];return {hours:String(p.hours),rows:devices.map(d=>({id:d.id,on:p.ids.includes(d.id),watts:String(d.watts),count:'1'}))};}
+export function loadFridgePlan() {
+ return {hours:'',rows:loadPreset().rows.map(row=>({
+  ...row, on:row.id==='fridge', watts:row.id==='fridge'?'':row.watts,
+ }))};
+}
+
 export function analysePlan(model,rows,hours,efficiency){
  const h=numberInput(hours),e=numberInput(efficiency),selected=rows.filter(r=>r.on);
  if(!model?.wh||!model?.watts||h===null||h<=0||h>168||e===null||e<50||e>95||!selected.length)return {status:'incomplete'};

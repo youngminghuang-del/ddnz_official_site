@@ -1,0 +1,38 @@
+export const kitchenPurchaseOverview = {
+  en: {
+    heading: 'Commercial kitchen equipment from China',
+    intro: 'Source equipment for a restaurant, for distribution or by model. Compare capacity and confirm installation needs for your site.',
+    title: 'Commercial Kitchen Equipment from China | Projects & Wholesale | DDNZ Global',
+    description: 'Source commercial kitchen equipment from China for restaurant projects, wholesale distribution and individual purchases. Compare models, installation needs and supply options.',
+    image: 'Commercial kitchen application',
+    pathsLabel: 'Choose your purchasing task',
+    area: [
+      ['Restaurant project', 'Menu, service volume and site utilities.', '/sourcing/restaurant-project-equipment/'],
+      ['Distributor order', 'Trial mix or restock by model and quantity.', '/sourcing/kitchen-equipment-for-distributors/'],
+      ['Individual machine', 'Compare coffee and ice machines by model.', '#single-equipment'],
+    ],
+    project: ['New opening or refit', 'For a café, group the coffee machine, ice maker and cold prep around the counter and expected drinks per day.', 'Have your menu, target opening date and available power, water, drainage and ventilation on hand. A floor plan can follow.', 'Share project requirements'],
+    dealer: ['Trial order or replenishment', 'A starter mix can pair a commercial ice maker and fryer. Reorders start with the model numbers and quantity per model.', 'Confirm market voltage, retail packing, labels, spare parts and sample requirements for each line.', 'See distributor starter mixes'],
+    individual: ['Find an individual machine', 'Check the most consequential specifications first. Open the equipment page to compare configurations and request a model-specific quote.', 'Compare coffee machine models', 'Compare ice machine models', 'Browse all equipment'],
+    coffee: ['Two-group commercial coffee machine', '10 L steam boiler · 9.5 kW', 'Check supply power, water treatment and counter clearance.'],
+    ice: ['Commercial cube ice maker', '55 kg / 24 h rated · tap or bottled water', 'Check the rating conditions, peak demand and drainage.'],
+  },
+  zh: {
+    heading: '中国商用厨房设备批发与项目采购',
+    intro: '整店新建或改造、经销试单与补货、按型号采购单机。可从菜单和现场条件开始，也可按产能、尺寸和安装要求选设备。',
+    title: '中国商用厨房设备批发与项目采购 | DDNZ Global',
+    description: '从中国采购商用厨房设备。按整店项目、经销补货与单机采购查看配套方式，比较咖啡机、制冰机等设备规格和安装条件后询价。',
+    image: '商用厨房应用',
+    pathsLabel: '选择采购方式',
+    area: [
+      ['餐厅项目', '按菜单、预计出餐量和现场安装条件配套。', '/sourcing/restaurant-project-equipment/'],
+      ['经销试单或补货', '按型号和数量配首单组合，或按原型号补货。', '/sourcing/kitchen-equipment-for-distributors/'],
+      ['单机采购', '查看咖啡机、制冰机等设备，按型号询价。', '#single-equipment'],
+    ],
+    project: ['新店开业与厨房改造', '以咖啡店为例，可按吧台尺寸和日出杯量，把咖啡机、制冰机及冷藏备餐列在同一份需求里。', '先准备菜单、预计开业时间及水电、排水和排烟条件。平面图可以后补。', '提交项目条件'],
+    dealer: ['试单选品与补货', '首单可从方冰机、电炸炉等设备开始组合。补货先提供原型号和分量。', '逐型号核对市场电压、销售包装、标签、备件及样品需求。', '查看经销试单组合'],
+    individual: ['比较商用单机', '先看影响选型的参数，再到对应设备页比较配置并按型号询价。', '选商用咖啡机型号', '选商用制冰机型号', '查看全部设备'],
+    coffee: ['双头商用咖啡机', '10 L 蒸汽锅炉 · 9.5 kW', '询价前核对供电、水处理和吧台净空。'],
+    ice: ['商用方冰机', '额定 55 kg / 24 h · 自来水或桶装水', '询价前核对标称测试条件、高峰用冰量和排水。'],
+  },
+};

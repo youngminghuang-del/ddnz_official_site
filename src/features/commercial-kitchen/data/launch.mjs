@@ -1,4 +1,4 @@
-import catalog from './products.mjs';
+import { kitchenPurchaseOverview } from './purchaseOverview.mjs';
 export default {
   "featuredProductIds": [
     "ice-49",
@@ -92,8 +92,8 @@ export default {
     }
   ],
   "meta": {
-    "title": "Commercial Kitchen Equipment from China | DDNZ Global",
-    "description": `DDNZ is a China-based manufacturer and exporter. Compare ${catalog.length} commercial kitchen models and request a wholesale quote by model, quantity and destination.`
+    "title": kitchenPurchaseOverview.en.title,
+    "description": kitchenPurchaseOverview.en.description
   },
   "faq": [
     {

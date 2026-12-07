@@ -1,8 +1,10 @@
-type BuyerGuide = {
+import { countryBuyerGuideAdditionalCopy } from './countryBuyerGuideAdditionalCopy';
+
+export type BuyerGuide = {
   nav: string;
   title: string;
   intro: string;
-  cards: readonly [title: string, answer: string][];
+  cards: readonly (readonly [title: string, answer: string])[];
   quote: { label: string; destination: string; notes: string; shipmentType?: 'LCL' };
   reference: string;
   article?: string;
@@ -17,8 +19,11 @@ export const buyerGuideSources = {
 
 export type BuyerGuideCountry = keyof typeof buyerGuideSources;
 
-export const countryBuyerGuideCopy: Record<BuyerGuideCountry, Partial<Record<string, BuyerGuide>>> = {
+type BuyerGuideLocale = 'en' | 'zh' | 'ar' | 'es' | 'fr' | 'pt' | 'ru' | 'th' | 'tr' | 'vi';
+
+export const countryBuyerGuideCopy = {
   turkey: {
+    ...countryBuyerGuideAdditionalCopy["turkey"],
     en: {
       nav: 'Compare the Istanbul handoff',
       title: 'Compare China-to-Türkiye freight quotes at the same Istanbul address',
@@ -58,6 +63,7 @@ export const countryBuyerGuideCopy: Record<BuyerGuideCountry, Partial<Record<str
     },
   },
   egypt: {
+    ...countryBuyerGuideAdditionalCopy["egypt"],
     en: {
       nav: 'Check ACID and cargo release',
       title: 'Check the ACID file before pricing delivery from China to Cairo',
@@ -96,6 +102,7 @@ export const countryBuyerGuideCopy: Record<BuyerGuideCountry, Partial<Record<str
     },
   },
   thailand: {
+    ...countryBuyerGuideAdditionalCopy["thailand"],
     en: {
       nav: 'Plan warehouse and factory arrival',
       title: 'Shipping from China to Thailand against a warehouse receiving date',
@@ -134,6 +141,7 @@ export const countryBuyerGuideCopy: Record<BuyerGuideCountry, Partial<Record<str
     },
   },
   'united-states': {
+    ...countryBuyerGuideAdditionalCopy["united-states"],
     en: {
       nav: 'Compare delivery to a US ZIP code',
       title: 'Compare China-to-US freight quotes at the same warehouse ZIP code',
@@ -159,4 +167,4 @@ export const countryBuyerGuideCopy: Record<BuyerGuideCountry, Partial<Record<str
       reference: '美国 FMC 免用期与滞箱费用资料',
     },
   },
-};
+} satisfies Record<BuyerGuideCountry, Record<BuyerGuideLocale, BuyerGuide>>;

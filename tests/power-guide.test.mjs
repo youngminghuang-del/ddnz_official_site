@@ -10,6 +10,8 @@ import {outdoorProducts,priceAt} from '../src/features/outdoor-sourcing/catalog.
 import {powerGuideMetadata} from '../src/features/outdoor-sourcing/seo.mjs';
 import {powerGuidePath,productAlternates,localizedProductPath} from '../src/lib/productLocalization.mjs';
 import {powerScenes} from '../src/features/outdoor-sourcing/power-scenes.mjs';
+import {outdoorProductPath} from '../src/features/outdoor-sourcing/navigation.mjs';
+import {purchaseJourneyLocales,journeyCopy} from '../src/features/product-purchase/journey-copy.mjs';
 const {default:Content}=await tsImport('../src/features/outdoor-sourcing/PowerGuideContent.jsx',import.meta.url);
 const {default:DeviceCards}=await tsImport('../src/features/outdoor-sourcing/PowerDeviceLab.jsx',import.meta.url);
 test('catalogue variants have specific energy/output pairs without invented prices or boost substitutions',()=>{
@@ -46,8 +48,33 @@ test('brief handoff carries only a known model and validated load/duration',()=>
  for(const search of ['?powerModel=bad&powerLoad=10&powerHours=4','?powerModel=sanhe-st&powerLoad=-1&powerHours=4','?powerModel=sanhe-st&powerLoad=10&powerHours=169'])assert.equal(readGuideHandoff(search),null);
  assert.equal(guideHandoff(m,{status:'incomplete'}),null);
 });
-test('guide SSR, assets, language alternates and catalogue links exist in three languages',()=>{
- for(const locale of ['en','es','ar']){const html=renderToStaticMarkup(React.createElement(Content,{locale}));assert.equal((html.match(/<h1>/g)||[]).length,1);assert.ok(html.includes('id="power-guide-model"'));assert.ok(html.includes('id="appliance-plan"'));assert.ok(html.includes('id="energy-flow"'));assert.ok(html.includes('id="power-charge-model"'));assert.ok(html.includes('id="power-plan-model"'));assert.doesNotMatch(html,/NaN|undefined|\[object Object\]|16 phone charges|renewal needed/);for(const [,src]of html.matchAll(/<img[^>]*src="([^"]+)"/g))assert.ok(fs.existsSync(new URL('../public'+src,import.meta.url)));assert.equal(powerGuideMetadata(locale).path,localizedProductPath(powerGuidePath,locale));assert.equal(productAlternates(powerGuidePath).length,8);}
+test('guide SSR offers local buying and fridge entry points in every supported language',()=>{
+ for(const locale of purchaseJourneyLocales){
+  const html=renderToStaticMarkup(React.createElement(Content,{locale}));
+  assert.equal((html.match(/<h1(?:\s[^>]*)?>/g)||[]).length,1);
+  for(const id of ['appliance-plan','energy-flow','power-charge-model','power-plan-model'])assert.ok(html.includes(`id="${id}"`));
+  const quote=outdoorProductPath('/sourcing/portable-power-stations-from-china',locale)+'#bulk-quote';
+  for(const href of ['#power-device-list','#fridge-power',quote])assert.ok(html.includes(`href="${href}"`));
+  assert.match(html,/<details class="opg-example-disclosure">/);
+  assert.doesNotMatch(html,/id="power-guide-model"|href="[^"]*#bulk-quote-from-guide"/);
+  if(locale==='zh')assert.match(html,/额定容量（Wh）× 预计可用电量比例 ÷ 同时运行功率（W）/);
+  assert.doesNotMatch(html,/NaN|undefined|\[object Object\]|16 phone charges|renewal needed/);
+  for(const [,src]of html.matchAll(/<img[^>]*src="([^"]+)"/g))assert.ok(fs.existsSync(new URL('../public'+src,import.meta.url)));
+  assert.equal(powerGuideMetadata(locale).path,outdoorProductPath(powerGuidePath,locale));
+  assert.equal(productAlternates(powerGuidePath).length,8);
+ }
+});
+
+test('new sizing, model quotation and kitchen entry copy resolves for every new locale',()=>{
+ for(const locale of purchaseJourneyLocales.filter(lang=>lang!=='en'&&lang!=='zh')){
+  for(const [domain,keys] of [
+   ['power',['sizingTitle','fridgeOnly','quoteLoad','quoteModel','market','guide_formula']],
+   ['kitchen',['kitchenTitle','useReference','cafeTitle','restockAction','coffeeKnown','iceSiteQuote']],
+  ])for(const key of keys){
+   const localized=journeyCopy(locale,domain)(key,'');
+   assert.ok(localized,`${locale}/${domain}/${key}`);
+  }
+ }
 });
 
 test('load-plan notes persist separately without truncating existing buyer notes',()=>{const b=emptyBrief();b.form.notes='x'.repeat(1200);b.guideNote='Power plan: 3HZ-300ST; simultaneous AC load 25W; target 4h.';const d=normalizeBrief(b);assert.equal(d.form.notes.length,1200);assert.equal(d.guideNote,b.guideNote);assert.ok(buildOutdoorPayload(d).message.includes(b.guideNote));});

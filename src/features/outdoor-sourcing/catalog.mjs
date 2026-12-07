@@ -4,7 +4,7 @@ import powerThaiLabels from './guide-th.json' with {type:'json'};
 import {outdoorThaiLabels, outdoorThaiProducts} from './thai-copy.mjs';
 import {translatedText,localeCode} from '../site-localization/translate.mjs';
 export { outdoorPath as OUTDOOR_PATH } from '../../lib/productLocalization.mjs';
-export const L = (en, es, ar) => ({en, es, ar});
+export const L = (en, es, ar, zh = '') => zh ? {en, es, ar, zh} : {en, es, ar};
 export function copy(value, locale = 'en') {
  const source = typeof value === 'string' ? value : value?.en || '';
  return value?.[localeCode(locale)] || (locale === 'th'

@@ -141,7 +141,7 @@ export default function ThaiFreightPage({locale='th',breadcrumbs}:{locale?:'th'|
           {(vi?c.chapters:chapters).map(([id, label]) => <a key={id} href={'#' + id}>{label}</a>)}
         </nav>
         <ThaiQuoteScenarios vi={vi} />
-        {buyerGuide && <CountryBuyerGuide country="thailand" locale={locale} prefix="/th"/>}
+        {buyerGuide && <CountryBuyerGuide country="thailand" locale={locale} prefix={vi ? "/vi" : "/th"}/>}
         {vi?<VietnameseFreightRates market={{country:'thailand',name:c.name,port:'Laem Chabang'}}/>:<ThaiFreightRates />}
         <section id="routes" className="gulf-section">
           <h2>{vi?c.routesHeading:'เลือกวิธีขนส่งและจุดส่งมอบก่อนเทียบราคา'}</h2>

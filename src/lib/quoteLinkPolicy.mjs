@@ -91,7 +91,11 @@ export function quoteParamsForLocation(search, path) {
 }
 export function navigateQuoteContext(value) {
   const props = quoteLinkProps(value);
-  if (props['data-quote-context']) saveQuoteContext(props.href, JSON.parse(props['data-quote-context']));
+  if (props['data-quote-context']) {
+    const context = JSON.parse(props['data-quote-context']);
+    if (!context.entryPage && typeof window !== 'undefined') context.entryPage = window.location.pathname;
+    saveQuoteContext(props.href, context);
+  }
   return props.href;
 }
 export function captureQuoteLink(event) {

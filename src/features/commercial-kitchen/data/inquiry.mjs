@@ -91,7 +91,7 @@ export function buildDraftLinks(payload){
 
 export function formspreeBody(payload,sourceFields={}){
  const body=new URLSearchParams({name:payload.name,email:payload.email,_subject:payload.subject,message:payload.message});
- for(const field of ['Landing_Page','Inquiry_Entry_Page','Current_Page','First_Referrer_Host']){
+ for(const field of ['Landing_Page','Inquiry_Entry_Page','Current_Page','First_Referrer_Host','Product_Category','Lead_Source']){
   if(sourceFields[field])body.set(field,sourceFields[field]);
  }
  return body;

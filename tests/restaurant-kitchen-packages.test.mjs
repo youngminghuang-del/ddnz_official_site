@@ -70,7 +70,7 @@ test('complete plan downloads are gated by a qualified two-step lead form', asyn
   for (const phrase of ['STEP {step} OF 2', 'Destination country', 'Project stage', 'Business email', 'WhatsApp or phone', 'Unlock my complete plan']) {
     assert.match(page, new RegExp(phrase.replace(/[{}]/g, '\\$&')));
   }
-  assert.match(page, /submitInquiry\(planLeadPayload\(lead, scenario\), \{ sourceFields: directInquirySourceFields\(\) \}\)/);
+  assert.match(page, /submitInquiry\(planLeadPayload\(lead, scenario\), \{ sourceFields: directKitchenInquirySourceFields\('restaurant_kitchen_packages'\) \}\)/);
   assert.match(page, /const unlocked = status === 'success' \|\| status === 'preview'/);
   assert.match(page, /href=\{scenario\.download\}/);
   assert.match(page, /lead\.whatsapp\.replace\(\/\\D\/g, ''\)\.length < 7/);

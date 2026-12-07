@@ -1,3 +1,4 @@
+import { journeyCopy } from '../product-purchase/journey-copy.mjs';
 import type { ReactNode } from 'react';
 import { vietnameseHomeLink } from '../vietnamese-preview/homeLocale';
 import { vietnameseCoffeeSelection } from './vi.mjs';
@@ -20,14 +21,44 @@ const machineTypes = [
   { key: 'automatic', image: 'f11-big-plus.webp', modelIds: ['coffee-f11-big-plus'] },
 ] as const;
 
+const coffeeBuying = {
+  en: {
+    quick: 'Jump to a known model',
+    before: 'What to include for a model quote',
+    prepare: 'Share the destination, order quantity and power available at the counter. Confirm the water feed or tank, drainage and clearance for service. Add the grinder and water filter if they belong in the same order.',
+    modelDifferences: [
+      'For one service point, compare a plumbed machine with a tank configuration. Confirm how the machine will be refilled and cleaned.',
+      'For a staffed counter, compare two brewing groups, steam-boiler capacity and the electrical circuit available at the site.',
+      'For self-service, check the drink menu, cleaning workflow and access to the water and grounds containers.',
+    ],
+  },
+  zh: {
+    quick: '已有型号，直接看配置',
+    before: '按型号询价要提供什么',
+    prepare: '先给目的市场、拟采购台数和吧台可用电源。核对直连水源或水箱、排水和检修空间。如需磨豆机、净水设备同单报价，也一起注明。',
+    modelDifferences: [
+      '单个出杯点先比较直连水源和水箱款，核对日常补水与清洁是否方便。',
+      '有人操作的忙碌吧台，重点核对双冲煮头、蒸汽锅炉容量和现场供电回路。',
+      '自助场景先核对可出饮品、日常清洁流程及水箱和咖啡渣盒的操作空间。',
+    ],
+  },
+};
+const quickCoffeeModels = ['coffee-fr-e139', 'CK-129', 'coffee-ky168', 'coffee-f11-big-plus'];
+
 export default function CoffeeContent({ locale = 'en', breadcrumbs }: { locale?: string; breadcrumbs?: ReactNode }) {
   const lang = locale === 'zh-cn' ? 'zh' : locale;
   const copy = coffeeCopy(lang);
+  const t = journeyCopy(lang, 'kitchen');
+  const buying = {
+    quick: t('coffeeKnown',coffeeBuying.en.quick,coffeeBuying.zh.quick),
+    before: t('coffeeBefore',coffeeBuying.en.before,coffeeBuying.zh.before),
+    prepare: t('coffeePrepare',coffeeBuying.en.prepare,coffeeBuying.zh.prepare),
+  };
   const selection = lang === 'vi' ? vietnameseCoffeeSelection : lang === 'th' ? thaiCoffeeSelection : selectionCopy[lang as keyof typeof selectionCopy] ?? selectionCopy.en;
-  const groups = machineTypes.map(({ key, image, modelIds }) => ({
+  const groups = machineTypes.map(({ key, image, modelIds }, index) => ({
     id: `coffee-type-${key}`,
     title: selection[key][0],
-    description: selection[key][1],
+    description: t(`coffee_${key}`,coffeeBuying.en.modelDifferences[index],coffeeBuying.zh.modelDifferences[index]),
     image,
     modelIds,
   }));
@@ -40,6 +71,7 @@ export default function CoffeeContent({ locale = 'en', breadcrumbs }: { locale?:
           <CatalogueHeroHeading text={copy.title} language={lang} />
           <p>{copy.intro}</p>
           <a className="coffee-cta" href="#coffee-types">{selection.action} ↓</a>
+          <a className="coffee-selected-link coffee-known-model" href="#coffee-known-models">{buying.quick} ↓</a>
         </div>
         <CatalogueHeroMedia src="/images/product-series/ky-168-product-v2.webp" alt="KY-168" language={lang} label="KY-168" />
       </section>
@@ -67,6 +99,14 @@ export default function CoffeeContent({ locale = 'en', breadcrumbs }: { locale?:
           ))}
         </ul>
         <a className="coffee-selected-link" href="#coffee-model-request">{seriesCopy(lang).selected} ↓</a>
+      </section>
+
+      <section className="coffee-plan buyer-page-depth" id="coffee-known-models" aria-labelledby="coffee-known-title">
+        <h2 id="coffee-known-title">{buying.quick}</h2>
+        <nav className="coffee-model-shortcuts" aria-label={buying.quick}>
+          {quickCoffeeModels.map(id => <a key={id} href={`#series-model-${id}`}>{coffeeModels.find(model => model.id === id)?.model} <span aria-hidden="true">↓</span></a>)}
+        </nav>
+        <h3>{buying.before}</h3><p>{buying.prepare}</p>
       </section>
 
       <ProductSeries family="coffee" locale={lang} emitSchema={lang!=='th'&&lang!=='vi'} standalone canonicalPath={coffeePath + '/'} catalogueGroups={groups} />
