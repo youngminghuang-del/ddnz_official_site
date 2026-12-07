@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { journeyCopy } from '../src/features/product-purchase/journey-copy.mjs';
 import fs from 'node:fs';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -54,7 +55,11 @@ for (const locale of ['es', 'ar']) {
     assert.equal((html.match(/data-reference-cny=/g) || []).length, 8);
     assert.equal((html.match(/<h1>/g) || []).length, 1);
     assert.match(html, new RegExp(`lang="${locale}" dir="${t.dir}"`));
-    assert.ok(text.includes(t.ui.heading));
+    assert.ok(text.includes(journeyCopy(locale, 'kitchen')('kitchenTitle', '')));
+    for (const target of ['/sourcing/restaurant-project-equipment/', '/sourcing/kitchen-equipment-for-distributors/']) {
+      assert.ok(html.includes(`href="/${locale}${target}"`));
+    }
+    assert.ok(html.includes('href="#single-equipment"'));
     assert.ok(text.includes(t.ui.emptyList));
     assert.ok(text.includes(t.ui.productionHelp));
     assert.ok(!text.includes(t.ui.previewHelp));

@@ -1,3 +1,4 @@
+import { journeyCopy } from '../product-purchase/journey-copy.mjs';
 import React from 'react';
 import CafeStationPlan from './CafeStationPlan.jsx';
 
@@ -23,13 +24,22 @@ const projectReference = {
 };
 
 export default function KitchenProjectBriefStart({ locale, onUse }) {
-  const c = projectReference[locale];
+  const t = journeyCopy(locale, 'kitchen');
+  const c = {
+    title: t('projectStart',projectReference.en.title,projectReference.zh.title),
+    intro: t('projectConditions',projectReference.en.intro,projectReference.zh.intro),
+    label: t('useReference',projectReference.en.label,projectReference.zh.label),
+    cases: projectReference.en.cases.map(([title,description],index)=>[
+      t(index===0?'cafeCase':'takeawayCase',title,projectReference.zh.cases[index][0]),
+      t(index===0?'cafeBrief':'takeawayBrief',description,projectReference.zh.cases[index][1]),
+    ]),
+  };
   return <section id="project-brief-start" className="buyer-reading buyer-page-depth" aria-labelledby="project-brief-start-title">
     <h2 id="project-brief-start-title">{c.title}</h2><p>{c.intro}</p>
     <div className="buyer-page-depth-grid">
       {c.cases.map(([title, description], index) => <article key={title}>
         <h3>{title}</h3><p>{description}</p>
-        {index === 0 && <a href="#cafe-station-plan" className="buyer-secondary cafe-plan-jump">{locale === 'zh' ? '查看吧台分区' : 'See the counter layout'} <span aria-hidden="true">↓</span></a>}
+        {index === 0 && <a href="#cafe-station-plan" className="buyer-secondary cafe-plan-jump">{t('seeCounter','See the counter layout','查看吧台分区')} <span aria-hidden="true">↓</span></a>}
         <a href="#buyer-brief" className="buyer-secondary" onClick={() => onUse(`${title}\n${description}`)}>{c.label} <span aria-hidden="true">↓</span></a>
       </article>)}
     </div>

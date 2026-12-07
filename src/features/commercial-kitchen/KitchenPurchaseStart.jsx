@@ -1,3 +1,6 @@
+import { journeyCopy } from '../product-purchase/journey-copy.mjs';
+import { vietnameseHomePath } from '../vietnamese-preview/homeLocale';
+import { localizedProductPath } from '../../lib/productLocalization.mjs';
 import React from 'react';
 import PurchaseHero from '../product-purchase/PurchaseHero.jsx';
 import { kitchenPurchaseOverview } from './data/purchaseOverview.mjs';
@@ -9,9 +12,23 @@ const single = [
 ];
 
 export default function KitchenPurchaseStart({ locale = 'en' }) {
-  const zh = locale === 'zh' || locale === 'zh-cn';
-  const copy = kitchenPurchaseOverview[zh ? 'zh' : 'en'];
-  const link = path => path.startsWith('#') || !zh ? path : `/zh-cn${path}`;
+  const t = journeyCopy(locale, 'kitchen');
+  const { en, zh } = kitchenPurchaseOverview;
+  const group = (name, keys) => keys.map((key,index)=>t(key,en[name][index],zh[name][index]));
+  const copy = {
+    heading:t('kitchenTitle',en.heading,zh.heading),intro:t('kitchenIntro',en.intro,zh.intro),
+    image:t('kitchenImage',en.image,zh.image),pathsLabel:t('kitchenPaths',en.pathsLabel,zh.pathsLabel),
+    area:en.area.map(([title,note,path],index)=>[
+      t(['projectTask','dealerTask','singleTask'][index],title,zh.area[index][0]),
+      t(['projectTaskNote','dealerTaskNote','singleTaskNote'][index],note,zh.area[index][1]),path,
+    ]),
+    project:group('project',['projectHeading','projectNote','projectPrep','projectAction']),
+    dealer:group('dealer',['dealerHeading','dealerNote','dealerPrep','dealerAction']),
+    individual:group('individual',['singleHeading','singleNote','coffeeCompare','iceCompare','allModels']),
+    coffee:group('coffee',['coffeeModel','coffeeSpec','coffeeCheck']),
+    ice:group('ice',['iceModel','iceSpec','iceCheck']),
+  };
+  const link = path => path.startsWith('#') ? path : locale==='vi' ? vietnameseHomePath(path) : localizedProductPath(path,locale);
   const briefs = [
     [copy.project, `${link(copy.area[0][2])}#buyer-brief`],
     [copy.dealer, `${link(copy.area[1][2])}#dealer-starter-plans`],

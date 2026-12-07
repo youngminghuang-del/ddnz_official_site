@@ -2,21 +2,18 @@ import {vietnameseHomeLink} from '../vietnamese-preview/homeLocale';
 import { ThaiBreadcrumbs } from '../thai-preview/pageIdentity';
 import { thaiRoutes } from '../thai-preview/routes.mjs';
 import KitchenRetailReferences from './components/KitchenRetailReferences';
-import { ChineseKitchenSupport, chineseDealerPriceHref, chineseProjectPlanningHref } from './components/ChineseKitchenSupport';
+import { ChineseKitchenSupport, chineseDealerPriceHref } from './components/ChineseKitchenSupport';
 import ChineseCookingDirectory from './ChineseCookingDirectory';
 import { chineseCookingModelLinks } from './data/inductionPage.mjs';
 import { localizedProductPath } from '../../lib/productLocalization.mjs';
 import { coffeeEquipmentPath } from './data/catalogueNavigation.mjs';
 import KitchenPurchaseStart from './KitchenPurchaseStart.jsx';
-import { kitchenPurchasePaths } from './data/purchase-paths.mjs';
-import { purchaseFlow } from './locales/purchase-flow.mjs';
 import ProgressiveSection,{experienceCopy,revealDisclosureTarget} from '../product-experience/ProgressiveSection';
 import CoffeeDirectory from '../coffee/CoffeeDirectory';
 import ProductSeries,{SeriesEntry} from '../product-series/ProductSeries';
 import KitchenManufacturing from './KitchenManufacturing';
 import EquipmentBuyingSupport from '../equipment-buying-support/EquipmentBuyingSupport';
 import InductionCatalogue, {InductionEntry} from './components/InductionCatalogue';
-import CatalogueHeroMedia, { kitchenHeroLabels } from '../../components/catalogue-hero/CatalogueHeroMedia';
 import GulfKitchenPlanning, { GulfKitchenEntry } from './components/GulfKitchenPlanning.jsx';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -37,8 +34,6 @@ export default function LocalizedKitchenContent({ locale, activeAnchor = '', ini
   const t = kitchenCopy(locale), u = t.ui;
   const vi=locale==='vi';
   const chinese = locale === 'zh' || locale === 'zh-cn';
-  const flow = purchaseFlow[locale === 'zh-cn' ? 'zh' : locale];
-  const purchaseLabels = [flow.individual, flow.dealer, flow.project];
   const products = useMemo(() => getLocalizedKitchenProducts(locale), [locale]);
   const assortments = useMemo(() => getLocalizedKitchenAssortments(locale), [locale]);
   const [visibleModels, setVisibleModels] = useState(8);
@@ -198,20 +193,12 @@ export default function LocalizedKitchenContent({ locale, activeAnchor = '', ini
       {(locale==='th'||vi) && <span id="commercial-kitchen-top" />}
       {locale==='th' ? <ThaiBreadcrumbs route={thaiRoutes.kitchen} className="kitchen-breadcrumb wrap" /> :
       <nav className="kitchen-breadcrumb wrap" aria-label={u.breadcrumb}><ol><li><a href={`/${locale === 'zh' ? 'zh-cn' : locale}/`}>{u.home}</a></li><li aria-current="page">{u.pageLabel}</li></ol></nav>}
-      {chinese ? <KitchenPurchaseStart locale="zh" /> : <section className="hero wrap catalogue-hero">
-        <div className="hero-copy"><p className="eyebrow">{u.audience}</p><h1>{u.heading}<br/><em>{u.emphasis}</em></h1><p className="hero-description"><IsolatedText>{[u.intro, flow.intro].filter(Boolean).join(' ')}</IsolatedText></p>
-          <nav className="kitchen-purchase-paths kitchen-purchase-illustrated" aria-label={flow.nav}>
-            {kitchenPurchasePaths.map((item, index) => {
-              const inPage = item.href.startsWith('#');
-              return <a key={item.href} {...(inPage ? {href:item.href} : vi ? vietnameseHomeLink(item.href) : {href:localizedProductPath(item.href, locale)})}>
-                <img src={item.image} alt="" width="64" height="48" decoding="async"/>
-                <div><strong>{purchaseLabels[index]}</strong></div>
-                <span aria-hidden="true">{inPage ? '↓' : locale === 'ar' ? '↖' : '↗'}</span>
-              </a>;
-            })}
-          </nav>{locale==='th' && <a className="text-link" href={thaiRoutes.induction}>ดูแค็ตตาล็อกเตาแม่เหล็กไฟฟ้าเชิงพาณิชย์ ↗</a>}<div className="markets">{Object.values(t.countries).map(country => <span key={country}>{country}</span>)}</div><GulfKitchenEntry locale={locale} href={chinese ? chineseProjectPlanningHref : undefined}/></div>
-        <CatalogueHeroMedia src="/commercial-kitchen-media/kitchen-hero.webp" alt={u.heroAlt} scene language={locale} items={['ice-49-studio-v2.png','ZH-8A.webp','juice-1200.webp'].map((image,i)=>({src:'/commercial-kitchen-media/'+image,label:kitchenHeroLabels[locale==='zh-cn'?'zh':locale][i],href:'#commercial-kitchen-equipment'}))}/>
- </section>}
+      <KitchenPurchaseStart locale={locale} />
+      {!chinese && <div className="wrap">
+        {locale==='th' && <a className="text-link" href={thaiRoutes.induction}>ดูแค็ตตาล็อกเตาแม่เหล็กไฟฟ้าเชิงพาณิชย์ ↗</a>}
+        <div className="markets">{Object.values(t.countries).map(country => <span key={country}>{country}</span>)}</div>
+        <GulfKitchenEntry locale={locale}/>
+      </div>}
       <section className="section wrap" id="commercial-kitchen-equipment" tabIndex={-1} aria-labelledby="localized-catalog-title">
         <div className="section-heading"><div><p className="eyebrow">{u.equipment}</p><h2 id="localized-catalog-title">{u.catalogTitle}</h2></div><p>{u.catalogHelp}</p></div>
         {chinese && <p className="mb-4">

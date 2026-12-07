@@ -1,3 +1,4 @@
+import { journeyCopy } from '../product-purchase/journey-copy.mjs';
 import type { ReactNode } from 'react';
 import { vietnameseHomeLink } from '../vietnamese-preview/homeLocale';
 import { vietnameseCoffeeSelection } from './vi.mjs';
@@ -47,12 +48,17 @@ const quickCoffeeModels = ['coffee-fr-e139', 'CK-129', 'coffee-ky168', 'coffee-f
 export default function CoffeeContent({ locale = 'en', breadcrumbs }: { locale?: string; breadcrumbs?: ReactNode }) {
   const lang = locale === 'zh-cn' ? 'zh' : locale;
   const copy = coffeeCopy(lang);
-  const buying = lang === 'en' || lang === 'zh' ? coffeeBuying[lang] : null;
+  const t = journeyCopy(lang, 'kitchen');
+  const buying = {
+    quick: t('coffeeKnown',coffeeBuying.en.quick,coffeeBuying.zh.quick),
+    before: t('coffeeBefore',coffeeBuying.en.before,coffeeBuying.zh.before),
+    prepare: t('coffeePrepare',coffeeBuying.en.prepare,coffeeBuying.zh.prepare),
+  };
   const selection = lang === 'vi' ? vietnameseCoffeeSelection : lang === 'th' ? thaiCoffeeSelection : selectionCopy[lang as keyof typeof selectionCopy] ?? selectionCopy.en;
   const groups = machineTypes.map(({ key, image, modelIds }, index) => ({
     id: `coffee-type-${key}`,
     title: selection[key][0],
-    description: buying?.modelDifferences[index] ?? selection[key][1],
+    description: t(`coffee_${key}`,coffeeBuying.en.modelDifferences[index],coffeeBuying.zh.modelDifferences[index]),
     image,
     modelIds,
   }));
@@ -65,7 +71,7 @@ export default function CoffeeContent({ locale = 'en', breadcrumbs }: { locale?:
           <CatalogueHeroHeading text={copy.title} language={lang} />
           <p>{copy.intro}</p>
           <a className="coffee-cta" href="#coffee-types">{selection.action} ↓</a>
-          {buying && <a className="coffee-selected-link coffee-known-model" href="#coffee-known-models">{buying.quick} ↓</a>}
+          <a className="coffee-selected-link coffee-known-model" href="#coffee-known-models">{buying.quick} ↓</a>
         </div>
         <CatalogueHeroMedia src="/images/product-series/ky-168-product-v2.webp" alt="KY-168" language={lang} label="KY-168" />
       </section>
@@ -95,13 +101,13 @@ export default function CoffeeContent({ locale = 'en', breadcrumbs }: { locale?:
         <a className="coffee-selected-link" href="#coffee-model-request">{seriesCopy(lang).selected} ↓</a>
       </section>
 
-      {buying && <section className="coffee-plan buyer-page-depth" id="coffee-known-models" aria-labelledby="coffee-known-title">
+      <section className="coffee-plan buyer-page-depth" id="coffee-known-models" aria-labelledby="coffee-known-title">
         <h2 id="coffee-known-title">{buying.quick}</h2>
         <nav className="coffee-model-shortcuts" aria-label={buying.quick}>
           {quickCoffeeModels.map(id => <a key={id} href={`#series-model-${id}`}>{coffeeModels.find(model => model.id === id)?.model} <span aria-hidden="true">↓</span></a>)}
         </nav>
         <h3>{buying.before}</h3><p>{buying.prepare}</p>
-      </section>}
+      </section>
 
       <ProductSeries family="coffee" locale={lang} emitSchema={lang!=='th'&&lang!=='vi'} standalone canonicalPath={coffeePath + '/'} catalogueGroups={groups} />
 

@@ -1,3 +1,4 @@
+import { journeyCopy } from '../product-purchase/journey-copy.mjs';
 import React, { useState } from 'react';
 import { ArrowDown, ArrowUpRight, Plus, Check } from 'lucide-react';
 import { copy } from './catalog.mjs';
@@ -11,7 +12,7 @@ const exampleTitles = {
   en: { camp: 'Camping lights and charging', work: 'Mobile office', stall: 'Event stall' },
   zh: { camp: '露营照明与充电', work: '移动办公', stall: '活动摊位' },
 };
-export const powerExampleTitle = (id, locale) => exampleTitles[locale]?.[id];
+export const powerExampleTitle = (id, locale) => journeyCopy(locale, 'power')(`scene_${id}`, exampleTitles.en[id], exampleTitles.zh[id]);
 
 export default function PowerSceneHero({ locale, sceneId, model, rows, onScenario, onModel, onEditRow, onAction=()=>{}, catalogue, onApplyExample, appliedExample }) {
   const c = value => copy(value, locale), t = key => c(sceneCopy[key]), g = key => c(guideUI[key]);
@@ -22,6 +23,7 @@ export default function PowerSceneHero({ locale, sceneId, model, rows, onScenari
   const f = n => Number(n).toLocaleString(locale, { maximumFractionDigits: 1 });
   const name = id => id === 'power' ? t('power') : c(devices.find(d => d.id === id).name);
   const zh = locale === 'zh';
+  const j = journeyCopy(locale, 'power');
   const title = id => example ? powerExampleTitle(id, locale) : c(powerScene(id).label);
   const exampleDevices = example?.rows.filter(item => item.on).map(item => name(item.id));
   return <section className={'opg-scene-hero'+(example?' opg-scene-examples':'')}>
@@ -41,12 +43,12 @@ export default function PowerSceneHero({ locale, sceneId, model, rows, onScenari
           {row && <strong className="opg-hotspot-load"><bdi>{f(numberInput(row.watts))} W × {row.count}</bdi></strong>}
         </div>
         <button className="opg-example-apply" type="button" onClick={() => onApplyExample(scene.id)}>
-          <Plus size={16} aria-hidden="true" /> {zh ? '将这个示例填入估算' : 'Apply this example'}
+          <Plus size={16} aria-hidden="true" /> {j('applyExample', 'Apply this example', '将这个示例填入估算')}
         </button>
         <p className="opg-example-status" role="status">{appliedExample === scene.id
-          ? (zh ? '已填入示例设备和时长，可继续编辑。' : 'Example devices and hours are in your estimate. You can edit them.')
-          : (zh ? '应用示例会替换当前设备和时长。' : 'Applying the example replaces the current devices and hours.')}</p>
-        {appliedExample === scene.id && <a className="opg-buying-link" href="#power-device-list">{zh ? '查看并编辑设备' : 'Edit the appliance list'} <ArrowDown size={16} aria-hidden="true" /></a>}
+          ? j('exampleApplied', 'Example devices and hours are in your estimate. You can edit them.', '已填入示例设备和时长，可继续编辑。')
+          : j('exampleReplaces', 'Applying the example replaces the current devices and hours.', '应用示例会替换当前设备和时长。')}</p>
+        {appliedExample === scene.id && <a className="opg-buying-link" href="#power-device-list">{j('editAppliances', 'Edit the appliance list', '查看并编辑设备')} <ArrowDown size={16} aria-hidden="true" /></a>}
       </div> : <div className="opg-scene-sidebar">
         <div id="power-scene-detail" className="opg-scene-detail" aria-live="polite"><p className="ods-eyebrow">{active.id === 'power' ? t('power') : t('inspect')}</p><h3>{active.id === 'power' ? t('powerTitle') : c(device.name)}</h3><p>{active.id === 'power' ? t('powerNote') : t('deviceNote')}</p>{row ? <><strong className="opg-hotspot-load"><bdi>{numberInput(row.watts) === null ? '—' : f(numberInput(row.watts))} W × {row.count || '—'}</bdi></strong><button type="button" className={'opg-hotspot-add' + (row.on ? ' is-added' : '')} aria-pressed={row.on} onClick={() => onEditRow(row.id, 'on', !row.on)}>{row.on ? <Check size={18}/> : <Plus size={18}/>} {t(row.on ? 'remove' : 'add')}</button></> : null}<a href="#appliance-plan" className="ods-text-link">{t('edit')} <ArrowDown size={16}/></a></div>
         <div className="opg-scene-reference"><label className="ods-field"><span>{t('reference')}</span><select id="power-guide-model" value={model.id} onChange={e => onModel(e.target.value)}>{powerModels.map(p => <option key={p.id} value={p.id}>{p.model}</option>)}</select></label><div className="opg-scene-product"><img src={media + model.image} alt={model.model} width="200" height="160"/><div><strong><bdi>{f(model.wh)} <small>Wh</small></bdi></strong><strong><bdi>{f(model.watts)} <small>W</small></bdi></strong></div></div><a className="ods-text-link" href={catalogue + '#product-' + model.id}>{g('catalogue')} <ArrowUpRight size={16}/></a></div>

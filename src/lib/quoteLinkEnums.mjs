@@ -285,6 +285,7 @@ export const QUOTE_ENUMS = Object.freeze({
     "Insulated Coolers",
     "Mixed-SKU Retail Packing",
     "Outdoor and Portable Refrigeration, Accessories and Power",
+    "Portable power stations",
     "Protection and Mounting",
     "Protection and Mounting, Supplier Verification and Control",
     "Screen protectors",

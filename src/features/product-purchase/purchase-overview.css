@@ -101,7 +101,7 @@
 .power-hero-views button[data-view='outputs'] img { object-fit: cover; object-position: center; }
 .power-comparison-image { position: relative; display: grid; place-items: center; min-height: 105px; margin: -2px -2px 8px; background: #e6ebe7; }
 .power-comparison-image img { width: 104px; height: 104px; object-fit: contain; mix-blend-mode: multiply; }
-.power-comparison-image span { position: absolute; bottom: 3px; right: 4px; padding: 2px 4px; background: #f8faf9; color: #3c534b; font-size: .66rem; line-height: 1.25; }
+.power-comparison-image span { position: absolute; bottom: 3px; inset-inline-end: 4px; padding: 2px 4px; background: #f8faf9; color: #3c534b; font-size: .66rem; line-height: 1.25; }
 
 .fridge-estimate-entry { --fridge-ink: #173a31; --fridge-line: #bbcec5; }
 .fridge-estimate-instructions { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 12px; }
@@ -162,3 +162,6 @@
   .power-catalogue-page .power-hero-views button { flex-direction: column; padding: 3px 1px 5px; }
   .power-hero-views img { width: 24px; height: 24px; }
 }
+
+[dir="rtl"] :is(.fridge-port-photo, .power-hero-stage) { direction: ltr; }
+.power-hero-views button span { white-space: normal; overflow-wrap: anywhere; }

@@ -1,3 +1,4 @@
+import { journeyCopy } from '../product-purchase/journey-copy.mjs';
 import KitchenProjectBriefStart from './KitchenProjectBriefStart.jsx';
 import { ThaiBreadcrumbs } from '../thai-preview/pageIdentity';
 import { thaiInternalLink } from '../thai-preview/routes.mjs';
@@ -30,7 +31,8 @@ export function BuyerBriefForm({ guide, locale = 'en', starter = '', onRemoveSta
   const firstField = page.fields[0].key;
   const needsOwnBrief = guide.id === 'restaurant-projects' || !starter;
   const seeded = orderIntent && input.stage === undefined ? { ...input, stage: orderIntent } : input;
-  const referenceLabel = guide.id === 'restaurant-projects' ? (lang === 'zh' ? '项目配置参考' : 'Project equipment reference') : dealerStarterCopy[lang]?.[9];
+  const t = journeyCopy(lang, 'kitchen');
+  const referenceLabel = guide.id === 'restaurant-projects' ? t('projectReference','Project equipment reference','项目配置参考') : dealerStarterCopy[lang]?.[9] ?? t('trialOrder','Trial order','试单');
   const payload = buildBuyerPayload(guide, lang, seeded, starter && `${referenceLabel}\n${starter}`);
   function change(key, value) { setInput(previous => ({ ...previous, [key]: value })); setErrors(previous => ({ ...previous, [key]: undefined })); if (status !== 'submitting') setStatus('idle'); }
   async function submit(event) {
@@ -58,7 +60,7 @@ export function BuyerBriefForm({ guide, locale = 'en', starter = '', onRemoveSta
   </label>;
   return <section className="buyer-brief" id="buyer-brief" tabIndex={-1}><div className="buyer-section-heading"><h2>{copy.briefTitle}</h2><p>{copy.briefIntro}</p></div>
     {initialCountry === 'Indonesia' && <p lang="id">Isi kebutuhan proyek dalam bahasa Indonesia. Cantumkan kota, menu, daftar alat, ukuran ruang dan target pembukaan. Jika ada denah daring, sertakan tautannya.</p>}
-    {starter && <div className="dealer-plan-current" aria-live="polite"><p>{starter}</p><button type="button" className="buyer-text-button" onClick={onRemoveStarter}>{guide.id === 'restaurant-projects' ? (lang === 'zh' ? '移除配置参考' : 'Remove project reference') : dealerStarterCopy[lang]?.[8]}</button></div>}
+    {starter && <div className="dealer-plan-current" aria-live="polite"><p>{starter}</p><button type="button" className="buyer-text-button" onClick={onRemoveStarter}>{guide.id === 'restaurant-projects' ? t('removeReference','Remove project reference','移除配置参考') : dealerStarterCopy[lang]?.[8] ?? t('removeReference','Remove reference','移除配置参考')}</button></div>}
     <form className="buyer-form" method="post" noValidate onSubmit={submit}>
       <fieldset disabled={!ready || status === 'submitting'}>
         {field('name', f.name, { required: true, max: 100 })}{field('email', f.email, { required: true, type: 'email', max: 254 })}
@@ -112,7 +114,7 @@ export default function BuyerGuideContent({ guide, modelQuery = '', locale = 'en
   const [starter, setStarter] = useState('');
   const [buyingTarget, setBuyingTarget] = useState('');
   const [orderIntent, setOrderIntent] = useState('');
-  const bilingual = lang === 'en' || lang === 'zh';
+  const t = journeyCopy(lang, 'kitchen');
   const isDealer = guide.id === 'kitchen-distributors' && Boolean(dealerStarterCopy[lang]);
   const thai = lang === 'th', vi = lang === 'vi';
   const localPath = path => vi ? vietnameseHomePath(path) : localizedProductPath(path,lang);
@@ -134,29 +136,29 @@ export default function BuyerGuideContent({ guide, modelQuery = '', locale = 'en
       href: index === 1 && !isProject ? localPath(kitchenPackagePath) : task.href,
     }));
   }
-  const projectReference = guide.id === 'restaurant-projects' && bilingual;
+  const projectReference = guide.id === 'restaurant-projects';
   if (projectReference) {
     tasks = tasks.map((task, index) => index === 0 ? {
-      ...task, label: lang === 'zh' ? '提交已有设备单' : 'Quote an existing equipment list',
-      description: lang === 'zh' ? '按台数、安装条件和目的市场询价。' : 'Include units, installation conditions and destination.',
+      ...task, label: t('quoteList','Quote an existing equipment list','提交已有设备单'),
+      description: t('quoteListIntro','Include units, installation conditions and destination.','按台数、安装条件和目的市场询价。'),
     } : {
-      ...task, href: '#project-brief-start', label: lang === 'zh' ? '按菜单整理项目需求' : 'Start from your menu',
-      description: lang === 'zh' ? '对照吧台或外卖厨房参考，先填已知条件。' : 'Use a café or takeaway reference to prepare your site brief.',
+      ...task, href: '#project-brief-start', label: t('fromMenu','Start from your menu','按菜单整理项目需求'),
+      description: t('fromMenuIntro','Use a café or takeaway reference to prepare your site brief.','对照吧台或外卖厨房参考，先填已知条件。'),
     });
   }
-  if (isDealer && bilingual) {
+  if (isDealer) {
     tasks = tasks.map((task, index) => ({ ...task, ...(index === 0 ? {
-      intent: lang === 'zh' ? '试单' : 'Trial order',
-      description: lang === 'zh' ? '先选参考组合，逐型号修改数量。' : 'Choose a starter assortment and edit each quantity.',
+      intent: t('trialOrder','Trial order','试单'),
+      description: t('trialIntro','Choose a starter assortment and edit each quantity.','先选参考组合，逐型号修改数量。'),
     } : index === 1 ? {
-      intent: lang === 'zh' ? '经销补货' : 'Replenishment',
-      label: lang === 'zh' ? '按原型号补货' : 'Restock by model number',
-      description: lang === 'zh' ? '提交原型号、数量和需要续购的备件。' : 'Send model numbers, quantities and repeat spare parts.',
+      intent: t('replenishment','Replenishment','经销补货'),
+      label: t('restockByModel','Restock by model number','按原型号补货'),
+      description: t('restockIntro','Send model numbers, quantities and repeat spare parts.','提交原型号、数量和需要续购的备件。'),
     } : {}) }));
   }
   function useStarter(selection) {
     setStarter(selection);
-    if (isDealer && bilingual) setOrderIntent(lang === 'zh' ? '试单' : 'Trial order');
+    if (isDealer) setOrderIntent(t('trialOrder','Trial order','试单'));
     focusBrief();
   }
   function useBuyingTarget(target) {
@@ -177,17 +179,15 @@ export default function BuyerGuideContent({ guide, modelQuery = '', locale = 'en
   const rangeSuffix = (vi ? rangeLink.hrefLang==='vi' : hasProductTranslation(buyerGroupPath(guide.group),lang)) ? '' : ` (${copy.english})`;
   const rangeDetails = guide.group === 'kitchen' ? range + '#commercial-kitchen-equipment' : localPath('/screen-protectors/compare');
   const faqBlock = <section className="buyer-faq"><h2>{copy.faqTitle}</h2>{page.faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}<a className="buyer-secondary" href={thai || vi ? rangeDetails : range + (guide.group === 'kitchen' ? '#commercial-kitchen-equipment' : 'compare/')} onClick={() => onAction('view_range')}>{copy.range}{rangeSuffix} ↗</a></section>;
-  const formBlock = <BuyerBriefForm orderIntent={orderIntent} guide={guide} locale={lang} initialCountry={initialCountry} starter={[starter,buyingTarget].filter(Boolean).join('\n\n')} onRemoveStarter={() => {setStarter('');setBuyingTarget('');}} onPrivacy={onPrivacy} onAction={onAction} />;
+  const formBlock = <BuyerBriefForm orderIntent={orderIntent} guide={guide} locale={lang} initialCountry={initialCountry} starter={[starter,buyingTarget].filter(Boolean).join('\n\n')} onRemoveStarter={() => {setStarter('');setBuyingTarget('');setOrderIntent('');}} onPrivacy={onPrivacy} onAction={onAction} />;
   return <main id="main-content" className="buyer-page" lang={lang === 'zh' ? 'zh-CN' : lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
     {breadcrumbs ?? (thai ? <ThaiBreadcrumbs route={thaiInternalLink(guide.path).href} className="buyer-breadcrumbs" /> : <nav className="buyer-breadcrumbs" aria-label={copy.home}><a href={lang === 'en' ? '/' : `/${lang === 'zh' ? 'zh-cn' : lang}/`}>{copy.home}</a><span aria-hidden="true">/</span><a href={range}>{copy[guide.group]}{rangeSuffix}</a><span aria-hidden="true">/</span><span aria-current="page">{page.card}</span></nav>)}
     <section className={'buyer-hero'+(isProject?' restaurant-project-hero':'')}><div><p className="buyer-eyebrow">{page.eyebrow}</p><h1>{page.heading}</h1><p className="buyer-lead">{page.intro}</p>{tasks?<KitchenGuideTasks tasks={tasks} onAction={onAction} onIntent={setOrderIntent} label={flow?.nav}/>: <div className="buyer-actions"><a className="buyer-button" href={isDealer ? '#dealer-starter-plans' : '#buyer-brief'} onClick={() => onAction('start_brief')}>{isDealer ? dealerStarterCopy[lang][7] : isProject ? (lang === 'es' ? 'Cotizar mi lista de equipos' : 'Quote my equipment list') : guide.id==='private-label'?page.factoryQuote:copy.open}<span aria-hidden="true">→</span></a><a className="buyer-secondary" href={isProject ? '#project-takeaway' : range} onClick={() => onAction('view_range')}>{isProject ? (lang === 'es' ? 'Elegir equipos según mi menú' : 'Choose equipment for my menu') : copy.range + rangeSuffix} ↗</a></div>}</div>{isProject?<RestaurantProjectHero locale={lang}/>:<figure><img src={guide.image} alt={copy[guide.group]} width="900" height="675" fetchPriority="high" /></figure>}</section>
     {projectReference && <KitchenProjectBriefStart locale={lang} onUse={useStarter} />}
-    {isDealer && bilingual && <section id="dealer-restock-check" className="buyer-reading buyer-page-depth">
-      <h2>{lang === 'zh' ? '补货前核对旧订单' : 'Check the previous order before restocking'}</h2>
-      <p>{lang === 'zh'
-        ? '用旧订单或铭牌核对型号、电压与插头。逐款填补货量，再注明哪些装箱标识、说明书和备件需要沿用，哪些要重新报价。'
-        : 'Match model, voltage and plug against the previous order or rating plate. Add units by model and say which carton marks, manuals and spares should carry over.'}</p>
-      <a className="buyer-secondary" href="#buyer-brief" onClick={() => { setOrderIntent(lang === 'zh' ? '经销补货' : 'Replenishment'); onAction('start_brief'); }}>{lang === 'zh' ? '带入补货用途' : 'Start a replenishment enquiry'} ↓</a>
+    {isDealer && <section id="dealer-restock-check" className="buyer-reading buyer-page-depth">
+      <h2>{t('restockCheck','Check the previous order before restocking','补货前核对旧订单')}</h2>
+      <p>{t('restockCheckIntro','Match model, voltage and plug against the previous order or rating plate. Add units by model and say which carton marks, manuals and spares should carry over.','用旧订单或铭牌核对型号、电压与插头，再按型号填写补货量、装箱标识、说明书和备件。')}</p>
+      <a className="buyer-secondary" href="#buyer-brief" onClick={() => { setOrderIntent(t('replenishment','Replenishment','经销补货')); onAction('start_brief'); }}>{t('restockAction','Start a replenishment enquiry','带入补货用途')} ↓</a>
     </section>}
     {isProject&&<RestaurantProjectSelection locale={lang} onAction={onAction}/>}
     {isDealer&&<DealerStarterPlans locale={lang} onSelect={useStarter}/>}
