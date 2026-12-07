@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {emptyPowerDraft,normalizePowerDraft,readPowerDraft,savePowerDraft,comparePowerModels,powerGuideEvent} from '../src/features/outdoor-sourcing/power-draft.mjs';
-import {powerModel,analysePlan,guideHandoff,readGuideHandoff} from '../src/features/outdoor-sourcing/power-guide.mjs';
+import {powerModel,analysePlan,guideHandoff,readGuideHandoff,loadFridgePlan} from '../src/features/outdoor-sourcing/power-guide.mjs';
 import {emptyBrief,normalizeBrief,buildOutdoorPayload} from '../src/features/outdoor-sourcing/buying.mjs';
 import {submitInquiry,formspreeBody} from '../src/features/commercial-kitchen/data/inquiry.mjs';
 import {powerGuideMetadata} from '../src/features/outdoor-sourcing/seo.mjs';
@@ -19,6 +19,19 @@ test('detailed handoff recomputes from whitelisted rows and preserves every devi
  const encode=d=>'?powerPlan='+encodeURIComponent(JSON.stringify(d));
  for(const bad of [{v:3,m:m.id,h:3,e:80,r:[['phone',20,1]]},{v:2,m:'unknown',h:3,e:80,r:[['phone',20,1]]},{v:2,m:m.id,h:3,e:80,r:[['phone',20,1],['phone',20,1]]},{v:2,m:m.id,h:3,e:80,r:[['unknown',20,1]]},{v:2,m:m.id,h:3,e:80,r:[['phone',0,1]]},{v:2,m:m.id,h:3,e:96,r:[['phone',20,1]]}])assert.equal(readGuideHandoff(encode(bad)),null);
  assert.equal(readGuideHandoff('?powerPlan=bad&powerModel=sanhe-st&powerLoad=25&powerHours=4'),null);
+});
+test('the fridge-only plan requests actual running watts and time before estimating',()=>{
+ const plan=loadFridgePlan();
+ const fridge=plan.rows.find(row=>row.id==='fridge');
+ assert.deepEqual(plan.rows.filter(row=>row.on).map(row=>row.id),['fridge']);
+ assert.equal(plan.hours,'');
+ assert.equal(fridge.watts,'');
+ assert.equal(analysePlan(powerModel('sanhe-st'),plan.rows,plan.hours,'85').status,'incomplete');
+ fridge.watts='54';
+ const result=analysePlan(powerModel('sanhe-st'),plan.rows,'6','85');
+ assert.equal(result.watts,54);
+ assert.equal(result.energy,324);
+ assert.equal(result.starting,true);
 });
 test('model comparison separates power and energy gaps with exact threshold handling',()=>{
  const d=emptyPowerDraft();let results=comparePowerModels(d.plan.rows,'8','85');const sanhe=results.find(r=>r.model.id==='sanhe-st');assert.equal(sanhe.fits,false);assert.equal(sanhe.powerGap,0);assert.ok(Math.abs(sanhe.energyGap-31.36)<1e-8);assert.ok(results.find(r=>r.model.id==='ecoflow-classic').fits);

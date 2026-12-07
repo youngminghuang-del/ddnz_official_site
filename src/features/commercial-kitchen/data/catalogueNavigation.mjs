@@ -2,6 +2,7 @@ import { inductionPage } from './inductionPage.mjs';
 import { kitchenCategories } from './categories.mjs';
 import { KITCHEN_PATH } from './discovery.mjs';
 
+export const coffeeEquipmentPath = '/sourcing/commercial-coffee-machines-from-china/';
 export const dealerPath = '/sourcing/kitchen-equipment-for-distributors/';
 export const projectPath = '/sourcing/restaurant-project-equipment/';
 export const marginHref = model => dealerPath + (model ? '?model=' + encodeURIComponent(model) : '') + '#commercial-kitchen-trade-pricing';
@@ -16,7 +17,7 @@ export const equipmentFilters = [
     { path: inductionPage.path, label: 'Induction cooking' }, categoryLink('electric-fryers'), categoryLink('electric-griddles'),
   ] },
   { id: 'beverage', label: 'Coffee & beverages', categories: ['Beverage equipment'],
-    links: [{ path: '/sourcing/commercial-coffee-machines-from-china/', label: 'Commercial coffee machines' }] },
+    links: [{ path: coffeeEquipmentPath, label: 'Commercial coffee machines' }] },
 ];
 
 export const kitchenHeroItems = [

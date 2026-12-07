@@ -29,8 +29,8 @@ export const kitchenPilotPaths = [
     description: 'Build a starter mix or reorder by model, quantities and spare parts.',
     zhDescription: '按型号、数量和配件整理试单组合或补货询价。' },
   { ...kitchenPurchasePaths[0], label: 'Quote an individual machine', zhLabel: '比较单机并询价',
-    description: 'Compare model, capacity and utilities, then quote the selected machine.',
-    zhDescription: '比较型号、产能和安装条件，再按所选设备询价。' },
+    description: 'Compare coffee machines and other individual models by capacity and installation needs.',
+    zhDescription: '按产能和安装条件比较商用咖啡机等单机，再按型号询价。' },
 ];
 
 export const orderSupportPaths = model => [

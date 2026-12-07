@@ -6,6 +6,7 @@ import { ChineseKitchenSupport, chineseDealerPriceHref, chineseProjectPlanningHr
 import ChineseCookingDirectory from './ChineseCookingDirectory';
 import { chineseCookingModelLinks } from './data/inductionPage.mjs';
 import { localizedProductPath } from '../../lib/productLocalization.mjs';
+import { coffeeEquipmentPath } from './data/catalogueNavigation.mjs';
 import { kitchenPilotPaths, kitchenPurchasePaths } from './data/purchase-paths.mjs';
 import { purchaseFlow } from './locales/purchase-flow.mjs';
 import ProgressiveSection,{experienceCopy,revealDisclosureTarget} from '../product-experience/ProgressiveSection';
@@ -212,6 +213,9 @@ export default function LocalizedKitchenContent({ locale, activeAnchor = '', ini
  </section>
       <section className="section wrap" id="commercial-kitchen-equipment" tabIndex={-1} aria-labelledby="localized-catalog-title">
         <div className="section-heading"><div><p className="eyebrow">{u.equipment}</p><h2 id="localized-catalog-title">{u.catalogTitle}</h2></div><p>{u.catalogHelp}</p></div>
+        {chinese && <p className="mb-4">
+          <a className="text-link inline-flex min-h-11 items-center" href={localizedProductPath(coffeeEquipmentPath, locale)}>比较商用咖啡机型号 <Arrow locale={locale}/></a>
+        </p>}
         <div className="catalog-tools"><label className="localized-search">{u.search}<input type="search" value={search} onChange={event => setSearch(event.target.value)} placeholder={u.searchPlaceholder}/></label><div className="filters" aria-label={u.equipment}><button type="button" className={!category ? 'active' : ''} aria-pressed={!category} onClick={() => setCategory('')}>{u.all}</button>{Object.entries(t.categories).map(([key, label]) => <button type="button" key={key} className={category === key ? 'active' : ''} aria-pressed={category === key} onClick={() => setCategory(key)}>{label}</button>)}</div></div>
         <p className="catalog-meta" role="status">{u.results}: <bdi dir="ltr">{localNumber(filtered.length, locale)}</bdi></p>
         {chinese ? <>

@@ -1,5 +1,5 @@
 import KitchenManufacturing from './KitchenManufacturing';
-import { marginHref, equipmentFilters, kitchenHeroItems, legacyHotGroups } from './data/catalogueNavigation.mjs';
+import { coffeeEquipmentPath, marginHref, equipmentFilters, kitchenHeroItems, legacyHotGroups } from './data/catalogueNavigation.mjs';
 import { coffeePath } from '../coffee/data.mjs';
 import { seriesModels } from '../product-series/models.mjs';
 import CatalogueHeroMedia from '../../components/catalogue-hero/CatalogueHeroMedia';
@@ -103,6 +103,7 @@ export default function KitchenContent({onPrivacy,onExplore=(_action)=>{}}){
  <span id="coffee-machine-catalogue" className="catalogue-anchor"/>
  {seriesModels.filter(m=>m.family==='coffee').map(m=><a key={m.id} id={'series-model-'+m.id}
    className={location.hash==='#series-model-'+m.id?'text-link':'catalogue-hidden-anchor'} href={coffeePath+'/#series-model-'+m.id}>View {m.model} on the coffee machine page ↗</a>)}
+ <p className="mb-4"><a className="text-link inline-flex min-h-11 items-center" href={coffeeEquipmentPath} data-discovery-link="kitchen-category">Compare commercial coffee machine models <Arrow diagonal/></a></p>
  <div className="catalog-tools">
    <div className="filters" aria-label="Equipment categories">{equipmentFilters.map(item=><button key={item.id}
      type="button" className={item.id===category?'active':''} aria-pressed={item.id===category} onClick={()=>selectCategory(item.id)}>

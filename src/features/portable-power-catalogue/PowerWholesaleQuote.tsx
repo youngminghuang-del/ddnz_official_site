@@ -4,10 +4,10 @@ import { ArrowUpRight } from 'lucide-react';
 import { buildQuoteHref } from '../../lib/quoteLinks';
 import { navigateQuoteContext } from '../../lib/quoteLinkPolicy.mjs';
 import { readPowerDraft } from '../outdoor-sourcing/power-draft.mjs';
-import { analysePlan, powerModel } from '../outdoor-sourcing/power-guide.mjs';
+import { analysePlan, fridgePowerGuideId, powerModel } from '../outdoor-sourcing/power-guide.mjs';
 import catalogue from './catalogue.json';
 
-type LoadPlan = { watts: number; targetHours: number; ratedWh: number; starting: boolean };
+type LoadPlan = { watts: number; targetHours: number; ratedWh: number; starting: boolean; fridge: boolean };
 
 function modelSpecs(model: typeof catalogue[number]) {
   const lookup = (label: string) => model.enSpecs.find(([name]) => name === label)?.[1] ?? '';
@@ -45,6 +45,7 @@ export default function PowerWholesaleQuote({ zh, selectedModel, onSelect }: {
           setLoad({
             watts: result.watts, targetHours: result.targetHours,
             ratedWh: Math.ceil(result.energy * reference.wh / result.usable), starting: result.starting,
+            fridge: draft.plan.rows.some((row: { id: string; on: boolean }) => row.id==='fridge' && row.on),
           });
         }
       }
@@ -64,6 +65,7 @@ export default function PowerWholesaleQuote({ zh, selectedModel, onSelect }: {
       quantity && t(`Requested quantity: ${quantity} units`, `拟采购数量：${quantity} 台`),
       load && t(`Continuous load: ${load.watts} W · Target: ${load.targetHours} h · Estimated rated capacity needed: ${load.ratedWh} Wh`,
         `持续负载：${load.watts} W · 目标使用时间：${load.targetHours} 小时 · 估算额定容量需求：${load.ratedWh} Wh`),
+      load?.fridge && t('Application: refrigerator power', '使用场景：冰箱供电'),
       load?.starting && t('Confirm the appliance startup load and test with a sample.', '请核对设备启动功率，并以样机测试。'),
       belowTarget && t('Chosen model is below the estimated load or capacity target. Suggest a suitable alternative.', '所选型号低于估算负载或容量需求，请推荐合适的替代型号。'),
       configuration.trim() && t(`Configuration: ${configuration.trim()}`, `配置要求：${configuration.trim()}`),
@@ -86,6 +88,11 @@ export default function PowerWholesaleQuote({ zh, selectedModel, onSelect }: {
         {load.starting && <p>{t('Confirm appliance startup demand with a sample.', '启动功率另按实际电器和样机核对。')}</p>}
         <button type="button" onClick={() => setLoad(null)}>{t('Remove this load plan', '移除这份选型方案')}</button>
       </div> : <a href={`${zh ? '/zh-cn' : ''}/portable-power/selection-guide/#appliance-plan`}>{t('Estimate load and runtime first', '先估算负载和使用时间')} →</a>}
+      {!load && <p className="mt-3">
+        <a href={`${zh ? '/zh-cn' : ''}/portable-power/selection-guide/#${fridgePowerGuideId}`}>
+          {t('Sizing for a fridge?', '给冰箱供电怎么选？')} →
+        </a>
+      </p>}
     </div>
     <form onSubmit={event => { event.preventDefault(); sendBrief(); }} data-candidate-validated="true">
       <label>{t('Catalogue model', '目录型号')}

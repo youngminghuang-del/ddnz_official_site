@@ -11,7 +11,7 @@ import PowerModelMatches from './PowerModelMatches.jsx';
 import {emptyPowerDraft,readPowerDraft,savePowerDraft} from './power-draft.mjs';
 import {launchCopy} from './power-launch-copy.mjs';
 import {sceneCopy} from './power-scenes.mjs';
-import {powerModels,powerModel,devices,presets,loadPreset,analysePlan,capacityPercent,chargeFloor,guideHandoff} from './power-guide.mjs';
+import {powerModels,powerModel,devices,presets,loadPreset,loadFridgePlan,fridgePowerGuideId,analysePlan,capacityPercent,chargeFloor,guideHandoff} from './power-guide.mjs';
 import {outdoorPath} from '../../lib/productLocalization.mjs';
 const sections=['appliance-plan','power-numbers','energy-flow','charging-guide','buying-checks'];
 const navOrder=[2,0,1,3,4];
@@ -40,16 +40,25 @@ export default function PowerGuideContent({locale='en',onAction=(_action,_detail
  const enterBrief=()=>onAction('brief_open',{modelId});
  const m=powerModel(modelId),result=analysePlan(m,plan.rows,plan.hours,eff),f=(n,d=1)=>Number(n).toLocaleString(locale,{maximumFractionDigits:d}),catalogue=outdoorProductPath(outdoorPath,locale),handoff=guideHandoff(m,result,locale,catalogue,draft),floor=m.pvMax?chargeFloor(m,panel,yieldPct):null;
  const wholesalePilot=locale==='en'||locale==='zh';
- const wholesaleHref=localizedProductPath('/sourcing/portable-power-stations-from-china',locale)+'#bulk-quote-from-guide';
+ const wholesaleHref=outdoorProductPath('/sourcing/portable-power-stations-from-china',locale)+'#bulk-quote-from-guide';
  const openWholesale=()=>{try{savePowerDraft(window.sessionStorage,draft);}catch{}enterBrief();};
  const editRow=(id,key,value)=>{setPlan(p=>({...p,rows:p.rows.map(r=>r.id===id?{...r,[key]:value}:r)}));setScenario('');if(key==='on')onAction('device_toggle',{deviceId:id});};
  const choosePreset=id=>{setSceneId(id);setScenario(id);setPlan(loadPreset(id));onAction('scene_select',{sceneId:id});};
  const meter=(ratio,kind)=><div className={'opg-meter '+(ratio>1?'is-over':'')} role="img" aria-label={`${kind}: ${f(ratio*100)}%`}><span style={{width:`${Math.min(100,ratio*100)}%`}}/></div>;
+ const startFridgePlan=()=>{
+  setScenario('');
+  setPlan(loadFridgePlan());
+  onAction('device_toggle',{deviceId:'fridge'});
+ };
  const selectedPort=ports[m.id][['ac','dc','usb'].indexOf(port)];
  return <main id="main-content" className="ods opg" lang={locale} dir={locale==='ar'?'rtl':'ltr'}><div className="ods-wrap">
   {locale==='th' ? <ThaiBreadcrumbs route={thaiRoutes.powerGuide} className="ods-breadcrumb"/> : <nav className="ods-breadcrumb" aria-label={tr('Breadcrumb','Ruta de navegación','مسار التصفح')}><a href={catalogue}>{tr('Outdoor products','Productos outdoor','المنتجات الخارجية')}</a><span>/</span><span>{tr('Power guide','Guía de energía','دليل الطاقة')}</span></nav>}
   <PowerSceneHero locale={locale} sceneId={sceneId} model={m} rows={plan.rows} onScenario={choosePreset} onModel={chooseModel} onAction={onAction} onEditRow={editRow} catalogue={catalogue}/>
-  <div className="ods-actions"><a className="ods-text-link" href={outdoorProductPath('/sourcing/portable-power-stations-from-china',locale)}>{{vi:'Xem trạm điện và cấu hình bán sỉ',th:'ดูพาวเวอร์สเตชันและสเปกสำหรับสั่งขายส่ง',zh:'查看便携电源产品与批发配置',en:'Explore portable power products and wholesale configurations',fr:'Voir les stations portables et les configurations de gros',es:'Ver estaciones portátiles y configuraciones al por mayor',pt:'Ver estações portáteis e configurações por atacado',tr:'Taşınabilir güç ürünlerini ve toptan yapılandırmaları inceleyin',ru:'Посмотреть портативные станции и оптовые комплектации',ar:'استعرض محطات الطاقة المحمولة وتجهيزات الجملة'}[locale]} <ArrowUpRight size={18}/></a></div>
+  <div className="ods-actions">
+    {wholesalePilot && <a className="ods-text-link" href={'#'+fridgePowerGuideId}>
+      {locale==='zh'?'给冰箱供电怎么选？':'Sizing a power station for a fridge?'} <ArrowDown size={18} aria-hidden="true"/>
+    </a>}
+    <a className="ods-text-link" href={outdoorProductPath('/sourcing/portable-power-stations-from-china',locale)}>{{vi:'Xem trạm điện và cấu hình bán sỉ',th:'ดูพาวเวอร์สเตชันและสเปกสำหรับสั่งขายส่ง',zh:'查看便携电源产品与批发配置',en:'Explore portable power products and wholesale configurations',fr:'Voir les stations portables et les configurations de gros',es:'Ver estaciones portátiles y configuraciones al por mayor',pt:'Ver estações portáteis e configurações por atacado',tr:'Taşınabilir güç ürünlerini ve toptan yapılandırmaları inceleyin',ru:'Посмотреть портативные станции и оптовые комплектации',ar:'استعرض محطات الطاقة المحمولة وتجهيزات الجملة'}[locale]} <ArrowUpRight size={18}/></a></div>
   <nav className="ods-section-nav" aria-label={t('eyebrow')}>{sections.map((id,i)=><a key={id} href={'#'+id}><small>0{i+1}</small> {c(guideUI.nav[navOrder[i]])}</a>)}</nav>
   <div className="opg-mobile-shortcuts"><a href="#appliance-plan">{c(launchCopy.appliances)}</a><a href="#power-plan-result">{c(launchCopy.result)} <ArrowDown size={15}/></a></div>
   {locale === 'en' && (
@@ -66,6 +75,15 @@ export default function PowerGuideContent({locale='en',onAction=(_action,_detail
     </section>
   )}
   <section id="appliance-plan" className="ods-section"><header className="ods-section-header"><div><p className="ods-eyebrow">01 / Wh ÷ W = h</p><h2>{c(sceneCopy.lab)}</h2><p>{c(sceneCopy.labIntro)}</p></div></header>
+   {wholesalePilot && <section id={fridgePowerGuideId} className="mb-4 scroll-mt-28 rounded-xl border border-slate-200 bg-white p-4" aria-labelledby="fridge-power-heading">
+    <h3 id="fridge-power-heading" className="text-lg font-bold">{locale==='zh'?'按冰箱负载选择便携电源':'Size a power station for a refrigerator'}</h3>
+    <p className="mt-2">{locale==='zh'
+      ? '输入冰箱的运行功率和预计压缩机运行小时。按实际电压和接口选择 AC 或 DC，交流启动功率另用样机确认。'
+      : 'Enter the fridge’s running watts and expected compressor operating hours. Match the AC or DC connection and confirm startup demand separately on a sample.'}</p>
+    <button className="ods-text-link mt-2 min-h-11" type="button" onClick={startFridgePlan}>
+      {locale==='zh'?'开始冰箱单设备估算':'Start a fridge-only estimate'} <ArrowDown size={16} aria-hidden="true"/>
+    </button>
+   </section>}
    <div className="opg-draft-tools"><p role="status">{ready?c(launchCopy[saveStatus]):''}</p><button type="button" onClick={resetDraft}>{c(launchCopy.reset)}</button></div>
    <div className="opg-presets">{presets.map((p,i)=>{const Icon=[Tent,Laptop,Store][i];return <button type="button" key={p.id} aria-pressed={scenario===p.id} onClick={()=>choosePreset(p.id)}><Icon/><span>{c(p.name)}</span><small>{p.hours} h</small></button>;})}</div>{scenario?<p className="ods-note">{c(presets.find(p=>p.id===scenario).note)}</p>:<p className="ods-note">{c(sceneCopy.custom)}</p>}
    <p className="ods-note opg-lab-assumptions">{t('applianceNote')}</p>
