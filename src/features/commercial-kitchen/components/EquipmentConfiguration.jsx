@@ -26,12 +26,12 @@ export default function EquipmentConfiguration({locale='en',gulf=false}) {
  locale=normalLocale(locale);const t=copy[locale] || copy.en,prefix=locale==='en'?'':locale==='zh'?'/zh-cn':'/'+locale;
  const [config,setConfig]=useState(emptyConfiguration),[model,setModel]=useState(''),[destination,setDestination]=useState(''),[needs,setNeeds]=useState('');
  const brief=[t.title,`${t.model}: ${model}`,`${t.destination}: ${destination}`,configurationBrief(locale,config),`${t.needs}: ${needs}`].join('\n');
- const quote=`${prefix}/get-a-quote/?`+new URLSearchParams({leadGoal:'Product Sourcing',source:gulf?'gulf_configuration':'ice_configuration',overviewBrief:brief,...(locale==='vi'?{destinationText:destination}:{dest:destination})});
+ const quote=`${prefix}/get-a-quote/?`+new URLSearchParams({leadGoal:'Product Sourcing',source:gulf?'gulf_configuration':'ice_configuration',...(!gulf&&locale==='en'?{industry:'Commercial Kitchen Equipment',subcategory:'Ice Machines'}:{}),overviewBrief:brief,...(locale==='vi'?{destinationText:destination}:{dest:destination})});
  const routes=['/sourcing/restaurant-kitchen-packages-from-china/cafe-light-meals/','/sourcing/restaurant-kitchen-packages-from-china/casual-dining/','#equipment-configuration'];
  return <section className="section wrap equipment-config" id="equipment-configuration" dir={locale==='ar'?'rtl':'ltr'}>
  {gulf&&<><h2>{t.scenarios}</h2><div className="equipment-config-grid">{t.sceneNames.map((name,index)=><article key={name}><h3><a href={index===2?routes[index]:prefix+routes[index]} onClick={()=>{if(index===2)setNeeds(t.sceneTexts[index]);}}>{name} <span aria-hidden="true">↗</span></a></h3><p>{t.sceneTexts[index]}</p></article>)}</div></>}
  <ConfigurationFields locale={locale} value={config} onChange={setConfig}/>
  <div className="equipment-config-grid"><label>{t.model}<input value={model} onChange={e=>setModel(e.target.value)} maxLength={500}/></label><label>{t.destination}<input value={destination} onChange={e=>setDestination(e.target.value)} maxLength={160}/></label><label>{t.needs}<textarea value={needs} onChange={e=>setNeeds(e.target.value)} maxLength={1500}/></label></div>
- <a className="button primary" {...(locale==='vi'?quoteLinkProps(quote):{href:quote})}>{t.next} <span aria-hidden="true">→</span></a><p className="fine">{t.review}</p>
+ <a className="button primary" {...((locale==='vi'||(!gulf&&locale==='en'))?quoteLinkProps(quote):{href:quote})}>{t.next} <span aria-hidden="true">→</span></a><p className="fine">{t.review}</p>
  </section>;
 }

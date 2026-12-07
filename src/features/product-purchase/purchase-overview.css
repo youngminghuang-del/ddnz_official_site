@@ -69,3 +69,16 @@
   .purchase-start .purchase-hero-description { margin-block: 9px 12px; }
   .purchase-tasks > a { padding-block: 6px; }
 }
+.buyer-page-depth { padding-block: clamp(16px, 2.6vw, 32px); scroll-margin-top: 9rem; }
+.buyer-page-depth > :is(h2,p) { max-width: 69ch; }
+.buyer-page-depth > p { margin: 7px 0 13px; }
+.buyer-page-depth-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr)); gap: 12px; margin-top: 12px; }
+.buyer-page-depth-grid > article { min-width: 0; padding: clamp(13px, 2.2vw, 24px); border: 1px solid #d8cfc3; background: #f8f5ef; color: #312823; }
+.buyer-page-depth-grid h3 { font-size: 1.15rem; line-height: 1.28; margin: 0 0 6px; font-weight: 730; }
+.buyer-page-depth-grid p { font-size: .94rem; line-height: 1.52; margin: 0 0 7px; }
+.buyer-page-depth-grid a, .buyer-page-depth > a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; color: #813521; text-decoration: underline; text-underline-offset: 3px; }
+.buyer-page-depth-grid a:focus-visible, .buyer-page-depth > a:focus-visible { outline: 2px solid #813521; outline-offset: 3px; }
+.coffee-page .coffee-known-model { display: inline-flex; align-items: center; min-height: 44px; margin-inline-start: .75rem; }
+.coffee-page #coffee-known-models h3 { margin-block: 12px 4px; }
+.ods #outdoor-energy-buying .buyer-page-depth-grid article { border-color: #cbd8d0; background: #eef4f0; color: #253a32; }
+.ods #outdoor-energy-buying a { color: #205a4c; margin-inline-end: 8px; }

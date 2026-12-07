@@ -30,8 +30,10 @@ export default function PowerGuideContent({locale='en',onAction=(_action,_detail
  const [modelId,setModelId]=useState('sanhe-st'),[port,setPort]=useState('ac'),[scenario,setScenario]=useState('camp'),[sceneId,setSceneId]=useState('camp'),[plan,setPlan]=useState(()=>loadPreset()),[eff,setEff]=useState('85'),[panel,setPanel]=useState('100'),[yieldPct,setYield]=useState('70');
  const [ready,setReady]=useState(false),[saveStatus,setSaveStatus]=useState('saved');
  const actionRef=useRef(onAction);actionRef.current=onAction;
+ const focusFridge=useRef(false);
+ useEffect(()=>{if(focusFridge.current){focusFridge.current=false;document.getElementById('power-watts-fridge')?.focus();}},[plan]);
  const applyDraft=d=>{setModelId(d.modelId);setSceneId(d.sceneId);setScenario(d.scenario);setPlan(d.plan);setEff(d.eff);setPort(d.port);setPanel(d.panel);setYield(d.yieldPct);};
- useEffect(()=>{let saved=null;try{saved=readPowerDraft(window.sessionStorage);}catch{}const d=saved||emptyPowerDraft(),id=new URLSearchParams(window.location.search).get('model');if(powerModels.some(m=>m.id===id)){d.modelId=id;const clean=new URL(window.location.href);clean.searchParams.delete('model');window.history.replaceState(window.history.state,'',clean.pathname+clean.search+clean.hash);}applyDraft(d);setSaveStatus(saved?'restored':'saved');setReady(true);},[]);
+ useEffect(()=>{let saved=null;try{saved=readPowerDraft(window.sessionStorage);}catch{}const d=saved||emptyPowerDraft();if(!saved&&['en','zh'].includes(locale)&&window.location.hash==='#'+fridgePowerGuideId){d.plan=loadFridgePlan();d.scenario='';}const id=new URLSearchParams(window.location.search).get('model');if(powerModels.some(m=>m.id===id)){d.modelId=id;const clean=new URL(window.location.href);clean.searchParams.delete('model');window.history.replaceState(window.history.state,'',clean.pathname+clean.search+clean.hash);}applyDraft(d);setSaveStatus(saved?'restored':'saved');setReady(true);},[]);
  const draft={version:1,modelId,sceneId,scenario,plan,eff,port,panel,yieldPct};
  useEffect(()=>{if(!ready)return;let saved=false;try{saved=savePowerDraft(window.sessionStorage,draft);}catch{}if(!saved)setSaveStatus('unavailable');},[ready,modelId,sceneId,scenario,plan,eff,port,panel,yieldPct]);
  useEffect(()=>{if(!ready||typeof IntersectionObserver==='undefined')return;const target=document.getElementById('power-plan-result');const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){actionRef.current('result_view');observer.disconnect();}},{threshold:.15});if(target)observer.observe(target);return()=>observer.disconnect();},[ready]);
@@ -46,6 +48,7 @@ export default function PowerGuideContent({locale='en',onAction=(_action,_detail
  const choosePreset=id=>{setSceneId(id);setScenario(id);setPlan(loadPreset(id));onAction('scene_select',{sceneId:id});};
  const meter=(ratio,kind)=><div className={'opg-meter '+(ratio>1?'is-over':'')} role="img" aria-label={`${kind}: ${f(ratio*100)}%`}><span style={{width:`${Math.min(100,ratio*100)}%`}}/></div>;
  const startFridgePlan=()=>{
+  focusFridge.current=true;
   setScenario('');
   setPlan(loadFridgePlan());
   onAction('device_toggle',{deviceId:'fridge'});
@@ -78,8 +81,12 @@ export default function PowerGuideContent({locale='en',onAction=(_action,_detail
    {wholesalePilot && <section id={fridgePowerGuideId} className="mb-4 scroll-mt-28 rounded-xl border border-slate-200 bg-white p-4" aria-labelledby="fridge-power-heading">
     <h3 id="fridge-power-heading" className="text-lg font-bold">{locale==='zh'?'按冰箱负载选择便携电源':'Size a power station for a refrigerator'}</h3>
     <p className="mt-2">{locale==='zh'
-      ? '输入冰箱的运行功率和预计压缩机运行小时。按实际电压和接口选择 AC 或 DC，交流启动功率另用样机确认。'
-      : 'Enter the fridge’s running watts and expected compressor operating hours. Match the AC or DC connection and confirm startup demand separately on a sample.'}</p>
+      ? '用压缩机运行时的实测 W 和实际运行时长估算容量。冰箱通电 8 小时与压缩机运行 8 小时是两个不同条件。'
+      : 'Use measured watts while the compressor is running and the hours it actually runs. Eight hours plugged in can include shorter compressor run time.'}</p>
+    <ul className="mt-2 list-disc space-y-1 ps-5">
+      <li>{locale==='zh' ? '铭牌上的 Wh／24 h 或 kWh／24 h 表示一天的能耗，可用于校验耗电量。运行功率一栏需要 W。' : 'A Wh/24 h or kWh/24 h label is useful for checking energy use. The running-load field takes W.'}</li>
+      <li>{locale==='zh' ? '确定是 AC 插座还是 DC 供电，按冰箱铭牌确认电压和接口。压缩机启动需求要单独用样机核对。' : 'Match AC or DC, the fridge voltage and its connector. Confirm compressor startup demand separately on a sample.'}</li>
+    </ul>
     <button className="ods-text-link mt-2 min-h-11" type="button" onClick={startFridgePlan}>
       {locale==='zh'?'开始冰箱单设备估算':'Start a fridge-only estimate'} <ArrowDown size={16} aria-hidden="true"/>
     </button>

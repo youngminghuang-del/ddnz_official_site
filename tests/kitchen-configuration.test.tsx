@@ -14,12 +14,18 @@ test('configuration requests retain exact electrical and document requirements i
   assert.ok(brief.includes(copy[locale].options[2]));
   const html=renderToStaticMarkup(<EquipmentConfiguration locale={locale}/>);
   const prefix=locale==='en'?'':locale==='zh'?'/zh-cn':'/'+locale;
-  if (locale === 'vi') {
-   assert.ok(html.includes('href="/vi/get-a-quote/"'));
+  if (locale === 'en' || locale === 'vi') {
+   assert.ok(html.includes(`href="${prefix}/get-a-quote/"`));
+   assert.doesNotMatch(html, /href="[^"]*get-a-quote\/\?/);
    const encoded = html.match(/data-quote-context="([^"]+)"/)?.[1];
-   const context = JSON.parse(encoded?.replaceAll('&quot;', '"') || '{}');
+   const context = JSON.parse(encoded?.replaceAll('&quot;', '"').replaceAll('&amp;', '&') || '{}');
    assert.equal(context.source,'ice_configuration');
-   assert.ok(context.overviewBrief.includes(copy.vi.electrical));
+   assert.ok(context.overviewBrief.includes(copy[locale].electrical));
+   assert.ok(context.overviewBrief.includes(copy[locale].documents));
+   if (locale === 'en') {
+    assert.equal(context.industry,'Commercial Kitchen Equipment');
+    assert.equal(context.subcategory,'Ice Machines');
+   }
   } else {
    assert.ok(html.includes(`${prefix}/get-a-quote/?`));
    assert.ok(html.includes('overviewBrief='));
