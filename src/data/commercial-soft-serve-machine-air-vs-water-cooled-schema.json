@@ -1,0 +1,291 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#webpage",
+      "name": "ماكينة آيس كريم سوفت تجارية بالتبريد الهوائي أم المائي؟ ابدأ بموقع التركيب",
+      "inLanguage": "ar",
+      "description": "قارن بين ماكينة آيس كريم سوفت بتبريد هوائي أو مائي. تحقق من تهوية الكاونتر، وافصل ماء تنظيف الحوض عن ماء المكثف، واحسب طلب الذروة قبل الشراء.",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Huang Matthew"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#article",
+      "headline": "ماكينة آيس كريم سوفت تجارية بالتبريد الهوائي أم المائي؟ ابدأ بموقع التركيب",
+      "inLanguage": "ar",
+      "description": "قارن بين ماكينة آيس كريم سوفت بتبريد هوائي أو مائي. تحقق من تهوية الكاونتر، وافصل ماء تنظيف الحوض عن ماء المكثف، واحسب طلب الذروة قبل الشراء.",
+      "creativeWorkStatus": "Published",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#webpage"
+      },
+      "citation": [
+        "https://www.taylor-company.com/air-cooled-vs-water-cooled-soft-serve-which-is-right-for-your-shop/",
+        "https://www.taylor-company.com/wp-content/uploads/2023/04/Taylor_C152-C161_SoftServeFreezer_Manual_1.pdf#page=5",
+        "https://smservice.spacemanusa.com/portal/en/kb/articles/size-guide-soft-serve-machines",
+        "https://www.spaceman-company.com/wp-content/uploads/2018/12/6250-C.pdf#page=2",
+        "https://www.spacemanusa.com/5-simple-steps-to-cleaning-your-spaceman-commercial-soft-serve-machine/",
+        "https://smservice.spacemanusa.com/portal/en/kb/articles/water-cooled-units"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#image-air"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#image-bench"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#image-tabletop"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#image-standing"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#image-blue"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#image-colors"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#image-floor"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#image-nozzle"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#image-prepare"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#image-hopper"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#image-dispense"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/",
+      "datePublished": "2026-12-08T15:16:42+08:00",
+      "dateModified": "2026-12-08T15:16:42+08:00",
+      "author": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/product-stainless-countertop.webp",
+      "description": "ماكينة آيس كريم سوفت فضية بثلاثة مقابض وفتحات جانبية من صور المنتج",
+      "width": 800,
+      "height": 800,
+      "url": "https://www.ddnzglobal.com/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/product-stainless-countertop.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#image-air",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/orange-soft-serve-riyadh-working-shop.webp",
+      "description": "تصوّر لماكينة آيس كريم سوفت برتقالية بثلاثة مقابض على كاونتر مفتوح في محل صغير بالرياض، وتظهر شبكة التهوية الجانبية",
+      "width": 1536,
+      "height": 1024,
+      "url": "https://www.ddnzglobal.com/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/orange-soft-serve-riyadh-working-shop.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#image-bench",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/product-stainless-cabinet-detail.webp",
+      "description": "الواجهة وشبكة التهوية الجانبية لماكينة آيس كريم مكتبية من الفولاذ",
+      "width": 1889,
+      "height": 1920,
+      "url": "https://www.ddnzglobal.com/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/product-stainless-cabinet-detail.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#image-tabletop",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/product-tabletop-lineup.webp",
+      "description": "أربع ماكينات سوفت مكتبية مختلفة في العرض وترتيب المقابض",
+      "width": 790,
+      "height": 898,
+      "url": "https://www.ddnzglobal.com/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/product-tabletop-lineup.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#image-standing",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/product-floor-lineup.webp",
+      "description": "ماكينتا سوفت أرضيتان بعجلات وفتحات جانبية",
+      "width": 790,
+      "height": 930,
+      "url": "https://www.ddnzglobal.com/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/product-floor-lineup.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#image-blue",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/product-tabletop-floor-format.webp",
+      "description": "ماكينة بمقبض واحد وماكينة مكتبية بثلاثة مقابض وماكينة أرضية",
+      "width": 800,
+      "height": 800,
+      "url": "https://www.ddnzglobal.com/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/product-tabletop-floor-format.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#image-colors",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/product-single-handle-finishes.webp",
+      "description": "خمس ماكينات بمقبض واحد بتشطيبات لونية مختلفة من كتالوج المنتج",
+      "width": 790,
+      "height": 760,
+      "url": "https://www.ddnzglobal.com/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/product-single-handle-finishes.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#image-floor",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/product-floor-casters-detail.webp",
+      "description": "ماكينة أرضية فضية بثلاثة مقابض على عجلات حمراء، وتظهر واجهتها وشبكتها الجانبية",
+      "width": 790,
+      "height": 1001,
+      "url": "https://www.ddnzglobal.com/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/product-floor-casters-detail.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#image-nozzle",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/product-three-nozzles.webp",
+      "description": "صورة مكبرة لرؤوس الصب الثلاثة في مجموعة الصب",
+      "width": 790,
+      "height": 1014,
+      "url": "https://www.ddnzglobal.com/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/product-three-nozzles.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#image-prepare",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/operation-parts-assembly-mix.webp",
+      "description": "صور المورد لقطع الماكينة وتركيب واجهة الصب وخلط مكونات الآيس كريم",
+      "width": 790,
+      "height": 725,
+      "url": "https://www.ddnzglobal.com/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/operation-parts-assembly-mix.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#image-hopper",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/operation-cleaning-fill-prime.webp",
+      "description": "صور المورد لصب ماء التنظيف في الحوض وإضافة الخلطة وسحب كمية من الماكينة عند التهيئة",
+      "width": 790,
+      "height": 449,
+      "url": "https://www.ddnzglobal.com/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/operation-cleaning-fill-prime.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#image-dispense",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/operation-dispense-soft-serve.webp",
+      "description": "صور المورد لواجهة الصب وتعبئة مخروط آيس كريم سوفت باللونين الأبيض والوردي",
+      "width": 790,
+      "height": 474,
+      "url": "https://www.ddnzglobal.com/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/operation-dispense-soft-serve.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#faq",
+      "inLanguage": "ar",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "هل يكفي وجود مكيف لاختيار ماكينة مبردة بالهواء؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "قس حرارة الهواء عند فتحة السحب وقت الذروة وافحص طريق الهواء الساخن بعد تركيب الألواح. إذا طابق الخلوص رسم الموديل وأكد المورد القدرة المطلوبة عند حرارة السحب، يمكنك طلب عرض النسخة الهوائية."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "إذا صببت ماء التنظيف يدوياً في حوض الخلطة، فهل أحتاج إلى توصيل الماء والصرف بالماكينة؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "في الموديل المبرد بالهواء الذي يُعبّأ يدوياً ويُصرّف منه سائل التنظيف عبر صمام الصب إلى وعاء حسب الدليل، لا تحتاج الماكينة عادةً إلى توصيل ثابت للماء والصرف. اطلب من المورد تأكيد نوع التبريد وطريقة التنظيف وأي توصيلات إضافية. ويمكن أيضاً تعبئة الماكينة المبردة بالماء وتنظيفها يدوياً، وتُراجع توصيلات مكثفها على حدة حسب مواصفات النسخة."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل أختار التبريد المائي بمجرد وجود نقطة ماء قريبة؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "اطلب من الفني فحص حرارة ماء الدخول والضغط والتدفق أثناء التشغيل، وتأكد من إمكان تصريف ماء المكثف. خذ من المورد استهلاك الماء المتوقع ومتطلبات الصيانة قبل مقارنة التكلفة."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل يكفي رقم الأكواب في الساعة في الكتالوج؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "اطلب وزن الحصة وشروط قياس الإنتاج، ثم أعطِ المورد عدد الأكواب في أصعب ربع ساعة. اختبر الحصص المتتالية وتحقق من قدرة الموديل على استعادة القوام قبل اعتماد الطلب."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#decision-table",
+      "name": "كم كوباً يجب أن تصب الماكينة في الذروة؟",
+      "numberOfItems": 2,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "الكاونتر المفتوح",
+          "description": "100 غ · 60 كوباً · 6.0 كغ · 22 كوباً · 2.2 كغ",
+          "url": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#decision-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "الكشك المحاط من ثلاث جهات",
+          "description": "100 غ · 84 كوباً · 8.4 كغ · 30 كوباً · 3.0 كغ",
+          "url": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#decision-2"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "المدونة",
+          "item": "https://www.ddnzglobal.com/ar/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ماكينة آيس كريم سوفت تجارية بالتبريد الهوائي أم المائي؟ ابدأ بموقع التركيب",
+          "item": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/"
+        }
+      ]
+    }
+  ]
+}

@@ -624,6 +624,34 @@
       ],
       "faq_count": 4,
       "item_list_count": 9
+    },
+    {
+      "slug": "commercial-soft-serve-machine-air-vs-water-cooled",
+      "canonical": "https://www.ddnzglobal.com/ar/blog/commercial-soft-serve-machine-air-vs-water-cooled/",
+      "language": "ar",
+      "notion_page_id": "430eac33-2618-81e9-af44-dd76264365cf",
+      "release_file": "src/data/saudiSoftServeCoolingRelease.json",
+      "schema_file": "src/data/commercial-soft-serve-machine-air-vs-water-cooled-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/product-stainless-countertop.webp",
+      "images": [
+        "/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/product-stainless-countertop.webp",
+        "/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/orange-soft-serve-riyadh-working-shop.webp",
+        "/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/product-stainless-cabinet-detail.webp",
+        "/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/product-tabletop-lineup.webp",
+        "/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/product-floor-lineup.webp",
+        "/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/product-tabletop-floor-format.webp",
+        "/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/product-single-handle-finishes.webp",
+        "/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/product-floor-casters-detail.webp",
+        "/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/product-three-nozzles.webp",
+        "/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/operation-parts-assembly-mix.webp",
+        "/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/operation-cleaning-fill-prime.webp",
+        "/images/posts/commercial-soft-serve-machine-air-vs-water-cooled/operation-dispense-soft-serve.webp"
+      ],
+      "faq_count": 4,
+      "item_list_count": 2
     }
   ]
 }
