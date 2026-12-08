@@ -186,6 +186,12 @@
       "run_id": 47810612939,
       "commit": "8865c4367664e968d14b2be680fa2a30fb2fcdfa",
       "source": "Successful Deploy to GitHub Pages step"
+    },
+    "commercial-soft-serve-machine-air-vs-water-cooled": {
+      "published_at": "2026-12-08T07:34:00Z",
+      "run_id": 48010990395,
+      "commit": "105c613e6576d3586b3135f90b5c4f5c10c88b41",
+      "source": "Successful Deploy to GitHub Pages step"
     }
   }
 }
