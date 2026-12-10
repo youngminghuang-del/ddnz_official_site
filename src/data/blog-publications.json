@@ -192,6 +192,12 @@
       "run_id": 48010990395,
       "commit": "105c613e6576d3586b3135f90b5c4f5c10c88b41",
       "source": "Successful Deploy to GitHub Pages step"
+    },
+    "foshan-gym-equipment-thailand-door-to-door": {
+      "published_at": "2026-12-10T05:16:57Z",
+      "run_id": 48477722760,
+      "commit": "db5902e6d30142d320a8b7ffc2aab71c6b3753fe",
+      "source": "Successful Deploy to GitHub Pages step"
     }
   }
 }
