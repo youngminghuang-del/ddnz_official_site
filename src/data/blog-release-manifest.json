@@ -652,6 +652,26 @@
       ],
       "faq_count": 4,
       "item_list_count": 2
+    },
+    {
+      "slug": "foshan-gym-equipment-thailand-door-to-door",
+      "canonical": "https://www.ddnzglobal.com/th/blog/foshan-gym-equipment-thailand-door-to-door/",
+      "language": "th",
+      "notion_page_id": "432eac33-2618-81c6-a3df-db88f2ed9cc5",
+      "release_file": "src/data/foshanGymEquipmentThailandRelease.json",
+      "schema_file": "src/data/foshan-gym-equipment-thailand-door-to-door-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/foshan-gym-equipment-thailand-door-to-door/strength-bench-and-barbell.webp",
+      "images": [
+        "/images/posts/foshan-gym-equipment-thailand-door-to-door/strength-bench-and-barbell.webp",
+        "/images/posts/foshan-gym-equipment-thailand-door-to-door/adjustable-bench-detail.webp",
+        "/images/posts/foshan-gym-equipment-thailand-door-to-door/weight-rack-retouched.webp",
+        "/images/posts/foshan-gym-equipment-thailand-door-to-door/kettlebell-retouched.webp"
+      ],
+      "faq_count": 4,
+      "item_list_count": 5
     }
   ]
 }
