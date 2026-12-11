@@ -5,10 +5,9 @@
 .contact-qr .contact-qr__card { appearance: none; display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 12px 10px; border: 1px solid var(--cq-line); border-radius: var(--ddnz-card-radius); background: transparent; color: var(--cq-ink); cursor: pointer; font: inherit; text-align: center; gap: 8px; }
 .contact-qr .contact-qr__card:hover { border-color: var(--cq-focus); }
 .contact-qr__card:focus-visible { outline: 2px solid var(--cq-focus); outline-offset: 3px; }
-.contact-qr .contact-qr__thumbnail { display: block; width: 128px; max-width: 100%; height: 132px; padding: 4px; background: var(--ddnz-surface-raised); object-fit: contain; border-radius: 0; }
-.contact-qr__brand { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1.4; }
+.contact-qr .contact-qr__thumbnail { display: block; width: min(128px, 100%); height: auto; aspect-ratio: 1; padding: 4px; background: var(--ddnz-surface-raised); object-fit: contain; border-radius: 0; }
+.contact-qr__brand { font-size: 14px; line-height: 1.4; }
 .contact-qr__view { font-size: 12px; line-height: 1.5; color: var(--cq-muted); overflow-wrap: anywhere; }
-.contact-qr__mobile-icon { display: none; }
 .contact-qr__dialog { position: fixed; inset: 0; margin: auto; width: min(400px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: var(--ddnz-media-radius); background: var(--ddnz-surface-raised); color: #172238; box-shadow: 0 20px 70px #0005; overflow: auto; }
 .contact-qr__dialog::backdrop { background: rgb(7 24 46 / 72%); }
 .contact-qr__panel { padding: 20px; }
@@ -21,8 +20,3 @@
 .contact-qr__dialog a.contact-qr__chat { background: #14663b; color: #fff; margin-bottom: 8px; }
 .contact-qr__dialog a.contact-qr__save { border: 1px solid var(--ddnz-brand-line); color: #172238; background: var(--ddnz-surface-raised); }
 .contact-qr__dialog :is(a, button):focus-visible { outline: 2px solid #763c9c; outline-offset: 3px; }
-@media (max-width: 767px) {
-  .contact-qr .contact-qr__thumbnail { display: none; }
-  .contact-qr__mobile-icon { display: block; }
-  .contact-qr .contact-qr__card { min-height: 80px; justify-content: center; }
-}

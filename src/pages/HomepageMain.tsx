@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import HomeFactoryGallery from '../features/product-positioning/HomeFactoryGallery';
 import SourcingHomepageHero from '../components/SourcingHomepageHero';
 import { useLanguage } from '../contexts/LanguageContext';
 import { HomeFreightSections } from '../features/product-positioning/HomeFreightSections';
@@ -9,8 +10,9 @@ export default function HomepageMain({ children }: { children: ReactNode }) {
   const { language } = useLanguage();
   const thai = useThaiHomepage();
   const vietnamese = useVietnameseHomepage();
+  const factoryLanguage = vietnamese ? 'vi' : thai ? 'th' : language;
   return <main id={thai || vietnamese ? 'main-content' : undefined} className={thai ? 'thai-home' : undefined}>
-    <SourcingHomepageHero />
+    <SourcingHomepageHero afterProducts={<HomeFactoryGallery language={factoryLanguage} />} />
     <HomeFreightSections language={language} />
     {children}
   </main>;

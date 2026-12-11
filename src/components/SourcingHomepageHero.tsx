@@ -10,7 +10,7 @@ import { navigationPath } from '../lib/productLanguageRouting';
 import { positioning } from '../features/search-intent/positioning.mjs';
 import ProductDiscoveryLinks from './ProductDiscoveryLinks';
 import { additionalProductCategories, additionalProductCategoryValues, type AdditionalProductCategory } from '../features/inquiry/productQuoteCategories';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import type { LucideIcon } from 'lucide-react';
 import {
@@ -164,7 +164,7 @@ const heroWhatsappMessages: Record<Language, string> = {
   tr: 'Merhaba DDNZ Global, Çin’den ürün tedariki için desteğe ihtiyacım var.',
 };
 
-export default function SourcingHomepageHero() {
+export default function SourcingHomepageHero({ afterProducts }: { afterProducts?: ReactNode } = {}) {
   const { language } = useLanguage();
   const navigate = useNavigate();
   const thai = useThaiHomepage();
@@ -318,6 +318,7 @@ export default function SourcingHomepageHero() {
 
       }
       {!productLed && <ProductDiscoveryLinks source="home" />}
+      {afterProducts}
       <section className="home-brief-section" aria-labelledby="sourcing-brief-title">
         <div className="home-brief-layout">
           <div className="home-brief-intro">

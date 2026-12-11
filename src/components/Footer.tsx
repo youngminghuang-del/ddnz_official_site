@@ -7,7 +7,7 @@ import {supplyPositioning,roleExtras} from '../features/product-positioning/Prod
 import {splitNavigationPath} from '../lib/productLanguageRouting';
 import CrawlableLanguageLinks from './CrawlableLanguageLinks';
 import { useId, useState, type ReactNode } from 'react';
-import { ArrowRight, ChevronDown, Clock3, QrCode, Instagram, Linkedin, Mail, MapPin, MessageCircle, Music2, Phone, Share2 } from 'lucide-react';
+import { ArrowRight, ChevronDown, Clock3, Instagram, Linkedin, Mail, MapPin, MessageCircle, Music2, Phone, Share2 } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import LegalModal, { LegalType } from './LegalModal';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -17,7 +17,7 @@ import { canonicalSitePath } from '../lib/notionArticleRouting';
 import { navigationPath } from '../lib/productLanguageRouting';
 import { PUBLIC_SOCIAL_CHANNELS, SOCIAL_CHANNELS } from '../config/socialChannels';
 import ContactQrCodes from './contact-qr/ContactQrCodes';
-import { contactQrCopy } from './contact-qr/locales';
+import type { ContactQrLanguage } from './contact-qr/locales';
 import { mobileCategoryNavigation } from '../config/mobileCategoryNavigation';
 import { outdoorCategoryNavigation, outdoorOverviewNavigation } from '../config/outdoorCategoryNavigation';
 import { screenProtectorNavigation } from '../config/screenProtectorNavigation';
@@ -40,8 +40,8 @@ export function SiteFooterFrame({ language, direction = 'ltr', id, children }: {
   return <footer lang={language} id={id} className="showcase-contact-footer ddnz-footer" dir={direction} data-site-footer="unified">{children}</footer>;
 }
 
-export function SiteFooterContacts({ phone, socialLabel, onContactClick }: {
-  phone: string; socialLabel: string; onContactClick?: (method: string) => void;
+export function SiteFooterContacts({ phone, socialLabel, language, qrLocation = 'footer', onContactClick }: {
+  phone: string; socialLabel: string; language: ContactQrLanguage; qrLocation?: string; onContactClick?: (method: string) => void;
 }) {
   return <>
             <div className="ddnz-footer__direct">
@@ -54,6 +54,7 @@ export function SiteFooterContacts({ phone, socialLabel, onContactClick }: {
                 <a key={channel.platform} href={channel.publicUrl} target="_blank" rel="noopener noreferrer" aria-label={channel.label + ': ' + channel.handle} data-analytics-tracked="true" onClick={() => onContactClick?.(channel.platform)}><Icon size={17} aria-hidden="true"/>{channel.label}</a>
               ); })}
             </nav>
+            <ContactQrCodes language={language} location={qrLocation} />
   </>;
 }
 
@@ -116,11 +117,7 @@ export default function Footer({ quotePath, footerId, pageKey = 'site', descript
             <p className="ddnz-footer__eyebrow">{copy.official}</p>
             <h2 id={id + '-contact'}>{copy.talk}</h2>
             <SiteFooterContacts phone={language === 'zh' ? '020 3654 6132' : '+86 20 3654 6132'}
-              socialLabel={copy.socialLabel} onContactClick={handleContactClick} />
-            <details className="ddnz-footer__qr">
-              <summary><QrCode size={17} aria-hidden="true" />{contactQrCopy[language].heading}<ChevronDown size={16} aria-hidden="true" /></summary>
-              <ContactQrCodes tone="light" location={'footer_' + pageKey} />
-            </details>
+              socialLabel={copy.socialLabel} language={language} qrLocation={'footer_' + pageKey} onContactClick={handleContactClick} />
           </section>
         </div>
         <div className="ddnz-footer__navigation">

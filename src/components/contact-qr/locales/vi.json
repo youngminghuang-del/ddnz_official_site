@@ -1,0 +1,11 @@
+{
+  "heading": "Quét mã để liên hệ",
+  "view": "Phóng to mã QR",
+  "close": "Đóng",
+  "save": "Lưu mã QR",
+  "chat": "Trò chuyện trên WhatsApp",
+  "whatsappTitle": "Mã QR WhatsApp",
+  "wechatTitle": "Mã QR WeChat",
+  "whatsappHint": "Quét bằng WhatsApp hoặc mở cuộc trò chuyện trên thiết bị này.",
+  "wechatHint": "Quét bằng WeChat hoặc lưu ảnh để mở trong WeChat trên điện thoại."
+}

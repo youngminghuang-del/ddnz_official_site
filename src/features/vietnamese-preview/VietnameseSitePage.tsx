@@ -96,7 +96,7 @@ export function VietnameseSiteFooter({ path }: { path: string }) {
         </section>
         <section className="ddnz-footer__contact" aria-labelledby="vi-contact">
           <h2 id="vi-contact">Liên hệ DDNZ tại Trung Quốc</h2>
-          <SiteFooterContacts phone="+86 20 3654 6132" socialLabel="Mạng xã hội chính thức của DDNZ" />
+          <SiteFooterContacts language="vi" phone="+86 20 3654 6132" socialLabel="Mạng xã hội chính thức của DDNZ" />
         </section>
       </div>
       <div className="ddnz-footer__navigation">
