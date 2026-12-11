@@ -210,6 +210,12 @@
       "run_id": 48783698458,
       "commit": "dd8a3336af0f819035470a54784136590b83e99f",
       "source": "Successful Deploy to GitHub Pages step"
+    },
+    "dongguan-changan-hardware-thailand-lcl-invoice": {
+      "published_at": "2026-12-11T18:17:21Z",
+      "run_id": 48844592716,
+      "commit": "f552bca8ece92c81e83950cb0c7a158fdb33703b",
+      "source": "Successful Deploy to GitHub Pages step"
     }
   }
 }
