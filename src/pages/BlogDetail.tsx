@@ -137,7 +137,7 @@ export default function BlogDetail() {
     : prefixCandidate;
   const articleDiscovery = kitchenArticleDiscovery[post.slug || ''] || mobileArticleDiscovery[post.slug || ''];
   const privacySeo = post.slug === privacyArticleSlug ? privacyArticleSeo : undefined;
-  const seoTitle = post.slug === "guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid" ? seoTitleOverrides["/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/"] : privacySeo?.title || articleDiscovery?.title || (post.slug === 'cheap-speakers-china-african-trader-verification'
+  const seoTitle = post.slug === "dongguan-changan-hardware-thailand-lcl-invoice" ? seoTitleOverrides["/th/blog/dongguan-changan-hardware-thailand-lcl-invoice/"] : post.slug === "guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid" ? seoTitleOverrides["/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/"] : privacySeo?.title || articleDiscovery?.title || (post.slug === 'cheap-speakers-china-african-trader-verification'
     ? 'Cheap China Speakers: African Trader Verification | DDNZ Global'
     : rawTitle.length + suffix.length <= maxTitleLen
       ? `${rawTitle}${suffix}`

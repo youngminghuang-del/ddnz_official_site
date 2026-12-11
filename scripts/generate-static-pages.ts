@@ -2271,6 +2271,8 @@ function run() {
             const titleLead = rawTitle.split(/[:：]/, 1)[0].trim();
             if (post.slug === "guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid") {
               computedTitle = seoTitleOverrides["/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/"];
+            } else if (post.slug === "dongguan-changan-hardware-thailand-lcl-invoice") {
+              computedTitle = seoTitleOverrides["/th/blog/dongguan-changan-hardware-thailand-lcl-invoice/"];
             } else if (rawTitle.length + suffix.length <= maxTitleLen) {
               computedTitle = rawTitle + suffix;
             } else if (
