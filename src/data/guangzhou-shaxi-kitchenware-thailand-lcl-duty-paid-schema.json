@@ -1,0 +1,217 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/#webpage",
+      "name": "ซื้ออุปกรณ์ร้านอาหารจาก 3 ร้านในตลาดซาซี กว่างโจว ส่งถึงไทยแบบรวมภาษีอย่างไร?",
+      "inLanguage": "th",
+      "description": "ส่งของใช้ร้านอาหาร 18 กล่องจากตลาดซาซี กว่างโจว ถึงกรุงเทพฯ ให้ DDNZ รับของจากสามร้าน ดูราคาส่งถึงที่รวมภาษีก่อนจองและเช็กค่าใช้จ่ายหลังเรือออก",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Huang Matthew"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/#article",
+      "headline": "ซื้ออุปกรณ์ร้านอาหารจาก 3 ร้านในตลาดซาซี กว่างโจว ส่งถึงไทยแบบรวมภาษีอย่างไร?",
+      "alternativeHeadline": "รวมสินค้า 18 กล่องจาก 3 ร้านส่งเข้าคลังในกรุงเทพฯ ส่งเอกสารให้ DDNZ จัดรถรับของ ตรวจใบเสนอราคารวมภาษีก่อนจอง แล้วเทียบกับใบแจ้งค่าขนส่งหลังเรือออก",
+      "inLanguage": "th",
+      "description": "ส่งของใช้ร้านอาหาร 18 กล่องจากตลาดซาซี กว่างโจว ถึงกรุงเทพฯ ให้ DDNZ รับของจากสามร้าน ดูราคาส่งถึงที่รวมภาษีก่อนจองและเช็กค่าใช้จ่ายหลังเรือออก",
+      "creativeWorkStatus": "Published",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/#webpage"
+      },
+      "citation": [
+        "https://www.xjsx.com.cn/contactus.html",
+        "https://terms.maersk.com/LCL",
+        "https://www.customs.go.th/th/sea-cargo-import",
+        "https://www.rd.go.th/english/6043.html"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/#image-pickup"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/#image-warehouse"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/",
+      "datePublished": "2026-12-11T20:24:46+08:00",
+      "dateModified": "2026-12-11T20:24:46+08:00",
+      "author": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/shaxi-kitchenware-cover.webp",
+      "description": "ภาพจำลองการเตรียมของที่ตลาดซาซี กว่างโจว มีถาดสเตนเลส จานเซรามิก และกล่องพลาสติกใส่ช้อนส้อมบนโต๊ะ ขณะที่คนขายกำลังปิดกล่องด้านหลัง",
+      "width": 1536,
+      "height": 1024,
+      "url": "https://www.ddnzglobal.com/images/posts/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/shaxi-kitchenware-cover.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/#image-pickup",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/ddnz-pickup-at-shaxi-stall.webp",
+      "description": "ภาพจำลองการรับของหน้าร้านในตลาดซาซี คนขายกับเจ้าหน้าที่ที่สวมเสื้อกั๊ก DDNZ ส่งมอบกล่องที่ปิดแล้วบนรถเข็น",
+      "width": 1536,
+      "height": 1024,
+      "url": "https://www.ddnzglobal.com/images/posts/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/ddnz-pickup-at-shaxi-stall.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/#image-warehouse",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/warehouse-carton-check-and-measurement.webp",
+      "description": "ภาพจำลองการตรวจรับที่คลังรวมสินค้า กล่องจากสามร้านติดเลข A01, B04 และ C01 โดยเจ้าหน้าที่สแกนกล่อง A01 และวัดความยาวด้านนอกของกล่อง B04",
+      "width": 1536,
+      "height": 1024,
+      "url": "https://www.ddnzglobal.com/images/posts/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/warehouse-carton-check-and-measurement.webp"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/#comparison-1",
+      "name": "พอของครบ 18 กล่อง คลังต้องเช็กอะไร?",
+      "numberOfItems": 3,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "A · ถาดสเตนเลส",
+          "description": "60 ชิ้น 6 กล่อง A01–A06 · 50 × 40 × 35 ซม. · 0.420 ลบ.ม. · 72 กก.",
+          "url": "https://www.ddnzglobal.com/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/#comparison-1-row-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "B · จานเซรามิก",
+          "description": "96 ชิ้น 8 กล่อง B01–B08 · 45 × 35 × 30 ซม. · 0.378 ลบ.ม. · 112 กก.",
+          "url": "https://www.ddnzglobal.com/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/#comparison-1-row-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "C · กล่องพลาสติกใส่ช้อนส้อม",
+          "description": "48 ชิ้น 4 กล่อง C01–C04 · 60 × 40 × 40 ซม. · 0.384 ลบ.ม. · 36 กก.",
+          "url": "https://www.ddnzglobal.com/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/#comparison-1-row-3"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/#comparison-2",
+      "name": "ใบเสนอราคาส่งถึงที่แบบรวมภาษี ดูรายการไหนบ้าง?",
+      "numberOfItems": 4,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ค่ารถรับสินค้าในจีนโดยประมาณ",
+          "description": "ค่ารับของจากทั้งสามร้านที่ซาซีเข้าคลังรวม หากต้องขนย้ายหรือเสริมแพ็กเพิ่ม ให้ยืนยันค่าใช้จ่ายล่วงหน้า",
+          "url": "https://www.ddnzglobal.com/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/#comparison-2-row-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ค่าระวางเรือแบบไม่เต็มตู้ (W/M)",
+          "description": "ดูอัตราและเกณฑ์ W/M คลังวัดขนาดและชั่งน้ำหนักเพื่อยืนยันปริมาณที่ใช้คิดเงินจริง",
+          "url": "https://www.ddnzglobal.com/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/#comparison-2-row-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ค่าดำเนินพิธีการส่งออกฝั่งจีน",
+          "description": "ค่าใช้จ่ายเมื่อมอบหมายให้ DDNZ จัดการยื่นใบขนส่งออก",
+          "url": "https://www.ddnzglobal.com/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/#comparison-2-row-3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "ราคาเหมารวมภาษีและส่งถึงที่ในไทย",
+          "description": "รวมค่าผ่านพิธีการนำเข้า อากรขาเข้าและภาษีมูลค่าเพิ่มนำเข้าที่ใช้กับสินค้านั้น และส่งถึงที่อยู่ที่ตกลงกัน",
+          "url": "https://www.ddnzglobal.com/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/#comparison-2-row-4"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/#faq",
+      "inLanguage": "th",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "จัดรถไปส่งของเข้าคลังรวมเองได้ไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "แนะนำให้ DDNZ จัดรถและประสานคลังให้ ถ้าคนขับหรือบริษัทขนส่งที่จัดหาเองไม่เป็นไปตามข้อกำหนดของคลัง สินค้าอาจเสียหายระหว่างส่งมอบหรือถูกปฏิเสธการรับเข้า ผู้ซื้อรับผิดชอบค่ารอที่เกิดขึ้นเพิ่มจากการจัดรถเองแล้วเข้าคลังไม่ได้"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "แต่ละร้านมีของไม่มาก ให้ DDNZ จัดการพิธีการส่งออกได้ไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ได้ คุณมอบหมายให้ DDNZ จัดการพิธีการส่งออกฝั่งจีนได้ โดยส่ง PL และ CI ของผู้ขายแต่ละรายมาให้ครบ คลังใช้ตารางรวมตรวจเลขกล่อง ส่วนตอนยื่นใบขนต้องตรวจเทียบกับเอกสารของผู้ขายแต่ละรายได้"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ใบเสนอราคาเขียนแค่ “รวมภาษี ส่งถึงที่” จองได้เลยไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ขอให้ผู้เสนอราคาแจกแจงอากรขาเข้า ภาษีมูลค่าเพิ่มนำเข้า ค่าบริการผ่านพิธีการ และจุดส่งมอบก่อน เช็กชื่อผู้นำเข้า วิธีจัดการเมื่อยอดภาษีเปลี่ยน และผู้รับผิดชอบลงของให้ครบ แล้วค่อยจอง"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "บทความ",
+          "item": "https://www.ddnzglobal.com/th/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ซื้ออุปกรณ์ร้านอาหารจาก 3 ร้านในตลาดซาซี กว่างโจว ส่งถึงไทยแบบรวมภาษีอย่างไร?",
+          "item": "https://www.ddnzglobal.com/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import seoTitleOverrides from '../src/data/seoTitleOverrides.json';
 import { powerPurchaseMeta } from '../src/features/portable-power-catalogue/purchase-data.mjs';
 import {isVietnameseReleaseEnabled, vietnameseImplementedRoutes, vietnameseRouteFor} from '../src/features/vietnamese-preview/routes.mjs';
 import { thaiPreviewBasePath, thaiPreviewDestination, thaiRoutes } from '../src/features/thai-preview/routes.mjs';
@@ -974,7 +975,9 @@ function injectSeoMeta(
     return `${completeText.trim()}…`;
   };
 
-  const optimizedDesc = lang === 'ar' && relPath.replace(/\/+$/, '') === "blog/commercial-ice-machine-water-filter-selection"
+  const optimizedDesc = lang === 'th' && relPath.replace(/\/+$/, '') === "blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid"
+    ? "ส่งของใช้ร้านอาหาร 18 กล่องจากตลาดซาซี กว่างโจว ถึงกรุงเทพฯ ให้ DDNZ รับของจากสามร้าน ดูราคาส่งถึงที่รวมภาษีก่อนจองและเช็กค่าใช้จ่ายหลังเรือออก"
+    : lang === 'ar' && relPath.replace(/\/+$/, '') === "blog/commercial-ice-machine-water-filter-selection"
     ? "تعرّف على طريقة اختيار فلتر ماكينة الثلج في المقهى. راجع ضغط الماء وتدفّقه أثناء تعبئة آلة الإسبريسو، ثم قارن خيارات معالجة العسر."
     : freightInfo?.description || optimizeDesc(seo.desc, lang);
 
@@ -2264,7 +2267,9 @@ function run() {
             const suffix = " | DDNZ Global";
             const maxTitleLen = 65;
             const titleLead = rawTitle.split(/[:：]/, 1)[0].trim();
-            if (rawTitle.length + suffix.length <= maxTitleLen) {
+            if (post.slug === "guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid") {
+              computedTitle = seoTitleOverrides["/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/"];
+            } else if (rawTitle.length + suffix.length <= maxTitleLen) {
               computedTitle = rawTitle + suffix;
             } else if (
               titleLead.length >= 24 &&

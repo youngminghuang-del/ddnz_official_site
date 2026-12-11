@@ -691,6 +691,25 @@
       ],
       "faq_count": 3,
       "item_list_count": 3
+    },
+    {
+      "slug": "guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid",
+      "canonical": "https://www.ddnzglobal.com/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/",
+      "language": "th",
+      "notion_page_id": "433eac33-2618-8103-8584-c6e7bb51f02d",
+      "release_file": "src/data/guangzhouShaxiThailandLclRelease.json",
+      "schema_file": "src/data/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/shaxi-kitchenware-cover.webp",
+      "images": [
+        "/images/posts/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/shaxi-kitchenware-cover.webp",
+        "/images/posts/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/ddnz-pickup-at-shaxi-stall.webp",
+        "/images/posts/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/warehouse-carton-check-and-measurement.webp"
+      ],
+      "faq_count": 3,
+      "item_list_count": 7
     }
   ]
 }
