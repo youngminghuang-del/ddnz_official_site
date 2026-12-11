@@ -23,9 +23,8 @@
 .ddnz-footer__direct a:last-child svg { color:#008747; }
 .ddnz-footer__socials { display:flex; flex-wrap:wrap; gap:0 14px; margin-top:1px; }
 .ddnz-footer__socials a { display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:0; font-size:12px; font-weight:700; }
-.ddnz-footer__qr { min-width:0; max-width:410px; }
-.ddnz-footer .contact-qr { margin:0 0 10px; }
-.ddnz-footer .contact-qr__heading { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.ddnz-footer .contact-qr { margin: 12px 0 10px; }
+.ddnz-footer .contact-qr__heading { color: #633082; }
 .ddnz-footer summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px; color:#633082; min-height:44px; font-size:14px; font-weight:700; }
 .ddnz-footer summary:hover { color:#71339a; text-decoration:underline; }
 .ddnz-footer summary::-webkit-details-marker { display:none; }

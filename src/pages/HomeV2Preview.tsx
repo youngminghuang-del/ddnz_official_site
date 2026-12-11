@@ -27,14 +27,12 @@ import { buildAttributedWhatsAppUrl, readAttribution } from '../lib/attribution'
 import { canonicalSitePath } from '../lib/notionArticleRouting';
 import { buildQuoteHref } from '../lib/quoteLinks';
 import { trackEvent } from '../lib/utils';
-import { vietnameseBelowFold, vietnameseFactory } from '../features/vietnamese-preview/homeCopy';
+import { vietnameseBelowFold } from '../features/vietnamese-preview/homeCopy';
 import { useVietnameseHomepage, vietnameseHomePath } from '../features/vietnamese-preview/homeLocale';
 import { vietnameseRoutes } from '../features/vietnamese-preview/routes.mjs';
 import { thaiBelowFold } from '../features/thai-preview/homeCopy';
-import { thaiFactoryCopy } from '../features/thai-preview/copy';
 import { thaiHomePath, useThaiHomepage } from '../features/thai-preview/homeLocale';
 import { thaiRoutes } from '../features/thai-preview/routes.mjs';
-import HomeFactoryGallery from '../features/product-positioning/HomeFactoryGallery';
 
 const categories = [
   {
@@ -295,7 +293,7 @@ export default function HomeV2Preview({ embedded = false, beforeFinal }: HomeV2P
           </div>
         </section> : null}
 
-        {embedded ? (vietnamese ? <HomeFactoryGallery language="vi" localizedCopy={vietnameseFactory} /> : thai ? <HomeFactoryGallery language="th" localizedCopy={thaiFactoryCopy} /> : <HomeFactoryGallery language={language} />) : <section id="preview-accountability" className="border-b border-slate-200 bg-[#f8f9fa] py-16 sm:py-20 lg:py-24">
+        {!embedded && <section id="preview-accountability" className="border-b border-slate-200 bg-[#f8f9fa] py-16 sm:py-20 lg:py-24">
           <div className="mx-auto grid max-w-7xl gap-9 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-14 lg:px-8">
             <div>
               <p className="text-xs font-black uppercase tracking-[0.18em] text-[var(--ddnz-coral-strong)]">{copy.accountability.eyebrow}</p>

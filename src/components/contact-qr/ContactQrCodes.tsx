@@ -2,16 +2,14 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { ArrowUpRight, Download, QrCode, X } from 'lucide-react';
 import { CONTACT_QR, type ContactQrChannel } from '../../config/contactQr';
 import { SOCIAL_CHANNELS } from '../../config/socialChannels';
-import { useLanguage } from '../../contexts/LanguageContext';
 import { trackEvent } from '../../lib/utils';
-import { contactQrCopy } from './locales';
+import { contactQrCopy, type ContactQrLanguage } from './locales';
 import './contact-qr.css';
 
 export default function ContactQrCodes({
-  tone = 'light', location = 'footer',
-}: { tone?: 'light' | 'dark'; location?: string }) {
-  const { language } = useLanguage();
-  const copy = contactQrCopy[language] || contactQrCopy.en;
+  language, tone = 'light', location = 'footer',
+}: { language: ContactQrLanguage; tone?: 'light' | 'dark'; location?: string }) {
+  const copy = contactQrCopy[language];
   const [selected, setSelected] = useState<ContactQrChannel | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const id = useId();
@@ -37,7 +35,7 @@ export default function ContactQrCodes({
 
   return (
     <section className={'contact-qr contact-qr--' + tone} aria-labelledby={id + '-heading'}>
-      <h4 id={id + '-heading'} className="contact-qr__heading"><QrCode size={16} aria-hidden="true" />{copy.heading}</h4>
+      <h3 id={id + '-heading'} className="contact-qr__heading"><QrCode size={16} aria-hidden="true" />{copy.heading}</h3>
       <div className="contact-qr__grid">
         {(Object.keys(CONTACT_QR) as ContactQrChannel[]).map(channel => {
           const item = CONTACT_QR[channel];
@@ -48,7 +46,7 @@ export default function ContactQrCodes({
               onClick={() => { setSelected(channel); track(channel, 'open'); }}>
               <img className="contact-qr__thumbnail" src={item.image} alt={titleFor(channel)}
                 width={item.width} height={item.height} loading="lazy" decoding="async" />
-              <span className="contact-qr__brand"><QrCode className="contact-qr__mobile-icon" size={18} aria-hidden="true" /><b>{item.label}</b></span>
+              <b className="contact-qr__brand">{item.label}</b>
               <span className="contact-qr__view">{copy.view}</span>
             </button>
           );

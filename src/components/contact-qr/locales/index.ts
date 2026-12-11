@@ -7,5 +7,9 @@ import es from './es.json';
 import ar from './ar.json';
 import pt from './pt.json';
 import tr from './tr.json';
+import th from './th.json';
+import vi from './vi.json';
 
-export const contactQrCopy: Record<Language, typeof en> = { en, zh, ru, fr, es, ar, pt, tr };
+export type ContactQrLanguage = Language | 'th' | 'vi';
+
+export const contactQrCopy: Record<ContactQrLanguage, typeof en> = { en, zh, ru, fr, es, ar, pt, tr, th, vi };

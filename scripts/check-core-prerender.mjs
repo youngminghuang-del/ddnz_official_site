@@ -37,30 +37,37 @@ for (const route of vietnameseRoutes) {
 }
 const thaiCount = routes.filter(route => Object.values(thaiRoutes).includes(route)).length;
 assert.equal(count, 139 + thaiCount + vietnameseRoutes.length, 'Expected the core pages, service details and enabled locale pages');
-if (routes.includes(thaiRoutes.home) || vietnameseRoutes.length) {
- const homepageSignature = (route) => {
-  const html = fs.readFileSync(path.join(root, route, 'index.html'), 'utf8');
-  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
-  assert(main, `${route}: missing homepage main content`);
-  return {
-   sections: Array.from(main.matchAll(/<section\b[^>]*\sid="([^"]+)"/g), match => match[1]),
-   headings: Array.from(main.matchAll(/<h[12]\b/g), match => match[0]),
-   gallery: Array.from(main.matchAll(/<figure\b[^>]*\sdata-photo-id="([^"]+)"/g), match => match[1]),
-  };
- };
- if (routes.includes(thaiRoutes.home)) assert.deepEqual(homepageSignature(thaiRoutes.home), homepageSignature('/zh-cn/'),
-  'Thai homepage uses the published homepage sections and factory gallery');
- if (vietnameseRoutes.length) {
-  assert.deepEqual(homepageSignature('/vi/'), homepageSignature('/zh-cn/'),
-   'Vietnamese homepage uses the published homepage sections and factory gallery');
-  const html = fs.readFileSync(path.join(root, 'vi', 'index.html'), 'utf8');
-  const form = html.match(/<form id="sourcing-brief"[^>]*>[\s\S]*?<\/form>/)?.[0];
-  assert(form, 'Vietnamese homepage publishes the enquiry form');
-  assert.match(html, /href="#sourcing-brief"[^>]*class="ddnz-button ddnz-button-primary"/,
-   'Vietnamese hero can open the enquiry section before JavaScript loads');
-  assert.match(form, /<button type="submit" disabled=""/,
-   'Vietnamese enquiry must not submit before the client starts');
+const homeRoutes = ['/', '/zh-cn/', '/ru/', '/fr/', '/es/', '/ar/', '/pt/', '/tr/'];
+if (routes.includes(thaiRoutes.home)) homeRoutes.push(thaiRoutes.home);
+if (vietnameseRoutes.length) homeRoutes.push('/vi/');
+
+for (const route of homeRoutes) {
+ const html = fs.readFileSync(path.join(root, route, 'index.html'), 'utf8');
+ const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+ assert(main, `${route}: missing homepage main content`);
+ const factory = main.match(/<section\b[^>]*id="preview-accountability"[\s\S]*?<\/section>/g);
+ assert.equal(factory?.length, 1, `${route}: expected one factory section`);
+ const positions = ['product-categories', 'preview-accountability', 'sourcing-brief', 'preview-process']
+  .map(id => main.indexOf(`id="${id}"`));
+ assert(positions.every((position, index) => position > (positions[index - 1] ?? -1)),
+  `${route}: homepage leads from products to factory evidence, enquiry and the quote-to-shipment process`);
+ assert.deepEqual(Array.from(factory[0].matchAll(/data-photo-id="([^"]+)"/g), match => match[1]), ['02', '12'],
+  `${route}: factory section has a workshop and an ice output example`);
+ assert(factory[0].includes('href="#sourcing-brief"'), `${route}: missing factory enquiry link`);
+ for (const product of ['commercial-kitchen-equipment', 'commercial-ice-machines']) {
+  const productPath = `${route}sourcing/${product}-from-china/`;
+  assert(factory[0].includes(`href="${productPath}"`), `${route}: missing localized factory link ${productPath}`);
  }
+}
+
+if (vietnameseRoutes.length) {
+ const html = fs.readFileSync(path.join(root, 'vi', 'index.html'), 'utf8');
+ const form = html.match(/<form id="sourcing-brief"[^>]*>[\s\S]*?<\/form>/)?.[0];
+ assert(form, 'Vietnamese homepage publishes the enquiry form');
+ assert.match(html, /href="#sourcing-brief"[^>]*class="ddnz-button ddnz-button-primary"/,
+   'Vietnamese hero can open the enquiry section before JavaScript loads');
+ assert.match(form, /<button type="submit" disabled=""/,
+   'Vietnamese enquiry must not submit before the client starts');
 }
 
 for(const route of ['','/zh-cn','/ar','/es','/fr','/ru','/pt','/tr'].map(p=>p+'/sourcing/electric-scooter-spare-parts-from-china/')){

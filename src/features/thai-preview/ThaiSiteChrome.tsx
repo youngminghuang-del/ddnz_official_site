@@ -134,7 +134,7 @@ export function ThaiSiteFooter({ page, articleAlternates }: ThaiChromeProps) {
           <section className="ddnz-footer__contact" aria-labelledby="thai-contact">
             <p className="ddnz-footer__eyebrow">ช่องทางติดต่ออย่างเป็นทางการ</p>
             <h2 id="thai-contact">ติดต่อทีมงานในจีน</h2>
-            <SiteFooterContacts phone="+86 20 3654 6132" socialLabel="โซเชียลมีเดียของ DDNZ" />
+            <SiteFooterContacts language="th" phone="+86 20 3654 6132" socialLabel="โซเชียลมีเดียของ DDNZ" />
           </section>
         </div>
         <div className="ddnz-footer__navigation">
