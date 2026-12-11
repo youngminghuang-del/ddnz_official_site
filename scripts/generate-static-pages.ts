@@ -974,7 +974,9 @@ function injectSeoMeta(
     return `${completeText.trim()}…`;
   };
 
-  const optimizedDesc = freightInfo?.description || optimizeDesc(seo.desc, lang);
+  const optimizedDesc = lang === 'ar' && relPath.replace(/\/+$/, '') === "blog/commercial-ice-machine-water-filter-selection"
+    ? "تعرّف على طريقة اختيار فلتر ماكينة الثلج في المقهى. راجع ضغط الماء وتدفّقه أثناء تعبئة آلة الإسبريسو، ثم قارن خيارات معالجة العسر."
+    : freightInfo?.description || optimizeDesc(seo.desc, lang);
 
   output = setMetaTag(output, 'title', seo.title);
   output = setMetaTag(output, 'description', optimizedDesc);

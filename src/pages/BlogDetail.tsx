@@ -147,7 +147,7 @@ export default function BlogDetail() {
   const rawDesc = articleDescription || post.title;
   const descCandidate = rawDesc.slice(0, 154);
   const descSpace = descCandidate.lastIndexOf(' ');
-  const seoDesc = privacySeo?.description || articleDiscovery?.description || (rawDesc.length > 155
+  const seoDesc = post.slug === "commercial-ice-machine-water-filter-selection" ? "تعرّف على طريقة اختيار فلتر ماكينة الثلج في المقهى. راجع ضغط الماء وتدفّقه أثناء تعبئة آلة الإسبريسو، ثم قارن خيارات معالجة العسر." : privacySeo?.description || articleDiscovery?.description || (rawDesc.length > 155
     ? `${(descSpace > 112 ? descCandidate.slice(0, descSpace) : descCandidate).trim()}…`
     : rawDesc);
   const postPath = articleRoutePath(post);

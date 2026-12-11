@@ -672,6 +672,25 @@
       ],
       "faq_count": 4,
       "item_list_count": 5
+    },
+    {
+      "slug": "commercial-ice-machine-water-filter-selection",
+      "canonical": "https://www.ddnzglobal.com/ar/blog/commercial-ice-machine-water-filter-selection/",
+      "language": "ar",
+      "notion_page_id": "433eac33-2618-81d2-988f-dc78d0e547f2",
+      "release_file": "src/data/saudiCafeIceFilterRelease.json",
+      "schema_file": "src/data/commercial-ice-machine-water-filter-selection-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/commercial-ice-machine-water-filter-selection/riyadh-cafe-ice-machine-cover.webp",
+      "images": [
+        "/images/posts/commercial-ice-machine-water-filter-selection/riyadh-cafe-ice-machine-cover.webp",
+        "/images/posts/commercial-ice-machine-water-filter-selection/shared-water-line-measurement.webp",
+        "/images/posts/commercial-ice-machine-water-filter-selection/undercounter-filter-service-clearance.webp"
+      ],
+      "faq_count": 3,
+      "item_list_count": 3
     }
   ]
 }

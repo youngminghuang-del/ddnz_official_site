@@ -1,0 +1,181 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/ar/blog/commercial-ice-machine-water-filter-selection/#webpage",
+      "name": "أي فلتر يناسب ماكينة الثلج في مقهاك؟",
+      "inLanguage": "ar",
+      "description": "تعرّف على طريقة اختيار فلتر ماكينة الثلج في المقهى. راجع ضغط الماء وتدفّقه أثناء تعبئة آلة الإسبريسو، ثم قارن خيارات معالجة العسر.",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/ar/blog/commercial-ice-machine-water-filter-selection/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/ar/blog/commercial-ice-machine-water-filter-selection/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/ar/blog/commercial-ice-machine-water-filter-selection/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/ar/blog/commercial-ice-machine-water-filter-selection/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Huang Matthew"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/ar/blog/commercial-ice-machine-water-filter-selection/#article",
+      "headline": "أي فلتر يناسب ماكينة الثلج في مقهاك؟",
+      "inLanguage": "ar",
+      "description": "تعرّف على طريقة اختيار فلتر ماكينة الثلج في المقهى. راجع ضغط الماء وتدفّقه أثناء تعبئة آلة الإسبريسو، ثم قارن خيارات معالجة العسر.",
+      "alternativeHeadline": "إذا كان الجهازان على خط واحد، قِس الضغط والتدفّق عند مدخل ماكينة الثلج أثناء تعبئتهما معاً. ثم قارن عسر الماء بمتطلبات الماكينة لتختار ترشيح الرواسب أو الحدّ من التكلّس أو تليين الماء.",
+      "creativeWorkStatus": "Published",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/ar/blog/commercial-ice-machine-water-filter-selection/#webpage"
+      },
+      "citation": [
+        "https://secure.hoshizakiamerica.com/docs/manuals/KM-320_515_650MAH-E_installation.pdf#page=4",
+        "https://www.pentair.com/content/dam/extranet/enterprise/download-center/tech-info-specs/EV9692-71-7FC-S-Cartridge-Spec-Sheet.pdf#page=1",
+        "https://flowandfiltrationsolutions.pentair.com/en-us/commercial-filtration/resources-and-education/issues-solutions/softening-ion-exchange.html",
+        "https://www.sfda.gov.sa/sites/default/files/2020-12/FoodHygieneRequirementsAR.pdf#page=25"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/ar/blog/commercial-ice-machine-water-filter-selection/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/ar/blog/commercial-ice-machine-water-filter-selection/#image-supply"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/ar/blog/commercial-ice-machine-water-filter-selection/#image-filter"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/ar/blog/commercial-ice-machine-water-filter-selection/",
+      "datePublished": "2026-12-11T13:03:58+08:00",
+      "dateModified": "2026-12-11T13:03:58+08:00",
+      "author": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/ar/blog/commercial-ice-machine-water-filter-selection/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/commercial-ice-machine-water-filter-selection/riyadh-cafe-ice-machine-cover.webp",
+      "description": "مشهد توضيحي لكاونتر مقهى في الرياض، آلة الإسبريسو على اليسار وماكينة الثلج على اليمين",
+      "width": 1672,
+      "height": 941,
+      "url": "https://www.ddnzglobal.com/images/posts/commercial-ice-machine-water-filter-selection/riyadh-cafe-ice-machine-cover.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/ar/blog/commercial-ice-machine-water-filter-selection/#image-supply",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/commercial-ice-machine-water-filter-selection/shared-water-line-measurement.webp",
+      "description": "خط ماء بارد مشترك يتفرّع تحت الكاونتر إلى آلة الإسبريسو وماكينة الثلج. مقياس الضغط وعداد التدفق على فرع تغذية ماكينة الثلج على اليمين",
+      "width": 1536,
+      "height": 1024,
+      "url": "https://www.ddnzglobal.com/images/posts/commercial-ice-machine-water-filter-selection/shared-water-line-measurement.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/ar/blog/commercial-ice-machine-water-filter-selection/#image-filter",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/commercial-ice-machine-water-filter-selection/undercounter-filter-service-clearance.webp",
+      "description": "نظام ترشيح داخل خزانة الكاونتر يظهر فيه محبس الماء والوصلتان والفراغ أسفل الخرطوشة لتبديلها",
+      "width": 1536,
+      "height": 1024,
+      "url": "https://www.ddnzglobal.com/images/posts/commercial-ice-machine-water-filter-selection/undercounter-filter-service-clearance.webp"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/ar/blog/commercial-ice-machine-water-filter-selection/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "المدونة",
+          "item": "https://www.ddnzglobal.com/ar/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "أي فلتر يناسب ماكينة الثلج في مقهاك؟",
+          "item": "https://www.ddnzglobal.com/ar/blog/commercial-ice-machine-water-filter-selection/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/ar/blog/commercial-ice-machine-water-filter-selection/#faq",
+      "inLanguage": "ar",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "مقياس الضغط يعطي 3 بار. هل أطلب الفلتر الآن؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "قِس الضغط والتدفق أولاً والجهازان يسحبان الماء في الوقت نفسه. قارن القراءات بمتطلبات الماكينة وهبوط الضغط عبر نظام الترشيح عند التدفق المطلوب، ثم اختر حجم النظام."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل يمكن لماكينة الثلج استخدام فلتر آلة الإسبريسو نفسه؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "راجع مواصفات الماء لكل جهاز وقدرة نظام الترشيح على تغذية الجهازين أثناء التعبئة في الوقت نفسه. إذا اختلفت متطلبات المعالجة أو لم يصل إلى أحدهما ما يحتاجه أثناء التعبئة، خصّص فرعاً لكل جهاز وتحقق من قدرة الخط الذي يغذّي الفرعين."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "الماء ما زال يمر من الفلتر. هل أحتاج إلى تبديل الخرطوشة؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "اتبع سعة المعالجة والمدة المسموح بها وحد هبوط الضغط في تعليمات الخرطوشة. سجّل تاريخ التركيب وكمية الماء المارّة. إذا تباطأت تعبئة الماكينة، اطلب من الفني مقارنة الضغط قبل الفلتر وبعده عند التدفق نفسه وفحص المحابس وخط التغذية قبله."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/ar/blog/commercial-ice-machine-water-filter-selection/#water-treatment",
+      "name": "متى يكفي الترشيح، ومتى تحتاج إلى الحد من الترسّبات أو التليين؟",
+      "numberOfItems": 3,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "فلتر للرواسب",
+          "description": "عندما تكون المشكلة الأساسية حبيبات الرمل أو الصدأ، ويوافق عسر الماء وبقية خصائصه متطلبات الماكينة · دقة الترشيح، والتدفق المقنّن، وشروط تبديل الخرطوشة",
+          "url": "https://www.ddnzglobal.com/ar/blog/commercial-ice-machine-water-filter-selection/#option-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "خرطوشة تحدّ من الترسّبات الكلسية",
+          "description": "عندما يتكرر التكلّس ويؤكد المورد ملاءمة الخرطوشة للماء المقاس وحجم الاستهلاك · خصائص الماء المناسبة، وسعة المعالجة، والتدفق المقنّن، ورقم خرطوشة الغيار",
+          "url": "https://www.ddnzglobal.com/ar/blog/commercial-ice-machine-water-filter-selection/#option-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "نظام تليين الماء",
+          "description": "عندما يكون العسر مرتفعاً ويطلب مورد الماكينة خفضه إلى نطاق محدد · العسر المستهدف بعد المعالجة، والتدفق المقنّن، ومتطلبات التجديد والصرف",
+          "url": "https://www.ddnzglobal.com/ar/blog/commercial-ice-machine-water-filter-selection/#option-3"
+        }
+      ]
+    }
+  ]
+}
