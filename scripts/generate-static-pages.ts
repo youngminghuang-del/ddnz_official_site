@@ -975,7 +975,9 @@ function injectSeoMeta(
     return `${completeText.trim()}…`;
   };
 
-  const optimizedDesc = lang === 'th' && relPath.replace(/\/+$/, '') === "blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid"
+  const optimizedDesc = lang === 'th' && relPath.replace(/\/+$/, '') === "blog/dongguan-changan-hardware-thailand-lcl-invoice"
+    ? "ดูวิธีแยกขายึดเหล็กกับสลักเกลียวใน CI จากฉางอาน ตงกวน และใช้สเปก ราคา PL และที่อยู่ผู้รับขอราคาส่งถึงไทยแบบรวมภาษี"
+    : lang === 'th' && relPath.replace(/\/+$/, '') === "blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid"
     ? "ส่งของใช้ร้านอาหาร 18 กล่องจากตลาดซาซี กว่างโจว ถึงกรุงเทพฯ ให้ DDNZ รับของจากสามร้าน ดูราคาส่งถึงที่รวมภาษีก่อนจองและเช็กค่าใช้จ่ายหลังเรือออก"
     : lang === 'ar' && relPath.replace(/\/+$/, '') === "blog/commercial-ice-machine-water-filter-selection"
     ? "تعرّف على طريقة اختيار فلتر ماكينة الثلج في المقهى. راجع ضغط الماء وتدفّقه أثناء تعبئة آلة الإسبريسو، ثم قارن خيارات معالجة العسر."

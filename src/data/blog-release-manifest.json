@@ -710,6 +710,25 @@
       ],
       "faq_count": 3,
       "item_list_count": 7
+    },
+    {
+      "slug": "dongguan-changan-hardware-thailand-lcl-invoice",
+      "canonical": "https://www.ddnzglobal.com/th/blog/dongguan-changan-hardware-thailand-lcl-invoice/",
+      "language": "th",
+      "notion_page_id": "433eac33-2618-81f0-a0db-ef8897c2d71a",
+      "release_file": "src/data/dongguanChanganHardwareThailandLclRelease.json",
+      "schema_file": "src/data/dongguan-changan-hardware-thailand-lcl-invoice-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/dongguan-changan-hardware-thailand-lcl-invoice/changan-brackets-and-bolts-cover.webp",
+      "images": [
+        "/images/posts/dongguan-changan-hardware-thailand-lcl-invoice/changan-brackets-and-bolts-cover.webp",
+        "/images/posts/dongguan-changan-hardware-thailand-lcl-invoice/sample-commercial-invoice-hardware.webp",
+        "/images/posts/dongguan-changan-hardware-thailand-lcl-invoice/warehouse-carton-marks-and-measurement.webp"
+      ],
+      "faq_count": 3,
+      "item_list_count": 2
     }
   ]
 }

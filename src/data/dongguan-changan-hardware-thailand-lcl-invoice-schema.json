@@ -1,0 +1,177 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/th/blog/dongguan-changan-hardware-thailand-lcl-invoice/#webpage",
+      "name": "ส่งขายึดกับสลักเกลียวจากฉางอาน ตงกวน มาไทย ใบกำกับราคาต้องระบุอะไร?",
+      "inLanguage": "th",
+      "description": "ดูวิธีแยกขายึดเหล็กกับสลักเกลียวใน CI จากฉางอาน ตงกวน และใช้สเปก ราคา PL และที่อยู่ผู้รับขอราคาส่งถึงไทยแบบรวมภาษี",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/th/blog/dongguan-changan-hardware-thailand-lcl-invoice/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/th/blog/dongguan-changan-hardware-thailand-lcl-invoice/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/th/blog/dongguan-changan-hardware-thailand-lcl-invoice/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/th/blog/dongguan-changan-hardware-thailand-lcl-invoice/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Huang Matthew"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/th/blog/dongguan-changan-hardware-thailand-lcl-invoice/#article",
+      "headline": "ส่งขายึดกับสลักเกลียวจากฉางอาน ตงกวน มาไทย ใบกำกับราคาต้องระบุอะไร?",
+      "alternativeHeadline": "จากงานขนส่งอุปกรณ์โลหะที่ DDNZ เพิ่งดูแล มาดูใบกำกับราคาตัวอย่างยอด 780 ดอลลาร์ ตั้งแต่แยกรายการและจับคู่เลขกล่องไปจนถึงเสนอราคาส่งถึงที่แบบรวมภาษี",
+      "inLanguage": "th",
+      "description": "ดูวิธีแยกขายึดเหล็กกับสลักเกลียวใน CI จากฉางอาน ตงกวน และใช้สเปก ราคา PL และที่อยู่ผู้รับขอราคาส่งถึงไทยแบบรวมภาษี",
+      "creativeWorkStatus": "Published",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/th/blog/dongguan-changan-hardware-thailand-lcl-invoice/#webpage"
+      },
+      "citation": [
+        "https://www.dg.gov.cn/zwgk/zfxxgkml/caz/ghjh/ndgzjh/content/post_4160096.html",
+        "https://www.customs.go.th/th/sea-cargo-import",
+        "https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1583_2022e.pdf?la=en#page=1",
+        "https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/1573_2022e.pdf?la=en#page=5",
+        "https://www.customs.go.th/data_files/e8805f7710fe5246124b46cc868d3b98/files/basic-html/page184.html",
+        "https://www.rd.go.th/english/6043.html",
+        "https://terms.maersk.com/LCL"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/dongguan-changan-hardware-thailand-lcl-invoice/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/dongguan-changan-hardware-thailand-lcl-invoice/#image-invoice"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/dongguan-changan-hardware-thailand-lcl-invoice/#image-warehouse"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/th/blog/dongguan-changan-hardware-thailand-lcl-invoice/",
+      "datePublished": "2026-12-12T01:54:47+08:00",
+      "dateModified": "2026-12-12T01:54:47+08:00",
+      "author": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/dongguan-changan-hardware-thailand-lcl-invoice/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/dongguan-changan-hardware-thailand-lcl-invoice/changan-brackets-and-bolts-cover.webp",
+      "description": "ภาพจำลองการเตรียมสินค้าในฉางอาน ตงกวน ขายึดเหล็กชุบสังกะสีรูปตัว L และสลักเกลียวหัวหกเหลี่ยมวางแยกกันบนโต๊ะ ข้างกล่องกระดาษ",
+      "width": 1536,
+      "height": 1024,
+      "url": "https://www.ddnzglobal.com/images/posts/dongguan-changan-hardware-thailand-lcl-invoice/changan-brackets-and-bolts-cover.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/dongguan-changan-hardware-thailand-lcl-invoice/#image-invoice",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/dongguan-changan-hardware-thailand-lcl-invoice/sample-commercial-invoice-hardware.webp",
+      "description": "ตัวอย่างใบกำกับราคาข้างขายึดและสลักเกลียว มีสินค้าสองบรรทัด แยกคอลัมน์ HS Code เครื่องหมายหีบห่อ จำนวน ราคาต่อหน่วย และราคารวม",
+      "width": 1536,
+      "height": 1024,
+      "url": "https://www.ddnzglobal.com/images/posts/dongguan-changan-hardware-thailand-lcl-invoice/sample-commercial-invoice-hardware.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/dongguan-changan-hardware-thailand-lcl-invoice/#image-warehouse",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/dongguan-changan-hardware-thailand-lcl-invoice/warehouse-carton-marks-and-measurement.webp",
+      "description": "ภาพจำลองที่คลังรวมสินค้า เจ้าหน้าที่เทียบเครื่องหมายหีบห่อ A01 และ B03 กับรายการบรรจุ และใช้ตลับเมตรวัดความยาวภายนอกของกล่อง B03",
+      "width": 1536,
+      "height": 1024,
+      "url": "https://www.ddnzglobal.com/images/posts/dongguan-changan-hardware-thailand-lcl-invoice/warehouse-carton-marks-and-measurement.webp"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/th/blog/dongguan-changan-hardware-thailand-lcl-invoice/#comparison-1",
+      "name": "ให้โรงงานแยกขายึดกับสลักเกลียวเป็นสองรายการ",
+      "numberOfItems": 2,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BR-120 · ขายึดเหล็กรูปตัว L สำหรับชั้นติดผนัง (L-shaped steel wall shelf bracket)",
+          "description": "8302.50 · เหล็กกล้าคาร์บอนชุบสังกะสี ขา 120 × 80 มม. กว้าง 35 มม. หนา 3 มม. ใช้ยึดแผ่นชั้นเข้ากับผนัง · A01–A05 · 300 ชิ้น · 1.40 USD/ชิ้น · 420 USD",
+          "url": "https://www.ddnzglobal.com/th/blog/dongguan-changan-hardware-thailand-lcl-invoice/#comparison-1-row-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "BL-M8-30 · สลักเกลียวเหล็กหัวหกเหลี่ยม (Hex-head steel bolt)",
+          "description": "7318.15 · เหล็กกล้าคาร์บอนชุบสังกะสี M8 × 30 มม. ใช้ยึดด้วยเกลียว รายการนี้มีเฉพาะสลักเกลียว · B01–B07 · 2,000 ตัว · 0.18 USD/ตัว · 360 USD",
+          "url": "https://www.ddnzglobal.com/th/blog/dongguan-changan-hardware-thailand-lcl-invoice/#comparison-1-row-2"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/th/blog/dongguan-changan-hardware-thailand-lcl-invoice/#faq",
+      "inLanguage": "th",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "โรงงานให้มาแค่ยอดรวม 780 ดอลลาร์ ผู้ซื้อแบ่งยอดลงสองบรรทัดเองได้ไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ให้โรงงานยืนยันยอดแต่ละรายการจากใบสั่งซื้อหรือหลักฐานการซื้อขาย และให้ผู้ขายเดิมออกใบกำกับราคาแบบแยกรายการ ผู้ซื้อจัดชื่อสินค้าและจำนวนให้โรงงานตรวจได้ ส่วนยอดที่ส่งให้ตัวแทนออกของควรมีหลักฐานการซื้อขายรองรับ"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "โรงงานให้พิกัดที่ใช้ส่งออกจากจีนมาแล้ว ใช้คิดภาษีในไทยได้เลยไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ส่งพิกัดที่โรงงานให้มาพร้อมรูปและข้อมูลสินค้าให้ตัวแทนออกของในไทย ให้ตัวแทนยืนยันพิกัดเต็มและภาษีที่ใช้ในไทย พร้อมระบุสเปกหรือเอกสารเพิ่มเติมที่ต้องใช้"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "แพ็กของแล้ว แต่ยังไม่มีที่อยู่ผู้รับครบ ขอราคาส่งถึงที่รวมภาษีได้ไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "เริ่มประเมินค่ารับสินค้าและค่าระวางได้ และส่งข้อมูลให้ตัวแทนในไทยตรวจเรื่องสินค้าและภาษีไปก่อนได้ ยอดส่งถึงที่ต้องใช้ที่อยู่ผู้รับและรหัสไปรษณีย์ครบ เพื่อยืนยันเขตและค่าจัดส่ง"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/th/blog/dongguan-changan-hardware-thailand-lcl-invoice/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "บทความ",
+          "item": "https://www.ddnzglobal.com/th/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ส่งขายึดกับสลักเกลียวจากฉางอาน ตงกวน มาไทย ใบกำกับราคาต้องระบุอะไร?",
+          "item": "https://www.ddnzglobal.com/th/blog/dongguan-changan-hardware-thailand-lcl-invoice/"
+        }
+      ]
+    }
+  ]
+}
