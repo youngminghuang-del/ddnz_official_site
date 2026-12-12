@@ -16,6 +16,8 @@ import { includesThaiPreview, isThaiPreviewEnabled } from './features/thai-previ
 import { thaiRoutes } from './features/thai-preview/routes.mjs';
 import { isVietnameseAvailable, isVietnameseReleaseEnabled, vietnameseRouteFor } from './features/vietnamese-preview/routes.mjs';
 const CandidateFreightPage = preparablePage(() => import('./features/freight/candidate-markets/CandidatePage'));
+import { chicagoLocaleFor, chicagoLocales, chicagoLocalPath } from './features/freight/candidate-markets/chicagoCopy';
+const ChicagoWarehousePage = preparablePage(() => import('./features/freight/candidate-markets/ChicagoWarehousePreview'));
 const Home = lazy(() => import('./pages/Home'));
 const NewMarketFreightPage = preparablePage(() => import('./features/freight/new-markets/NewMarketFreightPage'));
 const EcuadorFreightPage = preparablePage(() => import('./features/freight/EcuadorFreightPage'));
@@ -469,6 +471,7 @@ function GlobalConversionTracker() {
 // Keep the generated HTML in place until the initial route can render synchronously.
 export function preparePrerenderedRoute(pathname: string) {
   const route = pathname.replace(/\/+$/, '');
+  if (chicagoLocaleFor(route)) return ChicagoWarehousePage.prepare();
   if (VietnamesePage && /^\/vi(?:\/|$)/.test(route) && vietnameseRouteFor(route)) return VietnamesePage.prepare();
   if (ThaiPreview && thaiPreviewPaths.has(route + '/')) return ThaiPreview.prepare();
   if (route === '/screen-protectors/compare') {
@@ -491,6 +494,14 @@ const VietnamesePage = isVietnameseReleaseEnabled() || import.meta.env.VITE_DDNZ
   : null;
 
 export default function App() {
+  const initialChicagoLocale = typeof window === 'undefined' ? undefined : chicagoLocaleFor(window.location.pathname);
+  if (initialChicagoLocale === 'th' || initialChicagoLocale === 'vi') {
+    return <HelmetProvider><LanguageProvider initialLanguage="en" syncBrowser={false}>
+      <Router><Suspense fallback={<p lang={initialChicagoLocale}>{initialChicagoLocale === 'th' ? 'กำลังโหลด…' : 'Đang tải…'}</p>}>
+        <ChicagoWarehousePage />
+      </Suspense></Router>
+    </LanguageProvider></HelmetProvider>;
+  }
   if (VietnamesePage && typeof window !== 'undefined' && isVietnameseAvailable()
     && /^\/vi(?:\/|$)/.test(window.location.pathname)
     && vietnameseRouteFor(window.location.pathname)) {
@@ -514,6 +525,8 @@ export default function App() {
           <RouteRecovery>
           <Suspense fallback={<RouteLoadingFallback />}>
           <Routes>
+            {chicagoLocales.map(locale =>
+              <Route key={locale} path={chicagoLocalPath(locale)} element={<ChicagoWarehousePage />} />)}
             {candidateSlugs.flatMap(country => candidateLocalesFor(country).map(locale => {
               const path = candidatePath(country,locale);
               return <Route key={path} path={path} element={<CandidateFreightPage />} />;

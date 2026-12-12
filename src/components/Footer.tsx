@@ -30,7 +30,7 @@ import { foodNavigationLabels } from '../config/foodCategoryNavigation';
 import FreightDestinationDirectory from './FreightDestinationDirectory';
 import './site-footer/site-footer.css';
 
-type FooterProps = { quotePath?: string; footerId?: string; pageKey?: string; description?: string; tagline?: string; pageLinks?: {href: string; label: string}[]; note?: string };
+type FooterProps = { languageLinks?: React.ReactNode; quotePath?: string; footerId?: string; pageKey?: string; description?: string; tagline?: string; pageLinks?: {href: string; label: string}[]; note?: string };
 const socialIcons = { linkedin: Linkedin, facebook: Share2, instagram: Instagram, tiktok: Music2, whatsapp: MessageCircle };
 
 
@@ -58,7 +58,7 @@ export function SiteFooterContacts({ phone, socialLabel, language, qrLocation = 
   </>;
 }
 
-export default function Footer({ quotePath, footerId, pageKey = 'site', description, tagline, pageLinks = [], note }: FooterProps = {}) {
+export default function Footer({ languageLinks, quotePath, footerId, pageKey = 'site', description, tagline, pageLinks = [], note }: FooterProps = {}) {
   const [legalType, setLegalType] = useState<LegalType>(null);
   const { t, language } = useLanguage();
   const {pathname}=useLocation();
@@ -162,7 +162,7 @@ export default function Footer({ quotePath, footerId, pageKey = 'site', descript
         </div>
       </div>
       <LegalModal type={legalType} onClose={() => setLegalType(null)} />
-    <CrawlableLanguageLinks />
+    {languageLinks ?? <CrawlableLanguageLinks />}
     </SiteFooterFrame>
   );
 }

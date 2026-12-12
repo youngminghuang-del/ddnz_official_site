@@ -1,0 +1,97 @@
+.chicago-hero-visual { min-width: 0; overflow: hidden; }
+.chicago-hero-visual .candidate-us-freight-photo { margin: 0; border: 0; }
+.chicago-hero-visual .candidate-us-freight-photo img { width: 100%; height: auto; }
+.chicago-hero-visual figcaption { padding-inline: 1rem; }
+.chicago-route-strip {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .45rem;
+  padding: 1rem; border-top: 1px solid #d4dce6; color: #243953; font-size: .86rem; font-weight: 750;
+}
+.chicago-route-strip svg { flex: 0 0 auto; color: #754894; }
+.chicago-warehouse .chicago-route-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.chicago-operator { color: #684083; font-weight: 800; }
+.chicago-ramp-grid article p { display: flex; align-items: center; gap: .35rem; }
+.chicago-fee-list { margin: 1.3rem 0; border-top: 1px solid #d9d4dd; }
+.chicago-fee-list div {
+  display: grid; grid-template-columns: minmax(10rem, .33fr) minmax(0, 1fr); gap: .5rem 1.4rem;
+  padding: 1rem .4rem; border-bottom: 1px solid #d9d4dd;
+}
+.chicago-fee-list dt { color: #271537; font-weight: 800; }
+.chicago-fee-list dd { margin: 0; color: #394861; line-height: 1.7; }
+.chicago-rate-grid,
+.chicago-warehouse .chicago-checklist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+.chicago-rate-card {
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+  padding: clamp(1rem, 2.5vw, 1.8rem);
+  background: #f5f0f7;
+  border: 1px solid #e0d6e6;
+  border-top: 3px solid #754894;
+  border-radius: .6rem;
+}
+.chicago-rate-card h3,
+.chicago-rate-card p { margin: 0; }
+.chicago-rate-card a { align-self: flex-start; margin-top: auto; }
+.chicago-rate-card .chicago-rate-number {
+  color: #271537;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+.chicago-rate-number span { font-size: .9rem; font-weight: 650; }
+.chicago-timing { margin: 2rem 0 0; }
+.chicago-timing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .85rem;
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+.chicago-timing-grid li {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #d4dce6;
+  border-radius: .6rem;
+  background: #fff;
+}
+.chicago-timing-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  background: #eaf0f4;
+}
+.chicago-timing-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: .55rem;
+  padding: 1rem 1.12rem 1.15rem;
+}
+.chicago-inline-link { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; }
+.chicago-timing-grid h4,
+.chicago-timing-grid p { margin: 0; }
+.chicago-timing-grid h4 { color: #243953; font-weight: 730; }
+.chicago-timing-grid strong { color: #271537; font-size: 1.28rem; }
+.chicago-timing-grid a { align-self: flex-start; margin-top: auto; }
+.chicago-rate-card a,
+.chicago-timing-grid a,
+.chicago-checklist a { text-underline-offset: .2em; }
+@media (max-width: 767px) {
+  .chicago-warehouse .chicago-route-options,
+  .chicago-warehouse .chicago-checklist,
+  .chicago-fee-list div,
+  .chicago-rate-grid,
+  .chicago-timing-grid { grid-template-columns: 1fr; }
+}
+.chicago-crumb, .chicago-route-stop { display: inline-flex; align-items: center; gap: .45rem; }
+.chicago-warehouse [dir="rtl"] .chicago-route-stop svg { transform: scaleX(-1); }
+.chicago-warehouse .gulf-chapters { flex-wrap: wrap; white-space: normal; }

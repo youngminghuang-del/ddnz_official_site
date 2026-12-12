@@ -19,6 +19,7 @@ import { EastAfricaTrade } from './EastAfricaTrade';
 import { SouthAfricaAirFreight,SouthAfricaTrade } from './SouthAfricaTrade';
 import { SouthAfricaFreightReference } from './SouthAfricaFreightReference';
 import { UsRoutePlanner,UsRouteNavigation } from './UsRoutePlanner';
+import { chicagoCopy, chicagoLocalPath } from './chicagoCopy';
 import { UsFreightPhoto,UsFreightPhotoCreditsLink } from './UsFreightPhotos';
 import { RoutePhotoStory } from './RoutePhotoStory';
 import { candidateData, seaMarketBadges } from './model';
@@ -159,6 +160,7 @@ export default function ThaiRouteCountryContent({ country, locale = 'th' }: { co
           <a href={vi ? vietnameseRoutes.ddp : thaiRoutes.ddp}>{vi ? 'So phạm vi giao đến địa chỉ ↗' : 'เปรียบเทียบขอบเขตส่งถึงที่ ↗'}</a><a href={vi ? vietnameseRoutes.consolidation : thaiRoutes['consolidation-export']}>{vi ? 'Gom hàng trước khi xuất ↗' : 'รวมสินค้าก่อนส่งออก ↗'}</a>
           {examples.filter(slug=>slug!==country).map(slug=><a key={slug} {...internalLink(`/shipping-from-china-to-${slug}/`)}>{vi ? (vietnameseRouteCountries[slug as ThaiRouteCountry]?.name ?? ({'new-zealand':'New Zealand',egypt:'Ai Cập',uganda:'Uganda',vietnam:'Việt Nam',kenya:'Kenya',tanzania:'Tanzania','south-africa':'Nam Phi'} as Record<string,string>)[slug] ?? slug) : slug==='new-zealand'?'นิวซีแลนด์':slug==='egypt'?'อียิปต์':slug==='uganda'?'ยูกันดา':thaiRouteCountries[slug].name} ↗</a>)}
         </div>
+        {american && <a href={chicagoLocalPath(locale)} data-chicago-parent-link data-native-navigation>{chicagoCopy[locale].h1} ↗</a>}
         {american && <UsFreightPhotoCreditsLink locale={locale} />}
       </section>
     </div>

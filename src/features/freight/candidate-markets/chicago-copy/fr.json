@@ -1,0 +1,148 @@
+{
+  "title": "Fret Chine–Chicago | Rail et livraison en entrepôt",
+  "description": "Comparez les tarifs et délais du fret maritime et ferroviaire vers Chicago. Demandez un devis jusqu’au terminal ou à votre entrepôt par code ZIP.",
+  "h1": "Transport de Chine à Chicago et aux entrepôts du Midwest",
+  "intro": "Expédiez par bateau puis par train jusqu’à un terminal de Chicago. Pour une livraison en entrepôt, indiquez le code ZIP pour chiffrer le camion, le châssis et le retour du conteneur vide.",
+  "breadcrumbs": [
+    "Accueil",
+    "Fret maritime",
+    "États-Unis",
+    "Chicago et Midwest"
+  ],
+  "routeStrip": [
+    "Départ de Chine",
+    "Port américain",
+    "Terminal de Chicago",
+    "Code ZIP"
+  ],
+  "nav": [
+    "Tarifs et frais",
+    "Itinéraires et délais",
+    "Terminaux de Chicago",
+    "Liste avant enlèvement"
+  ],
+  "routesTitle": "Deux itinéraires de la Chine à Chicago",
+  "throughRail": [
+    "Garder le conteneur maritime",
+    "Demandez un connaissement de bout en bout jusqu’au terminal ferroviaire nommé. Vérifiez le transfert depuis le port de la côte ouest et le point d’enlèvement."
+  ],
+  "transload": [
+    "Transborder sur la côte",
+    "Si votre réservation s’arrête au port, chiffrez le dépotage, le rechargement dans un équipement intérieur et la restitution du conteneur maritime vide."
+  ],
+  "timingTitle": "Délais par étape jusqu’à Chicago",
+  "timing": [
+    {
+      "title": "Ningbo–Los Angeles",
+      "value": "14 jours",
+      "text": "Traversée de port à port selon le plan Hapag-Lloyd 2026.",
+      "link": "Plan Hapag-Lloyd",
+      "alt": "Porte-conteneurs à quai sous les grues du port de Los Angeles"
+    },
+    {
+      "title": "Los Angeles–Chicago par train",
+      "value": "78 heures",
+      "text": "Exemple accéléré BNSF, de l’heure limite de remise au rail à la disponibilité à Chicago. Le transfert portuaire et l’attente du train s’ajoutent.",
+      "link": "Délais BNSF",
+      "alt": "Vue aérienne du terminal intermodal Corwith de BNSF à Chicago"
+    },
+    {
+      "title": "Terminal de Chicago–entrepôt",
+      "value": "Sur rendez-vous",
+      "text": "Après la mainlevée, réservez un créneau au quai et confirmez le camion et le châssis.",
+      "link": "Liste avant enlèvement",
+      "alt": "Transpalette en cours de déchargement sur le hayon d’un camion"
+    }
+  ],
+  "rampsTitle": "Où retirer le conteneur à Chicago ?",
+  "rampsIntro": "Faites chiffrer le camion depuis le terminal indiqué sur la réservation. En groupage LCL, identifiez le dépôt de dégroupage et le lieu de retrait des colis.",
+  "rampLink": "Fiche du terminal",
+  "costTitle": "Combien coûte la livraison de Chine à Chicago ?",
+  "costIntro": "Demandez deux devis pour le même envoi, l’un jusqu’au terminal et l’autre jusqu’à l’entrepôt.",
+  "rates": [
+    {
+      "title": "Mer et rail jusqu’à Chicago",
+      "unit": "par 40 HQ",
+      "text": "Ningbo–Chicago, tarif de marché d’octobre 2026. Comprend le fret maritime et le rail intérieur. Vérifiez séparément le camion, les frais de destination et les droits.",
+      "link": "Exemple tarifaire Goodhope"
+    },
+    {
+      "title": "Camion au départ du terminal",
+      "unit": "par conteneur",
+      "text": "Moitié centrale des offres d’août à octobre 2026 pour moins de 25 miles à l’aller. Traction et carburant compris. Châssis, péages, attente et stockage en sus.",
+      "link": "Offres Gateway Lines"
+    }
+  ],
+  "fees": [
+    [
+      "Mer et rail",
+      "Port de déchargement, terminal d’enlèvement et transfert port–rail facturé à part."
+    ],
+    [
+      "Livraison en entrepôt",
+      "Terminal, ZIP de réception, carburant, péages, jours de châssis et retour du vide."
+    ],
+    [
+      "Frais supplémentaires",
+      "Franchise d’attente, pré-enlèvement, stockage, déplacement du châssis et arrêts."
+    ],
+    [
+      "Douane et droits",
+      "Lieu de mainlevée, courtage, droits applicables et assurance."
+    ]
+  ],
+  "feeSources": [
+    "Stockage Union Pacific",
+    "Enlèvement et dernier jour gratuit BNSF",
+    "Frais de détention et de surestaries selon la FMC"
+  ],
+  "checksTitle": "Liste avant enlèvement et livraison",
+  "checks": [
+    [
+      "Avant l’embarquement",
+      "Identifiez le déclarant ISF, les documents du courtier et le lieu de mainlevée."
+    ],
+    [
+      "Avant d’envoyer le camion",
+      "Vérifiez le terminal, les mainlevées du transporteur et de la douane, la disponibilité et le dernier jour gratuit."
+    ],
+    [
+      "Avant de réserver le quai",
+      "Convenez d’un déchargement avec attente ou d’une dépose. Si le quai est libre après la franchise, comparez le pré-enlèvement, le parc et le châssis au stockage ferroviaire."
+    ],
+    [
+      "Avant de rendre le vide",
+      "Confirmez le dépôt, l’échéance et le rendez-vous. Gardez le reçu et suivez cette échéance séparément du stockage ferroviaire."
+    ]
+  ],
+  "isfLink": "Guide ISF des douanes américaines",
+  "finalTitle": "Demander un devis pour Chicago",
+  "finalIntro": "Indiquez le départ, la date de disponibilité, le type de conteneur, le poids brut et le ZIP de l’entrepôt. Si le transport est réservé, précisez le terminal.",
+  "related": [
+    "Tarifs et ports américains",
+    "Groupage maritime LCL",
+    "Photo de Corwith par Alfred Twu (CC0)"
+  ],
+  "quote": {
+    "zip": "Code ZIP de l’entrepôt",
+    "help": "Saisissez les 5 chiffres si vous les connaissez. Ajoutez ensuite le départ et les données du fret.",
+    "warehouse": "Devis jusqu’à l’entrepôt",
+    "rail": "Devis jusqu’au terminal de Chicago",
+    "rates": "Voir les exemples de tarifs",
+    "timing": "Voir les délais par étape",
+    "byZip": "Devis détaillé par code ZIP",
+    "enterZip": "Indiquer le ZIP de l’entrepôt",
+    "warehouseDestination": "États-Unis · Entrepôt de Chicago ou du Midwest",
+    "railDestination": "États-Unis · Terminal ferroviaire de Chicago"
+  },
+  "geo": {
+    "scope": "Fret maritime et ferroviaire vers Chicago et livraison en entrepôt dans le Midwest",
+    "region": "Midwest américain",
+    "us": "États-Unis",
+    "city": "Chicago"
+  },
+  "languageLabel": "Langues",
+  "breadcrumbLabel": "Fil d’Ariane",
+  "routeLabel": "Exemple d’itinéraire",
+  "onPageLabel": "Sur cette page"
+}

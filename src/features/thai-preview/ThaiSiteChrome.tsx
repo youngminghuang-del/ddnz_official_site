@@ -25,7 +25,7 @@ const siteLinks = [
   { href: thaiRoutes.insights, label: 'คู่มือ' },
 ];
 
-type ThaiChromeProps = { page: string; articleAlternates?: ArticleHreflangSet['alternates'] };
+type ThaiChromeProps = { page: string; articleAlternates?: Array<ArticleHreflangSet['alternates'][number] | {hrefLang:'vi';href:string}> };
 
 function ThaiLanguageLinks({ page, inMenu = false, articleAlternates }: ThaiChromeProps & { inMenu?: boolean }) {
   const base = thaiPreviewBasePath(page);
@@ -35,7 +35,7 @@ function ThaiLanguageLinks({ page, inMenu = false, articleAlternates }: ThaiChro
     : 'underline underline-offset-4';
   if (articleAlternates) return <>{articleAlternates.map(({ hrefLang, href }) => {
     const lang = hrefLang === 'zh-cn' ? 'zh' : hrefLang;
-    const name = lang === 'th' ? 'ไทย' : lang === 'id' ? 'Bahasa Indonesia' : lang === 'pl' ? 'Polski' : siteLanguageNames[lang];
+    const name = lang === 'th' ? 'ไทย' : lang === 'vi' ? 'Tiếng Việt' : lang === 'id' ? 'Bahasa Indonesia' : lang === 'pl' ? 'Polski' : siteLanguageNames[lang];
     const path = new URL(href).pathname;
     return <a key={hrefLang} href={path} hrefLang={hrefLang} lang={hrefLang} className={linkClass}
       aria-current={path === page ? 'page' : undefined} data-native-navigation>{name}</a>;

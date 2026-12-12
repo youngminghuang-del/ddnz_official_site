@@ -1,3 +1,5 @@
+import { chicagoAlternates, chicagoCopy, chicagoLocalPath, chicagoLocales, chicagoSlug, siteOrigin as chicagoOrigin } from '../src/features/freight/candidate-markets/chicagoCopy';
+const chicagoRelPath = chicagoSlug.slice(1, -1);
 import seoTitleOverrides from '../src/data/seoTitleOverrides.json';
 import { powerPurchaseMeta } from '../src/features/portable-power-catalogue/purchase-data.mjs';
 import {isVietnameseReleaseEnabled, vietnameseImplementedRoutes, vietnameseRouteFor} from '../src/features/vietnamese-preview/routes.mjs';
@@ -1006,7 +1008,7 @@ function injectSeoMeta(
   // 3. Set Canonical Link
   const thai = thaiAlternate(relPath);
   const vietnamese = vietnameseAlternate(relPath);
-  const canonicalUrl = lang === 'vi' && vietnamese ? vietnamese.href : lang === 'th' && thai ? thai.href : localizedSiteUrl(lang, relPath);
+  const canonicalUrl = relPath === chicagoRelPath ? chicagoOrigin + chicagoLocalPath(lang === 'zh-cn' ? 'zh' : lang as keyof typeof chicagoCopy) : lang === 'vi' && vietnamese ? vietnamese.href : lang === 'th' && thai ? thai.href : localizedSiteUrl(lang, relPath);
   if (lang === 'vi') output = setOgMetaTag(output, 'og:locale', 'vi_VN');
   if (lang === 'th') output = setOgMetaTag(output, 'og:locale', 'th_TH');
   output = setOgMetaTag(output, 'og:url', canonicalUrl);
@@ -1039,7 +1041,7 @@ function injectSeoMeta(
       ? ['en', 'zh-cn', 'ru', 'fr', 'es', 'ar', 'pt', 'tr']
       : ['en', 'zh-cn', 'ru', 'fr', 'es', 'ar'];
   const publishedLocales = thaiSourceLanguages.get(relPath) ?? alternateLanguages;
-  const alternates: Array<{ hrefLang: string; href: string }> = articleHreflang?.alternates || publishedLocales.map((code) => ({
+  const alternates: Array<{ hrefLang: string; href: string }> = relPath === chicagoRelPath ? [...chicagoAlternates] : articleHreflang?.alternates || publishedLocales.map((code) => ({
     hrefLang: code === 'pt' && relPath === 'shipping-from-china-to-brazil' ? 'pt-BR' : normalizeArticleLocale(code),
     href: localizedSiteUrl(code, relPath),
   }));
@@ -1060,7 +1062,7 @@ ${alternates.map((alternate) => `    <link rel="alternate" hreflang="${alternate
   // Inject the new page-specific ones before </head>
   output = output.replace(/<\/head>/i, `${newHreflangTags}</head>`);
 
-  if (lang === 'vi' || (lang === 'th' && !relPath.startsWith('blog/'))) return output;
+  if (relPath === chicagoRelPath || lang === 'vi' || (lang === 'th' && !relPath.startsWith('blog/'))) return output;
 
   // 5. Add crawlable route-level structured data to the static HTML. React
   // enhances this after hydration, but search engines should not need to run
@@ -2115,6 +2117,7 @@ function run() {
 
   basePaths.push(...Object.keys(latinDoorMarkets).map(market=>({path:'shipping-from-china-to-'+market,priority:'0.8',changefreq:'monthly',languages:candidateStaticLanguages})));
   basePaths.push(...candidateSlugs.map(country=>({path:`shipping-from-china-to-${country}`,priority:'0.8',changefreq:'monthly',languages:candidateLocalesFor(country).map(locale => locale === 'zh' ? 'zh-cn' : locale)})));
+  basePaths.push({path:chicagoRelPath, priority:'0.8', changefreq:'monthly', languages:chicagoLocales.map(locale=>locale==='zh'?'zh-cn':locale)});
   const allPaths: Array<{ path: string; priority: string; changefreq: string; lastmod?: string; languages?: string[] }> = [...basePaths, ...countryPaths];
   blogPosts.forEach((post) => {
     if (post && (post.slug || post.id)) {
@@ -2159,6 +2162,17 @@ function run() {
   // Now, pre-render EVERY path for EVERY language!
   allPaths.forEach((entry) => {
     (entry.languages || languages).forEach((lang) => {
+      if (entry.path === chicagoRelPath) {
+        const locale = lang === 'zh-cn' ? 'zh' : lang as keyof typeof chicagoCopy;
+        const copy = chicagoCopy[locale];
+        const target = path.join(distDir, chicagoLocalPath(locale));
+        fs.mkdirSync(target, { recursive: true });
+        fs.writeFileSync(path.join(target, 'index.html'), injectSeoMeta(originalHtml, lang, entry.path, {
+          title: copy.title + ' | DDNZ', desc: copy.description, keywords: copy.geo.scope,
+          image: '/images/freight/chicago/corwith-rail-yard.webp',
+        }), 'utf-8');
+        return;
+      }
       if (lang === 'vi') {
         const route = vietnameseRouteFor('/' + entry.path);
         if (!route) throw new Error(`No Vietnamese content for ${entry.path}`);
@@ -2399,10 +2413,10 @@ function run() {
       const articleHreflang = routePost ? getArticleHreflangSet(routePost, blogPosts) : undefined;
       const thai = thaiAlternate(entry.path);
       const vietnamese = vietnameseAlternate(entry.path);
-      const loc = routePost ? articleAbsoluteUrl(routePost) : lang === 'vi' && vietnamese ? vietnamese.href : lang === 'th' && thai ? thai.href : localizedSiteUrl(lang, entry.path);
+      const loc = entry.path === chicagoRelPath ? chicagoOrigin + chicagoLocalPath(lang === 'zh-cn' ? 'zh' : lang as keyof typeof chicagoCopy) : routePost ? articleAbsoluteUrl(routePost) : lang === 'vi' && vietnamese ? vietnamese.href : lang === 'th' && thai ? thai.href : localizedSiteUrl(lang, entry.path);
       const alternateLanguages = entry.path===inductionRelPath?overviewLanguages:entry.path===hotCookingRelPath?['zh-cn']:entry.path==='sourcing/electric-scooter-spare-parts-from-china'?overviewLanguages:entry.path===ddpPath?['en','zh-cn','es','fr','ru','ar','pt','tr']:['sourcing/home-energy-storage-from-china','sourcing/electric-bicycles-from-china','sourcing/electric-tricycles-from-china','sourcing/electric-utility-vehicles-from-china','sourcing/portable-power-stations-from-china','sourcing/electric-scooters-from-china'].includes(entry.path)?overviewLanguages:(['products','sourcing-services'].includes(entry.path) || foodProcessingRoutes.includes('/'+entry.path) || kitchenCategories.some(c=>c.path===`/${entry.path}/`) || restaurantPackagePaths.includes('/'+entry.path) || '/'+entry.path===audioPath || ('/'+entry.path===filmGuidePath || entry.path.startsWith('screen-protectors/guides/') || entry.path==='screen-protectors/videos') || '/'+entry.path===refrigerationPath || buyerGuideForPath('/'+entry.path)) ? overviewLanguages : hasProductTranslation(`/${entry.path}`, 'en') ? overviewLanguages : entry.path.startsWith('blog/') ? [lang] : (entry.languages || languages);
       const publishedLocales = thaiSourceLanguages.get(entry.path) ?? alternateLanguages;
-      const alternates: Array<{ hrefLang: string; href: string }> = articleHreflang?.alternates || publishedLocales.filter(code => code !== 'th').map((code) => ({
+      const alternates: Array<{ hrefLang: string; href: string }> = entry.path === chicagoRelPath ? [...chicagoAlternates] : articleHreflang?.alternates || publishedLocales.filter(code => code !== 'th').map((code) => ({
         hrefLang: code === 'pt' && entry.path === 'shipping-from-china-to-brazil' ? 'pt-BR' : normalizeArticleLocale(code),
         href: localizedSiteUrl(code, entry.path),
       }));

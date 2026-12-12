@@ -42,7 +42,15 @@ export function vietnameseSiteBreadcrumbs(path: string) {
 const languageLabels = { ...siteLanguageNames, 'zh-cn': '中文', id: 'Bahasa Indonesia', pl: 'Polski', th: 'ไทย' };
 const publishedArticles = articleData.filter(article => article.status.trim().toLowerCase() === 'published');
 
-function LanguageLinks({ path }: { path: string }) {
+type SitePathProps = { path: string; alternates?: {hrefLang:string;href:string}[] };
+
+function LanguageLinks({ path, alternates }: SitePathProps) {
+  if (alternates) return <>{alternates.map(({hrefLang, href}) => {
+    const target = new URL(href).pathname;
+    const labels: Record<string,string> = { ...languageLabels, vi:'Tiếng Việt' };
+    return <a className={linkClass} key={hrefLang} href={target} hrefLang={hrefLang} lang={hrefLang}
+      aria-current={target === path ? 'page' : undefined} data-native-navigation>{labels[hrefLang]}</a>;
+  })}</>;
   const base = path.slice(3) || '/';
   const thai = import.meta.env.VITE_DDNZ_THAI_RELEASE === '1' ? thaiPreviewDestination(base) : undefined;
   return <>
@@ -55,7 +63,7 @@ function LanguageLinks({ path }: { path: string }) {
   </>;
 }
 
-export function VietnameseSiteHeader({ path }: { path: string }) {
+export function VietnameseSiteHeader({ path, alternates }: SitePathProps) {
   return <>
     <a className="ddnz-skip-link" href="#main-content">Chuyển đến nội dung chính</a>
     <SiteHeaderFrame language="vi">
@@ -67,7 +75,7 @@ export function VietnameseSiteHeader({ path }: { path: string }) {
         <div className="flex shrink-0 items-center gap-1">
           <details className="vi-site-menu" name="vi-site-header-menu">
             <summary>Tiếng Việt <ChevronDown size={15} aria-hidden="true" /></summary>
-            <nav aria-label="Ngôn ngữ của trang" className="vi-site-panel"><LanguageLinks path={path} /></nav>
+            <nav aria-label="Ngôn ngữ của trang" className="vi-site-panel"><LanguageLinks path={path} alternates={alternates} /></nav>
           </details>
           <details className="vi-site-menu vi-site-navigation xl:hidden" name="vi-site-header-menu">
             <summary aria-label="Menu chính"><span>Mục lục</span><Menu size={18} aria-hidden="true" /></summary>
@@ -85,7 +93,7 @@ export function VietnameseSiteHeader({ path }: { path: string }) {
   </>;
 }
 
-export function VietnameseSiteFooter({ path }: { path: string }) {
+export function VietnameseSiteFooter({ path, alternates }: SitePathProps) {
   return <SiteFooterFrame language="vi">
     <div className="ddnz-footer__inner">
       <div className="ddnz-footer__top">
@@ -112,7 +120,7 @@ export function VietnameseSiteFooter({ path }: { path: string }) {
       <div className="ddnz-footer__bottom"><p>DDNZ · Sản xuất và xuất khẩu tại Trung Quốc. Heaven Born · Vận chuyển quốc tế.</p></div>
     </div>
     <nav className="vi-site-footer-languages flex flex-wrap justify-center gap-x-5 px-4 py-2 text-sm" aria-label="Ngôn ngữ của trang">
-      <LanguageLinks path={path} />
+      <LanguageLinks path={path} alternates={alternates} />
     </nav>
   </SiteFooterFrame>;
 }

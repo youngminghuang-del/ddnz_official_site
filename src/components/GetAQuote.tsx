@@ -420,7 +420,9 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
   const utmCampaign = attribution.utm_campaign || '';
   const utmContent = attribution.utm_content || '';
 
-  const supportsRouteContext = language === 'en' || language === 'zh'
+  const chicagoEntry = attributionParams.get('source') === 'international_country'
+    && /^\/(?:zh-cn\/|fr\/|es\/|ru\/|ar\/|pt\/|tr\/|th\/|vi\/)?shipping-from-china-to-chicago\/$/.test(attributionParams.get('entryPage') ?? '');
+  const supportsRouteContext = language === 'en' || language === 'zh' || chicagoEntry
     || (language === 'pt' && attributionParams.get('source') === 'portugal_freight');
   const providedRoute = isQuotePage && (thai || vietnamese || supportsRouteContext) && attributionParams.get('freightRoute') === '1';
   const routeContext = providedRoute || ((thai || vietnamese) && isQuotePage);
@@ -546,7 +548,7 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
   const [deliveryEnabled,setDeliveryEnabled]=useState(attributionParams.get('deliveryAssessment')==='1');
   const ddpEntry = routeContext && attributionParams.get('deliveryTerms') === 'DDP';
   const usDeliveryZip = attributionParams.get('usDeliveryZip') ?? '';
-  const prefilledPostcode = language === 'en' && providedRoute && leadSource === 'international_country'
+  const prefilledPostcode = (language === 'en' || chicagoEntry) && providedRoute && leadSource === 'international_country'
     && attributionParams.get('deliveryScope') === 'warehouse' && isUsDeliveryZip(usDeliveryZip) ? usDeliveryZip : '';
   const [deliveryValues, setDeliveryValues] = useState<Record<string,string>>(() => ({
     ...emptyDeliveryAssessment(),
