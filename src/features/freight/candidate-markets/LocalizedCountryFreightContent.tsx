@@ -8,6 +8,8 @@ import { localizedCountryMarket, localizedFreightPhotos, syriaTransitReference }
 import { localizedFreightLabels } from './country-locales/labels';
 import type { LocalizedPair } from './country-locales/types';
 import { SeaDeliveryOptions, SeaEvidenceGallery } from './SeaDeliverySections';
+import EgyptPlanningSections from './EgyptPlanningSections';
+import { egyptPlanningLocale } from './egyptPlanningLocales';
 
 function FreightDetails({items}: {items: readonly LocalizedPair[]}) {
  return items.map(([heading, detail]) => <article key={heading}><h3>{heading}</h3><p>{detail}</p></article>);
@@ -74,21 +76,29 @@ export default function LocalizedCountryFreightContent({country, locale, market}
  const prefix = vi ? '/vi' : candidatePrefix(locale);
  const trail = vi ? vietnameseFreightTrail(country, name) : candidateTrail(country, locale);
  const [active,setActive] = useState('quotation');
+ const egyptPlanning = country === 'egypt' ? egyptPlanningLocale(locale) : undefined;
+ const references = egyptPlanning
+  ? sources.map(([label, href, language]) => [language === 'ar' ? egyptPlanning.articleLabel : label, href, language] as const)
+  : sources;
  const buyerGuide = countryBuyerGuide(country, locale);
  const chapters = [
   ['quotation', labels.quote],
-  ['cost-transit', labels.cost],
+  ['cost-transit', egyptPlanning?.costsNav ?? labels.cost],
+  ...(egyptPlanning ? [['delivery-time', egyptPlanning.transit.nav]] : []),
   ['preparation', common.documents],
   ['route-photos', labels.photos],
  ];
- const doors = ['cairo','guatemala-city','kampala-door','damascus','lyttelton'];
  const options = copy.routes.map(([title, detail], index) => {
   const {id, places, source} = routes[index];
   return {
    id, title, detail, source,
    destination: [name, ...places.map(i => copy.places[i])].join(' · '),
    notes: [title, detail].join('\n'),
-   action: labels.quote,
+   action: egyptPlanning ? (id === 'cairo' ? egyptPlanning.warehouseCta : egyptPlanning.pickupCta) : labels.quote,
+   ...(egyptPlanning && (locale === 'zh' || vi) && {
+    shipmentType: 'LCL' as const,
+    deliveryScope: id === 'cairo' ? 'warehouse' as const : 'terminal' as const,
+   }),
   };
  });
 
@@ -107,22 +117,29 @@ export default function LocalizedCountryFreightContent({country, locale, market}
      <div className="gulf-hero-copy">
       <h1>{copy.title}</h1>
       <p className="gulf-lede">{copy.intro}</p>
-      <div className="gulf-actions"><a className="gulf-cta" href="#quotation">{labels.quote} <ArrowDown size={17} aria-hidden="true"/></a></div>
+      <div className="gulf-actions">
+       <a className="gulf-cta" href="#quotation">{labels.quote} <ArrowDown size={17} aria-hidden="true"/></a>
+       {egyptPlanning && <div className="flex flex-wrap gap-x-6 gap-y-1">
+        <a className="gulf-secondary" href="#cost-transit">{egyptPlanning.costsNav} <span aria-hidden="true">↓</span></a>
+        <a className="gulf-secondary" href="#delivery-time">{egyptPlanning.transit.nav} <span aria-hidden="true">↓</span></a>
+       </div>}
+      </div>
      </div>
      <div className="candidate-hero-map"><CountryGatewayMap country={country} locale={locale} destination={name}/></div>
     </header>
     <nav className={vi ? 'gulf-chapters vi-numbered-chapters' : 'gulf-chapters'} aria-label={common.onPage}>
-     {buyerGuide && <a href="#quote-planning">{buyerGuide.nav}</a>}
+     {!egyptPlanning && buyerGuide && <a href="#quote-planning">{buyerGuide.nav}</a>}
      {chapters.map(([id, label], index) => <a key={id} href={'#' + id}
       aria-current={vi && active === id ? 'location' : undefined} onClick={vi ? () => setActive(id) : undefined}>
       {vi && <span aria-hidden="true">0{index + 1} · </span>}{label}</a>)}
+     {egyptPlanning && buyerGuide && <a href="#quote-planning">{buyerGuide.nav}</a>}
     </nav>
     <section id="quotation" className="gulf-section">
      <h2>{common.routeHeading}</h2>
      <SeaDeliveryOptions options={options} prefix={prefix}/>
     </section>
-    {buyerGuide && <CountryBuyerGuide country={country} locale={locale} prefix={prefix}/>}
-    <section id="cost-transit" className="gulf-section">
+    {!egyptPlanning && buyerGuide && <CountryBuyerGuide country={country} locale={locale} prefix={prefix}/>}
+    {egyptPlanning ? <EgyptPlanningSections copy={egyptPlanning}/> : <section id="cost-transit" className="gulf-section">
      <h2>{labels.cost}</h2>
      <div className="candidate-mode-grid"><FreightDetails items={copy.costs}/></div>
      {copy.transit && <div id="beirut-transshipment" className="scroll-mt-40 mt-8">
@@ -130,11 +147,12 @@ export default function LocalizedCountryFreightContent({country, locale, market}
       <div className="candidate-mode-grid mt-4"><p>{copy.transit[1]}</p><p>{copy.transit[2]}</p></div>
       <FreightReferences links={[syriaTransitReference]}/>
      </div>}
-    </section>
+    </section>}
+    {egyptPlanning && buyerGuide && <CountryBuyerGuide country={country} locale={locale} prefix={prefix}/>}
     <section id="preparation" className="gulf-section">
      <h2>{common.documents}</h2>
      <div className="candidate-handover"><FreightDetails items={copy.documents}/></div>
-     <FreightReferences links={sources}/>
+     <FreightReferences links={references}/>
     </section>
     <section id="route-photos" className="gulf-section">
      <h2>{labels.photos}</h2>

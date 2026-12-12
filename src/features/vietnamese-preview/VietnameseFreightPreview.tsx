@@ -368,7 +368,7 @@ export function vietnamesePageMetadata(path: string) {
   const market = coastal ? { country: coastal.country, destination: coastal.copy.name, title: coastal.copy.searchTitle, description: coastal.copy.description, faq: coastal.copy.faq }
     : port ? { country: port.country, destination: port.copy.name, title: port.copy.title, description: port.copy.intro, faq: [port.copy.faq] }
     : routeCountry ? {country:routeCountry.country, destination:routeCountry.copy.name, title:routeCountry.copy.title, description:routeCountry.copy.intro, faq:routeCountry.copy.question ? [routeCountry.copy.question] : undefined}
-    : freightMarket ? { country: freightMarket.country, destination: freightMarket.market.name, title: freightMarket.market.copy.title, description: freightMarket.market.copy.intro, faq: freightMarket.market.copy.questions }
+    : freightMarket ? { country: freightMarket.country, destination: freightMarket.market.name, title: freightMarket.market.search?.title ?? freightMarket.market.copy.title, description: freightMarket.market.search?.description ?? freightMarket.market.copy.intro, faq: freightMarket.market.copy.questions }
     : null;
   const destination = market?.destination ?? regional?.copy.name ?? land?.copy.name ?? central?.name ?? centralRegion?.copy.name ?? editorial?.copy.country ?? thailand?.name ?? (country ? 'Việt Nam' : null);
   const food = foodForPath(path);

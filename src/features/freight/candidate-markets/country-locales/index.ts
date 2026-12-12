@@ -2,6 +2,7 @@ import { vietnameseFreightMarketCopy } from '../../../vietnamese-preview/freight
 import type { Language } from '../../../../i18n/translations';
 import { beirutSchedule, syriaPhotoSource, syriaSources } from '../syriaCopy';
 import { egyptLocales } from './egypt';
+import { egyptPlanningLocale } from '../egyptPlanningLocales';
 import { guatemalaLocales } from './guatemala';
 import { newZealandLocales } from './newZealand';
 import { syriaLocales } from './syria';
@@ -89,7 +90,15 @@ export function localizedCountryMarket(country: string, locale: Language | 'vi')
  if (!market) return undefined;
  const language = locale === 'zh' ? 'zh-CN' : locale;
  const name = new Intl.DisplayNames(language, {type:'region'}).of(market.iso) ?? market.iso;
- return {copy, name, routes:market.routes, photos:market.photos, sources:market.sources};
+ const planning = country === 'egypt' ? egyptPlanningLocale(locale) : undefined;
+ return {
+  copy: planning ? {...copy, ...planning.hero} : copy,
+  search: planning?.search,
+  name,
+  routes:market.routes,
+  photos:market.photos,
+  sources:market.sources,
+ };
 }
 
 export const localizedFreightPhotos = photo;
