@@ -1,6 +1,7 @@
 import { isVietnameseAvailable, vietnameseRouteFor } from '../vietnamese-preview/routes.mjs';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, Globe2, Menu, X } from 'lucide-react';
+import FreightDestinationDirectory, { LocalizedFreightDestinationMenu, localizedFreightDirectoryLabels } from '../../components/FreightDestinationDirectory';
 import DdnzBrand from '../../components/DdnzBrand';
 import { SiteFooterContacts, SiteFooterFrame } from '../../components/Footer';
 import { FreightExecutorRibbon, SiteHeaderFrame } from '../../components/SiteHeaderFrame';
@@ -87,6 +88,7 @@ export function ThaiSiteHeader({ page, articleAlternates }: ThaiChromeProps) {
         <nav aria-label="เมนูหลัก" className="hidden items-center gap-1 xl:flex 2xl:gap-3">
           {siteLinks.map(({ href, label }) => <a key={href} href={href} aria-current={page === href ? 'page' : undefined}
             className="rounded-lg px-2 py-2 text-sm font-semibold text-[var(--ddnz-ink)] hover:text-[var(--ddnz-purple-strong)] aria-[current=page]:bg-[var(--ddnz-purple-soft)]">{label}</a>)}
+          <LocalizedFreightDestinationMenu language="th" desktop />
         </nav>
         <div className="flex shrink-0 items-center gap-1 xl:gap-3">
           <div className="relative">
@@ -114,6 +116,7 @@ export function ThaiSiteHeader({ page, articleAlternates }: ThaiChromeProps) {
         <div className="mx-auto grid max-w-2xl gap-1">
           {siteLinks.map(({ href, label }) => <a key={href} href={href} aria-current={page === href ? 'page' : undefined}
             className="rounded-lg px-3 py-3 font-semibold hover:bg-[var(--ddnz-purple-soft)] aria-[current=page]:bg-[var(--ddnz-purple-soft)]">{label}</a>)}
+          <LocalizedFreightDestinationMenu language="th" />
           <a href={thaiRoutes.quote} className={`inline-flex ${quoteClass}`}>{quoteLabel}</a>
         </div>
       </nav>
@@ -163,6 +166,10 @@ export function ThaiSiteFooter({ page, articleAlternates }: ThaiChromeProps) {
               <li><a href={thaiRoutes.warehouse}>คลังสินค้าและรวมสินค้าในจีน</a></li>
               <li><a href={thaiRoutes.freight + '#arrival'}>เปรียบเทียบจุดส่งมอบ</a></li>
             </ul></nav>
+          </details>
+          <details className="ddnz-footer__group">
+            <summary>{localizedFreightDirectoryLabels.th}<ChevronDown size={17} aria-hidden="true" /></summary>
+            <nav aria-label={localizedFreightDirectoryLabels.th}><FreightDestinationDirectory language="th" /></nav>
           </details>
         </div>
         <div className="ddnz-footer__bottom">

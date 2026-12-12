@@ -46,28 +46,34 @@ export const freightDestinationGroups = [
 ] as const;
 
 type RegionId = typeof freightDestinationGroups[number]['id'];
-const regionLabels = {
-  'middle-east': { en: 'Middle East', zh: '中东', ru: 'Ближний Восток', fr: 'Moyen-Orient', es: 'Oriente Medio', ar: 'الشرق الأوسط', pt: 'Oriente Médio', tr: 'Orta Doğu' },
-  'east-southeast-asia': { en: 'East & Southeast Asia', zh: '东亚与东南亚', ru: 'Восточная и Юго-Восточная Азия', fr: 'Asie de l’Est et du Sud-Est', es: 'Asia Oriental y Sudeste Asiático', ar: 'شرق آسيا وجنوب شرقها', pt: 'Leste e Sudeste Asiático', tr: 'Doğu ve Güneydoğu Asya' },
-  'north-america': { en: 'North America', zh: '北美', ru: 'Северная Америка', fr: 'Amérique du Nord', es: 'Norteamérica', ar: 'أمريكا الشمالية', pt: 'América do Norte', tr: 'Kuzey Amerika' },
-  'east-southern-africa': { en: 'East & Southern Africa', zh: '东非与南部非洲', ru: 'Восточная и Южная Африка', fr: 'Afrique de l’Est et australe', es: 'África Oriental y Austral', ar: 'شرق أفريقيا والجنوب الأفريقي', pt: 'África Oriental e Austral', tr: 'Doğu ve Güney Afrika' },
-  europe: { en: 'Europe', zh: '欧洲', ru: 'Европа', fr: 'Europe', es: 'Europa', ar: 'أوروبا', pt: 'Europa', tr: 'Avrupa' },
-  'south-asia': { en: 'South Asia', zh: '南亚', ru: 'Южная Азия', fr: 'Asie du Sud', es: 'Asia meridional', ar: 'جنوب آسيا', pt: 'Sul da Ásia', tr: 'Güney Asya' },
-  'latin-america': { en: 'Latin America', zh: '拉丁美洲', ru: 'Латинская Америка', fr: 'Amérique latine', es: 'Latinoamérica', ar: 'أمريكا اللاتينية', pt: 'América Latina', tr: 'Latin Amerika' },
-  'central-america': { en: 'Central America', zh: '中美洲', ru: 'Центральная Америка', fr: 'Amérique centrale', es: 'Centroamérica', ar: 'أمريكا الوسطى', pt: 'América Central', tr: 'Orta Amerika' },
-  'west-africa': { en: 'West Africa', zh: '西非', ru: 'Западная Африка', fr: 'Afrique de l’Ouest', es: 'África occidental', ar: 'غرب أفريقيا', pt: 'África Ocidental', tr: 'Batı Afrika' },
-  'central-africa': { en: 'Central Africa', zh: '中部非洲', ru: 'Центральная Африка', fr: 'Afrique centrale', es: 'África central', ar: 'وسط أفريقيا', pt: 'África Central', tr: 'Orta Afrika' },
-  'north-africa': { en: 'North Africa', zh: '北非', ru: 'Северная Африка', fr: 'Afrique du Nord', es: 'Norte de África', ar: 'شمال أفريقيا', pt: 'Norte de África', tr: 'Kuzey Afrika' },
-  oceania: { en: 'Oceania', zh: '大洋洲', ru: 'Океания', fr: 'Océanie', es: 'Oceanía', ar: 'أوقيانوسيا', pt: 'Oceania', tr: 'Okyanusya' },
-} satisfies Record<Exclude<RegionId, 'central-asia'>, Record<Language, string>>;
+export type FreightDirectoryLanguage = Language | 'th' | 'vi';
 
-export function freightRegionName(id: RegionId, language: Language) {
-  return id === 'central-asia' ? freightNavCopy[language].central : regionLabels[id][language];
+const regionLabels = {
+  'middle-east': { en: 'Middle East', zh: '中东', ru: 'Ближний Восток', fr: 'Moyen-Orient', es: 'Oriente Medio', ar: 'الشرق الأوسط', pt: 'Oriente Médio', tr: 'Orta Doğu', th: 'ตะวันออกกลาง', vi: 'Trung Đông' },
+  'east-southeast-asia': { en: 'East & Southeast Asia', zh: '东亚与东南亚', ru: 'Восточная и Юго-Восточная Азия', fr: 'Asie de l’Est et du Sud-Est', es: 'Asia Oriental y Sudeste Asiático', ar: 'شرق آسيا وجنوب شرقها', pt: 'Leste e Sudeste Asiático', tr: 'Doğu ve Güneydoğu Asya', th: 'เอเชียตะวันออกและเอเชียตะวันออกเฉียงใต้', vi: 'Đông Á và Đông Nam Á' },
+  'north-america': { en: 'North America', zh: '北美', ru: 'Северная Америка', fr: 'Amérique du Nord', es: 'Norteamérica', ar: 'أمريكا الشمالية', pt: 'América do Norte', tr: 'Kuzey Amerika', th: 'อเมริกาเหนือ', vi: 'Bắc Mỹ' },
+  'east-southern-africa': { en: 'East & Southern Africa', zh: '东非与南部非洲', ru: 'Восточная и Южная Африка', fr: 'Afrique de l’Est et australe', es: 'África Oriental y Austral', ar: 'شرق أفريقيا والجنوب الأفريقي', pt: 'África Oriental e Austral', tr: 'Doğu ve Güney Afrika', th: 'แอฟริกาตะวันออกและตอนใต้', vi: 'Đông và Nam châu Phi' },
+  europe: { en: 'Europe', zh: '欧洲', ru: 'Европа', fr: 'Europe', es: 'Europa', ar: 'أوروبا', pt: 'Europa', tr: 'Avrupa', th: 'ยุโรป', vi: 'Châu Âu' },
+  'south-asia': { en: 'South Asia', zh: '南亚', ru: 'Южная Азия', fr: 'Asie du Sud', es: 'Asia meridional', ar: 'جنوب آسيا', pt: 'Sul da Ásia', tr: 'Güney Asya', th: 'เอเชียใต้', vi: 'Nam Á' },
+  'latin-america': { en: 'Latin America', zh: '拉丁美洲', ru: 'Латинская Америка', fr: 'Amérique latine', es: 'Latinoamérica', ar: 'أمريكا اللاتينية', pt: 'América Latina', tr: 'Latin Amerika', th: 'ลาตินอเมริกา', vi: 'Mỹ Latinh' },
+  'central-america': { en: 'Central America', zh: '中美洲', ru: 'Центральная Америка', fr: 'Amérique centrale', es: 'Centroamérica', ar: 'أمريكا الوسطى', pt: 'América Central', tr: 'Orta Amerika', th: 'อเมริกากลาง', vi: 'Trung Mỹ' },
+  'west-africa': { en: 'West Africa', zh: '西非', ru: 'Западная Африка', fr: 'Afrique de l’Ouest', es: 'África occidental', ar: 'غرب أفريقيا', pt: 'África Ocidental', tr: 'Batı Afrika', th: 'แอฟริกาตะวันตก', vi: 'Tây Phi' },
+  'central-africa': { en: 'Central Africa', zh: '中部非洲', ru: 'Центральная Африка', fr: 'Afrique centrale', es: 'África central', ar: 'وسط أفريقيا', pt: 'África Central', tr: 'Orta Afrika', th: 'แอฟริกากลาง', vi: 'Trung Phi' },
+  'north-africa': { en: 'North Africa', zh: '北非', ru: 'Северная Африка', fr: 'Afrique du Nord', es: 'Norte de África', ar: 'شمال أفريقيا', pt: 'Norte de África', tr: 'Kuzey Afrika', th: 'แอฟริกาเหนือ', vi: 'Bắc Phi' },
+  oceania: { en: 'Oceania', zh: '大洋洲', ru: 'Океания', fr: 'Océanie', es: 'Oceanía', ar: 'أوقيانوسيا', pt: 'Oceania', tr: 'Okyanusya', th: 'โอเชียเนีย', vi: 'Châu Đại Dương' },
+} satisfies Record<Exclude<RegionId, 'central-asia'>, Record<FreightDirectoryLanguage, string>>;
+
+export function freightRegionName(id: RegionId, language: FreightDirectoryLanguage) {
+  if (id !== 'central-asia') return regionLabels[id][language];
+  if (language === 'th') return 'รัสเซียและเอเชียกลาง';
+  if (language === 'vi') return 'Nga và Trung Á';
+  return freightNavCopy[language].central;
 }
 
-export const regionOverviewLabels: Record<Language, string> = {
+export const regionOverviewLabels: Record<FreightDirectoryLanguage, string> = {
   en: 'View region overview', zh: '查看区域总览', ru: 'Обзор региона', fr: 'Voir la région',
   es: 'Ver resumen regional', ar: 'عرض نظرة عامة على المنطقة', pt: 'Visão geral da região', tr: 'Bölgeye genel bakış',
+  th: 'ดูภาพรวมภูมิภาค', vi: 'Xem tổng quan khu vực',
 };
 
 const additionalFreightLabels: Record<Language, {heading: string; ddp: string; europeRail: string; centralRail: string; quote: string}> = {
