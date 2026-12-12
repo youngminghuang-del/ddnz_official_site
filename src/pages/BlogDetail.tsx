@@ -137,7 +137,7 @@ export default function BlogDetail() {
     : prefixCandidate;
   const articleDiscovery = kitchenArticleDiscovery[post.slug || ''] || mobileArticleDiscovery[post.slug || ''];
   const privacySeo = post.slug === privacyArticleSlug ? privacyArticleSeo : undefined;
-  const seoTitle = post.slug === "dongguan-changan-hardware-thailand-lcl-invoice" ? seoTitleOverrides["/th/blog/dongguan-changan-hardware-thailand-lcl-invoice/"] : post.slug === "guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid" ? seoTitleOverrides["/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/"] : privacySeo?.title || articleDiscovery?.title || (post.slug === 'cheap-speakers-china-african-trader-verification'
+  const seoTitle = post.slug === "zhongshan-guzhen-lighting-thailand-lcl-cutoff" ? seoTitleOverrides["/th/blog/zhongshan-guzhen-lighting-thailand-lcl-cutoff/"] : post.slug === "dongguan-changan-hardware-thailand-lcl-invoice" ? seoTitleOverrides["/th/blog/dongguan-changan-hardware-thailand-lcl-invoice/"] : post.slug === "guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid" ? seoTitleOverrides["/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/"] : privacySeo?.title || articleDiscovery?.title || (post.slug === 'cheap-speakers-china-african-trader-verification'
     ? 'Cheap China Speakers: African Trader Verification | DDNZ Global'
     : rawTitle.length + suffix.length <= maxTitleLen
       ? `${rawTitle}${suffix}`
@@ -148,7 +148,7 @@ export default function BlogDetail() {
   const rawDesc = articleDescription || post.title;
   const descCandidate = rawDesc.slice(0, 154);
   const descSpace = descCandidate.lastIndexOf(' ');
-  const seoDesc = post.slug === "dongguan-changan-hardware-thailand-lcl-invoice" ? "ดูวิธีแยกขายึดเหล็กกับสลักเกลียวใน CI จากฉางอาน ตงกวน และใช้สเปก ราคา PL และที่อยู่ผู้รับขอราคาส่งถึงไทยแบบรวมภาษี" : post.slug === "guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid" ? "ส่งของใช้ร้านอาหาร 18 กล่องจากตลาดซาซี กว่างโจว ถึงกรุงเทพฯ ให้ DDNZ รับของจากสามร้าน ดูราคาส่งถึงที่รวมภาษีก่อนจองและเช็กค่าใช้จ่ายหลังเรือออก" : post.slug === "commercial-ice-machine-water-filter-selection" ? "تعرّف على طريقة اختيار فلتر ماكينة الثلج في المقهى. راجع ضغط الماء وتدفّقه أثناء تعبئة آلة الإسبريسو، ثم قارن خيارات معالجة العسر." : privacySeo?.description || articleDiscovery?.description || (rawDesc.length > 155
+  const seoDesc = post.slug === "zhongshan-guzhen-lighting-thailand-lcl-cutoff" ? "เมื่อโป๊ะแก้วจากกู่เจิ้นไม่ทันปิดรับสินค้า ดูว่าโคมไหนติดตั้งได้ก่อน และเทียบค่าระวางขั้นต่ำกับราคาส่งถึงโรงแรมในไทยแบบรวมภาษี" : post.slug === "dongguan-changan-hardware-thailand-lcl-invoice" ? "ดูวิธีแยกขายึดเหล็กกับสลักเกลียวใน CI จากฉางอาน ตงกวน และใช้สเปก ราคา PL และที่อยู่ผู้รับขอราคาส่งถึงไทยแบบรวมภาษี" : post.slug === "guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid" ? "ส่งของใช้ร้านอาหาร 18 กล่องจากตลาดซาซี กว่างโจว ถึงกรุงเทพฯ ให้ DDNZ รับของจากสามร้าน ดูราคาส่งถึงที่รวมภาษีก่อนจองและเช็กค่าใช้จ่ายหลังเรือออก" : post.slug === "commercial-ice-machine-water-filter-selection" ? "تعرّف على طريقة اختيار فلتر ماكينة الثلج في المقهى. راجع ضغط الماء وتدفّقه أثناء تعبئة آلة الإسبريسو، ثم قارن خيارات معالجة العسر." : privacySeo?.description || articleDiscovery?.description || (rawDesc.length > 155
     ? `${(descSpace > 112 ? descCandidate.slice(0, descSpace) : descCandidate).trim()}…`
     : rawDesc);
   const postPath = articleRoutePath(post);

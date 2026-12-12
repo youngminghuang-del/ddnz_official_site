@@ -96,7 +96,17 @@ def check(root,dist=None,slug=None):
     assert len(matches)==1, 'Image must display once including template cover: '+src
     assert matches[0].get('alt','').strip(), 'Image alt missing: '+src
     safe_file(dist,unquote(src.lstrip('/')))
-   assert '<figcaption' not in release['content'], 'Unexpected body image caption'
+   if 'image_captions' in e:
+    expected_captions=e['image_captions']
+    assert set(expected_captions)=={n['@id'].rsplit('#',1)[-1] for n in images}, 'Caption IDs must match release images'
+    for markup in (release.get('coverHtml','')+release['content'],source):
+     for figure_id,caption in expected_captions.items():
+      figures=re.findall(r'<figure\b[^>]*\bid="'+re.escape(figure_id)+r'"[^>]*>(.*?)</figure>',markup,re.S)
+      assert len(figures)==1, 'Missing or duplicate figure for caption: '+figure_id
+      rendered_captions=re.findall(r'<figcaption\b[^>]*>(.*?)</figcaption>',figures[0],re.S)
+      assert [plain(value) for value in rendered_captions]==[caption], 'Image caption differs from approved copy: '+figure_id
+   else:
+    assert '<figcaption' not in release['content'], 'Unexpected body image caption'
    result.update(rendered_html=str(pagepath),rendered_html_sha256=digest(pagepath),image_occurrences=occurrences,faq_count=len(faq),item_list_count=e['item_list_count'])
   results.append(result)
  assert results, 'No registered release matched'

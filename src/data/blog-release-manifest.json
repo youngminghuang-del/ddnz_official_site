@@ -729,6 +729,30 @@
       ],
       "faq_count": 3,
       "item_list_count": 2
+    },
+    {
+      "slug": "zhongshan-guzhen-lighting-thailand-lcl-cutoff",
+      "canonical": "https://www.ddnzglobal.com/th/blog/zhongshan-guzhen-lighting-thailand-lcl-cutoff/",
+      "language": "th",
+      "notion_page_id": "434eac33-2618-8127-9fda-f72bb4739fea",
+      "release_file": "src/data/zhongshanGuzhenLightingThailandLclRelease.json",
+      "schema_file": "src/data/zhongshan-guzhen-lighting-thailand-lcl-cutoff-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/zhongshan-guzhen-lighting-thailand-lcl-cutoff/guzhen-factory-lighting-test.webp",
+      "images": [
+        "/images/posts/zhongshan-guzhen-lighting-thailand-lcl-cutoff/guzhen-factory-lighting-test.webp",
+        "/images/posts/zhongshan-guzhen-lighting-thailand-lcl-cutoff/guzhen-factory-lighting-components.webp",
+        "/images/posts/zhongshan-guzhen-lighting-thailand-lcl-cutoff/guzhen-factory-lighting-export-crates.webp"
+      ],
+      "faq_count": 3,
+      "item_list_count": 2,
+      "image_captions": {
+        "image-cover": "ภาพถ่ายจริงจากโรงงานผลิตโคมไฟ",
+        "image-assembly": "ภาพถ่ายจริงจากโรงงานผลิตโคมไฟ",
+        "image-packing": "ภาพถ่ายจริงจากโรงงานผลิตโคมไฟ"
+      }
     }
   ]
 }

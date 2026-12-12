@@ -1,0 +1,175 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/th/blog/zhongshan-guzhen-lighting-thailand-lcl-cutoff/#webpage",
+      "name": "ส่งโคมไฟจากกู่เจิ้น จงซาน มาไทย ถ้าโป๊ะแก้วไม่ทันปิดรับของ ควรรอหรือแยกส่ง?",
+      "inLanguage": "th",
+      "description": "เมื่อโป๊ะแก้วจากกู่เจิ้นไม่ทันปิดรับสินค้า ดูว่าโคมไหนติดตั้งได้ก่อน และเทียบค่าระวางขั้นต่ำกับราคาส่งถึงโรงแรมในไทยแบบรวมภาษี",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/th/blog/zhongshan-guzhen-lighting-thailand-lcl-cutoff/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/th/blog/zhongshan-guzhen-lighting-thailand-lcl-cutoff/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/th/blog/zhongshan-guzhen-lighting-thailand-lcl-cutoff/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/th/blog/zhongshan-guzhen-lighting-thailand-lcl-cutoff/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Huang Matthew"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/th/blog/zhongshan-guzhen-lighting-thailand-lcl-cutoff/#article",
+      "headline": "ส่งโคมไฟจากกู่เจิ้น จงซาน มาไทย ถ้าโป๊ะแก้วไม่ทันปิดรับของ ควรรอหรือแยกส่ง?",
+      "alternativeHeadline": "โรงแรมในกรุงเทพฯ ต้องติดโคมทางเดินก่อน ส่วนโคมแขวนล็อบบี้ยังขาดโป๊ะแก้ว ลองนับโคมที่ส่งให้ช่างติดตั้งได้ แล้วดูว่าแยกส่งถึงโรงแรมสองเที่ยวต้องจ่ายเพิ่มเท่าไร",
+      "inLanguage": "th",
+      "description": "เมื่อโป๊ะแก้วจากกู่เจิ้นไม่ทันปิดรับสินค้า ดูว่าโคมไหนติดตั้งได้ก่อน และเทียบค่าระวางขั้นต่ำกับราคาส่งถึงโรงแรมในไทยแบบรวมภาษี",
+      "creativeWorkStatus": "Published",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/th/blog/zhongshan-guzhen-lighting-thailand-lcl-cutoff/#webpage"
+      },
+      "citation": [
+        "https://www.zs.gov.cn/gzz/gzgk/gzjj/index.html",
+        "https://terms.maersk.com/LCL",
+        "https://www.cnc-line.com/ebusiness/schedules/line-services/flyer/RBHCNC",
+        "https://www.customs.go.th/th/sea-cargo-import",
+        "https://www.liebonlighting.com/factory"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/zhongshan-guzhen-lighting-thailand-lcl-cutoff/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/zhongshan-guzhen-lighting-thailand-lcl-cutoff/#image-assembly"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/zhongshan-guzhen-lighting-thailand-lcl-cutoff/#image-packing"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/th/blog/zhongshan-guzhen-lighting-thailand-lcl-cutoff/",
+      "datePublished": "2026-12-12T18:31:24+08:00",
+      "dateModified": "2026-12-12T18:31:24+08:00",
+      "author": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/zhongshan-guzhen-lighting-thailand-lcl-cutoff/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/zhongshan-guzhen-lighting-thailand-lcl-cutoff/guzhen-factory-lighting-test.webp",
+      "description": "โคมตาข่ายรูปเมฆสองชิ้นแขวนเปิดทดสอบในโรงงานโคมไฟที่กู่เจิ้น จงซาน",
+      "width": 750,
+      "height": 810,
+      "url": "https://www.ddnzglobal.com/images/posts/zhongshan-guzhen-lighting-thailand-lcl-cutoff/guzhen-factory-lighting-test.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/zhongshan-guzhen-lighting-thailand-lcl-cutoff/#image-assembly",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/zhongshan-guzhen-lighting-thailand-lcl-cutoff/guzhen-factory-lighting-components.webp",
+      "description": "ชิ้นส่วนโคมคริสตัลรูปใบไม้พร้อมแผ่นทองเหลืองและสายไฟบนโต๊ะประกอบในโรงงานที่กู่เจิ้น จงซาน",
+      "width": 900,
+      "height": 1200,
+      "url": "https://www.ddnzglobal.com/images/posts/zhongshan-guzhen-lighting-thailand-lcl-cutoff/guzhen-factory-lighting-components.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/zhongshan-guzhen-lighting-thailand-lcl-cutoff/#image-packing",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/zhongshan-guzhen-lighting-thailand-lcl-cutoff/guzhen-factory-lighting-export-crates.webp",
+      "description": "ลังไม้บรรจุโคมแขวนสำหรับส่งออกวางชิดผนังในจุดพักสินค้าของโรงงานที่กู่เจิ้น จงซาน",
+      "width": 719,
+      "height": 1600,
+      "url": "https://www.ddnzglobal.com/images/posts/zhongshan-guzhen-lighting-thailand-lcl-cutoff/guzhen-factory-lighting-export-crates.webp"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/th/blog/zhongshan-guzhen-lighting-thailand-lcl-cutoff/#comparison-1",
+      "name": "เทียบราคาส่งถึงที่แบบรวมภาษีที่จุดลงของเดียวกัน",
+      "numberOfItems": 2,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "รอให้ครบแล้วส่งเที่ยวเดียว",
+          "description": "14 กล่อง 1.60 ลบ.ม. · 1.60 ลบ.ม. · ใช้ราคาเที่ยวถัดไป เช็กค่าเก็บของที่เข้าคลังแล้วและค่าเปลี่ยนใบจอง",
+          "url": "https://www.ddnzglobal.com/th/blog/zhongshan-guzhen-lighting-thailand-lcl-cutoff/#comparison-1-row-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ส่งโคมติดผนังก่อน โคมแขวนตามทีหลัง",
+          "description": "เที่ยวแรก 6 กล่อง 0.60 ลบ.ม. เที่ยวหลัง 8 กล่อง 1.00 ลบ.ม. · 1.00 + 1.00 = 2.00 ลบ.ม. · รวมราคาส่งถึงที่ทั้งสองใบ เช็กค่าขั้นต่ำ ค่าเอกสาร ค่าบริการผ่านพิธีการในไทย และค่ารถส่งรอบที่สอง",
+          "url": "https://www.ddnzglobal.com/th/blog/zhongshan-guzhen-lighting-thailand-lcl-cutoff/#comparison-1-row-2"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/th/blog/zhongshan-guzhen-lighting-thailand-lcl-cutoff/#faq",
+      "inLanguage": "th",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "โป๊ะแก้วช้าแค่วันเดียว พลาดเวลาปิดรับแล้วต้องรอนานแค่ไหน?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ถ้าพลาดเวลาปิดรับ โดยทั่วไปให้รอเรือเที่ยวถัดไป เส้นทางจากจีนตอนใต้มาไทยมักมีเรือทุกสัปดาห์ ให้ DDNZ เช็กวันปิดรับของและวันที่คาดว่าจะส่งถึงโรงแรม ในตัวอย่างนี้ให้ตัวโคมแขวนกับโป๊ะแก้วรอส่งพร้อมกัน ส่วนโคมทางเดินจะส่งก่อนหรือไม่ ให้ดูวันนัดติดตั้งของโรงแรม"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ส่งตัวโคมแขวนทั้ง 16 ตัวไปพร้อมโคมติดผนังก่อนได้ไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ถามช่างว่าได้ตัวโคมก่อนแล้วทำงานส่วนไหนได้ และต้องกลับมาติดโป๊ะแก้วอีกรอบหรือไม่ ถ้าต้องกลับมา ให้รวมค่าแรงและค่าเข้าหน้างานรอบที่สองด้วย ในตัวอย่างโรงแรมต้องรับโคมแขวนเป็นชุด เที่ยวแรกจึงขอราคาเฉพาะโคมติดผนังที่ครบแล้ว 12 ดวง"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ราคาส่งถึงโรงแรมแบบรวมภาษี ใครลงของ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ระบุจุดส่งมอบให้ชัด เช่น จุดลงของของโรงแรม โดยทั่วไปคนรับจัดคนลงของและขนเข้าพื้นที่เอง ถ้าต้องการรถที่มีลิฟต์ท้ายหรือให้ผู้ขนส่งจัดคนยก ให้แจ้งตอนขอราคา โดยเฉพาะเที่ยวที่มีโป๊ะแก้ว"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/th/blog/zhongshan-guzhen-lighting-thailand-lcl-cutoff/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "บทความ",
+          "item": "https://www.ddnzglobal.com/th/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ส่งโคมไฟจากกู่เจิ้น จงซาน มาไทย ถ้าโป๊ะแก้วไม่ทันปิดรับของ ควรรอหรือแยกส่ง?",
+          "item": "https://www.ddnzglobal.com/th/blog/zhongshan-guzhen-lighting-thailand-lcl-cutoff/"
+        }
+      ]
+    }
+  ]
+}

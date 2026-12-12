@@ -977,7 +977,9 @@ function injectSeoMeta(
     return `${completeText.trim()}…`;
   };
 
-  const optimizedDesc = lang === 'th' && relPath.replace(/\/+$/, '') === "blog/dongguan-changan-hardware-thailand-lcl-invoice"
+  const optimizedDesc = lang === 'th' && relPath.replace(/\/+$/, '') === "blog/zhongshan-guzhen-lighting-thailand-lcl-cutoff"
+    ? "เมื่อโป๊ะแก้วจากกู่เจิ้นไม่ทันปิดรับสินค้า ดูว่าโคมไหนติดตั้งได้ก่อน และเทียบค่าระวางขั้นต่ำกับราคาส่งถึงโรงแรมในไทยแบบรวมภาษี"
+    : lang === 'th' && relPath.replace(/\/+$/, '') === "blog/dongguan-changan-hardware-thailand-lcl-invoice"
     ? "ดูวิธีแยกขายึดเหล็กกับสลักเกลียวใน CI จากฉางอาน ตงกวน และใช้สเปก ราคา PL และที่อยู่ผู้รับขอราคาส่งถึงไทยแบบรวมภาษี"
     : lang === 'th' && relPath.replace(/\/+$/, '') === "blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid"
     ? "ส่งของใช้ร้านอาหาร 18 กล่องจากตลาดซาซี กว่างโจว ถึงกรุงเทพฯ ให้ DDNZ รับของจากสามร้าน ดูราคาส่งถึงที่รวมภาษีก่อนจองและเช็กค่าใช้จ่ายหลังเรือออก"
@@ -2287,6 +2289,8 @@ function run() {
               computedTitle = seoTitleOverrides["/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/"];
             } else if (post.slug === "dongguan-changan-hardware-thailand-lcl-invoice") {
               computedTitle = seoTitleOverrides["/th/blog/dongguan-changan-hardware-thailand-lcl-invoice/"];
+            } else if (post.slug === "zhongshan-guzhen-lighting-thailand-lcl-cutoff") {
+              computedTitle = seoTitleOverrides["/th/blog/zhongshan-guzhen-lighting-thailand-lcl-cutoff/"];
             } else if (rawTitle.length + suffix.length <= maxTitleLen) {
               computedTitle = rawTitle + suffix;
             } else if (
