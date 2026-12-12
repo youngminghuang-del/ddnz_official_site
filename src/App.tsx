@@ -494,6 +494,14 @@ const VietnamesePage = isVietnameseReleaseEnabled() || import.meta.env.VITE_DDNZ
   : null;
 
 export default function App() {
+  const initialChicagoLocale = typeof window === 'undefined' ? undefined : chicagoLocaleFor(window.location.pathname);
+  if (initialChicagoLocale === 'th' || initialChicagoLocale === 'vi') {
+    return <HelmetProvider><LanguageProvider initialLanguage="en" syncBrowser={false}>
+      <Router><Suspense fallback={<p lang={initialChicagoLocale}>{initialChicagoLocale === 'th' ? 'กำลังโหลด…' : 'Đang tải…'}</p>}>
+        <ChicagoWarehousePage />
+      </Suspense></Router>
+    </LanguageProvider></HelmetProvider>;
+  }
   if (VietnamesePage && typeof window !== 'undefined' && isVietnameseAvailable()
     && /^\/vi(?:\/|$)/.test(window.location.pathname)
     && vietnameseRouteFor(window.location.pathname)) {
