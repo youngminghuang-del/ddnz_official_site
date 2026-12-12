@@ -1,3 +1,6 @@
+import UsLanePage from '../src/features/freight/us-lanes/UsLanePage';
+import { usLaneRoute } from '../src/features/freight/us-lanes/routes.mjs';
+import type { Language } from '../src/i18n/translations';
 import ChicagoWarehousePage from '../src/features/freight/candidate-markets/ChicagoWarehousePreview';
 import { chicagoLocaleFor } from '../src/features/freight/candidate-markets/chicagoCopy';
 import VietnamesePage, {vietnamesePageMetadata} from '../src/features/vietnamese-preview/VietnameseFreightPreview';
@@ -26,6 +29,13 @@ import CentralAsia from '../src/pages/shipping-from-china-to-central-asia';
 import WestAfrica from '../src/pages/shipping-from-china-to-west-africa';
 import LatinAmerica from '../src/pages/shipping-from-china-to-latin-america';
 export function renderCountryPage(route: string) {
+  const lane = usLaneRoute(route);
+  if (lane) {
+    const language = lane.locale === 'th' || lane.locale === 'vi' ? 'en' : lane.locale as Language;
+    return renderToStaticMarkup(
+      <HelmetProvider><MemoryRouter initialEntries={[route]}><LanguageProvider initialLanguage={language}><UsLanePage /></LanguageProvider></MemoryRouter></HelmetProvider>
+    );
+  }
   const chicagoLocale = chicagoLocaleFor(route);
   if (chicagoLocale) {
     const language = chicagoLocale === 'th' || chicagoLocale === 'vi' ? 'en' : chicagoLocale;

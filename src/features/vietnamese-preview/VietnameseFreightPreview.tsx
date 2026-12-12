@@ -18,7 +18,7 @@ import NewMarketContent, { vietnameseNewMarketTrail } from '../freight/new-marke
 import type { NewMarket } from '../freight/new-markets/model';
 import { vietnameseNewMarkets } from './locales/new-markets';
 import UsedGoodsContent, { vietnameseUsedGoodsTrail, type UsedGoodsCountry } from '../freight/UsedGoodsContent';
-import { vietnameseUsedGoods, vietnameseUsedGoodsDestinations } from './locales/used-goods';
+import { vietnameseUsedGoodsDestinations } from './locales/used-goods';
 import '../freight/used-goods.css';
 import '../freight/used-goods-port-map.css';
 import type { ThaiRouteCountry } from '../freight/candidate-markets/thaiRouteCountries';
@@ -364,7 +364,7 @@ export function vietnamesePageMetadata(path: string) {
   const editorial = editorialForPath(path);
   const regional = gulf ?? latin ?? newMarket ?? usedGoods;
   const regionalTrail = gulf ? vietnameseGulfTrail(gulf.country) : latin ? vietnameseLatinTrail(latin.country) : newMarket ? vietnameseNewMarketTrail(newMarket.country) : usedGoods ? vietnameseUsedGoodsTrail(usedGoods.country) : null;
-  const regionalFaq = gulf?.copy.faq ?? (latin ? [[vietnameseLatinFaqLabels[0],latin.copy.arrival],[vietnameseLatinFaqLabels[1],latin.copy.preparation]] : usedGoods ? vietnameseUsedGoods.questions.map((question,index)=>[question,vietnameseUsedGoods.answers[index]]) : null);
+  const regionalFaq = gulf?.copy.faq ?? (latin ? [[vietnameseLatinFaqLabels[0],latin.copy.arrival],[vietnameseLatinFaqLabels[1],latin.copy.preparation]] : usedGoods ? usedGoods.copy.planning.faq : null);
   const market = coastal ? { country: coastal.country, destination: coastal.copy.name, title: coastal.copy.searchTitle, description: coastal.copy.description, faq: coastal.copy.faq }
     : port ? { country: port.country, destination: port.copy.name, title: port.copy.title, description: port.copy.intro, faq: [port.copy.faq] }
     : routeCountry ? {country:routeCountry.country, destination:routeCountry.copy.name, title:routeCountry.copy.title, description:routeCountry.copy.intro, faq:routeCountry.copy.question ? [routeCountry.copy.question] : undefined}

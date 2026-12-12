@@ -1,4 +1,4 @@
-import { useRef, type FormEvent } from 'react';
+import { useRef, type FormEvent, type ReactNode } from 'react';
 import { ArrowDown, ArrowUpRight, Clock3, MapPin, Ship, Truck } from 'lucide-react';
 import { isUsDeliveryZip, navigateQuoteContext } from '../../../lib/quoteLinkPolicy.mjs';
 
@@ -8,7 +8,9 @@ export function UsWarehouseQuote({
   rateLabel = 'See ocean rates',
   transitLabel = 'Compare transit times',
   quotePath = '/get-a-quote/',
+  source = 'international_country',
   navLabel = 'U.S. ocean freight planning',
+  secondaryAction,
   formCopy = {
     zip: 'U.S. warehouse ZIP code',
     placeholder: 'e.g. 60638',
@@ -16,6 +18,8 @@ export function UsWarehouseQuote({
     help: 'Enter the 5-digit ZIP if known. Add your origin and cargo details in the next step.',
   },
 }: {destinationText?: string; notes?: string; rateLabel?: string; transitLabel?: string; quotePath?: string; navLabel?: string;
+  source?: 'international_country' | 'air_freight';
+  secondaryAction?: ReactNode;
   formCopy?: {zip:string;warehouse:string;help:string;placeholder?:string}} = {}) {
   const input = useRef<HTMLInputElement>(null);
 
@@ -24,7 +28,7 @@ export function UsWarehouseQuote({
     const zip = input.current?.value ?? '';
     const context = new URLSearchParams({
       leadGoal: 'Freight Export',
-      source: 'international_country',
+      source,
       freightRoute: '1',
       deliveryScope: 'warehouse',
       destinationText,
@@ -44,6 +48,7 @@ export function UsWarehouseQuote({
       </div>
       <p id="us-warehouse-help">{formCopy.help}</p>
     </form>
+    {secondaryAction}
     <nav className="candidate-us-intent-links" aria-label={navLabel}>
       <a href="#cost-transit">{rateLabel} <ArrowDown size={15} aria-hidden="true"/></a>
       <a href="#us-transit-time">{transitLabel} <ArrowDown size={15} aria-hidden="true"/></a>

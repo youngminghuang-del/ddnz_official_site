@@ -256,6 +256,8 @@ const usMapText: Record<Language, [string, string]> = {
 };
 
 const thaiGatewayNames: Record<string, readonly string[]> = {
+ kyrgyzstan: ['บิชเคก', 'ออช'],
+ tajikistan: ['ดูชานเบ', 'คูจันด์'],
  thailand: ['ท่าเรือแหลมฉบัง', 'ท่าเรือสยามคอมเมอร์เชียล (SSP)', 'ท่าเรือ KLN (Kerry)'],
  egypt: egyptCopy.th.places,
  guatemala: ['ท่าเรือเกตซัล', 'กัวเตมาลาซิตี (ส่งทางบก)'],
@@ -280,9 +282,12 @@ export function countryGatewayLabels(country: string, language: Language | 'th' 
  const thaiNames = isPortMarketCountry(country) ? portMarketThaiCopy[country].ports
   : Object.hasOwn(thaiGatewayNames,country) ? thaiGatewayNames[country] : undefined;
  if (language === 'th' && thaiNames) {
+  const inland = Object.hasOwn(inlandGateways, country);
   return {
-   title: country === 'uganda' ? 'ด่าน เมืองปลายทาง และสนามบิน' : 'ท่าเรือและจุดรับสินค้า',
-   note: 'ตำแหน่งโดยประมาณสำหรับวางแผน โปรดยืนยันท่าเทียบเรือและที่อยู่ส่งมอบตามการจองจริง',
+   title: inland ? 'เมืองปลายทาง' : country === 'uganda' ? 'ด่าน เมืองปลายทาง และสนามบิน' : 'ท่าเรือและจุดรับสินค้า',
+   note: inland
+    ? 'ตำแหน่งโดยประมาณ โปรดยืนยันด่าน จุดเปลี่ยนรถ และที่อยู่รับสินค้าก่อนจอง'
+    : 'ตำแหน่งโดยประมาณสำหรับวางแผน โปรดยืนยันท่าเทียบเรือและที่อยู่ส่งมอบตามการจองจริง',
    ports: countryGateways[country].ports.map(([name, , longitude, latitude], index) => ({
     name: thaiNames[index] ?? name, coordinates: [longitude, latitude] as [number, number],
    })),

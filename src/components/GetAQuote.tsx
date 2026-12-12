@@ -1,3 +1,4 @@
+import { lanePaths, usLaneRoute } from '../features/freight/us-lanes/routes.mjs';
 import { viFreightCargo, viFreightReadiness, viFreightSummary, viFreightWizard, viQuotePreview } from '../features/inquiry/viQuoteCopy';
 import { vietnameseDestinationNames } from '../features/vietnamese-preview/homeLocale';
 import { thaiFreightCargo, thaiFreightReadiness, thaiFreightSummary, thaiFreightWizard, thaiQuotePreview } from '../features/inquiry/thaiQuoteCopy';
@@ -422,7 +423,9 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
 
   const chicagoEntry = attributionParams.get('source') === 'international_country'
     && /^\/(?:zh-cn\/|fr\/|es\/|ru\/|ar\/|pt\/|tr\/|th\/|vi\/)?shipping-from-china-to-chicago\/$/.test(attributionParams.get('entryPage') ?? '');
-  const supportsRouteContext = language === 'en' || language === 'zh' || chicagoEntry
+  const entryLane = usLaneRoute(attributionParams.get('entryPage') ?? '');
+  const usLaneEntry = Boolean(entryLane && leadSource === (entryLane.path === lanePaths.lax ? 'air_freight' : 'international_country'));
+  const supportsRouteContext = language === 'en' || language === 'zh' || chicagoEntry || usLaneEntry
     || (language === 'pt' && attributionParams.get('source') === 'portugal_freight');
   const providedRoute = isQuotePage && (thai || vietnamese || supportsRouteContext) && attributionParams.get('freightRoute') === '1';
   const routeContext = providedRoute || ((thai || vietnamese) && isQuotePage);
@@ -548,7 +551,8 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
   const [deliveryEnabled,setDeliveryEnabled]=useState(attributionParams.get('deliveryAssessment')==='1');
   const ddpEntry = routeContext && attributionParams.get('deliveryTerms') === 'DDP';
   const usDeliveryZip = attributionParams.get('usDeliveryZip') ?? '';
-  const prefilledPostcode = (language === 'en' || chicagoEntry) && providedRoute && leadSource === 'international_country'
+  const prefilledPostcode = (language === 'en' || chicagoEntry || usLaneEntry) && providedRoute
+    && (leadSource === 'international_country' || usLaneEntry)
     && attributionParams.get('deliveryScope') === 'warehouse' && isUsDeliveryZip(usDeliveryZip) ? usDeliveryZip : '';
   const [deliveryValues, setDeliveryValues] = useState<Record<string,string>>(() => ({
     ...emptyDeliveryAssessment(),

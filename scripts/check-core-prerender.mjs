@@ -1,3 +1,4 @@
+import { usLaneRoute } from '../src/features/freight/us-lanes/routes.mjs';
 import { isVietnameseReleaseEnabled, vietnameseImplementedRoutes } from '../src/features/vietnamese-preview/routes.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -30,12 +31,12 @@ for(const route of routes){
 }
 const vietnameseRoutes = routes.filter(route => route.startsWith('/vi/'));
 const vietnameseChicago = '/vi/shipping-from-china-to-chicago/';
-const existingVietnameseRoutes = vietnameseRoutes.filter(route => route !== vietnameseChicago);
+const existingVietnameseRoutes = vietnameseRoutes.filter(route => route !== vietnameseChicago && !usLaneRoute(route));
 assert.deepEqual(new Set(existingVietnameseRoutes), isVietnameseReleaseEnabled() ? vietnameseImplementedRoutes : new Set(), 'Expected exactly the Vietnamese release registry');
 assert(vietnameseRoutes.includes(vietnameseChicago), 'Vietnamese Chicago page missing from the sitemap');
 for (const route of vietnameseRoutes) {
  const html = fs.readFileSync(path.join(root, route, 'index.html'), 'utf8');
- const bodyMarker = route === vietnameseChicago ? 'data-country-cargo-planning="chicago"' : 'data-core-prerender="true"';
+ const bodyMarker = route === vietnameseChicago ? 'data-country-cargo-planning="chicago"' : usLaneRoute(route) ? 'data-us-lane=' : 'data-core-prerender="true"';
  assert(html.includes(bodyMarker), `${route}: initial Vietnamese body missing`);
  assert(!/<meta[^>]+name="robots"[^>]+"[^"]*noindex/i.test(html.split('</head>')[0]), `${route}: production should be indexable`);
 }

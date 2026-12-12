@@ -1,6 +1,7 @@
 import type { Language } from '../../i18n/translations';
 import { FreightPhotoStory, type FreightPhoto } from './FreightPhotoStory';
 import regional from './regionalPhotoCopy.json';
+import countryStories from './regionalPhotoStories.json';
 import labels from './routePhotoCopy.json';
 
 const inspection = {
@@ -45,6 +46,8 @@ const tashkentLoading = {
 };
 
 const thaiPhotos = {
+  'kg-erkeshtam': {caption:'ถนนฝั่งคีร์กีซสถานที่อีร์เคชตัม · 2017',alt:'ถนนเขาฝั่งคีร์กีซสถานที่อีร์เคชตัม',detail:'ใช้ดูสภาพทางโดยทั่วไป ผู้ขนส่งต้องยืนยันด่านและจุดส่งต่อของเที่ยวจริง'},
+  'tj-rail-freight': {caption:'รถไฟสินค้าในทาจิกิสถาน · 2014',alt:'หัวรถจักรลากขบวนสินค้าในทาจิกิสถาน',detail:'สำหรับรถไฟต่อรถ ให้ขอชื่อสถานีที่ลงและตำแหน่งที่รถบรรทุกรับช่วง'},
   'tj-pallet-restraint': {alt:'พาเลตพร้อมอุปกรณ์ยึดกันเคลื่อน',caption:'ยึดพาเลตก่อนรถออก',detail:'ตรวจวิธียึด น้ำหนักรวม และตำแหน่งวางให้ขนและถ่ายได้ตามแผน'},
   'tj-forklift-transfer': {alt:'รถยกเคลื่อนพาเลตระหว่างพื้นที่รับและจุดบรรทุก',caption:'ตรวจช่องรถยกเมื่อถ่ายสินค้า',detail:'ระบุฐานพาเลตและวิธียกให้ทีมต้นทางกับทีมส่งต่อใช้ข้อมูลเดียวกัน'},
   'kg-road-loading': {alt:'คนงานบรรทุกกล่องในรถที่ต้นทาง',caption:'บรรทุกที่เจียวโจวเพื่อส่งไปทาชเคนต์',detail:'ทีมต้นทางตรวจนับกล่องและลำดับวางสินค้าก่อนรถออก'},
@@ -58,7 +61,8 @@ const vietnamesePhotos = {
 };
 
 export function CentralAsiaCountryPhotos({ country, locale }: { country: string; locale: 'pt' | 'tr' | 'th' | 'vi' }) {
-  const entries = casePhotos[country];
+  const showCountryStory = locale === 'th' && (country === 'kyrgyzstan' || country === 'tajikistan');
+  const entries = showCountryStory ? countryStories[country].entries : casePhotos[country];
   if (!entries) return null;
   return <div className="route-depth-inner"><FreightPhotoStory entries={entries} copy={locale==='vi'?{credit:'Nguồn ảnh',adjustment:'Ảnh đã được điều chỉnh kích thước cho trang web',photos:vietnamesePhotos}:locale==='th'?{credit:'ที่มาของภาพ',adjustment:'ปรับขนาดภาพเพื่อแสดงบนเว็บไซต์',photos:thaiPhotos}:{
     credit: labels[locale].credit,

@@ -20,3 +20,28 @@
 .used-preparation .used-video video{max-height:520px}
 .used-preparation-copy h3{margin-top:30px;padding-top:24px;border-top:1px solid var(--ddnz-brand-line)}
 @media(max-width:900px){.used-preparation{display:block}.used-preparation .used-video{width:min(100%,380px);margin:24px auto 0}.used-preparation .used-video video{max-height:500px}.used-preparation-copy h3{margin-top:24px;padding-top:18px}}
+
+.used-origin-record { scroll-margin-top: 11rem; }
+
+.used-planning-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.used-planning-photos figure { margin: 0; }
+.used-planning-photos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--ddnz-media-radius);
+}
+.used-planning-photos figcaption {
+  margin-top: .55rem;
+  color: #43556c;
+  font-size: .9rem;
+}
+@media (max-width: 640px) {
+  .used-planning-photos { grid-template-columns: 1fr; }
+}
