@@ -63,7 +63,11 @@ export const localizedFreightDirectoryLabels = {
   vi: 'Điểm đến vận chuyển',
 };
 
-export function LocalizedFreightDestinationMenu({ language, desktop = false }: { language: 'th' | 'vi'; desktop?: boolean }) {
+export function LocalizedFreightDestinationMenu({ language, desktop = false, featuredLink }: {
+  language: 'th' | 'vi';
+  desktop?: boolean;
+  featuredLink?: { href: string; label: string };
+}) {
   const label = localizedFreightDirectoryLabels[language];
   return <details className={desktop ? 'relative' : undefined} data-localized-freight-menu
     onBlur={event => {
@@ -81,6 +85,7 @@ export function LocalizedFreightDestinationMenu({ language, desktop = false }: {
     <div className={desktop
       ? 'absolute start-0 top-full z-50 mt-3 max-h-[calc(100dvh-140px)] w-80 max-w-[calc(100vw-2rem)] overflow-auto rounded-xl border border-slate-200 bg-white p-2 shadow-xl'
       : 'ms-3 border-s border-slate-200 ps-2'}>
+      {featuredLink && <a className={linkClass} href={featuredLink.href} data-native-navigation>{featuredLink.label}</a>}
       <FreightDestinationDirectory language={language}/>
     </div>
   </details>;
