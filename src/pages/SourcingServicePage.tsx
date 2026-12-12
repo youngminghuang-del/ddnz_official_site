@@ -238,7 +238,7 @@ export default function SourcingServicePage({ kind, locale }: { kind: SourcingSe
                 >
                   {copy.cta}
                 </DdnzPrimaryLink>
-                <DdnzSecondaryLink to="#service-scope" className="border-white/30 text-white hover:bg-white/10">{copy.outputTitle}</DdnzSecondaryLink>
+                <DdnzSecondaryLink to={spanishInspection ? "#auditoria-o-inspeccion" : "#service-scope"} className="border-white/30 text-white hover:bg-white/10">{spanishInspection ? "Ver alcance e informe" : copy.outputTitle}</DdnzSecondaryLink>
               </div>
               {aligned && <p className="sd-service-request">{serviceRequestCopy[kind][language]}</p>}
               {englishSupplier && <Link className="mt-4 inline-block text-sm font-semibold underline" to={englishSupplierSearch.rangePath}>{englishSupplierSearch.rangeLabel}</Link>}
@@ -264,6 +264,8 @@ export default function SourcingServicePage({ kind, locale }: { kind: SourcingSe
           {(Object.keys(serviceConfig) as SourcingServiceKind[]).map((service) => <Link key={service} aria-current={kind === service ? 'page' : undefined} to={`${localePrefix[language]}/sourcing-services/${service}/`} reloadDocument={thai}>{serviceCopy[service][language].eyebrow}</Link>)}
         </nav>}
 
+        {spanishInspection && <SpanishInspectionScope quoteHref={quoteHref} showCase={aligned} />}
+
         <section id="service-scope" className="scroll-mt-24 border-b border-slate-200 bg-white py-16 sm:py-20">
           <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
             <div>
@@ -284,7 +286,6 @@ export default function SourcingServicePage({ kind, locale }: { kind: SourcingSe
         </section>
 
         {kind === 'consolidation-export' && <ConsolidationShipping language={language} prefix={localePrefix[language]} />}
-        {spanishInspection && <SpanishInspectionScope quoteHref={quoteHref} />}
         {inspection && <InspectionEvidence quoteHref={quoteHref} locale={locale} />}
         {kind === 'supplier-search' && <SupplierBuyingGuide quoteHref={quoteHref} locale={locale} />}
 
