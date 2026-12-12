@@ -19,7 +19,7 @@ interface SEOProps {
   type?: 'website' | 'article';
   publishedTime?: string;
   modifiedTime?: string;
-  contentLanguage?: Language | 'id' | 'pl' | 'th';
+  contentLanguage?: Language | 'id' | 'pl' | 'th' | 'vi';
 }
 
 export default function SEO({

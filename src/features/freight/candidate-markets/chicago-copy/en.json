@@ -1,0 +1,148 @@
+{
+  "title": "Shipping from China to Chicago | Rail & Warehouse Quotes",
+  "description": "Compare China-to-Chicago sea and rail freight rates and transit times. Check the pickup ramp or request a Midwest warehouse delivery quote by ZIP.",
+  "h1": "Shipping from China to Chicago & Midwest warehouses",
+  "intro": "Ship from China by sea and rail to a Chicago ramp, or add truck delivery to your warehouse. Use your ZIP to price the truck, chassis and empty return together.",
+  "breadcrumbs": [
+    "Home",
+    "Sea freight",
+    "United States",
+    "Chicago & Midwest delivery"
+  ],
+  "routeStrip": [
+    "China origin",
+    "U.S. port",
+    "Chicago rail ramp",
+    "Warehouse ZIP"
+  ],
+  "nav": [
+    "Rates and fees",
+    "Routes and transit times",
+    "Chicago rail ramps",
+    "Pickup checklist"
+  ],
+  "routesTitle": "Two ways to reach Chicago by sea and rail",
+  "throughRail": [
+    "Rail in the ocean container",
+    "Ask the ocean carrier for a through bill of lading to a named Chicago ramp. Confirm the transfer from the West Coast port and the pickup point."
+  ],
+  "transload": [
+    "Transload at the coast",
+    "If your booking ends at the port, price the unload and reload into domestic rail or truck equipment. Include the ocean container’s empty return."
+  ],
+  "timingTitle": "China to Chicago transit times",
+  "timing": [
+    {
+      "title": "Ningbo to Los Angeles",
+      "value": "14 days",
+      "text": "Port to port in Hapag-Lloyd’s 2026 sailing plan.",
+      "link": "Hapag-Lloyd schedule",
+      "alt": "Container ship alongside cranes at the Port of Los Angeles"
+    },
+    {
+      "title": "Los Angeles to Chicago by rail",
+      "value": "78 hours",
+      "text": "BNSF expedited example, from rail cutoff to container availability. Port transfer and the wait for rail are separate.",
+      "link": "BNSF rail timing",
+      "alt": "Aerial view of BNSF’s Corwith intermodal yard in Chicago"
+    },
+    {
+      "title": "Chicago ramp to your warehouse",
+      "value": "By appointment",
+      "text": "Book the dock after release and confirm your truck and chassis.",
+      "link": "Pickup checklist",
+      "alt": "Pallet jack unloading freight from a truck with a liftgate"
+    }
+  ],
+  "rampsTitle": "Chicago-area rail pickup points",
+  "rampsIntro": "Use the ramp named on your booking to price the truck. For LCL, check which warehouse will open the container and release your cartons.",
+  "rampLink": "Operator terminal details",
+  "costTitle": "What does China-to-Chicago warehouse delivery cost?",
+  "costIntro": "Ask for a ramp quote and a warehouse quote for the same shipment.",
+  "rates": [
+    {
+      "title": "Ocean and rail to Chicago",
+      "unit": "per 40HQ",
+      "text": "Ningbo to Chicago, October 2026 market example. Covers ocean freight and inland rail. Check trucking, destination charges and duties separately.",
+      "link": "Goodhope rate example"
+    },
+    {
+      "title": "Local truck from the rail ramp",
+      "unit": "per container",
+      "text": "Middle half of August–October 2026 bids for trips under 25 miles one way. Covers trucking and fuel. Chassis, tolls, waiting and storage cost extra.",
+      "link": "Gateway Lines bid data"
+    }
+  ],
+  "fees": [
+    [
+      "Ocean and rail",
+      "Discharge port, pickup ramp and any separate transfer from ship to rail."
+    ],
+    [
+      "Truck to warehouse",
+      "Pickup ramp, receiving ZIP, fuel, tolls, chassis days and empty return."
+    ],
+    [
+      "Extra charges",
+      "Waiting allowance, early pickup, storage, chassis split or extra stops."
+    ],
+    [
+      "Clearance and taxes",
+      "Release point, brokerage, applicable duties and insurance."
+    ]
+  ],
+  "feeSources": [
+    "Union Pacific storage policy",
+    "BNSF pickup and last free day",
+    "FMC detention and demurrage"
+  ],
+  "checksTitle": "Pickup and delivery checklist",
+  "checks": [
+    [
+      "Before loading",
+      "Confirm who files the Importer Security Filing (ISF), which documents your broker needs and where the cargo will clear."
+    ],
+    [
+      "Before dispatching a truck",
+      "Verify the ramp, carrier and customs release, container availability and the last free day."
+    ],
+    [
+      "Before booking the dock",
+      "Ask if the driver should wait during unloading or drop the container. If your slot is after the last free day, compare early pickup, yard and chassis fees with rail storage."
+    ],
+    [
+      "Before returning the empty",
+      "Confirm the depot, return deadline and appointment. Keep the gate receipt and track the return deadline separately from rail storage."
+    ]
+  ],
+  "isfLink": "CBP guidance on ISF",
+  "finalTitle": "Get a Chicago freight quote",
+  "finalIntro": "Send your origin, cargo-ready date, container size, gross weight and warehouse ZIP. If you’ve already booked, include the pickup ramp.",
+  "related": [
+    "U.S. ocean rates and gateways",
+    "LCL shipping options",
+    "Corwith Yard photo by Alfred Twu (CC0)"
+  ],
+  "quote": {
+    "zip": "U.S. warehouse ZIP code",
+    "help": "Enter the 5-digit ZIP if known. Add your origin and cargo details in the next step.",
+    "warehouse": "Get a warehouse quote",
+    "rail": "Quote to a Chicago rail ramp",
+    "rates": "See rate examples",
+    "timing": "Check transit stages",
+    "byZip": "Get an itemized quote by ZIP",
+    "enterZip": "Enter your warehouse ZIP",
+    "warehouseDestination": "United States · Chicago / Midwest warehouse",
+    "railDestination": "United States · Chicago rail ramp"
+  },
+  "geo": {
+    "scope": "Sea and inland rail freight to Chicago and warehouse delivery in the Midwest",
+    "region": "U.S. Midwest",
+    "us": "United States",
+    "city": "Chicago"
+  },
+  "languageLabel": "Languages",
+  "breadcrumbLabel": "Breadcrumb",
+  "routeLabel": "Example route",
+  "onPageLabel": "On this page"
+}

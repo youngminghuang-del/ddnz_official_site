@@ -1,0 +1,148 @@
+{
+  "title": "Vận chuyển Trung Quốc – Chicago | Đường sắt và giao kho",
+  "description": "So sánh cước và thời gian đi biển, nối đường sắt đến Chicago. Xin báo giá tới ga hoặc giao kho miền Trung Tây theo mã ZIP.",
+  "h1": "Vận chuyển từ Trung Quốc đến Chicago và kho miền Trung Tây",
+  "intro": "Hàng đi biển rồi nối đường sắt tới ga Chicago. Nếu cần giao kho, gửi mã ZIP để tính xe kéo, moóc chở container và phí trả vỏ.",
+  "breadcrumbs": [
+    "Trang chủ",
+    "Vận tải biển",
+    "Hoa Kỳ",
+    "Chicago và miền Trung Tây"
+  ],
+  "routeStrip": [
+    "Điểm gửi tại Trung Quốc",
+    "Cảng Hoa Kỳ",
+    "Ga Chicago",
+    "Mã ZIP kho"
+  ],
+  "nav": [
+    "Cước và phụ phí",
+    "Tuyến và thời gian",
+    "Ga Chicago",
+    "Việc cần kiểm khi nhận"
+  ],
+  "routesTitle": "Hai phương án kết hợp đường biển và đường sắt đến Chicago",
+  "throughRail": [
+    "Giữ container biển khi đi tàu hỏa",
+    "Xin vận đơn suốt đến ga Chicago ghi rõ tên. Xác nhận điểm nối tàu hỏa tại cảng bờ Tây và địa điểm lấy container."
+  ],
+  "transload": [
+    "Sang tải ở bờ Tây",
+    "Nếu booking chỉ tới cảng, tính riêng phí rút hàng, xếp sang thiết bị đường sắt nội địa hoặc xe tải và trả vỏ container biển."
+  ],
+  "timingTitle": "Thời gian từng chặng đến Chicago",
+  "timing": [
+    {
+      "title": "Ninh Ba đến Los Angeles",
+      "value": "14 ngày",
+      "text": "Từ cảng đến cảng theo lịch tuyến năm 2026 của Hapag-Lloyd.",
+      "link": "Lịch tuyến Hapag-Lloyd",
+      "alt": "Tàu container bên cạnh cần cẩu tại cảng Los Angeles"
+    },
+    {
+      "title": "Los Angeles đến Chicago bằng đường sắt",
+      "value": "78 giờ",
+      "text": "Ví dụ dịch vụ nhanh BNSF, tính từ giờ chốt nhận lên tàu đến lúc container có thể lấy. Chuyển từ cảng và chờ tàu tính riêng.",
+      "link": "Thời gian đường sắt BNSF",
+      "alt": "Ảnh từ trên cao của bãi liên vận Corwith của BNSF tại Chicago"
+    },
+    {
+      "title": "Từ ga Chicago đến kho",
+      "value": "Theo lịch hẹn",
+      "text": "Đặt giờ dỡ hàng sau khi container được giải phóng. Xác nhận đầu kéo và moóc.",
+      "link": "Việc cần kiểm khi nhận",
+      "alt": "Xe nâng tay dỡ hàng trên bàn nâng đuôi xe tải"
+    }
+  ],
+  "rampsTitle": "Các ga nhận container ở khu vực Chicago",
+  "rampsIntro": "Tính giá xe từ ga ghi trên booking. Hàng LCL cần xác nhận kho rút container và nơi lấy từng kiện.",
+  "rampLink": "Thông tin nhà ga",
+  "costTitle": "Cước từ Trung Quốc đến kho ở Chicago bao nhiêu?",
+  "costIntro": "Xin hai báo giá cho cùng một lô hàng, một đến ga và một giao tận kho.",
+  "rates": [
+    {
+      "title": "Đường biển và đường sắt đến Chicago",
+      "unit": "mỗi container 40 HQ",
+      "text": "Ví dụ thị trường tháng 10/2026, tuyến Ninh Ba – Chicago. Gồm cước biển và đường sắt nội địa. Xe kéo, phí đầu đến và thuế xác nhận riêng.",
+      "link": "Ví dụ giá Goodhope"
+    },
+    {
+      "title": "Xe ngắn từ ga đường sắt",
+      "unit": "mỗi container",
+      "text": "Nửa giữa các mức chào tháng 8–10/2026 cho chặng một chiều dưới 25 dặm. Gồm xe và nhiên liệu. Moóc, phí đường, chờ và lưu bãi tính riêng.",
+      "link": "Dữ liệu chào giá Gateway Lines"
+    }
+  ],
+  "fees": [
+    [
+      "Biển và đường sắt",
+      "Cảng dỡ, ga lấy container và phí chuyển cảng–đường sắt nếu tách riêng."
+    ],
+    [
+      "Xe giao kho",
+      "Ga lấy hàng, ZIP kho, nhiên liệu, phí đường, số ngày dùng moóc và trả vỏ."
+    ],
+    [
+      "Phụ phí",
+      "Thời gian chờ đã bao gồm, kéo sớm, lưu bãi, lấy moóc tại điểm khác hoặc dừng thêm."
+    ],
+    [
+      "Thông quan và thuế",
+      "Nơi giải phóng hàng, phí đại lý hải quan, thuế áp dụng và bảo hiểm."
+    ]
+  ],
+  "feeSources": [
+    "Lưu bãi Union Pacific",
+    "Lấy hàng và ngày miễn phí cuối của BNSF",
+    "Phí lưu và giữ container theo FMC"
+  ],
+  "checksTitle": "Việc cần kiểm khi nhận container và giao kho",
+  "checks": [
+    [
+      "Trước khi xếp hàng",
+      "Xác nhận ai khai ISF, đại lý cần giấy tờ gì và hàng được giải phóng ở đâu."
+    ],
+    [
+      "Trước khi điều xe",
+      "Kiểm tra đúng ga, tình trạng giải phóng của hãng tàu và hải quan, khả năng lấy container và ngày miễn phí cuối."
+    ],
+    [
+      "Trước khi đặt giờ vào kho",
+      "Hỏi xe chờ dỡ hay để lại container. Nếu lịch kho sau ngày miễn phí cuối, so sánh chi phí kéo sớm, bãi và moóc với lưu container ở ga."
+    ],
+    [
+      "Trước khi trả vỏ",
+      "Xác nhận bãi nhận, hạn trả và giờ hẹn. Giữ phiếu vào bãi, theo dõi hạn trả riêng với hạn lưu tại ga."
+    ]
+  ],
+  "isfLink": "Hướng dẫn ISF của Hải quan Hoa Kỳ",
+  "finalTitle": "Xin báo giá vận chuyển đến Chicago",
+  "finalIntro": "Gửi nơi đi, ngày hàng sẵn sàng, loại container, trọng lượng cả bì và ZIP kho. Nếu đã đặt chỗ, gửi tên ga lấy container.",
+  "related": [
+    "Cước biển và cảng Hoa Kỳ",
+    "Vận chuyển hàng lẻ đường biển LCL",
+    "Ảnh bãi Corwith của Alfred Twu (CC0)"
+  ],
+  "quote": {
+    "zip": "Mã ZIP kho tại Hoa Kỳ",
+    "help": "Nhập 5 chữ số nếu đã có. Bổ sung nơi đi và thông tin hàng ở bước kế tiếp.",
+    "warehouse": "Xin giá giao kho",
+    "rail": "Xin giá đến ga Chicago",
+    "rates": "Xem ví dụ cước",
+    "timing": "Xem thời gian từng chặng",
+    "byZip": "Xin báo giá chi tiết theo ZIP",
+    "enterZip": "Nhập mã ZIP của kho",
+    "warehouseDestination": "Hoa Kỳ · Kho Chicago hoặc miền Trung Tây",
+    "railDestination": "Hoa Kỳ · Ga đường sắt Chicago"
+  },
+  "geo": {
+    "scope": "Vận chuyển đường biển và đường sắt đến Chicago, giao kho miền Trung Tây Hoa Kỳ",
+    "region": "Miền Trung Tây Hoa Kỳ",
+    "us": "Hoa Kỳ",
+    "city": "Chicago"
+  },
+  "languageLabel": "Ngôn ngữ",
+  "breadcrumbLabel": "Đường dẫn điều hướng",
+  "routeLabel": "Ví dụ tuyến vận chuyển",
+  "onPageLabel": "Trong trang này"
+}

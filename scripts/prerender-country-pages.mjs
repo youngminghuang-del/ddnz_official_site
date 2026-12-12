@@ -9,7 +9,9 @@ import { freightFooterPattern, freightHeaderPattern, freightPageStylesheetPatter
 const root = process.cwd();
 const dist = path.join(root, 'dist');
 const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
-const routes = freightStaticRoutes(sitemap);
+const chicagoRoutes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname)
+  .filter(route => route.endsWith('/shipping-from-china-to-chicago/'));
+const routes = [...new Set([...freightStaticRoutes(sitemap), ...chicagoRoutes])];
 const assets = fs.readdirSync(path.join(dist, 'assets'));
 const countryStyles = assets.filter(file => /^(freight|gulf-stories|market-stories)-.*\.css$/.test(file));
 const legacyStyles = assets.filter(file => /^GulfFreightPage-.*\.css$/.test(file));
@@ -23,6 +25,16 @@ try {
   const bundle = path.join(temporary, 'renderer.cjs');
   await build({ entryPoints: [path.join(root, 'scripts/render-country-pages.tsx')], outfile: bundle, bundle: true, platform: 'node', format: 'cjs', jsx: 'automatic', loader: { '.css': 'empty' }, define: { 'import.meta.env': JSON.stringify({ DEV: false, PROD: true, MODE: 'production', BASE_URL: '/', VITE_DDNZ_THAI_RELEASE: process.env.VITE_DDNZ_THAI_RELEASE, VITE_DDNZ_VIETNAMESE_RELEASE: process.env.VITE_DDNZ_VIETNAMESE_RELEASE }) }, logLevel: 'warning' });
   const { renderCountryPage, renderFreightShell } = createRequire(import.meta.url)(bundle);
+  const chicagoChunk = 'src/features/freight/candidate-markets/ChicagoWarehousePreview.tsx';
+  const visited = new Set();
+  const chunkStyles = key => {
+    if (visited.has(key)) return [];
+    visited.add(key);
+    const chunk = manifest[key];
+    if (!chunk) throw new Error('Missing Chicago route chunk: ' + key);
+    return [...(chunk.css ?? []), ...(chunk.imports ?? []).flatMap(chunkStyles)];
+  };
+  const chicagoStyles = chicagoRoutes.length ? [...new Set(chunkStyles(chicagoChunk))] : [];
   const outputs = [];
   let rendered = 0;
   let wrapped = 0;
@@ -30,6 +42,18 @@ try {
     const file = path.join(dist, route, 'index.html');
     let html = fs.readFileSync(file, 'utf8');
     if (!staticRoot.test(html)) throw new Error(`Missing freight root: ${route}`);
+    if (chicagoRoutes.includes(route)) {
+      const body = renderCountryPage(route).replace(/opacity:0(?=[;" ])/g, 'opacity:1');
+      if ((body.match(/<h1\b/g) || []).length !== 1 || !body.includes('data-country-cargo-planning="chicago"') ||
+          !body.includes('id="us-warehouse-quote"') || !body.includes('data-chicago-rail-quote') ||
+          !body.includes('"@type":"BreadcrumbList"') || !body.includes('"@type":"Service"')) {
+        throw new Error('Incomplete Chicago static page: ' + route);
+      }
+      html = html.replace(staticRoot, (_full, opening, _body, closing) => opening + body + closing);
+      for (const href of [...shellStyles, ...chicagoStyles.map(file => '/' + file)]) html = stylesheet(html, href);
+      outputs.push([file, html]);
+      continue;
+    }
     const isCountry = /\/shipping-from-china-to-[^/]+\/$/.test(route);
     const needsBody = isCountry && /<div id="root">\s*<\/div>|data-country-prerender="true"/.test(html);
     if (needsBody) {

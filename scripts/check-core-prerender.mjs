@@ -29,14 +29,18 @@ for(const route of routes){
  if(route.endsWith('/insights/'))assert(html.includes('/blog/'),`${route}: article discovery missing`);
 }
 const vietnameseRoutes = routes.filter(route => route.startsWith('/vi/'));
-assert.deepEqual(new Set(vietnameseRoutes), isVietnameseReleaseEnabled() ? vietnameseImplementedRoutes : new Set(), 'Expected exactly the Vietnamese release registry');
+const vietnameseChicago = '/vi/shipping-from-china-to-chicago/';
+const existingVietnameseRoutes = vietnameseRoutes.filter(route => route !== vietnameseChicago);
+assert.deepEqual(new Set(existingVietnameseRoutes), isVietnameseReleaseEnabled() ? vietnameseImplementedRoutes : new Set(), 'Expected exactly the Vietnamese release registry');
+assert(vietnameseRoutes.includes(vietnameseChicago), 'Vietnamese Chicago page missing from the sitemap');
 for (const route of vietnameseRoutes) {
  const html = fs.readFileSync(path.join(root, route, 'index.html'), 'utf8');
- assert(html.includes('data-core-prerender="true"'), `${route}: initial Vietnamese body missing`);
+ const bodyMarker = route === vietnameseChicago ? 'data-country-cargo-planning="chicago"' : 'data-core-prerender="true"';
+ assert(html.includes(bodyMarker), `${route}: initial Vietnamese body missing`);
  assert(!/<meta[^>]+name="robots"[^>]+"[^"]*noindex/i.test(html.split('</head>')[0]), `${route}: production should be indexable`);
 }
 const thaiCount = routes.filter(route => Object.values(thaiRoutes).includes(route)).length;
-assert.equal(count, 139 + thaiCount + vietnameseRoutes.length, 'Expected the core pages, service details and enabled locale pages');
+assert.equal(count, 139 + thaiCount + existingVietnameseRoutes.length, 'Expected the core pages, service details and enabled locale pages');
 const homeRoutes = ['/', '/zh-cn/', '/ru/', '/fr/', '/es/', '/ar/', '/pt/', '/tr/'];
 if (routes.includes(thaiRoutes.home)) homeRoutes.push(thaiRoutes.home);
 if (vietnameseRoutes.length) homeRoutes.push('/vi/');

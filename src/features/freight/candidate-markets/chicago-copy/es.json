@@ -1,0 +1,148 @@
+{
+  "title": "Flete de China a Chicago | Tren y entrega en almacén",
+  "description": "Compara tarifas y plazos de flete marítimo y ferroviario a Chicago. Pide cotización hasta la terminal o hasta tu almacén del Medio Oeste por código ZIP.",
+  "h1": "Transporte desde China a Chicago y a almacenes del Medio Oeste",
+  "intro": "Envía por mar y ferrocarril hasta una terminal de Chicago. Si necesitas entrega, indica el código ZIP para cotizar camión, chasis y devolución del contenedor vacío.",
+  "breadcrumbs": [
+    "Inicio",
+    "Transporte marítimo",
+    "Estados Unidos",
+    "Chicago y Medio Oeste"
+  ],
+  "routeStrip": [
+    "Origen en China",
+    "Puerto de EE. UU.",
+    "Terminal de Chicago",
+    "ZIP de entrega"
+  ],
+  "nav": [
+    "Tarifas y cargos",
+    "Rutas y plazos",
+    "Terminales de Chicago",
+    "Lista de retiro"
+  ],
+  "routesTitle": "Dos rutas de China a Chicago por mar y tren",
+  "throughRail": [
+    "Seguir en el contenedor marítimo",
+    "Pide a la naviera un conocimiento de embarque hasta la terminal ferroviaria indicada. Confirma el traslado desde el puerto de la costa oeste y el punto de retiro."
+  ],
+  "transload": [
+    "Transbordar en la costa",
+    "Si la reserva termina en el puerto, cotiza descarga, recarga a equipo doméstico de tren o camión y devolución del contenedor marítimo vacío."
+  ],
+  "timingTitle": "Plazos por tramo hasta Chicago",
+  "timing": [
+    {
+      "title": "Ningbo a Los Ángeles",
+      "value": "14 días",
+      "text": "Tránsito de puerto a puerto en el plan de Hapag-Lloyd de 2026.",
+      "link": "Plan de Hapag-Lloyd",
+      "alt": "Buque portacontenedores junto a las grúas del puerto de Los Ángeles"
+    },
+    {
+      "title": "Los Ángeles a Chicago por tren",
+      "value": "78 horas",
+      "text": "Ejemplo exprés de BNSF desde el cierre de recepción ferroviaria hasta que se puede retirar el contenedor. El traslado desde el puerto y la espera del tren se calculan aparte.",
+      "link": "Tiempos de BNSF",
+      "alt": "Vista aérea del patio intermodal Corwith de BNSF en Chicago"
+    },
+    {
+      "title": "De la terminal al almacén",
+      "value": "Con cita",
+      "text": "Después de la liberación, reserva el muelle y confirma el camión y el chasis.",
+      "link": "Lista de retiro",
+      "alt": "Descarga con transpaleta en la plataforma elevadora de un camión"
+    }
+  ],
+  "rampsTitle": "Terminales de retiro en el área de Chicago",
+  "rampsIntro": "Cotiza el camión desde la terminal de tu reserva. En LCL, confirma dónde se desconsolida y dónde puedes retirar tus cajas.",
+  "rampLink": "Ficha de la terminal",
+  "costTitle": "¿Cuánto cuesta enviar desde China a un almacén de Chicago?",
+  "costIntro": "Pide dos cotizaciones para el mismo envío, una hasta la terminal y otra hasta el almacén.",
+  "rates": [
+    {
+      "title": "Mar y tren hasta Chicago",
+      "unit": "por 40 HQ",
+      "text": "Ningbo a Chicago, ejemplo de mercado de octubre de 2026. Incluye mar y tren interior. Consulta por separado el camión, los cargos de destino y los aranceles.",
+      "link": "Ejemplo de Goodhope"
+    },
+    {
+      "title": "Camión local desde la terminal",
+      "unit": "por contenedor",
+      "text": "Mitad central de las ofertas de agosto a octubre de 2026 para trayectos de ida inferiores a 25 millas. Incluye camión y combustible. Chasis, peajes, espera y almacenaje se cobran aparte.",
+      "link": "Ofertas de Gateway Lines"
+    }
+  ],
+  "fees": [
+    [
+      "Mar y ferrocarril",
+      "Puerto de descarga, terminal de retiro y traslado portuario al tren si se factura aparte."
+    ],
+    [
+      "Camión al almacén",
+      "Terminal, ZIP de entrega, combustible, peajes, días de chasis y devolución del vacío."
+    ],
+    [
+      "Cargos adicionales",
+      "Tiempo de espera incluido, retiro anticipado, almacenaje, búsqueda de chasis o paradas extra."
+    ],
+    [
+      "Aduana y aranceles",
+      "Lugar de liberación, agente aduanal, aranceles aplicables y seguro."
+    ]
+  ],
+  "feeSources": [
+    "Almacenaje de Union Pacific",
+    "Retiro y último día libre de BNSF",
+    "Demoras y detención según la FMC"
+  ],
+  "checksTitle": "Lista de retiro y entrega",
+  "checks": [
+    [
+      "Antes de embarcar",
+      "Confirma quién presenta el ISF, los documentos que requiere la agencia aduanal y dónde se libera la mercancía."
+    ],
+    [
+      "Antes de despachar el camión",
+      "Verifica la terminal, la liberación de naviera y aduana, la disponibilidad y el último día libre."
+    ],
+    [
+      "Antes de reservar muelle",
+      "Aclara si el conductor espera o deja el contenedor. Si la cita cae después del último día libre, compara retiro anticipado, patio y chasis con almacenaje ferroviario."
+    ],
+    [
+      "Antes de devolver el vacío",
+      "Confirma depósito, plazo y cita. Guarda el comprobante de entrada y controla este plazo aparte del almacenaje ferroviario."
+    ]
+  ],
+  "isfLink": "Guía de ISF de la aduana de EE. UU.",
+  "finalTitle": "Cotiza flete a Chicago",
+  "finalIntro": "Envía origen, fecha de carga lista, tipo de contenedor, peso bruto y ZIP del almacén. Si tienes reserva, añade la terminal de retiro.",
+  "related": [
+    "Tarifas y puertos de EE. UU.",
+    "Transporte marítimo LCL",
+    "Foto de Corwith por Alfred Twu (CC0)"
+  ],
+  "quote": {
+    "zip": "Código ZIP del almacén",
+    "help": "Si lo conoces, escribe el ZIP de 5 dígitos. En el siguiente paso añade origen y datos de la mercancía.",
+    "warehouse": "Cotizar hasta el almacén",
+    "rail": "Cotizar hasta la terminal de Chicago",
+    "rates": "Ver ejemplos de tarifas",
+    "timing": "Ver plazos por tramo",
+    "byZip": "Cotizar por ZIP con desglose",
+    "enterZip": "Indicar ZIP del almacén",
+    "warehouseDestination": "Estados Unidos · Almacén en Chicago o el Medio Oeste",
+    "railDestination": "Estados Unidos · Terminal ferroviaria de Chicago"
+  },
+  "geo": {
+    "scope": "Flete marítimo y ferroviario a Chicago y entrega en almacén en el Medio Oeste",
+    "region": "Medio Oeste de EE. UU.",
+    "us": "Estados Unidos",
+    "city": "Chicago"
+  },
+  "languageLabel": "Idiomas",
+  "breadcrumbLabel": "Ruta de navegación",
+  "routeLabel": "Ejemplo de ruta",
+  "onPageLabel": "En esta página"
+}

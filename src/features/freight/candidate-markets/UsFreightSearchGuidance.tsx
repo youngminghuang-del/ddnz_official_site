@@ -2,7 +2,21 @@ import { useRef, type FormEvent } from 'react';
 import { ArrowDown, ArrowUpRight, Clock3, MapPin, Ship, Truck } from 'lucide-react';
 import { isUsDeliveryZip, navigateQuoteContext } from '../../../lib/quoteLinkPolicy.mjs';
 
-export function UsWarehouseQuote() {
+export function UsWarehouseQuote({
+  destinationText = 'United States',
+  notes = 'Please quote ocean freight and U.S. warehouse delivery separately. Identify the discharge port, rail or truck leg, and any terminal, chassis, waiting or unloading charges billed separately.',
+  rateLabel = 'See ocean rates',
+  transitLabel = 'Compare transit times',
+  quotePath = '/get-a-quote/',
+  navLabel = 'U.S. ocean freight planning',
+  formCopy = {
+    zip: 'U.S. warehouse ZIP code',
+    placeholder: 'e.g. 60638',
+    warehouse: 'Get a warehouse quote',
+    help: 'Enter the 5-digit ZIP if known. Add your origin and cargo details in the next step.',
+  },
+}: {destinationText?: string; notes?: string; rateLabel?: string; transitLabel?: string; quotePath?: string; navLabel?: string;
+  formCopy?: {zip:string;warehouse:string;help:string;placeholder?:string}} = {}) {
   const input = useRef<HTMLInputElement>(null);
 
   function startQuote(event: FormEvent<HTMLFormElement>) {
@@ -13,26 +27,26 @@ export function UsWarehouseQuote() {
       source: 'international_country',
       freightRoute: '1',
       deliveryScope: 'warehouse',
-      destinationText: 'United States',
-      notes: 'Please quote ocean freight and U.S. warehouse delivery separately. Identify the discharge port, rail or truck leg, and any terminal, chassis, waiting or unloading charges billed separately.',
+      destinationText,
+      notes,
     });
     if (isUsDeliveryZip(zip)) context.set('usDeliveryZip', zip);
-    window.location.assign(navigateQuoteContext('/get-a-quote/?' + context));
+    window.location.assign(navigateQuoteContext(quotePath + '?' + context));
   }
 
   return <>
-    <form id="us-warehouse-quote" className="candidate-us-warehouse-quote" action="/get-a-quote/" onSubmit={startQuote}>
-      <label htmlFor="us-warehouse-zip"><MapPin size={19} aria-hidden="true"/> U.S. warehouse ZIP code</label>
+    <form id="us-warehouse-quote" className="candidate-us-warehouse-quote" action={quotePath} onSubmit={startQuote}>
+      <label htmlFor="us-warehouse-zip"><MapPin size={19} aria-hidden="true"/> {formCopy.zip}</label>
       <div className="candidate-us-quote-fields">
         <input id="us-warehouse-zip" ref={input} inputMode="numeric" autoComplete="shipping postal-code"
-          pattern="[0-9]{5}" maxLength={5} placeholder="e.g. 60638" aria-describedby="us-warehouse-help"/>
-        <button className="gulf-cta" type="submit">Get a warehouse quote <ArrowUpRight size={17} aria-hidden="true"/></button>
+          pattern="[0-9]{5}" maxLength={5} placeholder={formCopy.placeholder ?? "60638"} dir="ltr" aria-describedby="us-warehouse-help"/>
+        <button className="gulf-cta" type="submit">{formCopy.warehouse} <ArrowUpRight size={17} aria-hidden="true"/></button>
       </div>
-      <p id="us-warehouse-help">Enter the 5-digit ZIP if known. Add your origin and cargo details in the next step.</p>
+      <p id="us-warehouse-help">{formCopy.help}</p>
     </form>
-    <nav className="candidate-us-intent-links" aria-label="U.S. ocean freight planning">
-      <a href="#cost-transit">See ocean rates <ArrowDown size={15} aria-hidden="true"/></a>
-      <a href="#us-transit-time">Compare transit times <ArrowDown size={15} aria-hidden="true"/></a>
+    <nav className="candidate-us-intent-links" aria-label={navLabel}>
+      <a href="#cost-transit">{rateLabel} <ArrowDown size={15} aria-hidden="true"/></a>
+      <a href="#us-transit-time">{transitLabel} <ArrowDown size={15} aria-hidden="true"/></a>
     </nav>
   </>;
 }

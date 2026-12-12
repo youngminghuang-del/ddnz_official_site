@@ -1,0 +1,148 @@
+{
+  "title": "Çin’den Chicago’ya yük taşıma | Demiryolu ve depoya teslim",
+  "description": "Çin–Chicago deniz ve demiryolu ücretlerini ve sürelerini karşılaştırın. Terminale veya ZIP koduyla ABD Orta Batı’daki depoya teslim teklifi alın.",
+  "h1": "Çin’den Chicago’ya ve ABD Orta Batı depolarına taşıma",
+  "intro": "Yükünüzü deniz ve demiryoluyla Chicago terminaline taşıyın. Depoya teslim için ZIP kodunu verin, kamyonu, şasiyi ve boş konteyner iadesini birlikte fiyatlayın.",
+  "breadcrumbs": [
+    "Ana sayfa",
+    "Deniz taşımacılığı",
+    "ABD",
+    "Chicago ve Orta Batı"
+  ],
+  "routeStrip": [
+    "Çin’de çıkış",
+    "ABD limanı",
+    "Chicago demiryolu terminali",
+    "Depo ZIP kodu"
+  ],
+  "nav": [
+    "Navlun ve ücretler",
+    "Rotalar ve süreler",
+    "Chicago terminalleri",
+    "Teslim alma kontrolü"
+  ],
+  "routesTitle": "Çin’den Chicago’ya iki deniz ve demiryolu seçeneği",
+  "throughRail": [
+    "Deniz konteyneriyle demiryoluna devam",
+    "Hat operatöründen belirtilen Chicago terminaline kadar tek konşimento isteyin. Batı Yakası limanındaki aktarmayı ve teslim alma noktasını doğrulayın."
+  ],
+  "transload": [
+    "Kıyıda yükü başka ekipmana aktarma",
+    "Rezervasyon limanda bitiyorsa, konteynerin boşaltılmasını, yükün yurtiçi demiryolu veya kamyon ekipmanına aktarılmasını ve deniz konteynerinin boş iadesini fiyatlatın."
+  ],
+  "timingTitle": "Chicago’ya etap etap taşıma süreleri",
+  "timing": [
+    {
+      "title": "Ningbo–Los Angeles",
+      "value": "14 gün",
+      "text": "Hapag-Lloyd’un 2026 planında limandan limana deniz süresi.",
+      "link": "Hapag-Lloyd planı",
+      "alt": "Los Angeles Limanı’nda vinçlerin yanında konteyner gemisi"
+    },
+    {
+      "title": "Los Angeles–Chicago demiryolu",
+      "value": "78 saat",
+      "text": "BNSF ekspres örneği, demiryoluna son teslim saatinden konteynerin alınabilir olmasına kadar. Liman aktarması ve tren bekleme süresi ayrı hesaplanır.",
+      "link": "BNSF demiryolu süreleri",
+      "alt": "Chicago’daki BNSF Corwith intermodal terminalinin havadan görünümü"
+    },
+    {
+      "title": "Chicago terminalinden depoya",
+      "value": "Randevuyla",
+      "text": "Konteyner serbest bırakılınca depo rampasında saat ayırın, kamyonu ve şasiyi teyit edin.",
+      "link": "Teslim alma kontrolü",
+      "alt": "Kamyonun hidrolik platformunda transpaletle yük boşaltma"
+    }
+  ],
+  "rampsTitle": "Chicago çevresindeki demiryolu teslim noktaları",
+  "rampsIntro": "Kamyonu rezervasyonda yazan terminalden fiyatlatın. LCL yükü için konteynerin açılacağı depoyu ve kolilerin teslim noktasını doğrulayın.",
+  "rampLink": "Terminal bilgileri",
+  "costTitle": "Çin’den Chicago’da depoya teslim ne kadara mal olur?",
+  "costIntro": "Aynı yük için biri terminale, diğeri depoya teslim olmak üzere iki teklif alın.",
+  "rates": [
+    {
+      "title": "Chicago’ya deniz ve demiryolu",
+      "unit": "40 HQ başına",
+      "text": "Ningbo–Chicago, Ekim 2026 piyasa örneği. Deniz navlunu ve iç demiryolu dahildir. Kamyonu, varış masraflarını ve vergileri ayrı sorun.",
+      "link": "Goodhope navlun örneği"
+    },
+    {
+      "title": "Terminalden kısa mesafe kamyon",
+      "unit": "konteyner başına",
+      "text": "Ağustos–Ekim 2026 döneminde tek yönde 25 milden kısa seferler için tekliflerin ortadaki yarısı. Kamyon ve yakıt dahil. Şasi, geçiş, bekleme ve depolama ayrıdır.",
+      "link": "Gateway Lines teklifleri"
+    }
+  ],
+  "fees": [
+    [
+      "Deniz ve demiryolu",
+      "Tahliye limanı, alım terminali ve ayrı fiyatlanan liman–tren aktarması."
+    ],
+    [
+      "Depoya kamyon",
+      "Terminal, depo ZIP kodu, yakıt, geçiş ücretleri, şasi günleri ve boş iade."
+    ],
+    [
+      "Ek masraflar",
+      "Dahil bekleme süresi, erken alım, depolama, ayrı şasi alımı ve ek duraklar."
+    ],
+    [
+      "Gümrük ve vergiler",
+      "Serbest bırakma noktası, müşavirlik, uygulanabilir vergiler ve sigorta."
+    ]
+  ],
+  "feeSources": [
+    "Union Pacific depolama koşulları",
+    "BNSF son ücretsiz gün",
+    "FMC demuraj ve konteyner gecikme ücretleri"
+  ],
+  "checksTitle": "Teslim alma ve teslimat kontrol listesi",
+  "checks": [
+    [
+      "Yüklemeden önce",
+      "ISF bildirimini kimin yapacağını, müşavirin istediği belgeleri ve gümrük işleminin yerini netleştirin."
+    ],
+    [
+      "Kamyonu göndermeden önce",
+      "Terminali, hat ve gümrük onayını, konteynerin teslim alınabilirliğini ve son ücretsiz günü kontrol edin."
+    ],
+    [
+      "Depo rampasını ayırmadan önce",
+      "Sürücünün boşaltmayı bekleyip beklemeyeceğini sorun. Randevu son ücretsiz günden sonraysa erken alım, saha ve şasi masraflarını terminal depolamasıyla karşılaştırın."
+    ],
+    [
+      "Boş konteyneri iade etmeden önce",
+      "Depoyu, son tarihi ve randevuyu doğrulayın. Giriş fişini saklayın, iade tarihini demiryolu depolamasından ayrı takip edin."
+    ]
+  ],
+  "isfLink": "ABD gümrüğünden ISF rehberi",
+  "finalTitle": "Chicago taşıma teklifi alın",
+  "finalIntro": "Çıkış yerini, yükün hazır olacağı günü, konteyner tipini, brüt ağırlığı ve depo ZIP kodunu gönderin. Rezervasyon yapıldıysa alım terminalini de ekleyin.",
+  "related": [
+    "ABD navlunu ve limanlar",
+    "Denizyolu parsiyel yük (LCL)",
+    "Corwith fotoğrafı: Alfred Twu (CC0)"
+  ],
+  "quote": {
+    "zip": "ABD depo ZIP kodu",
+    "help": "Biliyorsanız 5 haneli ZIP kodunu girin. Çıkış yeri ve yük bilgilerini sonraki adımda ekleyin.",
+    "warehouse": "Depoya teslim teklifi alın",
+    "rail": "Chicago terminaline teklif alın",
+    "rates": "Navlun örnekleri",
+    "timing": "Etap süreleri",
+    "byZip": "ZIP ile kalem kalem fiyat alın",
+    "enterZip": "Depo ZIP kodunu girin",
+    "warehouseDestination": "ABD · Chicago veya Orta Batı deposu",
+    "railDestination": "ABD · Chicago demiryolu terminali"
+  },
+  "geo": {
+    "scope": "Çin’den Chicago’ya deniz ve demiryolu ile Orta Batı depolarına teslim",
+    "region": "ABD Orta Batı",
+    "us": "ABD",
+    "city": "Chicago"
+  },
+  "languageLabel": "Diller",
+  "breadcrumbLabel": "Sayfa yolu",
+  "routeLabel": "Örnek rota",
+  "onPageLabel": "Bu sayfada"
+}

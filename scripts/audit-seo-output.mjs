@@ -82,6 +82,14 @@ function verifyLanguageGroups(routes, language, enabled, result) {
 
 verifyLanguageGroups(Object.values(thaiRoutes), 'th', thaiRelease, thaiAlternates);
 verifyLanguageGroups(vietnameseImplementedRoutes, 'vi', isVietnameseReleaseEnabled(), vietnameseAlternates);
+// Chicago uses the shared ten-language freight renderer, rather than the dedicated locale shells.
+verifyLanguageGroups(['/th/shipping-from-china-to-chicago/'], 'th', true, thaiAlternates);
+verifyLanguageGroups(['/vi/shipping-from-china-to-chicago/'], 'vi', true, vietnameseAlternates);
+for (const url of urls) {
+  const pathname = new URL(url).pathname;
+  if (pathname.endsWith('/shipping-from-china-to-chicago/')) requiredStaticH1Paths.add(pathname);
+}
+
 
 for (const [loc, cluster] of alternateEntries) {
   if (!loc || !new URL(loc).pathname.startsWith('/th/blog/')) continue;

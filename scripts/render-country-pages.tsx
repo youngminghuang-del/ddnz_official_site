@@ -1,3 +1,5 @@
+import ChicagoWarehousePage from '../src/features/freight/candidate-markets/ChicagoWarehousePreview';
+import { chicagoLocaleFor } from '../src/features/freight/candidate-markets/chicagoCopy';
 import VietnamesePage, {vietnamesePageMetadata} from '../src/features/vietnamese-preview/VietnameseFreightPreview';
 import ThaiPreview from '../src/features/thai-preview/ThaiPreview';
 import EcuadorFreightPage from '../src/features/freight/EcuadorFreightPage';
@@ -24,6 +26,11 @@ import CentralAsia from '../src/pages/shipping-from-china-to-central-asia';
 import WestAfrica from '../src/pages/shipping-from-china-to-west-africa';
 import LatinAmerica from '../src/pages/shipping-from-china-to-latin-america';
 export function renderCountryPage(route: string) {
+  const chicagoLocale = chicagoLocaleFor(route);
+  if (chicagoLocale) {
+    const language = chicagoLocale === 'th' || chicagoLocale === 'vi' ? 'en' : chicagoLocale;
+    return renderToStaticMarkup(<HelmetProvider><MemoryRouter initialEntries={[route]}><LanguageProvider initialLanguage={language}><ChicagoWarehousePage /></LanguageProvider></MemoryRouter></HelmetProvider>);
+  }
   const parts = route.split('/').filter(Boolean);
   const country = parts.at(-1)!.replace('shipping-from-china-to-', '');
   if (!['ecuador','dominican-republic','saudi-arabia','uae','kuwait','qatar','oman','bahrain','kazakhstan','uzbekistan','kyrgyzstan','tajikistan','turkmenistan','russia','nigeria','ghana','mexico','brazil','argentina','peru','chile'].includes(country)) throw new Error(`Unsupported country: ${country}`);

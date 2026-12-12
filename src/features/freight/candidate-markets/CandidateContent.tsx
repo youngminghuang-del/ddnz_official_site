@@ -21,6 +21,7 @@ import { getMarketDecisionCopy } from './marketDecisionCopy';
 import scenarioCopy from './quoteScenarioCopy.json';
 import usRouteCopy from './usRouteCopy.json';
 import usCopy from './usCopy.json';
+import {chicagoCopy, chicagoLocalPath} from './chicagoCopy';
 import {UsFreightPhoto, UsFreightPhotoCreditsLink} from './UsFreightPhotos';
 import {UsRouteNavigation, UsRoutePlanner} from './UsRoutePlanner';
 import {UsFreightTransit, UsWarehouseQuote} from './UsFreightSearchGuidance';
@@ -118,6 +119,7 @@ export default function CandidateContent({country,locale,initialRates=[]}:{count
    <section className="gulf-section candidate-final"><p className="gulf-eyebrow">05 / {c.shipment}</p><h2>{c.shipmentHeading}</h2><p>{c.shipmentBody}</p><p data-freight-provider>{c.providerBody}</p><a className="gulf-cta" {...quote}>{c.ask} ↗</a><div className="candidate-related"><a href={sea?`${prefix}/services/sea-freight/`:`${prefix}/shipping-from-china-to-europe/`}>{sea?candidateSeaLabel(locale):c.europeLink} ↗</a><a href={`${prefix}/services/lcl-shipping-from-china/`}>{c.lclLink} ↗</a><a href={`${prefix}/sourcing-services/consolidation-export/`}>{c.consolidationLink} ↗</a>{!isSouthAfrica && (eastAfrica?eastAfricaSlugs:sea?pacificCandidateSlugs:europeCandidateSlugs).filter(s=>s!==country).map(s=><a key={s} href={candidatePath(s,locale)}>{candidateInfo(s,locale).name} ↗</a>)}</div>
 
     {isUs && <p><a href={prefix + '/services/ddp-shipping-from-china/'}>{usCopy[locale].ddpLink} <span aria-hidden="true">↗</span></a></p>}
+    {isUs && <a href={chicagoLocalPath(locale)} data-chicago-parent-link data-native-navigation>{chicagoCopy[locale].h1} ↗</a>}
     {isUs && <UsFreightPhotoCreditsLink locale={locale}/>}
    </section>
   </CountryFreightFrame>;

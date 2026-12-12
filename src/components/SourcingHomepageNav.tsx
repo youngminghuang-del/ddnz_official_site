@@ -230,11 +230,13 @@ export default function SourcingHomepageNav({
   quotePath,
   supportedLanguages,
   articleAlternates,
+  pageAlternates,
 }: {
   showFreightExecutor?: boolean;
   quotePath?: string;
   supportedLanguages?: Language[];
   articleAlternates?: ArticleHreflangSet['alternates'];
+  pageAlternates?: {hrefLang:string; href:string}[];
 }) {
   const { language, setLanguage } = useLanguage();
   const location = useLocation();
@@ -278,14 +280,17 @@ export default function SourcingHomepageNav({
   const isProcessPage = /\/how-we-work\/?$/.test(location.pathname);
   const isHomePage = isHomeRoute;
   const articleTranslation = (locale: string) => {
-    const href = articleAlternates?.find(link => link.hrefLang === normalizeArticleLocale(locale))?.href;
+    const href = pageAlternates?.find(link => link.hrefLang === (locale === 'zh' ? 'zh-cn' : locale))?.href
+      ?? articleAlternates?.find(link => link.hrefLang === normalizeArticleLocale(locale))?.href;
     return href ? new URL(href).pathname : undefined;
   };
   const thaiHref = isThaiPreviewEnabled()
     ? articleTranslation('th') ?? thaiPreviewDestination(splitNavigationPath(location.pathname).pathname)
     : undefined;
 
-  const vietnameseHref = !articleAlternates && isVietnameseAvailable() ? vietnameseRouteFor(location.pathname) : undefined;
+  const explicitVietnameseHref = pageAlternates?.find(link => link.hrefLang === 'vi')?.href;
+  const vietnameseHref = explicitVietnameseHref ? new URL(explicitVietnameseHref).pathname
+    : !articleAlternates && isVietnameseAvailable() ? vietnameseRouteFor(location.pathname) : undefined;
 
   const closeDesktopDropdown = () => setOpenDropdown(null);
   const recordServiceOverviewClick = (menu: 'desktop' | 'mobile') => {
@@ -536,7 +541,7 @@ export default function SourcingHomepageNav({
             )}
           >
             {languageOptions.map((item) => (
-              <a key={item} href={languageHref(item)} onClick={(event) => { if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) { event.preventDefault(); void switchLanguage(item); } }} lang={item === 'zh' ? 'zh-CN' : item} aria-current={item === language ? 'page' : undefined} className="block w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-[var(--ddnz-purple-soft)] hover:text-[var(--ddnz-purple-strong)] rtl:text-right">
+              <a key={item} href={languageHref(item)} data-native-navigation={pageAlternates ? '' : undefined} onClick={(event) => { if (!pageAlternates && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) { event.preventDefault(); void switchLanguage(item); } }} lang={item === 'zh' ? 'zh-CN' : item} aria-current={item === language ? 'page' : undefined} className="block w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-[var(--ddnz-purple-soft)] hover:text-[var(--ddnz-purple-strong)] rtl:text-right">
                 {siteLanguageNames[item]}
               </a>
             ))}
@@ -570,8 +575,8 @@ export default function SourcingHomepageNav({
               <Globe2 className="h-4 w-4 shrink-0" aria-hidden="true" /><span>{languageLabels[language]}</span>
             </button>
             {mobileLanguageOpen && <div id="mobile-language-menu" className="absolute end-0 top-full z-50 mt-3 grid max-h-[calc(100dvh-100px)] w-64 max-w-[calc(100vw-2rem)] grid-cols-2 gap-1 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2 shadow-xl" aria-label={languagePrompts[language]}>
-              {languageOptions.map(item => <a key={item} href={languageHref(item)} lang={item === 'zh' ? 'zh-CN' : item} dir={item === 'ar' ? 'rtl' : 'ltr'} aria-current={item === language ? 'page' : undefined}
-                onClick={event => { if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) { event.preventDefault(); void switchLanguage(item); } }}
+              {languageOptions.map(item => <a key={item} href={languageHref(item)} data-native-navigation={pageAlternates ? '' : undefined} lang={item === 'zh' ? 'zh-CN' : item} dir={item === 'ar' ? 'rtl' : 'ltr'} aria-current={item === language ? 'page' : undefined}
+                onClick={event => { if (!pageAlternates && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) { event.preventDefault(); void switchLanguage(item); } }}
                 className="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)] aria-[current=page]:bg-[var(--ddnz-purple-soft)] aria-[current=page]:text-[var(--ddnz-purple-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)]">{siteLanguageNames[item]}</a>)}
               {thaiHref && <a href={thaiHref} lang="th" hrefLang="th" data-native-navigation className="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)]">ไทย</a>}
               {vietnameseHref && <a href={vietnameseHref} lang="vi" hrefLang="vi" data-native-navigation className="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)]">Tiếng Việt</a>}
