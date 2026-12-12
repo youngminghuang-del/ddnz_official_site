@@ -35,8 +35,8 @@
     "quarterRate": "整柜运费参考"
   },
   "en": {
-    "title": "U.S. freight rates and transit by destination",
-    "lead": "Q4 2026 freight benchmarks. Compare ocean transit by discharge port and check inland rail and warehouse delivery separately.",
+    "title": "China to USA sea freight rates by port",
+    "lead": "Use the Q4 2026 benchmarks below to compare port pairs and container sizes. For FCL, ask for the same box size and cargo-ready date. For LCL, send packed cubic metres and gross weight, and check which origin and destination handling charges are included.",
     "scope": "Drewry is a dated market index. CSL provides 40HQ samples from the quarter. Rate and transit examples may use different origins and sailings. Confirm surcharges, duties and warehouse delivery for your shipment.",
     "photoCredits": "Photo credits",
     "ocean": "Ocean schedule sample",

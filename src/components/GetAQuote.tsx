@@ -41,7 +41,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { trackEvent } from '../lib/utils';
 import { readAttribution } from '../lib/attribution';
 
-import { quoteParamsForLocation, clearQuoteContext } from '../lib/quoteLinkPolicy.mjs';
+import { isUsDeliveryZip, quoteParamsForLocation, clearQuoteContext } from '../lib/quoteLinkPolicy.mjs';
 
 declare const __LOCAL_CANDIDATE__: boolean;
 
@@ -545,14 +545,18 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
   const deliveryLocale=thai || vietnamese || freightLocales.includes(language);
   const [deliveryEnabled,setDeliveryEnabled]=useState(attributionParams.get('deliveryAssessment')==='1');
   const ddpEntry = routeContext && attributionParams.get('deliveryTerms') === 'DDP';
+  const usDeliveryZip = attributionParams.get('usDeliveryZip') ?? '';
+  const prefilledPostcode = language === 'en' && providedRoute && leadSource === 'international_country'
+    && attributionParams.get('deliveryScope') === 'warehouse' && isUsDeliveryZip(usDeliveryZip) ? usDeliveryZip : '';
   const [deliveryValues, setDeliveryValues] = useState<Record<string,string>>(() => ({
     ...emptyDeliveryAssessment(),
     terms: ddpEntry ? 'DDP' : '',
+    postcode: prefilledPostcode,
   }));
   useEffect(() => {
     setDeliveryEnabled(attributionParams.get('deliveryAssessment') === '1');
-    setDeliveryValues({ ...emptyDeliveryAssessment(), terms: ddpEntry ? 'DDP' : '' });
-  }, [attributionParams, ddpEntry]);
+    setDeliveryValues({ ...emptyDeliveryAssessment(), terms: ddpEntry ? 'DDP' : '', postcode: prefilledPostcode });
+  }, [attributionParams, ddpEntry, prefilledPostcode]);
   const ddpRequested = routeContext && deliveryEnabled && deliveryValues.terms === 'DDP';
   const postcodeInRoute = routeContext && (deliveryScope === 'door' || deliveryScope === 'warehouse');
   const routeIncomplete = routeContext ? !destination.trim() || !origin.trim() : !destination;

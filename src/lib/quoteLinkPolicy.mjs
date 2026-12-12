@@ -11,6 +11,7 @@ const THAI_RATE_CONTEXT = {
 };
 const TEXT_KEYS = new Set(['overviewBrief','productScope','industry','notes','article','country','projectNeed','buyingStage','orderVolume','sourcingPath','buyerType','skuCount','quantityPerSku','freightPreference','destinationText','originText','utm_source','utm_medium','utm_campaign','utm_content','utm_term']);
 let memoryDraft = null;
+export const isUsDeliveryZip = value => typeof value === 'string' && value.length === 5 && /^[0-9]+$/.test(value);
 function baseUrl() { return typeof window === 'undefined' ? BASE : window.location.origin; }
 function quoteUrl(value) {
   if (typeof value !== 'string' || !value || /^(?:#|mailto:|tel:|javascript:)/i.test(value)) return null;
@@ -31,6 +32,7 @@ export function sanitizeQuoteContext(input) {
       else if (key === 'subcategory') out.productScope = [out.productScope,value].filter(Boolean).join('\n').slice(0,8000);
     } else if (key === 'entryPage' && /^\/(?!\/)[^?#@\\\s]{0,499}$/.test(value)) out[key] = value;
     else if (Object.hasOwn(THAI_RATE_CONTEXT, key) && THAI_RATE_CONTEXT[key].test(value)) out[key] = value;
+    else if (key === 'usDeliveryZip' && isUsDeliveryZip(value)) out[key] = value;
     else if (TEXT_KEYS.has(key)) out[key] = value;
   }
   return out;
