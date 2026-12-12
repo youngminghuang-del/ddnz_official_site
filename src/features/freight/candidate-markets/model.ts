@@ -185,7 +185,7 @@ const origin = 'https://www.ddnzglobal.com';
 
 export function candidateInfo(slug: CandidateCountry, locale: CandidateLocale) {
  const localized = localizedCountryMarket(slug, locale);
- if (localized) return {slug, locale, prefix:candidatePrefix(locale), name:localized.name, url:origin+candidatePath(slug, locale), title:localized.copy.title+' | DDNZ', description:localized.copy.intro, language:candidateLanguage(locale)};
+ if (localized) return {slug, locale, prefix:candidatePrefix(locale), name:localized.name, url:origin+candidatePath(slug, locale), title:(localized.search?.title ?? localized.copy.title)+' | DDNZ', description:localized.search?.description ?? localized.copy.intro, language:candidateLanguage(locale)};
  if (slug === 'egypt') {
   const c = egyptCopy[locale === 'ar' ? 'ar' : 'en'];
   return {slug, locale, prefix:candidatePrefix(locale), name:c.name, url:origin+candidatePath(slug, locale), title:c.searchTitle+' | DDNZ', description:c.description, language:candidateLanguage(locale)};
