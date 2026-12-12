@@ -1,3 +1,4 @@
+import { lanePaths, usLaneRoute, usLocalePath } from '../src/features/freight/us-lanes/routes.mjs';
 import { isVietnameseReleaseEnabled, vietnameseImplementedRoutes } from '../src/features/vietnamese-preview/routes.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -85,9 +86,11 @@ verifyLanguageGroups(vietnameseImplementedRoutes, 'vi', isVietnameseReleaseEnabl
 // Chicago uses the shared ten-language freight renderer, rather than the dedicated locale shells.
 verifyLanguageGroups(['/th/shipping-from-china-to-chicago/'], 'th', true, thaiAlternates);
 verifyLanguageGroups(['/vi/shipping-from-china-to-chicago/'], 'vi', true, vietnameseAlternates);
+verifyLanguageGroups(Object.values(lanePaths).map(path => usLocalePath('th', path)), 'th', true, thaiAlternates);
+verifyLanguageGroups(Object.values(lanePaths).map(path => usLocalePath('vi', path)), 'vi', true, vietnameseAlternates);
 for (const url of urls) {
   const pathname = new URL(url).pathname;
-  if (pathname.endsWith('/shipping-from-china-to-chicago/')) requiredStaticH1Paths.add(pathname);
+  if (pathname.endsWith('/shipping-from-china-to-chicago/') || usLaneRoute(pathname)) requiredStaticH1Paths.add(pathname);
 }
 
 

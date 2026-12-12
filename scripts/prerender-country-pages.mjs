@@ -1,3 +1,4 @@
+import { usLaneRoute } from '../src/features/freight/us-lanes/routes.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { build } from 'esbuild';
@@ -11,7 +12,9 @@ const dist = path.join(root, 'dist');
 const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
 const chicagoRoutes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname)
   .filter(route => route.endsWith('/shipping-from-china-to-chicago/'));
-const routes = [...new Set([...freightStaticRoutes(sitemap), ...chicagoRoutes])];
+const usLaneRoutes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname)
+  .filter(route => usLaneRoute(route));
+const routes = [...new Set([...freightStaticRoutes(sitemap), ...chicagoRoutes, ...usLaneRoutes])];
 const assets = fs.readdirSync(path.join(dist, 'assets'));
 const countryStyles = assets.filter(file => /^(freight|gulf-stories|market-stories)-.*\.css$/.test(file));
 const legacyStyles = assets.filter(file => /^GulfFreightPage-.*\.css$/.test(file));
@@ -31,10 +34,12 @@ try {
     if (visited.has(key)) return [];
     visited.add(key);
     const chunk = manifest[key];
-    if (!chunk) throw new Error('Missing Chicago route chunk: ' + key);
+    if (!chunk) throw new Error('Missing freight route chunk: ' + key);
     return [...(chunk.css ?? []), ...(chunk.imports ?? []).flatMap(chunkStyles)];
   };
   const chicagoStyles = chicagoRoutes.length ? [...new Set(chunkStyles(chicagoChunk))] : [];
+  const usLaneStyles = usLaneRoutes.length
+    ? [...new Set(chunkStyles('src/features/freight/us-lanes/UsLanePage.tsx'))] : [];
   const outputs = [];
   let rendered = 0;
   let wrapped = 0;
@@ -51,6 +56,17 @@ try {
       }
       html = html.replace(staticRoot, (_full, opening, _body, closing) => opening + body + closing);
       for (const href of [...shellStyles, ...chicagoStyles.map(file => '/' + file)]) html = stylesheet(html, href);
+      outputs.push([file, html]);
+      continue;
+    }
+    if (usLaneRoutes.includes(route)) {
+      const body = renderCountryPage(route).replace(/opacity:0(?=[;" ])/g, 'opacity:1');
+      if ((body.match(/<h1\b/g) || []).length !== 1 || !body.includes('id="us-warehouse-quote"') ||
+          !body.includes('data-us-lane-pickup') || !body.includes('"@type":"BreadcrumbList"') || !body.includes('"@type":"Service"')) {
+        throw new Error('Incomplete U.S. freight landing page: ' + route);
+      }
+      html = html.replace(staticRoot, (_full, opening, _body, closing) => opening + body + closing);
+      for (const href of [...shellStyles, ...chicagoStyles.map(file => '/' + file), ...usLaneStyles.map(file => '/' + file)]) html = stylesheet(html, href);
       outputs.push([file, html]);
       continue;
     }

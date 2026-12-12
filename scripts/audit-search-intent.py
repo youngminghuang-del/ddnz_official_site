@@ -50,7 +50,7 @@ LEXICON={
 def classify(path):
     if path=='get-a-quote':return 'utility'
     if path.startswith(('blog/','insights','how-we-work')) or any(x in path for x in ('/guides','/videos','/calculator','selection-guide','materials-and-pricing')):return 'information'
-    if path.startswith(('shipping-from-china','services/')):return 'freight'
+    if path.startswith(('shipping-from-china','air-freight-from-china-to-','services/')):return 'freight'
     if path.startswith('sourcing-services'):return 'sourcing-service'
     return 'product' if path else 'home'
 

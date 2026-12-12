@@ -6,6 +6,8 @@ import { siteNavigation } from '../config/siteNavigation';
 import { navigationPath, supportedNavigationLanguages } from '../lib/productLanguageRouting';
 import { thaiPreviewDestination } from '../features/thai-preview/routes.mjs';
 import { vietnameseRouteFor } from '../features/vietnamese-preview/routes.mjs';
+import { getUsLaneNav } from '../features/freight/us-lanes/laneNav';
+import { usLaneUi } from '../features/freight/us-lanes/usLaneUi';
 
 const linkClass = 'block min-h-11 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-[var(--ddnz-purple-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)]';
 
@@ -52,6 +54,11 @@ export default function FreightDestinationDirectory({ language, onNavigate }: { 
           {open && <div className={countries.length > 5 ? 'grid grid-cols-2 gap-x-1 [overflow-wrap:anywhere]' : undefined}>
             {countries.map(({ href, iso }) => renderLink(href, names.of(iso)))}
           </div>}
+          {open && group.id === 'north-america' &&
+            <div className="mt-1 border-t border-slate-200 pt-2" data-us-lane-directory>
+              <p className="px-3 text-xs font-semibold text-slate-600">{usLaneUi[language].usRoutes}</p>
+              {getUsLaneNav(language).map(({ href, label }) => renderLink(href, label))}
+            </div>}
         </div>
       </div>;
     })}

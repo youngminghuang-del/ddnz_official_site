@@ -1,3 +1,4 @@
+import { eastAfricaBuyerZh } from './eastAfricaBuyerZh';
 import type { CandidateLocale, StandardCandidateCountry } from './model';
 
 const marketDecisionCopy = {
@@ -70,6 +71,7 @@ const marketDecisionCopy = {
 } as const;
 
 export function getMarketDecisionCopy(country: StandardCandidateCountry, locale: CandidateLocale) {
+  if (locale === 'zh' && (country === 'kenya' || country === 'tanzania')) return eastAfricaBuyerZh[country].decision;
   if (locale !== 'en') return undefined;
   if (country === 'united-kingdom' || country === 'philippines') return marketDecisionCopy[country];
 }

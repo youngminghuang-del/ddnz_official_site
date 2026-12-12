@@ -30,6 +30,7 @@ import { RoutePhotoStory } from './RoutePhotoStory';
 import tradeCopy from './southAfricaTradeCopy.json';
 import eastAfricaTradeCopy from './eastAfricaTradeCopy.json';
 import eastAfricaAirCopy from './eastAfricaAirCopy.json';
+import { eastAfricaBuyerZh } from './eastAfricaBuyerZh';
 import { EastAfricaTrade } from './EastAfricaTrade';
 import { EastAfricaAirFreight } from './EastAfricaAirFreight';
 import { EastAfricaFreightReference } from './EastAfricaFreightReference';
@@ -64,6 +65,7 @@ export default function CandidateContent({country,locale,initialRates=[]}:{count
  ];
  const isSouthAfrica = country === 'south-africa';
  const eastAfrica = isEastAfrica(country);
+ const eastAfricaZh = eastAfrica && locale === 'zh' ? eastAfricaBuyerZh[country] : null;
  const isUs = country === 'united-states';
  const usEnglish = isUs && locale === 'en';
  const buyerGuide = countryBuyerGuide(country, locale);
@@ -95,7 +97,7 @@ export default function CandidateContent({country,locale,initialRates=[]}:{count
    <QuoteScenarios country={country} locale={locale}/>
    {buyerGuide && <CountryBuyerGuide country={country} locale={locale} prefix={prefix}/>}
    {isSouthAfrica ? <SouthAfricaFreightReference locale={locale}/> : eastAfrica ? <EastAfricaFreightReference country={country} locale={locale}/> : !usEnglish && rateOverview}
-   <section id="routes" className="gulf-section"><p className="gulf-eyebrow">01 / {c.routeChoice}</p><h2>{c.routeHeading}</h2><div className="candidate-mode-grid">{modes.map(([title,text],n)=><article key={title}><span className="candidate-number">0{n+1}</span><h3>{title}</h3><p>{text}</p></article>)}</div><div className="candidate-route-note"><Ship size={25} aria-hidden="true"/><div><h3>{c.sailing}</h3><p>{c.routeText}</p><p>{c.sailingBody}</p></div></div><RoutePhotoStory country={country} locale={locale}/></section>
+   <section id="routes" className="gulf-section"><p className="gulf-eyebrow">01 / {c.routeChoice}</p><h2>{c.routeHeading}</h2><div className="candidate-mode-grid">{modes.map(([title,text],n)=><article key={title}><span className="candidate-number">0{n+1}</span><h3>{title}</h3><p>{text}</p></article>)}</div><div className="candidate-route-note"><Ship size={25} aria-hidden="true"/><div><h3>{c.sailing}</h3>{c.routeText && <p>{c.routeText}</p>}<p>{c.sailingBody}</p></div></div><RoutePhotoStory country={country} locale={locale}/></section>
    {isSouthAfrica && <><SouthAfricaAirFreight locale={locale}/><SouthAfricaTrade locale={locale}/></>}
    {eastAfrica && <><EastAfricaAirFreight country={country} locale={locale}/><EastAfricaTrade country={country} locale={locale}/></>}
    <MarketImportRules country={country} locale={locale}/>
@@ -108,7 +110,7 @@ export default function CandidateContent({country,locale,initialRates=[]}:{count
    </a>}
     <FactoryHandoff country={country} locale={locale}/>
    </section>
-   {thailandLocale ? <ThailandDeliveryContent locale={thailandLocale}/> : <section id="arrival" className="gulf-section"><p className="gulf-eyebrow">04 / {c.arrivalSection}</p><h2>{c.gatewayHeading}</h2><p>{c.gatewayText}</p><div className="candidate-handover"><article><PackageCheck size={28}/><h3>{c.release}</h3><p>{c.releaseBody}</p>{isUs && <UsFreightPhoto locale={locale} kind="terminal"/>}</article><article><Truck size={28}/><h3>{c.addressDelivery}</h3><p>{c.inlandText}</p>{isUs && <UsFreightPhoto locale={locale} kind="rail"/>}</article></div></section>}
+   {thailandLocale ? <ThailandDeliveryContent locale={thailandLocale}/> : <section id="arrival" className="gulf-section"><p className="gulf-eyebrow">04 / {c.arrivalSection}</p><h2>{c.gatewayHeading}</h2>{c.gatewayText && <p>{c.gatewayText}</p>}<div className="candidate-handover"><article><PackageCheck size={28}/><h3>{c.release}</h3><p>{c.releaseBody}</p>{isUs && <UsFreightPhoto locale={locale} kind="terminal"/>}</article><article><Truck size={28}/><h3>{c.addressDelivery}</h3><p>{c.inlandText}</p>{isUs && <UsFreightPhoto locale={locale} kind="rail"/>}</article></div>{eastAfricaZh && <p><a className="underline underline-offset-4" href={eastAfricaZh.portAuthority.href}>{eastAfricaZh.portAuthority.label} ↗</a></p>}</section>}
    {'freightQuestion' in c && c.freightQuestion && <section className="gulf-section candidate-market-guide">
     <details className="candidate-scenario-details">
      <summary>{c.freightQuestion[0]}</summary>

@@ -22,6 +22,7 @@ import additionalSoutheastAsiaCopy from './additionalSoutheastAsiaCopy.json';
 import southAfricaTradeCopy from './southAfricaTradeCopy.json';
 import southAfricaCopy from './southAfricaCopy.json';
 import eastAfricaAirCopy from './eastAfricaAirCopy.json';
+import { eastAfricaBuyerZh } from './eastAfricaBuyerZh';
 import eastAfricaCopy from './eastAfricaCopy.json';
 import scenarioCopy from './quoteScenarioCopy.json';
 
@@ -72,17 +73,19 @@ export function seaCountryCopy(country: SeaCandidate, locale: CandidateLocale) {
  const shared = sharedCopy[locale];
  const guidance = scenarioCopy[locale];
  const [entry, , conformity] = seaMarketBadges[country];
+ const authored = locale === 'zh' ? eastAfricaBuyerZh[country] : null;
  return {
   ...c,
-  intro: eastAfricaAirCopy[locale][country].intro,
-  routeText: c.summary,
-  gatewayHeading: `${c.port} → ${c.inland}`,
-  gatewayText: c.summary,
+  ...(authored ?? {}),
+  intro: authored?.description ?? eastAfricaAirCopy[locale][country].intro,
+  routeText: authored ? undefined : c.summary,
+  gatewayHeading: authored?.gatewayHeading ?? `${c.port} → ${c.inland}`,
+  gatewayText: authored ? undefined : c.summary,
   importHeading: entry,
   taxTitle: guidance.clearance,
   taxBody: guidance.doorTaxes,
   checkTitle: conformity,
-  inlandText: c.door,
+  inlandText: authored?.inlandText ?? c.door,
   documentText: c.importText,
   steps: [c.importText, c.checkBody, shared.releaseBody],
  };
@@ -170,11 +173,11 @@ export const seaMarketBadges = {
 const eastAfricaSearch = {
  kenya: {
   en: ['China to Kenya Freight | Mombasa & Nairobi Quotes', 'Compare China to Kenya freight quotes for Mombasa pickup, Nairobi inland depot or warehouse delivery, and urgent air cargo to NBO.'],
-  zh: ['中国到肯尼亚货运｜蒙巴萨提货与内罗毕到仓报价', '比较中国到肯尼亚运费。分别核价蒙巴萨到港提货、内罗毕内陆站或仓库交付，急件可询 NBO 空运，报价按实际收货点和卸货条件确认。'],
+  zh: [eastAfricaBuyerZh.kenya.title, eastAfricaBuyerZh.kenya.description],
  },
  tanzania: {
   en: ['China to Tanzania Freight | Dar es Salaam & Inland Quotes', 'Check China to Tanzania freight to Dar es Salaam. Compare port release charges, inland delivery to Dodoma or your address, and urgent air cargo to DAR.'],
-  zh: ['中国到坦桑尼亚货运｜达累斯萨拉姆港提货与内陆续运', '核对中国到达累斯萨拉姆海运、目的港放货费用和当地代理交接。转运至多多马等内陆地址时另核派送，急件可按 DAR 空运询价。'],
+  zh: [eastAfricaBuyerZh.tanzania.title, eastAfricaBuyerZh.tanzania.description],
  },
 } as const;
 

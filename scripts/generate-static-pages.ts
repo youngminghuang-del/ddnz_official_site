@@ -1,3 +1,5 @@
+import { getUsLane, usLaneAlternates, usLaneForPath, usLanePaths } from '../src/features/freight/us-lanes/usLanes';
+import { usLaneLocales, usLocalePath } from '../src/features/freight/us-lanes/routes.mjs';
 import { chicagoAlternates, chicagoCopy, chicagoLocalPath, chicagoLocales, chicagoSlug, siteOrigin as chicagoOrigin } from '../src/features/freight/candidate-markets/chicagoCopy';
 const chicagoRelPath = chicagoSlug.slice(1, -1);
 import seoTitleOverrides from '../src/data/seoTitleOverrides.json';
@@ -1010,7 +1012,8 @@ function injectSeoMeta(
   // 3. Set Canonical Link
   const thai = thaiAlternate(relPath);
   const vietnamese = vietnameseAlternate(relPath);
-  const canonicalUrl = relPath === chicagoRelPath ? chicagoOrigin + chicagoLocalPath(lang === 'zh-cn' ? 'zh' : lang as keyof typeof chicagoCopy) : lang === 'vi' && vietnamese ? vietnamese.href : lang === 'th' && thai ? thai.href : localizedSiteUrl(lang, relPath);
+  const usLane = usLaneForPath('/' + relPath);
+  const canonicalUrl = usLane ? chicagoOrigin + usLocalePath(lang === 'zh-cn' ? 'zh' : lang, usLane.path) : relPath === chicagoRelPath ? chicagoOrigin + chicagoLocalPath(lang === 'zh-cn' ? 'zh' : lang as keyof typeof chicagoCopy) : lang === 'vi' && vietnamese ? vietnamese.href : lang === 'th' && thai ? thai.href : localizedSiteUrl(lang, relPath);
   if (lang === 'vi') output = setOgMetaTag(output, 'og:locale', 'vi_VN');
   if (lang === 'th') output = setOgMetaTag(output, 'og:locale', 'th_TH');
   output = setOgMetaTag(output, 'og:url', canonicalUrl);
@@ -1042,13 +1045,13 @@ function injectSeoMeta(
     : ptTrLocalizedPages.has(relPath)
       ? ['en', 'zh-cn', 'ru', 'fr', 'es', 'ar', 'pt', 'tr']
       : ['en', 'zh-cn', 'ru', 'fr', 'es', 'ar'];
-  const publishedLocales = thaiSourceLanguages.get(relPath) ?? alternateLanguages;
-  const alternates: Array<{ hrefLang: string; href: string }> = relPath === chicagoRelPath ? [...chicagoAlternates] : articleHreflang?.alternates || publishedLocales.map((code) => ({
+  const publishedLocales = usLane ? usLaneLocales.map(locale => locale === 'zh' ? 'zh-cn' : locale) : (thaiSourceLanguages.get(relPath) ?? alternateLanguages);
+  const alternates: Array<{ hrefLang: string; href: string }> = usLane ? usLaneAlternates(usLane.path) : relPath === chicagoRelPath ? [...chicagoAlternates] : articleHreflang?.alternates || publishedLocales.map((code) => ({
     hrefLang: code === 'pt' && relPath === 'shipping-from-china-to-brazil' ? 'pt-BR' : normalizeArticleLocale(code),
     href: localizedSiteUrl(code, relPath),
   }));
-  if (thai) alternates.push(thai);
-  if (vietnamese) alternates.push(vietnamese);
+  if (!usLane && thai) alternates.push(thai);
+  if (!usLane && vietnamese) alternates.push(vietnamese);
   const defaultUrl = articleHreflang?.xDefaultUrl
     || localizedSiteUrl(publishedLocales.includes('en') ? 'en' : (thai || vietnamese) ? publishedLocales[0] : lang, relPath);
   const newHreflangTags = `
@@ -1064,7 +1067,7 @@ ${alternates.map((alternate) => `    <link rel="alternate" hreflang="${alternate
   // Inject the new page-specific ones before </head>
   output = output.replace(/<\/head>/i, `${newHreflangTags}</head>`);
 
-  if (relPath === chicagoRelPath || lang === 'vi' || (lang === 'th' && !relPath.startsWith('blog/'))) return output;
+  if (usLane || relPath === chicagoRelPath || lang === 'vi' || (lang === 'th' && !relPath.startsWith('blog/'))) return output;
 
   // 5. Add crawlable route-level structured data to the static HTML. React
   // enhances this after hydration, but search engines should not need to run
@@ -2120,6 +2123,7 @@ function run() {
   basePaths.push(...Object.keys(latinDoorMarkets).map(market=>({path:'shipping-from-china-to-'+market,priority:'0.8',changefreq:'monthly',languages:candidateStaticLanguages})));
   basePaths.push(...candidateSlugs.map(country=>({path:`shipping-from-china-to-${country}`,priority:'0.8',changefreq:'monthly',languages:candidateLocalesFor(country).map(locale => locale === 'zh' ? 'zh-cn' : locale)})));
   basePaths.push({path:chicagoRelPath, priority:'0.8', changefreq:'monthly', languages:chicagoLocales.map(locale=>locale==='zh'?'zh-cn':locale)});
+  for (const route of usLanePaths) basePaths.push({ path: route.slice(1, -1), priority: '0.8', changefreq: 'monthly', languages: usLaneLocales.map(locale => locale === 'zh' ? 'zh-cn' : locale) });
   const allPaths: Array<{ path: string; priority: string; changefreq: string; lastmod?: string; languages?: string[] }> = [...basePaths, ...countryPaths];
   blogPosts.forEach((post) => {
     if (post && (post.slug || post.id)) {
@@ -2164,6 +2168,17 @@ function run() {
   // Now, pre-render EVERY path for EVERY language!
   allPaths.forEach((entry) => {
     (entry.languages || languages).forEach((lang) => {
+      const usLane = getUsLane(lang === 'zh-cn' ? 'zh' : lang as typeof usLaneLocales[number], '/' + entry.path);
+      if (usLane) {
+        const { lane } = usLane;
+        const target = path.join(distDir, usLocalePath(lang === 'zh-cn' ? 'zh' : lang, lane.path));
+        fs.mkdirSync(target, { recursive: true });
+        const title = lane.title.endsWith('DDNZ') ? lane.title : lane.title + ' | DDNZ';
+        fs.writeFileSync(path.join(target, 'index.html'), injectSeoMeta(originalHtml, lang, entry.path, {
+          title, desc: lane.description, keywords: '', image: lane.photo.src,
+        }), 'utf-8');
+        return;
+      }
       if (entry.path === chicagoRelPath) {
         const locale = lang === 'zh-cn' ? 'zh' : lang as keyof typeof chicagoCopy;
         const copy = chicagoCopy[locale];
@@ -2417,16 +2432,17 @@ function run() {
       const articleHreflang = routePost ? getArticleHreflangSet(routePost, blogPosts) : undefined;
       const thai = thaiAlternate(entry.path);
       const vietnamese = vietnameseAlternate(entry.path);
-      const loc = entry.path === chicagoRelPath ? chicagoOrigin + chicagoLocalPath(lang === 'zh-cn' ? 'zh' : lang as keyof typeof chicagoCopy) : routePost ? articleAbsoluteUrl(routePost) : lang === 'vi' && vietnamese ? vietnamese.href : lang === 'th' && thai ? thai.href : localizedSiteUrl(lang, entry.path);
+      const usLane = usLaneForPath('/' + entry.path);
+      const loc = usLane ? chicagoOrigin + usLocalePath(lang === 'zh-cn' ? 'zh' : lang, usLane.path) : entry.path === chicagoRelPath ? chicagoOrigin + chicagoLocalPath(lang === 'zh-cn' ? 'zh' : lang as keyof typeof chicagoCopy) : routePost ? articleAbsoluteUrl(routePost) : lang === 'vi' && vietnamese ? vietnamese.href : lang === 'th' && thai ? thai.href : localizedSiteUrl(lang, entry.path);
       const alternateLanguages = entry.path===inductionRelPath?overviewLanguages:entry.path===hotCookingRelPath?['zh-cn']:entry.path==='sourcing/electric-scooter-spare-parts-from-china'?overviewLanguages:entry.path===ddpPath?['en','zh-cn','es','fr','ru','ar','pt','tr']:['sourcing/home-energy-storage-from-china','sourcing/electric-bicycles-from-china','sourcing/electric-tricycles-from-china','sourcing/electric-utility-vehicles-from-china','sourcing/portable-power-stations-from-china','sourcing/electric-scooters-from-china'].includes(entry.path)?overviewLanguages:(['products','sourcing-services'].includes(entry.path) || foodProcessingRoutes.includes('/'+entry.path) || kitchenCategories.some(c=>c.path===`/${entry.path}/`) || restaurantPackagePaths.includes('/'+entry.path) || '/'+entry.path===audioPath || ('/'+entry.path===filmGuidePath || entry.path.startsWith('screen-protectors/guides/') || entry.path==='screen-protectors/videos') || '/'+entry.path===refrigerationPath || buyerGuideForPath('/'+entry.path)) ? overviewLanguages : hasProductTranslation(`/${entry.path}`, 'en') ? overviewLanguages : entry.path.startsWith('blog/') ? [lang] : (entry.languages || languages);
       const publishedLocales = thaiSourceLanguages.get(entry.path) ?? alternateLanguages;
-      const alternates: Array<{ hrefLang: string; href: string }> = entry.path === chicagoRelPath ? [...chicagoAlternates] : articleHreflang?.alternates || publishedLocales.filter(code => code !== 'th').map((code) => ({
+      const alternates: Array<{ hrefLang: string; href: string }> = usLane ? usLaneAlternates(usLane.path) : entry.path === chicagoRelPath ? [...chicagoAlternates] : articleHreflang?.alternates || publishedLocales.filter(code => code !== 'th').map((code) => ({
         hrefLang: code === 'pt' && entry.path === 'shipping-from-china-to-brazil' ? 'pt-BR' : normalizeArticleLocale(code),
         href: localizedSiteUrl(code, entry.path),
       }));
 
-      if (thai) alternates.push(thai);
-      if (vietnamese) alternates.push(vietnamese);
+      if (!usLane && thai) alternates.push(thai);
+      if (!usLane && vietnamese) alternates.push(vietnamese);
 
       // Determine priority: localized subpages can have slightly lower priority or same
       const priorityVal = lang === 'en' ? entry.priority : (parseFloat(entry.priority) - 0.1).toFixed(1);
