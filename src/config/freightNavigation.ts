@@ -46,28 +46,23 @@ export const freightDestinationGroups = [
 ] as const;
 
 type RegionId = typeof freightDestinationGroups[number]['id'];
-type NamedRegion = 'middle-east' | 'central-asia' | 'east-southeast-asia' | 'east-southern-africa' | 'north-america';
-const regionCodes: Record<Exclude<RegionId, NamedRegion>, string> = {
-  europe: '150',
-  'south-asia': '034',
-  'latin-america': '419',
-  'central-america': '013',
-  'west-africa': '011',
-  'central-africa': '017',
-  'north-africa': '015',
-  oceania: '009',
-};
-const namedRegionLabels = {
+const regionLabels = {
   'middle-east': { en: 'Middle East', zh: '中东', ru: 'Ближний Восток', fr: 'Moyen-Orient', es: 'Oriente Medio', ar: 'الشرق الأوسط', pt: 'Oriente Médio', tr: 'Orta Doğu' },
   'east-southeast-asia': { en: 'East & Southeast Asia', zh: '东亚与东南亚', ru: 'Восточная и Юго-Восточная Азия', fr: 'Asie de l’Est et du Sud-Est', es: 'Asia Oriental y Sudeste Asiático', ar: 'شرق آسيا وجنوب شرقها', pt: 'Leste e Sudeste Asiático', tr: 'Doğu ve Güneydoğu Asya' },
   'north-america': { en: 'North America', zh: '北美', ru: 'Северная Америка', fr: 'Amérique du Nord', es: 'Norteamérica', ar: 'أمريكا الشمالية', pt: 'América do Norte', tr: 'Kuzey Amerika' },
   'east-southern-africa': { en: 'East & Southern Africa', zh: '东非与南部非洲', ru: 'Восточная и Южная Африка', fr: 'Afrique de l’Est et australe', es: 'África Oriental y Austral', ar: 'شرق أفريقيا والجنوب الأفريقي', pt: 'África Oriental e Austral', tr: 'Doğu ve Güney Afrika' },
-} satisfies Record<Exclude<NamedRegion, 'central-asia'>, Record<Language, string>>;
+  europe: { en: 'Europe', zh: '欧洲', ru: 'Европа', fr: 'Europe', es: 'Europa', ar: 'أوروبا', pt: 'Europa', tr: 'Avrupa' },
+  'south-asia': { en: 'South Asia', zh: '南亚', ru: 'Южная Азия', fr: 'Asie du Sud', es: 'Asia meridional', ar: 'جنوب آسيا', pt: 'Sul da Ásia', tr: 'Güney Asya' },
+  'latin-america': { en: 'Latin America', zh: '拉丁美洲', ru: 'Латинская Америка', fr: 'Amérique latine', es: 'Latinoamérica', ar: 'أمريكا اللاتينية', pt: 'América Latina', tr: 'Latin Amerika' },
+  'central-america': { en: 'Central America', zh: '中美洲', ru: 'Центральная Америка', fr: 'Amérique centrale', es: 'Centroamérica', ar: 'أمريكا الوسطى', pt: 'América Central', tr: 'Orta Amerika' },
+  'west-africa': { en: 'West Africa', zh: '西非', ru: 'Западная Африка', fr: 'Afrique de l’Ouest', es: 'África occidental', ar: 'غرب أفريقيا', pt: 'África Ocidental', tr: 'Batı Afrika' },
+  'central-africa': { en: 'Central Africa', zh: '中部非洲', ru: 'Центральная Африка', fr: 'Afrique centrale', es: 'África central', ar: 'وسط أفريقيا', pt: 'África Central', tr: 'Orta Afrika' },
+  'north-africa': { en: 'North Africa', zh: '北非', ru: 'Северная Африка', fr: 'Afrique du Nord', es: 'Norte de África', ar: 'شمال أفريقيا', pt: 'Norte de África', tr: 'Kuzey Afrika' },
+  oceania: { en: 'Oceania', zh: '大洋洲', ru: 'Океания', fr: 'Océanie', es: 'Oceanía', ar: 'أوقيانوسيا', pt: 'Oceania', tr: 'Okyanusya' },
+} satisfies Record<Exclude<RegionId, 'central-asia'>, Record<Language, string>>;
 
-export function freightRegionName(id: RegionId, language: Language, names: Intl.DisplayNames) {
-  if (id === 'central-asia') return freightNavCopy[language].central;
-  if (id === 'middle-east' || id === 'east-southeast-asia' || id === 'east-southern-africa' || id === 'north-america') return namedRegionLabels[id][language];
-  return names.of(regionCodes[id]);
+export function freightRegionName(id: RegionId, language: Language) {
+  return id === 'central-asia' ? freightNavCopy[language].central : regionLabels[id][language];
 }
 
 export const regionOverviewLabels: Record<Language, string> = {

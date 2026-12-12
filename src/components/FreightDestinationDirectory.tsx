@@ -19,7 +19,7 @@ export default function FreightDestinationDirectory({ language, onNavigate }: { 
       const open = expanded === group.id;
       const overview = siteNavigation.freightRegions.find(path => path.endsWith('-' + group.id));
       const panelId = `${instanceId}-${group.id}`;
-      const region = freightRegionName(group.id, language, names);
+      const region = freightRegionName(group.id, language);
       return <div key={group.id}>
         <button type="button" aria-expanded={open} aria-controls={panelId}
           onClick={() => setExpanded(open ? null : group.id)}
