@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, ChevronDown, Menu } from 'lucide-react';
+import FreightDestinationDirectory, { LocalizedFreightDestinationMenu, localizedFreightDirectoryLabels } from '../../components/FreightDestinationDirectory';
 import DdnzBrand from '../../components/DdnzBrand';
 import { SiteFooterContacts, SiteFooterFrame } from '../../components/Footer';
 import { FreightExecutorRibbon, SiteHeaderFrame } from '../../components/SiteHeaderFrame';
@@ -69,18 +70,21 @@ export function VietnameseSiteHeader({ path, alternates }: SitePathProps) {
     <SiteHeaderFrame language="vi">
       <div className="vi-site-header mx-auto flex min-h-[72px] max-w-[1536px] items-center justify-between gap-2 px-4 sm:px-8">
         <a href={homePath} aria-label="DDNZ Global · Trang chủ"><DdnzBrand /></a>
-        <nav className="hidden flex-wrap gap-x-5 xl:flex" aria-label="Điều hướng chính">
-          {siteLinks.map(([label, href]) => <a className={linkClass} href={href} key={href} aria-current={href === path ? 'page' : undefined}>{label}</a>)}
+        <nav className="hidden items-center gap-x-3 min-[1360px]:flex" aria-label="Điều hướng chính">
+          {siteLinks.map(([label, href]) => href === freightPath
+            ? <LocalizedFreightDestinationMenu key={href} language="vi" desktop featuredLink={{ href, label }} />
+            : <a className={linkClass + ' whitespace-nowrap'} href={href} key={href} aria-current={href === path ? 'page' : undefined}>{label}</a>)}
         </nav>
         <div className="flex shrink-0 items-center gap-1">
           <details className="vi-site-menu" name="vi-site-header-menu">
             <summary>Tiếng Việt <ChevronDown size={15} aria-hidden="true" /></summary>
             <nav aria-label="Ngôn ngữ của trang" className="vi-site-panel"><LanguageLinks path={path} alternates={alternates} /></nav>
           </details>
-          <details className="vi-site-menu vi-site-navigation xl:hidden" name="vi-site-header-menu">
+          <details className="vi-site-menu vi-site-navigation min-[1360px]:hidden" name="vi-site-header-menu">
             <summary aria-label="Menu chính"><span>Mục lục</span><Menu size={18} aria-hidden="true" /></summary>
             <nav className="vi-site-panel" aria-label="Điều hướng trên điện thoại">
               {siteLinks.map(([label, href]) => <a className={linkClass} href={href} key={href} aria-current={href === path ? 'page' : undefined}>{label}</a>)}
+              <LocalizedFreightDestinationMenu language="vi" />
               <a className={linkClass} href={quotePath}>Yêu cầu báo giá</a>
             </nav>
           </details>
@@ -116,6 +120,10 @@ export function VietnameseSiteFooter({ path, alternates }: SitePathProps) {
           <summary>{title}<ChevronDown size={17} aria-hidden="true" /></summary>
           <nav aria-label={title}><ul>{links.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}</ul></nav>
         </details>)}
+        <details className="ddnz-footer__group">
+          <summary>{localizedFreightDirectoryLabels.vi}<ChevronDown size={17} aria-hidden="true" /></summary>
+          <nav aria-label={localizedFreightDirectoryLabels.vi}><FreightDestinationDirectory language="vi" /></nav>
+        </details>
       </div>
       <div className="ddnz-footer__bottom"><p>DDNZ · Sản xuất và xuất khẩu tại Trung Quốc. Heaven Born · Vận chuyển quốc tế.</p></div>
     </div>
