@@ -1,5 +1,6 @@
 import RouteDecisionPhotos, { type RoutePhotoCaptions } from './RouteDecisionPhotos';
 import { quoteLinkProps } from '../../lib/quoteLinkPolicy.mjs';
+import type { DeliveryScope, ShipmentType } from './FreightRouteDetails';
 
 type DecisionOption = {
   name: string;
@@ -7,6 +8,7 @@ type DecisionOption = {
   charges: string;
   destination: string;
   quoteNote: string;
+  oceanQuote?: { scope: DeliveryScope; shipment?: ShipmentType };
 };
 
 type Decision = {
@@ -15,6 +17,7 @@ type Decision = {
   options: DecisionOption[];
   note: string;
   source: 'central_asia_route_builder' | 'international_country';
+  keepPreparation?: boolean;
 };
 
 const decisions: Partial<Record<string, Partial<Record<string, Decision>>>> = {
@@ -57,7 +60,42 @@ const decisions: Partial<Record<string, Partial<Record<string, Decision>>>> = {
     note:'Confirme com o importador os documentos por modelo e peça ao transportador a validação do trajeto e do acesso antes de reservar.',
   }},
 
-  kazakhstan: { tr: {
+  india: { en: {
+    source: 'international_country',
+    keepPreparation: true,
+    title: 'Compare FCL and LCL quotes for India',
+    intro: 'Use the same cargo list and ready date for each quote. Give the named port and the final collection or delivery point so you can compare both the cost and the date you can receive the shipment.',
+    options: [
+      {name:'FCL to Nhava Sheva or Mundra',handoff:'Ask which port and terminal the carrier can serve. Confirm the sailing, free time and empty-container return point with your local agent.',charges:'List ocean freight by container size, terminal fees at destination and any collection or return charges.',destination:'India · Nhava Sheva or Mundra',quoteNote:'Compare FCL services via Nhava Sheva and Mundra for my cargo. State available sailings, port-to-port transit, terminal charges and free time.',oceanQuote:{shipment:'FCL',scope:'terminal'}},
+      {name:'LCL with collection from a CFS',handoff:'Provide the packed dimensions and gross weight. Ask where the shared container will be unpacked and when your cargo can be collected.',charges:'Separate the freight charging basis and minimum from destination handling, unpacking and any storage.',destination:'India · CFS pickup',quoteNote:'Quote LCL to an Indian container freight station. Confirm charging basis and minimum, unpacking location, release date and local charges.',oceanQuote:{shipment:'LCL',scope:'terminal'}},
+      {name:'Deliver to an Indian warehouse',handoff:'Give the receiving city, postcode, dock hours and unloading needs. Confirm where your importer expects cargo clearance and release.',charges:'Itemise port or CFS collection, the inland leg and any unloading or waiting. State which items the importer pays separately.',destination:'India · warehouse delivery',quoteNote:'Quote sea freight to my warehouse address. Separate ocean transit, release and inland transport. I will provide the postcode and receiving hours.',oceanQuote:{scope:'warehouse'}},
+    ],
+    note:'Compare the sailing time, cargo-release date and warehouse delivery window separately.',
+  }},
+  nigeria: { en: {
+    source: 'international_country',
+    keepPreparation: true,
+    title: 'Lagos LCL groupage, FCL or delivery to your address?',
+    intro: 'Give each supplier’s cargo-ready date and the packed volume and weight. Decide whether your agent will collect from a Lagos terminal or release warehouse, or whether you want local delivery included.',
+    options: [
+      {name:'LCL groupage and Lagos warehouse pickup',handoff:'Ask where the shared container will be unpacked and which release notice your driver needs before collecting the cartons.',charges:'Ask for the minimum charge, charging basis, unpacking and release fees. Check when warehouse storage starts.',destination:'Nigeria · Lagos LCL warehouse pickup',quoteNote:'Quote LCL groupage with pickup at the Lagos release warehouse. State the charging basis, minimum, local release costs and when cargo can be collected.',oceanQuote:{shipment:'LCL',scope:'terminal'}},
+      {name:'FCL with port collection in Lagos',handoff:'Confirm the named terminal at Apapa, Tin Can or another offered gateway, and which local agent will arrange release and collection.',charges:'Show ocean freight, port handling, free-time terms and the specified empty-container return arrangements.',destination:'Nigeria · Lagos FCL port pickup',quoteNote:'Quote a full container to Lagos for collection by my agent. Name the terminal, local charges, free time and empty-container return point.',oceanQuote:{shipment:'FCL',scope:'terminal'}},
+      {name:'Delivery in Lagos after release',handoff:'Give the warehouse or shop address, the contact who will receive the cargo and any limits on vehicle entry or unloading.',charges:'Separate release and collection from local delivery, driver waiting and unloading. Identify who handles import clearance and pays duties and taxes.',destination:'Nigeria · Lagos delivery to an address',quoteNote:'Quote ocean freight with delivery to my Lagos receiving address. Itemise local collection, trucking and unloading, and state who handles import clearance.',oceanQuote:{scope:'door'}},
+    ],
+    note:'For port collection, ask for the exact terminal. For LCL, ask for the actual release warehouse before arranging a truck.',
+  }},
+  kazakhstan: { ru: {
+    source: 'central_asia_route_builder',
+    keepPreparation: true,
+    title: 'Рассчитать доставку до терминала или склада?',
+    intro: 'Для сравнения укажите один и тот же груз, город отправления в Китае и дату готовности. Для доставки до склада добавьте адрес приёмки в Алматы или Астане.',
+    options: [
+      {name:'Ж/д до терминала в Алматы',handoff:'Уточните станцию выдачи и день, когда груз можно будет забрать. Сообщите, если машину для вывоза предоставляете вы.',charges:'Запросите отдельные суммы за железную дорогу, перегрузку на границе и выдачу груза. Спросите, когда начисляется плата за хранение.',destination:'Казахстан · терминал в Алматы',quoteNote:'Рассчитать ж/д перевозку до терминала в Алматы. Указать станцию, погранпереход, расходы на перегрузку и срок выдачи для самовывоза.'},
+      {name:'Авто до склада в Алматы',handoff:'Укажите адрес, часы приёмки и наличие погрузчика. Уточните, где возможна смена машины и кто согласует разгрузку.',charges:'Попросите цену до склада с указанием доплат за ожидание, смену машины и разгрузку.',destination:'Казахстан · склад в Алматы',quoteNote:'Рассчитать автодоставку до склада в Алматы. Указать погранпереход, возможную смену машины, сроки и условия разгрузки.'},
+      {name:'Доставка до склада в Астане',handoff:'Передайте адрес и крайний срок приёмки. Если в предложении есть железнодорожный участок, уточните станцию и перевозчика до склада.',charges:'Попросите выделить рейс до Астаны, возможную перегрузку и расходы на приёмку по адресу.',destination:'Казахстан · склад в Астане',quoteNote:'Сравнить авто и ж/д с доставкой до склада в Астане. Чётко выделить участок после станции, сроки и расходы до адреса.'},
+    ],
+    note:'Сверьте, что входит в смету до выбранной точки. Импортное оформление, пошлины и налоги обсуждаются с импортёром отдельно.',
+  }, tr: {
     source: 'central_asia_route_builder',
     title: 'Almatı deposuna yetişmek için tren mi, kamyon mu?',
     intro: 'Aynı palet listesini ve depo kabul tarihini verin. Tren seçeneğinde terminalden alınabilir tarihi, kamyonda ise depodaki randevuyu teyit edin.',
@@ -539,6 +577,11 @@ export default function RouteDecision({decision, country, locale, photoCaptions}
             destinationText: option.destination,
             notes: option.quoteNote,
           });
+          if (option.oceanQuote) {
+            params.set('freightRoute', '1');
+            params.set('deliveryScope', option.oceanQuote.scope);
+            if (option.oceanQuote.shipment) params.set('shipmentType', option.oceanQuote.shipment);
+          }
           return <tr key={option.name}>
             <th scope="row">{option.name}</th><td>{option.handoff}</td><td>{option.charges}</td>
             <td><a aria-label={text.quote + ' · ' + option.name} {...quoteLinkProps(prefix + '/get-a-quote/?' + params)}>{text.quote} ↗</a></td>

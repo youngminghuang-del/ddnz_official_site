@@ -7,6 +7,13 @@ import russian from './southAsiaBuyerRussian.json';
 import chinese from './ghanaBangladeshBuyerChinese.json';
 import type { FreightPhoto } from './FreightPhotoStory';
 
+export const indiaEnglishFreight = {
+  title: 'Shipping from China to India | FCL, LCL & Transit Times',
+  heading: 'Shipping from China to India',
+  description: 'Compare FCL and LCL sea freight via Nhava Sheva or Mundra. Check port-to-port transit, destination charges and what to send for a freight quote.',
+  intro: 'Compare full-container and shared-container shipping via Nhava Sheva or Mundra. Check sailing time separately from port release and inland delivery, then request a quote to your port, depot or warehouse.',
+};
+
 type BuyerCopy = {
   title: string;
   subtitle: string;
