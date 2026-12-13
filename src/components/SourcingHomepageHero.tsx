@@ -1,3 +1,6 @@
+import { useEastAsiaHomepage, eastAsiaDestination, eastAsiaHomePath } from '../features/east-asia-site/homeLocale';
+import { eastAsiaHero, eastAsiaSupply, eastAsiaHomeHead, eastAsiaHomeHeadingLines } from '../features/east-asia-site/homeCopy';
+
 import { thaiDestinations, thaiHomePath, thaiIndustries, useThaiHomepage } from '../features/thai-preview/homeLocale';
 import { vietnameseHero, vietnameseHomeMeta, vietnameseSupply } from '../features/vietnamese-preview/homeCopy';
 import { useVietnameseHomepage, vietnameseDestinationNames, vietnameseHomePath } from '../features/vietnamese-preview/homeLocale';
@@ -32,6 +35,13 @@ import type { Language } from '../i18n/translations';
 import { appendAttribution, buildAttributedWhatsAppUrl, readAttribution } from '../lib/attribution';
 import { canonicalSitePath } from '../lib/notionArticleRouting';
 import { trackEvent } from '../lib/utils';
+
+const nativeCategoryNames = {
+  'Portable Power Stations': ['ポータブル電源','휴대용 파워스테이션'],
+  'Home Energy Storage': ['住宅用蓄電池','가정용 에너지저장장치'],
+  'Electric Bicycles': ['電動アシスト自転車','전기자전거'],
+  'Electric Scooters': ['電動キックボード・部品','전동킥보드·부품'],
+} as const satisfies Record<AdditionalProductCategory,readonly [string,string]>;
 
 type Intent = 'sourcing' | 'existing' | 'freight';
 type Category = 'Commercial Kitchen Equipment' | 'Audio & Speakers' | 'Mobile Accessories' | 'Outdoor Products' | AdditionalProductCategory;
@@ -169,19 +179,21 @@ export default function SourcingHomepageHero({ afterProducts }: { afterProducts?
   const navigate = useNavigate();
   const thai = useThaiHomepage();
   const vietnamese = useVietnameseHomepage();
-  const localeCopy = vietnamese ? vietnameseHero : thai ? thaiHeroCopy : null;
+  const eastAsia = useEastAsiaHomepage();
+  const native = eastAsia?.locale;
+  const localeCopy = native ? eastAsiaHero[native] : vietnamese ? vietnameseHero : thai ? thaiHeroCopy : null;
   const productLed = true;
-  const supply = vietnamese ? vietnameseSupply : thai ? thaiSupply : supplyPositioning[language];
+  const supply = native ? eastAsiaSupply[native] : vietnamese ? vietnameseSupply : thai ? thaiSupply : supplyPositioning[language];
   const selector=productSelectorCopy[language];
   const standardCopy={...HOME_COPY[language],primary:supply.primary,whatsapp:supply.whatsapp,support:supply.support,formTitle:selector.title,body:selector.body,sourcing:selector.sourcing,sourcingDesc:selector.sourcingDesc,existing:selector.existing,existingDesc:selector.existingDesc};
-  const copy = vietnamese ? {
+  const copy = native ? { ...standardCopy, ...eastAsiaHero[native], kitchen: eastAsiaSupply[native].products[0][0], mobile: eastAsiaSupply[native].products[6][0], audio: native === 'ja' ? '音響・スピーカー' : '오디오·스피커', outdoor: native === 'ja' ? 'アウトドア用品' : '아웃도어 용품' } : vietnamese ? {
     ...standardCopy, ...vietnameseHero, kitchen: 'Thiết bị bếp công nghiệp', audio: 'Loa và thiết bị âm thanh',
     mobile: 'Phụ kiện điện thoại', outdoor: 'Thiết bị dã ngoại',
   } : thai ? { ...standardCopy, ...thaiHeroCopy,
     kitchen: thaiIndustries['Commercial Kitchen Equipment'], mobile: thaiIndustries['Mobile Accessories'],
     audio: thaiIndustries['Audio & Speakers'], outdoor: thaiIndustries['Outdoor Products'],
   } : standardCopy;
-  const intro = vietnamese ? { headline: vietnameseHomeMeta.heading, body: vietnameseHomeMeta.description } : thai ? { headline: thaiSearchCopy.home.heading, body: thaiSearchCopy.home.description }
+  const intro = native ? { headline: eastAsiaHomeHead[native].heading, body: eastAsiaHomeHead[native].description } : vietnamese ? { headline: vietnameseHomeMeta.heading, body: vietnameseHomeMeta.description } : thai ? { headline: thaiSearchCopy.home.heading, body: thaiSearchCopy.home.description }
     : { ...HERO_INTRO[language], headline: positioning[language].homeHeading, body: positioning[language].homeDescription };
   const [briefReady, setBriefReady] = useState(false);
   useEffect(() => {
@@ -190,7 +202,7 @@ export default function SourcingHomepageHero({ afterProducts }: { afterProducts?
   const briefDisabled = vietnamese && !briefReady;
   const [intent, setIntent] = useState<Intent>('sourcing');
   const [category, setCategory] = useState<Category>('Commercial Kitchen Equipment');
-  const [market, setMarket] = useState(vietnamese ? 'Vietnam' : thai ? 'Thailand' : '');
+  const [market, setMarket] = useState(native === 'ja' ? 'Japan' : native === 'ko' ? 'South Korea' : vietnamese ? 'Vietnam' : thai ? 'Thailand' : '');
   const attribution = readAttribution();
   const whatsappUrl = buildAttributedWhatsAppUrl(supply?.whatsappMessage || heroWhatsappMessages[language], attribution);
 
@@ -207,8 +219,13 @@ export default function SourcingHomepageHero({ afterProducts }: { afterProducts?
       industry: nextCategory,
       source: 'homepage_sourcing_selector',
     });
-    if (market) params.set(vietnamese ? 'destinationText' : 'dest', vietnamese ? vietnameseDestinationNames[market] ?? market : market);
-    const url = appendAttribution(`${(vietnamese ? vietnameseHomePath('/get-a-quote/') : thai ? thaiHomePath('/get-a-quote/') : canonicalSitePath(`${PREFIX[language]}/get-a-quote`))}?${params.toString()}`, attribution);
+    if (native) {
+      params.set('entryPage','/'+native+'/');
+      if (nextIntent !== 'freight') params.set('productScope',categories.find(item=>item.value===nextCategory)?.label ?? nextCategory);
+    }
+    if (market && native) params.set('destinationText',eastAsiaDestination(native,market));
+    else if (market) params.set(vietnamese ? 'destinationText' : 'dest', vietnamese ? vietnameseDestinationNames[market] ?? market : market);
+    const url = appendAttribution(`${(native ? eastAsiaHomePath(native,'/get-a-quote/') : vietnamese ? vietnameseHomePath('/get-a-quote/') : thai ? thaiHomePath('/get-a-quote/') : canonicalSitePath(`${PREFIX[language]}/get-a-quote`))}?${params.toString()}`, attribution);
     trackEvent('homepage_intent_submit', { intent: nextIntent, industry: nextCategory, destination: market || 'not_selected' });
     if (vietnamese) window.location.assign(navigateQuoteContext(url));
     else if (thai) window.location.assign(url);
@@ -226,7 +243,7 @@ export default function SourcingHomepageHero({ afterProducts }: { afterProducts?
     { value: 'Audio & Speakers', label: copy.audio, Icon: Speaker },
     { value: 'Mobile Accessories', label: copy.mobile, Icon: Smartphone },
     { value: 'Outdoor Products', label: copy.outdoor, Icon: TentTree },
-    ...additionalProductCategoryValues.map(value => ({ value, label: additionalProductCategories[value][thai ? 'th' : language], Icon: Search })),
+    ...additionalProductCategoryValues.map(value => ({ value, label: native ? nativeCategoryNames[value][native === 'ja' ? 0 : 1] : additionalProductCategories[value][thai ? 'th' : language], Icon: Search })),
   ];
 
   const categoryCards = [
@@ -270,7 +287,9 @@ export default function SourcingHomepageHero({ afterProducts }: { afterProducts?
         <div className="home-intro-grid">
           <div className="home-intro-copy">
             <p className="home-intro-kicker"><span>DDNZ GLOBAL</span>{supply?<em>{supply.eyebrow}</em>:<><b>×</b><span>HEAVEN BORN</span><em>{homeSourcingLabel[language]}</em></>}</p>
-            <h1 id="homepage-sourcing-title">{intro.headline}</h1>
+            <h1 id="homepage-sourcing-title">{native
+              ? eastAsiaHomeHeadingLines[native].map((line,index)=><span key={line} className="block">{index>0 && ' '}{line}</span>)
+              : intro.headline}</h1>
             <p className="home-intro-summary">{intro.body}</p>{productLed&&<ul className="home-product-points">{(localeCopy ? localeCopy.points : roleExtras[language]?.points||(language==='zh'?['工贸一体','OEM/ODM定制','质量控制与出口']:['Manufacturing & export','OEM/ODM production','Quality at the source'])).map(point=><li key={point}>{point}</li>)}</ul>}
             <div className="home-intro-actions">
               {vietnamese ? <a href="#sourcing-brief" onClick={event => { event.preventDefault(); scrollToBrief('sourcing'); }} className="ddnz-button ddnz-button-primary">
@@ -278,7 +297,7 @@ export default function SourcingHomepageHero({ afterProducts }: { afterProducts?
               </a> : <button type="button" onClick={() => scrollToBrief('sourcing')} className="ddnz-button ddnz-button-primary">
                 {copy.primary}<ArrowRight className="h-5 w-5" aria-hidden="true" />
               </button>}
-              <>{supply?<a href={vietnamese ? vietnameseHomePath('/products/') : thai ? thaiHomePath('/products/') : navigationPath('/products/',language)} hrefLang={vietnamese ? 'vi' : thai ? 'th' : undefined} className="ddnz-button ddnz-button-secondary">{supply.catalogue}</a>:<button type="button" onClick={() => goToQuote('freight')} className="ddnz-button ddnz-button-secondary">{copy.freight}</button>}</>
+              <>{supply?<a href={native ? eastAsiaHomePath(native,'/products/') : vietnamese ? vietnameseHomePath('/products/') : thai ? thaiHomePath('/products/') : navigationPath('/products/',language)} hrefLang={native ?? (vietnamese ? 'vi' : thai ? 'th' : undefined)} className="ddnz-button ddnz-button-secondary">{supply.catalogue}</a>:<button type="button" onClick={() => goToQuote('freight')} className="ddnz-button ddnz-button-secondary">{copy.freight}</button>}</>
             </div>
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" data-analytics-tracked="true" onClick={() => trackEvent('whatsapp_click', { cta_location: 'homepage_hero' })} className="home-intro-whatsapp">
               <MessageCircle className="h-5 w-5" aria-hidden="true" />{copy.whatsapp}<ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -359,7 +378,7 @@ export default function SourcingHomepageHero({ afterProducts }: { afterProducts?
               <label htmlFor="destination-market" className="mt-3 block text-[13px] font-semibold text-[#26364d]">{copy.market}</label>
               <select id="destination-market" disabled={briefDisabled} value={market} onChange={(event) => setMarket(event.target.value)} className="mt-1.5 min-h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-[#26364d] outline-none transition focus:border-[var(--ddnz-purple)] focus:ring-2 focus:ring-[var(--ddnz-purple)]/20">
                 <option value="">{copy.marketPlaceholder}</option>
-                {(vietnamese ? ['Vietnam', ...destinations] : thai ? ['Thailand', ...destinations] : destinations).map((destination) => <option key={destination} value={destination}>{vietnamese ? vietnameseDestinationNames[destination] ?? destination : thai ? thaiDestinations[destination] : destinationLabels[language][destination]}</option>)}
+                {(native ? ['Japan','South Korea', ...destinations] : vietnamese ? ['Vietnam', ...destinations] : thai ? ['Thailand', ...destinations] : destinations).map((destination) => <option key={destination} value={destination}>{native ? eastAsiaDestination(native,destination) : vietnamese ? vietnameseDestinationNames[destination] ?? destination : thai ? thaiDestinations[destination] : destinationLabels[language][destination]}</option>)}
               </select>
               </div>
               <div>

@@ -1,3 +1,9 @@
+import EastAsiaSiteContent from '../src/features/east-asia-site/EastAsiaSiteContent';
+import { eastAsiaSiteRoute } from '../src/features/east-asia-site/routes.mjs';
+import type { SiteLocale } from '../src/features/east-asia-site/content';
+import EastAsiaNativeContent from '../src/features/freight/east-asia-native/EastAsiaNativeContent';
+import { eastAsiaNativeRoute } from '../src/features/freight/east-asia-native/copy';
+import type { MarketRateRow } from '../src/features/freight/candidate-markets/MarketGuides';
 import UsLanePage from '../src/features/freight/us-lanes/UsLanePage';
 import { usLaneRoute } from '../src/features/freight/us-lanes/routes.mjs';
 import type { Language } from '../src/i18n/translations';
@@ -28,7 +34,11 @@ import MiddleEast from '../src/pages/shipping-from-china-to-middle-east';
 import CentralAsia from '../src/pages/shipping-from-china-to-central-asia';
 import WestAfrica from '../src/pages/shipping-from-china-to-west-africa';
 import LatinAmerica from '../src/pages/shipping-from-china-to-latin-america';
-export function renderCountryPage(route: string) {
+export function renderCountryPage(route: string, initialRates: MarketRateRow[] = []) {
+  const nativeSite = eastAsiaSiteRoute(route);
+  if (nativeSite) return renderToStaticMarkup(<MemoryRouter initialEntries={[route]}><LanguageProvider initialLanguage="en" syncBrowser={false}><EastAsiaSiteContent base={nativeSite.base} locale={nativeSite.locale as SiteLocale}/></LanguageProvider></MemoryRouter>);
+  const nativeCountry = eastAsiaNativeRoute(route);
+  if (nativeCountry) return renderToStaticMarkup(<EastAsiaNativeContent country={nativeCountry} initialRates={initialRates} />);
   const lane = usLaneRoute(route);
   if (lane) {
     const language = lane.locale === 'th' || lane.locale === 'vi' ? 'en' : lane.locale as Language;

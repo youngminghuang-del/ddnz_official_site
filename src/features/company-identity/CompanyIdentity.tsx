@@ -25,7 +25,7 @@ export default function CompanyIdentity({compact=false, locale}: {compact?:boole
     <div className="company-identity__records-body"><p className="company-identity__source">{c.source}</p><p>{c.note}</p>
      <div className="company-identity__documents">{registeredCompanies.map(company => <figure key={company.id}>
       <figcaption><h3>{company.brand}</h3><div className="company-identity__legal"><span>{c.name}</span><p lang="zh-CN" dir="ltr">{company.name}</p></div><p>{c.code}</p><code dir="ltr">{company.code}</code></figcaption>
-      <RegistrationImage locale={locale} company={company} sizes="(max-width: 700px) calc(100vw - 72px), (max-width: 1344px) calc(100vw - 144px), 1200px" />
+      <RegistrationImage locale={locale ?? language} company={company} sizes="(max-width: 700px) calc(100vw - 72px), (max-width: 1344px) calc(100vw - 144px), 1200px" />
      </figure>)}</div><p>{c.instructions}</p><a className="company-identity__verify" href="https://www.gsxt.gov.cn/" target="_blank" rel="noopener noreferrer">{c.verify}<ExternalLink size={16} aria-hidden="true" /></a>
     </div>
    </details>}

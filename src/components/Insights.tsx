@@ -1,3 +1,4 @@
+import { useEastAsiaHomepage, eastAsiaHomePath } from '../features/east-asia-site/homeLocale';
 import { vietnameseRoutes } from '../features/vietnamese-preview/routes.mjs';
 import { useVietnameseHomepage } from '../features/vietnamese-preview/homeLocale';
 import { thaiRoutes } from '../features/thai-preview/routes.mjs';
@@ -19,6 +20,8 @@ type InterfaceCopy = {
 };
 
 const copy: Record<string, InterfaceCopy> = {
+  ja:{title:'中国仕入れ・輸送の実務ガイド',subtitle:'商品調達、検品、出荷準備と国際輸送に関する記事を原文でご覧いただけます。',latest:'最新記事',read:'原文を読む',viewAll:'記事とガイドをすべて見る'},
+  ko:{title:'중국 소싱·운송 실무 가이드',subtitle:'제품 조달, 검품, 출고 준비와 국제운송 관련 글을 작성된 언어로 확인하세요.',latest:'최신 자료',read:'원문 보기',viewAll:'모든 자료 보기'},
   vi: {
     title: 'Kiến thức mua hàng, vận chuyển và nhập khẩu',
     subtitle: 'Đọc hướng dẫn về tìm nguồn hàng từ Trung Quốc, cước và chứng từ. Các bài viết giữ ngôn ngữ gốc.',
@@ -114,7 +117,8 @@ export default function Insights() {
   const { language } = useLanguage();
   const thai = useThaiHomepage();
   const vietnamese = useVietnameseHomepage();
-  const previewLocale = vietnamese ? 'vi' : thai ? 'th' : undefined;
+  const native = useEastAsiaHomepage()?.locale;
+  const previewLocale = native ?? (vietnamese ? 'vi' : thai ? 'th' : undefined);
   const content = copy[previewLocale ?? language] || copy.en;
   const prefix = prefixByLanguage[language] || '';
   const posts = notionBlogPosts as BlogPost[];
@@ -211,7 +215,7 @@ export default function Insights() {
             ))}
 
             <Link
-              to={vietnamese ? vietnameseRoutes.insights : thai ? thaiRoutes.insights : canonicalSitePath(`${prefix}/insights`)}
+              to={native ? eastAsiaHomePath(native,'/insights/') : vietnamese ? vietnameseRoutes.insights : thai ? thaiRoutes.insights : canonicalSitePath(`${prefix}/insights`)}
               reloadDocument={Boolean(previewLocale)} hrefLang={previewLocale}
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#0B4F8A] px-6 py-3 text-sm font-black text-white transition-colors hover:bg-[#083E6D] active:scale-[0.98]"
             >

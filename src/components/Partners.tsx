@@ -1,3 +1,5 @@
+import { eastAsiaFaqUi, eastAsiaFaqGroups } from '../features/east-asia-site/homeCopy';
+import { useEastAsiaHomepage, eastAsiaHomePath } from '../features/east-asia-site/homeLocale';
 import { vietnameseFaqCategories, vietnameseFaqUi } from '../features/vietnamese-preview/homeCopy';
 import { useVietnameseHomepage, vietnameseHomePath } from '../features/vietnamese-preview/homeLocale';
 import { thaiFaqCategories, thaiFaqUi } from '../features/thai-preview/homeCopy';
@@ -167,8 +169,9 @@ export default function Partners() {
   const { language } = useLanguage();
   const thai = useThaiHomepage();
   const vietnamese = useVietnameseHomepage();
-  const currentLang = vietnamese ? 'vi' : thai ? 'th' : language;
-  const label = (key: keyof typeof sectionCopy) => vietnamese ? vietnameseFaqUi[key] : thai ? thaiFaqUi[key] : sectionCopy[key][language];
+  const native = useEastAsiaHomepage()?.locale;
+  const currentLang = native ?? (vietnamese ? 'vi' : thai ? 'th' : language);
+  const label = (key: keyof typeof sectionCopy) => native ? eastAsiaFaqUi[native][key] : vietnamese ? vietnameseFaqUi[key] : thai ? thaiFaqUi[key] : sectionCopy[key][language];
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<'all' | HomeFaqCategory>('all');
   const [openId, setOpenId] = useState<number | null>(null);
@@ -190,7 +193,7 @@ export default function Partners() {
   }, [currentLang, searchQuery, selectedCategory]);
 
   const getItemHref = (item: HomeFaqItem) => {
-    if (item.target.kind === 'path') return vietnamese ? vietnameseHomePath(item.target.path) : thai ? thaiHomePath(item.target.path) : localizePath(item.target.path, language);
+    if (item.target.kind === 'path') return native ? eastAsiaHomePath(native,item.target.path) : vietnamese ? vietnameseHomePath(item.target.path) : thai ? thaiHomePath(item.target.path) : localizePath(item.target.path, language);
     return buildQuoteHref({
       intent: item.target.intent,
       language: currentLang,
@@ -259,7 +262,7 @@ export default function Partners() {
             )}
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-2" aria-label={vietnamese ? 'Nhóm câu hỏi' : thai ? 'หมวดคำถาม' : 'FAQ categories'}>
+          <div className="flex flex-wrap items-center justify-center gap-2" aria-label={native ? (native==='ja'?'質問の分類':'질문 분류') : vietnamese ? 'Nhóm câu hỏi' : thai ? 'หมวดคำถาม' : 'FAQ categories'}>
             {(Object.keys(categoryLabels) as Array<'all' | HomeFaqCategory>).map((category) => {
               const active = selectedCategory === category;
               return (
@@ -278,7 +281,7 @@ export default function Partners() {
                       : 'border-slate-200 bg-white text-slate-600 hover:border-[var(--ddnz-purple)] hover:text-[var(--ddnz-purple-strong)]'
                   }`}
                 >
-                  {vietnamese ? vietnameseFaqCategories[category] : thai ? thaiFaqCategories[category] : categoryLabels[category][language]}
+                  {native ? eastAsiaFaqGroups[native][category] : vietnamese ? vietnameseFaqCategories[category] : thai ? thaiFaqCategories[category] : categoryLabels[category][language]}
                 </button>
               );
             })}

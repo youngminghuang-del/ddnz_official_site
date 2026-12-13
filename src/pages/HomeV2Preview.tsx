@@ -1,3 +1,5 @@
+import { eastAsiaBelowFold } from '../features/east-asia-site/homeCopy';
+import { useEastAsiaHomepage, eastAsiaHomePath } from '../features/east-asia-site/homeLocale';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
@@ -185,9 +187,10 @@ export default function HomeV2Preview({ embedded = false, beforeFinal }: HomeV2P
   const { language } = useLanguage();
   const thai = useThaiHomepage();
   const vietnamese = useVietnameseHomepage();
-  const homeLocale = vietnamese ? 'vi' : thai ? 'th' : language;
-  const previewHome = vietnamese || thai;
-  const belowFold = vietnamese ? vietnameseBelowFold : thai ? thaiBelowFold : null;
+  const native = useEastAsiaHomepage()?.locale;
+  const homeLocale = native ?? (vietnamese ? 'vi' : thai ? 'th' : language);
+  const previewHome = Boolean(native || vietnamese || thai);
+  const belowFold = native ? eastAsiaBelowFold[native] : vietnamese ? vietnameseBelowFold : thai ? thaiBelowFold : null;
   const copy = belowFold ? { ...HOME_V2_COPY.en, ...belowFold, evidence: { ...HOME_V2_COPY.en.evidence, ...belowFold.evidence } } : HOME_V2_COPY[language];
   const localizedScorecard = scorecardAsset[language];
   const [scorecardOpen, setScorecardOpen] = useState(false);
@@ -326,7 +329,7 @@ export default function HomeV2Preview({ embedded = false, beforeFinal }: HomeV2P
             <ol className="mt-9 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
               {copy.process.steps.map((step, index) => {
                 const meta = processStepMeta[index];
-                const processHref = vietnamese ? vietnameseHomePath(index === 0 ? '/#sourcing-brief' : meta.path) : thai ? (index === 0 ? thaiHomePath('/#sourcing-brief') : thaiHomePath(meta.path))
+                const processHref = native ? eastAsiaHomePath(native,index===0 ? '/#sourcing-brief' : meta.path) : vietnamese ? vietnameseHomePath(index === 0 ? '/#sourcing-brief' : meta.path) : thai ? (index === 0 ? thaiHomePath('/#sourcing-brief') : thaiHomePath(meta.path))
                   : localizePath(index===0&&['en','zh'].includes(language)?'/#sourcing-brief':meta.path, language);
                 const Icon = meta.icon;
                 return (
@@ -420,7 +423,7 @@ export default function HomeV2Preview({ embedded = false, beforeFinal }: HomeV2P
               <p className="text-lg font-extrabold">{copy.freight.title}</p>
               <p className="mt-1 text-sm font-bold text-[#f7a581]">{copy.freight.body}</p>
             </div>
-            <Link to={vietnamese ? vietnameseRoutes.country : thai ? thaiRoutes.freight : freightHref} reloadDocument={previewHome} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/45 px-5 text-sm font-black hover:bg-white hover:text-[#07182e]">
+            <Link to={native ? eastAsiaHomePath(native,'/shipping-from-china-to-'+(native==='ja'?'japan':'south-korea')+'/') : vietnamese ? vietnameseRoutes.country : thai ? thaiRoutes.freight : freightHref} reloadDocument={previewHome} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/45 px-5 text-sm font-black hover:bg-white hover:text-[#07182e]">
               {copy.freight.cta} <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
             </Link>
           </div>

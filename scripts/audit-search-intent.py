@@ -34,6 +34,8 @@ class CopyParser(HTMLParser):
         if self.capture!='title':self.body.append(data)
 
 LEXICON={
+ 'ja':(r'中国',r'輸入|見積|調達|仕入れ?|卸|発注|検品|集荷|輸出|OEM'),
+ 'ko':(r'중국',r'수입|견적|구매|조달|사입|도매|발주|검품|집하|수출|OEM'),
  'vi':(r'trung quốc',r'mua|đặt|bán sỉ|tìm nguồn|kiểm hàng|gom hàng|xuất khẩu|nhập khẩu|báo giá'),
  'th':(r'จีน',r'สั่งผลิต|รับผลิต|จัดซื้อ|สั่งซื้อ|ซื้อส่ง|ขายส่ง|จัดหา|ผู้จัดจำหน่าย|นำเข้า|ส่งออก'),
  'pl':(r'chin',r'import|zakup|zamów|hurt|dostaw|kontrol|konsolid|eksport'),

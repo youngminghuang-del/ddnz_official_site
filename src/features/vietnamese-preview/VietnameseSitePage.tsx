@@ -1,3 +1,6 @@
+import { HomeRegistrationDocuments } from '../company-identity/RegistrationDocuments';
+import { eastAsiaSiteNativeLinks } from '../east-asia-site/routes.mjs';
+import { eastAsiaLanguageNames, eastAsiaNativeAlternate } from '../freight/east-asia-native/copy';
 import { useState } from 'react';
 import { ArrowRight, ChevronDown, Menu } from 'lucide-react';
 import FreightDestinationDirectory, { LocalizedFreightDestinationMenu, localizedFreightDirectoryLabels } from '../../components/FreightDestinationDirectory';
@@ -46,13 +49,16 @@ const publishedArticles = articleData.filter(article => article.status.trim().to
 type SitePathProps = { path: string; alternates?: {hrefLang:string;href:string}[] };
 
 function LanguageLinks({ path, alternates }: SitePathProps) {
-  if (alternates) return <>{alternates.map(({hrefLang, href}) => {
+  if (alternates) return <>{[...alternates, ...eastAsiaSiteNativeLinks(path)].map(({hrefLang, href}) => {
     const target = new URL(href).pathname;
-    const labels: Record<string,string> = { ...languageLabels, vi:'Tiếng Việt' };
+    const labels: Record<string,string> = { ...languageLabels, ...eastAsiaLanguageNames, vi:'Tiếng Việt' };
     return <a className={linkClass} key={hrefLang} href={target} hrefLang={hrefLang} lang={hrefLang}
       aria-current={target === path ? 'page' : undefined} data-native-navigation>{labels[hrefLang]}</a>;
   })}</>;
   const base = path.slice(3) || '/';
+  const nativeEastAsia = eastAsiaNativeAlternate(path);
+  const eastAsiaLinks = eastAsiaSiteNativeLinks(path);
+  if (nativeEastAsia && !eastAsiaLinks.some(link => link.hrefLang === nativeEastAsia.hrefLang)) eastAsiaLinks.push(nativeEastAsia);
   const thai = import.meta.env.VITE_DDNZ_THAI_RELEASE === '1' ? thaiPreviewDestination(base) : undefined;
   return <>
     {supportedNavigationLanguages(base).map(language => {
@@ -61,6 +67,7 @@ function LanguageLinks({ path, alternates }: SitePathProps) {
     })}
     {thai && <a className={linkClass} href={thai} hrefLang="th" lang="th">ไทย</a>}
     <a className={linkClass} href={path} hrefLang="vi" lang="vi" aria-current="page">Tiếng Việt</a>
+    {eastAsiaLinks.map(nativeEastAsia => <a key={nativeEastAsia.hrefLang} className={linkClass} href={new URL(nativeEastAsia.href).pathname} hrefLang={nativeEastAsia.hrefLang} lang={nativeEastAsia.hrefLang} data-native-navigation>{eastAsiaLanguageNames[nativeEastAsia.hrefLang]}</a>)}
   </>;
 }
 
@@ -240,6 +247,7 @@ export default function VietnameseSitePage({ path }: { path: string }) {
       <div className="vi-site-wrap">
         {path === productsPath && <ProductCategories />}
         {page.sections.map(section => <PageSection section={section} key={section.title} />)}
+        {path === aboutPath && <HomeRegistrationDocuments locale="vi" folded />}
         {path === insightsPath && <ArticleIndex />}
       </div>
     </main>

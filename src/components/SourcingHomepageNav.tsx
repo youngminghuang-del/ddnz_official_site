@@ -1,3 +1,9 @@
+import { useEastAsiaHomepage, eastAsiaHomePath } from '../features/east-asia-site/homeLocale';
+import { eastAsiaHomeNav } from '../features/east-asia-site/homeNavCopy';
+import { eastAsiaSupply } from '../features/east-asia-site/homeCopy';
+import { eastAsiaFreightHome } from '../features/east-asia-site/homeFreightCopy';
+import { eastAsiaSiteNativeLinks } from '../features/east-asia-site/routes.mjs';
+import { eastAsiaLanguageNames, eastAsiaNativeAlternate } from '../features/freight/east-asia-native/copy';
 import { FreightExecutorRibbon, SiteHeaderFrame } from './SiteHeaderFrame';
 import { freightRoles } from '../features/freight/freightRoles';
 import DdnzBrand from './DdnzBrand';
@@ -250,33 +256,38 @@ export default function SourcingHomepageNav({
   const headerRef = useRef<HTMLElement>(null);
   const mobileTriggerRef = useRef<HTMLButtonElement>(null);
   const collapsedHeaderRef = useRef<HTMLDivElement>(null);
+  const eastAsia = useEastAsiaHomepage();
+  const native = eastAsia?.locale;
+  const nativeNav = native ? eastAsiaHomeNav[native] : undefined;
   const serviceLabels = serviceNavigationLabels[language];
-  const labels = {...navLabels[language], services: serviceLabels.heading};
-  const freightServices = freightServiceLinks(language);
-  const freightQuoteHref = buildQuoteHref({ intent: 'Freight Export', language, source: 'homepage_navigation' });
-  const freightQuoteText = freightServiceNavigationLabels[language].quote;
+  const labels = {...navLabels[language], services: serviceLabels.heading, ...nativeNav};
+  const freightServices = freightServiceLinks(language).map(service => native ? {
+    to:eastAsiaHomePath(native,service.to), label:eastAsia?.labelFor(service.to) ?? service.label,
+  } : service);
+  const freightQuoteHref = buildQuoteHref({ intent: 'Freight Export', language:native ?? language, source: 'homepage_navigation' });
+  const freightQuoteText = native ? eastAsiaFreightHome[native].quote : freightServiceNavigationLabels[language].quote;
   const compactDesktop = ['en', 'zh', 'ar'].includes(language);
   const desktopVisibility = compactDesktop ? 'xl:flex' : 'min-[1440px]:flex';
   const mobileVisibility = compactDesktop ? 'xl:hidden' : 'min-[1440px]:hidden';
   const filmNav = screenProtectorNavigation(language);
   const freightExecutor = freightExecutorLabels[language];
   const prefix = navigationPrefixes[language];
-  const localizedPath = (path: string) => navigationPath(path, language);
+  const localizedPath = (path: string) => native ? eastAsiaHomePath(native,path) : navigationPath(path, language);
   const englishProduct = isEnglishProductPath(location.pathname);
   const processPath = localizedPath('/how-we-work');
   const quoteHref = appendAttribution(quotePath ? localizedPath(quotePath) : `${localizedPath('/get-a-quote')}?leadGoal=${showFreightExecutor ? 'Freight%20Export' : 'Product%20Sourcing'}&source=homepage_navigation`);
   const freightQuoteLabels: Record<Language, string> = { zh: '提交货运需求', en: 'Request freight quote', es: 'Consultar transporte', fr: 'Demander un devis fret', ru: 'Запросить перевозку', ar: 'اطلب عرض شحن', pt: 'Solicitar frete', tr: 'Navlun teklifi alın' };
   const productSurface=['/','/about'].includes(splitNavigationPath(location.pathname).pathname)||(!showFreightExecutor&&splitNavigationPath(location.pathname).pathname==='/get-a-quote') || /\/sourcing\/(?:electric-utility-vehicles|electric-tricycles|electric-scooters|electric-bicycles|home-energy-storage|portable-power-stations)-from-china/.test(location.pathname);
   const wholesaleLabels:Record<Language,string>={en:'Get a wholesale quote',zh:'获取批发报价',fr:'Demander un devis de gros',es:'Cotizar al por mayor',pt:'Solicitar cotação por atacado',ru:'Запросить оптовую цену',tr:'Toptan fiyat teklifi alın',ar:'اطلب عرض سعر بالجملة'};
-  const quoteLabel = showFreightExecutor ? freightQuoteLabels[language] : productSurface ? wholesaleLabels[language] : labels.start;
-  const languageOptions = supportedLanguages || (englishProduct ? allNavigationLanguages : supportedNavigationLanguages(location.pathname));
-  const freightMenu = freightMenuLabels[language];
+  const quoteLabel = native ? (showFreightExecutor ? freightQuoteText : eastAsiaSupply[native].primary) : showFreightExecutor ? freightQuoteLabels[language] : productSurface ? wholesaleLabels[language] : labels.start;
+  const languageOptions = supportedLanguages || (native || englishProduct ? allNavigationLanguages : supportedNavigationLanguages(location.pathname));
+  const freightMenu = nativeNav?.freightMenu ?? freightMenuLabels[language];
   const isProductsPage = /\/products\/?$/.test(location.pathname) || location.pathname.includes('/sourcing/') || location.pathname.includes('/refrigeration-equipment') || /^\/(phone-cases|phone-straps-charms|portable-power)/.test(splitNavigationPath(location.pathname).pathname) || splitNavigationPath(location.pathname).pathname.startsWith('/screen-protectors');
   const isServicesPage = /\/sourcing-services\/?$/.test(location.pathname) || location.pathname.includes('/sourcing-services/');
   const isMarketsPage = location.pathname.includes('/shipping-from-china-to-') || location.pathname.includes('/services/');
   const isInsightsPage = /\/insights\/?$/.test(location.pathname);
   const normalizedPath = location.pathname.replace(/\/+$/, '') || '/';
-  const isHomeRoute = normalizedPath === (prefix || '/');
+  const isHomeRoute = normalizedPath === (native ? '/' + native : prefix || '/');
   const isProcessPage = /\/how-we-work\/?$/.test(location.pathname);
   const isHomePage = isHomeRoute;
   const articleTranslation = (locale: string) => {
@@ -291,6 +302,10 @@ export default function SourcingHomepageNav({
   const explicitVietnameseHref = pageAlternates?.find(link => link.hrefLang === 'vi')?.href;
   const vietnameseHref = explicitVietnameseHref ? new URL(explicitVietnameseHref).pathname
     : !articleAlternates && isVietnameseAvailable() ? vietnameseRouteFor(location.pathname) : undefined;
+
+  const nativeEastAsia = eastAsiaNativeAlternate(location.pathname);
+  const eastAsiaLinks = eastAsiaSiteNativeLinks(location.pathname);
+  if (nativeEastAsia && !eastAsiaLinks.some(link => link.hrefLang === nativeEastAsia.hrefLang)) eastAsiaLinks.push(nativeEastAsia);
 
   const closeDesktopDropdown = () => setOpenDropdown(null);
   const recordServiceOverviewClick = (menu: 'desktop' | 'mobile') => {
@@ -455,7 +470,7 @@ export default function SourcingHomepageNav({
 
   return (
     <>
-    <SiteHeaderFrame language={language === 'zh' ? 'zh-CN' : language} direction={language === 'ar' ? 'rtl' : 'ltr'} mobileOpen={mobileOpen} headerRef={headerRef}>
+    <SiteHeaderFrame language={native ?? (language === 'zh' ? 'zh-CN' : language)} direction={language === 'ar' ? 'rtl' : 'ltr'} mobileOpen={mobileOpen} headerRef={headerRef}>
       <div ref={collapsedHeaderRef}>
       <div className="mx-auto flex h-[82px] max-w-[1536px] items-center justify-between gap-2 px-4 sm:px-8 lg:px-7 2xl:gap-6 2xl:px-12">
         <Link
@@ -471,7 +486,7 @@ export default function SourcingHomepageNav({
           <DdnzBrand />
         </Link>
 
-        <nav className={`hidden items-center gap-0.5 ${desktopVisibility} 2xl:gap-2`} aria-label="Primary navigation">
+        <nav className={`hidden items-center gap-0.5 ${desktopVisibility} 2xl:gap-2`} aria-label={nativeNav ? labels.products+' · '+labels.services : 'Primary navigation'}>
           <Link
             onClick={closeDesktopDropdown}
             aria-current={isHomePage ? 'page' : undefined}
@@ -480,11 +495,11 @@ export default function SourcingHomepageNav({
           >
             {labels.home}
           </Link>
-          <Dropdown id="products" label={language==='zh'?'产品目录':language==='en'?'Products':labels.products} open={openDropdown === 'products'} active={isProductsPage} onToggle={toggleDesktopDropdown}>
+          <Dropdown id="products" label={native ? labels.products : language==='zh'?'产品目录':language==='en'?'Products':labels.products} open={openDropdown === 'products'} active={isProductsPage} onToggle={toggleDesktopDropdown}>
             {productMenu(closeDesktopDropdown, 'desktop')}
           </Dropdown>
           <Dropdown id="services" label={labels.services} open={openDropdown === 'services'} active={isServicesPage} onToggle={toggleDesktopDropdown}>
-            <DropdownLink onNavigate={() => { recordServiceOverviewClick('desktop'); closeDesktopDropdown(); }} to={localizedPath('/sourcing-services')}>{serviceLabels.overview}</DropdownLink>
+            <DropdownLink onNavigate={() => { recordServiceOverviewClick('desktop'); closeDesktopDropdown(); }} to={localizedPath('/sourcing-services')}>{nativeNav?.overview ?? serviceLabels.overview}</DropdownLink>
             <DropdownLink onNavigate={closeDesktopDropdown} to={localizedPath('/sourcing-services/inspection-quality-control')}>{labels.qc}</DropdownLink>
             <DropdownLink onNavigate={closeDesktopDropdown} to={localizedPath('/sourcing-services/consolidation-export')}>{labels.consolidation}</DropdownLink>
             <DropdownLink onNavigate={closeDesktopDropdown} to={localizedPath('/sourcing-services/supplier-search')}>{labels.sourcing}</DropdownLink>
@@ -504,7 +519,7 @@ export default function SourcingHomepageNav({
               </div>
               <div className="border-l border-slate-200 pl-2 rtl:border-l-0 rtl:border-r rtl:pl-0 rtl:pr-2">
                 <p className="px-3 py-2 text-xs font-bold uppercase tracking-[0.08em] text-slate-500">{freightMenu.routes}</p>
-                {siteNavigation.featuredFreightCountries.map((path, index) => <DropdownLink key={path} onNavigate={closeDesktopDropdown} to={localizedPath(path)}>{freightCountryLabels[language][index]}</DropdownLink>)}
+                {siteNavigation.featuredFreightCountries.map((path, index) => <DropdownLink key={path} onNavigate={closeDesktopDropdown} to={localizedPath(path)}>{eastAsia?.labelFor(path) ?? freightCountryLabels[language][index]}</DropdownLink>)}
               </div>
             </div>
           </Dropdown>
@@ -524,7 +539,7 @@ export default function SourcingHomepageNav({
           >
             {labels.insights}
           </Link>
-          <Link onClick={closeDesktopDropdown} to={localizedPath('/about/')} aria-current={/\/about\/?$/.test(location.pathname) ? 'page' : undefined} className="whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold text-[var(--ddnz-ink)] hover:text-[var(--ddnz-purple-strong)]">{aboutCopy[language].nav}</Link>
+          <Link onClick={closeDesktopDropdown} to={localizedPath('/about/')} aria-current={/\/about\/?$/.test(location.pathname) ? 'page' : undefined} className="whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold text-[var(--ddnz-ink)] hover:text-[var(--ddnz-purple-strong)]">{nativeNav?.about ?? aboutCopy[language].nav}</Link>
         </nav>
 
         <div className={`hidden shrink-0 items-center gap-2 ${desktopVisibility} 2xl:gap-4`}>
@@ -536,17 +551,18 @@ export default function SourcingHomepageNav({
             label={(
               <>
               <Globe2 className="h-5 w-5" aria-hidden="true" />
-              {languageLabels[language]}
+              {nativeNav?.language ?? languageLabels[language]}
               </>
             )}
           >
             {languageOptions.map((item) => (
-              <a key={item} href={languageHref(item)} data-native-navigation={pageAlternates ? '' : undefined} onClick={(event) => { if (!pageAlternates && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) { event.preventDefault(); void switchLanguage(item); } }} lang={item === 'zh' ? 'zh-CN' : item} aria-current={item === language ? 'page' : undefined} className="block w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-[var(--ddnz-purple-soft)] hover:text-[var(--ddnz-purple-strong)] rtl:text-right">
+              <a key={item} href={languageHref(item)} data-native-navigation={pageAlternates ? '' : undefined} onClick={(event) => { if (!pageAlternates && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) { event.preventDefault(); void switchLanguage(item); } }} lang={item === 'zh' ? 'zh-CN' : item} aria-current={!native && item === language ? 'page' : undefined} className="block w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-[var(--ddnz-purple-soft)] hover:text-[var(--ddnz-purple-strong)] rtl:text-right">
                 {siteLanguageNames[item]}
               </a>
             ))}
             {thaiHref && <a href={thaiHref} lang="th" hrefLang="th" data-native-navigation className="block w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-[var(--ddnz-purple-soft)]">ไทย</a>}
             {vietnameseHref && <a href={vietnameseHref} lang="vi" hrefLang="vi" data-native-navigation className="block w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-[var(--ddnz-purple-soft)]">Tiếng Việt</a>}
+            {eastAsiaLinks.map(nativeEastAsia => <a key={nativeEastAsia.hrefLang} href={new URL(nativeEastAsia.href).pathname} lang={nativeEastAsia.hrefLang} hrefLang={nativeEastAsia.hrefLang} aria-current={native===nativeEastAsia.hrefLang?'page':undefined} data-native-navigation className="block w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-[var(--ddnz-purple-soft)]">{eastAsiaLanguageNames[nativeEastAsia.hrefLang]}</a>)}
           </Dropdown>
           <Link
             to={quoteHref}
@@ -568,18 +584,19 @@ export default function SourcingHomepageNav({
             const next = event.relatedTarget;
             if (next instanceof Node && !event.currentTarget.contains(next)) setMobileLanguageOpen(false);
           }}>
-            <button ref={mobileLanguageTriggerRef} type="button" aria-label={languagePrompts[language]} aria-controls="mobile-language-menu" aria-expanded={mobileLanguageOpen}
+            <button ref={mobileLanguageTriggerRef} type="button" aria-label={nativeNav?.languagePrompt ?? languagePrompts[language]} aria-controls="mobile-language-menu" aria-expanded={mobileLanguageOpen}
               className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-slate-200 px-2 text-sm font-semibold text-[var(--ddnz-purple-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)]"
               onClick={() => { closeDesktopDropdown(); setMobileOpen(false); setMobileLanguageOpen(value => !value); }}
               onKeyDown={event => { if (event.key === 'ArrowDown') { event.preventDefault(); setMobileOpen(false); setMobileLanguageOpen(true); } }}>
-              <Globe2 className="h-4 w-4 shrink-0" aria-hidden="true" /><span>{languageLabels[language]}</span>
+              <Globe2 className="h-4 w-4 shrink-0" aria-hidden="true" /><span>{nativeNav?.language ?? languageLabels[language]}</span>
             </button>
-            {mobileLanguageOpen && <div id="mobile-language-menu" className="absolute end-0 top-full z-50 mt-3 grid max-h-[calc(100dvh-100px)] w-64 max-w-[calc(100vw-2rem)] grid-cols-2 gap-1 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2 shadow-xl" aria-label={languagePrompts[language]}>
-              {languageOptions.map(item => <a key={item} href={languageHref(item)} data-native-navigation={pageAlternates ? '' : undefined} lang={item === 'zh' ? 'zh-CN' : item} dir={item === 'ar' ? 'rtl' : 'ltr'} aria-current={item === language ? 'page' : undefined}
+            {mobileLanguageOpen && <div id="mobile-language-menu" className="absolute end-0 top-full z-50 mt-3 grid max-h-[calc(100dvh-100px)] w-64 max-w-[calc(100vw-2rem)] grid-cols-2 gap-1 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2 shadow-xl" aria-label={nativeNav?.languagePrompt ?? languagePrompts[language]}>
+              {languageOptions.map(item => <a key={item} href={languageHref(item)} data-native-navigation={pageAlternates ? '' : undefined} lang={item === 'zh' ? 'zh-CN' : item} dir={item === 'ar' ? 'rtl' : 'ltr'} aria-current={!native && item === language ? 'page' : undefined}
                 onClick={event => { if (!pageAlternates && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) { event.preventDefault(); void switchLanguage(item); } }}
                 className="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)] aria-[current=page]:bg-[var(--ddnz-purple-soft)] aria-[current=page]:text-[var(--ddnz-purple-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)]">{siteLanguageNames[item]}</a>)}
               {thaiHref && <a href={thaiHref} lang="th" hrefLang="th" data-native-navigation className="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)]">ไทย</a>}
               {vietnameseHref && <a href={vietnameseHref} lang="vi" hrefLang="vi" data-native-navigation className="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)]">Tiếng Việt</a>}
+              {eastAsiaLinks.map(nativeEastAsia => <a key={nativeEastAsia.hrefLang} href={new URL(nativeEastAsia.href).pathname} lang={nativeEastAsia.hrefLang} hrefLang={nativeEastAsia.hrefLang} aria-current={native===nativeEastAsia.hrefLang?'page':undefined} data-native-navigation className="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)]">{eastAsiaLanguageNames[nativeEastAsia.hrefLang]}</a>)}
             </div>}
           </div>
         <button ref={mobileTriggerRef} type="button" className={`grid h-11 w-11 place-items-center rounded-lg text-[var(--ddnz-ink)] hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)] ${mobileVisibility}`} aria-label={mobileOpen ? labels.closeMenu : labels.openMenu} aria-controls="mobile-navigation" aria-expanded={mobileOpen} onClick={() => { setMobileLanguageOpen(false); closeDesktopDropdown(); setMobileOpen((value) => !value); }}>
@@ -592,12 +609,12 @@ export default function SourcingHomepageNav({
 
       </div>
       {mobileOpen ? (
-        <nav id="mobile-navigation" className={`absolute inset-x-0 top-full max-h-[calc(100dvh-var(--ddnz-header-height,83px))] overscroll-contain overflow-y-auto border-t border-slate-200 bg-white px-5 pb-4 pt-2 shadow-xl ${mobileVisibility}`} aria-label="Mobile navigation">
+        <nav id="mobile-navigation" className={`absolute inset-x-0 top-full max-h-[calc(100dvh-var(--ddnz-header-height,83px))] overscroll-contain overflow-y-auto border-t border-slate-200 bg-white px-5 pb-4 pt-2 shadow-xl ${mobileVisibility}`} aria-label={nativeNav ? labels.openMenu : 'Mobile navigation'}>
           <div className="mx-auto grid max-w-2xl gap-0.5">
             <Link onClick={closeMobile} aria-current={isHomePage ? 'page' : undefined} className={`rounded-lg px-3 py-3 font-semibold ${isHomePage ? 'bg-[var(--ddnz-purple-soft)] text-[var(--ddnz-purple-strong)]' : 'text-[var(--ddnz-ink)] hover:bg-[var(--ddnz-purple-soft)]'}`} to={localizedPath('/')}>{labels.home}</Link>
             <div>
               <button type="button" aria-expanded={mobileSection === 'products'} aria-controls="mobile-products-menu" onClick={() => toggleMobileSection('products')} className={`flex min-h-12 w-full items-center justify-between rounded-lg px-3 py-3 text-left font-semibold rtl:text-right ${isProductsPage ? 'bg-[var(--ddnz-purple-soft)] text-[var(--ddnz-purple-strong)]' : 'text-[var(--ddnz-ink)] hover:bg-[var(--ddnz-purple-soft)]'}`}>
-                {language==='zh'?'产品目录':language==='en'?'Products':labels.products}<ChevronDown className={`h-4 w-4 transition-transform ${mobileSection === 'products' ? 'rotate-180' : ''}`} aria-hidden="true" />
+                {native ? labels.products : language==='zh'?'产品目录':language==='en'?'Products':labels.products}<ChevronDown className={`h-4 w-4 transition-transform ${mobileSection === 'products' ? 'rotate-180' : ''}`} aria-hidden="true" />
               </button>
               {mobileSection === 'products' ? (
               <div id="mobile-products-menu" className="mb-1 ml-3 grid border-l-2 border-[var(--ddnz-purple)] pl-2 rtl:ml-0 rtl:mr-3 rtl:border-l-0 rtl:border-r-2 rtl:pl-0 rtl:pr-2">
@@ -611,7 +628,7 @@ export default function SourcingHomepageNav({
               </button>
               {mobileSection === 'services' ? (
               <div id="mobile-services-menu" className="mb-1 ml-3 grid border-l-2 border-[var(--ddnz-purple)] pl-2 rtl:ml-0 rtl:mr-3 rtl:border-l-0 rtl:border-r-2 rtl:pl-0 rtl:pr-2">
-                <Link onClick={() => { recordServiceOverviewClick('mobile'); closeMobile(); }} className="rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)]" to={localizedPath('/sourcing-services')}>{serviceLabels.overview}</Link>
+                <Link onClick={() => { recordServiceOverviewClick('mobile'); closeMobile(); }} className="rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)]" to={localizedPath('/sourcing-services')}>{nativeNav?.overview ?? serviceLabels.overview}</Link>
                 <Link onClick={closeMobile} className="rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)]" to={localizedPath('/sourcing-services/inspection-quality-control')}>{labels.qc}</Link>
                 <Link onClick={closeMobile} className="rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)]" to={localizedPath('/sourcing-services/consolidation-export')}>{labels.consolidation}</Link>
                 <Link onClick={closeMobile} className="rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)]" to={localizedPath('/sourcing-services/supplier-search')}>{labels.sourcing}</Link>
@@ -632,12 +649,12 @@ export default function SourcingHomepageNav({
                 <p className="mt-2 border-t px-3 py-2 text-xs font-bold uppercase tracking-[0.08em] text-slate-500">{freightMenu.regions}</p>
                 <FreightDestinationDirectory language={language} onNavigate={closeMobile} />
                 <p className="mt-2 border-t px-3 py-2 text-xs font-bold uppercase tracking-[0.08em] text-slate-500">{freightMenu.routes}</p>
-                {siteNavigation.featuredFreightCountries.map((path, index) => <Link key={path} onClick={closeMobile} className="rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)]" to={localizedPath(path)}>{freightCountryLabels[language][index]}</Link>)}
+                {siteNavigation.featuredFreightCountries.map((path, index) => <Link key={path} onClick={closeMobile} className="rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)]" to={localizedPath(path)}>{eastAsia?.labelFor(path) ?? freightCountryLabels[language][index]}</Link>)}
               </div>
               ) : null}
             </div>
             <Link onClick={closeMobile} aria-current={isProcessPage ? 'page' : undefined} className={`rounded-lg px-3 py-3 font-semibold ${isProcessPage ? 'bg-[var(--ddnz-purple-soft)] text-[var(--ddnz-purple-strong)]' : 'text-[var(--ddnz-ink)] hover:bg-[var(--ddnz-purple-soft)]'}`} to={processPath}>{labels.process}</Link>
-            <Link onClick={closeMobile} className="rounded-lg px-3 py-3 font-semibold text-[var(--ddnz-ink)]" to={localizedPath('/about/')}>{aboutCopy[language].nav}</Link>
+            <Link onClick={closeMobile} className="rounded-lg px-3 py-3 font-semibold text-[var(--ddnz-ink)]" to={localizedPath('/about/')}>{nativeNav?.about ?? aboutCopy[language].nav}</Link>
             <Link onClick={closeMobile} aria-current={isInsightsPage ? 'page' : undefined} className={`rounded-lg px-3 py-3 font-semibold ${isInsightsPage ? 'bg-[var(--ddnz-purple-soft)] text-[var(--ddnz-purple-strong)]' : 'text-[var(--ddnz-ink)] hover:bg-[var(--ddnz-purple-soft)]'}`} to={localizedPath('/insights')}>{labels.insights}</Link>
             <Link onClick={closeMobile} className="mt-2 inline-flex min-h-12 items-center justify-center rounded-lg bg-[var(--ddnz-action)] px-5 font-bold text-white" to={quoteHref}>{quoteLabel}</Link>
           </div>

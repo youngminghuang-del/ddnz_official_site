@@ -1,3 +1,5 @@
+import { eastAsiaSiteNativeLinks } from '../east-asia-site/routes.mjs';
+import { eastAsiaLanguageNames, eastAsiaNativeAlternate } from '../freight/east-asia-native/copy';
 import { isVietnameseAvailable, vietnameseRouteFor } from '../vietnamese-preview/routes.mjs';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, Globe2, Menu, X } from 'lucide-react';
@@ -30,13 +32,16 @@ type ThaiChromeProps = { page: string; articleAlternates?: Array<ArticleHreflang
 
 function ThaiLanguageLinks({ page, inMenu = false, articleAlternates }: ThaiChromeProps & { inMenu?: boolean }) {
   const base = thaiPreviewBasePath(page);
+  const nativeEastAsia = eastAsiaNativeAlternate(page);
+  const eastAsiaLinks = eastAsiaSiteNativeLinks(page);
+  if (nativeEastAsia && !eastAsiaLinks.some(link => link.hrefLang === nativeEastAsia.hrefLang)) eastAsiaLinks.push(nativeEastAsia);
   const vietnameseHref = isVietnameseAvailable() ? vietnameseRouteFor(base) : undefined;
   const linkClass = inMenu
     ? 'flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)] focus-visible:outline-2 focus-visible:outline-[var(--ddnz-purple)] aria-[current=page]:bg-[var(--ddnz-purple-soft)]'
     : 'underline underline-offset-4';
-  if (articleAlternates) return <>{articleAlternates.map(({ hrefLang, href }) => {
+  if (articleAlternates) return <>{[...articleAlternates, ...eastAsiaSiteNativeLinks(page)].map(({ hrefLang, href }) => {
     const lang = hrefLang === 'zh-cn' ? 'zh' : hrefLang;
-    const name = lang === 'th' ? 'ไทย' : lang === 'vi' ? 'Tiếng Việt' : lang === 'id' ? 'Bahasa Indonesia' : lang === 'pl' ? 'Polski' : siteLanguageNames[lang];
+    const name = lang === 'th' ? 'ไทย' : lang === 'vi' ? 'Tiếng Việt' : lang === 'id' ? 'Bahasa Indonesia' : lang === 'pl' ? 'Polski' : eastAsiaLanguageNames[lang] || siteLanguageNames[lang as keyof typeof siteLanguageNames];
     const path = new URL(href).pathname;
     return <a key={hrefLang} href={path} hrefLang={hrefLang} lang={hrefLang} className={linkClass}
       aria-current={path === page ? 'page' : undefined} data-native-navigation>{name}</a>;
@@ -48,6 +53,7 @@ function ThaiLanguageLinks({ page, inMenu = false, articleAlternates }: ThaiChro
     })}
     <a className={linkClass} href={page} aria-current="page" lang="th" hrefLang="th" data-native-navigation>ไทย</a>
     {vietnameseHref && <a className={linkClass} href={vietnameseHref} lang="vi" hrefLang="vi" data-native-navigation>Tiếng Việt</a>}
+    {eastAsiaLinks.map(nativeEastAsia => <a key={nativeEastAsia.hrefLang} className={linkClass} href={new URL(nativeEastAsia.href).pathname} hrefLang={nativeEastAsia.hrefLang} lang={nativeEastAsia.hrefLang} data-native-navigation>{eastAsiaLanguageNames[nativeEastAsia.hrefLang]}</a>)}
   </>;
 }
 

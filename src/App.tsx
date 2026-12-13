@@ -15,6 +15,10 @@ import { HelmetProvider } from 'react-helmet-async';
 import { includesThaiPreview, isThaiPreviewEnabled } from './features/thai-preview/availability';
 import { thaiRoutes } from './features/thai-preview/routes.mjs';
 import { isVietnameseAvailable, isVietnameseReleaseEnabled, vietnameseRouteFor } from './features/vietnamese-preview/routes.mjs';
+import { eastAsiaCountries, eastAsiaNativePath, eastAsiaNativeRoute } from './features/freight/east-asia-native/copy';
+import { eastAsiaSiteBases, eastAsiaSitePath, eastAsiaSiteRoute } from './features/east-asia-site/routes.mjs';
+const EastAsiaSitePage = preparablePage(() => import('./features/east-asia-site/EastAsiaSitePage'));
+const EastAsiaNativePage = preparablePage(() => import('./features/freight/east-asia-native/EastAsiaNativePage'));
 const CandidateFreightPage = preparablePage(() => import('./features/freight/candidate-markets/CandidatePage'));
 import { chicagoLocaleFor, chicagoLocales, chicagoLocalPath } from './features/freight/candidate-markets/chicagoCopy';
 import { lanePaths, usLaneLocales, usLaneRoute, usLocalePath } from './features/freight/us-lanes/routes.mjs';
@@ -404,6 +408,8 @@ function SkipToMainContent() {
     });
   };
 
+  if (eastAsiaNativeRoute(location.pathname) || eastAsiaSiteRoute(location.pathname)) return null;
+
   return (
     <a className="ddnz-skip-link" href={`#${targetId}`} onClick={focusMainContent}>
       {skipLinkCopy[language] || skipLinkCopy.en}
@@ -473,6 +479,8 @@ function GlobalConversionTracker() {
 // Keep the generated HTML in place until the initial route can render synchronously.
 export function preparePrerenderedRoute(pathname: string) {
   const route = pathname.replace(/\/+$/, '');
+  if (eastAsiaSiteRoute(route)) return EastAsiaSitePage.prepare();
+  if (eastAsiaNativeRoute(route)) return EastAsiaNativePage.prepare();
   if (chicagoLocaleFor(route)) return ChicagoWarehousePage.prepare();
   if (usLaneRoute(route)) return UsLanePage.prepare();
   if (VietnamesePage && /^\/vi(?:\/|$)/.test(route) && vietnameseRouteFor(route)) return VietnamesePage.prepare();
@@ -499,6 +507,7 @@ const VietnamesePage = isVietnameseReleaseEnabled() || import.meta.env.VITE_DDNZ
 export default function App() {
   const initialPath = typeof window === 'undefined' ? '' : window.location.pathname;
   const initialUsLane = usLaneRoute(initialPath);
+  const initialNativeCountry = eastAsiaNativeRoute(initialPath) || eastAsiaSiteRoute(initialPath);
   const initialFreightLocale = initialUsLane?.locale ?? chicagoLocaleFor(initialPath);
   if (initialFreightLocale === 'th' || initialFreightLocale === 'vi') {
     return <HelmetProvider><LanguageProvider initialLanguage="en" syncBrowser={false}>
@@ -517,7 +526,7 @@ export default function App() {
   }
   return (
     <HelmetProvider>
-      <LanguageProvider>
+      <LanguageProvider initialLanguage={initialNativeCountry ? 'en' : undefined} syncBrowser={!initialNativeCountry}>
         <Router>
           <InternalPageNavigation />
           <SkipToMainContent />
@@ -536,6 +545,8 @@ export default function App() {
             }))}
             {chicagoLocales.map(locale =>
               <Route key={locale} path={chicagoLocalPath(locale)} element={<ChicagoWarehousePage />} />)}
+            {eastAsiaSiteBases.flatMap(base => ["ja","ko"].filter(locale => eastAsiaSiteRoute(eastAsiaSitePath(locale,base))).map(locale => <Route key={locale+base} path={eastAsiaSitePath(locale,base)} element={<EastAsiaSitePage/>}/>))}
+            {eastAsiaCountries.map(country => <Route key={country} path={eastAsiaNativePath(country)} element={<EastAsiaNativePage />} />)}
             {candidateSlugs.flatMap(country => candidateLocalesFor(country).map(locale => {
               const path = candidatePath(country,locale);
               return <Route key={path} path={path} element={<CandidateFreightPage />} />;

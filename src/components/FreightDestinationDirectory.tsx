@@ -1,3 +1,6 @@
+import { useEastAsiaHomepage, eastAsiaHomePath } from '../features/east-asia-site/homeLocale';
+import { eastAsiaRegionName, type FreightHomeRegion } from '../features/east-asia-site/homeFreightCopy';
+import { eastAsiaHomeNav } from '../features/east-asia-site/homeNavCopy';
 import { useId, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
@@ -14,10 +17,15 @@ const linkClass = 'block min-h-11 rounded-lg px-3 py-2.5 text-sm font-medium tex
 export default function FreightDestinationDirectory({ language, onNavigate }: { language: FreightDirectoryLanguage; onNavigate?: () => void }) {
   const [expanded, setExpanded] = useState<string | null>(null);
   const instanceId = useId();
-  const locale = language === 'zh' ? 'zh-CN' : language;
+  const native = useEastAsiaHomepage();
+  const locale = native?.locale ?? (language === 'zh' ? 'zh-CN' : language);
   const names = new Intl.DisplayNames([locale], { type: 'region' });
 
   const hrefFor = (path: string) => {
+    if (native) {
+      const href = eastAsiaHomePath(native.locale,path);
+      return href.startsWith('/'+native.locale+'/') ? href : undefined;
+    }
     if (language === 'th') return thaiPreviewDestination(path);
     if (language === 'vi') return vietnameseRouteFor(path);
     return supportedNavigationLanguages(path).includes(language) ? navigationPath(path, language) : undefined;
@@ -40,7 +48,8 @@ export default function FreightDestinationDirectory({ language, onNavigate }: { 
       });
       if (!overviewHref && countries.length === 0) return null;
       const panelId = `${instanceId}-${group.id}`;
-      const region = freightRegionName(group.id, language);
+      const region = (native && eastAsiaRegionName(native.locale,group.id as FreightHomeRegion)) || freightRegionName(group.id, language);
+      const overviewLabel = native ? eastAsiaHomeNav[native.locale].selectRegion : regionOverviewLabels[language];
       return <div key={group.id}>
         <button type="button" aria-expanded={open} aria-controls={panelId}
           onClick={() => setExpanded(open ? null : group.id)}
@@ -49,15 +58,15 @@ export default function FreightDestinationDirectory({ language, onNavigate }: { 
           <ChevronDown aria-hidden="true" className={`h-4 w-4 shrink-0 ${open ? 'rotate-180' : ''}`} />
         </button>
         <div id={panelId} hidden={!open} className="ms-3 mb-2 border-s border-slate-200 ps-2">
-          {overviewHref && renderLink(overviewHref, <>{regionOverviewLabels[language]} <span aria-hidden="true">↗</span></>,
-            `${regionOverviewLabels[language]} · ${region}`)}
+          {overviewHref && renderLink(overviewHref, <>{overviewLabel} <span aria-hidden="true">↗</span></>,
+            `${overviewLabel} · ${region}`)}
           {open && <div className={countries.length > 5 ? 'grid grid-cols-2 gap-x-1 [overflow-wrap:anywhere]' : undefined}>
             {countries.map(({ href, iso }) => renderLink(href, names.of(iso)))}
           </div>}
           {open && group.id === 'north-america' &&
             <div className="mt-1 border-t border-slate-200 pt-2" data-us-lane-directory>
-              <p className="px-3 text-xs font-semibold text-slate-600">{usLaneUi[language].usRoutes}</p>
-              {getUsLaneNav(language).map(({ href, label }) => renderLink(href, label))}
+              <p className="px-3 text-xs font-semibold text-slate-600">{native ? eastAsiaHomeNav[native.locale].usLanes : usLaneUi[language].usRoutes}</p>
+              {getUsLaneNav(language).map(({ href, label }) => native ? renderLink(eastAsiaHomePath(native.locale,href),native.labelFor(href) ?? label) : renderLink(href,label))}
             </div>}
         </div>
       </div>;
