@@ -145,8 +145,9 @@ export default function RegionContent({ region, locale }: { region: RegionId; lo
       <div className="mt-8 border-t border-[#dedde1]">{data.countries.map((country, index) => {
         const countryName = locale === 'en' || locale === 'zh' || locale === 'es'
           ? country.name[locale] : displayNames.of(countryIso[country.slug]) || country.name.en;
-        const focus = handover?.text.focus[country.slug] ?? (locale === 'en' || locale === 'zh' || locale === 'es' ? country.focus[locale] : c.countryPrompt);
-        return <a className="freight-country" key={country.slug} href={`${countryPrefix}/shipping-from-china-to-${country.slug}/`}><span className="font-mono text-[#8c7398]">{String(index + 1).padStart(2, '0')}</span><h3>{countryName}</h3><p>{focus}{englishGuideLabel && <small className="freight-english-guide">{englishGuideLabel}</small>}</p><span className="freight-arrow" aria-hidden="true">↗</span></a>;
+        const nigeriaEntry = region === 'west-africa' && locale === 'en' && country.slug === 'nigeria';
+        const focus = nigeriaEntry ? 'Compare LCL groupage, full containers and pickup or delivery in Lagos.' : (handover?.text.focus[country.slug] ?? (locale === 'en' || locale === 'zh' || locale === 'es' ? country.focus[locale] : c.countryPrompt));
+        return <a className="freight-country" key={country.slug} href={`${countryPrefix}/shipping-from-china-to-${country.slug}/`}><span className="font-mono text-[#8c7398]">{String(index + 1).padStart(2, '0')}</span><h3>{nigeriaEntry ? 'Nigeria freight via Lagos' : countryName}</h3><p>{focus}{englishGuideLabel && <small className="freight-english-guide">{englishGuideLabel}</small>}</p><span className="freight-arrow" aria-hidden="true">↗</span></a>;
       })}
       {regionCountry && (
         <a className="freight-country" href={candidatePath(regionCountry, locale)}>

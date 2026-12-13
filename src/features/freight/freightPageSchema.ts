@@ -3,7 +3,9 @@ import type { SiteLocale } from '../east-asia-site/content';
 import { eastAsiaSiteSchema } from '../east-asia-site/schema';
 import { eastAsiaNativeRoute, eastAsiaSchema } from './east-asia-native/copy';
 import { southConeChineseBuyer } from './southConeChineseBuyer';
-import { usedGoodsBuyerCopy } from './usedGoodsBuyerCopy';
+import { indiaEnglishFreight, usedGoodsBuyerCopy } from './usedGoodsBuyerCopy';
+import { CENTRAL_ASIA_DATA } from './centralAsiaCountryData';
+import marketStories from './marketStories.json';
 import { authoredRegionHandover } from './authoredRegionHandover';
 import {isCandidate,candidateInfo,candidateLocale,candidateSchema,candidateTrail,type CandidateLocale} from './candidate-markets/model';
 import { centralAsiaHeadline, centralAsiaIntro } from './centralAsiaOverviewIntro';
@@ -43,6 +45,15 @@ export function freightPageInfo(path:string,language?:string){
  if(slug==='central-africa'){const x=centralAfricaCopy[locale as keyof typeof centralAfricaCopy];return {slug,locale,prefix,name:x.name,url:`${origin}${prefix}/${last}/`,title:x.title+' | DDNZ Global',description:x.intro,language:locale==='zh'?'zh-CN':locale};}
  if(slug==='central-america'||slug==='europe'){const x=marketRegions[slug][locale as keyof typeof marketRegions.europe];return {slug,locale,prefix,name:x.name,url:`${origin}${prefix}/${last}/`,title:x.title+' | DDNZ Global',description:x.intro,language:locale==='zh'?'zh-CN':locale};}
  const name=freightCountries[slug]?new Intl.DisplayNames([locale==='zh'?'zh-CN':locale],{type:'region'}).of(freightCountries[slug])!:c[2+Object.keys(freightRegions).indexOf(slug)];
+ if (locale==='en' && (slug==='india' || slug==='nigeria')) {
+  const title = slug==='india' ? indiaEnglishFreight.title+' | DDNZ' : marketStories.nigeria.title;
+  const description = slug==='india' ? indiaEnglishFreight.description : marketStories.nigeria.desc;
+  return {slug,locale,prefix,name,url:`${origin}${prefix}/${last}/`,title,description,language:locale};
+ }
+ if (slug==='kazakhstan' && locale==='ru') {
+  const {seoTitle:title,seoDesc:description}=CENTRAL_ASIA_DATA.kazakhstan.ru;
+  return {slug,locale,prefix,name,url:`${origin}${prefix}/${last}/`,title,description,language:locale};
+ }
  const authoredBuyer=usedGoodsBuyerCopy(slug,locale) ?? southConeChineseBuyer(slug,locale);
  if (authoredBuyer) return {slug,locale,prefix,name,url:`${origin}${prefix}/${last}/`,title:authoredBuyer.title+' | DDNZ Global',description:authoredBuyer.description,language:locale==='zh'?'zh-CN':locale};
  const chineseRouteIntro = locale === 'zh' && (slug === 'russia' || slug === 'turkmenistan')
@@ -52,15 +63,12 @@ export function freightPageInfo(path:string,language?:string){
   return {slug,locale,prefix,name,url:`${origin}${prefix}/${last}/`,title:chineseRouteIntro.headline+' | DDNZ',description:chineseRouteIntro.subheadline,language:'zh-CN'};
  }
  const isRussiaRu = slug === 'russia' && locale === 'ru';
- const isKazakhstanRu = slug === 'kazakhstan' && locale === 'ru';
  const destination=destinationForm(freightCountries[slug]||slug,locale,name);
  const localized = getCountryFreightCopy(slug, locale);
  if (localized) {
   return {slug,locale,prefix,name,url:`${origin}${prefix}/${last}/`,title:localized.headline+' | DDNZ',description:localized.description??localized.subheadline,language:locale};
  }
- const description = isKazakhstanRu
-  ? 'Автоперевозки и доставка грузов по железной дороге из Китая в Казахстан. Укажите маршрут и параметры груза, чтобы запросить расчёт стоимости у Heaven Born.'
-  : isRussiaRu
+ const description = isRussiaRu
    ? 'Сравните способы доставки из Китая в Россию и ориентировочные сроки. Укажите груз и адрес, чтобы уточнить стоимость и условия DDP или DAP.'
    : locale === 'ru' && (slug === 'tajikistan' || slug === 'turkmenistan')
     ? resolveEurasiaIntro(slug, locale)!.subheadline
@@ -88,6 +96,6 @@ export function freightPageSchema(path:string,language?:string){
  const centralAsiaLocale = p.locale as keyof typeof centralAsiaIntro;
  const isCentralAsia = p.slug === 'central-asia';
  const page={...(trail.length ? {breadcrumb:{'@id':p.url+'#breadcrumb'}} : {}),'@type':freightRegions[p.slug]?'CollectionPage':'WebPage','@id':p.url,url:p.url,name:isCentralAsia ? centralAsiaHeadline[centralAsiaLocale] : p.slug === 'europe' ? marketRegions.europe[p.locale as keyof typeof marketRegions.europe].title : p.title,description:isCentralAsia ? centralAsiaIntro[centralAsiaLocale] : p.description,inLanguage:p.language,mainEntity:{'@id':p.url+(freightRegions[p.slug]?'#destinations':'#service')}};
- const entity=freightRegions[p.slug]?{'@type':'ItemList','@id':p.url+'#destinations',itemListElement:freightRegions[p.slug].map((slug,i)=>({'@type':'ListItem',position:i+1,name:new Intl.DisplayNames([p.locale==='zh'?'zh-CN':p.locale],{type:'region'}).of(freightCountries[slug]),url:`${origin}${p.prefix}/shipping-from-china-to-${slug}/`}))}:{'@type':'Service','@id':p.url+'#service',url:p.url,name:hero?.headline ?? usedGoodsBuyerCopy(p.slug,p.locale)?.title ?? southConeChineseBuyer(p.slug,p.locale)?.title ?? p.title.replace(' | DDNZ',''),description:hero?.subheadline ?? p.description,serviceType:isLatinDoorMarket(p.slug)?scenarioCopy[p.locale as CandidateLocale][p.slug==='ecuador'?'door':'port']:({en:'Freight route planning and shipment coordination',zh:'货运线路规划与运输协调',es:'Planificación de rutas y coordinación de envíos',pt:'Planejamento de rotas e coordenação de remessas',fr:'Planification des itinéraires et coordination du fret',ru:'Планирование маршрутов и координация перевозок',ar:'تخطيط مسارات الشحن وتنسيق النقل',tr:'Yük güzergâhı planlama ve sevkiyat koordinasyonu'} as Record<string,string>)[p.locale],areaServed:{'@type':'Country',name:p.name,identifier:isLatinDoorMarket(p.slug)?latinDoorMarkets[p.slug].iso:freightCountries[p.slug]},provider:{'@type':'Organization','@id':origin+'/#heaven-born',name:p.locale==='zh'?COMPANY.freightZh:COMPANY.freightEn},mainEntityOfPage:{'@id':p.url}};
+ const entity=freightRegions[p.slug]?{'@type':'ItemList','@id':p.url+'#destinations',itemListElement:freightRegions[p.slug].map((slug,i)=>({'@type':'ListItem',position:i+1,name:new Intl.DisplayNames([p.locale==='zh'?'zh-CN':p.locale],{type:'region'}).of(freightCountries[slug]),url:`${origin}${p.prefix}/shipping-from-china-to-${slug}/`}))}:{'@type':'Service','@id':p.url+'#service',url:p.url,name:hero?.headline ?? (p.locale==='en' ? (p.slug==='india' ? indiaEnglishFreight.heading : p.slug==='nigeria' ? marketStories.nigeria.heading : undefined) : undefined) ?? usedGoodsBuyerCopy(p.slug,p.locale)?.title ?? southConeChineseBuyer(p.slug,p.locale)?.title ?? p.title.replace(' | DDNZ',''),description:hero?.subheadline ?? p.description,serviceType:isLatinDoorMarket(p.slug)?scenarioCopy[p.locale as CandidateLocale][p.slug==='ecuador'?'door':'port']:({en:'Freight route planning and shipment coordination',zh:'货运线路规划与运输协调',es:'Planificación de rutas y coordinación de envíos',pt:'Planejamento de rotas e coordenação de remessas',fr:'Planification des itinéraires et coordination du fret',ru:'Планирование маршрутов и координация перевозок',ar:'تخطيط مسارات الشحن وتنسيق النقل',tr:'Yük güzergâhı planlama ve sevkiyat koordinasyonu'} as Record<string,string>)[p.locale],areaServed:{'@type':'Country',name:p.name,identifier:isLatinDoorMarket(p.slug)?latinDoorMarkets[p.slug].iso:freightCountries[p.slug]},provider:{'@type':'Organization','@id':origin+'/#heaven-born',name:p.locale==='zh'?COMPANY.freightZh:COMPANY.freightEn},mainEntityOfPage:{'@id':p.url}};
  return {'@context':'https://schema.org','@graph':[page,entity,...(trail.length ? [{'@type':'BreadcrumbList','@id':p.url+'#breadcrumb',itemListElement:trail.map((item,i)=>({'@type':'ListItem',position:i+1,name:item.name,item:origin+item.path}))}] : [])]};
 }

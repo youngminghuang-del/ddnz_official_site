@@ -20,7 +20,7 @@ export function MarketFreightContent({country,locale='en'}: {country: MarketCoun
     <header className="market-hero market-wrap">
       <div><a className="market-back" href={`/shipping-from-china-to-${peru ? 'latin-america' : 'west-africa'}/`}>← {peru ? 'Latin America' : 'West Africa'} freight</a>
         <p className="freight-kicker">CHINA → {destination.toUpperCase()}</p><h1>{data.heading}</h1>
-        <ReactMarkdown>{data.intro}</ReactMarkdown><a className="freight-cta" href={quote}>{data.action} ↗</a>
+        <ReactMarkdown>{data.intro}</ReactMarkdown><a className="freight-cta" href={peru ? quote : "#freight-transit-reference"}>{data.action} {peru ? "↗" : "↓"}</a>
       </div>
       <aside className="market-plan"><p className="freight-kicker">BEFORE THE QUOTE</p><h2>One brief. An agreed handover.</h2><ol>
         <li><b>01 / Cargo</b><span>{peru ? 'Pallet dimensions, gross weight and stackability.' : 'Every supplier, package count and cargo-ready date.'}</span></li>

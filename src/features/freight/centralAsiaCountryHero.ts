@@ -27,8 +27,8 @@ export function centralAsiaCountryHero(country: string, locale: string) {
   }
   if (country === 'kazakhstan' && locale === 'ru') {
     return {
-      headline: 'Грузоперевозки из Китая в Казахстан',
-      subheadline: 'Автоперевозки и доставка по железной дороге. Heaven Born уточнит стоимость и подскажет, какие документы подготовить.',
+      headline: 'Доставка из Китая в Казахстан',
+      subheadline: 'Сравните доставку по железной дороге до терминала в Алматы и автоперевозку до склада в Алматы или Астане. Heaven Born уточнит расходы и сроки до выбранной точки приёмки.',
     };
   }
   if (country === 'tajikistan' && locale === 'ru') {

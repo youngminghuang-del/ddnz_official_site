@@ -497,6 +497,7 @@ export default function ShippingCentralAsia() {
                   <span>{isKazakhstanRu || showDirectQuote ? 'Запросить расчёт стоимости' : t('heroCta')}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
+                {isKazakhstanRu && <a className="mt-3 ml-0 inline-flex min-h-11 items-center text-sm font-bold text-white underline underline-offset-4 sm:ml-4" href="#freight-transit-reference">Сравнить варианты доставки ↓</a>}
                 {(isKazakhstanRu || showDirectQuote) && <p className="mt-3 max-w-[50ch] text-sm leading-relaxed text-slate-200">
                   Для расчёта укажите города отправления и назначения, тип груза, вес и объём.
                 </p>}

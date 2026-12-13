@@ -15,7 +15,7 @@ import UsedGoodsPortMap from './UsedGoodsPortMap';
 import {buildQuoteHref} from '../../lib/quoteLinks';
 import {quoteLinkProps} from '../../lib/quoteLinkPolicy.mjs';
 import {FreightPhotoStory} from './FreightPhotoStory';
-import {usedGoodsBuyerCopy} from './usedGoodsBuyerCopy';
+import {indiaEnglishFreight, usedGoodsBuyerCopy} from './usedGoodsBuyerCopy';
 
 type UsedGoodsLocale = GulfLocale | 'th' | 'vi';
 const copy = {...existingCopy,th:usedGoodsThai,vi:vietnameseUsedGoods};
@@ -79,6 +79,7 @@ const destinationForms:Partial<Record<UsedGoodsLocale,string[]>>={
 };
 function destinationName(country:UsedGoodsCountry,locale:UsedGoodsLocale){const i=usedGoodsCountries.indexOf(country);return destinationForms[locale]?.[i]??copy[locale].countries[i];}
 export function usedGoodsMetadata(country:UsedGoodsCountry,locale:UsedGoodsLocale='en'){
+ if (country==='india' && locale==='en') return {...indiaEnglishFreight,title:indiaEnglishFreight.title+' | DDNZ'};
  if(locale==='vi'){const c=vietnameseUsedGoodsDestinations[country];return {title:c.title+' | DDNZ Global',description:c.intro,heading:c.title};}
  if(locale==='th'){const c=usedGoodsThaiDestinations[country];return {title:c.title+' | DDNZ Global',description:c.intro,heading:c.title};}
  const d=copy[locale], authored=usedGoodsBuyerCopy(country,locale);
@@ -101,6 +102,7 @@ export function vietnameseUsedGoodsTrail(country:UsedGoodsCountry) {
 }
 export default function UsedGoodsContent({country,locale='en',resources=usedGoodsResources[country]}:{country:UsedGoodsCountry;locale?:UsedGoodsLocale;resources?:UsedGoodsResource[]}){
  const d=copy[locale],u=d.ui,i=usedGoodsCountries.indexOf(country),m=media[country],meta=usedGoodsMetadata(country,locale);
+ const indiaEn=country==='india' && locale==='en';
  const thai=locale==='th',vi=locale==='vi',localized=thai||vi;
  const profile=vi ? vietnameseUsedGoodsDestinations[country] : usedGoodsThaiDestinations[country];
  const prefix=vi ? '/vi' : thai ? '/th' : gulfLanguagePrefix(locale);
@@ -123,7 +125,7 @@ export default function UsedGoodsContent({country,locale='en',resources=usedGood
   {vietnameseUsedGoodsTrail(country).map(({name,path},n)=><Fragment key={path}>{n>0&&<span aria-hidden="true"> / </span>}
     {n===2?<span aria-current="page">{name}</span>:<a href={path}>{name}</a>}
   </Fragment>)}
- </nav> : thai && <ThaiBreadcrumbs route={thaiUsedGoodsRoutes[country]} className="gulf-breadcrumb" />}<header className="used-hero"><div className="used-hero-copy"><p className="used-kicker">{u.china} → <bdi>{d.countries[i]}</bdi></p><h1>{meta.heading}</h1><p>{localized?profile.intro:authored?.subtitle ?? d.intro}</p><a className="used-cta" {...(headlineQuote ?? {href:quote})}>{u.request} ↗</a></div><figure className="used-hero-image"><img src={root+m.hero} alt={u[m.heroLabel]} fetchPriority="high"/><figcaption><span>{u.record}</span><strong>{u[m.heroLabel]}</strong></figcaption></figure></header>
+ </nav> : thai && <ThaiBreadcrumbs route={thaiUsedGoodsRoutes[country]} className="gulf-breadcrumb" />}<header className="used-hero"><div className="used-hero-copy"><p className="used-kicker">{u.china} → <bdi>{d.countries[i]}</bdi></p><h1>{meta.heading}</h1><p>{indiaEn ? indiaEnglishFreight.intro : localized ? profile.intro : authored?.subtitle ?? d.intro}</p>{indiaEn ? <a className="used-cta" href="#freight-transit-reference">Compare FCL and LCL quotes ↓</a> : <a className="used-cta" {...(headlineQuote ?? {href:quote})}>{u.request} ↗</a>}</div><figure className="used-hero-image"><img src={root+m.hero} alt={u[m.heroLabel]} fetchPriority="high"/><figcaption><span>{u.record}</span><strong>{u[m.heroLabel]}</strong></figcaption></figure></header>
  {localized ? <section className="used-section"><h2>{vi?'So chi phí nhận ở cảng và giao tận nơi':'เทียบค่าถึงท่ากับส่งถึงที่'}</h2><p>{profile.arrival}</p>
    <div className="freight-region-actions">{profile.options.map((label,n)=><a key={label} className="used-cta" {...quoteLinkProps(quotePath+'?'+new URLSearchParams({leadGoal:'Freight Export',source:'country_cargo_planning',destinationText:n===0?profile.name+' · '+profile.port:profile.name,notes:profile.arrival,deliveryScope:n===0?'terminal':'door',freightRoute:'1'}))}>{label} ↗</a>)}</div>
  </section> : <RoutePlanningDepth country={country} locale={locale}/>}
