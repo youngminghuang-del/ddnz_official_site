@@ -979,7 +979,9 @@ function injectSeoMeta(
     return `${completeText.trim()}…`;
   };
 
-  const optimizedDesc = lang === 'th' && relPath.replace(/\/+$/, '') === "blog/zhongshan-guzhen-lighting-thailand-lcl-cutoff"
+  const optimizedDesc = lang === 'en' && relPath.replace(/\/+$/, '') === "blog/la-long-beach-port-congestion-chicago-rail-december-2026"
+    ? "See the December 11 LA and Long Beach rail backlog and track a Yantian container through customs clearance, duty payment and Chicago pickup."
+    : lang === 'th' && relPath.replace(/\/+$/, '') === "blog/zhongshan-guzhen-lighting-thailand-lcl-cutoff"
     ? "เมื่อโป๊ะแก้วจากกู่เจิ้นไม่ทันปิดรับสินค้า ดูว่าโคมไหนติดตั้งได้ก่อน และเทียบค่าระวางขั้นต่ำกับราคาส่งถึงโรงแรมในไทยแบบรวมภาษี"
     : lang === 'th' && relPath.replace(/\/+$/, '') === "blog/dongguan-changan-hardware-thailand-lcl-invoice"
     ? "ดูวิธีแยกขายึดเหล็กกับสลักเกลียวใน CI จากฉางอาน ตงกวน และใช้สเปก ราคา PL และที่อยู่ผู้รับขอราคาส่งถึงไทยแบบรวมภาษี"

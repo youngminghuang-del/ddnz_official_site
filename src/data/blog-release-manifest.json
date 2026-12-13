@@ -753,6 +753,30 @@
         "image-assembly": "ภาพถ่ายจริงจากโรงงานผลิตโคมไฟ",
         "image-packing": "ภาพถ่ายจริงจากโรงงานผลิตโคมไฟ"
       }
+    },
+    {
+      "slug": "la-long-beach-port-congestion-chicago-rail-december-2026",
+      "canonical": "https://www.ddnzglobal.com/blog/la-long-beach-port-congestion-chicago-rail-december-2026/",
+      "language": "en",
+      "notion_page_id": "435eac33-2618-8150-9743-e09bf8ed3862",
+      "release_file": "src/data/laLongBeachChicagoRailRelease.json",
+      "schema_file": "src/data/la-long-beach-port-congestion-chicago-rail-december-2026-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/la-long-beach-port-congestion-chicago-rail-december-2026/port-of-los-angeles-container-ships.webp",
+      "images": [
+        "/images/posts/la-long-beach-port-congestion-chicago-rail-december-2026/port-of-los-angeles-container-ships.webp",
+        "/images/posts/la-long-beach-port-congestion-chicago-rail-december-2026/long-beach-container-rail-transfer.webp",
+        "/images/posts/la-long-beach-port-congestion-chicago-rail-december-2026/chicago-corwith-intermodal-yard.webp"
+      ],
+      "faq_count": 4,
+      "item_list_count": 3,
+      "image_captions": {
+        "image-cover": "Port of Los Angeles, 2021 · Downtowngal / CC BY-SA 4.0",
+        "image-rail-transfer": "Long Beach rail loading, late 2005 or early 2006 · Williamborg / CC BY-SA 3.0",
+        "image-chicago-ramp": "Chicago’s Corwith intermodal yard, 2015 · Alfred Twu / CC0 1.0"
+      }
     }
   ]
 }
