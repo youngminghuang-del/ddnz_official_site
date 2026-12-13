@@ -1,3 +1,4 @@
+import { eastAsiaFactory } from '../east-asia-site/homeCopy';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import { thaiFactoryCopy } from '../thai-preview/copy';
@@ -9,13 +10,15 @@ import './home-factory-gallery.css';
 const media = '/media/home-factory-gallery/';
 const photos = factoryPhotos.filter(photo => photo.id === '02' || photo.id === '12');
 
-export default function HomeFactoryGallery({ language }: { language: FactoryHomeLanguage }) {
+export default function HomeFactoryGallery({ language }: { language: FactoryHomeLanguage | 'ja' | 'ko' }) {
   const section = useRef<HTMLElement>(null);
   const zoom = useRef<HTMLDialogElement>(null);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const [active, setActive] = useState<number | null>(null);
-  const controls = language === 'th' ? thaiFactoryCopy : language === 'vi' ? vietnameseFactory : factoryGalleryCopy[language];
-  const copy = factoryEvidenceCopy[language];
+  const native = language === 'ja' || language === 'ko' ? eastAsiaFactory[language] : undefined;
+  const fallback = language === 'ja' || language === 'ko' ? 'en' : language;
+  const controls = native?.controls ?? (fallback === 'th' ? thaiFactoryCopy : fallback === 'vi' ? vietnameseFactory : factoryGalleryCopy[fallback]);
+  const copy = native ?? factoryEvidenceCopy[fallback];
   const prefix = language === 'en' ? '' : `/${language === 'zh' ? 'zh-cn' : language}`;
   const rtl = language === 'ar';
   const number = new Intl.NumberFormat(rtl ? 'ar-u-nu-arab' : language);

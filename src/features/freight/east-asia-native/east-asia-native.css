@@ -1,0 +1,94 @@
+.native-east-asia-header {
+  position: relative;
+  z-index: 5;
+  background: #fff;
+  border-bottom: 1px solid #dbe3ec;
+}
+.native-east-asia-header-inner, .native-east-asia-footer {
+  width: min(100% - 2.5rem, 78rem);
+  margin-inline: auto;
+}
+.native-east-asia-header-inner, .native-east-asia-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.native-east-asia-header-inner { min-height: 80px; }
+.native-east-asia-header-inner > a { display: block; width: clamp(10rem, 26vw, 17rem); }
+.native-east-asia-header-actions details { position: relative; }
+.native-east-asia-header-actions summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .5rem .75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: .5rem;
+  white-space: nowrap;
+  color: #502477;
+  cursor: pointer;
+}
+.native-east-asia-header-actions nav {
+  position: absolute;
+  inset: 100% 0 auto auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(6rem, 1fr));
+  gap: .25rem;
+  padding: .6rem;
+  margin-top: .4rem;
+  background: #fff;
+  border: 1px solid #dbe3ec;
+  border-radius: .65rem;
+  box-shadow: 0 12px 30px #10253c26;
+}
+.native-east-asia-header-actions nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .5rem;
+  border-radius: .4rem;
+}
+.native-east-asia a[aria-current="page"] { font-weight: 700; }
+.native-east-asia-header-actions nav a:hover, .native-east-asia-header-actions nav a[aria-current="page"] { background: #f2ebf7; }
+.native-header-quote { color: #502477; font-weight: 700; }
+.native-east-asia .gulf-eyebrow, .native-east-asia .gulf-cta, .native-east-asia .gulf-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+.native-east-asia .gulf-lede { overflow-wrap: anywhere; }
+.native-east-asia .candidate-mode-grid { margin-top: 1.5rem; }
+.native-east-asia .candidate-mode-grid article > svg { color: #a4361f; margin-bottom: .7rem; }
+.native-east-asia-quote {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+.native-east-asia-quote form { background: #f0ecf5; padding: clamp(1rem, 3vw, 2rem); border-radius: .85rem; }
+.native-east-asia-quote fieldset { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.native-east-asia-quote label { display: grid; gap: .45rem; font-weight: 650; }
+.native-east-asia-quote label:has(textarea), .native-quote-next { grid-column: 1 / -1; }
+.native-east-asia-quote input, .native-east-asia-quote select, .native-east-asia-quote textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: .6rem .7rem;
+  background: #fff;
+  color: #10253c;
+  border: 1px solid #899cb1;
+  border-radius: .45rem;
+  font: inherit;
+  font-weight: 400;
+}
+.native-east-asia :is(a, button, input, select, summary, textarea):focus-visible { outline: 2px solid #602888; outline-offset: 3px; }
+.native-quote-next p { font-size: .9rem; margin: .65rem 0 0; }
+.native-east-asia-footer { padding: 1.5rem 0 2rem; border-top: 1px solid #dbe3ec; color: #40546b; }
+.native-east-asia-footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.native-east-asia-footer a { text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 700px) {
+  .native-header-quote { display: none; }
+  .native-east-asia-quote, .native-east-asia-quote fieldset { grid-template-columns: minmax(0, 1fr); }
+  .native-east-asia-header-inner { min-height: 68px; }
+}
+.native-east-asia .gulf-hero h1 { text-wrap: balance; }
+.native-east-asia[lang="ko"] :is(h1, h2, h3, p) { word-break: keep-all; overflow-wrap: anywhere; }

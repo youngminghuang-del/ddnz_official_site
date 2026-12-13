@@ -1,3 +1,7 @@
+import { eastAsiaSiteRoute } from '../east-asia-site/routes.mjs';
+import type { SiteLocale } from '../east-asia-site/content';
+import { eastAsiaSiteSchema } from '../east-asia-site/schema';
+import { eastAsiaNativeRoute, eastAsiaSchema } from './east-asia-native/copy';
 import { southConeChineseBuyer } from './southConeChineseBuyer';
 import { usedGoodsBuyerCopy } from './usedGoodsBuyerCopy';
 import { authoredRegionHandover } from './authoredRegionHandover';
@@ -19,6 +23,8 @@ export const freightRegions:Record<string,string[]>={'middle-east':['saudi-arabi
 const labels:Record<string,string[]>={en:['Shipping from China to {name}','Compare routes from China to {name}, with cargo preparation, importer coordination and the final handover point agreed for each shipment.','Middle East','Central Asia and Russia','West Africa','Latin America'],zh:['中国到{name}货运','规划中国到{name}的货运，按具体货物确认运输路线、进口方衔接及最终交付地点。','中东','中亚及俄罗斯','西非','拉丁美洲'],es:['Envíos de China a {name}','Compare rutas de China a {name}, con preparación de carga, coordinación con el importador y punto final de entrega acordados para cada envío.','Oriente Medio','Asia Central y Rusia','África Occidental','América Latina'],pt:['Transporte da China para {name}','Compare rotas da China para {name}, com preparação da carga, coordenação com o importador e ponto final de entrega definidos para cada envio.','Oriente Médio','Ásia Central e Rússia','África Ocidental','América Latina'],fr:['Transport de Chine vers {name}','Comparez les routes de Chine vers {name}, avec préparation du fret, coordination avec l’importateur et point de remise final définis pour chaque expédition.','Moyen-Orient','Asie centrale et Russie','Afrique de l’Ouest','Amérique latine'],ru:['Доставка грузов из Китая {name}','Сравните маршруты из Китая {name}. Подготовка груза, взаимодействие с импортёром и конечный пункт передачи согласуются для каждой отправки.','Ближний Восток','Центральная Азия и Россия','Западная Африка','Латинская Америка'],ar:['الشحن من الصين إلى {name}','قارن مسارات الشحن من الصين إلى {name} مع تجهيز البضاعة والتنسيق مع المستورد وتحديد نقطة التسليم النهائية لكل شحنة.','الشرق الأوسط','آسيا الوسطى وروسيا','غرب أفريقيا','أمريكا اللاتينية'],tr:['Çin’den {name} yük taşımacılığı','Çin’den {name} taşıma seçeneklerini karşılaştırın; yük hazırlığı, ithalatçı koordinasyonu ve son teslim noktası her sevkiyat için belirlenir.','Orta Doğu','Orta Asya ve Rusya','Batı Afrika','Latin Amerika']};
 export function freightPageInfo(path:string,language?:string){
  const parts=path.split('?')[0].split('#')[0].split('/').filter(Boolean);const last=parts.at(-1)||'';
+ // Japanese and Korean use their own page copy and schema registry.
+ if (['ja','ko'].includes(language || parts[0])) return null;
  if(!last.startsWith('shipping-from-china-to-'))return null;
  const slug=last.slice('shipping-from-china-to-'.length);if(isCandidate(slug)){const locale=candidateLocale(language||(parts.length>1?parts[0]:'en'));return locale?candidateInfo(slug,locale):null;}if(isLatinDoorMarket(slug)){
   const locale=candidateLocale(language||(parts.length>1?parts[0]:'en'));
@@ -71,6 +77,10 @@ export function freightBreadcrumbs(path: string, language?: string): {name:strin
  return p ? (breadcrumbData as Record<string,{name:string;path:string}[]>)[p.url.replace(origin,'')] || [] : [];
 }
 export function freightPageSchema(path:string,language?:string){
+ const site = eastAsiaSiteRoute(path);
+ if (site) return eastAsiaSiteSchema(site.base,site.locale as SiteLocale);
+ const nativeCountry = eastAsiaNativeRoute(path);
+ if (nativeCountry) return eastAsiaSchema(nativeCountry);
  const p=freightPageInfo(path,language);if(!p)return null;
  if(isCandidate(p.slug))return candidateSchema(p.slug,p.locale as CandidateLocale);
  const trail=freightBreadcrumbs(path,language);

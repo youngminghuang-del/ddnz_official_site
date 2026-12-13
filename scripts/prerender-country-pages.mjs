@@ -1,3 +1,5 @@
+import { eastAsiaSiteRoute } from '../src/features/east-asia-site/routes.mjs';
+import { customerFreightEndpoint, customerFreightPeriodActive, validateCustomerFreight } from '../src/features/freight/rates/public-feed.mjs';
 import { usLaneRoute } from '../src/features/freight/us-lanes/routes.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,7 +16,11 @@ const chicagoRoutes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]
   .filter(route => route.endsWith('/shipping-from-china-to-chicago/'));
 const usLaneRoutes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname)
   .filter(route => usLaneRoute(route));
-const routes = [...new Set([...freightStaticRoutes(sitemap), ...chicagoRoutes, ...usLaneRoutes])];
+const nativeRoutes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname)
+  .filter(route => /^\/(ja|ko)\//.test(route));
+const nativeRateRows = nativeRoutes.length && customerFreightPeriodActive()
+  ? validateCustomerFreight(JSON.parse(fs.readFileSync(path.join(dist, customerFreightEndpoint), 'utf8'))).rows : [];
+const routes = [...new Set([...freightStaticRoutes(sitemap), ...chicagoRoutes, ...usLaneRoutes, ...nativeRoutes])];
 const assets = fs.readdirSync(path.join(dist, 'assets'));
 const countryStyles = assets.filter(file => /^(freight|gulf-stories|market-stories)-.*\.css$/.test(file));
 const legacyStyles = assets.filter(file => /^GulfFreightPage-.*\.css$/.test(file));
@@ -40,6 +46,10 @@ try {
   const chicagoStyles = chicagoRoutes.length ? [...new Set(chunkStyles(chicagoChunk))] : [];
   const usLaneStyles = usLaneRoutes.length
     ? [...new Set(chunkStyles('src/features/freight/us-lanes/UsLanePage.tsx'))] : [];
+  visited.clear();
+  const nativeStyles = nativeRoutes.length ? chunkStyles('src/features/freight/east-asia-native/EastAsiaNativePage.tsx') : [];
+  visited.clear();
+  const nativeSiteStyles = nativeRoutes.some(eastAsiaSiteRoute) ? chunkStyles('src/features/east-asia-site/EastAsiaSitePage.tsx') : [];
   const outputs = [];
   let rendered = 0;
   let wrapped = 0;
@@ -47,6 +57,35 @@ try {
     const file = path.join(dist, route, 'index.html');
     let html = fs.readFileSync(file, 'utf8');
     if (!staticRoot.test(html)) throw new Error(`Missing freight root: ${route}`);
+    if (eastAsiaSiteRoute(route)) {
+      const body = renderCountryPage(route);
+      if ((body.match(/<h1\b/g) || []).length !== 1 || !body.includes('data-crawlable-languages')) {
+        throw new Error('Incomplete localized site page: ' + route);
+      }
+      html = html.replace(staticRoot, (_full, _opening, _body, closing) =>
+        '<div id="root" data-country-prerender="true">' + body + closing);
+      for (const href of [...shellStyles,...nativeSiteStyles.map(file=>'/'+file)]) html = stylesheet(html,href);
+      outputs.push([file,html]);
+      continue;
+    }
+    if (nativeRoutes.includes(route)) {
+      const country = route.split('/').at(-2).slice('shipping-from-china-to-'.length);
+      const port = country === 'japan' ? 'TOKYO' : 'BUSAN';
+      const rates = nativeRateRows.filter(row => row.country === country && row.port === port)
+        .map(({ country, origin, days, prices }) => ({ country, origin, days, prices }));
+      const body = renderCountryPage(route, rates);
+      if ((body.match(/<h1\b/g) || []).length !== 1 || !body.includes('data-native-east-asia-quote') ||
+          !html.includes('"@type":"BreadcrumbList"') || !html.includes('"@type":"Service"')) {
+        throw new Error('Incomplete native East Asia freight page: ' + route);
+      }
+      html = html.replace(staticRoot, (_full, _opening, _body, closing) =>
+        '<div id="root" data-country-prerender="true">' + body + closing);
+      html = html.replace('</head>', () => '<script type="application/json" id="east-asia-native-rates">' +
+        JSON.stringify(rates).replace(/</g, '\\u003c') + '</script></head>');
+      for (const href of [...shellStyles, ...nativeStyles.map(file => '/' + file)]) html = stylesheet(html, href);
+      outputs.push([file, html]);
+      continue;
+    }
     if (chicagoRoutes.includes(route)) {
       const body = renderCountryPage(route).replace(/opacity:0(?=[;" ])/g, 'opacity:1');
       if ((body.match(/<h1\b/g) || []).length !== 1 || !body.includes('data-country-cargo-planning="chicago"') ||

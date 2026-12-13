@@ -1,3 +1,5 @@
+import { eastAsiaSiteAlternates, eastAsiaSiteBase } from '../features/east-asia-site/routes.mjs';
+import { eastAsiaNativeAlternate, eastAsiaNativeRoute } from '../features/freight/east-asia-native/copy';
 import {isVietnameseReleaseEnabled,vietnameseRouteFor} from '../features/vietnamese-preview/routes.mjs';
 import { includesThaiRelease } from '../features/thai-preview/availability';
 import { thaiPreviewDestination } from '../features/thai-preview/routes.mjs';
@@ -19,7 +21,7 @@ interface SEOProps {
   type?: 'website' | 'article';
   publishedTime?: string;
   modifiedTime?: string;
-  contentLanguage?: Language | 'id' | 'pl' | 'th' | 'vi';
+  contentLanguage?: Language | 'id' | 'pl' | 'th' | 'vi' | 'ja' | 'ko';
 }
 
 export default function SEO({
@@ -168,7 +170,10 @@ export default function SEO({
   ];
   const thaiHref = includesThaiRelease ? thaiPreviewDestination('/' + cleanSuffix) : undefined;
   const vietnameseHref = isVietnameseReleaseEnabled() && !cleanSuffix.startsWith('blog/') ? vietnameseRouteFor('/'+cleanSuffix) : undefined;
-  const finalAlternates = [...(alternateUrls || defaultAlternates), ...(thaiHref ? [{ hrefLang: 'th', href: thaiHref }] : []), ...(vietnameseHref ? [{hrefLang:'vi', href:vietnameseHref}] : [])]
+  const native = !eastAsiaNativeRoute(location.pathname) ? eastAsiaNativeAlternate(location.pathname) : undefined;
+  const siteBase = eastAsiaSiteBase(location.pathname);
+  const siteAlternates = siteBase ? eastAsiaSiteAlternates(siteBase) : undefined;
+  const finalAlternates = (siteAlternates ?? [...(alternateUrls || defaultAlternates), ...(native ? [native] : []), ...(thaiHref ? [{ hrefLang: 'th', href: thaiHref }] : []), ...(vietnameseHref ? [{hrefLang:'vi', href:vietnameseHref}] : [])])
     .filter((item) => item.hrefLang !== 'x-default')
     .map((item) => ({ ...item, href: canonicalSiteUrl(item.href) }));
   const defaultAlternate = finalAlternates.find((item) => item.hrefLang === 'en') || finalAlternates[0];
@@ -199,7 +204,7 @@ export default function SEO({
     };
 
     document.documentElement.lang = helmetLang;
-    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.dir = language === 'ar' && helmetLang !== 'ja' && helmetLang !== 'ko' ? 'rtl' : 'ltr';
     document.title = finalTitle;
     const freightGraph = freightPageSchema(window.location.pathname);
     if (freightGraph) {

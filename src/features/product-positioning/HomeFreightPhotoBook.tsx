@@ -1,3 +1,4 @@
+import { eastAsiaFreightHome } from '../east-asia-site/homeFreightCopy';
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -17,8 +18,10 @@ const labels = {
   zh: { title:'中国起运端实拍', previous:'上一张实拍', next:'下一张实拍' },
 };
 
-export function HomeFreightPhotoBook({ language }: { language: keyof typeof labels }) {
-  const text = labels[language];
+export function HomeFreightPhotoBook({ language }: { language: keyof typeof labels | 'ja' | 'ko' }) {
+  const native = language === 'ja' || language === 'ko' ? eastAsiaFreightHome[language].photos : undefined;
+  const text = native ? {title:native[0],previous:native[1],next:native[2]} : labels[language as keyof typeof labels];
+  const photoLabel = (index:number) => native?.[3+index] ?? photos[index][language as keyof typeof labels];
   const [page, setPage] = useState({ index: 0, previous: -1, direction: 1, turn: 0 });
   const touch = useRef<{ x: number; y: number } | null>(null);
   const swipeTime = useRef(0);
@@ -66,7 +69,7 @@ export function HomeFreightPhotoBook({ language }: { language: keyof typeof labe
             const depth = (index - page.index + photos.length) % photos.length;
             return (
               <span key={photo.src} className="home-freight-book-sheet" data-depth={depth} aria-hidden={depth !== 0}>
-                <img src={photo.src} alt={depth === 0 ? photo[language] : ''}
+                <img src={photo.src} alt={depth === 0 ? photoLabel(page.index) : ''}
                   className={depth === 0 ? 'is-current' : undefined}
                   style={{ objectPosition: photo.position }} loading="lazy" decoding="async" draggable={false} />
               </span>
@@ -90,7 +93,7 @@ export function HomeFreightPhotoBook({ language }: { language: keyof typeof labe
         <div className="home-freight-book-footer">
           <div className="home-freight-book-caption" aria-live="polite" aria-atomic="true">
             <span>{text.title} · {page.index + 1} / {photos.length}</span>
-            <strong>{photos[page.index][language]}</strong>
+            <strong>{photoLabel(page.index)}</strong>
           </div>
           <div className="home-freight-book-controls">
             <button type="button" onClick={() => move(-1)} aria-label={text.previous}><ChevronLeft size={20} strokeWidth={1.7} aria-hidden="true" /></button>

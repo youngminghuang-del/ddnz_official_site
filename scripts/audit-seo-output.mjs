@@ -1,3 +1,4 @@
+import { eastAsiaSiteBases, eastAsiaSitePath } from '../src/features/east-asia-site/routes.mjs';
 import { lanePaths, usLaneRoute, usLocalePath } from '../src/features/freight/us-lanes/routes.mjs';
 import { isVietnameseReleaseEnabled, vietnameseImplementedRoutes } from '../src/features/vietnamese-preview/routes.mjs';
 import fs from 'node:fs';
@@ -9,8 +10,8 @@ import { legacyIndexRedirects } from '../src/lib/retiredRoutes.mjs';
 const projectRoot = process.cwd();
 const distDir = path.join(projectRoot, 'dist');
 const sitemapPath = path.join(distDir, 'sitemap.xml');
-const localePrefixes = ['zh-cn', 'ru', 'fr', 'es', 'ar', 'pt', 'tr', 'id', 'pl', 'th', 'vi'];
-const expectedLanguage = { 'zh-cn': 'zh-CN', ru: 'ru', fr: 'fr', es: 'es', ar: 'ar', pt: 'pt', tr: 'tr', id: 'id', pl: 'pl', th: 'th', vi: 'vi' };
+const localePrefixes = ['zh-cn', 'ru', 'fr', 'es', 'ar', 'pt', 'tr', 'id', 'pl', 'th', 'vi', 'ja', 'ko'];
+const expectedLanguage = { 'zh-cn': 'zh-CN', ru: 'ru', fr: 'fr', es: 'es', ar: 'ar', pt: 'pt', tr: 'tr', id: 'id', pl: 'pl', th: 'th', vi: 'vi', ja: 'ja', ko: 'ko' };
 const expectedLocalizedFaqQuestion = {
   pt: 'Como encontrar e verificar um fornecedor confiável na China antes de pagar o sinal?',
   tr: 'Kapora ödemeden önce güvenilir bir Çin tedarikçisini nasıl bulup doğrularım?',
@@ -50,6 +51,7 @@ const thaiRelease = process.env.VITE_DDNZ_THAI_RELEASE === '1';
 const thaiAlternates = new Map();
 const vietnameseAlternates = new Map();
 const alternateEntries = new Map();
+const eastAsiaAlternates = new Map();
 for (const [, entry] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
   const loc = entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
   if (!loc) continue;
@@ -88,6 +90,15 @@ verifyLanguageGroups(['/th/shipping-from-china-to-chicago/'], 'th', true, thaiAl
 verifyLanguageGroups(['/vi/shipping-from-china-to-chicago/'], 'vi', true, vietnameseAlternates);
 verifyLanguageGroups(Object.values(lanePaths).map(path => usLocalePath('th', path)), 'th', true, thaiAlternates);
 verifyLanguageGroups(Object.values(lanePaths).map(path => usLocalePath('vi', path)), 'vi', true, vietnameseAlternates);
+const nativeEastAsiaPaths = ['/ja/shipping-from-china-to-japan/', '/ko/shipping-from-china-to-south-korea/'];
+verifyLanguageGroups(nativeEastAsiaPaths.slice(0, 1), 'ja', true, eastAsiaAlternates);
+verifyLanguageGroups(nativeEastAsiaPaths.slice(1), 'ko', true, eastAsiaAlternates);
+for (const locale of ['ja', 'ko']) {
+  const routes = eastAsiaSiteBases.map(base => eastAsiaSitePath(locale,base));
+  for (const route of routes) requiredStaticH1Paths.add(route);
+  verifyLanguageGroups(routes,locale,true,eastAsiaAlternates);
+}
+for (const pathname of nativeEastAsiaPaths) requiredStaticH1Paths.add(pathname);
 for (const url of urls) {
   const pathname = new URL(url).pathname;
   if (pathname.endsWith('/shipping-from-china-to-chicago/') || usLaneRoute(pathname)) requiredStaticH1Paths.add(pathname);
@@ -150,7 +161,7 @@ for (const absoluteUrl of urls) {
     .map((match) => ({ language: match[1], href: match[2] }));
   const thaiCluster = thaiAlternates.get(absoluteUrl);
   const vietnameseCluster = vietnameseAlternates.get(absoluteUrl);
-  const cluster = vietnameseCluster || thaiCluster;
+  const cluster = eastAsiaAlternates.get(absoluteUrl) || vietnameseCluster || thaiCluster;
   if (cluster) {
     if (alternates.length !== Object.keys(cluster).length) failures.push(`${url.pathname}: HTML and sitemap alternate counts differ`);
     for (const [language, href] of Object.entries(cluster)) {
@@ -183,7 +194,8 @@ for (const absoluteUrl of urls) {
 
   if (localizedProductRoutes.includes(url.pathname)) {
     const expected = productAlternates(url.pathname);
-    if (alternates.length !== expected.length + 1 + Number(Boolean(thaiCluster)) + Number(Boolean(vietnameseCluster))) {
+    const nativeCount = ['ja','ko'].filter(language => eastAsiaAlternates.get(absoluteUrl)?.[language]).length;
+    if (alternates.length !== expected.length + 1 + Number(Boolean(thaiCluster)) + Number(Boolean(vietnameseCluster)) + nativeCount) {
       failures.push(`${url.pathname}: expected the original language cluster plus the registered releases and x-default`);
     }
     for (const alternate of expected) {

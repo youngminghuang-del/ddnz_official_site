@@ -1,3 +1,6 @@
+import { eastAsiaFreightHome } from '../east-asia-site/homeFreightCopy';
+import { useEastAsiaHomepage, eastAsiaHomePath } from '../east-asia-site/homeLocale';
+import type { SiteLocale } from '../east-asia-site/contentTypes';
 import { thaiInternalLink, thaiRoutes } from '../thai-preview/routes.mjs';
 import { useVietnameseHomepage, vietnameseHomeLink } from '../vietnamese-preview/homeLocale';
 import { vietnameseRoutes } from '../vietnamese-preview/routes.mjs';
@@ -55,8 +58,10 @@ const copy = {
   },
 };
 
-function HomeFreightServices({ language }: { language: keyof typeof copy }) {
-  const text = copy[language];
+function HomeFreightServices({ language }: { language: keyof typeof copy | SiteLocale }) {
+  const native = language==='ja' || language==='ko' ? language : undefined;
+  const nativeCopy = native ? eastAsiaFreightHome[native] : undefined;
+  const text = nativeCopy ?? copy[language as keyof typeof copy];
   const index = language === 'vi' ? 3 : language === 'th' ? 2 : language === 'zh' ? 1 : 0;
   const quote = buildQuoteHref({ intent: 'Freight Export', language, source: 'homepage_v2_freight' });
 
@@ -69,14 +74,14 @@ function HomeFreightServices({ language }: { language: keyof typeof copy }) {
           <a className="home-freight-quote" href={quote}>{text.quote}<ArrowRight size={17} aria-hidden="true" /></a>
         </div>
         <div className="home-freight-groups">
-          {routes.map(({ icon: Icon, heading, links }) => (
+          {routes.map(({ icon: Icon, heading, links },groupIndex) => (
             <div className="home-freight-group" key={heading[0]}>
-              <h3><Icon size={18} strokeWidth={1.6} aria-hidden="true" />{heading[index]}</h3>
+              <h3><Icon size={18} strokeWidth={1.6} aria-hidden="true" />{nativeCopy?.groups[groupIndex] ?? heading[index]}</h3>
               <ul>
-                {links.map(({ path, name, detail }) => (
+                {links.map(({ path, name, detail },linkIndex) => (
                   <li key={path}>
-                    <a {...(language === 'vi' ? vietnameseHomeLink(path) : language === 'th' ? thaiInternalLink(path) : { href: navigationPath(path,language) })}>
-                      <span><strong>{name[index]}</strong><small>{detail[index]}</small></span>
+                    <a {...(native ? {href:eastAsiaHomePath(native,path),hrefLang:native} : language === 'vi' ? vietnameseHomeLink(path) : language === 'th' ? thaiInternalLink(path) : { href: navigationPath(path,language==='zh'?'zh':'en') })}>
+                      <span><strong>{nativeCopy?.options[groupIndex][linkIndex]?.[0] ?? name[index]}</strong><small>{nativeCopy?.options[groupIndex][linkIndex]?.[1] ?? detail[index]}</small></span>
                       <ArrowUpRight size={16} strokeWidth={1.65} aria-hidden="true" />
                     </a>
                   </li>
@@ -84,6 +89,14 @@ function HomeFreightServices({ language }: { language: keyof typeof copy }) {
               </ul>
             </div>
           ))}
+          {native && <div className="home-freight-group">
+            <h3><Ship size={18} strokeWidth={1.6} aria-hidden="true" />{native === 'ja' ? '日本向け海上輸送' : '한국행 해상운송'}</h3>
+            <ul><li><a href={eastAsiaHomePath(native,native==='ja'?'/shipping-from-china-to-japan/':'/shipping-from-china-to-south-korea/')} hrefLang={native}>
+              <span><strong>{native==='ja'?'中国から東京港へ｜運賃・日数・倉庫納品':'중국에서 부산항까지｜운임·기간·창고 배송'}</strong>
+                <small>{native==='ja'?'FCL参考運賃、LCL引取と郵便番号での倉庫納品見積もり':'FCL 참고 운임, LCL 인수와 우편번호 기준 창고 견적'}</small></span>
+              <ArrowUpRight size={16} strokeWidth={1.65} aria-hidden="true" />
+            </a></li></ul>
+          </div>}
           {language === 'vi' && <div className="home-freight-group">
             <h3><Ship size={18} strokeWidth={1.6} aria-hidden="true" />Tuyến Việt Nam</h3>
             <ul><li><a href={vietnameseRoutes.country}>
@@ -112,12 +125,13 @@ function HomeFreightServices({ language }: { language: keyof typeof copy }) {
 export function HomeFreightSections({ language }: {language: Language}) {
   const thai = useThaiHomepage();
   const vietnamese = useVietnameseHomepage();
-  const serviceLanguage = vietnamese ? 'vi' : thai ? 'th' : language === 'en' || language === 'zh' ? language : undefined;
+  const native = useEastAsiaHomepage()?.locale;
+  const serviceLanguage = native ?? (vietnamese ? 'vi' : thai ? 'th' : language === 'en' || language === 'zh' ? language : undefined);
   return (
     <>
       <HomeOneTeamBridge hideFreight={Boolean(serviceLanguage)} />
       {serviceLanguage && <HomeFreightServices language={serviceLanguage} />}
-      <WorldFreightMap language={vietnamese ? 'vi' : thai ? 'th' : language} expanded={Boolean(serviceLanguage)} />
+      <WorldFreightMap language={native ?? (vietnamese ? 'vi' : thai ? 'th' : language)} expanded={Boolean(serviceLanguage)} />
     </>
   );
 }

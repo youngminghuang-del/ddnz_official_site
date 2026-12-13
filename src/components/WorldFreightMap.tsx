@@ -1,3 +1,6 @@
+import { eastAsiaFreightHome, eastAsiaPortLabel, eastAsiaRegionName } from '../features/east-asia-site/homeFreightCopy';
+import { eastAsiaDestination, eastAsiaHomePath } from '../features/east-asia-site/homeLocale';
+import type { SiteLocale } from '../features/east-asia-site/contentTypes';
 import { useState } from 'react';
 import { geoMercator, geoNaturalEarth1, geoPath } from 'd3-geo';
 import { feature, merge } from 'topojson-client';
@@ -68,8 +71,12 @@ const homeLabels = {
  },
 };
 
-function countryGuideLink(guide: CountryFreightGuide, language: 'zh' | 'en' | 'th' | 'vi') {
+function countryGuideLink(guide: CountryFreightGuide, language: 'zh' | 'en' | 'th' | 'vi' | SiteLocale) {
  const path = `/shipping-from-china-to-${guide.country}/`;
+ if (language === 'ja' || language === 'ko') {
+  const href = eastAsiaHomePath(language,path);
+  return {href, hrefLang:href===path ? 'en' : language};
+ }
  if (language === 'vi') return vietnameseHomeLink(path);
  if (language === 'th') return thaiInternalLink(path);
  return {
@@ -94,20 +101,23 @@ const badgeOffsets: Record<string, [number, number]> = {
   lagos: [-16, 28], mombasa: [24, 19], sydney: [29, -14], melbourne: [20, 26],
 };
 
-export default function WorldFreightMap({ language, expanded = false }: { language: Language | 'th' | 'vi'; expanded?: boolean }) {
+export default function WorldFreightMap({ language, expanded = false }: { language: Language | 'th' | 'vi' | SiteLocale; expanded?: boolean }) {
  const vietnamese = language === 'vi';
- const copy = vietnamese ? vietnameseMap : language === 'th' ? thaiMapCopy : copyData[language] as Copy;
+ const native = language === 'ja' || language === 'ko' ? language : undefined;
+ const nativeCopy = native ? eastAsiaFreightHome[native] : undefined;
+ const copy = vietnamese ? vietnameseMap : language === 'th' ? thaiMapCopy : copyData[native ? 'en' : language as Language] as Copy;
+ const mapCopy = nativeCopy?.map ?? copy;
  const [selected,setSelected]=useState<Region|'all'>('all');
  const [showAll, setShowAll] = useState(false);
  const homeLanguage = language === 'th' ? 'th' : language === 'zh' ? 'zh' : 'en';
- const linkLanguage = vietnamese ? 'vi' : homeLanguage;
- const labels = vietnamese ? vietnameseMapLabels : homeLanguage === 'th' ? thaiMapLabels : homeLabels[homeLanguage];
- const guideName = (guide: CountryFreightGuide) => vietnamese ? vietnameseMapCountries[guide.country] ?? guide.en : homeLanguage === 'th' ? thaiMapCountries[guide.country] ?? guide.en : guide[homeLanguage];
+ const linkLanguage = native ?? (vietnamese ? 'vi' : homeLanguage);
+ const labels = nativeCopy?.mapLabels ?? (vietnamese ? vietnameseMapLabels : homeLanguage === 'th' ? thaiMapLabels : homeLabels[homeLanguage]);
+ const guideName = (guide: CountryFreightGuide) => native ? eastAsiaDestination(native,guide.en) : vietnamese ? vietnameseMapCountries[guide.country] ?? guide.en : homeLanguage === 'th' ? thaiMapCountries[guide.country] ?? guide.en : guide[homeLanguage];
  const nodes = expanded ? expandedNodes : baseNodes;
  const regionOptions = expanded ? expandedRegions : regions;
- const regionLabel = (region: Region) => vietnamese ? vietnameseMap.regions[region] : homeLanguage === 'th' ? thaiMapRegions[region] : region === 'east-southeast-asia' || region === 'south-asia'
+ const regionLabel = (region: Region) => native ? eastAsiaRegionName(native,region) : vietnamese ? vietnameseMap.regions[region] : homeLanguage === 'th' ? thaiMapRegions[region] : region === 'east-southeast-asia' || region === 'south-asia'
   ? additionalRegionNames[region][homeLanguage] : copy.regions[region];
- const nodeLabel = (node: Node) => vietnamese ? vietnameseMap.nodes[node.id] ?? node.en : homeLanguage === 'th' ? thaiMapCopy.nodes[node.id] ?? node.en : node[homeLanguage] ?? copy.nodes[node.id];
+ const nodeLabel = (node: Node) => native ? eastAsiaPortLabel(native,node.id) ?? node.en : vietnamese ? vietnameseMap.nodes[node.id] ?? node.en : homeLanguage === 'th' ? thaiMapCopy.nodes[node.id] ?? node.en : node[homeLanguage] ?? copy.nodes[node.id];
  const visible = selected === 'all' ? nodes : nodes.filter(node => node.region === selected);
  const representatives = regionOptions.map(region => nodes.find(node => node.region === region)!);
  const isFeatured = (node: Node) => featuredGuidesByNode.has(node.id) || (vietnamese && node.id === vietnamGuide.node);
@@ -123,13 +133,13 @@ export default function WorldFreightMap({ language, expanded = false }: { langua
  const originPoint = project(origin)!;
  const clipId = expanded ? 'home-freight-map-clip' : 'world-freight-clip';
  return <section id={expanded ? 'home-freight-map' : undefined} className={`world-freight${expanded ? ' world-freight--refreshed' : ''}`} dir={language==='ar'?'rtl':'ltr'} aria-labelledby="world-freight-heading">
-  <header className="world-freight-heading"><p>{copy.eyebrow}</p><h2 id="world-freight-heading">{copy.title}</h2><p>{expanded ? labels.scope(nodes.length, regionOptions.length) : copy.intro}</p></header>
-  <div className="world-freight-filters" role="group" aria-label={copy.regionLabel}>
-   {(['all',...regionOptions] as const).map(region=><button type="button" key={region} aria-pressed={selected===region} onClick={()=>setSelected(region)}>{region==='all'?copy.allRegions:regionLabel(region)}</button>)}
+  <header className="world-freight-heading"><p>{mapCopy.eyebrow}</p><h2 id="world-freight-heading">{mapCopy.title}</h2><p>{expanded ? labels.scope(nodes.length, regionOptions.length) : mapCopy.intro}</p></header>
+  <div className="world-freight-filters" role="group" aria-label={mapCopy.regionLabel}>
+   {(['all',...regionOptions] as const).map(region=><button type="button" key={region} aria-pressed={selected===region} onClick={()=>setSelected(region)}>{region==='all'?mapCopy.allRegions:regionLabel(region)}</button>)}
   </div>
   <figure className="world-freight-figure">
    <svg data-map-region={selected} viewBox={`0 0 1120 ${height}`} role={expanded ? 'group' : 'img'} aria-labelledby="world-freight-title world-freight-desc" direction="ltr">
-    <title id="world-freight-title">{copy.title} — {selected==='all'?copy.allRegions:regionLabel(selected)}</title><desc id="world-freight-desc">{copy.scopeNote}</desc>
+    <title id="world-freight-title">{mapCopy.title} — {selected==='all'?mapCopy.allRegions:regionLabel(selected)}</title><desc id="world-freight-desc">{mapCopy.scopeNote}</desc>
     <defs><clipPath id={clipId}><rect width="1120" height={height} rx="12"/></clipPath></defs>
     <g clipPath={`url(#${clipId})`}>
      <rect width="1120" height={height} className="world-freight-water"/>
@@ -163,7 +173,7 @@ export default function WorldFreightMap({ language, expanded = false }: { langua
       const showBadge = active && (!expanded || selected !== 'all' || featured.includes(node));
       const currentGuide = expanded && active ? guideFor(node, selected === 'all') : undefined;
       const pinLink = currentGuide ? countryGuideLink(currentGuide, linkLanguage) : undefined;
-      const label = active && selected !== 'all' ? nodeLabel(node) : (vietnamese && currentGuide ? guideName(currentGuide) : currentGuide?.[homeLanguage]);
+      const label = active && selected !== 'all' ? nodeLabel(node) : ((vietnamese || native) && currentGuide ? guideName(currentGuide) : currentGuide?.[homeLanguage]);
       const badge = showBadge && <g className="world-freight-badge">
        <line x1={x} y1={y} x2={badgeX} y2={badgeY}/>
        <circle cx={badgeX} cy={badgeY} r="16"/>
@@ -183,13 +193,13 @@ export default function WorldFreightMap({ language, expanded = false }: { langua
        ) : <>{badge}{name}</>}
       </g>;
      })}
-     <g className="world-freight-origin"><circle cx={originPoint[0]} cy={originPoint[1]} r="7"/><text x={originPoint[0]-14} y={originPoint[1]-24} textAnchor="end">{copy.originLabel}</text></g>
+     <g className="world-freight-origin"><circle cx={originPoint[0]} cy={originPoint[1]} r="7"/><text x={originPoint[0]-14} y={originPoint[1]-24} textAnchor="end">{mapCopy.originLabel}</text></g>
      {!expanded && selected === 'all' && regions.map(region => (
       <text key={region} className="world-freight-label" x={labelPositions[region][0]} y={labelPositions[region][1]} textAnchor="middle" direction={language==='ar'?'rtl':'ltr'}>{copy.regions[region]}</text>
      ))}
     </g>
    </svg>
-   <figcaption><span>{copy.scopeNote}</span><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a></figcaption>
+   <figcaption><span>{mapCopy.scopeNote}</span><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a></figcaption>
   </figure>
   {expanded && selected === 'all' && (
    <nav className="world-freight-recent" aria-label={labels.recent}>
@@ -204,18 +214,18 @@ export default function WorldFreightMap({ language, expanded = false }: { langua
     </ul>
    </nav>
   )}
-  <div id={expanded ? 'home-freight-destinations' : undefined} className="world-freight-destinations" aria-label={copy.destinationLabel}>
+  <div id={expanded ? 'home-freight-destinations' : undefined} className="world-freight-destinations" aria-label={mapCopy.destinationLabel}>
    {cards.map(node => {
     const guide = expanded ? guideFor(node) : undefined;
-    const quote = buildQuoteHref({ language, intent:'Freight Export', source:'homepage_v2_freight', destination:vietnamese ? vietnameseDestinationNames[node.destination] ?? node.destination : node.destination });
+    const quote = buildQuoteHref({ language, intent:'Freight Export', source:'homepage_v2_freight', destination:native ? eastAsiaDestination(native,node.destination) : vietnamese ? vietnameseDestinationNames[node.destination] ?? node.destination : node.destination });
     const name = <span><small>{regionLabel(node.region)}</small><strong><span className="world-freight-card-number">{nodes.indexOf(node)+1}</span>{nodeLabel(node)}</strong></span>;
-    if (!guide) return <a key={node.id} href={quote}>{name}<span className="world-freight-cta">{copy.cta}<ArrowUpRight aria-hidden="true"/></span></a>;
+    if (!guide) return <a key={node.id} href={quote}>{name}<span className="world-freight-cta">{mapCopy.cta}<ArrowUpRight aria-hidden="true"/></span></a>;
     const { href, hrefLang } = countryGuideLink(guide, linkLanguage);
     return <article className="world-freight-guide-card" key={node.id}>
      {name}
      <div className="world-freight-guide-actions">
       <a className="world-freight-cta" href={href} hrefLang={hrefLang} aria-label={labels.guideFor(guideName(guide))}>{labels.guide}<ArrowUpRight aria-hidden="true"/></a>
-      <a className="world-freight-cta" href={quote}>{copy.cta}<ArrowUpRight aria-hidden="true"/></a>
+      <a className="world-freight-cta" href={quote}>{mapCopy.cta}<ArrowUpRight aria-hidden="true"/></a>
      </div>
     </article>;
    })}

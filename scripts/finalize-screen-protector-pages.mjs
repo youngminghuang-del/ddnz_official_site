@@ -51,7 +51,18 @@ export async function finalizeScreenProtectorPages({ sitemapPath, outputDir } = 
   for (const page of overlay.pages) {
     const target = path.join(dist, page.file);
     await fs.mkdir(path.dirname(target), { recursive: true });
-    await fs.copyFile(path.join(overlay.output, page.file), target);
+    const url = 'https://www.ddnzglobal.com/' + page.file.replace(/index\.html$/, '');
+    const node = previousNodes.find(entry => entry.includes('<loc>' + url + '</loc>'));
+    const links = [...(node || '').matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
+    const source = path.join(overlay.output, page.file);
+    if (links.some(([,language]) => language === 'ja' || language === 'ko')) {
+      const html = await fs.readFile(source, 'utf8');
+      const languageHead = links.map(([,language, href]) => '<link rel="alternate" hreflang="' + language + '" href="' + href + '" />').join('\n');
+      await fs.writeFile(target,html.replace(/<link[^>]+rel="alternate"[^>]+hreflang[^>]*>/gi, '')
+        .replace('</head>', () => languageHead + '\n</head>'));
+    } else {
+      await fs.copyFile(source, target);
+    }
   }
   await fs.copyFile(path.join(overlay.output, 'sitemap.xml'), distSitemap);
   await fs.copyFile(path.join(overlay.output, 'sitemap.xml'), publicSitemap);

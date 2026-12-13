@@ -1,3 +1,5 @@
+import { useEastAsiaHomepage, eastAsiaHomePath } from '../features/east-asia-site/homeLocale';
+import { eastAsiaProductMenu } from '../features/east-asia-site/homeNavCopy';
 import {partsText} from '../features/electric-mobility/parts-i18n';
 import directoryLabels from '../config/productDirectoryLabels.json';
 import utilityVehicleCopies from '../features/electric-utility-vehicles/locales.json';
@@ -61,8 +63,21 @@ export function productDirectoryGroups(language:Language){
 }
 export default function ProductDirectoryMenu({language,onNavigate,variant}:{language:Language;onNavigate:()=>void;variant:'desktop'|'mobile'}){
  const c=copy[language];
+ const native = useEastAsiaHomepage();
+ const localize = (entry:Entry, heading=false) => {
+  if (!native) return entry.label;
+  const locale = native.locale;
+  const index = locale==='ja'?0:1;
+  const menuLabel = eastAsiaProductMenu[entry.label]?.[index];
+  if (heading && menuLabel) return menuLabel;
+  if (entry.to.includes('#camping-wagon')) return eastAsiaProductMenu['Electric camping wagon'][index];
+  if (entry.to.includes('#sc-b01')) return eastAsiaProductMenu['Self-balancing scooters'][index];
+  if (entry.to.includes('#scooter-hub-motors')) return eastAsiaProductMenu['Hub motors'][index];
+  return native.labelFor(entry.to) || menuLabel || entry.label;
+ };
+ const destination = (path:string) => native ? eastAsiaHomePath(native.locale,path) : navigationPath(path,language);
  const linkClass='block min-h-11 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-purple-50 hover:text-purple-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-700';
- const leaf=(entry:Entry,key:string)=><Link key={key} onClick={onNavigate} to={navigationPath(entry.to,language)} hrefLang={isEnglishProductPath(navigationPath(entry.to,language))?'en':language} className={linkClass}>{entry.label}</Link>;
- const renderEntry=(entry:Entry,key:string)=>entry.children?.length?<div role="group" aria-label={entry.label} className="px-1 py-2"><p className="px-3 pb-2 text-sm font-semibold text-slate-900">{entry.label}</p><ul className="space-y-1">{entry.children.map((child,i)=><li key={child.to}>{leaf(child,key+'-'+i)}</li>)}</ul></div>:leaf(entry,key);
- return <div data-product-directory={variant} className={variant==='desktop'?'w-[min(680px,calc(100vw-2rem))] max-h-[calc(100dvh-120px)] overflow-y-auto p-1':''}><div className="space-y-2">{productDirectoryGroups(language).map(group=><details key={group.label} name={`product-directory-${variant}`} className="group/directory rounded-lg border border-slate-200 bg-white"><summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-4 py-3 font-semibold text-slate-900 hover:bg-purple-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-700 [&::-webkit-details-marker]:hidden"><span>{group.label}</span><ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open/directory:rotate-180"/></summary><ul className={variant==='desktop'?'grid grid-cols-2 items-start gap-x-3 border-t border-slate-100 p-2':'border-t border-slate-100 p-2'}>{group.children.map((entry,i)=><li key={entry.label} className={entry.wide?'col-span-full':undefined}>{renderEntry(entry,group.label+'-'+i)}</li>)}</ul></details>)}</div><Link onClick={onNavigate} to={navigationPath('/products',language)} className="mt-3 block min-h-11 border-t border-slate-200 px-3 py-3 font-semibold text-purple-800">{c[18]} →</Link></div>;
+ const leaf=(entry:Entry,key:string)=><Link key={key} onClick={onNavigate} to={destination(entry.to)} hrefLang={native ? (destination(entry.to).startsWith('/'+native.locale+'/') ? native.locale : 'en') : isEnglishProductPath(navigationPath(entry.to,language))?'en':language} className={linkClass}>{localize(entry)}</Link>;
+ const renderEntry=(entry:Entry,key:string)=>entry.children?.length?<div role="group" aria-label={localize(entry,true)} className="px-1 py-2"><p className="px-3 pb-2 text-sm font-semibold text-slate-900">{localize(entry,true)}</p><ul className="space-y-1">{entry.children.map((child,i)=><li key={child.to}>{leaf(child,key+'-'+i)}</li>)}</ul></div>:leaf(entry,key);
+ return <div data-product-directory={variant} className={variant==='desktop'?'w-[min(680px,calc(100vw-2rem))] max-h-[calc(100dvh-120px)] overflow-y-auto p-1':''}><div className="space-y-2">{productDirectoryGroups(language).map(group=><details key={group.label} name={`product-directory-${variant}`} className="group/directory rounded-lg border border-slate-200 bg-white"><summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-4 py-3 font-semibold text-slate-900 hover:bg-purple-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-700 [&::-webkit-details-marker]:hidden"><span>{localize(group,true)}</span><ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open/directory:rotate-180"/></summary><ul className={variant==='desktop'?'grid grid-cols-2 items-start gap-x-3 border-t border-slate-100 p-2':'border-t border-slate-100 p-2'}>{group.children.map((entry,i)=><li key={entry.label} className={entry.wide?'col-span-full':undefined}>{renderEntry(entry,group.label+'-'+i)}</li>)}</ul></details>)}</div><Link onClick={onNavigate} to={destination('/products/')} className="mt-3 block min-h-11 border-t border-slate-200 px-3 py-3 font-semibold text-purple-800">{native ? eastAsiaProductMenu['View all products'][native.locale==='ja'?0:1] : c[18]} →</Link></div>;
 }

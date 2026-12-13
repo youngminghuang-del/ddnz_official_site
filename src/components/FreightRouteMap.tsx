@@ -357,15 +357,16 @@ function portLabels(points: Coordinate[]): Coordinate[] {
   return labels;
 }
 
-export function CountryGatewayMap({ country, locale, destination, showDestinationHeading = true, focusBounds }: {
+export function CountryGatewayMap({ country, locale, destination, showDestinationHeading = true, focusBounds, labels: localizedLabels }: {
   country: string; locale: Language | 'th' | 'vi'; destination: string; showDestinationHeading?: boolean; focusBounds?: [number,number,number,number];
+  labels?: ReturnType<typeof countryGatewayLabels>;
 }) {
   const data = countryGateways[country];
   if (!data) return null;
   const target = gatewayAtlas.find(shape => String(shape.id).padStart(3, '0') === data.id);
   if (!target) return null;
 
-  const { title, note, ports } = countryGatewayLabels(country, locale);
+  const { title, note, ports } = localizedLabels ?? countryGatewayLabels(country, locale);
   const bounds = focusBounds ?? data.bounds;
   const projection = geoMercator().fitExtent([[44,38],[gatewayWidth-44,gatewayHeight-38]],
     bounds ? extentFeature(...bounds) : target).clipExtent(gatewayViewport);
