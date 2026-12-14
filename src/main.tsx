@@ -14,6 +14,7 @@ import { installQuoteLinkHandoff } from './lib/quoteLinkPolicy.mjs';
 import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
 import App, { preparePrerenderedRoute } from './App.tsx';
+import { getEarlyListing } from './features/insights/earlyListing';
 import './index.css';
 import './styles/ddnz-ribbon-backgrounds.css';
 import './styles/ddnz-refinement.css';
@@ -21,11 +22,16 @@ import './styles/ddnz-refinement.css';
 installQuoteLinkHandoff();
 
 const root = document.getElementById('root')!;
-const mount = () => createRoot(root).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+const mount = () => {
+  const listing = getEarlyListing();
+  const focus = document.activeElement;
+  if (listing && focus instanceof HTMLElement && listing.panel.contains(focus)) listing.focused = focus;
+  createRoot(root).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
+};
 const preparation = root.querySelector('main') && preparePrerenderedRoute(location.pathname);
 if (preparation) {
   void preparation.then(mount, error => {
