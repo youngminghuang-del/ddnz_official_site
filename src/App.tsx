@@ -43,6 +43,7 @@ import { isQuoteEntry } from './lib/quoteEntry';
 import { readAttribution, rememberAttribution } from './lib/attribution';
 import { englishProductPaths, englishProductRedirect, isEnglishProductPath, navigationPrefixes, navigationState, resolveNavigationLanguage, routeHashId, routeScrollAction, scrollPositionKey, splitNavigationPath } from './lib/productLanguageRouting';
 import { modernizedFreightServicePaths } from './features/freight/modernServiceRoutes';
+import { getEarlyListing } from './features/insights/earlyListing';
 
 const BlogDetail = lazy(() => import('./pages/BlogDetail'));
 const InsightsHub = preparablePage(() => import('./pages/InsightsHub'));
@@ -244,6 +245,7 @@ function HashScrollHandler() {
     const saved = positions.current.get(positionKey);
     const action = routeScrollAction({ pathname: location.pathname, previousPathname: previousPath.current,
       hash: location.hash, navigationType, hasSavedPosition: !!saved });
+    const keepListingPosition = previousPath.current === undefined && getEarlyListing() && !location.hash;
     previousPath.current = location.pathname;
     let frame = 0;
     let timer = 0;
@@ -270,7 +272,7 @@ function HashScrollHandler() {
           target.scrollIntoView({ block: 'start', behavior: 'instant' });
           stop();
         }
-      } else if (action === 'top') {
+      } else if (action === 'top' && !keepListingPosition) {
         window.scrollTo({ left: 0, top: 0, behavior: 'instant' });
         stop();
       }

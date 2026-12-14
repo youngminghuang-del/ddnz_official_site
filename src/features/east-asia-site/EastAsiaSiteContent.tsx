@@ -3,7 +3,6 @@ import HomepageSections from '../../pages/HomepageSections';
 import SourcingHomepageNav from '../../components/SourcingHomepageNav';
 import { EastAsiaHomepageScope } from './homeLocale';
 import { eastAsiaSiteBase } from './routes.mjs';
-import { useState } from 'react';
 import { ArrowRight, ChevronDown, Globe2, Menu } from 'lucide-react';
 import { CountryGatewayMap } from '../../components/FreightRouteMap';
 import { countryGatewayLabels } from '../freight/countryGatewayData';
@@ -11,7 +10,8 @@ import DdnzBrand from '../../components/DdnzBrand';
 import { FreightExecutorRibbon, SiteHeaderFrame } from '../../components/SiteHeaderFrame';
 import { SiteFooterFrame } from '../../components/Footer';
 import { eastAsiaSiteTrail } from './schema';
-import { articleRoutePath } from '../../lib/notionArticleRouting';
+import { listingArticles } from '../insights/listingData';
+import ListingSlot from '../insights/ListingSlot';
 import { quoteLinkProps } from '../../lib/quoteLinkPolicy.mjs';
 import { eastAsiaLanguageNames } from '../freight/east-asia-native/copy';
 import articles from '../../data/notionBlogData.json';
@@ -50,38 +50,21 @@ function SiteLanguageOptions({base, locale}: {base: string; locale: SiteLocale})
   ));
 }
 
-function PublishedArticles({locale}: {locale:SiteLocale}) {
+const publishedArticleListings = listingArticles(articles, { publishedOnly: true, preserveLanguage: true });
+
+function PublishedArticles({ locale }: { locale: SiteLocale }) {
   const labels = siteLabels[locale];
-  const interactive = typeof window !== 'undefined';
-  const [query,setQuery] = useState('');
-  const [language,setLanguage] = useState('');
-  const [topic,setTopic] = useState('');
-  const [limit,setLimit] = useState(8);
-  const available = articles.filter(post => post.status.trim().toLowerCase() === 'published');
-  const languages = [...new Set(available.map(post => post.language.toLowerCase()))];
-  const topics = [...new Set(available.map(post=>post.category))];
-  const matches = available.filter(post => (!language || post.language.toLowerCase() === language) && (!topic || post.category === topic) &&
-    (!query.trim() || (post.title+' '+(post.summary || '')).toLowerCase().includes(query.trim().toLowerCase())));
-  return <section data-insights-list className="gulf-section east-site-articles">
-    <p>{labels.articleNote}</p>
-    <fieldset disabled={!interactive} className="east-site-filters">
-      <label>{labels.articleSearch}<input type="search" value={query} onChange={event=>{setQuery(event.target.value);setLimit(8);}}/></label>
-      <label>{labels.sourceLanguage}<select value={language} onChange={event=>{setLanguage(event.target.value);setLimit(8);}}>
-        <option value="">{labels.all}</option>{languages.map(item=><option key={item} value={item}>{eastAsiaLanguageNames[item] || new Intl.DisplayNames([locale],{type:'language'}).of(item) || item}</option>)}
-      </select></label>
-      <label>{locale==='ja'?'テーマ':'주제'}<select value={topic} onChange={event=>{setTopic(event.target.value);setLimit(8);}}>
-        <option value="">{locale==='ja'?'すべてのテーマ':'모든 주제'}</option>
-        {topics.map(item=><option key={item} value={item}>{articleTopics[item as keyof typeof articleTopics]?.[locale==='ja'?0:1] || item}</option>)}
-      </select></label>
-    </fieldset>
-    {matches.length ? <ul className="east-site-article-list">{matches.slice(0,limit).map(post => {
-      const lang = post.language.toLowerCase();
-      return <li key={post.id}><a href={articleRoutePath(post)}
-        hrefLang={lang} lang={lang} data-native-navigation>{post.title}</a>
-        <small>{eastAsiaLanguageNames[lang] || lang} · {labels.articleOpen}</small></li>;
-    })}</ul> : <p role="status">{labels.empty}</p>}
-    {matches.length>limit && <button className="gulf-secondary" disabled={!interactive} onClick={()=>setLimit(limit+8)} type="button">{labels.loadMore}</button>}
-  </section>;
+  const languageLabels = Object.fromEntries(publishedArticleListings.map(({ language }) =>
+    [language, eastAsiaLanguageNames[language] || new Intl.DisplayNames([locale], { type: 'language' }).of(language) || language]));
+  const topics = Object.fromEntries(Object.entries(articleTopics).map(([topic, labels]) => [topic, labels[locale === 'ja' ? 0 : 1]]));
+  return <ListingSlot config={{
+    kind: 'east-asia', locale, articles: publishedArticleListings, languageLabels, topics,
+    labels: {
+      note: labels.articleNote, search: labels.articleSearch, sourceLanguage: labels.sourceLanguage, all: labels.all,
+      topic: locale === 'ja' ? 'テーマ' : '주제', allTopics: locale === 'ja' ? 'すべてのテーマ' : '모든 주제',
+      open: labels.articleOpen, empty: labels.empty, more: labels.loadMore,
+    },
+  }} />;
 }
 
 export default function EastAsiaSiteContent({base,locale}: {base:string;locale:SiteLocale}) {

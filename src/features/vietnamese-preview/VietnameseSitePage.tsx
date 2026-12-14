@@ -1,13 +1,13 @@
 import { HomeRegistrationDocuments } from '../company-identity/RegistrationDocuments';
 import { eastAsiaSiteNativeLinks } from '../east-asia-site/routes.mjs';
 import { eastAsiaLanguageNames, eastAsiaNativeAlternate } from '../freight/east-asia-native/copy';
-import { useState } from 'react';
 import { ArrowRight, ChevronDown, Menu } from 'lucide-react';
 import FreightDestinationDirectory, { LocalizedFreightDestinationMenu, localizedFreightDirectoryLabels } from '../../components/FreightDestinationDirectory';
 import DdnzBrand from '../../components/DdnzBrand';
 import { SiteFooterContacts, SiteFooterFrame } from '../../components/Footer';
 import { FreightExecutorRibbon, SiteHeaderFrame } from '../../components/SiteHeaderFrame';
-import { articleRoutePath, normalizeArticleLocale } from '../../lib/notionArticleRouting';
+import { listingArticles } from '../insights/listingData';
+import ListingSlot from '../insights/ListingSlot';
 import { navigationPath, siteLanguageNames, supportedNavigationLanguages } from '../../lib/productLanguageRouting';
 import { thaiPreviewDestination } from '../thai-preview/routes.mjs';
 import articleData from '../../data/notionBlogData.json';
@@ -44,7 +44,7 @@ export function vietnameseSiteBreadcrumbs(path: string) {
 }
 
 const languageLabels = { ...siteLanguageNames, 'zh-cn': '中文', id: 'Bahasa Indonesia', pl: 'Polski', th: 'ไทย' };
-const publishedArticles = articleData.filter(article => article.status.trim().toLowerCase() === 'published');
+const publishedArticleListings = listingArticles(articleData, { publishedOnly: true });
 
 type SitePathProps = { path: string; alternates?: {hrefLang:string;href:string}[] };
 
@@ -141,32 +141,7 @@ export function VietnameseSiteFooter({ path, alternates }: SitePathProps) {
 }
 
 function ArticleIndex() {
-  const interactive = typeof window !== 'undefined';
-  const [language, setLanguage] = useState('all');
-  const [query, setQuery] = useState('');
-  const indexedLanguages = [...new Set(publishedArticles.map(article => normalizeArticleLocale(article.language)))];
-  const term = query.trim().toLocaleLowerCase('vi');
-  const articles = publishedArticles.filter(article =>
-    (language === 'all' || normalizeArticleLocale(article.language) === language)
-    && (article.title + ' ' + article.summary).toLocaleLowerCase('vi').includes(term)
-  );
-  return <section data-insights-list aria-labelledby="vi-article-index" className="vi-site-section">
-    <h2 id="vi-article-index">Bài viết theo ngôn ngữ gốc</h2>
-    <fieldset disabled={!interactive} className="mb-6 flex flex-wrap gap-5">
-      <label>Tìm bài viết<input className="vi-site-input" type="search" value={query} onChange={event => setQuery(event.target.value)} /></label>
-      <label>Ngôn ngữ<select className="vi-site-input" value={language} onChange={event => setLanguage(event.target.value)}>
-        <option value="all">Tất cả ngôn ngữ</option>
-        {indexedLanguages.map(locale => <option key={locale} value={locale}>{languageLabels[locale]}</option>)}
-      </select></label>
-    </fieldset>
-    <p aria-live="polite">{articles.length === 0 ? 'Không tìm thấy bài viết.' : `${articles.length.toLocaleString('vi-VN')} bài viết`}</p>
-    <ul className="grid gap-x-8 gap-y-2 sm:grid-cols-2">
-      {articles.map(article => {
-        const locale = normalizeArticleLocale(article.language);
-        return <li key={article.id}><a className={linkClass} href={articleRoutePath(article)} lang={locale} hrefLang={locale} dir="auto">{article.title}</a></li>;
-      })}
-    </ul>
-  </section>;
+  return <ListingSlot config={{ kind: 'vietnamese', locale: 'vi', articles: publishedArticleListings, languageLabels }} />;
 }
 
 function ProductCategories() {
