@@ -777,6 +777,30 @@
         "image-rail-transfer": "Long Beach rail loading, late 2005 or early 2006 · Williamborg / CC BY-SA 3.0",
         "image-chicago-ramp": "Chicago’s Corwith intermodal yard, 2015 · Alfred Twu / CC0 1.0"
       }
+    },
+    {
+      "slug": "yantian-laem-chabang-bangkok-fcl-new-year-delivery",
+      "canonical": "https://www.ddnzglobal.com/th/blog/yantian-laem-chabang-bangkok-fcl-new-year-delivery/",
+      "language": "th",
+      "notion_page_id": "436eac33-2618-8178-8c5a-e186db297d97",
+      "release_file": "src/data/yantianBangkokNewYearFclRelease.json",
+      "schema_file": "src/data/yantian-laem-chabang-bangkok-fcl-new-year-delivery-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/yantian-laem-chabang-bangkok-fcl-new-year-delivery/clothing-display-rack-parts-packing.jpg",
+      "images": [
+        "/images/posts/yantian-laem-chabang-bangkok-fcl-new-year-delivery/clothing-display-rack-parts-packing.jpg",
+        "/images/posts/yantian-laem-chabang-bangkok-fcl-new-year-delivery/display-racks-pallets-and-loading-retouched.webp",
+        "/images/posts/yantian-laem-chabang-bangkok-fcl-new-year-delivery/display-rack-export-container-loaded-retouched.webp"
+      ],
+      "faq_count": 3,
+      "item_list_count": 3,
+      "image_captions": {
+        "image-cover": "ภาพถ่ายจริงจากโรงงาน",
+        "image-staging": "ภาพถ่ายจริงจากโรงงาน",
+        "image-loading": "ภาพถ่ายจริงจากโรงงาน"
+      }
     }
   ]
 }

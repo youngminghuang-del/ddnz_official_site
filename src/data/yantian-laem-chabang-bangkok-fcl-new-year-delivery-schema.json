@@ -1,0 +1,184 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/th/blog/yantian-laem-chabang-bangkok-fcl-new-year-delivery/#webpage",
+      "name": "ส่งตู้จากเหยียนเถียนถึงแหลมฉบัง จะเข้าคลังกรุงเทพฯ ทันก่อนปีใหม่ไหม?",
+      "inLanguage": "th",
+      "description": "วางแผนส่งราวแขวนเสื้อผ้า 1 ตู้จากเหยียนเถียนผ่านแหลมฉบังไปกรุงเทพฯ เช็กวันตรวจปล่อย คิวลากตู้ เวลารับของที่คลัง และกำหนดคืนตู้เปล่าช่วงปีใหม่ 2569–2570",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Huang Matthew"
+      },
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/th/blog/yantian-laem-chabang-bangkok-fcl-new-year-delivery/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/th/blog/yantian-laem-chabang-bangkok-fcl-new-year-delivery/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/th/blog/yantian-laem-chabang-bangkok-fcl-new-year-delivery/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/th/blog/yantian-laem-chabang-bangkok-fcl-new-year-delivery/"
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/th/blog/yantian-laem-chabang-bangkok-fcl-new-year-delivery/#article",
+      "headline": "ส่งตู้จากเหยียนเถียนถึงแหลมฉบัง จะเข้าคลังกรุงเทพฯ ทันก่อนปีใหม่ไหม?",
+      "alternativeHeadline": "ช่วงนี้เรากำลังจัดส่งราวแขวนเสื้อผ้าจากเซินเจิ้นไปกรุงเทพฯ เป้าหมายคือให้ของเข้าคลังก่อนปีใหม่ เราเริ่มจากรอบรับของสุดท้ายของคลังเพื่อกะเวลาเคลียร์ของและรับตู้ แล้วค่อยเช็กว่าหลังลงของจะคืนตู้เปล่ารอบไหนได้",
+      "inLanguage": "th",
+      "description": "วางแผนส่งราวแขวนเสื้อผ้า 1 ตู้จากเหยียนเถียนผ่านแหลมฉบังไปกรุงเทพฯ เช็กวันตรวจปล่อย คิวลากตู้ เวลารับของที่คลัง และกำหนดคืนตู้เปล่าช่วงปีใหม่ 2569–2570",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/th/blog/yantian-laem-chabang-bangkok-fcl-new-year-delivery/#webpage"
+      },
+      "citation": [
+        "https://lcpcb.customs.go.th/th/import-procedures",
+        "https://www.maersk.com/support/faqs/how-can-i-submit-my-import-delivery-order",
+        "https://hutchisonports.co.th/contacts/",
+        "https://www.maersk.com/~/media_sc9/maersk/local-information/files/asia-pacific/thailand/overview/depot-holiday-december-2026-january-2027.pdf#page=1",
+        "https://www.maersk.com/local-information/asia-pacific/thailand/import",
+        "https://www.gzjinbin.com/#:~:text=Packing",
+        "https://www.sintopfixtures.com/news/contracted-container-sets-sail-quality-delivered-worldwide",
+        "https://www.sintopfixtures.com/news/perfect-container-loading-ensures-100-space-utilization"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/yantian-laem-chabang-bangkok-fcl-new-year-delivery/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/yantian-laem-chabang-bangkok-fcl-new-year-delivery/#image-staging"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/yantian-laem-chabang-bangkok-fcl-new-year-delivery/#image-loading"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/th/blog/yantian-laem-chabang-bangkok-fcl-new-year-delivery/",
+      "datePublished": "2026-12-14T12:36:26+08:00",
+      "dateModified": "2026-12-14T12:36:26+08:00"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/yantian-laem-chabang-bangkok-fcl-new-year-delivery/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/yantian-laem-chabang-bangkok-fcl-new-year-delivery/clothing-display-rack-parts-packing.jpg",
+      "description": "พนักงานโรงงานใส่แขนแขวนโลหะลงถุงกันรอย โดยมีกล่องกระดาษอยู่ข้างโต๊ะ",
+      "width": 800,
+      "height": 800,
+      "creditText": "Meizhou Jinbin Metal Products Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/images/posts/yantian-laem-chabang-bangkok-fcl-new-year-delivery/clothing-display-rack-parts-packing.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/yantian-laem-chabang-bangkok-fcl-new-year-delivery/#image-staging",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/yantian-laem-chabang-bangkok-fcl-new-year-delivery/display-racks-pallets-and-loading-retouched.webp",
+      "description": "ชุดภาพจุดโหลดตู้ที่โรงงาน กล่องชั้นโชว์เรียงบนพาเลตและมีรถยกขนเข้าใกล้ประตูตู้",
+      "width": 1200,
+      "height": 1680,
+      "creditText": "Xiamen Sintop Display Fixtures Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/images/posts/yantian-laem-chabang-bangkok-fcl-new-year-delivery/display-racks-pallets-and-loading-retouched.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/yantian-laem-chabang-bangkok-fcl-new-year-delivery/#image-loading",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/yantian-laem-chabang-bangkok-fcl-new-year-delivery/display-rack-export-container-loaded-retouched.webp",
+      "description": "ตู้ส่งออกที่โรงงานหลังโหลดเสร็จ มองเห็นกล่องชั้นโชว์ติดป้ายเรียงในตู้ที่ยังเปิดประตูอยู่",
+      "width": 1080,
+      "height": 1920,
+      "creditText": "Xiamen Sintop Display Fixtures Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/images/posts/yantian-laem-chabang-bangkok-fcl-new-year-delivery/display-rack-export-container-loaded-retouched.webp"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/th/blog/yantian-laem-chabang-bangkok-fcl-new-year-delivery/#comparison-1",
+      "name": "ถ้าคลังปิดรับวันที่ 30 ธันวาคม ให้ไล่เวลาย้อนจากคลัง",
+      "numberOfItems": 3,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "28 ธันวาคม เรือมีกำหนดถึงแหลมฉบัง",
+          "description": "สายเรือยืนยันเวลาที่เรือคาดว่าจะเทียบ และท่าที่จะยกตู้ลง · กันคิวรถและคิวคลังไว้ก่อน ขอเวลาที่ตู้จะพร้อมรับเมื่อมีข้อมูล",
+          "url": "https://www.ddnzglobal.com/th/blog/yantian-laem-chabang-bangkok-fcl-new-year-delivery/#comparison-1-row-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "บ่าย 29 ธันวาคม เช็กแผนอีกครั้ง",
+          "description": "ตัวแทนเช็กสถานะศุลกากรและ D/O ผู้จัดรถเช็กว่าท่ายืนยันคิวรับตู้เช้าวันที่ 30 ได้หรือยัง · ถ้ายังติดตรวจ ตู้ยังไม่พร้อม หรือยังไม่มีคิว ให้บอกคลังว่าเวลาส่งยังเป็นเวลาประมาณการ",
+          "url": "https://www.ddnzglobal.com/th/blog/yantian-laem-chabang-bangkok-fcl-new-year-delivery/#comparison-1-row-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "เช้า 30 ธันวาคม ลากตู้ไปกรุงเทพฯ",
+          "description": "คนขับยืนยันเวลาออกจากท่า คลังยืนยันว่ารถถึงก่อน 14.00 น. และมีคนกับอุปกรณ์ลงของ · ถึงคลังแล้วให้ผู้รับลงสินค้า เก็บหลักฐานส่งมอบ แล้วส่งตู้เปล่าไปลานที่สายเรือกำหนดตามคิวที่ยืนยันไว้",
+          "url": "https://www.ddnzglobal.com/th/blog/yantian-laem-chabang-bangkok-fcl-new-year-delivery/#comparison-1-row-3"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/th/blog/yantian-laem-chabang-bangkok-fcl-new-year-delivery/#faq",
+      "inLanguage": "th",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "มี D/O แล้ว ส่งรถไปรับตู้ได้เลยไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "เช็กว่าศุลกากรตรวจปล่อยแล้ว ท่าขึ้นสถานะว่าตู้พร้อมรับ และรถมีคิวตามที่ท่ากำหนด ถ้ายังติดข้อใด ให้ถามเวลาที่จะอัปเดตอีกครั้งก่อนปล่อยรถไปรอที่ท่า"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ส่งเข้าคลังก่อนปีใหม่ แล้วคืนตู้หลังปีใหม่ได้ไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ทำได้ถ้าลานที่กำหนดรับคืนในวันที่นัด และยังอยู่ในวันใช้ฟรีของตู้นั้น ถ้าเลยกำหนด ให้ขอราคาค่าใช้ตู้สำหรับวันคืนจริงก่อนยืนยันรถ"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ลานคืนตู้ปิด ขอเอาไปคืนลานอื่นได้ไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ขอให้สายเรือหรือเอเยนต์อนุมัติลานใหม่สำหรับเลขตู้นี้ก่อน ให้ผู้จัดรถเช็กเวลารับตู้เปล่าและค่าลากเพิ่ม แล้วเก็บหลักฐานที่ลานออกให้หลังคืน"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/th/blog/yantian-laem-chabang-bangkok-fcl-new-year-delivery/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "บทความ",
+          "item": "https://www.ddnzglobal.com/th/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ส่งตู้จากเหยียนเถียนถึงแหลมฉบัง จะเข้าคลังกรุงเทพฯ ทันก่อนปีใหม่ไหม?",
+          "item": "https://www.ddnzglobal.com/th/blog/yantian-laem-chabang-bangkok-fcl-new-year-delivery/"
+        }
+      ]
+    }
+  ]
+}

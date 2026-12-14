@@ -987,7 +987,9 @@ function injectSeoMeta(
     return `${completeText.trim()}…`;
   };
 
-  const optimizedDesc = lang === 'en' && relPath.replace(/\/+$/, '') === "blog/la-long-beach-port-congestion-chicago-rail-december-2026"
+  const optimizedDesc = lang === 'th' && relPath.replace(/\/+$/, '') === "blog/yantian-laem-chabang-bangkok-fcl-new-year-delivery"
+    ? "วางแผนส่งราวแขวนเสื้อผ้า 1 ตู้จากเหยียนเถียนผ่านแหลมฉบังไปกรุงเทพฯ เช็กวันตรวจปล่อย คิวลากตู้ เวลารับของที่คลัง และกำหนดคืนตู้เปล่าช่วงปีใหม่ 2569–2570"
+    : lang === 'en' && relPath.replace(/\/+$/, '') === "blog/la-long-beach-port-congestion-chicago-rail-december-2026"
     ? "See the December 11 LA and Long Beach rail backlog and track a Yantian container through customs clearance, duty payment and Chicago pickup."
     : lang === 'th' && relPath.replace(/\/+$/, '') === "blog/zhongshan-guzhen-lighting-thailand-lcl-cutoff"
     ? "เมื่อโป๊ะแก้วจากกู่เจิ้นไม่ทันปิดรับสินค้า ดูว่าโคมไหนติดตั้งได้ก่อน และเทียบค่าระวางขั้นต่ำกับราคาส่งถึงโรงแรมในไทยแบบรวมภาษี"
@@ -2360,7 +2362,9 @@ function run() {
             const suffix = " | DDNZ Global";
             const maxTitleLen = 65;
             const titleLead = rawTitle.split(/[:：]/, 1)[0].trim();
-            if (post.slug === "guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid") {
+            if (post.slug === "yantian-laem-chabang-bangkok-fcl-new-year-delivery") {
+              computedTitle = seoTitleOverrides["/th/blog/yantian-laem-chabang-bangkok-fcl-new-year-delivery/"];
+            } else if (post.slug === "guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid") {
               computedTitle = seoTitleOverrides["/th/blog/guangzhou-shaxi-kitchenware-thailand-lcl-duty-paid/"];
             } else if (post.slug === "dongguan-changan-hardware-thailand-lcl-invoice") {
               computedTitle = seoTitleOverrides["/th/blog/dongguan-changan-hardware-thailand-lcl-invoice/"];
