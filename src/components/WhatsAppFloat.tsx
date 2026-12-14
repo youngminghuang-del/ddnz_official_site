@@ -1,76 +1,135 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { trackEvent } from '../lib/utils';
-import { useLanguage } from '../contexts/LanguageContext';
 import { buildAttributedWhatsAppUrl, readAttribution } from '../lib/attribution';
+import { whatsappContact, type WhatsAppLocale } from '../i18n/whatsappContact';
 
-const copy = {
-  en: { label: 'Contact us on WhatsApp', message: 'Hi DDNZ / Heaven Born, I’m interested in sourcing or logistics support from China. Can we talk?' },
-  zh: { label: '通过 WhatsApp 联系我们', message: '您好，DDNZ / Heaven Born，我想咨询中国采购或货运服务，可以沟通一下吗？' },
-  ru: { label: 'Связаться с нами в WhatsApp', message: 'Здравствуйте, DDNZ / Heaven Born! Меня интересуют услуги закупки или логистики из Китая. Можем обсудить?' },
-  fr: { label: 'Nous contacter sur WhatsApp', message: 'Bonjour DDNZ / Heaven Born, je souhaite discuter de vos services de sourcing ou de logistique depuis la Chine. Pouvons-nous échanger ?' },
-  es: { label: 'Contactarnos por WhatsApp', message: 'Hola DDNZ / Heaven Born, me interesan sus servicios de abastecimiento y logística desde China. ¿Podemos hablar?' },
-  ar: { label: 'تواصل معنا عبر واتساب', message: 'مرحباً DDNZ / Heaven Born، أنا مهتم بخدمات التوريد والشحن من الصين. هل يمكننا التحدث؟' },
-  pt: { label: 'Contactar pelo WhatsApp', message: 'Olá DDNZ / Heaven Born, tenho interesse em apoio de sourcing ou logística a partir da China. Podemos conversar?' },
-  tr: { label: 'WhatsApp üzerinden iletişime geçin', message: 'Merhaba DDNZ / Heaven Born, Çin’den tedarik veya lojistik desteğiyle ilgileniyorum. Görüşebilir miyiz?' },
-};
+const pulseKey = 'ddnz:whatsapp-contact-pulse';
+let pulsePlayed = false;
 
-export default function WhatsAppFloat() {
-  const { language } = useLanguage();
+function claimContactPulse() {
+  if (pulsePlayed) return false;
+  pulsePlayed = true;
+  try {
+    if (window.sessionStorage.getItem(pulseKey)) return false;
+    window.sessionStorage.setItem(pulseKey, '1');
+  } catch {
+    // If storage is restricted, keep one pulse for the current page lifecycle.
+  }
+  return true;
+}
+
+export default function WhatsAppFloat({ language }: { language: WhatsAppLocale }) {
   const { pathname } = useLocation();
-  const [clearance, setClearance] = useState(24);
+  const floating = useRef<HTMLDivElement>(null);
+  const halo = useRef<HTMLSpanElement>(null);
   const [bannerMeasured, setBannerMeasured] = useState(false);
   const [contentBlocked, setContentBlocked] = useState(false);
   const excluded = /^\/(?:content-ops|design-preview)(?:\/|$)/.test(pathname);
+  const copy = whatsappContact[language];
 
   useEffect(() => {
     if (excluded) return;
+    const desktop = window.matchMedia('(min-width: 960px) and (hover: hover) and (pointer: fine)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const coarsePointer = window.matchMedia('(pointer: coarse)');
+    const protectedContent = '.qatar-gallery-thumbnails, .oman-gallery-thumbnails, .market-gallery-controls, .market-gallery video, .market-gallery figcaption a';
     let frame = 0;
+    let animation: Animation | undefined;
+
     const update = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
+        const element = floating.current;
+        if (!element) return;
+
         let bottom = window.innerWidth < 768 ? 20 : 32;
         let measured = false;
-        document.querySelectorAll('[data-cookie-banner], .opg-mobile-shortcuts, .ddnz-kitchen .floating-list, .ddnz-kitchen .toast').forEach(element => {
-          const rect = element.getBoundingClientRect();
-          if (getComputedStyle(element).position === 'fixed' && rect.width && rect.height && rect.top < window.innerHeight) {
+        document.querySelectorAll('[data-cookie-banner], .opg-mobile-shortcuts, .ddnz-kitchen .floating-list, .ddnz-kitchen .toast').forEach(fixedControl => {
+          const rect = fixedControl.getBoundingClientRect();
+          if (getComputedStyle(fixedControl).position === 'fixed' && rect.width && rect.height && rect.top < window.innerHeight) {
             bottom = Math.max(bottom, window.innerHeight - rect.top + 16);
-            measured ||= element.hasAttribute('data-cookie-banner');
+            measured ||= fixedControl.hasAttribute('data-cookie-banner');
           }
         });
-        const floating = document.querySelector('[data-whatsapp-float]')?.getBoundingClientRect();
-        const protectedContent = '.qatar-gallery-thumbnails, .oman-gallery-thumbnails, .market-gallery-controls, .market-gallery video, .market-gallery figcaption a';
-        const protectedSelector = window.innerWidth < 768 ? `${protectedContent}, [data-whatsapp-clear]` : protectedContent;
-        const overlapsContent = window.innerWidth <= 820 && !!floating && [...document.querySelectorAll(protectedSelector)].some(element => {
-          const rect = element.getBoundingClientRect();
-          return rect.width > 0 && rect.height > 0 && rect.left < floating.right + 8 && rect.right > floating.left - 8 && rect.top < floating.bottom + 8 && rect.bottom > floating.top - 8;
+        const rootStyle = document.documentElement.style;
+        const clearance = `${bottom}px`;
+        if (rootStyle.getPropertyValue('--contact-clearance') !== clearance) rootStyle.setProperty('--contact-clearance', clearance);
+
+        const bounds = element.getBoundingClientRect();
+        const compact = window.innerWidth < 768 || coarsePointer.matches;
+        const protectedSelector = compact ? `${protectedContent}, [data-whatsapp-clear]` : protectedContent;
+        const overlaps = (window.innerWidth <= 820 || compact) && [...document.querySelectorAll(protectedSelector)].some(control => {
+          const rect = control.getBoundingClientRect();
+          return rect.width > 0 && rect.height > 0 && rect.left < bounds.right + 8 && rect.right > bounds.left - 8
+            && rect.top < bounds.bottom + 8 && rect.bottom > bounds.top - 8;
         });
-        setContentBlocked(overlapsContent);
-        setClearance(current => current === bottom ? current : bottom);
+        const outsideViewport = compact && bounds.top < 8;
+        setContentBlocked(overlaps || outsideViewport);
         setBannerMeasured(measured);
-        document.documentElement.style.setProperty('--contact-clearance', `${bottom}px`);
+
+        if (reducedMotion.matches) animation?.cancel();
+        if (desktop.matches && !reducedMotion.matches && !overlaps && document.visibilityState === 'visible'
+          && bounds.width > 0 && bounds.height > 0 && bounds.top >= 0 && bounds.bottom <= window.innerHeight
+          && getComputedStyle(element).visibility === 'visible' && halo.current?.animate && claimContactPulse()) {
+          animation = halo.current.animate([
+            { opacity: 0.65, transform: 'scale(1)' },
+            { opacity: 0, transform: 'scale(1.36)' },
+          ], { duration: 560, easing: 'ease-out' });
+        }
       });
     };
+
     const observer = new MutationObserver(update);
-    observer.observe(document.getElementById('root') || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+    observer.observe(document.getElementById('root') || document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['class', 'hidden', 'open', 'data-banner-measured', 'data-content-blocked'],
+    });
     window.addEventListener('resize', update);
     window.addEventListener('scroll', update, { passive: true });
+    document.addEventListener('visibilitychange', update);
+    desktop.addEventListener('change', update);
+    reducedMotion.addEventListener('change', update);
     update();
-    return () => { observer.disconnect(); cancelAnimationFrame(frame); window.removeEventListener('resize', update); window.removeEventListener('scroll', update); document.documentElement.style.removeProperty('--contact-clearance'); };
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      animation?.cancel();
+      window.removeEventListener('resize', update);
+      window.removeEventListener('scroll', update);
+      document.removeEventListener('visibilitychange', update);
+      desktop.removeEventListener('change', update);
+      reducedMotion.removeEventListener('change', update);
+      document.documentElement.style.removeProperty('--contact-clearance');
+    };
   }, [pathname, excluded]);
 
   if (excluded) return null;
+
   const handleClick = () => {
     const attribution = readAttribution();
     trackEvent('whatsapp_click', { cta_location: 'floating_button', utm_source: attribution.utm_source, utm_campaign: attribution.utm_campaign, utm_content: attribution.utm_content });
-    window.open(buildAttributedWhatsAppUrl(copy[language].message, attribution), '_blank', 'noopener,noreferrer');
+    window.open(buildAttributedWhatsAppUrl(copy.message, attribution), '_blank', 'noopener,noreferrer');
   };
-  return <div data-floating-control data-whatsapp-float data-banner-measured={bannerMeasured || undefined} data-content-blocked={contentBlocked || undefined} className="ddnz-whatsapp-float" style={{ bottom: `max(${clearance}px, calc(env(safe-area-inset-bottom) + 16px))` }}>
-    <button type="button" data-analytics-tracked="true" onClick={handleClick} aria-label={copy[language].label} title={copy[language].label}>
-      <svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
-        <path d="M26.8 15.5a11.3 11.3 0 0 1-16.7 9.9L4.5 27l1.6-5.4a11.3 11.3 0 1 1 20.7-6.1Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/>
-        <path d="M11 9.5c-.5 0-1 .3-1.4.9-.5.7-.8 1.6-.5 2.8.8 3.8 4 7.1 7.8 8.2 1.2.4 2.3.2 3.1-.5.7-.6 1-1.4.9-1.8-.1-.3-2.7-1.5-3-1.4-.3.1-.9 1.1-1.2 1.2-.3.1-1.3-.4-2.4-1.3-1.2-1-1.9-2.2-1.9-2.5 0-.3.9-1 1-1.4.1-.3-1-3.6-1.4-3.9-.2-.2-.6-.3-1-.3Z" fill="currentColor"/>
-      </svg>
+
+  return <div ref={floating} data-floating-control data-whatsapp-float data-banner-measured={bannerMeasured || undefined}
+    data-content-blocked={contentBlocked || undefined} className="ddnz-whatsapp-float" lang={language === 'zh' ? 'zh-CN' : language}
+    dir={language === 'ar' ? 'rtl' : 'ltr'}>
+    <button type="button" data-analytics-tracked="true" onClick={handleClick} aria-label={copy.label} title={copy.label}>
+      <span className="ddnz-whatsapp-float__portrait" aria-hidden="true" />
+      <span className="ddnz-whatsapp-float__copy" aria-hidden="true">
+        <strong>{copy.team}</strong>
+        <small dir="ltr">WhatsApp</small>
+      </span>
+      <span className="ddnz-whatsapp-float__icon" aria-hidden="true">
+        <span className="ddnz-whatsapp-float__halo" ref={halo} />
+        <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
+          <path d="M26.8 15.5a11.3 11.3 0 0 1-16.7 9.9L4.5 27l1.6-5.4a11.3 11.3 0 1 1 20.7-6.1Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/>
+          <path d="M11 9.5c-.5 0-1 .3-1.4.9-.5.7-.8 1.6-.5 2.8.8 3.8 4 7.1 7.8 8.2 1.2.4 2.3.2 3.1-.5.7-.6 1-1.4.9-1.8-.1-.3-2.7-1.5-3-1.4-.3.1-.9 1.1-1.2 1.2-.3.1-1.3-.4-2.4-1.3-1.2-1-1.9-2.2-1.9-2.5 0-.3.9-1 1-1.4.1-.3-1-3.6-1.4-3.9-.2-.2-.6-.3-1-.3Z" fill="currentColor"/>
+        </svg>
+      </span>
     </button>
   </div>;
 }

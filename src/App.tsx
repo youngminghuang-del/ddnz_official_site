@@ -7,6 +7,7 @@ import './features/freight/market-preparation.css';
 import {coffeePath} from './features/coffee/data.mjs';
 import './features/freight/country-editorial.css';
 import WhatsAppFloat from './components/WhatsAppFloat';
+import { whatsAppLocale } from './i18n/whatsappContact';
 import RouteRecovery, { RouteLoadingFallback } from './components/RouteRecovery';
 import {audioCategoryPaths} from './features/audio/category-routes.mjs';
 import { BrowserRouter as Router, Navigate, Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
@@ -218,6 +219,12 @@ function LanguageRouteSync() {
   }, [location.pathname, location.state, language]);
 
   return null;
+}
+
+function SiteWhatsAppFloat() {
+  const { language } = useLanguage();
+  const { pathname } = useLocation();
+  return <WhatsAppFloat language={whatsAppLocale(pathname, language)} />;
 }
 
 function HashScrollHandler() {
@@ -513,16 +520,16 @@ export default function App() {
     return <HelmetProvider><LanguageProvider initialLanguage="en" syncBrowser={false}>
       <Router><Suspense fallback={<p lang={initialFreightLocale}>{initialFreightLocale === 'th' ? 'กำลังโหลด…' : 'Đang tải…'}</p>}>
         {initialUsLane ? <UsLanePage /> : <ChicagoWarehousePage />}
-      </Suspense></Router>
+      </Suspense><WhatsAppFloat language={initialFreightLocale} /></Router>
     </LanguageProvider></HelmetProvider>;
   }
   if (VietnamesePage && typeof window !== 'undefined' && isVietnameseAvailable()
     && /^\/vi(?:\/|$)/.test(window.location.pathname)
     && vietnameseRouteFor(window.location.pathname)) {
-    return <Suspense fallback={<p lang="vi">Đang tải…</p>}><Router><VietnamesePage /></Router></Suspense>;
+    return <Suspense fallback={<p lang="vi">Đang tải…</p>}><Router><VietnamesePage /><WhatsAppFloat language="vi" /></Router></Suspense>;
   }
   if (ThaiPreview && typeof window !== 'undefined' && isThaiPreviewEnabled() && thaiPreviewPaths.has(window.location.pathname.replace(/\/?$/, '/'))) {
-    return <Suspense fallback={<p lang="th">กำลังโหลด…</p>}><Router><LanguageProvider initialLanguage="en" syncBrowser={false}><ThaiPreview /></LanguageProvider></Router></Suspense>;
+    return <Suspense fallback={<p lang="th">กำลังโหลด…</p>}><Router><LanguageProvider initialLanguage="en" syncBrowser={false}><ThaiPreview /><WhatsAppFloat language="th" /></LanguageProvider></Router></Suspense>;
   }
   return (
     <HelmetProvider>
@@ -535,7 +542,7 @@ export default function App() {
           <AttributionSessionSync />
           <AnalyticsRouteTracker />
           <GlobalConversionTracker />
-          <WhatsAppFloat />
+          <SiteWhatsAppFloat />
           <RouteRecovery>
           <Suspense fallback={<RouteLoadingFallback />}>
           <Routes>

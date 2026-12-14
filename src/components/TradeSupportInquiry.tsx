@@ -642,7 +642,7 @@ export default function TradeSupportInquiry({ locale, context }: { locale?: 'th'
 
         <div className="overflow-hidden rounded-2xl border border-[var(--ddnz-line)] bg-white shadow-[var(--ddnz-shadow-soft)]">
           {!submitted ? (
-            <form onSubmit={submitForm} onChange={() => { if (isLocalPreview) setLocalPayload(null); }} data-candidate-validated="true" noValidate>
+            <form onSubmit={submitForm} onChange={() => { if (isLocalPreview) setLocalPayload(null); }} data-candidate-validated="true" data-whatsapp-clear noValidate>
               {isLocalPreview ? <p role="note" className="border-b border-slate-200 bg-slate-50 px-5 py-3 text-sm font-semibold leading-6 text-slate-700 sm:px-8">{previewCopy.notice}</p> : null}
               <InquiryPlanCard plan={filmPlan} source={leadSource} missing={['screen_protector_planner', 'screen_protector_localized'].includes(leadSource) && !filmPlan && !filmAttachmentRemoved} onRemove={() => {
                 try { window.sessionStorage.removeItem(HANDOFF_KEY); } catch { /* Storage may be restricted. */ }
