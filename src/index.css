@@ -276,15 +276,140 @@ html {
   }
 }
 
-/* One shared public-page contact control, clear of consent and bottom action bars. */
-.ddnz-whatsapp-float{position:fixed;right:max(20px,env(safe-area-inset-right));z-index:50;display:flex}
-.ddnz-whatsapp-float button{width:56px;height:56px;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:#168a4b;color:#fff;box-shadow:0 5px 20px #10243f30;cursor:pointer;transition:background .15s}
-.ddnz-whatsapp-float button:hover{background:#10753f}.ddnz-whatsapp-float button:focus-visible{outline:3px solid #763c9c;outline-offset:4px}
-[data-scroll-top]{bottom:calc(var(--contact-clearance,32px) + 72px)!important}
-body:has([data-cookie-banner-pending]) .ddnz-whatsapp-float,
-body:has([data-cookie-banner]) .ddnz-whatsapp-float:not([data-banner-measured]){visibility:hidden;pointer-events:none}
-body:has([data-cookie-preferences]) .ddnz-whatsapp-float{visibility:hidden;pointer-events:none}
-@media(max-width:767px){body:has(input:focus,textarea:focus,select:focus) .ddnz-whatsapp-float{visibility:hidden;pointer-events:none}}
-@media(prefers-reduced-motion:reduce){.ddnz-whatsapp-float button{transition:none}}
+/* Shared public contact control, clear of consent and bottom action bars. */
+.ddnz-whatsapp-float {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(var(--contact-clearance, 24px), calc(env(safe-area-inset-bottom) + 16px));
+  z-index: 50;
+  display: flex;
+  /* Include the badge overhang in the bounds used by the collision guard. */
+  padding-block-start: 6px;
+  padding-inline-start: 10px;
+}
 
-.ddnz-whatsapp-float[data-content-blocked]{visibility:hidden;pointer-events:none}
+.ddnz-whatsapp-float button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: #168a4b;
+  box-shadow: 0 5px 20px #10243f30;
+  cursor: pointer;
+  transition: background-color 140ms ease-out;
+}
+
+.ddnz-whatsapp-float button:focus-visible {
+  outline: 3px solid #763c9c;
+  outline-offset: 4px;
+}
+
+.ddnz-whatsapp-float button:active { background: #10753f; }
+.ddnz-whatsapp-float__portrait {
+  position: absolute;
+  inset-block-start: -6px;
+  inset-inline-start: -10px;
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #e4e8e0 url('/media/contact/whatsapp-advisor.webp') center / cover no-repeat;
+  box-shadow: 0 2px 5px #10243f33;
+}
+
+.ddnz-whatsapp-float__copy,
+.ddnz-whatsapp-float__halo { display: none; }
+.ddnz-whatsapp-float__icon { display: grid; place-items: center; }
+
+@media (min-width: 960px) and (hover: hover) and (pointer: fine) {
+  .ddnz-whatsapp-float { padding: 0; }
+
+  .ddnz-whatsapp-float button {
+    width: auto;
+    height: auto;
+    max-width: min(19rem, calc(100vw - 48px));
+    min-height: 56px;
+    padding-block: 6px;
+    padding-inline: 8px 6px;
+    gap: 9px;
+    border: 1px solid #d6e2d8;
+    border-radius: 30px;
+    color: #172821;
+    background: #fff;
+    text-align: start;
+  }
+
+  .ddnz-whatsapp-float__portrait {
+    position: static;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .ddnz-whatsapp-float__copy {
+    display: grid;
+    min-width: 0;
+    gap: 2px;
+    line-height: 1.2;
+  }
+
+  .ddnz-whatsapp-float__copy strong { font-size: .825rem; font-weight: 700; }
+  .ddnz-whatsapp-float__copy small { color: #3f6351; font-size: .69rem; justify-self: start; }
+
+  .ddnz-whatsapp-float__icon {
+    position: relative;
+    flex: 0 0 38px;
+    height: 38px;
+    border-radius: 50%;
+    color: #fff;
+    background: #117143;
+    transition: background-color 140ms ease-out;
+  }
+
+  .ddnz-whatsapp-float__icon svg { width: 22px; height: 22px; }
+  .ddnz-whatsapp-float button:hover .ddnz-whatsapp-float__icon { background: #167e4b; }
+  .ddnz-whatsapp-float button:active { background: #eff5f0; }
+  .ddnz-whatsapp-float button:active .ddnz-whatsapp-float__icon { background: #0c5e37; }
+
+  .ddnz-whatsapp-float__halo {
+    display: block;
+    position: absolute;
+    inset: 0;
+    border: 2px solid #168a4b;
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+[data-scroll-top] { bottom: calc(var(--contact-clearance, 32px) + 72px) !important; }
+
+body:has([data-cookie-banner-pending]) .ddnz-whatsapp-float,
+body:has([data-cookie-banner]) .ddnz-whatsapp-float:not([data-banner-measured]),
+body:has([data-cookie-preferences], dialog[open]) .ddnz-whatsapp-float,
+.ddnz-whatsapp-float[data-content-blocked] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  body:has(input:focus, textarea:focus, select:focus) .ddnz-whatsapp-float {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ddnz-whatsapp-float button,
+  .ddnz-whatsapp-float__icon { transition: none; }
+  .ddnz-whatsapp-float__halo { display: none; }
+}
