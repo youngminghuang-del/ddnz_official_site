@@ -154,7 +154,7 @@ export default function Footer({ languageLinks, quotePath, footerId, pageKey = '
           <div><p>{/\/(?:shipping-from-china-to-|services\/|get-a-quote)/.test(pathname) ? freightRoles[language].badge : copy.legalNote}</p><p>© 2026 {companyName(language)} · {copy.rights}</p>{language === 'en' && note && <p>{note}</p>}</div>
           <div className="ddnz-footer__legal">
             <a href={localizedPath('/about/')}>{aboutCopy[language].nav}</a>
-            <Link to={localizedPath('/insights')}>{copy.insights}</Link>
+            <a href={localizedPath('/insights')} data-native-navigation>{copy.insights}</a>
             <button type="button" onClick={() => setLegalType('privacy')}>{t('footer.privacy')}</button>
             <button type="button" onClick={() => setLegalType('terms')}>{t('footer.terms')}</button>
             <button type="button" onClick={() => window.dispatchEvent(new Event('open-cookie-settings'))}>{copy.cookie}</button>

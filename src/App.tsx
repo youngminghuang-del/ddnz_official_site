@@ -45,7 +45,7 @@ import { englishProductPaths, englishProductRedirect, isEnglishProductPath, navi
 import { modernizedFreightServicePaths } from './features/freight/modernServiceRoutes';
 
 const BlogDetail = lazy(() => import('./pages/BlogDetail'));
-const InsightsHub = lazy(() => import('./pages/InsightsHub'));
+const InsightsHub = preparablePage(() => import('./pages/InsightsHub'));
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
 const FreightRegionPage = preparablePage(() => import('./pages/FreightRegionPage'));
 const CentralAsiaOverviewPage = preparablePage(() => import('./pages/CentralAsiaOverviewPage'));
@@ -492,6 +492,7 @@ export function preparePrerenderedRoute(pathname: string) {
   if (usLaneRoute(route)) return UsLanePage.prepare();
   if (VietnamesePage && /^\/vi(?:\/|$)/.test(route) && vietnameseRouteFor(route)) return VietnamesePage.prepare();
   if (ThaiPreview && thaiPreviewPaths.has(route + '/')) return ThaiPreview.prepare();
+  if (splitNavigationPath(route).pathname === '/insights') return InsightsHub.prepare();
   if (route === '/screen-protectors/compare') {
     return loadScreenProtectorPage().then(module => { ScreenProtectorPage = module.default; });
   }

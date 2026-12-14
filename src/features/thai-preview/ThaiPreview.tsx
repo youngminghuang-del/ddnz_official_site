@@ -63,7 +63,7 @@ import HowWeWork from '../../pages/HowWeWork';
 import About from '../../pages/About';
 import InsightsHub from '../../pages/InsightsHub';
 import LocalizedOverviewContent from '../overview/LocalizedOverviewContent';
-import { ThaiBreadcrumbs, ThaiPageSchema, thaiPageIdentity } from './pageIdentity';
+import { ThaiBreadcrumbs, ThaiPageSchema, thaiInsightsMeta, thaiPageIdentity } from './pageIdentity';
 import { ThaiSiteFooter, ThaiSiteHeader } from './ThaiSiteChrome';
 import ThaiFreightPage from './ThaiFreightPage';
 import '../food-processing/food-processing.css';
@@ -176,7 +176,10 @@ export default function ThaiPreview({ pathname }: { pathname?: string } = {}) {
       : page === thaiRoutes.ddp ? <LocalizedDoorDeliveryContent locale="th" />
       : page === thaiRoutes.sourcing || page === thaiRoutes.products
       ? <LocalizedOverviewContent kind={page === thaiRoutes.products ? 'products' : 'sourcing-services'} locale="th" />
-      : page === thaiRoutes.workflow ? <HowWeWork locale="th" /> : page === thaiRoutes.about ? <About locale="th" /> : page === thaiRoutes.insights ? <InsightsHub locale="th" /> : isFreight ? <ThaiFreightPage /> : isQuote
+      : page === thaiRoutes.workflow ? <HowWeWork locale="th" /> : page === thaiRoutes.about ? <About locale="th" /> : page === thaiRoutes.insights ? <InsightsHub thaiHeader={{
+        breadcrumbs: <ThaiBreadcrumbs route={page} className="text-sm" />,
+        description: thaiInsightsMeta.description,
+      }} /> : isFreight ? <ThaiFreightPage /> : isQuote
       ? <main id="main-content" className="thai-preview"><ThaiBreadcrumbs route={thaiRoutes.quote} className="thai-wrap pt-5 text-sm" /><ThaiFullInquiry /></main>
       : <ThaiHomepageScope.Provider value>
           <HomepageMain><HomepageSections /></HomepageMain>

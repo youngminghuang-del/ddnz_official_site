@@ -214,14 +214,14 @@ export default function Insights() {
               </article>
             ))}
 
-            <Link
-              to={native ? eastAsiaHomePath(native,'/insights/') : vietnamese ? vietnameseRoutes.insights : thai ? thaiRoutes.insights : canonicalSitePath(`${prefix}/insights`)}
-              reloadDocument={Boolean(previewLocale)} hrefLang={previewLocale}
+            <a
+              href={native ? eastAsiaHomePath(native,'/insights/') : vietnamese ? vietnameseRoutes.insights : thai ? thaiRoutes.insights : canonicalSitePath(`${prefix}/insights`)}
+              data-native-navigation hrefLang={previewLocale}
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#0B4F8A] px-6 py-3 text-sm font-black text-white transition-colors hover:bg-[#083E6D] active:scale-[0.98]"
             >
               {content.viewAll}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            </a>
           </div>
         </div>
       </div>
