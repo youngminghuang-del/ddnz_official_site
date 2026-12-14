@@ -3,12 +3,12 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import { thaiFactoryCopy } from '../thai-preview/copy';
 import { vietnameseFactory } from '../vietnamese-preview/homeCopy';
-import { factoryGalleryCopy, factoryPhotos } from './homeFactoryGalleryCopy';
+import { factoryGalleryCopy } from './homeFactoryGalleryCopy';
 import { factoryEvidenceCopy, type FactoryHomeLanguage } from './homeFactoryEvidenceCopy';
 import './home-factory-gallery.css';
 
 const media = '/media/home-factory-gallery/';
-const photos = factoryPhotos.filter(photo => photo.id === '02' || photo.id === '12');
+const photoIds = ['02', '06'] as const;
 
 export default function HomeFactoryGallery({ language }: { language: FactoryHomeLanguage | 'ja' | 'ko' }) {
   const section = useRef<HTMLElement>(null);
@@ -22,7 +22,7 @@ export default function HomeFactoryGallery({ language }: { language: FactoryHome
   const prefix = language === 'en' ? '' : `/${language === 'zh' ? 'zh-cn' : language}`;
   const rtl = language === 'ar';
   const number = new Intl.NumberFormat(rtl ? 'ar-u-nu-arab' : language);
-  const current = active === null ? null : photos[active];
+  const current = active === null ? null : photoIds[active];
 
   useEffect(() => {
     if (window.location.hash !== '#preview-accountability') return;
@@ -31,7 +31,7 @@ export default function HomeFactoryGallery({ language }: { language: FactoryHome
   }, []);
 
   const turn = (offset: number) => setActive(index =>
-    index === null ? null : (index + offset + photos.length) % photos.length,
+    index === null ? null : (index + offset + photoIds.length) % photoIds.length,
   );
 
   return (
@@ -42,22 +42,22 @@ export default function HomeFactoryGallery({ language }: { language: FactoryHome
           <p>{copy.intro}</p>
         </header>
         <div className="home-factory-gallery__grid">
-          {photos.map((photo, index) => {
-            const [title, caption] = copy.photos[photo.id];
-            const isWorkshop = photo.id === '02';
+          {photoIds.map((photoId, index) => {
+            const [title, caption] = copy.photos[photoId];
+            const isWorkshop = photoId === '02';
             const productPath = isWorkshop ? 'commercial-kitchen-equipment-from-china' : 'commercial-ice-machines-from-china';
             return (
-              <figure key={photo.id} data-photo-id={photo.id}>
+              <figure key={photoId} data-photo-id={photoId}>
                 <button type="button" className="home-factory-gallery__zoom" aria-label={`${controls.enlarge} — ${title}`} onClick={() => {
                   setActive(index);
                   zoom.current?.showModal();
                 }}>
-                  <img src={`${media}${photo.id}-card.webp`} alt={title} loading="lazy" decoding="async" style={isWorkshop ? { objectPosition: photo.position } : undefined} />
+                  <img src={`${media}${photoId}-card.webp`} alt={title} loading="lazy" decoding="async" />
                   <span data-whatsapp-clear aria-hidden="true"><Maximize2 size={15} /></span>
                 </button>
                 <figcaption>
                   <strong>{title}</strong><p>{caption}</p>
-                  <a href={`${prefix}/sourcing/${productPath}/`}>{isWorkshop ? copy.workshopAction : copy.testAction} <ArrowRight size={16} aria-hidden="true" /></a>
+                  <a href={`${prefix}/sourcing/${productPath}/`}>{isWorkshop ? copy.workshopAction : copy.iceMachineAction} <ArrowRight size={16} aria-hidden="true" /></a>
                 </figcaption>
               </figure>
             );
@@ -87,10 +87,10 @@ export default function HomeFactoryGallery({ language }: { language: FactoryHome
         }
       }}>
         <div className="home-factory-gallery__dialog-header">
-          <h3 id="home-factory-photo-title">{current && copy.photos[current.id][0]}</h3>
+          <h3 id="home-factory-photo-title">{current && copy.photos[current][0]}</h3>
           <button type="button" autoFocus onClick={() => zoom.current?.close()} aria-label={controls.close}><X size={22} aria-hidden="true" /></button>
         </div>
-        {current && <img className="home-factory-gallery__full" src={`${media}${current.id}-detail.webp`} alt={copy.photos[current.id][0]} onTouchStart={event => {
+        {current && <img className="home-factory-gallery__full" src={`${media}${current}-detail.webp`} alt={copy.photos[current][0]} onTouchStart={event => {
           swipeStart.current = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
         }} onTouchCancel={() => { swipeStart.current = null; }} onTouchEnd={event => {
           const start = swipeStart.current;
@@ -105,7 +105,7 @@ export default function HomeFactoryGallery({ language }: { language: FactoryHome
         }} />}
         <div className="home-factory-gallery__dialog-footer">
           <button type="button" onClick={() => turn(-1)}><ChevronLeft size={18} aria-hidden="true" /> {controls.previous}</button>
-          <p aria-live="polite" dir="ltr">{number.format(active === null ? 0 : active + 1)} / {number.format(photos.length)}</p>
+          <p aria-live="polite" dir="ltr">{number.format(active === null ? 0 : active + 1)} / {number.format(photoIds.length)}</p>
           <button type="button" onClick={() => turn(1)}>{controls.next} <ChevronRight size={18} aria-hidden="true" /></button>
         </div>
       </dialog>

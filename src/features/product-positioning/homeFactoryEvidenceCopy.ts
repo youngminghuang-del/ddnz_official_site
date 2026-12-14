@@ -9,8 +9,8 @@ type FactoryEvidenceCopy = {
   checksTitle: string;
   checks: readonly (readonly [title: string, detail: string])[];
   workshopAction: string;
-  testAction: string;
-  photos: Record<'02' | '12', readonly [title: string, caption: string]>;
+  iceMachineAction: string;
+  photos: Record<'02' | '06', readonly [title: string, caption: string]>;
 };
 
 export const factoryEvidenceCopy: Record<FactoryHomeLanguage, FactoryEvidenceCopy> = {
@@ -25,10 +25,10 @@ export const factoryEvidenceCopy: Record<FactoryHomeLanguage, FactoryEvidenceCop
       ['Before shipment', 'Check that the goods work, count the units, check the carton markings and record anything that needs fixing.'],
     ],
     workshopAction: 'Browse commercial kitchen equipment',
-    testAction: 'Choose an ice machine by output',
+    iceMachineAction: 'Choose an ice machine by output',
     photos: {
       '02': ['Commercial kitchen equipment workshop', 'The team inspects a cabinet next to batches of metal panels.'],
-      '12': ['Weighing ice machine output', 'The ice goes straight on the scale. Compare results using the test duration, room temperature and inlet water temperature.'],
+      '06': ['Refrigeration equipment production line', 'A worker checks equipment beside a roller conveyor. Frame from a production-line video.'],
     },
   },
   zh: {
@@ -42,10 +42,10 @@ export const factoryEvidenceCopy: Record<FactoryHomeLanguage, FactoryEvidenceCop
       ['出货前', '检查成品功能、数量和外箱标识，记录需要处理的问题。'],
     ],
     workshopAction: '看商用餐厨设备',
-    testAction: '按产冰量选制冰机',
+    iceMachineAction: '按产冰量选制冰机',
     photos: {
       '02': ['商用餐厨设备车间', '现场人员在核对柜体，一旁成批摆放着金属板件。'],
-      '12': ['制冰机产冰量实测', '出冰后上秤。比产冰量时，还要对照测试时长、室温和进水温度。'],
+      '06': ['制冷设备产线现场', '现场人员在滚筒输送线旁查看设备。画面截自工序视频。'],
     },
   },
   ru: {
@@ -59,10 +59,10 @@ export const factoryEvidenceCopy: Record<FactoryHomeLanguage, FactoryEvidenceCop
       ['Перед отгрузкой', 'Проверяем работу изделий, количество и маркировку коробок. Записываем, что нужно исправить.'],
     ],
     workshopAction: 'Оборудование для профессиональной кухни',
-    testAction: 'Подобрать льдогенератор по производительности',
+    iceMachineAction: 'Подобрать льдогенератор по производительности',
     photos: {
       '02': ['Цех оборудования для профессиональной кухни', 'Сотрудники осматривают корпус шкафа, рядом стоят партии металлических панелей.'],
-      '12': ['Замер производительности льдогенератора', 'Готовый лёд взвешивают. При сравнении учитывают длительность замера, температуру воздуха и воды на входе.'],
+      '06': ['Производственная линия холодильного оборудования', 'Сотрудник осматривает оборудование у роликового конвейера. Кадр из видео с производства.'],
     },
   },
   fr: {
@@ -76,10 +76,10 @@ export const factoryEvidenceCopy: Record<FactoryHomeLanguage, FactoryEvidenceCop
       ['Avant l’expédition', 'Vérifier le fonctionnement, les quantités et le marquage des cartons. Noter les points à corriger.'],
     ],
     workshopAction: 'Voir le matériel de cuisine professionnelle',
-    testAction: 'Choisir une machine à glaçons selon sa production',
+    iceMachineAction: 'Choisir une machine à glaçons selon sa production',
     photos: {
       '02': ['Atelier de matériel de cuisine professionnelle', 'L’équipe vérifie un caisson à côté de plusieurs lots de panneaux métalliques.'],
-      '12': ['Mesure de la production de glace', 'La glace produite est pesée. Pour comparer les résultats, vérifiez la durée du test et la température de l’air et de l’eau à l’entrée.'],
+      '06': ['Ligne de production d’équipements frigorifiques', 'Un opérateur examine un appareil près d’un convoyeur à rouleaux. Image tirée d’une vidéo de l’atelier.'],
     },
   },
   es: {
@@ -93,10 +93,10 @@ export const factoryEvidenceCopy: Record<FactoryHomeLanguage, FactoryEvidenceCop
       ['Antes del envío', 'Comprobamos el funcionamiento, la cantidad y el marcado de las cajas. Anotamos lo que haya que corregir.'],
     ],
     workshopAction: 'Ver equipos de cocina profesional',
-    testAction: 'Elegir máquina de hielo por capacidad',
+    iceMachineAction: 'Elegir máquina de hielo por capacidad',
     photos: {
       '02': ['Taller de equipos de cocina profesional', 'El equipo revisa la estructura de un armario junto a varios lotes de paneles metálicos.'],
-      '12': ['Prueba de producción de hielo', 'Se pesa el hielo recién hecho. Para comparar resultados, revise la duración de la prueba y la temperatura ambiente y del agua de entrada.'],
+      '06': ['Línea de producción de equipos de refrigeración', 'Un operario revisa un equipo junto al transportador de rodillos. Imagen tomada de un video del taller.'],
     },
   },
   ar: {
@@ -110,10 +110,10 @@ export const factoryEvidenceCopy: Record<FactoryHomeLanguage, FactoryEvidenceCop
       ['قبل الشحن', 'نفحص التشغيل والعدد والبيانات المطبوعة على الكراتين، ونسجل ما يحتاج إلى تصحيح.'],
     ],
     workshopAction: 'تصفّح معدات المطابخ التجارية',
-    testAction: 'اختر ماكينة الثلج حسب طاقتها الإنتاجية',
+    iceMachineAction: 'اختر ماكينة الثلج حسب طاقتها الإنتاجية',
     photos: {
       '02': ['ورشة معدات المطابخ التجارية', 'يفحص العاملون هيكل خزانة بجوار دفعات من الألواح المعدنية.'],
-      '12': ['قياس إنتاج ماكينة الثلج', 'يوزن الثلج بعد خروجه. عند مقارنة النتائج، راجع مدة الاختبار ودرجة حرارة المكان والماء الداخل.'],
+      '06': ['خط إنتاج معدات التبريد', 'عامل يتفقد المعدات بجانب ناقل أسطواني. لقطة من فيديو لخط الإنتاج.'],
     },
   },
   pt: {
@@ -127,10 +127,10 @@ export const factoryEvidenceCopy: Record<FactoryHomeLanguage, FactoryEvidenceCop
       ['Antes do embarque', 'Conferimos o funcionamento, a quantidade e a identificação nas caixas. Registramos o que precisa de correção.'],
     ],
     workshopAction: 'Ver equipamentos para cozinha profissional',
-    testAction: 'Escolher máquina de gelo pela produção',
+    iceMachineAction: 'Escolher máquina de gelo pela produção',
     photos: {
       '02': ['Oficina de equipamentos para cozinha profissional', 'A equipe confere a estrutura de um armário ao lado de lotes de painéis metálicos.'],
-      '12': ['Medição da produção de gelo', 'O gelo produzido é pesado. Para comparar resultados, confira a duração do teste e a temperatura ambiente e da água de entrada.'],
+      '06': ['Linha de produção de equipamentos de refrigeração', 'Um operador confere o equipamento ao lado da esteira de roletes. Imagem retirada de um vídeo da fábrica.'],
     },
   },
   tr: {
@@ -144,10 +144,10 @@ export const factoryEvidenceCopy: Record<FactoryHomeLanguage, FactoryEvidenceCop
       ['Sevkiyat öncesi', 'Ürünlerin çalışmasını, adedini ve koli işaretlerini kontrol eder, düzeltilmesi gerekenleri kaydederiz.'],
     ],
     workshopAction: 'Endüstriyel mutfak ekipmanlarını inceleyin',
-    testAction: 'Kapasiteye göre buz makinesi seçin',
+    iceMachineAction: 'Kapasiteye göre buz makinesi seçin',
     photos: {
       '02': ['Endüstriyel mutfak ekipmanı atölyesi', 'Ekip bir dolap gövdesini kontrol ediyor. Yanında partiler hâlinde dizilmiş metal paneller var.'],
-      '12': ['Buz makinesinin üretim testi', 'Makineden çıkan buz tartılır. Sonuçları karşılaştırırken test süresine, ortam ve giriş suyu sıcaklığına bakın.'],
+      '06': ['Soğutma ekipmanı üretim hattı', 'Bir çalışan rulolu konveyörün yanında ekipmanı inceliyor. Üretim videosundan bir kare.'],
     },
   },
   th: {
@@ -161,10 +161,10 @@ export const factoryEvidenceCopy: Record<FactoryHomeLanguage, FactoryEvidenceCop
       ['ก่อนส่งสินค้า', 'ตรวจการทำงาน จำนวน และเครื่องหมายบนกล่อง แล้วบันทึกจุดที่ต้องแก้ไข'],
     ],
     workshopAction: 'ดูอุปกรณ์ครัวเชิงพาณิชย์',
-    testAction: 'เลือกเครื่องทำน้ำแข็งตามกำลังผลิต',
+    iceMachineAction: 'เลือกเครื่องทำน้ำแข็งตามกำลังผลิต',
     photos: {
       '02': ['โรงงานผลิตอุปกรณ์ครัวเชิงพาณิชย์', 'ทีมงานตรวจตัวตู้ ข้าง ๆ มีแผ่นโลหะวางเรียงเป็นชุด'],
-      '12': ['ทดสอบกำลังผลิตของเครื่องทำน้ำแข็ง', 'ชั่งน้ำแข็งที่ผลิตได้จริง เวลาเทียบผลให้ดูระยะเวลาทดสอบ อุณหภูมิห้อง และอุณหภูมิน้ำเข้า'],
+      '06': ['สายการผลิตอุปกรณ์ทำความเย็น', 'พนักงานตรวจดูอุปกรณ์ข้างสายพานลูกกลิ้ง เป็นภาพจากวิดีโอในโรงงาน'],
     },
   },
   vi: {
@@ -178,10 +178,10 @@ export const factoryEvidenceCopy: Record<FactoryHomeLanguage, FactoryEvidenceCop
       ['Trước khi xuất hàng', 'Kiểm tra máy hoạt động, đếm số lượng và đối chiếu ký hiệu trên thùng. Ghi lại các lỗi cần xử lý.'],
     ],
     workshopAction: 'Xem thiết bị bếp công nghiệp',
-    testAction: 'Chọn máy làm đá theo sản lượng',
+    iceMachineAction: 'Chọn máy làm đá theo sản lượng',
     photos: {
       '02': ['Xưởng sản xuất thiết bị bếp công nghiệp', 'Nhân viên kiểm tra thân tủ, bên cạnh là các tấm kim loại xếp theo lô.'],
-      '12': ['Đo sản lượng máy làm đá', 'Đá vừa ra máy được đem cân. Khi so sánh, cần đối chiếu thời gian thử, nhiệt độ phòng và nhiệt độ nước cấp.'],
+      '06': ['Dây chuyền sản xuất thiết bị lạnh', 'Nhân viên kiểm tra thiết bị bên cạnh băng tải con lăn. Hình trích từ video tại xưởng.'],
     },
   },
 };
