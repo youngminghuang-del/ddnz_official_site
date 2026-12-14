@@ -228,6 +228,12 @@
       "run_id": 49102186048,
       "commit": "d1fdffd22e004f2b390cec6910d3d0ad41874252",
       "source": "Successful Deploy to GitHub Pages step"
+    },
+    "yantian-laem-chabang-bangkok-fcl-new-year-delivery": {
+      "published_at": "2026-12-14T04:44:20Z",
+      "run_id": 49213807620,
+      "commit": "5a297ac6ba2927501e92813c279978fa6d2154d9",
+      "source": "Successful Deploy to GitHub Pages step"
     }
   }
 }
