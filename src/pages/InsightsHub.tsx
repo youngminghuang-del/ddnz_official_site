@@ -1,6 +1,6 @@
 import { positioning } from '../features/search-intent/positioning.mjs';
 import BuyerDecisionContent from '../features/search-intent/BuyerDecisionContent';
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen } from "lucide-react";
 import notionBlogPosts from "../data/notionBlogData.json";
@@ -11,8 +11,6 @@ import SEO from "../components/SEO";
 import type { BlogPost } from "../types/content";
 import { trackEvent } from "../lib/analytics";
 import { articleRoutePath, normalizeArticleLocale, type ArticleLocale } from "../lib/notionArticleRouting";
-import { ThaiBreadcrumbs, thaiInsightsMeta } from '../features/thai-preview/pageIdentity';
-import { thaiRoutes } from '../features/thai-preview/routes.mjs';
 import { DdnzEyebrow } from "../components/DdnzUi";
 
 const articleLanguages: Record<ArticleLocale, string> = {
@@ -39,10 +37,11 @@ const availableLanguages = [...new Set(posts.map(post => normalizeArticleLocale(
   .sort((a, b) => articleLanguages[a].localeCompare(articleLanguages[b]));
 const availableTopics = new Map(posts.filter(topicKey).map(post => [topicKey(post), post.category.trim()]));
 
-export default function InsightsHub({ locale }: { locale?: 'th' } = {}) {
+export default function InsightsHub({ thaiHeader }: { thaiHeader?: { breadcrumbs: ReactNode; description: string } } = {}) {
   const { language: siteLanguage, t } = useLanguage();
-  const language = locale ?? siteLanguage;
-  const thai = language === 'th';
+  const language = thaiHeader ? 'th' : siteLanguage;
+  const thai = Boolean(thaiHeader);
+  const interactive = typeof window !== 'undefined';
   const Content = thai ? 'main' : 'div';
   const Results = thai ? 'section' : 'main';
   const [selectedCategory, setSelectedCategory] = useState("");
@@ -183,19 +182,19 @@ export default function InsightsHub({ locale }: { locale?: 'th' } = {}) {
         {/* Page Header */}
         <section className="ddnz-ribbon-surface relative overflow-hidden border-b border-slate-200 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           <div className="relative z-10 mx-auto max-w-7xl">
-            {thai ? <ThaiBreadcrumbs route={thaiRoutes.insights} className="text-sm" /> : <DdnzEyebrow>{t('insights.hubLabel')}</DdnzEyebrow>}
+            {thaiHeader ? thaiHeader.breadcrumbs : <DdnzEyebrow>{t('insights.hubLabel')}</DdnzEyebrow>}
             <h1 className="mt-5 text-[clamp(2rem,4vw,3.5rem)] font-black leading-[1.03] tracking-[-0.05em] text-[var(--ddnz-ink)]">
               {thai ? 'คู่มือจัดซื้อ ตรวจสินค้า และขนส่งจากจีน' : positioning[siteLanguage].insightsHeading}
             </h1>
             <p className="mt-4 max-w-3xl text-base font-medium leading-relaxed text-slate-600 md:text-lg">
-              {thai ? thaiInsightsMeta.description : positioning[siteLanguage].insightsDescription}
+              {thaiHeader?.description ?? positioning[siteLanguage].insightsDescription}
             </p>
           </div>
         </section>
 
         {/* Filters and Blog list */}
-        <Results className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-          <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-[2fr_1fr_1fr]">
+        <Results data-insights-list className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+          <fieldset disabled={!interactive} className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-[2fr_1fr_1fr]">
             <input aria-label={controls[0]} type="search" value={query} placeholder={controls[0]} onChange={event => { setQuery(event.target.value); setPage(1); }} className="col-span-2 min-h-11 min-w-0 rounded-lg border border-slate-300 bg-white px-3 text-base sm:col-span-1" />
             <select aria-label={allLanguages} value={selectedLanguage} onChange={event => { setSelectedLanguage(event.target.value); setPage(1); }} className="min-h-11 min-w-0 rounded-lg border border-slate-300 bg-white px-2 text-base">
               <option value="all">{allLanguages}</option>
@@ -205,7 +204,7 @@ export default function InsightsHub({ locale }: { locale?: 'th' } = {}) {
               <option value="">{controls[4]}</option>
               {categories.map(cat => <option key={cat} value={cat}>{localizedTopic(cat)}</option>)}
             </select>
-          </div>
+          </fieldset>
           <p ref={resultsStart} tabIndex={-1} aria-live="polite" className="mb-3 scroll-mt-32 text-sm text-slate-600">{filteredPosts.length ? (page - 1) * 6 + 1 : 0}–{(page - 1) * 6 + items.length} / {filteredPosts.length}</p>
           {featured.length > 0 && <div className="grid gap-4">
             {feature(featured[0], true)}
@@ -228,9 +227,9 @@ export default function InsightsHub({ locale }: { locale?: 'th' } = {}) {
             }} className="mt-2 min-h-11 font-semibold text-purple-800 underline underline-offset-4">{clearFilters}</button>}
           </div>}
           {pageCount > 1 && <div className="my-5 flex items-center justify-center gap-4">
-            <button type="button" disabled={page <= 1} onClick={() => changePage(page - 1)} className="min-h-11 rounded-lg border px-3 disabled:opacity-40">{controls[1]}</button>
+            <button type="button" disabled={!interactive || page <= 1} onClick={() => changePage(page - 1)} className="min-h-11 rounded-lg border px-3 disabled:opacity-40">{controls[1]}</button>
             <bdi>{page} / {pageCount}</bdi>
-            <button type="button" disabled={page >= pageCount} onClick={() => changePage(page + 1)} className="min-h-11 rounded-lg border px-3 disabled:opacity-40">{controls[2]}</button>
+            <button type="button" disabled={!interactive || page >= pageCount} onClick={() => changePage(page + 1)} className="min-h-11 rounded-lg border px-3 disabled:opacity-40">{controls[2]}</button>
           </div>}
         <BuyerDecisionContent page="insights" locale={language} />
       </Results>

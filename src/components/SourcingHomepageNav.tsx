@@ -531,14 +531,15 @@ export default function SourcingHomepageNav({
           >
             {labels.process}
           </Link>
-          <Link
+          <a
             onClick={closeDesktopDropdown}
+            data-native-navigation
             aria-current={isInsightsPage ? 'page' : undefined}
             className={`whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold hover:text-[var(--ddnz-purple-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)] ${isInsightsPage ? 'bg-[var(--ddnz-purple-soft)] text-[var(--ddnz-purple-strong)]' : 'text-[var(--ddnz-ink)]'}`}
-            to={localizedPath('/insights')}
+            href={localizedPath('/insights')}
           >
             {labels.insights}
-          </Link>
+          </a>
           <Link onClick={closeDesktopDropdown} to={localizedPath('/about/')} aria-current={/\/about\/?$/.test(location.pathname) ? 'page' : undefined} className="whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold text-[var(--ddnz-ink)] hover:text-[var(--ddnz-purple-strong)]">{nativeNav?.about ?? aboutCopy[language].nav}</Link>
         </nav>
 
@@ -655,7 +656,7 @@ export default function SourcingHomepageNav({
             </div>
             <Link onClick={closeMobile} aria-current={isProcessPage ? 'page' : undefined} className={`rounded-lg px-3 py-3 font-semibold ${isProcessPage ? 'bg-[var(--ddnz-purple-soft)] text-[var(--ddnz-purple-strong)]' : 'text-[var(--ddnz-ink)] hover:bg-[var(--ddnz-purple-soft)]'}`} to={processPath}>{labels.process}</Link>
             <Link onClick={closeMobile} className="rounded-lg px-3 py-3 font-semibold text-[var(--ddnz-ink)]" to={localizedPath('/about/')}>{nativeNav?.about ?? aboutCopy[language].nav}</Link>
-            <Link onClick={closeMobile} aria-current={isInsightsPage ? 'page' : undefined} className={`rounded-lg px-3 py-3 font-semibold ${isInsightsPage ? 'bg-[var(--ddnz-purple-soft)] text-[var(--ddnz-purple-strong)]' : 'text-[var(--ddnz-ink)] hover:bg-[var(--ddnz-purple-soft)]'}`} to={localizedPath('/insights')}>{labels.insights}</Link>
+            <a onClick={closeMobile} data-native-navigation aria-current={isInsightsPage ? 'page' : undefined} className={`rounded-lg px-3 py-3 font-semibold ${isInsightsPage ? 'bg-[var(--ddnz-purple-soft)] text-[var(--ddnz-purple-strong)]' : 'text-[var(--ddnz-ink)] hover:bg-[var(--ddnz-purple-soft)]'}`} href={localizedPath('/insights')}>{labels.insights}</a>
             <Link onClick={closeMobile} className="mt-2 inline-flex min-h-12 items-center justify-center rounded-lg bg-[var(--ddnz-action)] px-5 font-bold text-white" to={quoteHref}>{quoteLabel}</Link>
           </div>
         </nav>

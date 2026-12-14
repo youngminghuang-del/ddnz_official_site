@@ -52,6 +52,7 @@ function SiteLanguageOptions({base, locale}: {base: string; locale: SiteLocale})
 
 function PublishedArticles({locale}: {locale:SiteLocale}) {
   const labels = siteLabels[locale];
+  const interactive = typeof window !== 'undefined';
   const [query,setQuery] = useState('');
   const [language,setLanguage] = useState('');
   const [topic,setTopic] = useState('');
@@ -61,9 +62,9 @@ function PublishedArticles({locale}: {locale:SiteLocale}) {
   const topics = [...new Set(available.map(post=>post.category))];
   const matches = available.filter(post => (!language || post.language.toLowerCase() === language) && (!topic || post.category === topic) &&
     (!query.trim() || (post.title+' '+(post.summary || '')).toLowerCase().includes(query.trim().toLowerCase())));
-  return <section className="gulf-section east-site-articles">
+  return <section data-insights-list className="gulf-section east-site-articles">
     <p>{labels.articleNote}</p>
-    <div className="east-site-filters">
+    <fieldset disabled={!interactive} className="east-site-filters">
       <label>{labels.articleSearch}<input type="search" value={query} onChange={event=>{setQuery(event.target.value);setLimit(8);}}/></label>
       <label>{labels.sourceLanguage}<select value={language} onChange={event=>{setLanguage(event.target.value);setLimit(8);}}>
         <option value="">{labels.all}</option>{languages.map(item=><option key={item} value={item}>{eastAsiaLanguageNames[item] || new Intl.DisplayNames([locale],{type:'language'}).of(item) || item}</option>)}
@@ -72,14 +73,14 @@ function PublishedArticles({locale}: {locale:SiteLocale}) {
         <option value="">{locale==='ja'?'すべてのテーマ':'모든 주제'}</option>
         {topics.map(item=><option key={item} value={item}>{articleTopics[item as keyof typeof articleTopics]?.[locale==='ja'?0:1] || item}</option>)}
       </select></label>
-    </div>
+    </fieldset>
     {matches.length ? <ul className="east-site-article-list">{matches.slice(0,limit).map(post => {
       const lang = post.language.toLowerCase();
       return <li key={post.id}><a href={articleRoutePath(post)}
         hrefLang={lang} lang={lang} data-native-navigation>{post.title}</a>
         <small>{eastAsiaLanguageNames[lang] || lang} · {labels.articleOpen}</small></li>;
     })}</ul> : <p role="status">{labels.empty}</p>}
-    {matches.length>limit && <button className="gulf-secondary" onClick={()=>setLimit(limit+8)} type="button">{labels.loadMore}</button>}
+    {matches.length>limit && <button className="gulf-secondary" disabled={!interactive} onClick={()=>setLimit(limit+8)} type="button">{labels.loadMore}</button>}
   </section>;
 }
 

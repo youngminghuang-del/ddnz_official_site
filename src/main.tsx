@@ -28,8 +28,14 @@ const mount = () => createRoot(root).render(
 );
 const preparation = root.querySelector('main') && preparePrerenderedRoute(location.pathname);
 if (preparation) {
-  // On a rejected import, hand off to the existing route error boundary.
-  void preparation.then(mount, mount);
+  void preparation.then(mount, error => {
+    // Keep the generated article links usable if the Insights controls cannot load.
+    if (root.querySelector('[data-insights-list]')) {
+      console.error('Insights controls could not be initialized.', error);
+      return;
+    }
+    mount();
+  });
 } else {
   mount();
 }

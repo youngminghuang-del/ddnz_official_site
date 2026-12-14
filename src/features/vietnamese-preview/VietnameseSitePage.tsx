@@ -141,6 +141,7 @@ export function VietnameseSiteFooter({ path, alternates }: SitePathProps) {
 }
 
 function ArticleIndex() {
+  const interactive = typeof window !== 'undefined';
   const [language, setLanguage] = useState('all');
   const [query, setQuery] = useState('');
   const indexedLanguages = [...new Set(publishedArticles.map(article => normalizeArticleLocale(article.language)))];
@@ -149,15 +150,15 @@ function ArticleIndex() {
     (language === 'all' || normalizeArticleLocale(article.language) === language)
     && (article.title + ' ' + article.summary).toLocaleLowerCase('vi').includes(term)
   );
-  return <section aria-labelledby="vi-article-index" className="vi-site-section">
+  return <section data-insights-list aria-labelledby="vi-article-index" className="vi-site-section">
     <h2 id="vi-article-index">Bài viết theo ngôn ngữ gốc</h2>
-    <div className="mb-6 flex flex-wrap gap-5">
+    <fieldset disabled={!interactive} className="mb-6 flex flex-wrap gap-5">
       <label>Tìm bài viết<input className="vi-site-input" type="search" value={query} onChange={event => setQuery(event.target.value)} /></label>
       <label>Ngôn ngữ<select className="vi-site-input" value={language} onChange={event => setLanguage(event.target.value)}>
         <option value="all">Tất cả ngôn ngữ</option>
         {indexedLanguages.map(locale => <option key={locale} value={locale}>{languageLabels[locale]}</option>)}
       </select></label>
-    </div>
+    </fieldset>
     <p aria-live="polite">{articles.length === 0 ? 'Không tìm thấy bài viết.' : `${articles.length.toLocaleString('vi-VN')} bài viết`}</p>
     <ul className="grid gap-x-8 gap-y-2 sm:grid-cols-2">
       {articles.map(article => {
