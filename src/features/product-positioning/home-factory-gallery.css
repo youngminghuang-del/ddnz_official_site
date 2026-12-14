@@ -123,15 +123,14 @@ body:has(.home-factory-gallery__dialog[open]) { overflow: hidden; }
   text-underline-offset: 4px;
 }
 .home-factory-gallery__grid figure:first-child .home-factory-gallery__zoom { aspect-ratio: 3 / 2; }
-.home-factory-gallery__grid figure:last-child .home-factory-gallery__zoom { aspect-ratio: 16 / 9; }
+.home-factory-gallery__grid figure:last-child .home-factory-gallery__zoom { aspect-ratio: 5 / 4; }
+.home-factory-gallery__grid figure:first-child .home-factory-gallery__zoom img { object-position: center 49%; }
+.home-factory-gallery__grid figure:last-child .home-factory-gallery__zoom img { object-position: center 34%; }
 
 @media (min-width: 761px) {
   .home-factory-gallery__grid .home-factory-gallery__zoom {
     height: clamp(240px, 30vw, 384px);
     aspect-ratio: auto;
-  }
-  .home-factory-gallery__grid figure:last-child .home-factory-gallery__zoom img {
-    object-position: 77% center;
   }
 }
 

@@ -45,6 +45,7 @@ assert.equal(count, 139 + thaiCount + existingVietnameseRoutes.length, 'Expected
 const homeRoutes = ['/', '/zh-cn/', '/ru/', '/fr/', '/es/', '/ar/', '/pt/', '/tr/'];
 if (routes.includes(thaiRoutes.home)) homeRoutes.push(thaiRoutes.home);
 if (vietnameseRoutes.length) homeRoutes.push('/vi/');
+for (const route of ['/ja/', '/ko/']) if (routes.includes(route)) homeRoutes.push(route);
 
 for (const route of homeRoutes) {
  const html = fs.readFileSync(path.join(root, route, 'index.html'), 'utf8');
@@ -56,8 +57,10 @@ for (const route of homeRoutes) {
   .map(id => main.indexOf(`id="${id}"`));
  assert(positions.every((position, index) => position > (positions[index - 1] ?? -1)),
   `${route}: homepage leads from products to factory evidence, enquiry and the quote-to-shipment process`);
- assert.deepEqual(Array.from(factory[0].matchAll(/data-photo-id="([^"]+)"/g), match => match[1]), ['02', '12'],
-  `${route}: factory section has a workshop and an ice output example`);
+ assert.deepEqual(Array.from(factory[0].matchAll(/data-photo-id="([^"]+)"/g), match => match[1]), ['02', '06'],
+  `${route}: factory section has a workshop and a refrigeration production line`);
+ assert(factory[0].includes('/media/home-factory-gallery/06-card.webp'), `${route}: missing the production video frame`);
+ assert(!factory[0].includes('/media/home-factory-gallery/12-'), `${route}: removed ice weighing illustration still referenced`);
  assert(factory[0].includes('href="#sourcing-brief"'), `${route}: missing factory enquiry link`);
  for (const product of ['commercial-kitchen-equipment', 'commercial-ice-machines']) {
   const productPath = `${route}sourcing/${product}-from-china/`;
