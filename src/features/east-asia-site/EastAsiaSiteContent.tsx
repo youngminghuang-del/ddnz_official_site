@@ -19,7 +19,7 @@ import { eastAsiaSiteAlternates, eastAsiaSitePath } from './routes.mjs';
 import { sitePages, type SiteLocale } from './content';
 import NativeInquiry from './NativeInquiry';
 import FilmTools from './FilmTools';
-import { HomeRegistrationDocuments } from '../company-identity/RegistrationDocuments';
+import AboutProfiles, { AboutProfileHero } from '../company-identity/AboutProfiles';
 import { siteLabels } from './labels';
 
 const primary = ['/','/products/','/sourcing-services/','/services/sea-freight/','/insights/'];
@@ -48,6 +48,7 @@ export default function EastAsiaSiteContent({base,locale}: {base:string;locale:S
   if (base==='/') return <EastAsiaHomepage locale={locale}/>;
   const card = sitePages[base];
   const isInsights = base === '/insights/';
+  const isAbout = base === '/about/';
   const text = card[locale];
   const c = siteLabels[locale];
   const quotePath = eastAsiaSitePath(locale,'/get-a-quote/');
@@ -90,13 +91,13 @@ export default function EastAsiaSiteContent({base,locale}: {base:string;locale:S
       </div>
       {(base.startsWith('/services/') || geo || card.freight) && <FreightExecutorRibbon label={c.ribbon}/>}
     </SiteHeaderFrame>
-    <main id="main-content" className="gulf-page country-editorial east-site-body">
-      <div className="gulf-wrap">
-        {trail.length>0 && <nav className="gulf-breadcrumb" aria-label={c.breadcrumbs} data-east-site-breadcrumb>
+    <main id="main-content" className={isAbout ? 'about-page about-product-led about-detailed' : 'gulf-page country-editorial east-site-body'}>
+      <div className={isAbout ? undefined : 'gulf-wrap'}>
+        {trail.length>0 && <nav className={isAbout ? 'gulf-breadcrumb about-inner about-native-trail' : 'gulf-breadcrumb'} aria-label={c.breadcrumbs} data-east-site-breadcrumb>
           {trail.slice(0,-1).map(({name,path}) => <span key={path}><a href={path}>{name}</a><span aria-hidden="true"> / </span></span>)}
           <span aria-current="page">{text.label}</span>
         </nav>}
-        <header className={base === '/get-a-quote/' ? 'east-site-quote-heading' : isInsights
+        {isAbout ? <AboutProfileHero locale={locale}/> : <header className={base === '/get-a-quote/' ? 'east-site-quote-heading' : isInsights
           ? 'mb-4 border-s-2 border-[#a34b28] ps-3 sm:mb-5 sm:ps-4' : 'gulf-hero east-site-hero'}>
           <div className="gulf-hero-copy">
             <h1>{text.heading}</h1><p className="gulf-lede">{text.intro}</p>
@@ -109,12 +110,12 @@ export default function EastAsiaSiteContent({base,locale}: {base:string;locale:S
             : base!=='/get-a-quote/' && !isInsights && <figure className="east-site-hero-figure"><img src={card.image} alt={card.alt[locale]} fetchPriority="high" decoding="async"/>
             {card.credit && <figcaption><a href={card.credit.href}>{card.credit.label}</a> · <a href={card.credit.licenseHref}>{card.credit.license}</a></figcaption>}
           </figure>}
-        </header>
+        </header>}
         {base==='/get-a-quote/' && <NativeInquiry locale={locale}/>}
         {base.startsWith('/screen-protectors/') && <FilmTools base={base} locale={locale}/>}
         {card.catalogReference && <p className="east-site-catalogue-link"><a href={base} hrefLang="en" data-native-navigation>
           {c.originalCatalogue} ↗</a></p>}
-        {text.detail.length>0 && <section className="gulf-section east-site-details" aria-label={text.label}>
+        {!isAbout && text.detail.length>0 && <section className="gulf-section east-site-details" aria-label={text.label}>
           {text.detail.map(([title,body]) => <article key={title}><h2>{title}</h2><p>{body}</p></article>)}
         </section>}
         {['/products/','/services/sea-freight/'].includes(base) && <details className="east-site-directory">
@@ -123,9 +124,9 @@ export default function EastAsiaSiteContent({base,locale}: {base:string;locale:S
             ? /^(?:\/sourcing\/|\/screen-protectors\/|\/phone-cases\/|\/phone-straps-charms\/|\/refrigeration-equipment\/)/.test(path)
             : /^(?:\/shipping-from-china-to-|\/air-freight-from-china-to-)/.test(path)))}</nav>
         </details>}
-        {base==='/about/' && <HomeRegistrationDocuments locale={locale} folded/>}
+        {isAbout && <AboutProfiles locale={locale}/>}
         {isInsights && <ListingSlot config={{ locale, articles: publishedArticleListings }} />}
-        <section className="gulf-section" aria-labelledby="east-site-related">
+        <section className={isAbout ? "gulf-wrap gulf-section" : "gulf-section"} aria-labelledby="east-site-related">
           <h2 id="east-site-related">{c.related}</h2>
           <div className="east-site-cards">
             {card.related.map(path => {
