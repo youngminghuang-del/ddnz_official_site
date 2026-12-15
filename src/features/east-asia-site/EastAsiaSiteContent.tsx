@@ -23,14 +23,6 @@ import { HomeRegistrationDocuments } from '../company-identity/RegistrationDocum
 import { siteLabels } from './labels';
 
 const primary = ['/','/products/','/sourcing-services/','/services/sea-freight/','/insights/'];
-const articleTopics = {
-  Sourcing:['中国仕入れ','중국 소싱'],
-  'Project Logistics':['国際物流','국제물류'],
-  Market:['市場情報','시장 동향'],
-  'Supply Chain Strategy':['サプライチェーン','공급망 전략'],
-  Railway:['鉄道輸送','철도운송'],
-  Compliance:['通関・規制','통관·규정'],
-} as const;
 const serviceGroups = [
   ['/about/','/how-we-work/','/products/','/insights/'],
   ['/sourcing-services/supplier-search/','/sourcing-services/inspection-quality-control/','/sourcing-services/consolidation-export/'],
@@ -50,26 +42,12 @@ function SiteLanguageOptions({base, locale}: {base: string; locale: SiteLocale})
   ));
 }
 
-const publishedArticleListings = listingArticles(articles, { publishedOnly: true, preserveLanguage: true });
-
-function PublishedArticles({ locale }: { locale: SiteLocale }) {
-  const labels = siteLabels[locale];
-  const languageLabels = Object.fromEntries(publishedArticleListings.map(({ language }) =>
-    [language, eastAsiaLanguageNames[language] || new Intl.DisplayNames([locale], { type: 'language' }).of(language) || language]));
-  const topics = Object.fromEntries(Object.entries(articleTopics).map(([topic, labels]) => [topic, labels[locale === 'ja' ? 0 : 1]]));
-  return <ListingSlot config={{
-    kind: 'east-asia', locale, articles: publishedArticleListings, languageLabels, topics,
-    labels: {
-      note: labels.articleNote, search: labels.articleSearch, sourceLanguage: labels.sourceLanguage, all: labels.all,
-      topic: locale === 'ja' ? 'テーマ' : '주제', allTopics: locale === 'ja' ? 'すべてのテーマ' : '모든 주제',
-      open: labels.articleOpen, empty: labels.empty, more: labels.loadMore,
-    },
-  }} />;
-}
+const publishedArticleListings = listingArticles(articles);
 
 export default function EastAsiaSiteContent({base,locale}: {base:string;locale:SiteLocale}) {
   if (base==='/') return <EastAsiaHomepage locale={locale}/>;
   const card = sitePages[base];
+  const isInsights = base === '/insights/';
   const text = card[locale];
   const c = siteLabels[locale];
   const quotePath = eastAsiaSitePath(locale,'/get-a-quote/');
@@ -118,16 +96,17 @@ export default function EastAsiaSiteContent({base,locale}: {base:string;locale:S
           {trail.slice(0,-1).map(({name,path}) => <span key={path}><a href={path}>{name}</a><span aria-hidden="true"> / </span></span>)}
           <span aria-current="page">{text.label}</span>
         </nav>}
-        <header className={base==='/get-a-quote/'?'east-site-quote-heading':'gulf-hero east-site-hero'}>
+        <header className={base === '/get-a-quote/' ? 'east-site-quote-heading' : isInsights
+          ? 'mb-4 border-s-2 border-[#a34b28] ps-3 sm:mb-5 sm:ps-4' : 'gulf-hero east-site-hero'}>
           <div className="gulf-hero-copy">
             <h1>{text.heading}</h1><p className="gulf-lede">{text.intro}</p>
-            {base!=='/get-a-quote/' && <div className="gulf-actions"><a className="gulf-cta" {...request}>{c.quote}<ArrowRight size={18} aria-hidden="true"/></a></div>}
+            {base!=='/get-a-quote/' && !isInsights && <div className="gulf-actions"><a className="gulf-cta" {...request}>{c.quote}<ArrowRight size={18} aria-hidden="true"/></a></div>}
           </div>
           {geo && countryMap ? <CountryGatewayMap country={geo.country} locale="en" destination={geo.label[locale]}
             labels={{ title: locale==='ja'?'主な引渡し地点':'주요 인계 지점',
               note: locale==='ja'?'地図は位置の目安です。実際の港・ターミナル・倉庫は貨物ごとに確認します。':'지도는 위치 참고용입니다. 실제 항만·터미널·창고는 운송 건별로 확인합니다.',
               ports: countryMap.ports.map((port,i)=>({...port,name:geo.ports[locale][i]})) }} />
-            : base!=='/get-a-quote/' && <figure className="east-site-hero-figure"><img src={card.image} alt={card.alt[locale]} fetchPriority="high" decoding="async"/>
+            : base!=='/get-a-quote/' && !isInsights && <figure className="east-site-hero-figure"><img src={card.image} alt={card.alt[locale]} fetchPriority="high" decoding="async"/>
             {card.credit && <figcaption><a href={card.credit.href}>{card.credit.label}</a> · <a href={card.credit.licenseHref}>{card.credit.license}</a></figcaption>}
           </figure>}
         </header>
@@ -145,7 +124,7 @@ export default function EastAsiaSiteContent({base,locale}: {base:string;locale:S
             : /^(?:\/shipping-from-china-to-|\/air-freight-from-china-to-)/.test(path)))}</nav>
         </details>}
         {base==='/about/' && <HomeRegistrationDocuments locale={locale} folded/>}
-        {base==='/insights/' && <PublishedArticles locale={locale}/>}
+        {isInsights && <ListingSlot config={{ locale, articles: publishedArticleListings }} />}
         <section className="gulf-section" aria-labelledby="east-site-related">
           <h2 id="east-site-related">{c.related}</h2>
           <div className="east-site-cards">

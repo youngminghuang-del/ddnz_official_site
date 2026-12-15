@@ -44,7 +44,7 @@ export function vietnameseSiteBreadcrumbs(path: string) {
 }
 
 const languageLabels = { ...siteLanguageNames, 'zh-cn': '中文', id: 'Bahasa Indonesia', pl: 'Polski', th: 'ไทย' };
-const publishedArticleListings = listingArticles(articleData, { publishedOnly: true });
+const publishedArticleListings = listingArticles(articleData);
 
 type SitePathProps = { path: string; alternates?: {hrefLang:string;href:string}[] };
 
@@ -140,10 +140,6 @@ export function VietnameseSiteFooter({ path, alternates }: SitePathProps) {
   </SiteFooterFrame>;
 }
 
-function ArticleIndex() {
-  return <ListingSlot config={{ kind: 'vietnamese', locale: 'vi', articles: publishedArticleListings, languageLabels }} />;
-}
-
 function ProductCategories() {
   return <section aria-labelledby="vi-category-heading" className="vi-site-section">
     <h2 id="vi-category-heading">Nhóm hàng từ nhà máy Trung Quốc</h2>
@@ -210,13 +206,13 @@ export default function VietnameseSitePage({ path }: { path: string }) {
               </li>)}
             </ol>
           </nav>}
-          <div className={page.photo ? 'vi-site-pair' : undefined}>
+          <div className={path === insightsPath ? 'border-s-2 border-[#a34b28] ps-3 sm:ps-4' : page.photo ? 'vi-site-pair' : undefined}>
             <div>
               <h1>{page.title}</h1>
               <p className="my-6 max-w-4xl text-lg leading-8">{page.description}</p>
               {quote && <a className={actionClass} {...quote}>{page.quote?.label || 'Yêu cầu báo giá'} <ArrowRight size={18} aria-hidden="true" /></a>}
             </div>
-            {page.photo && <ContentPhoto photo={page.photo} eager />}
+            {page.photo && path !== insightsPath && <ContentPhoto photo={page.photo} eager />}
           </div>
         </div>
       </header>
@@ -224,7 +220,7 @@ export default function VietnameseSitePage({ path }: { path: string }) {
         {path === productsPath && <ProductCategories />}
         {page.sections.map(section => <PageSection section={section} key={section.title} />)}
         {path === aboutPath && <HomeRegistrationDocuments locale="vi" folded />}
-        {path === insightsPath && <ArticleIndex />}
+        {path === insightsPath && <ListingSlot config={{ locale: 'vi', articles: publishedArticleListings }} />}
       </div>
     </main>
   );
