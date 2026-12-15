@@ -1,56 +1,40 @@
 import { articleRoutePath, normalizeArticleLocale } from '../../lib/notionArticleRouting';
 import type { BlogPost } from '../../types/content';
+import { articleTopic, type DiscoveryTopic } from './articleTopics';
 
-export type SiteArticleLocale = 'en' | 'zh' | 'ru' | 'fr' | 'es' | 'ar' | 'pt' | 'tr' | 'th';
+export type SiteArticleLocale = 'en' | 'zh' | 'ru' | 'fr' | 'es' | 'ar' | 'pt' | 'tr' | 'th' | 'vi' | 'ja' | 'ko';
 
 export interface ListingArticle {
   id: string;
   href: string;
   title: string;
   summary: string;
-  category: string;
+  topic: DiscoveryTopic;
   date?: string;
   language: string;
   image?: string;
   srcset?: string;
 }
 
-export type HubListing = { kind: 'hub'; locale: SiteArticleLocale; articles: ListingArticle[] };
-export type EastAsiaListing = {
-  kind: 'east-asia';
-  locale: 'ja' | 'ko';
-  articles: ListingArticle[];
-  languageLabels: Record<string, string>;
-  topics: Record<string, string>;
-  labels: Record<'note' | 'search' | 'sourceLanguage' | 'all' | 'topic' | 'allTopics' | 'open' | 'empty' | 'more', string>;
-};
-export type VietnameseListing = {
-  kind: 'vietnamese';
-  locale: 'vi';
-  articles: ListingArticle[];
-  languageLabels: Record<string, string>;
-};
-export type ListingConfig = HubListing | EastAsiaListing | VietnameseListing;
+export type ListingConfig = { locale: SiteArticleLocale; articles: ListingArticle[] };
 
 type SourceArticle = Pick<BlogPost, 'id' | 'slug' | 'language' | 'title' | 'summary' | 'category' | 'date'
   | 'thumbnailUrl' | 'listingThumbnailUrl' | 'listingThumbnailSrcSet'> & { status: string };
 
-export function listingArticles(source: SourceArticle[], options: {
-  images?: boolean;
-  publishedOnly?: boolean;
-  preserveLanguage?: boolean;
-} = {}): ListingArticle[] {
-  return source.filter(article => !options.publishedOnly || article.status.trim().toLowerCase() === 'published').map(article => ({
+function localCover(source: string) {
+  return source.replace(/^https:\/\/raw\.githubusercontent\.com\/youngminghuang-del\/ddnz_official_site\/[^/]+\/public(?=\/images\/posts\/)/, '');
+}
+
+export function listingArticles(source: SourceArticle[]): ListingArticle[] {
+  return source.filter(article => article.status.trim().toLowerCase() === 'published').map(article => ({
     id: article.id,
     href: articleRoutePath(article),
     title: article.title,
     summary: article.summary || '',
-    category: article.category,
-    language: options.preserveLanguage ? article.language?.toLowerCase() || 'en' : normalizeArticleLocale(article.language),
-    ...(options.images && {
-      date: article.date,
-      image: article.listingThumbnailUrl || article.thumbnailUrl,
-      srcset: article.listingThumbnailSrcSet,
-    }),
+    topic: articleTopic(article.category, article.slug),
+    language: normalizeArticleLocale(article.language),
+    date: article.date,
+    image: localCover(article.listingThumbnailUrl || article.thumbnailUrl || '') || undefined,
+    srcset: article.listingThumbnailSrcSet,
   }));
 }

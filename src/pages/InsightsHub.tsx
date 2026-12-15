@@ -10,12 +10,11 @@ import { trackEvent } from "../lib/analytics";
 import { listingArticles } from '../features/insights/listingData';
 import { getEarlyListing } from '../features/insights/earlyListing';
 import ListingSlot from '../features/insights/ListingSlot';
-import { DdnzEyebrow } from "../components/DdnzUi";
 
-const articles = listingArticles(notionBlogPosts, { images: true });
+const articles = listingArticles(notionBlogPosts);
 
 export default function InsightsHub({ thaiHeader }: { thaiHeader?: { breadcrumbs: ReactNode; description: string } } = {}) {
-  const { language: siteLanguage, t } = useLanguage();
+  const { language: siteLanguage } = useLanguage();
   const language = thaiHeader ? 'th' : siteLanguage;
   const thai = Boolean(thaiHeader);
   const Content = thai ? 'main' : 'div';
@@ -82,23 +81,22 @@ export default function InsightsHub({ thaiHeader }: { thaiHeader?: { breadcrumbs
         {!thai && <SourcingHomepageNav />}
 
         {/* Page Header */}
-        <section className="ddnz-ribbon-surface relative overflow-hidden border-b border-slate-200 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-          <div className="relative z-10 mx-auto max-w-7xl">
-            {thaiHeader ? thaiHeader.breadcrumbs : <DdnzEyebrow>{t('insights.hubLabel')}</DdnzEyebrow>}
-            <h1 className="mt-5 text-[clamp(2rem,4vw,3.5rem)] font-black leading-[1.03] tracking-[-0.05em] text-[var(--ddnz-ink)]">
+        <section className="border-b border-[#e3ddd5] bg-[#f4f1eb] px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
+          <div className="mx-auto max-w-[1216px] border-s-2 border-[#a34b28] ps-3 sm:ps-4">
+            {thaiHeader?.breadcrumbs}
+            <h1 className="m-0 max-w-5xl text-pretty text-[clamp(1.5rem,3.3vw,2.65rem)] font-extrabold leading-[1.15] text-[var(--ddnz-ink)]">
               {thai ? 'คู่มือจัดซื้อ ตรวจสินค้า และขนส่งจากจีน' : positioning[siteLanguage].insightsHeading}
             </h1>
-            <p className="mt-4 max-w-3xl text-base font-medium leading-relaxed text-slate-600 md:text-lg">
+            <p className="mb-0 mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
               {thaiHeader?.description ?? positioning[siteLanguage].insightsDescription}
             </p>
           </div>
         </section>
 
-        {/* Filters and Blog list */}
-        <Results data-insights-list className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-          <ListingSlot config={{ kind: 'hub', locale: language, articles }} />
-        <BuyerDecisionContent page="insights" locale={language} />
-      </Results>
+        <Results className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
+          <ListingSlot config={{ locale: language, articles }} />
+          <BuyerDecisionContent page="insights" locale={language} />
+        </Results>
       </Content>
 
       {!thai && <Footer />}
