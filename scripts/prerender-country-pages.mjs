@@ -7,7 +7,7 @@ import { build } from 'esbuild';
 import { createRequire } from 'node:module';
 import os from 'node:os';
 import { freightShellStyles } from './lib/site-shell-styles.mjs';
-import { freightFooterPattern, freightHeaderPattern, freightPageStylesheetPattern, freightStaticRoutes } from './lib/freight-static-routes.mjs';
+import { freightFooterPattern, freightHeaderPattern, freightStaticRoutes, hoistFreightPageStyles } from './lib/freight-static-routes.mjs';
 
 const root = process.cwd();
 const dist = path.join(root, 'dist');
@@ -65,7 +65,7 @@ try {
       html = html.replace(staticRoot, (_full, _opening, _body, closing) =>
         '<div id="root" data-country-prerender="true">' + body + closing);
       for (const href of [...shellStyles,...nativeSiteStyles.map(file=>'/'+file)]) html = stylesheet(html,href);
-      outputs.push([file,html]);
+      outputs.push([file, route.endsWith('/services/ddp-shipping-from-china/') ? hoistFreightPageStyles(html) : html]);
       continue;
     }
     if (nativeRoutes.includes(route)) {
@@ -132,14 +132,7 @@ try {
     if (isCountry) {
       for (const css of [...countryStyles, ...(needsBody ? legacyStyles : [])]) html = stylesheet(html, `/assets/${css}`);
     }
-    const headEnd = html.indexOf('</head>');
-    const head = html.slice(0, headEnd);
-    const pageStyles = new Set();
-    const body = html.slice(headEnd).replace(freightPageStylesheetPattern, link => {
-      if (!head.includes(link)) pageStyles.add(link);
-      return '';
-    });
-    outputs.push([file, head + [...pageStyles].join('') + body]);
+    outputs.push([file, hoistFreightPageStyles(html)]);
   }
   for (const [file, output] of outputs) fs.writeFileSync(file, output);
   console.log(`Freight pre-render: ${rendered} legacy country bodies and ${wrapped} new shared shells across ${routes.length} routes.`);

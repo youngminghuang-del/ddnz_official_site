@@ -5,6 +5,7 @@ import os from 'node:os';
 import { build } from 'esbuild';
 import { createRequire } from 'node:module';
 import { thaiRoutes } from '../src/features/thai-preview/routes.mjs';
+import { hoistFreightPageStyles } from './lib/freight-static-routes.mjs';
 import { navigationStyles } from './lib/site-shell-styles.mjs';
 const root=process.cwd(), dist=path.join(root,'dist');
 const manifest=JSON.parse(fs.readFileSync(path.join(dist,'.vite/manifest.json'),'utf8'));
@@ -95,7 +96,7 @@ try {
     if (!output.includes('/' + css)) output = output.replace('</head>', `<link rel="stylesheet" href="/${css}"></head>`);
    }
   }
-  outputs.push([file,output]);
+  outputs.push([file, route.endsWith('/services/ddp-shipping-from-china/') ? hoistFreightPageStyles(output) : output]);
  }
  for(const [file,html]of outputs)fs.writeFileSync(file,html);
  console.log(`Core pre-render: ${outputs.length} existing pages with buyer questions, process details and article discovery.`);

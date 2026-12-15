@@ -1,0 +1,1214 @@
+{
+  "pt": {
+    "compare": [
+      "Quando escolher DDP ou DAP?",
+      "Os dois termos definem um ponto de entrega. Para decidir, confirme quem cuida do desembaraço de importação e quem paga os tributos aplicáveis."
+    ],
+    "criteria": [
+      "Desembaraço de importação e tributos",
+      "Ponto de entrega",
+      "Quando considerar"
+    ],
+    "terms": [
+      "Entregue com direitos pagos",
+      "Entregue no local",
+      "Responsabilidade do vendedor.",
+      "Responsabilidade do comprador."
+    ],
+    "delivery": "A mercadoria chega ao local combinado no veículo de entrega, pronta para ser descarregada pelo comprador.",
+    "suitable": [
+      "Quando o vendedor pode cumprir as exigências de importação e o comprador quer conhecer o custo total entregue antes de fechar o pedido.",
+      "Quando o comprador conta com um importador local ou despachante aduaneiro e prefere cuidar do desembaraço."
+    ],
+    "rule": [
+      "O termo comercial divide as obrigações entre comprador e vendedor. Coleta, despacho, entrega e descarga podem ser cotados separadamente. A HB executa o que foi acordado na cotação. Indique no contrato o ponto de entrega e a versão dos Incoterms® aplicável.",
+      "Consultar as regras Incoterms® 2020 da ICC"
+    ],
+    "quote": [
+      "Como conferir uma cotação DDP até o endereço",
+      "Compare a mesma carga, endereço e ponto de entrega. Confira estas quatro etapas e marque o que está incluído, estimado ou sujeito à cobrança à parte."
+    ],
+    "costs": [
+      [
+        "Coleta e exportação na China",
+        "Confirme se haverá coleta na fábrica ou entrega no armazém de consolidação. Confira manuseio, declaração de exportação e se a carga de vários fornecedores pode embarcar junta."
+      ],
+      [
+        "Frete marítimo LCL e operações no destino",
+        "Compare usando o mesmo número de volumes, dimensões externas, peso bruto e cubagem total. Confirme quem paga frete, consolidação, desconsolidação e retirada no destino."
+      ],
+      [
+        "Desembaraço de importação e tributos",
+        "Identifique o importador. A estimativa depende do destino, da classificação fiscal, do valor declarado e dos tributos aplicáveis. Pergunte como serão tratados os ajustes e quais comprovantes estarão disponíveis."
+      ],
+      [
+        "Entrega no endereço",
+        "Indique endereço e CEP ou código postal, agendamento, acesso do caminhão, plataforma elevatória e descarga. Verifique em quais condições são cobradas taxa de área remota, alteração do endereço ou nova tentativa."
+      ]
+    ],
+    "written": "O que deixar por escrito antes de reservar",
+    "statuses": [
+      [
+        "Incluído",
+        "Liste as operações, os valores e o ponto de início acordado, como coleta na fábrica ou entrega ao armazém de consolidação."
+      ],
+      [
+        "Estimado ou a confirmar",
+        "Se os tributos forem estimados, registre a base do cálculo, o importador, os comprovantes e como eventuais diferenças serão tratadas."
+      ],
+      [
+        "Cobrado à parte quando aplicável",
+        "Separe manuseio em caso de inspeção, armazenagem extra, entrega especial, descarga e seguro de carga."
+      ]
+    ],
+    "inputs": [
+      "Envie três conjuntos de informações",
+      "Cidade de coleta ou ponto de entrega na China e data em que a carga estará pronta.",
+      "País, cidade, código postal e endereço completo, com condições de agendamento e descarga.",
+      "Mercadoria e uso, quantidade de volumes, dimensões, peso bruto, valor e moeda. Informe o código SH, se conhecido, e características especiais."
+    ],
+    "faqTitle": "Perguntas antes de solicitar uma cotação DDP",
+    "questions": [
+      [
+        "Entrega com tributos incluídos significa DDP?",
+        "Numa venda DDP, o vendedor cuida do desembaraço na exportação e importação, paga os tributos de importação aplicáveis e entrega no ponto acordado. A cotação de frete deve listar serviços e valores cobertos."
+      ],
+      [
+        "E se os tributos efetivos forem diferentes da estimativa?",
+        "A alfândega pode alterar a classificação ou o valor aduaneiro. Antes da reserva, confirme a base do cálculo, quem assume a diferença e como o ajuste será aprovado."
+      ],
+      [
+        "Posso receber a declaração de importação ou os comprovantes de pagamento?",
+        "Indique o documento de que precisa e em nome de quem. Os comprovantes dependem do importador e do destino. Confirme quais podem ser apresentados e quando."
+      ],
+      [
+        "Por que o preço muda se apenas o código postal mudar?",
+        "Distância, acesso do caminhão, agendamento e descarga pesam no custo. Informe se o local é armazém comercial, residência ou endereço sem doca."
+      ],
+      [
+        "Posso pedir DDP para baterias, líquidos e outras cargas sensíveis?",
+        "Envie o nome exato, o modelo, o uso, as características especiais e a documentação disponível. A HB avalia o aceite e o alcance da cotação para cada carga e rota."
+      ]
+    ],
+    "links": [
+      "Ver armazenagem e consolidação na China",
+      "Ver cálculo e carregamento LCL",
+      "Conhecer o transporte da Heaven Born"
+    ],
+    "photo": [
+      "Caixas, fardos e sacos de diferentes tamanhos num contêiner",
+      "Exemplo de carregamento LCL. Informe quantidade, dimensões, peso bruto e possibilidade de empilhamento por tipo de embalagem."
+    ]
+  },
+  "ru": {
+    "compare": [
+      "Когда выбирать DDP или DAP?",
+      "В обоих случаях указывают место доставки. При выборе важны два вопроса: кто оформляет ввоз и кто платит пошлины и налоги."
+    ],
+    "criteria": [
+      "Импортное оформление, пошлины и налоги",
+      "Место поставки",
+      "Когда подходит"
+    ],
+    "terms": [
+      "Поставка с оплатой пошлин",
+      "Поставка в месте назначения",
+      "Отвечает продавец.",
+      "Отвечает покупатель."
+    ],
+    "delivery": "Груз прибывает в согласованное место на транспортном средстве, готовым к выгрузке покупателем.",
+    "suitable": [
+      "Если продавец вправе оформить ввоз, а покупателю важно знать общую стоимость доставки до оформления заказа.",
+      "Если у покупателя есть местный импортёр или таможенный представитель и он сам организует оформление ввоза."
+    ],
+    "rule": [
+      "Условия поставки распределяют обязанности продавца и покупателя. Забор, таможенное представительство, доставку и выгрузку можно оценить отдельно. HB выполняет работы, согласованные в расчёте. Укажите место поставки и редакцию Incoterms® в договоре.",
+      "Посмотреть правила Incoterms® 2020 на сайте ICC"
+    ],
+    "quote": [
+      "Из чего складывается стоимость доставки DDP до адреса",
+      "Сравнивайте расчёты для одного и того же груза, адреса и точки передачи. Проверьте четыре этапа и уточните, что входит в цену, что рассчитано предварительно и что оплачивается отдельно."
+    ],
+    "costs": [
+      [
+        "Забор и экспортное оформление в Китае",
+        "Уточните, нужен ли забор с фабрики или вы сами привезёте груз на склад. Проверьте консолидацию, складские операции и экспортную декларацию. Уточните, можно ли отправить партии разных поставщиков вместе."
+      ],
+      [
+        "Морская перевозка LCL и операции в порту назначения",
+        "Сравнивайте при одинаковом числе мест, габаритах упаковки, массе брутто и объёме. Уточните, кто платит за фрахт, консолидацию, выгрузку из контейнера и выдачу груза."
+      ],
+      [
+        "Импортное оформление, пошлины и налоги",
+        "Уточните, кто выступает импортёром. Расчёт зависит от места назначения, кода товара, заявленной стоимости и применимых налогов. Спросите, как урегулируют расхождения и какие документы предоставят."
+      ],
+      [
+        "Доставка до адреса",
+        "Укажите полный адрес, индекс, время приёмки, условия проезда и выгрузки, наличие гидроборта. Спросите о доплатах за удалённый адрес, переадресацию и повторный выезд."
+      ]
+    ],
+    "written": "Что зафиксировать в расчёте до бронирования",
+    "statuses": [
+      [
+        "Включено",
+        "Перечислите операции, платежи и согласованное место приёма, например забор с фабрики или приём на складе консолидации."
+      ],
+      [
+        "Предварительно рассчитано или уточняется",
+        "Для предварительных пошлин и налогов зафиксируйте основу расчёта, импортёра, документы и порядок урегулирования разницы."
+      ],
+      [
+        "Оплачивается отдельно при необходимости",
+        "Укажите отдельно расходы на досмотр, дополнительное хранение, особую доставку, выгрузку и страхование груза."
+      ]
+    ],
+    "inputs": [
+      "Три группы данных для запроса",
+      "Город забора или склад приёма в Китае и дата готовности груза.",
+      "Страна, город, индекс и полный адрес получателя, условия записи на приёмку и выгрузки.",
+      "Название и назначение товара, число мест, размеры, вес брутто, стоимость и валюта. Укажите известный код ТН ВЭД и особенности груза."
+    ],
+    "faqTitle": "Что чаще всего спрашивают перед расчётом DDP",
+    "questions": [
+      [
+        "Означает ли доставка с уплаченными налогами продажу по DDP?",
+        "При продаже на условиях DDP продавец оформляет вывоз и ввоз, платит применимые импортные пошлины и налоги и доставляет груз в согласованное место. Из расчёта перевозки должно быть видно, какие работы и платежи в неё входят."
+      ],
+      [
+        "Что делать, если фактическая сумма пошлин или налогов отличается?",
+        "Таможня может определить иной код товара или таможенную стоимость. До бронирования уточните основу расчёта, кто покрывает разницу и как согласуют доплату."
+      ],
+      [
+        "Можно получить импортную декларацию или подтверждение уплаты налогов?",
+        "Укажите, какие документы нужны и на чьё имя. Набор документов зависит от импортёра и места назначения. Уточните, что и когда можно получить."
+      ],
+      [
+        "Почему цена меняется, если меняется только индекс?",
+        "На цену влияют расстояние, проезд автомобиля, время приёмки и условия выгрузки. Уточните, это коммерческий склад, жилой адрес или объект без погрузочной рампы."
+      ],
+      [
+        "Можно запросить DDP для батарей, жидкостей и других грузов с ограничениями?",
+        "Отправьте точное название, модель, назначение, особые характеристики и имеющиеся документы. HB проверяет возможность приёма и объём работ по конкретному грузу и маршруту."
+      ]
+    ],
+    "links": [
+      "Хранение и консолидация в Китае",
+      "Расчёт и погрузка сборного груза LCL",
+      "О грузоперевозках Heaven Born"
+    ],
+    "photo": [
+      "Коробки, тюки и мешки разных размеров в контейнере",
+      "Пример погрузки сборных грузов. Для каждого вида упаковки укажите число мест, габариты, вес брутто и возможность штабелирования."
+    ]
+  },
+  "tr": {
+    "compare": [
+      "DDP mi, DAP mı?",
+      "Her iki teslim şeklinde de teslim noktası belirlenir. Seçim yaparken ithalat işlemlerini kimin yürüteceğini ve vergi ile harçları kimin ödeyeceğini netleştirin."
+    ],
+    "criteria": [
+      "İthalat gümrük işlemleri ve vergiler",
+      "Teslim noktası",
+      "Hangi durumda uygun?"
+    ],
+    "terms": [
+      "Gümrük vergileri ödenmiş olarak teslim",
+      "Belirlenen yerde teslim",
+      "Satıcının sorumluluğundadır.",
+      "Alıcının sorumluluğundadır."
+    ],
+    "delivery": "Mal, belirlenen noktaya gelen araç üzerinde, alıcı tarafından boşaltılmaya hazır şekilde teslim edilir.",
+    "suitable": [
+      "Satıcı varış ülkesinde ithalat işlemlerini mevzuata uygun yürütebiliyorsa ve alıcı sipariş öncesinde toplam teslim maliyetini görmek istiyorsa.",
+      "Alıcının yerel ithalatçısı veya gümrük müşaviri varsa ve ithalat işlemlerini kendisi yürütmek istiyorsa."
+    ],
+    "rule": [
+      "Teslim şekli alıcı ve satıcının yükümlülüklerini belirler. Alım, gümrük müşavirliği, son teslim ve boşaltma ayrı ayrı fiyatlandırılabilir. HB yazılı teklifte onaylanan işleri yürütür. Satış sözleşmesinde teslim noktasını ve Incoterms® sürümünü belirtin.",
+      "ICC Incoterms® 2020 kurallarını inceleyin"
+    ],
+    "quote": [
+      "Adrese DDP teklifinde hangi kalemler olmalı?",
+      "Aynı yükü, adresi ve teslim noktasını kullanarak karşılaştırın. Dört aşamanın her birinde fiyata dahil olan, tahmini ve ayrıca faturalanan kalemleri işaretleyin."
+    ],
+    "costs": [
+      [
+        "Çin’de yük alımı ve ihracat",
+        "Fabrikadan alım mı, konsolidasyon deposuna teslim mi olduğunu belirleyin. Depo işlemlerini, ihracat beyanını ve farklı tedarikçilerin yüklerinin aynı sevkiyata girip giremeyeceğini kontrol edin."
+      ],
+      [
+        "Parsiyel deniz navlunu ve varış işlemleri",
+        "Aynı koli adedi, dış ölçüler, brüt ağırlık ve toplam hacimle karşılaştırın. Navlun, konsolidasyon, konteyner boşaltma ve varışta teslim alma bedellerini kimin karşılayacağını sorun."
+      ],
+      [
+        "İthalat gümrük işlemleri ve vergiler",
+        "Önce ithalatçıyı belirleyin. Hesap varış ülkesine, tarife sınıflandırmasına, beyan değerine ve uygulanacak vergilere bağlıdır. Farkların nasıl karşılanacağını ve hangi belgelerin sunulabileceğini sorun."
+      ],
+      [
+        "Son teslim",
+        "Tam adresi ve posta kodunu, randevuyu, araç erişimini, lift ve boşaltma koşullarını teyit edin. Uzak bölge, adres değişikliği veya ikinci teslimat ücretinin ne zaman uygulanacağını öğrenin."
+      ]
+    ],
+    "written": "Rezervasyondan önce teklifte yazılı teyit edin",
+    "statuses": [
+      [
+        "Fiyata dahil",
+        "İşleri, ücretleri ve mutabık kalınan devir noktasını yazın. Örneğin fabrikadan alım veya konsolidasyon deposunda teslim alma."
+      ],
+      [
+        "Tahmini veya teyit bekleyen",
+        "Tahmini vergiler için hesap esasını, ithalatçıyı, belgeleri ve fark oluştuğunda izlenecek yöntemi belirtin."
+      ],
+      [
+        "Gerektiğinde ayrıca ücretli",
+        "Muayene sırasında elleçleme, ek depolama, özel teslim, boşaltma ve yük sigortasını ayrı yazın."
+      ]
+    ],
+    "inputs": [
+      "Teklif için üç grup bilgi gönderin",
+      "Çin’de alım şehri veya depo teslim noktası ve yükün hazır olacağı tarih.",
+      "Varış ülkesi, şehir, posta kodu, tam adres, randevu ve boşaltma koşulları.",
+      "Malın adı ve kullanım amacı, koli adedi, dış ölçüler, brüt ağırlık, değer ve para birimi. Biliniyorsa GTİP’i ve özel yük niteliklerini belirtin."
+    ],
+    "faqTitle": "DDP teklifi öncesinde sık sorulanlar",
+    "questions": [
+      [
+        "Vergi dahil adrese teslim, DDP anlamına mı gelir?",
+        "DDP satışta satıcı ihracat ve ithalat işlemlerini yapar, uygulanabilir ithalat vergi ve harçlarını öder ve malı belirlenen noktada teslim eder. Taşıma teklifi hangi işleri ve masrafları kapsadığını ayrı ayrı belirtmelidir."
+      ],
+      [
+        "Nihai vergi tahminden farklı çıkarsa ne olur?",
+        "Gümrük tarife sınıflandırmasını veya gümrük kıymetini farklı belirleyebilir. Rezervasyon öncesinde hesabın dayanağını, farkı kimin üstleneceğini ve farkın nasıl onaylanacağını netleştirin."
+      ],
+      [
+        "İthalat beyannamesi veya vergi ödeme belgesi alabilir miyim?",
+        "Hangi belgeyi ve kimin adına istediğinizi belirtin. Belgeler ithalatçıya ve varış ülkesine göre değişir. Hangi belgenin ne zaman sunulacağını teyit edin."
+      ],
+      [
+        "Yalnızca posta kodu değiştiğinde fiyat neden değişiyor?",
+        "Mesafe, araç erişimi, randevu ve boşaltma maliyeti etkiler. Ticari depo, konut veya yükleme rampası olmayan bir adres olduğunu bildirin."
+      ],
+      [
+        "Pil, sıvı veya özel işlem gerektiren yükler için DDP teklifi alabilir miyim?",
+        "Malın tam adını, modelini, kullanım amacını, özel niteliklerini ve mevcut belgeleri gönderin. HB her yük ve güzergâh için kabul ve fiyatlandırma kapsamını inceler."
+      ]
+    ],
+    "links": [
+      "Çin’de depolama ve konsolidasyon",
+      "LCL ücretlendirme ve yükleme",
+      "Heaven Born taşımacılık hizmetleri"
+    ],
+    "photo": [
+      "Bir konteynerde farklı boyutlarda koliler, balyalar ve çuvallar",
+      "Parsiyel yükleme örneği. Her ambalaj türü için adet, ölçüler, brüt ağırlık ve istiflenebilirliği bildirin."
+    ]
+  },
+  "ar": {
+    "compare": [
+      "متى تختار DDP أو DAP؟",
+      "تحدد القاعدتان نقطة التسليم. يبدأ الاختيار بتحديد الطرف المسؤول عن التخليص عند الاستيراد ودفع الرسوم والضرائب."
+    ],
+    "criteria": [
+      "التخليص عند الاستيراد والرسوم والضرائب",
+      "نقطة التسليم",
+      "متى يناسبك هذا الخيار؟"
+    ],
+    "terms": [
+      "التسليم مع دفع الرسوم",
+      "التسليم في المكان المحدد",
+      "من مسؤولية البائع.",
+      "من مسؤولية المشتري."
+    ],
+    "delivery": "تصل البضاعة إلى المكان المتفق عليه على متن وسيلة النقل الواصلة، جاهزة للتفريغ من جانب المشتري.",
+    "suitable": [
+      "عندما يستطيع البائع استيفاء متطلبات الاستيراد في بلد الوصول ويريد المشتري معرفة التكلفة الإجمالية قبل الطلب.",
+      "عندما يكون لدى المشتري مستورد محلي أو مخلّص جمركي ويفضّل إدارة إجراءات الاستيراد بنفسه."
+    ],
+    "rule": [
+      "توزّع القاعدة التزامات البيع على البائع والمشتري. يمكن تسعير الاستلام والتخليص والتوصيل والتفريغ كلٌّ على حدة. تنفّذ Heaven Born الأعمال المتفق عليها في عرض السعر. اذكر نقطة التسليم وإصدار قواعد Incoterms® في عقد البيع.",
+      "اطّلع على قواعد Incoterms® 2020 لدى غرفة التجارة الدولية"
+    ],
+    "quote": [
+      "كيف تقرأ عرض سعر DDP للتسليم إلى عنوانك؟",
+      "قارن العروض للشحنة نفسها والعنوان نفسه ونقطة التسليم نفسها. راجع المراحل الأربع وحدد ما يشمله العرض وما هو تقديري وما يُحسب على حدة."
+    ],
+    "costs": [
+      [
+        "الاستلام والتصدير في الصين",
+        "حدّد ما إذا كان الاستلام من المصنع أو التسليم إلى مستودع التجميع. تحقّق من المناولة والبيان الجمركي للتصدير وإمكان شحن بضائع عدة مورّدين معاً."
+      ],
+      [
+        "الشحن البحري المجمّع وأعمال ميناء الوصول",
+        "استخدم العدد نفسه من الطرود والأبعاد الخارجية والوزن الإجمالي والحجم الكلي. اسأل من يدفع أجرة الشحن والتجميع وفك التجميع والاستلام عند الوصول."
+      ],
+      [
+        "التخليص عند الاستيراد والرسوم والضرائب",
+        "حدّد المستورد أولاً. يعتمد التقدير على بلد الوصول وتصنيف البضاعة وقيمتها المصرّح بها والضرائب المطبّقة. استفسر عن تسوية الفروق والمستندات المتاحة."
+      ],
+      [
+        "التوصيل إلى العنوان النهائي",
+        "أرسل العنوان والرمز البريدي وموعد الاستلام وشروط دخول الشاحنة والتفريغ. استفسر عن رسوم المناطق البعيدة وتغيير العنوان وإعادة التوصيل."
+      ]
+    ],
+    "written": "ما ينبغي تأكيده كتابةً قبل الحجز",
+    "statuses": [
+      [
+        "مشمول في العرض",
+        "اذكر الخدمات والرسوم ونقطة التسليم المتفق عليها، مثل الاستلام من المصنع أو تسليم البضاعة إلى مستودع التجميع."
+      ],
+      [
+        "تقديري أو رهن التأكيد",
+        "في حال تقدير الرسوم والضرائب، دوّن أساس التقدير والمستورد والمستندات وطريقة تسوية الفروق."
+      ],
+      [
+        "يُحسب على حدة عند الحاجة",
+        "أدرج مناولة المعاينة الجمركية والتخزين الإضافي والتوصيل الخاص والتفريغ وتأمين البضاعة كلّاً على حدة."
+      ]
+    ],
+    "inputs": [
+      "أرسل هذه المعلومات الثلاث",
+      "مدينة الاستلام أو مستودع التسليم في الصين وتاريخ جاهزية الشحنة.",
+      "بلد الوصول والمدينة والرمز البريدي والعنوان الكامل، مع شروط حجز الموعد والتفريغ.",
+      "اسم البضاعة واستعمالها وعدد الطرود والأبعاد والوزن الإجمالي والقيمة والعملة. أضف رمز النظام المنسّق وأي خصائص خاصة إن كانت معروفة."
+    ],
+    "faqTitle": "أسئلة قبل طلب عرض DDP",
+    "questions": [
+      [
+        "هل التوصيل الشامل للضرائب يعني أن البيع على أساس DDP؟",
+        "في بيع DDP، يتولى البائع التخليص للتصدير والاستيراد ويدفع رسوم الاستيراد والضرائب المطبّقة ويسلّم في النقطة المحددة. يفصّل عرض الشحن الخدمات والرسوم التي يغطيها."
+      ],
+      [
+        "ماذا إذا اختلفت الرسوم الفعلية عن التقدير؟",
+        "قد تعتمد الجمارك تصنيفاً أو قيمة جمركية مختلفة. اتفق قبل الحجز على أساس التقدير ومن يتحمل الفرق وكيفية الموافقة عليه."
+      ],
+      [
+        "هل يمكن الحصول على بيان الاستيراد أو إثبات دفع الضرائب؟",
+        "حدّد المستند المطلوب والاسم الذي ينبغي أن يصدر به. تختلف المستندات بحسب المستورد وبلد الوصول. تحقّق مما يمكن تقديمه وموعده."
+      ],
+      [
+        "لماذا يتغير السعر عند تغيير الرمز البريدي فقط؟",
+        "تؤثر المسافة ودخول الشاحنة وموعد التسليم وطريقة التفريغ في التكلفة. وضّح إن كان العنوان مستودعاً تجارياً أو منزلاً أو موقعاً بلا رصيف تحميل."
+      ],
+      [
+        "هل يمكن طلب DDP للبطاريات أو السوائل أو البضائع التي تتطلب مراجعة خاصة؟",
+        "أرسل اسم البضاعة الدقيق وطرازها واستعمالها وخصائصها والمستندات المتاحة. تراجع Heaven Born قبول الشحنة ونطاق تسعيرها وفق البضاعة والمسار."
+      ]
+    ],
+    "links": [
+      "التخزين وتجميع الشحنات في الصين",
+      "تسعير وتحميل الشحن البحري المجمّع",
+      "تعرّف على خدمات الشحن لدى Heaven Born"
+    ],
+    "photo": [
+      "صناديق وطرود وأكياس بأحجام مختلفة داخل حاوية",
+      "مثال على تحميل شحنات مجمّعة. صرّح بالعدد والأبعاد والوزن الإجمالي وإمكان الرص لكل نوع من الطرود."
+    ]
+  },
+  "th": {
+    "compare": [
+      "เลือก DDP หรือ DAP อย่างไร?",
+      "ทั้งสองเงื่อนไขต้องระบุจุดส่งมอบ ให้ดูว่าใครทำพิธีการนำเข้าและใครชำระอากรและภาษีปลายทาง"
+    ],
+    "criteria": [
+      "พิธีการนำเข้า อากร และภาษี",
+      "จุดส่งมอบ",
+      "เหมาะกับกรณีใด"
+    ],
+    "terms": [
+      "ส่งมอบโดยชำระอากรแล้ว",
+      "ส่งมอบ ณ สถานที่ปลายทาง",
+      "ผู้ขายรับผิดชอบ",
+      "ผู้ซื้อรับผิดชอบ"
+    ],
+    "delivery": "สินค้าถึงจุดที่ระบุบนรถที่นำส่ง พร้อมให้ผู้ซื้อขนลง",
+    "suitable": [
+      "ผู้ขายดำเนินการนำเข้าที่ปลายทางได้ตามกฎหมาย และผู้ซื้อต้องการทราบต้นทุนส่งถึงที่ก่อนสั่งซื้อ",
+      "ผู้ซื้อมีผู้นำเข้าหรือตัวแทนออกของในพื้นที่และต้องการจัดการนำเข้าเอง"
+    ],
+    "rule": [
+      "เงื่อนไขการค้ากำหนดหน้าที่ของผู้ซื้อและผู้ขาย ค่ารับสินค้า พิธีการศุลกากร การส่งถึงที่ และการขนลงแยกเสนอราคาได้ Heaven Born รับงานตามขอบเขตที่ตกลงเป็นลายลักษณ์อักษร ระบุจุดส่งมอบและฉบับของ Incoterms® ในสัญญาซื้อขาย",
+      "อ่านกฎ Incoterms® 2020 ของ ICC"
+    ],
+    "quote": [
+      "ดูใบเสนอราคา DDP ถึงที่อย่างไร?",
+      "เทียบใบเสนอราคาโดยใช้สินค้าชุดเดียวกัน ที่อยู่และจุดส่งมอบเดียวกัน ตรวจสี่ช่วงต่อไปนี้และแยกยอดที่รวมแล้ว ยอดประมาณการ และรายการที่อาจคิดเพิ่ม"
+    ],
+    "costs": [
+      [
+        "รับสินค้าและส่งออกจากจีน",
+        "ระบุให้ชัดว่าจะรับจากโรงงานหรือส่งเข้าคลังรวมสินค้า ตรวจค่ารวมสินค้า ค่าจัดการคลัง และการยื่นใบขนส่งออก หากมีหลายผู้ขาย ให้ถามว่าส่งพร้อมกันได้หรือไม่"
+      ],
+      [
+        "ค่าระวางเรือ LCL และงานที่ท่าปลายทาง",
+        "เทียบจากจำนวนหีบห่อ ขนาดภายนอก น้ำหนักรวม และปริมาตรเท่ากัน ตรวจว่าใครจ่ายค่าระวาง ค่ารวมตู้ ค่าแยกสินค้า และค่ารับสินค้าที่ปลายทาง"
+      ],
+      [
+        "พิธีการนำเข้า อากร และภาษี",
+        "ยืนยันผู้นำเข้าก่อน การประเมินขึ้นกับปลายทาง พิกัดศุลกากร ราคาที่สำแดง และภาษีที่ใช้ สอบถามวิธีจัดการส่วนต่างและเอกสารที่ขอได้"
+      ],
+      [
+        "การจัดส่งถึงที่อยู่",
+        "แจ้งที่อยู่และรหัสไปรษณีย์ วันนัด ทางเข้าและข้อจำกัดของรถ ตลอดจนการใช้ท้ายลิฟต์และวิธีขนลง สอบถามค่าเขตห่างไกล การเปลี่ยนที่อยู่ หรือการส่งซ้ำ"
+      ]
+    ],
+    "written": "รายการที่ควรยืนยันในใบเสนอราคาก่อนจอง",
+    "statuses": [
+      [
+        "รวมในราคา",
+        "ระบุงาน ค่าใช้จ่าย และจุดเริ่มรับผิดชอบ เช่น รับจากโรงงานหรือเริ่มเมื่อสินค้าถึงคลังรวม"
+      ],
+      [
+        "ประมาณการหรือรอยืนยัน",
+        "ระบุฐานที่ใช้ประมาณอากรและภาษี ผู้ดำเนินการนำเข้า เอกสาร และวิธีจัดการส่วนต่าง"
+      ],
+      [
+        "คิดเพิ่มเมื่อมีรายการ",
+        "แยกค่าเคลื่อนย้ายเพื่อตรวจสินค้า ค่าฝากเพิ่ม ค่าส่งพิเศษ ค่าขนลง และค่าประกันสินค้า"
+      ]
+    ],
+    "inputs": [
+      "ส่งข้อมูลสามชุดเพื่อขอราคา",
+      "เมืองรับสินค้าหรือคลังส่งมอบในจีนและวันที่สินค้าพร้อมส่ง",
+      "ประเทศ เมือง รหัสไปรษณีย์ ที่อยู่ และเงื่อนไขนัดหมายและขนลง",
+      "ชื่อและการใช้งานสินค้า จำนวนหีบห่อ ขนาด น้ำหนักรวม มูลค่า และสกุลเงิน แจ้งพิกัด HS และลักษณะพิเศษหากทราบ"
+    ],
+    "faqTitle": "คำถามก่อนขอใบเสนอราคา DDP",
+    "questions": [
+      [
+        "ส่งถึงที่รวมภาษีถือว่าเป็น DDP หรือไม่?",
+        "ในการขายแบบ DDP ผู้ขายทำพิธีการส่งออกและนำเข้า จ่ายอากรและภาษีนำเข้าที่ใช้ และส่งมอบ ณ จุดที่ตกลง ใบเสนอราคาขนส่งต้องระบุงานและค่าใช้จ่ายที่รับผิดชอบ"
+      ],
+      [
+        "ถ้าอากรหรือภาษีจริงต่างจากที่ประมาณไว้ล่ะ?",
+        "ศุลกากรอาจกำหนดพิกัดหรือราคาศุลกากรต่างจากที่ประเมิน ก่อนจองควรตกลงฐานคำนวณ ผู้รับผิดชอบส่วนต่าง และวิธีอนุมัติยอดที่ปรับ"
+      ],
+      [
+        "ขอใบขนสินค้าขาเข้าหรือหลักฐานชำระภาษีได้ไหม?",
+        "ระบุเอกสารที่ต้องการและชื่อที่ต้องอยู่ในเอกสาร เอกสารขึ้นกับผู้นำเข้าและปลายทาง ควรยืนยันว่าได้เอกสารอะไรและเมื่อใด"
+      ],
+      [
+        "ทำไมเปลี่ยนแค่รหัสไปรษณีย์แล้วราคาจึงเปลี่ยน?",
+        "ระยะทาง ทางเข้า ตลอดจนการนัดและขนลงมีผลต่อราคา ระบุว่าเป็นคลังสินค้า บ้านพัก หรือจุดที่ไม่มีท่าเทียบรถ"
+      ],
+      [
+        "แบตเตอรี่ ของเหลว หรือสินค้าเงื่อนไขพิเศษขอราคาแบบ DDP ได้ไหม?",
+        "ส่งชื่อ รุ่น การใช้งาน คุณสมบัติพิเศษ และเอกสารที่มี Heaven Born ตรวจการรับขนและขอบเขตใบเสนอราคาตามสินค้าและเส้นทางแต่ละเที่ยว"
+      ]
+    ],
+    "links": [
+      "บริการคลังและรวมสินค้าในจีน",
+      "ดูวิธีคิดค่าระวางและโหลดสินค้า LCL",
+      "รู้จักบริการขนส่งของ Heaven Born"
+    ],
+    "photo": [
+      "กล่อง มัดสินค้า และกระสอบหลายขนาดภายในตู้คอนเทนเนอร์",
+      "ตัวอย่างการโหลดสินค้า LCL แจ้งจำนวน ขนาด น้ำหนักรวม และเงื่อนไขการวางซ้อนของแต่ละชนิดหีบห่อ"
+    ]
+  },
+  "vi": {
+    "compare": [
+      "Khi nào nên chọn DDP hoặc DAP?",
+      "Cả hai điều kiện đều cần ghi rõ điểm giao hàng. Để lựa chọn, hãy xác định ai làm thủ tục nhập khẩu và ai chịu thuế, phí nhập khẩu áp dụng."
+    ],
+    "criteria": [
+      "Thông quan nhập khẩu và các khoản thuế",
+      "Điểm giao hàng",
+      "Trường hợp nên cân nhắc"
+    ],
+    "terms": [
+      "Giao đã nộp thuế",
+      "Giao tại nơi đến",
+      "Người bán chịu trách nhiệm.",
+      "Người mua chịu trách nhiệm."
+    ],
+    "delivery": "Hàng tới địa điểm đã nêu trên phương tiện chở đến và sẵn sàng để người mua dỡ xuống.",
+    "suitable": [
+      "Người bán có thể thực hiện đầy đủ nghĩa vụ nhập khẩu, còn người mua muốn biết tổng chi phí giao hàng trước khi đặt mua.",
+      "Người mua có đơn vị nhập khẩu hoặc đại lý hải quan tại địa phương và muốn tự lo thủ tục."
+    ],
+    "rule": [
+      "Điều kiện thương mại quy định trách nhiệm của hai bên mua bán. Có thể hỏi giá riêng cho khâu lấy hàng, khai quan, giao tận nơi và dỡ hàng. Heaven Born thực hiện theo phạm vi báo giá đã thống nhất. Ghi rõ điểm giao và phiên bản Incoterms® trong hợp đồng mua bán.",
+      "Xem quy tắc Incoterms® 2020 của ICC"
+    ],
+    "quote": [
+      "Báo giá DDP giao tận nơi gồm những khoản nào?",
+      "So sánh trên cùng lô hàng, cùng địa chỉ và cùng điểm giao. Với bốn chặng dưới đây, hãy tách khoản đã bao gồm, tạm tính và có thể phát sinh."
+    ],
+    "costs": [
+      [
+        "Lấy hàng và xuất khẩu tại Trung Quốc",
+        "Xác nhận lấy tại xưởng hay giao vào kho gom, gồm những công việc kho và hồ sơ xuất khẩu nào. Nếu có nhiều nhà cung cấp, hỏi xem có thể đi chung một chuyến không."
+      ],
+      [
+        "Cước biển LCL và chi phí tại cảng đến",
+        "Dùng cùng số kiện, kích thước phủ bì, khối lượng cả bì và tổng thể tích để đối chiếu. Xác định ai trả cước biển, phí gom, rút hàng khỏi container và lấy hàng."
+      ],
+      [
+        "Thông quan và thuế nhập khẩu",
+        "Xác định chủ thể nhập khẩu. Dự toán dựa trên nơi đến, mã phân loại, trị giá khai báo và các khoản thuế áp dụng. Hỏi cách xử lý chênh lệch và chứng từ có thể cung cấp."
+      ],
+      [
+        "Giao đến địa chỉ nhận",
+        "Chốt địa chỉ đầy đủ, mã bưu chính, giờ hẹn, lối xe vào và cách dỡ hàng, kể cả bàn nâng nếu cần. Hỏi phí vùng xa, đổi địa chỉ hoặc giao lại áp dụng khi nào."
+      ]
+    ],
+    "written": "Những mục cần xác nhận trên báo giá trước khi đặt chỗ",
+    "statuses": [
+      [
+        "Đã bao gồm",
+        "Liệt kê dịch vụ, chi phí và điểm bắt đầu nhận hàng, chẳng hạn lấy tại xưởng hay nhận ở kho gom."
+      ],
+      [
+        "Tạm tính hoặc chờ xác nhận",
+        "Với thuế tạm tính, ghi căn cứ tính, chủ thể nhập khẩu, chứng từ và cách xử lý phần chênh lệch."
+      ],
+      [
+        "Tính riêng nếu phát sinh",
+        "Nêu riêng phí xếp dỡ khi kiểm hóa, lưu kho thêm, giao đặc biệt, dỡ hàng và bảo hiểm hàng hóa."
+      ]
+    ],
+    "inputs": [
+      "Gửi ba nhóm thông tin để hỏi giá",
+      "Thành phố lấy hàng hoặc điểm giao kho tại Trung Quốc và ngày hàng sẵn sàng.",
+      "Quốc gia, thành phố, mã bưu chính, địa chỉ nhận, giờ hẹn và điều kiện dỡ hàng.",
+      "Tên hàng và công dụng, số kiện, kích thước, khối lượng cả bì, trị giá và loại tiền. Ghi mã HS nếu biết và tính chất đặc biệt của hàng."
+    ],
+    "faqTitle": "Câu hỏi trước khi yêu cầu báo giá DDP",
+    "questions": [
+      [
+        "Giao tận nơi đã gồm thuế có đồng nghĩa với DDP không?",
+        "Khi bán theo DDP, người bán làm thủ tục xuất và nhập khẩu, nộp thuế nhập khẩu và các khoản thuế áp dụng, rồi giao tại điểm đã nêu. Báo giá vận chuyển phải ghi rõ dịch vụ và chi phí được tính."
+      ],
+      [
+        "Nếu số thuế thực tế khác dự toán thì sao?",
+        "Hải quan có thể xác định lại mã phân loại hoặc trị giá tính thuế. Trước khi đặt chỗ, xác nhận căn cứ tính thuế, bên chịu chênh lệch và cách duyệt khoản điều chỉnh."
+      ],
+      [
+        "Có thể nhận tờ khai nhập khẩu hay chứng từ nộp thuế không?",
+        "Cho biết cần chứng từ gì và đứng tên ai. Giấy tờ tùy chủ thể nhập khẩu và nơi đến. Hỏi trước chứng từ nào có thể cung cấp và khi nào nhận được."
+      ],
+      [
+        "Vì sao chỉ đổi mã bưu chính mà giá đã thay đổi?",
+        "Quãng đường, lối xe vào, giờ hẹn và điều kiện dỡ hàng ảnh hưởng chi phí. Ghi rõ điểm nhận là kho thương mại, nhà ở hay nơi không có sàn xuất nhập hàng."
+      ],
+      [
+        "Hàng có pin, chất lỏng hoặc cần kiểm tra riêng có thể hỏi DDP không?",
+        "Gửi tên hàng chính xác, mẫu mã, công dụng, tính chất đặc biệt và hồ sơ sẵn có. Heaven Born xét khả năng nhận chở và phạm vi báo giá theo từng lô và tuyến."
+      ]
+    ],
+    "links": [
+      "Xem dịch vụ kho và gom hàng tại Trung Quốc",
+      "Xem cách tính cước và xếp hàng lẻ LCL",
+      "Tìm hiểu dịch vụ vận tải Heaven Born"
+    ],
+    "photo": [
+      "Thùng carton, kiện bó và bao tải nhiều kích cỡ trong container",
+      "Ví dụ xếp hàng lẻ LCL. Khai riêng số kiện, kích thước, khối lượng cả bì và khả năng xếp chồng của từng loại kiện."
+    ]
+  },
+  "ja": {
+    "compare": [
+      "DDPとDAP、どちらを選ぶ？",
+      "どちらも引渡し場所を指定します。選ぶときは、輸入通関を誰が行い、関税や輸入時の税金を誰が負担するかを確認してください。"
+    ],
+    "criteria": [
+      "輸入通関・関税・諸税",
+      "引渡し場所",
+      "検討する場面"
+    ],
+    "terms": [
+      "関税込持込渡し",
+      "仕向地持込渡し",
+      "売主が担当・負担します。",
+      "買主が担当・負担します。"
+    ],
+    "delivery": "指定場所に到着した車両の上で、買主が荷卸しできる状態で引き渡します。",
+    "suitable": [
+      "売主が仕向地で適法に輸入手続きを行うことができ、買主が発注前に納品までの総費用を把握したい場合。",
+      "買主が現地の輸入者や通関業者を手配でき、通関を自ら管理したい場合。"
+    ],
+    "rule": [
+      "貿易条件は売主と買主の責任を定めます。集荷、通関手配、配送、荷卸しは個別に見積もれます。Heaven Bornは書面で合意した範囲を手配します。売買契約に引渡し場所とIncoterms®の版を記載してください。",
+      "ICCのIncoterms® 2020規則を確認"
+    ],
+    "quote": [
+      "指定住所までのDDP見積もりの見方",
+      "貨物、住所、引渡し地点をそろえて比較します。次の四つの区間で、見積もりに含まれる費用、概算、別途費用を確認してください。"
+    ],
+    "costs": [
+      [
+        "中国での集荷・輸出",
+        "工場集荷か混載倉庫への持ち込みかを確認します。集約、倉庫作業、輸出申告の範囲を確認し、複数の仕入先の貨物は同じ便にまとめられるか確かめます。"
+      ],
+      [
+        "海上混載運賃・到着港での作業",
+        "梱包後の個数・外寸・総重量・総容積をそろえて比較します。運賃、混載、到着地でのデバンニングや引取の費用を誰が負担するか確認してください。"
+      ],
+      [
+        "輸入通関・関税・諸税",
+        "輸入者を確認します。税額の見込みは仕向地、品目分類、申告価格、適用税率によって変わります。差額の扱いと提出可能な書類を確認してください。"
+      ],
+      [
+        "指定住所までの配送",
+        "住所と郵便番号、納品予約、トラックの進入条件、テールゲートリフターと荷卸しの条件を伝えます。遠隔地、住所変更、再配達の追加料金も確認してください。"
+      ]
+    ],
+    "written": "予約前に見積書で確認する項目",
+    "statuses": [
+      [
+        "見積もりに含まれる項目",
+        "作業、料金、引受地点を明記します。たとえば工場集荷からか、混載倉庫での引受からかを確認します。"
+      ],
+      [
+        "概算・要確認",
+        "概算の関税・諸税は、計算根拠、輸入者、関係書類、実額との差が出た場合の扱いを確認します。"
+      ],
+      [
+        "発生時に別途精算",
+        "税関検査時の荷役、追加保管、特殊配送、荷卸し、貨物保険を分けて確認します。"
+      ]
+    ],
+    "inputs": [
+      "見積もりに必要な三つの情報",
+      "中国での集荷都市または持込先と、貨物が揃う日。",
+      "納品先の国・都市・郵便番号・住所、納品予約と荷卸しの条件。",
+      "品名、用途、梱包個数、外寸、総重量、貨物価格と通貨。分かればHSコードと特殊な取扱条件も記入してください。"
+    ],
+    "faqTitle": "DDP見積もり前のよくある質問",
+    "questions": [
+      [
+        "「関税・税金込みの配送」とDDPは同じですか？",
+        "DDPで売買する場合、売主が輸出入通関を行い、適用される輸入関税・諸税を負担し、指定地点で引き渡します。運送の見積書には、引き受ける作業と費用を項目別に記載します。"
+      ],
+      [
+        "概算と実際の税額が異なる場合は？",
+        "税関が異なる品目分類や課税価格を適用する場合があります。予約前に計算根拠、差額の負担者、追加費用の承認方法を確認してください。"
+      ],
+      [
+        "輸入申告書や納税の証明書はもらえますか？",
+        "必要な書類と記載する名義をお知らせください。輸入者や仕向地によって書類が異なるため、提供可能な書類と時期を確認してください。"
+      ],
+      [
+        "郵便番号が変わるだけで料金が違うのはなぜですか？",
+        "配送距離、車両の進入、納品予約、荷卸し条件で費用が変わります。営業倉庫、住宅、バースがない施設など受取先の条件をお知らせください。"
+      ],
+      [
+        "電池や液体など取扱確認の必要な貨物もDDPを見積もれますか？",
+        "正確な品名、型式、用途、取扱上の特徴と入手できる資料をお送りください。Heaven Bornが貨物・ルートごとに引受可否と見積もり範囲を確認します。"
+      ]
+    ],
+    "links": [
+      "中国での倉庫保管と貨物集約",
+      "LCLの運賃と積付けを確認",
+      "Heaven Bornの国際輸送サービス"
+    ],
+    "photo": [
+      "大きさの異なる段ボール、梱包束、袋物を積んだコンテナ",
+      "海上混載の積付け例。梱包の種類ごとに個数、外寸、総重量、段積みの可否を申告してください。"
+    ]
+  },
+  "ko": {
+    "compare": [
+      "DDP와 DAP 중 어느 조건이 맞을까요?",
+      "두 조건 모두 인도 장소를 지정합니다. 수입 통관을 누가 진행하고 관세와 세금을 누가 부담하는지 확인하면 선택하기 쉽습니다."
+    ],
+    "criteria": [
+      "수입 통관과 적용 관세·세금",
+      "인도 장소",
+      "검토할 상황"
+    ],
+    "terms": [
+      "관세지급인도",
+      "도착장소인도",
+      "매도인이 책임집니다.",
+      "매수인이 책임집니다."
+    ],
+    "delivery": "지정 장소에 도착한 차량 위에서 매수인이 하역할 수 있는 상태로 화물을 인도합니다.",
+    "suitable": [
+      "매도인이 도착지 수입 요건을 충족할 수 있고, 매수인이 주문 전에 최종 인도까지의 비용을 알고 싶은 경우입니다.",
+      "매수인이 현지 수입자나 관세사를 마련할 수 있고 수입 통관을 직접 관리하려는 경우입니다."
+    ],
+    "rule": [
+      "거래 조건은 매도인과 매수인의 책임을 정합니다. 집하, 통관 대행, 배송, 하역은 항목별로 견적을 받을 수 있습니다. Heaven Born은 서면 견적에서 합의한 업무를 맡습니다. 매매 계약에 인도 장소와 적용할 Incoterms® 판을 명시하세요.",
+      "ICC의 Incoterms® 2020 규칙 보기"
+    ],
+    "quote": [
+      "지정 주소까지 DDP 견적을 확인하는 법",
+      "같은 화물, 주소, 인도 지점으로 견적을 비교하세요. 아래 네 구간마다 포함 비용, 예상 비용, 별도 청구가 가능한 항목을 확인하세요."
+    ],
+    "costs": [
+      [
+        "중국 내 집하와 수출",
+        "공장 집하인지 집화 창고 입고인지 확인하세요. 집화, 창고 작업, 수출 신고가 포함되는지 확인하고, 공급처가 여러 곳이면 함께 출항할 수 있는지도 물어보세요."
+      ],
+      [
+        "LCL 해상 운임과 도착항 작업",
+        "포장 수량, 외부 치수, 총중량, 전체 부피를 맞춰 비교하세요. 해상 운임, 혼재 작업, 목적지 컨테이너 적출과 화물 인수 비용을 누가 부담하는지 확인하세요."
+      ],
+      [
+        "수입 통관과 관세·세금",
+        "먼저 수입자를 확인하세요. 비용은 도착지, 품목 분류, 신고 가격과 적용 세금에 따라 달라집니다. 차액 처리 방법과 제공 가능한 증빙을 확인하세요."
+      ],
+      [
+        "최종 주소까지 배송",
+        "주소와 우편번호, 납품 예약, 차량 진입, 리프트와 하역 조건을 확인하세요. 외곽 지역, 주소 변경, 재배송에 추가 요금이 발생하는 조건도 확인하세요."
+      ]
+    ],
+    "written": "예약 전에 견적서에 명시할 항목",
+    "statuses": [
+      [
+        "포함",
+        "작업 항목, 비용, 화물을 인수하는 지점을 적으세요. 공장에서 집하하는지, 집화 창고에 입고된 시점부터인지 구분합니다."
+      ],
+      [
+        "예상 또는 확인 필요",
+        "관세와 세금이 예상치라면 계산 기준, 수입자, 증빙 서류와 차액 처리 기준을 확인하세요."
+      ],
+      [
+        "발생 시 별도 청구",
+        "검사 관련 작업, 추가 보관, 특수 배송, 하역, 적하보험을 각각 표시하세요."
+      ]
+    ],
+    "inputs": [
+      "견적에 필요한 세 가지 정보",
+      "중국 내 집하 도시 또는 창고 주소와 출고 가능일.",
+      "도착 국가, 도시, 우편번호, 상세 주소와 납품 예약·하역 조건.",
+      "품명과 용도, 포장 수량, 외부 치수, 총중량, 물품 가격과 통화. 알고 있는 HS 코드와 특수 취급 조건도 적어 주세요."
+    ],
+    "faqTitle": "DDP 견적 전 자주 묻는 질문",
+    "questions": [
+      [
+        "세금이 포함된 배송이면 DDP인가요?",
+        "DDP 매매에서는 매도인이 수출입 통관을 진행하고 적용되는 수입 관세와 세금을 납부한 뒤 지정 장소에서 인도합니다. 운송 견적서에는 맡는 업무와 비용을 따로 명시해야 합니다."
+      ],
+      [
+        "실제 관세나 세금이 예상액과 다르면 어떻게 하나요?",
+        "세관이 다른 품목 분류 또는 과세가격을 적용할 수 있습니다. 예약 전에 예상액의 계산 기준, 차액 부담 주체, 변경 금액 승인 절차를 확인하세요."
+      ],
+      [
+        "수입 신고서나 세금 납부 증빙을 받을 수 있나요?",
+        "필요한 서류와 서류에 기재할 명의를 알려 주세요. 수입자와 도착지마다 서류가 다르므로 무엇을 언제 제공할 수 있는지 확인하세요."
+      ],
+      [
+        "우편번호만 바꿨는데 요금이 왜 달라지나요?",
+        "배송 거리, 차량 진입, 납품 예약, 하역 여건이 비용에 영향을 줍니다. 상업용 창고, 주택, 상하차 도크가 없는 주소 등 수령지 조건을 알려 주세요."
+      ],
+      [
+        "배터리, 액체 등 별도 검토가 필요한 화물도 DDP를 문의할 수 있나요?",
+        "정확한 품명, 모델, 용도, 특수한 성질과 보유 자료를 보내 주세요. Heaven Born이 화물과 노선별로 운송 가능 여부와 견적 범위를 확인합니다."
+      ]
+    ],
+    "links": [
+      "중국 창고와 화물 집화 안내",
+      "LCL 운임과 적재 안내",
+      "Heaven Born 국제 운송 서비스"
+    ],
+    "photo": [
+      "크기가 다른 상자, 묶음, 포대가 실린 컨테이너",
+      "LCL 적재 예시입니다. 포장 종류별 수량, 치수, 총중량과 적층 가능 여부를 알려 주세요."
+    ]
+  },
+  "zh": {
+    "compare": [
+      "DDP 和 DAP 怎么选？",
+      "两种条款都约定一个交货地点。选哪种，先看进口手续由谁办理、当地税费由谁承担。"
+    ],
+    "criteria": [
+      "进口清关与适用税费",
+      "交货点",
+      "适合先谈的情况"
+    ],
+    "terms": [
+      "完税后交货",
+      "目的地交货",
+      "由卖方负责。",
+      "由买方负责。"
+    ],
+    "delivery": "货物到达指定地点，在到达的运输工具上待买方卸货。",
+    "suitable": [
+      "卖方可在目的地合规办理进口，买方希望在下单前确认到货总成本。",
+      "买方有可用的当地进口主体或报关行，希望自行办理进口。"
+    ],
+    "rule": [
+      "贸易条款约定买卖双方的责任。提货、清关代理、派送和卸货也可以按段询价，HB 的执行范围以双方确认的报价为准。请在销售合同写明 DDP 或 DAP 的指定交货点。",
+      "查阅 ICC 的 Incoterms® 2020 规则"
+    ],
+    "quote": [
+      "DDP 到门报价怎么拆开看",
+      "用同一票货、同一收货地址和同一交付点比较报价。先核对以下四段费用，再确认哪些金额已包含、哪些是预估、哪些可能另计。"
+    ],
+    "costs": [
+      [
+        "中国端提货与出口",
+        "确认是工厂提货还是自行送仓，报价是否列明集货、仓库操作和出口申报。来自多家工厂的货，还要确认能否同批出运。"
+      ],
+      [
+        "拼箱海运与目的港操作",
+        "按同一票货的件数、外箱尺寸、毛重和总体积比价。核对海运、拼箱操作、目的港拆箱和提货费用分别由谁承担。"
+      ],
+      [
+        "进口清关与适用税费",
+        "先确认进口方。核价通常要看目的地、货物归类、申报价值及适用的关税和进口税。请问清哪些是预估、如何处理差额、能提供哪些凭证。"
+      ],
+      [
+        "末端派送与交付",
+        "核到完整地址和邮编，并列明收货预约、车辆进场、尾板和卸货条件。偏远地、改址或二次派送的费用也要按触发条件确认。"
+      ]
+    ],
+    "written": "订舱前，请在报价单上确认",
+    "statuses": [
+      [
+        "已包含",
+        "列出已含的操作、费用和具体交付点，例如从工厂提货，或从买方交货到集货仓开始。"
+      ],
+      [
+        "预估或待确认",
+        "如税费按估算报价，写清估算依据、进口主体和凭证，以及金额变化后的处理办法。"
+      ],
+      [
+        "发生时另议",
+        "把可能产生的查验操作、额外仓储、特殊派送、卸货和运输保险分别写明。"
+      ]
+    ],
+    "inputs": [
+      "询价时先发这三组资料",
+      "中国提货城市或交仓点，以及货物可发的日期。",
+      "目的国家、城市、邮编、收货地址及预约和卸货条件。",
+      "品名、用途、件数、外箱尺寸、毛重、货值和币种。已知的 HS 编码及货物特殊属性也请注明。"
+    ],
+    "faqTitle": "DDP 询价前常问的问题",
+    "questions": [
+      [
+        "双清包税到门和 DDP 怎么对应？",
+        "按 DDP 成交时，卖方负责出口和进口清关及适用进口税费，并在指定地点交货。货运报价应另写清承办的环节和费用。"
+      ],
+      [
+        "税费预估和实际征收有差额怎么办？",
+        "进口税费可能因海关审定的归类、完税价格等变化。订舱前确认税费的估算依据、差额承担方以及追加确认流程。"
+      ],
+      [
+        "能否提供进口申报或缴税凭证？",
+        "先说明您需要什么凭证、抬头写谁。不同进口主体和目的地的文件不同，下单前确认能提供哪些资料，以及何时提供。"
+      ],
+      [
+        "为什么同一批货换个邮编，价格会变？",
+        "末端运输距离、车辆进场、预约和卸货条件会影响报价。商业仓、住宅和无月台地址请分别注明。"
+      ],
+      [
+        "带电、含液体或其他敏感货能不能做 DDP？",
+        "提交准确品名、型号、用途和特殊属性，附现有货物资料。HB 按货物、路线和进口安排逐票确认可承运与可报价的范围。"
+      ]
+    ],
+    "links": [
+      "查看中国端仓储与集货",
+      "了解拼箱计费与装载",
+      "了解 Heaven Born 的货运业务"
+    ],
+    "photo": [
+      "集装箱内摆放多种尺寸的纸箱、捆包和袋装货",
+      "拼箱装载参考。不同包装要分别申报件数、尺寸、毛重和可堆叠条件。"
+    ]
+  },
+  "en": {
+    "compare": [
+      "When should you choose DDP or DAP?",
+      "Both terms specify a delivery point. To choose between them, start with who clears the goods for import and who pays the local duties and taxes."
+    ],
+    "criteria": [
+      "Import clearance and applicable duties and taxes",
+      "Delivery point",
+      "When to consider it"
+    ],
+    "terms": [
+      "Delivered Duty Paid",
+      "Delivered at Place",
+      "The seller is responsible.",
+      "The buyer is responsible."
+    ],
+    "delivery": "The goods arrive at the named place on the arriving vehicle, ready for the buyer to unload.",
+    "suitable": [
+      "Consider DDP if the seller can legally handle import clearance and the buyer wants to establish the total delivered cost before ordering.",
+      "Consider DAP if the buyer has a local importer or customs broker and wants to manage import clearance."
+    ],
+    "rule": [
+      "The trade term sets the buyer’s and seller’s obligations. Collection, customs brokerage, delivery and unloading can be quoted separately. HB handles the services agreed in writing. Specify the delivery point and the applicable version of Incoterms® in the sales contract.",
+      "Read the ICC Incoterms® 2020 rules"
+    ],
+    "quote": [
+      "What goes into a DDP door-delivery quote?",
+      "Use the same cargo, address and delivery point when you compare quotes. Check these four stages and mark what is included, estimated or charged separately."
+    ],
+    "costs": [
+      [
+        "Collection and export in China",
+        "Confirm factory pickup or delivery to the consolidation warehouse. Ask about consolidation, handling and export declaration. Check whether all suppliers’ goods can leave together."
+      ],
+      [
+        "LCL ocean freight and destination handling",
+        "Compare using the same package count, packed dimensions, gross weight and total volume. Check who pays for freight, groupage, unpacking the container and collection at destination."
+      ],
+      [
+        "Import clearance, duties and taxes",
+        "Confirm the importer. The estimate depends on the destination, tariff classification, declared value and applicable taxes. Ask how differences are settled and what records are available."
+      ],
+      [
+        "Final delivery",
+        "Confirm the full address and postcode, receiving appointment, truck access, tail lift and unloading. Ask when remote-area, address-change or redelivery charges apply."
+      ]
+    ],
+    "written": "What to confirm in writing before booking",
+    "statuses": [
+      [
+        "Included",
+        "List the agreed services, charges and handover point, such as factory pickup or delivery to the origin warehouse by the buyer."
+      ],
+      [
+        "Estimated or pending",
+        "For estimated duties and taxes, record the calculation basis, importer, supporting documents and how any difference will be handled."
+      ],
+      [
+        "Charged separately if applicable",
+        "List inspection handling, extra storage, special delivery, unloading and cargo insurance separately."
+      ]
+    ],
+    "inputs": [
+      "Send these three sets of details",
+      "Pickup city or drop-off point in China and the cargo-ready date.",
+      "Destination country, city, postcode and full address, plus booking and unloading requirements.",
+      "Goods and intended use, package count, packed dimensions, gross weight, value and currency. Add any known HS codes and special cargo characteristics."
+    ],
+    "faqTitle": "Questions to ask before requesting a DDP quote",
+    "questions": [
+      [
+        "Does door delivery with duties included mean DDP?",
+        "Under a DDP sale, the seller handles export and import clearance, pays applicable import duties and taxes, and delivers to the named point. The freight quote should list the services and charges it covers."
+      ],
+      [
+        "What if the actual duties or taxes differ from the estimate?",
+        "Customs may assess a different classification or customs value. Before booking, confirm the basis of the estimate, who pays any difference and how it will be approved."
+      ],
+      [
+        "Can I get the import declaration or proof of tax payment?",
+        "Say which records you need and in whose name. Documents vary by importer and destination. Ask what can be provided and when."
+      ],
+      [
+        "Why does the price change when only the postcode changes?",
+        "Distance, truck access, appointments and unloading affect the cost. Specify whether the address is commercial, residential or lacks a loading dock."
+      ],
+      [
+        "Can I request DDP for batteries, liquids or other sensitive cargo?",
+        "Send the exact goods name, model, intended use, special characteristics and any available documents. HB checks cargo acceptance and the quote scope for each shipment and route."
+      ]
+    ],
+    "links": [
+      "See warehousing and consolidation in China",
+      "See LCL pricing and loading",
+      "Learn about Heaven Born freight"
+    ],
+    "photo": [
+      "Cartons, bales and bags of different sizes loaded in a container",
+      "LCL loading example. Declare the count, dimensions, gross weight and stackability of each package type."
+    ]
+  },
+  "es": {
+    "compare": [
+      "¿Cuándo conviene usar DDP o DAP?",
+      "Ambos términos fijan un punto de entrega. Para elegir, confirme quién tramita la importación y quién paga los aranceles e impuestos."
+    ],
+    "criteria": [
+      "Despacho de importación, aranceles e impuestos",
+      "Punto de entrega",
+      "Cuándo conviene"
+    ],
+    "terms": [
+      "Entregada derechos pagados",
+      "Entregada en lugar",
+      "A cargo del vendedor.",
+      "A cargo del comprador."
+    ],
+    "delivery": "La mercancía llega al lugar convenido en el vehículo de llegada y queda lista para que el comprador la descargue.",
+    "suitable": [
+      "Cuando el vendedor puede cumplir los requisitos de importación y el comprador necesita conocer el coste total de entrega antes de comprar.",
+      "Cuando el comprador cuenta con un importador local o agente aduanal y prefiere encargarse del despacho."
+    ],
+    "rule": [
+      "El término comercial reparte las obligaciones de la compraventa. La recogida, el despacho, el reparto y la descarga se pueden cotizar por separado. HB ejecuta los servicios pactados por escrito. Indique el punto de entrega y la versión de Incoterms® en el contrato.",
+      "Consultar las reglas Incoterms® 2020 de la ICC"
+    ],
+    "quote": [
+      "Cómo revisar una cotización DDP puerta a puerta",
+      "Compare con la misma mercancía, dirección y punto de entrega. Revise estas cuatro etapas y distinga los cargos incluidos, estimados y aparte."
+    ],
+    "costs": [
+      [
+        "Recogida y exportación en China",
+        "Confirme si se recoge en fábrica o se entrega en el almacén de consolidación. Revise la manipulación y la declaración de exportación. Si hay varios proveedores, confirme si todo puede salir junto."
+      ],
+      [
+        "Flete marítimo LCL y operaciones en destino",
+        "Compare con el mismo número de bultos, dimensiones embaladas, peso bruto y volumen. Confirme quién paga el flete, la consolidación, la desconsolidación y el retiro en destino."
+      ],
+      [
+        "Despacho de importación, aranceles e impuestos",
+        "Identifique al importador. El cálculo depende del destino, la clasificación arancelaria, el valor declarado y los tributos aplicables. Pregunte cómo se ajusta una diferencia y qué comprobantes puede recibir."
+      ],
+      [
+        "Reparto y entrega final",
+        "Facilite dirección completa y código postal, cita, acceso del camión y condiciones de descarga. Aclare cuándo se cobra por zona remota, cambio de dirección, plataforma elevadora o un segundo intento."
+      ]
+    ],
+    "written": "Qué confirmar por escrito antes de reservar",
+    "statuses": [
+      [
+        "Incluido",
+        "Detalle los servicios, cargos y punto de entrega acordados, como recogida en fábrica o entrega en el almacén de consolidación por el comprador."
+      ],
+      [
+        "Estimado o pendiente",
+        "Si hay un cálculo provisional de tributos, documente la base, quién importa, los comprobantes y cómo se ajustará cualquier diferencia."
+      ],
+      [
+        "Aparte si corresponde",
+        "Indique por separado la manipulación por inspección, almacenamiento adicional, reparto especial, descarga y seguro de la carga."
+      ]
+    ],
+    "inputs": [
+      "Facilite estos tres grupos de datos",
+      "Ciudad de recogida o almacén de entrega en China y fecha de disponibilidad.",
+      "País, ciudad, código postal, dirección de destino y requisitos de cita y descarga.",
+      "Mercancía y uso, número de bultos, dimensiones embaladas, peso bruto, valor y moneda. Añada el código SA y cualquier característica especial que conozca."
+    ],
+    "faqTitle": "Preguntas antes de pedir una cotización DDP",
+    "questions": [
+      [
+        "¿Una entrega con impuestos incluidos equivale a DDP?",
+        "En una venta DDP, el vendedor despacha la exportación y la importación, paga los aranceles e impuestos de importación aplicables y entrega en el punto convenido. La cotización de flete debe detallar el alcance y los cargos."
+      ],
+      [
+        "¿Qué pasa si el importe real difiere del estimado?",
+        "Aduanas puede modificar la clasificación o el valor en aduana. Antes de reservar, acuerde la base del cálculo, quién asume la diferencia y cómo se aprueba."
+      ],
+      [
+        "¿Puedo obtener la declaración de importación o el comprobante de pago?",
+        "Indique qué documento necesita y a nombre de quién. Los comprobantes dependen del importador y del destino. Confirme qué se puede emitir y cuándo."
+      ],
+      [
+        "¿Por qué cambia el precio si solo cambia el código postal?",
+        "La distancia, el acceso del camión, la cita y la descarga afectan al coste. Aclare si se trata de un almacén comercial, una vivienda o una dirección sin muelle."
+      ],
+      [
+        "¿Pueden cotizar DDP para baterías, líquidos u otra carga sensible?",
+        "Envíe nombre exacto, modelo, uso, características especiales y documentación disponible. HB revisa la aceptación y el alcance del precio según el envío y la ruta."
+      ]
+    ],
+    "links": [
+      "Ver almacenaje y consolidación en China",
+      "Ver tarifas y carga de envíos LCL",
+      "Conocer el servicio de transporte de Heaven Born"
+    ],
+    "photo": [
+      "Cajas, fardos y sacos de distintos tamaños dentro de un contenedor",
+      "Ejemplo de carga LCL. Declare cantidad, dimensiones, peso bruto y si se puede apilar cada tipo de bulto."
+    ]
+  },
+  "fr": {
+    "compare": [
+      "Quand choisir le DDP ou le DAP ?",
+      "Les deux règles fixent un lieu de livraison. Pour choisir, vérifiez qui dédouane à l’importation et qui paie les droits et taxes."
+    ],
+    "criteria": [
+      "Dédouanement à l’importation, droits et taxes",
+      "Lieu de livraison",
+      "Quand l’envisager"
+    ],
+    "terms": [
+      "Rendu droits acquittés",
+      "Rendu au lieu de destination",
+      "À la charge du vendeur.",
+      "À la charge de l’acheteur."
+    ],
+    "delivery": "La marchandise arrive au lieu convenu sur le véhicule qui l’a acheminée, prête à être déchargée par l’acheteur.",
+    "suitable": [
+      "Lorsque le vendeur peut remplir les obligations d’importation et que l’acheteur souhaite connaître son coût total à la livraison avant de commander.",
+      "Lorsque l’acheteur dispose d’un importateur local ou d’un représentant en douane et souhaite gérer lui-même le dédouanement."
+    ],
+    "rule": [
+      "La règle commerciale répartit les obligations de l’acheteur et du vendeur. Enlèvement, dédouanement, livraison et déchargement peuvent être chiffrés séparément. HB intervient selon le devis accepté. Précisez le lieu de livraison et la version des Incoterms® dans le contrat de vente.",
+      "Consulter les règles Incoterms® 2020 de l’ICC"
+    ],
+    "quote": [
+      "Comment lire un devis DDP jusqu’à votre adresse ?",
+      "Comparez la même marchandise, la même adresse et le même point de remise. Pour ces quatre étapes, distinguez les frais inclus, estimés ou facturés séparément."
+    ],
+    "costs": [
+      [
+        "Enlèvement et exportation en Chine",
+        "Précisez l’enlèvement à l’usine ou la remise à l’entrepôt de groupage. Vérifiez la manutention, la déclaration d’exportation et la possibilité de regrouper les lots de plusieurs fournisseurs."
+      ],
+      [
+        "Groupage maritime et opérations à destination",
+        "Comparez le même nombre de colis, les mêmes dimensions emballées, le poids brut et le volume total. Vérifiez qui règle le fret, le groupage, le dégroupage et l’enlèvement à destination."
+      ],
+      [
+        "Dédouanement, droits et taxes à l’importation",
+        "Identifiez l’importateur. L’estimation dépend de la destination, du classement tarifaire, de la valeur déclarée et de la fiscalité applicable. Précisez le traitement des écarts et les justificatifs disponibles."
+      ],
+      [
+        "Livraison finale",
+        "Confirmez l’adresse complète, le code postal, le créneau, l’accès camion, le hayon et le déchargement. Vérifiez les conditions de facturation en cas de zone éloignée, de changement d’adresse ou de deuxième présentation."
+      ]
+    ],
+    "written": "À confirmer sur le devis avant de réserver",
+    "statuses": [
+      [
+        "Inclus",
+        "Listez les opérations, les frais et le point de prise en charge convenu, par exemple à l’usine ou après remise à l’entrepôt de groupage."
+      ],
+      [
+        "Estimé ou à confirmer",
+        "Pour les droits et taxes estimés, notez la base de calcul, l’importateur, les justificatifs et le traitement des écarts."
+      ],
+      [
+        "Facturé séparément si nécessaire",
+        "Détaillez la manutention lors d’un contrôle, le stockage supplémentaire, la livraison spéciale, le déchargement et l’assurance des marchandises."
+      ]
+    ],
+    "inputs": [
+      "Trois groupes d’informations à transmettre",
+      "Ville d’enlèvement ou point de dépôt en Chine, et date de mise à disposition.",
+      "Pays, ville, code postal et adresse complète de livraison, ainsi que les modalités de rendez-vous et de déchargement.",
+      "Marchandise et usage, nombre de colis, dimensions, poids brut, valeur et devise. Ajoutez le code SH s’il est connu et les caractéristiques particulières."
+    ],
+    "faqTitle": "Questions avant de demander un devis DDP",
+    "questions": [
+      [
+        "Une livraison taxes comprises correspond-elle au DDP ?",
+        "Dans une vente DDP, le vendeur dédouane à l’exportation et à l’importation, paie les droits et taxes d’importation applicables et livre au point convenu. Le devis de fret détaille les prestations couvertes et leurs frais."
+      ],
+      [
+        "Que faire si les droits ou taxes diffèrent de l’estimation ?",
+        "La douane peut retenir un classement ou une valeur différents. Avant de réserver, convenez de la base de calcul, du responsable du paiement de l’écart et de sa validation."
+      ],
+      [
+        "Puis-je obtenir la déclaration d’importation ou le justificatif de paiement ?",
+        "Précisez le document requis et le nom à y faire figurer. Les pièces dépendent de l’importateur et de la destination. Confirmez les documents disponibles et leur délai de remise."
+      ],
+      [
+        "Pourquoi le prix change-t-il lorsque seul le code postal change ?",
+        "La distance, l’accès camion, les rendez-vous et le déchargement modifient le coût. Précisez s’il s’agit d’un entrepôt, d’un domicile ou d’un site sans quai."
+      ],
+      [
+        "Puis-je demander un DDP pour des batteries, des liquides ou d’autres marchandises sensibles ?",
+        "Communiquez le nom exact, le modèle, l’usage, les particularités et les documents disponibles. HB examine l’acceptation et les prestations possibles pour chaque envoi et chaque trajet."
+      ]
+    ],
+    "links": [
+      "Voir l’entreposage et le groupage en Chine",
+      "Voir la tarification et le chargement LCL",
+      "Découvrir les services de fret Heaven Born"
+    ],
+    "photo": [
+      "Cartons, ballots et sacs de différentes tailles dans un conteneur",
+      "Exemple de chargement en groupage. Déclarez le nombre, les dimensions, le poids brut et la gerbabilité de chaque type de colis."
+    ]
+  }
+}

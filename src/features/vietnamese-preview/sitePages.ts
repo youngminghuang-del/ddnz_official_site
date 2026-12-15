@@ -219,7 +219,7 @@ export const sitePages: Readonly<Partial<Record<string, SitePage>>> = {
         ['Hàng cần xử lý riêng', 'Báo trước hàng có pin, từ tính, chất lỏng hoặc kiện lớn. Ghi yêu cầu xếp chồng, chống ẩm, giữ nguyên bao bì hoặc đổi nhãn.'],
         ['Lưu kho và nhận hàng', 'Hỏi thời gian lưu, cách tính phí và người được quyền ký nhận. Đối chiếu biên bản nhận, tình trạng thùng và chênh lệch theo từng lô.'],
       ] },
-      { title: 'Chốt số liệu dùng để đặt chỗ', text: 'Cân, đo và đối chiếu packing list sau khi gom. Chốt kho CFS và hạn giao nếu đi LCL, hoặc khối lượng tính cước và điều kiện hãng nhận nếu đi đường hàng không.', links: [['Dịch vụ gom hàng và chuẩn bị xuất', consolidationPath], ['Hàng lẻ đường biển', lclPath], ['Vận chuyển hàng không', airPath]], photo: fieldPhoto('open-carton-check-960.webp', 'Đối chiếu tình trạng và hàng bên trong kiện') },
+      { title: 'Chốt số liệu dùng để đặt chỗ', text: 'Cân, đo và đối chiếu packing list sau khi gom. Chốt kho CFS và hạn giao nếu đi LCL, hoặc khối lượng tính cước và điều kiện hãng nhận nếu đi đường hàng không.', links: [['Dịch vụ gom hàng và chuẩn bị xuất', consolidationPath], ['Hàng lẻ đường biển', lclPath], ['Vận chuyển hàng không', airPath], ['So sánh các khoản trong báo giá LCL DDP', '/vi/services/ddp-shipping-from-china/#ddp-quote-guide']], photo: fieldPhoto('open-carton-check-960.webp', 'Đối chiếu tình trạng và hàng bên trong kiện') },
     ],
     quote: { source: 'warehouse_services', leadGoal: 'Freight Export' },
   },

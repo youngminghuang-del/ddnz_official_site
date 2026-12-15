@@ -1,4 +1,5 @@
 import { ArrowRight, ClipboardList, PackageSearch, Ship, Truck } from 'lucide-react';
+import { LclDdpQuote, NativeDdpBuyerGuide } from '../freight/DdpBuyerGuide';
 import { vietnameseQuoteProps } from './quoteContext';
 import { vietnameseRoutes as route } from './routes.mjs';
 
@@ -41,12 +42,8 @@ export const vietnamesePageCopy: Record<string, Page> = {
  },
  [route.ddp]: {
    title:'Hỏi phương án hàng lẻ giao tận nơi theo DDP',
-   description:'Kiểm tra theo từng lô xem có thể nhận giao tận địa chỉ theo DDP và khoản nào được tính trong báo giá.',
-   sections:[
-     ['Gửi địa chỉ và thông tin hàng thực tế','Cần mã bưu chính, địa chỉ, số kiện, kích thước, khối lượng, tên hàng và mục đích sử dụng.'],
-     ['Xác nhận ai làm thủ tục nhập khẩu','Khả năng áp dụng phụ thuộc thị trường, chủ thể nhập khẩu, hồ sơ hàng và thuế, phí. Với tuyến Việt Nam cần kiểm tra riêng theo lô.'],
-     ['Tách việc giao, xuống hàng và phụ phí','Ghi rõ cửa nhận, giờ hẹn, điều kiện xe, phương tiện dỡ hàng và trường hợp phát sinh.'],
-   ],links:[route.country,route.lcl,route.sea],
+   description:'Hỏi báo giá hàng lẻ đường biển từ Trung Quốc theo DDP tới địa chỉ nhận. Heaven Born kiểm tra theo từng lô các công đoạn, thuế và phí có thể đưa vào báo giá.',
+   sections:[],links:[route.country,route.sea],
  },
 
 };
@@ -59,6 +56,7 @@ export const vietnameseLabels: Record<string,string> = {
 const freightServices = new Set<string>([route.sea, route.lcl, route.air, route.ddp]);
 export default function VietnameseCorePages({path,freightDestinations}:{path:string;freightDestinations?:readonly (readonly [string,string])[]}) {
  const copy=vietnamesePageCopy[path];
+ const isDdp = path === route.ddp;
  const intent = freightServices.has(path) ? 'Freight Export' : path===route.inspection || path===route.consolidation ? inspection : sourcing;
  const breadcrumbParent=freightServices.has(path)&&path!==route.sea ? route.sea : [route.supplier,route.inspection,route.consolidation].some(x=>x===path) ? route.sourcing : undefined;
  const links=copy.links;
@@ -68,13 +66,14 @@ export default function VietnameseCorePages({path,freightDestinations}:{path:str
      <span aria-current="page">{vietnameseLabels[path]}</span></nav>}
    <header className="gulf-hero vi-core-hero">
      <div><h1>{copy.title}</h1><p className="gulf-lede">{copy.description}</p>
-     {path!==route.insights&&<div className="gulf-actions"><a className="gulf-cta" {...vietnameseQuoteProps({intent})}>Yêu cầu báo giá <ArrowRight size={18}/></a></div>}</div>
+     {path!==route.insights&&<div className="gulf-actions">{isDdp ? <LclDdpQuote locale="vi" className="gulf-cta" /> : <a className="gulf-cta" {...vietnameseQuoteProps({intent})}>Yêu cầu báo giá <ArrowRight size={18}/></a>}</div>}</div>
      {path===route.home&&<img src="/media/sourcing-overview/fcl-loading-960.webp" alt="Xếp hàng xuất khẩu vào container tại Trung Quốc" width="960" height="1092" />}
    </header>
+   {isDdp && <NativeDdpBuyerGuide locale="vi" />}
    {copy.sections.length>0&&<section className="gulf-section vi-core-sections" aria-label="Thông tin chi tiết">
     {copy.sections.map(([title,body],i)=>{ const Icon=[PackageSearch,ClipboardList,freightServices.has(path)?Ship:Truck][i];return <article key={title}><Icon size={23} aria-hidden="true"/><h2>{title}</h2><p>{body}</p></article>; })}
    </section>}
-   <nav className="gulf-section vi-core-links" aria-label="Nội dung liên quan">{links.map(link=><a key={link} href={link}>{vietnameseLabels[link]} <ArrowRight size={15} aria-hidden="true"/></a>)}</nav>
+   <nav className="gulf-section vi-core-links" aria-label="Nội dung liên quan">{links.map(link=><a key={link} href={link === route.ddp ? link + "#delivery-scope" : link}>{vietnameseLabels[link]} <ArrowRight size={15} aria-hidden="true"/></a>)}</nav>
    {freightDestinations?.length ? <section className="gulf-section" aria-labelledby="vi-sea-destinations">
      <h2 id="vi-sea-destinations">Chọn quốc gia nhận hàng</h2>
      <ul className="vi-core-links">{freightDestinations.map(([href,name]) => <li key={href}><a href={href}>{name} <ArrowRight size={15} aria-hidden="true"/></a></li>)}</ul>

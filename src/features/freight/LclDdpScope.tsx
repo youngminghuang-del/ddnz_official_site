@@ -4,35 +4,18 @@ import { FreightSectionMark } from './FreightSectionVisual';
 import { FreightServiceIntro } from './FreightServiceIntro';
 import type { ReactNode } from 'react';
 import type { Language } from '../../i18n/translations';
-import { quoteLinkProps } from '../../lib/quoteLinkPolicy.mjs';
-import { localePrefix } from './locales/index.mjs';
 import { lclDdpCopy } from './lclDdpCopy';
 
-export function LclDdpQuote({ locale, className = 'freight-cta' }: { locale: Language | 'th'; className?: string }) {
-  const copy = lclDdpCopy[locale];
-  const query = new URLSearchParams({
-    leadGoal: 'Freight Export',
-    source: 'international_country',
-    deliveryAssessment: '1',
-    ...((locale === 'zh' || locale === 'en' || locale === 'th') && {
-      freightRoute: '1', shipmentType: 'LCL', deliveryScope: 'door', deliveryTerms: 'DDP',
-    }),
-    notes: copy.quoteNotes,
-  });
+import { ddpGuideHeadings, LclDdpQuote } from './DdpBuyerGuide';
 
-  return (
-    <a className={className} {...quoteLinkProps(`${localePrefix(locale)}/get-a-quote/?${query}`)}>
-      {copy.quoteLabel} ↗
-    </a>
-  );
-}
+export { LclDdpQuote } from './DdpBuyerGuide';
 
-export function LclDdpHero({ locale, breadcrumb, compareLabel }: {
+export function LclDdpHero({ locale, breadcrumb }: {
   locale: Language | 'th';
   breadcrumb: ReactNode;
-  compareLabel: string;
 }) {
   const copy = lclDdpCopy[locale];
+  const headings = ddpGuideHeadings(locale);
 
   return (
     <FreightServiceIntro
@@ -43,7 +26,7 @@ export function LclDdpHero({ locale, breadcrumb, compareLabel }: {
       subtitle={copy.subtitle}
       actions={<>
         <LclDdpQuote locale={locale} className="gulf-cta" />
-        <a className="gulf-secondary" href={locale === 'zh' ? '#ddp-quote-guide' : '#ddp-cargo-review'}>{locale === 'zh' ? '看报价包含哪些费用' : copy.screeningHeading} <span aria-hidden="true">↓</span></a>
+        <a className="gulf-secondary" href="#ddp-quote-guide">{headings.quote} <span aria-hidden="true">↓</span></a>
       </>}
       detail={
         <section className={locale === 'zh' ? 'ddp-coverage-panel ddp-coverage-map-panel' : 'ddp-coverage-panel'} id="lcl-ddp-coverage" aria-labelledby="lcl-ddp-coverage-heading">
@@ -57,10 +40,11 @@ export function LclDdpHero({ locale, breadcrumb, compareLabel }: {
         </section>
       }
       chapters={[
-        ...(locale === 'zh' ? [{ href: '#ddp-quote-guide', label: '到门费用怎么核价', icon: ReceiptText }] : []),
-        { href: '#lcl-ddp-coverage', label: copy.availabilityHeading, icon: locale === "zh" ? MapPin : undefined },
-        { href: '#ddp-cargo-review', label: copy.screeningHeading, icon: locale === "zh" ? ClipboardCheck : undefined },
-        { href: '#delivery-scope', label: compareLabel, icon: locale === "zh" ? FileCheck : undefined },
+        { href: '#delivery-scope', label: headings.compare, icon: FileCheck },
+        { href: '#ddp-quote-guide', label: headings.quote, icon: ReceiptText },
+        { href: '#lcl-ddp-coverage', label: copy.availabilityHeading, icon: MapPin },
+        { href: '#ddp-cargo-review', label: copy.screeningHeading, icon: ClipboardCheck },
+        { href: '#ddp-questions', label: headings.questions },
       ]}
     />
   );

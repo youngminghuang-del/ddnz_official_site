@@ -429,11 +429,13 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
     || (language === 'pt' && attributionParams.get('source') === 'portugal_freight');
   const providedRoute = isQuotePage && (thai || vietnamese || supportsRouteContext) && attributionParams.get('freightRoute') === '1';
   const routeContext = providedRoute || ((thai || vietnamese) && isQuotePage);
+  const ddpEntry = isQuotePage && attributionParams.get('freightRoute') === '1'
+    && attributionParams.get('deliveryAssessment') === '1' && attributionParams.get('deliveryTerms') === 'DDP';
   const routeCopy = freightRouteCopy(language);
   const [shipmentType, setShipmentType] = useState<ShipmentType>(() =>
-    routeContext ? shipmentTypes.find(type => type === attributionParams.get('shipmentType')) || '' : '');
+    (routeContext || ddpEntry) ? shipmentTypes.find(type => type === attributionParams.get('shipmentType')) || '' : '');
   const [deliveryScope, setDeliveryScope] = useState<DeliveryScope>(() =>
-    routeContext ? deliveryScopes.find(scope => scope === attributionParams.get('deliveryScope')) || '' : '');
+    (routeContext || ddpEntry) ? deliveryScopes.find(scope => scope === attributionParams.get('deliveryScope')) || '' : '');
   const [containerSize, setContainerSize] = useState<string>(() =>
     (thai || vietnamese) && providedRoute ? containerSizes.find(size => size === attributionParams.get('container')) ?? '' : '');
 
@@ -549,7 +551,6 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
   }, [attributionParams]);
   const deliveryLocale=thai || vietnamese || freightLocales.includes(language);
   const [deliveryEnabled,setDeliveryEnabled]=useState(attributionParams.get('deliveryAssessment')==='1');
-  const ddpEntry = routeContext && attributionParams.get('deliveryTerms') === 'DDP';
   const usDeliveryZip = attributionParams.get('usDeliveryZip') ?? '';
   const prefilledPostcode = (language === 'en' || chicagoEntry || usLaneEntry) && providedRoute
     && (leadSource === 'international_country' || usLaneEntry)
