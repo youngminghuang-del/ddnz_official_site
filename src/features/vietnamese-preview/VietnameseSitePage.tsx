@@ -1,4 +1,4 @@
-import { HomeRegistrationDocuments } from '../company-identity/RegistrationDocuments';
+import AboutProfiles, { AboutProfileHero } from '../company-identity/AboutProfiles';
 import { eastAsiaSiteNativeLinks } from '../east-asia-site/routes.mjs';
 import { eastAsiaLanguageNames, eastAsiaNativeAlternate } from '../freight/east-asia-native/copy';
 import { ArrowRight, ChevronDown, Menu } from 'lucide-react';
@@ -192,6 +192,19 @@ export default function VietnameseSitePage({ path }: { path: string }) {
   const page = sitePages[path];
   if (!page) return null;
   const crumbs = vietnameseSiteBreadcrumbs(path);
+  if (path === aboutPath) {
+    return <main id="main-content" lang="vi" className="about-page about-product-led about-detailed">
+      <nav aria-label="Đường dẫn" className="about-inner about-native-trail text-sm">
+        <ol className="flex flex-wrap items-baseline gap-x-3">
+          {crumbs.map((crumb, index) => <li key={crumb.path} className="flex items-baseline gap-3">
+            {index > 0 && <span aria-hidden="true">/</span>}
+            {crumb.path === path ? <span aria-current="page">{crumb.name}</span> : <a className={linkClass} href={crumb.path}>{crumb.name}</a>}
+          </li>)}
+        </ol>
+      </nav>
+      <AboutProfileHero locale="vi"/><AboutProfiles locale="vi"/>
+    </main>;
+  }
   const quote = page.quote && vietnameseQuoteProps({ source: page.quote.source, intent: page.quote.leadGoal });
 
   return (
@@ -219,7 +232,6 @@ export default function VietnameseSitePage({ path }: { path: string }) {
       <div className="vi-site-wrap">
         {path === productsPath && <ProductCategories />}
         {page.sections.map(section => <PageSection section={section} key={section.title} />)}
-        {path === aboutPath && <HomeRegistrationDocuments locale="vi" folded />}
         {path === insightsPath && <ListingSlot config={{ locale: 'vi', articles: publishedArticleListings }} />}
       </div>
     </main>
