@@ -801,6 +801,30 @@
         "image-staging": "ภาพถ่ายจริงจากโรงงาน",
         "image-loading": "ภาพถ่ายจริงจากโรงงาน"
       }
+    },
+    {
+      "slug": "foshan-lecong-dining-furniture-thailand-lcl-packing",
+      "canonical": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/",
+      "language": "th",
+      "notion_page_id": "437eac33-2618-818a-975e-e5c11aeb0a20",
+      "release_file": "src/data/foshanLecongDiningFurnitureThailandRelease.json",
+      "schema_file": "src/data/foshan-lecong-dining-furniture-thailand-lcl-packing-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/foshan-lecong-dining-furniture-thailand-lcl-packing/foshan-dining-chairs-before-packing.webp",
+      "images": [
+        "/images/posts/foshan-lecong-dining-furniture-thailand-lcl-packing/foshan-dining-chairs-before-packing.webp",
+        "/images/posts/foshan-lecong-dining-furniture-thailand-lcl-packing/dining-table-flat-pack.jpg",
+        "/images/posts/foshan-lecong-dining-furniture-thailand-lcl-packing/assembled-dining-chair-carton.webp"
+      ],
+      "faq_count": 3,
+      "item_list_count": 15,
+      "image_captions": {
+        "image-cover": "ภาพจากโรงงานในซุ่นเต๋อ เมืองฝอซาน · เก้าอี้รอแพ็ก",
+        "image-flat-pack": "แพ็กแบน · แผ่นหน้าโต๊ะกับชิ้นส่วนที่ถอดแล้วอยู่ในกล่องเดียวกัน",
+        "image-assembled": "บรรจุทั้งตัว · หุ้มขาเก้าอี้ก่อนวางคว่ำลงกล่อง"
+      }
     }
   ]
 }

@@ -1,0 +1,276 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#webpage",
+      "name": "ส่งโต๊ะเก้าอี้จากเล่อฉง ฝอซาน มาไทย แบบถอดประกอบหรือแบบประกอบเสร็จคุ้มกว่า?",
+      "inLanguage": "th",
+      "description": "DDNZ เล่าจากงานส่งโต๊ะเก้าอี้จากเล่อฉง ฝอซาน ถึงร้านอาหารในกรุงเทพฯ เมื่อเดือนพฤศจิกายน พร้อมตัวอย่างเทียบราคาส่งรวมภาษีแบบแพ็กแบนกับแบบประกอบเสร็จ",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Huang Matthew"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#article",
+      "headline": "ส่งโต๊ะเก้าอี้จากเล่อฉง ฝอซาน มาไทย แบบถอดประกอบหรือแบบประกอบเสร็จคุ้มกว่า?",
+      "alternativeHeadline": "DDNZ เล่าจากงานส่งเฟอร์นิเจอร์ร้านอาหารจากเล่อฉงไปกรุงเทพฯ เมื่อเดือนพฤศจิกายน ลองเทียบค่าขนส่งและค่าใช้จ่ายหน้างานของการแพ็กสองแบบ โดยใช้สินค้าและจุดส่งเดียวกัน",
+      "inLanguage": "th",
+      "description": "DDNZ เล่าจากงานส่งโต๊ะเก้าอี้จากเล่อฉง ฝอซาน ถึงร้านอาหารในกรุงเทพฯ เมื่อเดือนพฤศจิกายน พร้อมตัวอย่างเทียบราคาส่งรวมภาษีแบบแพ็กแบนกับแบบประกอบเสร็จ",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#webpage"
+      },
+      "citation": [
+        "https://sdjy.shunde.gov.cn/index/other/streetmien.html",
+        "https://www.louvre.cn/product-brand/products?function=4",
+        "https://www.customs.go.th/data_files/3017a84bac274e64b4bdacd0071ca581.pdf#page=2",
+        "https://lcpcb.customs.go.th/th/import-procedures",
+        "https://academy.iccwbo.org/incoterms/article/incoterms-2020-exw-or-ddp/",
+        "https://ch-hotelfurniture.en.made-in-china.com/product/PSLJIWCKCEpF/China-Chair-Wing-Chair-Restaurant-Chair-Foshan-Hotel-Chair-Solid-Wood-Frame-Chair-Dining-Chair-NCHC-030-.html",
+        "https://www.cocoli.com/de/de/produkte/owen-esstisch-oak-200x106-cm-9ba62ed1-5709-472c-b104-5dad1427e2a5",
+        "https://rich-furniture.en.made-in-china.com/product/gfDUhkPrOtcN/China-Restaurant-Arm-Chair-with-Metal-Legs-Grey-Velvet-Dining-Chair-with-Arm-Rest-Fabric-Modern-Office-Leisure-Armchair.html"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#image-flat-pack"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#image-assembled"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/",
+      "datePublished": "2026-12-15T12:06:49+08:00",
+      "dateModified": "2026-12-15T12:06:49+08:00"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#comparison-1",
+      "name": "ขอใบรายการบรรจุสองชุด แล้วคำนวณว่ากินพื้นที่เท่าไร",
+      "numberOfItems": 3,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "โต๊ะ 12 กล่อง",
+          "description": "กล่องละ 125 × 80 × 20 ซม. รวม 2.40 ลบ.ม. · กล่องละ 125 × 80 × 80 ซม. รวม 9.60 ลบ.ม.",
+          "url": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#comparison-1-row-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "เก้าอี้สองตัวต่อกล่อง รวม 24 กล่อง",
+          "description": "กล่องละ 100 × 60 × 25 ซม. รวม 3.60 ลบ.ม. · กล่องละ 60 × 65 × 100 ซม. รวม 9.36 ลบ.ม.",
+          "url": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#comparison-1-row-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "รวม 36 กล่อง",
+          "description": "6.00 ลบ.ม. น้ำหนักรวม 720 กก. · 18.96 ลบ.ม. น้ำหนักรวม 840 กก.",
+          "url": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#comparison-1-row-3"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#comparison-2",
+      "name": "แยกค่าขนส่งถึงร้านรวมภาษีออกมาดูทีละรายการ",
+      "numberOfItems": 12,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "รับสินค้า เข้าคลัง และทำพิธีการส่งออกในจีน",
+          "description": "5,000 · 5,800",
+          "url": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#comparison-2-row-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ค่าระวางเรือ LCL",
+          "description": "6.00 × 1,200 = 7,200 · 18.96 × 1,200 = 22,752",
+          "url": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#comparison-2-row-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ค่ายกสินค้าออกจากตู้ ค่าจัดการที่คลัง และค่าบริการผ่านพิธีการนำเข้าในไทย",
+          "description": "3,000 · 4,500",
+          "url": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#comparison-2-row-3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "อากรขาเข้าและภาษีมูลค่าเพิ่มตอนนำเข้า (ยอดสมมติ)",
+          "description": "15,000 · 17,300",
+          "url": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#comparison-2-row-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "ค่ารถส่งถึงจุดรับของประตูหลังร้านเดียวกัน",
+          "description": "3,200 · 4,800",
+          "url": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#comparison-2-row-5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "ค่าขนส่งถึงร้าน รวมพิธีการทั้งสองฝั่งและภาษีนำเข้า",
+          "description": "33,400 · 55,152",
+          "url": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#comparison-2-row-6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "กล่องและวัสดุเสริมแพ็กที่โรงงาน (จ่ายแยก)",
+          "description": "3,000 · 5,500",
+          "url": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#comparison-2-row-7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "ค่าลงของและยกเข้าร้านชั้นล่าง (จ่ายแยก)",
+          "description": "1,600 · 2,400",
+          "url": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#comparison-2-row-8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "ค่าประกอบที่ร้าน (จ่ายแยก)",
+          "description": "6,800 · 0",
+          "url": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#comparison-2-row-9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "ค่าใช้จ่ายตั้งแต่แพ็กจนจัดโต๊ะเก้าอี้พร้อมใช้",
+          "description": "44,800 · 63,052",
+          "url": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#comparison-2-row-10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "ราคาสินค้า (เท่ากันทั้งสองแบบ)",
+          "description": "96,000 · 96,000",
+          "url": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#comparison-2-row-11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "ต้นทุนรวมสินค้าและค่าใช้จ่ายจนพร้อมใช้ที่ร้าน",
+          "description": "140,800 · 159,052",
+          "url": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#comparison-2-row-12"
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/foshan-lecong-dining-furniture-thailand-lcl-packing/foshan-dining-chairs-before-packing.webp",
+      "description": "เก้าอี้บุเบาะวางคว่ำซ้อนเป็นแถวในโรงงานเฟอร์นิเจอร์ที่ซุ่นเต๋อ เมืองฝอซาน มีกล่องกระดาษวางซ้อนอยู่ด้านหลัง",
+      "caption": "ภาพจากโรงงานในซุ่นเต๋อ เมืองฝอซาน · เก้าอี้รอแพ็ก",
+      "width": 550,
+      "height": 413,
+      "url": "https://www.ddnzglobal.com/images/posts/foshan-lecong-dining-furniture-thailand-lcl-packing/foshan-dining-chairs-before-packing.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#image-flat-pack",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/foshan-lecong-dining-furniture-thailand-lcl-packing/dining-table-flat-pack.jpg",
+      "description": "แผ่นหน้าโต๊ะวางราบในกล่องกระดาษทรงแบน มีกล่องยาวใส่ชิ้นส่วนที่ถอดออกและถุงอุปกรณ์วางอยู่ด้านใต้แผ่นโต๊ะ",
+      "caption": "แพ็กแบน · แผ่นหน้าโต๊ะกับชิ้นส่วนที่ถอดแล้วอยู่ในกล่องเดียวกัน",
+      "width": 2750,
+      "height": 2475,
+      "url": "https://www.ddnzglobal.com/images/posts/foshan-lecong-dining-furniture-thailand-lcl-packing/dining-table-flat-pack.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#image-assembled",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/foshan-lecong-dining-furniture-thailand-lcl-packing/assembled-dining-chair-carton.webp",
+      "description": "เก้าอี้วางคว่ำในกล่องกระดาษทรงลึก ขาเก้าอี้หุ้มโฟม ส่วนพนักพิงและที่วางแขนหุ้มพลาสติกกันรอย",
+      "caption": "บรรจุทั้งตัว · หุ้มขาเก้าอี้ก่อนวางคว่ำลงกล่อง",
+      "width": 750,
+      "height": 1000,
+      "url": "https://www.ddnzglobal.com/images/posts/foshan-lecong-dining-furniture-thailand-lcl-packing/assembled-dining-chair-carton.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#faq",
+      "inLanguage": "th",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ทั้งสองแบบมี 36 กล่องเท่ากัน ทำไมค่าระวางต่างกันมาก?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "แบบประกอบเสร็จกินพื้นที่มากกว่า 12.96 ลบ.ม. เมื่อแปลงตามเกณฑ์ของเส้นทางนี้ น้ำหนักที่ใช้คิดค่าระวางจึงเพิ่มขึ้น 6,480 กก. หลังขึ้นพาเลตหรือเสริมแพ็ก ให้วัดขนาดด้านนอกอีกครั้ง"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ราคาส่งถึงร้านรวมภาษี รวมค่าลงของและประกอบด้วยไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ดูจุดส่งมอบและรายการบริการในใบเสนอราคา รถอาจส่งถึงประตูหลังแล้วให้ร้านรับช่วงต่อ ตัวอย่างนี้ร้านจ่ายค่าลงของ ยกเข้าร้าน และประกอบแยกกัน ถ้าต้องใช้รถที่มีลิฟต์ท้ายหรือให้จัดคนยก ให้ระบุตอนขอราคา"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ถ้าต้องการระบุผู้นำเข้าหรือขอหลักฐานชำระภาษี ควรแจ้งเมื่อไร?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "แจ้ง DDNZ ตั้งแต่ตอนขอราคา ส่งชื่อผู้นำเข้าที่ต้องการระบุ รายการเอกสารที่ต้องการ เช่น ใบขนสินค้าขาเข้าหรือหลักฐานการชำระภาษี และชื่อที่จะใช้ในเอกสาร ให้ตัวแทนในไทยตรวจสอบล่วงหน้า"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "บทความ",
+          "item": "https://www.ddnzglobal.com/th/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ส่งโต๊ะเก้าอี้จากเล่อฉง ฝอซาน มาไทย แบบถอดประกอบหรือแบบประกอบเสร็จคุ้มกว่า?",
+          "item": "https://www.ddnzglobal.com/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/"
+        }
+      ]
+    }
+  ]
+}
