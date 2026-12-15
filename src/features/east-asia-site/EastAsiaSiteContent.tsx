@@ -20,6 +20,7 @@ import { sitePages, type SiteLocale } from './content';
 import NativeInquiry from './NativeInquiry';
 import FilmTools from './FilmTools';
 import AboutProfiles, { AboutProfileHero } from '../company-identity/AboutProfiles';
+import { ddpQuote, NativeDdpBuyerGuide } from '../freight/DdpBuyerGuide';
 import { siteLabels } from './labels';
 
 const primary = ['/','/products/','/sourcing-services/','/services/sea-freight/','/insights/'];
@@ -49,17 +50,17 @@ export default function EastAsiaSiteContent({base,locale}: {base:string;locale:S
   const card = sitePages[base];
   const isInsights = base === '/insights/';
   const isAbout = base === '/about/';
+  const isDdp = base === '/services/ddp-shipping-from-china/';
   const text = card[locale];
   const c = siteLabels[locale];
   const quotePath = eastAsiaSitePath(locale,'/get-a-quote/');
   const params = new URLSearchParams();
   if (card.goal) params.set('leadGoal',card.goal);
   if (card.goal==='Product Sourcing' && (base.startsWith('/sourcing/') || card.catalogReference)) params.set('productScope',text.label);
-  if (base==='/services/lcl-shipping-from-china/' || base==='/services/ddp-shipping-from-china/') params.set('shipmentType','LCL');
+  if (base==='/services/lcl-shipping-from-china/') params.set('shipmentType','LCL');
   if (base==='/services/sea-freight/') params.set('shipmentType','FCL');
   if (base==='/services/air-freight/') params.set('freightPreference','Air');
   if (base==='/services/warehouse-services/') params.set('freightPreference','Warehouse');
-  if (base==='/services/ddp-shipping-from-china/') params.set('deliveryTerms','DDP');
   if (base==='/services/amazon-fba/') params.set('deliveryScope','warehouse');
   if (card.freight) {
     params.set('destinationText',card.freight.destination[locale]);
@@ -75,7 +76,8 @@ export default function EastAsiaSiteContent({base,locale}: {base:string;locale:S
     params.set('destinationText',geo.label[locale]);
   }
   const linkNav = (paths: readonly string[]) => localizedNavigation(paths,base,locale);
-  const request = quoteLinkProps(quotePath+'?'+params);
+  const ddpInquiry = isDdp ? ddpQuote(locale) : undefined;
+  const request = ddpInquiry?.props ?? quoteLinkProps(quotePath+'?'+params);
   return <div className="ddnz-home east-site" lang={locale}>
     <a className="ddnz-skip-link" href="#main-content">{c.skip}</a>
     <SiteHeaderFrame language={locale}>
@@ -101,7 +103,7 @@ export default function EastAsiaSiteContent({base,locale}: {base:string;locale:S
           ? 'mb-4 border-s-2 border-[#a34b28] ps-3 sm:mb-5 sm:ps-4' : 'gulf-hero east-site-hero'}>
           <div className="gulf-hero-copy">
             <h1>{text.heading}</h1><p className="gulf-lede">{text.intro}</p>
-            {base!=='/get-a-quote/' && !isInsights && <div className="gulf-actions"><a className="gulf-cta" {...request}>{c.quote}<ArrowRight size={18} aria-hidden="true"/></a></div>}
+            {base!=='/get-a-quote/' && !isInsights && <div className="gulf-actions"><a className="gulf-cta" {...request}>{ddpInquiry?.label ?? c.quote}<ArrowRight size={18} aria-hidden="true"/></a></div>}
           </div>
           {geo && countryMap ? <CountryGatewayMap country={geo.country} locale="en" destination={geo.label[locale]}
             labels={{ title: locale==='ja'?'主な引渡し地点':'주요 인계 지점',
@@ -115,6 +117,7 @@ export default function EastAsiaSiteContent({base,locale}: {base:string;locale:S
         {base.startsWith('/screen-protectors/') && <FilmTools base={base} locale={locale}/>}
         {card.catalogReference && <p className="east-site-catalogue-link"><a href={base} hrefLang="en" data-native-navigation>
           {c.originalCatalogue} ↗</a></p>}
+        {isDdp && <NativeDdpBuyerGuide locale={locale} />}
         {!isAbout && text.detail.length>0 && <section className="gulf-section east-site-details" aria-label={text.label}>
           {text.detail.map(([title,body]) => <article key={title}><h2>{title}</h2><p>{body}</p></article>)}
         </section>}
@@ -132,7 +135,7 @@ export default function EastAsiaSiteContent({base,locale}: {base:string;locale:S
             {card.related.map(path => {
               const item = sitePages[path];
               const link = localLink(locale,path);
-              return <a key={path} href={link.href} hrefLang={link.lang} data-native-navigation className="east-site-card">
+              return <a key={path} href={path === "/services/ddp-shipping-from-china/" ? link.href + "#delivery-scope" : link.href} hrefLang={link.lang} data-native-navigation className="east-site-card">
                 {item && <img src={item.image} alt={item.alt[locale]} loading="lazy" decoding="async"/>}
                 <span>{link.text}<ArrowRight size={19} aria-hidden="true"/></span>
               </a>;

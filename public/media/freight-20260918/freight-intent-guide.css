@@ -275,3 +275,87 @@
   .sea-carrier-photos figcaption bdi { font-size: 1.05rem; line-height: 1.3; }
   .freight-visual-zh .sea-carrier-photos figcaption span { font-size: .81rem; }
 }
+
+.ddp-terms-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 22px);
+  margin-block: 22px;
+}
+.ddp-terms-comparison article {
+  background: #fff;
+  border: 1px solid #d6dfe7;
+  border-block-start: 3px solid #35776f;
+  border-radius: 10px;
+  padding: clamp(16px, 2.5vw, 25px);
+}
+.ddp-terms-comparison article + article { border-block-start-color: #55728e; }
+.ddp-terms-comparison dl { margin: 0; }
+.ddp-terms-comparison dl div { margin-block-start: 12px; }
+.ddp-terms-comparison dt { color: #173047; font-weight: 700; }
+.ddp-terms-comparison dd { margin: 3px 0 0; color: #48596b; line-height: 1.7; }
+.ddp-quote-terms {
+  margin-block-start: 26px;
+  border: 1px solid #d6dfe7;
+  border-radius: 10px;
+  background: #fff;
+  padding: clamp(16px, 2.5vw, 25px);
+}
+.ddp-quote-terms ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 20px);
+  padding: 0;
+  margin: 0;
+}
+.ddp-quote-terms li { border-block-start: 1px solid #d6dfe7; padding-block-start: 10px; }
+.ddp-quote-terms p { margin: 4px 0 0; color: #48596b; line-height: 1.7; }
+@media (max-width: 650px) {
+  .ddp-terms-comparison, .ddp-quote-terms ul { grid-template-columns: 1fr; }
+}
+
+.ddp-buyer-section h2 { display: flex; align-items: baseline; gap: .65rem; }
+.ddp-buyer-section .freight-section-mark { flex: none; align-self: center; }
+.ddp-buyer-section .freight-guide-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.25rem, 4vw, 3.5rem);
+  margin-block-start: 1.5rem;
+}
+.ddp-buyer-section .freight-editorial-photo { margin: 0; min-width: 0; }
+.ddp-buyer-section .freight-editorial-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-block-size: 500px;
+  object-fit: contain;
+  object-position: top center;
+  border-radius: 8px;
+  background: #f1f3f4;
+}
+.ddp-buyer-section .freight-editorial-photo figcaption { margin-block-start: .6rem; }
+.ddp-buyer-section .ddp-context-link {
+  display: block;
+  inline-size: fit-content;
+  margin-block-start: .4rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.ddp-buyer-section .ddp-provider-link { margin-block-start: 1rem; }
+.ddp-buyer-section .freight-intent-faq summary { min-block-size: 44px; }
+.ddp-buyer-guide-native > .ddp-buyer-section { width: 100%; margin-inline: 0; }
+.ddp-guide-chapters { margin-block: 1.5rem .5rem; }
+@media (max-width: 719px) {
+  .ddp-buyer-section .freight-guide-layout { grid-template-columns: minmax(0, 1fr); }
+  .ddp-buyer-section .freight-editorial-photo img { max-block-size: 360px; }
+}
+
+.ddp-page .ddp-handover-steps {
+  margin-block: 1.25rem;
+  padding-inline-start: 1.5rem;
+  list-style: decimal;
+}
+.ddp-page .ddp-handover-steps li + li { margin-block-start: .4rem; }

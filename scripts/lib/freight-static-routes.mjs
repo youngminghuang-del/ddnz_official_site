@@ -24,3 +24,15 @@ export const freightFooterPattern = /<footer\b[^>]*data-site-footer="unified"[^>
 // React emits these links ahead of each rendered fragment. Keep them outside
 // the React root so the initial render can reuse the existing head resources.
 export const freightPageStylesheetPattern = /<link rel="stylesheet" href="(\/media\/freight-20260918\/[^"/]+\.css)" data-precedence="freight-intent"\/?>/g;
+
+
+export function hoistFreightPageStyles(html) {
+  const headEnd = html.indexOf('</head>');
+  const head = html.slice(0, headEnd);
+  const pageStyles = new Set();
+  const body = html.slice(headEnd).replace(freightPageStylesheetPattern, link => {
+    if (!head.includes(link)) pageStyles.add(link);
+    return '';
+  });
+  return head + [...pageStyles].join('') + body;
+}
