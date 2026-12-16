@@ -240,6 +240,12 @@
       "run_id": 49461264846,
       "commit": "604274aab68ca0c02d8dc72ef1719ed122a2addc",
       "source": "Successful Deploy to GitHub Pages step"
+    },
+    "guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid": {
+      "published_at": "2026-12-16T09:30:32Z",
+      "run_id": 49762995597,
+      "commit": "3aff1c10b414f24bf32c1f9542b67566331f68f1",
+      "source": "Successful Deploy to GitHub Pages step"
     }
   }
 }
