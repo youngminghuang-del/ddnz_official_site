@@ -849,6 +849,30 @@
         "image-measurement": "วัดหน้าผ้าในโรงงาน ตอนขอราคาให้ใช้ขนาดม้วนหลังห่อ",
         "image-packing": "ภาพในคลังสินค้า ม้วนผ้าที่ห่อแล้วพร้อมป้ายประจำม้วน"
       }
+    },
+    {
+      "slug": "guangzhou-guihuagang-bags-thailand-lcl-split-delivery",
+      "canonical": "https://www.ddnzglobal.com/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/",
+      "language": "th",
+      "notion_page_id": "438eac33-2618-815d-b8f7-ff77bd01dd3d",
+      "release_file": "src/data/guangzhouGuihuagangBagsThailandRelease.json",
+      "schema_file": "src/data/guangzhou-guihuagang-bags-thailand-lcl-split-delivery-schema.json",
+      "reviewer": "QI YANG",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/guihuagang-baiyun-leather-trade-centre.jpg",
+      "images": [
+        "/images/posts/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/guihuagang-baiyun-leather-trade-centre.jpg",
+        "/images/posts/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/guangzhou-handbag-packing.jpg",
+        "/images/posts/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/thailand-carton-sorting.jpg"
+      ],
+      "faq_count": 3,
+      "item_list_count": 9,
+      "image_captions": {
+        "image-cover": "ศูนย์ค้าส่งเครื่องหนังไป๋อวิ๋น ย่านกุ้ยฮวากั่ง",
+        "image-packing": "ภาพการแพ็กกระเป๋าในโรงงานที่กว่างโจว",
+        "image-sorting": "ภาพอ้างอิงการคัดแยกกล่องที่ศูนย์กระจายสินค้าในไทย"
+      }
     }
   ]
 }

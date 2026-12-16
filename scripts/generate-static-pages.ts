@@ -987,7 +987,9 @@ function injectSeoMeta(
     return `${completeText.trim()}…`;
   };
 
-  const optimizedDesc = lang === 'th' && relPath.replace(/\/+$/, '') === "blog/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid"
+  const optimizedDesc = lang === 'th' && relPath.replace(/\/+$/, '') === "blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery"
+    ? "กระเป๋าจากกุ้ยฮวากั่ง กว่างโจว พร้อมส่งวันเดียวกันและใช้ผู้นำเข้ารายเดียว รวมเป็นชิปเมนต์เดียวเพื่อลดต้นทุน แล้วแยกส่งกรุงเทพฯ และชลบุรีหลังผ่านพิธีการ"
+    : lang === 'th' && relPath.replace(/\/+$/, '') === "blog/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid"
     ? "วิธีวัดผ้าม้วนยาวจากตลาดจงต้า กว่างโจว เช็กเงื่อนไขรับเข้าคลัง คิดค่าระวาง และขอราคาส่งถึงโรงงานในไทยรวมภาษี"
     : lang === 'th' && relPath.replace(/\/+$/, '') === "blog/foshan-lecong-dining-furniture-thailand-lcl-packing"
     ? "DDNZ เล่าจากงานส่งโต๊ะเก้าอี้จากเล่อฉง ฝอซาน ถึงร้านอาหารในกรุงเทพฯ เมื่อเดือนพฤศจิกายน พร้อมตัวอย่างเทียบราคาส่งรวมภาษีแบบแพ็กแบนกับแบบประกอบเสร็จ"
@@ -2366,7 +2368,9 @@ function run() {
             const suffix = " | DDNZ Global";
             const maxTitleLen = 65;
             const titleLead = rawTitle.split(/[:：]/, 1)[0].trim();
-            if (post.slug === "guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid") {
+            if (post.slug === "guangzhou-guihuagang-bags-thailand-lcl-split-delivery") {
+              computedTitle = seoTitleOverrides["/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/"];
+            } else if (post.slug === "guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid") {
               computedTitle = seoTitleOverrides["/th/blog/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/"];
             } else if (post.slug === "foshan-lecong-dining-furniture-thailand-lcl-packing") {
               computedTitle = seoTitleOverrides["/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/"];

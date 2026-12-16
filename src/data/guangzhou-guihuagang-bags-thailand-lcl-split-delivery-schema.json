@@ -1,0 +1,233 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/#webpage",
+      "name": "ซื้อกระเป๋าจากตลาดกุ้ยฮวากั่ง กว่างโจว ส่ง LCL มาไทยแล้วแยกส่งกรุงเทพฯ กับชลบุรีได้ไหม?",
+      "inLanguage": "th",
+      "description": "กระเป๋าจากกุ้ยฮวากั่ง กว่างโจว พร้อมส่งวันเดียวกันและใช้ผู้นำเข้ารายเดียว รวมเป็นชิปเมนต์เดียวเพื่อลดต้นทุน แล้วแยกส่งกรุงเทพฯ และชลบุรีหลังผ่านพิธีการ",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "QI YANG"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/#article",
+      "headline": "ซื้อกระเป๋าจากตลาดกุ้ยฮวากั่ง กว่างโจว ส่ง LCL มาไทยแล้วแยกส่งกรุงเทพฯ กับชลบุรีได้ไหม?",
+      "alternativeHeadline": "นำเข้ากระเป๋าจากกุ้ยฮวากั่งพร้อมกัน 30 กล่อง หลังศุลกากรปล่อยสินค้า คลังแยกตามป้าย กลุ่มหนึ่งส่งกรุงเทพฯ 18 กล่อง อีกกลุ่มส่งชลบุรี 12 กล่อง คิดค่ารถแยกตามจุดส่ง",
+      "inLanguage": "th",
+      "description": "กระเป๋าจากกุ้ยฮวากั่ง กว่างโจว พร้อมส่งวันเดียวกันและใช้ผู้นำเข้ารายเดียว รวมเป็นชิปเมนต์เดียวเพื่อลดต้นทุน แล้วแยกส่งกรุงเทพฯ และชลบุรีหลังผ่านพิธีการ",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/#webpage"
+      },
+      "citation": [
+        "https://sw.gz.gov.cn/ztzl/spjck/myfzxxpt/dwmyjyzba/content/post_6955139.html",
+        "https://www.maersk.com/transportation-services/ocean-transport/lcl",
+        "https://lcpcb.customs.go.th/th/import-procedures",
+        "https://www.ddnzglobal.com/th/shipping-from-china-to-thailand/",
+        "https://www.amap.com/place/B0FFMEJGP2",
+        "https://www.fqhandbag.com/company-profile.html",
+        "https://brandinside.asia/cj-logistics-smart-hub-bangna/"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/#image-packing"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/#image-sorting"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/",
+      "datePublished": "2026-12-16T19:44:11+08:00",
+      "dateModified": "2026-12-16T19:44:11+08:00"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/#comparison-1",
+      "name": "แยกกล่องตามจุดส่งตั้งแต่ร้านแพ็กของ",
+      "numberOfItems": 2,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ร้านในกรุงเทพฯ",
+          "description": "BKK 01–18 · 18 กล่อง ขนาด 60 × 45 × 45 ซม. ต่อกล่อง · 2.187 ลบ.ม. · 216 กก.",
+          "url": "https://www.ddnzglobal.com/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/#comparison-1-row-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "คลังที่ชลบุรี",
+          "description": "CHB 01–12 · 12 กล่อง ขนาด 55 × 40 × 40 ซม. ต่อกล่อง · 1.056 ลบ.ม. · 144 กก.",
+          "url": "https://www.ddnzglobal.com/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/#comparison-1-row-2"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/#comparison-2",
+      "name": "รวมส่งแล้วแยกปลายทาง ประหยัดค่าอะไรบ้าง?",
+      "numberOfItems": 7,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ค่ารับของในจีน พิธีการส่งออก และค่าระวางเรือ",
+          "description": "6,300 · 8,400",
+          "url": "https://www.ddnzglobal.com/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/#comparison-2-row-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ค่าบริการผ่านพิธีการนำเข้าในไทย",
+          "description": "1,000 · 1,400",
+          "url": "https://www.ddnzglobal.com/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/#comparison-2-row-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "อากรและภาษีนำเข้า (ตัวอย่างคิดเท่ากัน)",
+          "description": "6,400 · 6,400",
+          "url": "https://www.ddnzglobal.com/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/#comparison-2-row-3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "ค่าแยกกล่องที่คลังในไทย",
+          "description": "800 · 0 (ส่งมอบแยกตามชิปเมนต์ ตัวอย่างนี้ไม่มีค่าแยกเพิ่ม)",
+          "url": "https://www.ddnzglobal.com/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/#comparison-2-row-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "ค่าส่งกรุงเทพฯ",
+          "description": "1,400 · 1,400",
+          "url": "https://www.ddnzglobal.com/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/#comparison-2-row-5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "ค่าส่งชลบุรี",
+          "description": "2,000 · 1,600",
+          "url": "https://www.ddnzglobal.com/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/#comparison-2-row-6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "รวมส่งถึงที่ พร้อมพิธีการและภาษี",
+          "description": "17,900 · 19,200",
+          "url": "https://www.ddnzglobal.com/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/#comparison-2-row-7"
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/guihuagang-baiyun-leather-trade-centre.jpg",
+      "description": "ทางเข้าศูนย์ค้าส่งเครื่องหนังไป๋อวิ๋นในย่านกุ้ยฮวากั่ง กว่างโจว มีป้ายชื่อภาษาจีนและอังกฤษ",
+      "caption": "ศูนย์ค้าส่งเครื่องหนังไป๋อวิ๋น ย่านกุ้ยฮวากั่ง",
+      "width": 2000,
+      "height": 900,
+      "url": "https://www.ddnzglobal.com/images/posts/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/guihuagang-baiyun-leather-trade-centre.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/#image-packing",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/guangzhou-handbag-packing.jpg",
+      "description": "พนักงานในโรงงานเครื่องหนังที่กว่างโจวกำลังใส่กระเป๋าถือสีชมพูลงในถุงใส",
+      "caption": "ภาพการแพ็กกระเป๋าในโรงงานที่กว่างโจว",
+      "width": 640,
+      "height": 480,
+      "url": "https://www.ddnzglobal.com/images/posts/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/guangzhou-handbag-packing.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/#image-sorting",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/thailand-carton-sorting.jpg",
+      "description": "พนักงานที่ศูนย์กระจายสินค้าในบางนาวางกล่องกระดาษลงบนสายพานลูกกลิ้ง",
+      "caption": "ภาพอ้างอิงการคัดแยกกล่องที่ศูนย์กระจายสินค้าในไทย",
+      "width": 1200,
+      "height": 800,
+      "url": "https://www.ddnzglobal.com/images/posts/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/thailand-carton-sorting.jpg"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/#faq",
+      "inLanguage": "th",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "คนรับของคนละคน ยังนำเข้ารวมกันได้ไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "เริ่มจากตรวจว่าใช้ผู้นำเข้ารายเดียวกันหรือไม่ และตัวแทนจัดส่งสองที่อยู่หลังปล่อยสินค้าได้ไหม ระบุชื่อ เบอร์โทร และเวลารับของแยกกัน ถ้าต้องยื่นใบขนในชื่อคนละบริษัท ให้ตัวแทนตรวจเอกสารและวิธีจองเรือก่อน"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ถ้ากล่องเดียวมีของทั้งสองจุด ถึงไทยแล้วแยกได้ไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ถามคลังว่ารับเปิดกล่อง ตรวจนับ และปิดกล่องใหม่ไหม พร้อมขอราคาบริการ ถ้าคลังแยกตามกล่องเท่านั้น ให้ผู้ขายแยกแพ็กใหม่ที่กว่างโจว และแก้เลขกล่องกับใบรายการบรรจุให้ตรงกัน"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ส่งมาชิปเมนต์เดียว นัดให้ถึงทั้งสองจุดวันเดียวกันได้ไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "แจ้งช่วงเวลาที่แต่ละจุดรับรถได้ ให้ผู้จัดรถยืนยันตามเวลาปล่อยสินค้า ที่อยู่ และคิวรถ ถ้ามีจุดไหนรอของขึ้นชั้น ให้ขอวันถึงโดยประมาณของทั้งสองจุดไว้ตั้งแต่ขอราคา"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "บทความ",
+          "item": "https://www.ddnzglobal.com/th/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ซื้อกระเป๋าจากตลาดกุ้ยฮวากั่ง กว่างโจว ส่ง LCL มาไทยแล้วแยกส่งกรุงเทพฯ กับชลบุรีได้ไหม?",
+          "item": "https://www.ddnzglobal.com/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/"
+        }
+      ]
+    }
+  ]
+}
