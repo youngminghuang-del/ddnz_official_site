@@ -1,0 +1,190 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/#webpage",
+      "name": "ส่งผ้าม้วนจากตลาดจงต้า กว่างโจว มาไทยแบบ LCL ม้วนยาวขอราคาส่งถึงโรงงานรวมภาษีอย่างไร?",
+      "inLanguage": "th",
+      "description": "วิธีวัดผ้าม้วนยาวจากตลาดจงต้า กว่างโจว เช็กเงื่อนไขรับเข้าคลัง คิดค่าระวาง และขอราคาส่งถึงโรงงานในไทยรวมภาษี",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/th/blog/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Huang Matthew"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/#article",
+      "headline": "ส่งผ้าม้วนจากตลาดจงต้า กว่างโจว มาไทยแบบ LCL ม้วนยาวขอราคาส่งถึงโรงงานรวมภาษีอย่างไร?",
+      "alternativeHeadline": "ในผ้า 21 ม้วน มีม้วนหนึ่งยาว 2.05 เมตร วัดขนาดหลังห่อ เช็กว่าคลังรับได้อย่างไร แล้วใช้รายการผ้าชุดเดียวกันขอราคาส่งถึงโรงงานในกรุงเทพฯ",
+      "inLanguage": "th",
+      "description": "วิธีวัดผ้าม้วนยาวจากตลาดจงต้า กว่างโจว เช็กเงื่อนไขรับเข้าคลัง คิดค่าระวาง และขอราคาส่งถึงโรงงานในไทยรวมภาษี",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/#webpage"
+      },
+      "citation": [
+        "https://www.haizhu.gov.cn/hzdt/ztlm/zzyyzq/bm/content/post_8712163.html",
+        "https://www.maersk.com/~/media_sc9/maersk/local-information/files/asia-pacific/korea/overview-useful-links/lcl-booking-guideline-eng.pdf#page=1",
+        "https://lcpcb.customs.go.th/th/import-procedures",
+        "https://www.customs.go.th/th/tariff-classification",
+        "https://huacheng.gz-cmc.com/pages/2022/12/13/6fe03020294644c4a9c7cdbc3a9e8997.html",
+        "https://www.mullertextiles.com/karriere/",
+        "https://m.made-in-china.com/product/Unique-Home-Textiles-Blue-Tone-Engraved-3D-Effect-Decorative-Denim-Fabric-for-Garment-Making-2255267025.html"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/#image-measurement"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/#image-packing"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/th/blog/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/",
+      "datePublished": "2026-12-16T17:16:31+08:00",
+      "dateModified": "2026-12-16T17:16:31+08:00"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/#comparison-1",
+      "name": "ซื้อผ้าเป็นเมตร แต่วัดของส่งเป็นม้วน",
+      "numberOfItems": 4,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ผ้าสีกรมท่า ล็อตย้อม A ม้วน R01–R12",
+          "description": "12 · 155 × 24 × 24 ซม. · 1.071 ลบ.ม. · 216 กก.",
+          "url": "https://www.ddnzglobal.com/th/blog/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/#comparison-1-row-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ผ้าสีกรมท่า ล็อตย้อม B ม้วน R13–R20",
+          "description": "8 · 155 × 28 × 28 ซม. · 0.972 ลบ.ม. · 176 กก.",
+          "url": "https://www.ddnzglobal.com/th/blog/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/#comparison-1-row-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ผ้าหน้ากว้าง ม้วน R21",
+          "description": "1 · 205 × 32 × 32 ซม. · 0.210 ลบ.ม. · 28 กก.",
+          "url": "https://www.ddnzglobal.com/th/blog/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/#comparison-1-row-3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "รวม",
+          "description": "21 · ม้วนยาวสุด 205 ซม. · 2.253 ลบ.ม. · 420 กก.",
+          "url": "https://www.ddnzglobal.com/th/blog/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/#comparison-1-row-4"
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/zhongda-fabric-market.jpg",
+      "description": "ลูกค้าสองคนดูผ้าลายตารางที่ร้านในศูนย์ค้าสิ่งทอนานาชาติกว่างโจว",
+      "caption": "ภาพจากศูนย์ค้าสิ่งทอนานาชาติกว่างโจว",
+      "width": 500,
+      "height": 254,
+      "url": "https://www.ddnzglobal.com/images/posts/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/zhongda-fabric-market.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/#image-measurement",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/fabric-roll-tape-measure.jpg",
+      "description": "พนักงานในโรงงานใช้ตลับเมตรวัดหน้าผ้าม้วนสีขาว",
+      "caption": "วัดหน้าผ้าในโรงงาน ตอนขอราคาให้ใช้ขนาดม้วนหลังห่อ",
+      "width": 1600,
+      "height": 650,
+      "url": "https://www.ddnzglobal.com/images/posts/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/fabric-roll-tape-measure.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/#image-packing",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/wrapped-fabric-rolls-warehouse.jpg",
+      "description": "ม้วนผ้าหุ้มพลาสติกวางซ้อนบนพาเลตในคลัง หลายม้วนมีป้ายสีขาวติดที่ปลาย",
+      "caption": "ภาพในคลังสินค้า ม้วนผ้าที่ห่อแล้วพร้อมป้ายประจำม้วน",
+      "width": 958,
+      "height": 408,
+      "url": "https://www.ddnzglobal.com/images/posts/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/wrapped-fabric-rolls-warehouse.jpg"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/#faq",
+      "inLanguage": "th",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ร้านแจ้งแค่หน้าผ้ากับจำนวนเมตร ขอราคาได้ไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ส่งข้อมูลสินค้าให้ตรวจเบื้องต้นได้ สำหรับราคาส่งถึงโรงงาน ขอให้ร้านวัดยาว กว้าง สูง และชั่งน้ำหนักรวมวัสดุห่อ พร้อมส่งรูปม้วนยาวสุดและที่อยู่ผู้รับในไทยให้ครบ"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ม้วนผ้ายาว 2.05 เมตร ต้องเสียค่าม้วนยาวไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "แจ้งขนาด 205 × 32 × 32 ซม. ให้ DDNZ เช็กว่าคลังของเที่ยวนี้รับได้ไหม รวมถึงวิธียก วาง และคิดค่าจัดการ ค่าใช้จ่ายให้ยึดเส้นทางและใบเสนอราคาที่ตกลงกัน"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ผ้าสีเดียวกันแต่คนละล็อตย้อม ส่งมาพร้อมกันได้ไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ลงแยกล็อตในรายการชุดเดียวกันได้ เก็บเลขม้วน รหัสสี และเลขล็อตย้อมไว้บนป้าย ส่งให้คลังแยกตามล็อต แล้วนับแยกตามรายการอีกครั้งเมื่อถึงโรงงาน"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "บทความ",
+          "item": "https://www.ddnzglobal.com/th/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ส่งผ้าม้วนจากตลาดจงต้า กว่างโจว มาไทยแบบ LCL ม้วนยาวขอราคาส่งถึงโรงงานรวมภาษีอย่างไร?",
+          "item": "https://www.ddnzglobal.com/th/blog/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/"
+        }
+      ]
+    }
+  ]
+}

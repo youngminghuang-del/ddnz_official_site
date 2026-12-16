@@ -987,7 +987,9 @@ function injectSeoMeta(
     return `${completeText.trim()}…`;
   };
 
-  const optimizedDesc = lang === 'th' && relPath.replace(/\/+$/, '') === "blog/foshan-lecong-dining-furniture-thailand-lcl-packing"
+  const optimizedDesc = lang === 'th' && relPath.replace(/\/+$/, '') === "blog/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid"
+    ? "วิธีวัดผ้าม้วนยาวจากตลาดจงต้า กว่างโจว เช็กเงื่อนไขรับเข้าคลัง คิดค่าระวาง และขอราคาส่งถึงโรงงานในไทยรวมภาษี"
+    : lang === 'th' && relPath.replace(/\/+$/, '') === "blog/foshan-lecong-dining-furniture-thailand-lcl-packing"
     ? "DDNZ เล่าจากงานส่งโต๊ะเก้าอี้จากเล่อฉง ฝอซาน ถึงร้านอาหารในกรุงเทพฯ เมื่อเดือนพฤศจิกายน พร้อมตัวอย่างเทียบราคาส่งรวมภาษีแบบแพ็กแบนกับแบบประกอบเสร็จ"
     : lang === 'th' && relPath.replace(/\/+$/, '') === "blog/yantian-laem-chabang-bangkok-fcl-new-year-delivery"
     ? "วางแผนส่งราวแขวนเสื้อผ้า 1 ตู้จากเหยียนเถียนผ่านแหลมฉบังไปกรุงเทพฯ เช็กวันตรวจปล่อย คิวลากตู้ เวลารับของที่คลัง และกำหนดคืนตู้เปล่าช่วงปีใหม่ 2569–2570"
@@ -2364,7 +2366,9 @@ function run() {
             const suffix = " | DDNZ Global";
             const maxTitleLen = 65;
             const titleLead = rawTitle.split(/[:：]/, 1)[0].trim();
-            if (post.slug === "foshan-lecong-dining-furniture-thailand-lcl-packing") {
+            if (post.slug === "guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid") {
+              computedTitle = seoTitleOverrides["/th/blog/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/"];
+            } else if (post.slug === "foshan-lecong-dining-furniture-thailand-lcl-packing") {
               computedTitle = seoTitleOverrides["/th/blog/foshan-lecong-dining-furniture-thailand-lcl-packing/"];
             } else if (post.slug === "yantian-laem-chabang-bangkok-fcl-new-year-delivery") {
               computedTitle = seoTitleOverrides["/th/blog/yantian-laem-chabang-bangkok-fcl-new-year-delivery/"];

@@ -825,6 +825,30 @@
         "image-flat-pack": "แพ็กแบน · แผ่นหน้าโต๊ะกับชิ้นส่วนที่ถอดแล้วอยู่ในกล่องเดียวกัน",
         "image-assembled": "บรรจุทั้งตัว · หุ้มขาเก้าอี้ก่อนวางคว่ำลงกล่อง"
       }
+    },
+    {
+      "slug": "guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid",
+      "canonical": "https://www.ddnzglobal.com/th/blog/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/",
+      "language": "th",
+      "notion_page_id": "438eac33-2618-812e-9a0c-cbd9ecda19d7",
+      "release_file": "src/data/guangzhouZhongdaFabricRollsThailandRelease.json",
+      "schema_file": "src/data/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/zhongda-fabric-market.jpg",
+      "images": [
+        "/images/posts/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/zhongda-fabric-market.jpg",
+        "/images/posts/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/fabric-roll-tape-measure.jpg",
+        "/images/posts/guangzhou-zhongda-fabric-rolls-thailand-lcl-duty-paid/wrapped-fabric-rolls-warehouse.jpg"
+      ],
+      "faq_count": 3,
+      "item_list_count": 4,
+      "image_captions": {
+        "image-cover": "ภาพจากศูนย์ค้าสิ่งทอนานาชาติกว่างโจว",
+        "image-measurement": "วัดหน้าผ้าในโรงงาน ตอนขอราคาให้ใช้ขนาดม้วนหลังห่อ",
+        "image-packing": "ภาพในคลังสินค้า ม้วนผ้าที่ห่อแล้วพร้อมป้ายประจำม้วน"
+      }
     }
   ]
 }
