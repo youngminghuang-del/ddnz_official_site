@@ -1,0 +1,199 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/th/blog/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/#webpage",
+      "name": "ส่งรองเท้าตัวอย่างจากโฮ่วเจีย ตงกวน ไปงานที่กรุงเทพฯ แบบ LCL ให้ทันเข้าบูธอย่างไร?",
+      "inLanguage": "th",
+      "description": "วางแผนส่งรองเท้าตัวอย่างจากโฮ่วเจีย ตงกวน แบบ LCL ให้ทันเข้าบูธในกรุงเทพฯ เช็กวันปล่อยของ คิวรถ จุดลงสินค้า และคนรับที่บูธ",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/th/blog/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/th/blog/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/th/blog/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/th/blog/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "QI YANG"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/th/blog/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/#article",
+      "headline": "ส่งรองเท้าตัวอย่างจากโฮ่วเจีย ตงกวน ไปงานที่กรุงเทพฯ แบบ LCL ให้ทันเข้าบูธอย่างไร?",
+      "alternativeHeadline": "รองเท้าตัวอย่าง 6 กล่องต้องถึงบูธก่อน 15.00 น. วันศุกร์ ก่อนจองเรือ ให้นับย้อนจากเวลารับของที่งานไปถึงคิวรถ วันรับของจากคลังแยกสินค้า และเวลาที่ศุลกากรปล่อยสินค้า",
+      "inLanguage": "th",
+      "description": "วางแผนส่งรองเท้าตัวอย่างจากโฮ่วเจีย ตงกวน แบบ LCL ให้ทันเข้าบูธในกรุงเทพฯ เช็กวันปล่อยของ คิวรถ จุดลงสินค้า และคนรับที่บูธ",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/th/blog/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/#webpage"
+      },
+      "citation": [
+        "https://www.dgut.edu.cn/info/1023/12866.htm",
+        "https://www.bitec.co.th/about-bitec",
+        "https://www.thaitradefair.com/data/fairattachfile/215/bgnqsvw356.pdf#page=28",
+        "https://lcpcb.customs.go.th/th/import-procedures",
+        "https://www.customs.go.th/th/ata-carnet",
+        "https://www.ddnzglobal.com/th/shipping-from-china-to-thailand/",
+        "https://dongguan.ifeng.com/c/8Q60WhObxjU",
+        "https://www.booyefootwear.com/factory",
+        "https://www.mydreamstation.com/showcase/autel-solar-storage-live-exhibition-booth-in-thailand-2025/"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/#image-packing"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/#image-venue"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/th/blog/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/",
+      "datePublished": "2026-12-18T19:12:31+08:00",
+      "dateModified": "2026-12-18T19:12:31+08:00"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/th/blog/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/#comparison-1",
+      "name": "ต้องรับของออกจากคลังเมื่อไร ถึงจะถึงบูธก่อน 15.00 น. วันศุกร์?",
+      "numberOfItems": 5,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ก่อนจองเรือ",
+          "description": "เทียบเที่ยวเรือกับกำหนดรับที่บูธวันศุกร์ 15.00 น. ให้ตัวแทนประเมินเวลาปล่อยและรับสินค้า พร้อมเผื่อขั้นตอนแยกสินค้า ตรวจสินค้า หรือขอเอกสารเพิ่ม",
+          "url": "https://www.ddnzglobal.com/th/blog/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/#comparison-1-row-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "วันพุธ กำหนดเรือถึงแหลมฉบัง",
+          "description": "เช็กเวลาเรือถึงจริงและแผนแยกสินค้า ส่งใบกำกับราคาสินค้าและใบรายการบรรจุล่วงหน้า แล้วติดตามการยื่นใบขนกับตัวแทนในไทย",
+          "url": "https://www.ddnzglobal.com/th/blog/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/#comparison-1-row-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "วันพฤหัสฯ 12.00 น.",
+          "description": "ยืนยันว่าศุลกากรปล่อยสินค้าแล้ว คลังพร้อมจ่ายของ และคิวรถส่งยังใช้ได้ ถ้าข้อใดยังค้าง ให้ถามว่าจะยืนยันได้อีกครั้งเมื่อไร และเช็กกับผู้จัดงานว่ามีรอบรับของอื่นไหม",
+          "url": "https://www.ddnzglobal.com/th/blog/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/#comparison-1-row-3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "วันศุกร์ 13.30 น. เวลานัดขนลง",
+          "description": "คนขับเตรียมเอกสารเข้าพื้นที่ตามที่งานกำหนดและไปยังจุดขนลง คนรับช่วงตรวจนับกล่องแล้วจัดคนขนต่อถึงบูธ",
+          "url": "https://www.ddnzglobal.com/th/blog/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/#comparison-1-row-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "ก่อน 15.00 น. วันศุกร์",
+          "description": "คนรับที่บูธตรวจว่าได้ครบ 6 กล่อง แล้วส่งใบรับสินค้ากับรูปยืนยันกลับมา",
+          "url": "https://www.ddnzglobal.com/th/blog/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/#comparison-1-row-5"
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/houjie-footwear-workshop.jpg",
+      "description": "พนักงานทำงานบนสายการผลิตรองเท้าที่โรงงานตี๋เป่าในโฮ่วเจีย ตงกวน",
+      "caption": "ภาพถ่ายโรงงานรองเท้าในโฮ่วเจีย ตงกวน",
+      "width": 1080,
+      "height": 720,
+      "url": "https://www.ddnzglobal.com/images/posts/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/houjie-footwear-workshop.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/#image-packing",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/footwear-cartons-ready-for-dispatch.webp",
+      "description": "กล่องรองเท้าติดฉลากขนส่ง วางบนพาเลตข้างลิฟต์ขนของของโรงงาน",
+      "caption": "ภาพถ่ายกล่องรองเท้าติดฉลากพร้อมส่งจากโรงงานในเวินโจว",
+      "width": 1440,
+      "height": 1080,
+      "url": "https://www.ddnzglobal.com/images/posts/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/footwear-cartons-ready-for-dispatch.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/#image-venue",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/bitec-eh98-booth-preparation.webp",
+      "description": "ทีมงานจัดอุปกรณ์ที่บูธในฮอลล์ไบเทค กรุงเทพฯ โดยอุปกรณ์บางชิ้นยังคลุมผ้าอยู่",
+      "caption": "ภาพถ่ายการเตรียมบูธในไบเทค กรุงเทพฯ",
+      "width": 1080,
+      "height": 566,
+      "url": "https://www.ddnzglobal.com/images/posts/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/bitec-eh98-booth-preparation.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/th/blog/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/#faq",
+      "inLanguage": "th",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "เรือถึงแหลมฉบังแล้ว ทำไมยังยืนยันเวลาส่งเข้าบูธไม่ได้?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "เช็กก่อนว่าศุลกากรปล่อยแล้วหรือยัง และคลังแยกสินค้าจะจ่ายของเมื่อไร ระหว่างรอให้ถามผู้จัดงานไว้ก่อนว่ามีช่วงรับของไหนว่าง เมื่อยืนยันเวลาออกจากคลังและรอบรถแล้วจึงแจ้งเวลาส่งที่แน่นอนกับผู้จัดงาน"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "พักของที่คลังในไทยช่วยแก้ปัญหาศุลกากรปล่อยช้าได้ไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "การพักของเริ่มได้หลังศุลกากรปล่อยสินค้าและคลังแยกสินค้าพร้อมจ่ายของ ถ้าเที่ยงวันพฤหัสฯ ยังรอตรวจหรือรอเอกสาร ให้ตัวแทนประเมินเวลาปล่อยใหม่ แล้วถามผู้จัดงานว่าเปลี่ยนช่วงรับของได้ไหม"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "รถถึงจุดขนลงของงาน ถือว่าส่งถึงบูธแล้วไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ให้ยึดจุดส่งมอบที่ระบุในใบเสนอราคา ถ้าต้องการให้คนที่บูธเซ็นรับ ให้ระบุฮอลล์และหมายเลขบูธ ตกลงว่าใครขนของช่วงสุดท้าย คิดค่าแรงอย่างไร และให้คนรับที่บูธตรวจตามเลขกล่อง"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/th/blog/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "บทความ",
+          "item": "https://www.ddnzglobal.com/th/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ส่งรองเท้าตัวอย่างจากโฮ่วเจีย ตงกวน ไปงานที่กรุงเทพฯ แบบ LCL ให้ทันเข้าบูธอย่างไร?",
+          "item": "https://www.ddnzglobal.com/th/blog/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/"
+        }
+      ]
+    }
+  ]
+}

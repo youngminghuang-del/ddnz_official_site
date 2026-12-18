@@ -873,6 +873,30 @@
         "image-packing": "ภาพการแพ็กกระเป๋าในโรงงานที่กว่างโจว",
         "image-sorting": "ภาพอ้างอิงการคัดแยกกล่องที่ศูนย์กระจายสินค้าในไทย"
       }
+    },
+    {
+      "slug": "dongguan-houjie-shoe-samples-bangkok-exhibition-lcl",
+      "canonical": "https://www.ddnzglobal.com/th/blog/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/",
+      "language": "th",
+      "notion_page_id": "43aeac33-2618-81be-b799-dbdf1cd68b48",
+      "release_file": "src/data/dongguanHoujieShoeSamplesThailandRelease.json",
+      "schema_file": "src/data/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl-schema.json",
+      "reviewer": "QI YANG",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/houjie-footwear-workshop.jpg",
+      "images": [
+        "/images/posts/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/houjie-footwear-workshop.jpg",
+        "/images/posts/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/footwear-cartons-ready-for-dispatch.webp",
+        "/images/posts/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/bitec-eh98-booth-preparation.webp"
+      ],
+      "faq_count": 3,
+      "item_list_count": 5,
+      "image_captions": {
+        "image-cover": "ภาพถ่ายโรงงานรองเท้าในโฮ่วเจีย ตงกวน",
+        "image-packing": "ภาพถ่ายกล่องรองเท้าติดฉลากพร้อมส่งจากโรงงานในเวินโจว",
+        "image-venue": "ภาพถ่ายการเตรียมบูธในไบเทค กรุงเทพฯ"
+      }
     }
   ]
 }
