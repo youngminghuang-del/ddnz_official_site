@@ -1,3 +1,4 @@
+import MarketCalculatorLinks from '../../landed-cost/MarketCalculatorLinks';
 import CountryBuyerGuide, { countryBuyerGuide } from './CountryBuyerGuide';
 import {useState} from 'react';
 import {ClipboardList, Clock3, ReceiptText, ShieldCheck, Ship} from 'lucide-react';
@@ -95,6 +96,7 @@ export function PortMarketContent({country, locale}: {country: PortMarketCountry
         {chapters.map(([id, title], index) => <a key={id} href={'#' + id} aria-current={vi && active === id ? 'location' : undefined} onClick={vi ? () => setActive(id) : undefined}>
           {vi && <span aria-hidden="true">0{index + 1} · </span>}{title}</a>)}
       </nav>
+      <MarketCalculatorLinks country={country} locale={locale} />
       {buyerGuide && <CountryBuyerGuide country={country} locale={locale} prefix={prefix}/>}
       <section className="gulf-section candidate-market-guide" id="cost-transit" aria-labelledby="cost-transit-title">
         <h2 id="cost-transit-title">{labels.rates}</h2>

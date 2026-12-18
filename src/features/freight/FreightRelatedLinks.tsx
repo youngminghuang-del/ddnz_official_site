@@ -1,3 +1,4 @@
+import MarketCalculatorLinks from '../landed-cost/MarketCalculatorLinks';
 import { freightPrefix } from './regions';
 import { thaiInternalLink } from '../thai-preview/routes.mjs';
 import { vietnameseHomeLink } from '../vietnamese-preview/homeLocale';
@@ -36,6 +37,7 @@ export default function FreightRelatedLinks({country,region,locale}: {country?:s
  return <section id="freight-related-routes" className="freight-related-links" lang={lang==='zh'?'zh-CN':lang} dir={lang==='ar'?'rtl':'ltr'} data-related-country={country} data-related-region={region} aria-labelledby="freight-related-heading">
   <div className="freight-related-inner"><p className="freight-related-kicker">DDNZ · {c[3]}</p><h2 id="freight-related-heading">{c[0]}</h2>
   {country && regions.includes(parent) && <a className="freight-related-parent" {...href(parent)}>{c[10]} · {c[4+regions.indexOf(parent)]} <span aria-hidden="true">↗</span></a>}
+  <MarketCalculatorLinks country={country ?? ''} locale={locale} />
   <div className="freight-related-grid">
    {country && <nav aria-label={c[1]}><h3>{c[1]}</h3>{Object.entries(groups[parent]).filter(([slug])=>slug!==country).map(([slug,iso])=><a key={slug} {...href(slug)}>{names.of(iso)} <span aria-hidden="true">↗</span></a>)}</nav>}
    <nav aria-label={c[2]}><h3>{c[2]}</h3>{regions.filter(slug=>slug!==parent).map(slug=><a key={slug} {...href(slug)}>{c[4+regions.indexOf(slug)]} <span aria-hidden="true">↗</span></a>)}</nav>

@@ -1,3 +1,4 @@
+import MarketCalculatorLinks from '../landed-cost/MarketCalculatorLinks';
 import HomepageMain from '../../pages/HomepageMain';
 import HomepageSections from '../../pages/HomepageSections';
 import SourcingHomepageNav from '../../components/SourcingHomepageNav';
@@ -114,6 +115,7 @@ export default function EastAsiaSiteContent({base,locale}: {base:string;locale:S
             {card.credit && <figcaption><a href={card.credit.href}>{card.credit.label}</a> · <a href={card.credit.licenseHref}>{card.credit.license}</a></figcaption>}
           </figure>}
         </header>}
+        <MarketCalculatorLinks country={base.match(/^\/shipping-from-china-to-([a-z-]+)\/$/)?.[1] ?? ''} locale={locale} />
         {base==='/get-a-quote/' && <NativeInquiry locale={locale}/>}
         {base.startsWith('/screen-protectors/') && <FilmTools base={base} locale={locale}/>}
         {card.catalogReference && <p className="east-site-catalogue-link"><a href={base} hrefLang="en" data-native-navigation>

@@ -1,3 +1,4 @@
+import MarketCalculatorLinks from '../../landed-cost/MarketCalculatorLinks';
 import CountryBuyerGuide, { countryBuyerGuide } from './CountryBuyerGuide';
 import CountryFreightFrame from './CountryFreightFrame';
 import CountryFreightHero from './CountryFreightHero';
@@ -92,6 +93,7 @@ export default function CandidateContent({country,locale,initialRates=[]}:{count
      </>}
    </CountryFreightHero>
    <nav className="gulf-chapters" aria-label={c.onPage}><a href="#quotation">{decision?.quoteNav ?? scenarioCopy[locale].title}</a><a href="#cost-transit">{marketGuide[locale].costNav}</a>{buyerGuide && <a href="#quote-planning">{buyerGuide.nav}</a>}{usEnglish && <a href="#us-routes">U.S. gateways</a>}<a href="#routes">{c.routes}</a>{isSouthAfrica && <><a href="#air-freight">{tradeCopy[locale].air.nav}</a><a href="#local-trade">{tradeCopy[locale].nav}</a></>}{eastAfrica && <><a href="#air-freight">{eastAfricaAirCopy[locale].nav}</a><a href="#local-trade">{eastAfricaTradeCopy[locale].nav}</a></>}<a href="#import-rules">{marketGuide[locale].rulesNav}</a><a href="#preparation">{decision?.documentNav ?? c.documents}</a><a href="#arrival">{c.arrival}</a></nav>
+   <MarketCalculatorLinks country={country} locale={locale} />
    {usEnglish && <>{rateOverview}<UsFreightTransit/></>}
    {isUs && <UsRoutePlanner locale={locale} countryName={p.name} quoteFor={quoteFor}/>}
    <QuoteScenarios country={country} locale={locale}/>

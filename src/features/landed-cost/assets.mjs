@@ -143,3 +143,25 @@ Object.assign(links,{
   ]
  ]
 })
+
+Object.assign(links,{
+ ca:[
+  ['CBSA · 84','https://www.cbsa-asfc.gc.ca/trade-commerce/tariff-tarif/2026/html/03/ch84-eng.html'],
+  ['CBSA · 85','https://www.cbsa-asfc.gc.ca/trade-commerce/tariff-tarif/2026/html/01/ch85-eng.html'],
+  ['CBSA · D13-3-3','https://www.cbsa-asfc.gc.ca/publications/dm-md/d13/d13-3-3-eng.html'],
+  ['CRA · GST','https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-imports-exports.html']
+ ],
+ om:[
+  ['OTA · VAT','https://taxoman.gov.om/portal/documents/20126/1414820/VAT%2BTaxpayer%2BGuide%2B%28Imports%2B%26%2BExports%29.pdf/916a98dd-a618-f764-69b6-c8305ce8a8cd?t=1733169615601'],
+  ['Bayan · CIF','https://www.customs.gov.om/esw/jsf/secure/esw/common/DutyCalculator.xhtml']
+ ],
+ ae:[['UAE · VAT · 3 / 35','https://uaelegislation.gov.ae/en/legislations/1227/download']],
+ sa:[
+  ['ZATCA · VAT','https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Guideline-on-Imports-and-Exports-under-VAT-Provision.pdf'],
+  ['ZATCA · 0.15%','https://zatca.gov.sa/en/MediaCenter/News/Pages/news-1282.aspx']
+ ],
+ ph:[
+  ['BOC · PHP 50,000','https://customs.gov.ph/guidelines-on-importation/'],
+  ['NIRC · §107','https://lawphil.net/statutes/repacts/ra2017/ra_10963_2017.html']
+ ]
+})

@@ -1,3 +1,4 @@
+import MarketCalculatorLinks from '../landed-cost/MarketCalculatorLinks';
 import CountryBuyerGuide, { countryBuyerGuide } from '../freight/candidate-markets/CountryBuyerGuide';
 import type { ReactNode } from 'react';
 import { quoteLinkProps } from '../../lib/quoteLinkPolicy.mjs';
@@ -140,6 +141,7 @@ export default function ThaiFreightPage({locale='th',breadcrumbs}:{locale?:'th'|
           {buyerGuide && <a href="#quote-planning">{buyerGuide.nav}</a>}
           {(vi?c.chapters:chapters).map(([id, label]) => <a key={id} href={'#' + id}>{label}</a>)}
         </nav>
+        <MarketCalculatorLinks country="thailand" locale={locale} />
         <ThaiQuoteScenarios vi={vi} />
         {buyerGuide && <CountryBuyerGuide country="thailand" locale={locale} prefix={vi ? "/vi" : "/th"}/>}
         {vi?<VietnameseFreightRates market={{country:'thailand',name:c.name,port:'Laem Chabang'}}/>:<ThaiFreightRates />}

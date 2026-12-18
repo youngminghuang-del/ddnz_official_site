@@ -1,3 +1,4 @@
+import MarketCalculatorLinks from '../../landed-cost/MarketCalculatorLinks';
 import { Fragment } from 'react';
 import CountryBuyerGuide, { countryBuyerGuide } from './CountryBuyerGuide';
 import { vietnameseRouteCountries } from '../../vietnamese-preview/locales/route-countries';
@@ -92,6 +93,7 @@ export default function ThaiRouteCountryContent({ country, locale = 'th' }: { co
         {(eastAfrica || southAfrica) && <><a href="#air-freight">{vi ? 'Hàng không' : 'ทางอากาศ'}</a><a href="#local-trade">{vi ? 'Mua sỉ cho nhà phân phối' : 'จัดซื้อสำหรับตัวแทนจำหน่าย'}</a></>}
         <a href="#import-rules">{vi ? 'Thủ tục nhập khẩu' : 'พิธีการนำเข้า'}</a><a href="#preparation">{vi ? 'Chứng từ trước khi gửi' : 'เอกสารก่อนส่ง'}</a><a href="#arrival">{vi ? 'Nhận hàng tại điểm đến' : 'รับสินค้าปลายทาง'}</a>
       </nav>
+      <MarketCalculatorLinks country={country} locale={locale} />
       {american && <UsRoutePlanner locale={locale} countryName={c.name} quoteFor={(destination,notes)=>quote('',notes,destination)} />}
       <section id="quotation" className="gulf-section candidate-scenarios" aria-labelledby="quote-scenario-title">
         <h2 id="quote-scenario-title">{vi ? 'Chọn báo giá theo phạm vi giao nhận' : 'เลือกราคาให้ตรงขอบเขตการขนส่ง'}</h2>
