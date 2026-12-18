@@ -1,0 +1,182 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/th/blog/foshan-nanzhuang-tiles-thailand-lcl-unloading/#webpage",
+      "name": "ส่งกระเบื้องจากหนานจวง ฝอซาน มาไทยแบบ LCL ถ้าไซต์ไม่มีรถยก คิดค่าส่งถึงที่อย่างไร?",
+      "inLanguage": "th",
+      "description": "ส่งกระเบื้อง 4 พาเลตจากหนานจวง ฝอซาน ถึงไซต์ในกรุงเทพฯ เทียบค่าขนลงเมื่อไซต์จัดรถยกเองกับให้ DDNZ จัดให้",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/th/blog/foshan-nanzhuang-tiles-thailand-lcl-unloading/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/th/blog/foshan-nanzhuang-tiles-thailand-lcl-unloading/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/th/blog/foshan-nanzhuang-tiles-thailand-lcl-unloading/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/th/blog/foshan-nanzhuang-tiles-thailand-lcl-unloading/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "QI YANG"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/th/blog/foshan-nanzhuang-tiles-thailand-lcl-unloading/#article",
+      "headline": "ส่งกระเบื้องจากหนานจวง ฝอซาน มาไทยแบบ LCL ถ้าไซต์ไม่มีรถยก คิดค่าส่งถึงที่อย่างไร?",
+      "alternativeHeadline": "กระเบื้องปูพื้น 4 พาเลต ส่งไปไซต์เดียวกันในกรุงเทพฯ เทียบราคาส่งถึงที่รวมภาษีกับค่าขนลง แล้วดูว่าให้ไซต์จัดรถยกเองหรือให้ DDNZ จัดให้คุ้มกว่า",
+      "inLanguage": "th",
+      "description": "ส่งกระเบื้อง 4 พาเลตจากหนานจวง ฝอซาน ถึงไซต์ในกรุงเทพฯ เทียบค่าขนลงเมื่อไซต์จัดรถยกเองกับให้ DDNZ จัดให้",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/th/blog/foshan-nanzhuang-tiles-thailand-lcl-unloading/#webpage"
+      },
+      "citation": [
+        "https://pc.nfnews.com/2669/6813019.html",
+        "https://lcpcb.customs.go.th/th/import-procedures",
+        "https://www.ddnzglobal.com/th/shipping-from-china-to-thailand/",
+        "https://www.kunming.cn/news/c/2025-06-26/13956207.shtml",
+        "https://www.landsbuilding.com/our-story/our-factory-warehouse/",
+        "https://cms.hiab.com/globalassets/blocks/local/united-states/tile-and-marble/moffett-tile--marble-at-work-brochure.pdf#page=4"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/foshan-nanzhuang-tiles-thailand-lcl-unloading/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/foshan-nanzhuang-tiles-thailand-lcl-unloading/#image-pallets"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/foshan-nanzhuang-tiles-thailand-lcl-unloading/#image-unloading"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/th/blog/foshan-nanzhuang-tiles-thailand-lcl-unloading/",
+      "datePublished": "2026-12-18T20:47:38+08:00",
+      "dateModified": "2026-12-18T20:47:38+08:00"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/th/blog/foshan-nanzhuang-tiles-thailand-lcl-unloading/#comparison-1",
+      "name": "สองใบเสนอราคา ต่างกันเท่าไรเมื่อยกพาเลตลงพื้น?",
+      "numberOfItems": 3,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "พิธีการส่งออกและนำเข้า รวมภาษีและส่งถึงจุดรับของ",
+          "description": "18,800 · 18,800",
+          "url": "https://www.ddnzglobal.com/th/blog/foshan-nanzhuang-tiles-thailand-lcl-unloading/#comparison-1-row-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ยก 4 พาเลตลงพื้น ณ จุดรับของ",
+          "description": "3,200 จ่ายให้ผู้ให้บริการที่ไซต์จอง · 4,800 แยกไว้ในใบเสนอราคาขนส่ง",
+          "url": "https://www.ddnzglobal.com/th/blog/foshan-nanzhuang-tiles-thailand-lcl-unloading/#comparison-1-row-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "รวมส่งถึงไซต์และขนลงพื้น",
+          "description": "22,000 · 23,600",
+          "url": "https://www.ddnzglobal.com/th/blog/foshan-nanzhuang-tiles-thailand-lcl-unloading/#comparison-1-row-3"
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/foshan-nanzhuang-tiles-thailand-lcl-unloading/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/foshan-nanzhuang-tiles-thailand-lcl-unloading/nanzhuang-newpearl-showroom.jpg",
+      "description": "เจ้าหน้าที่อธิบายวัสดุจัดแสดงให้ผู้เข้าชมที่โชว์รูม New Pearl ในหนานจวง ฝอซาน",
+      "caption": "ภาพถ่ายโชว์รูม New Pearl ในหนานจวง ฝอซาน",
+      "width": 2048,
+      "height": 1365,
+      "url": "https://www.ddnzglobal.com/images/posts/foshan-nanzhuang-tiles-thailand-lcl-unloading/nanzhuang-newpearl-showroom.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/foshan-nanzhuang-tiles-thailand-lcl-unloading/#image-pallets",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/foshan-nanzhuang-tiles-thailand-lcl-unloading/foshan-tile-pallet-labels.jpg",
+      "description": "กล่องกระเบื้องติดฉลากวางบนพาเลตไม้และมีสายรัดยึดในตู้สินค้า",
+      "caption": "ภาพถ่ายพาเลตกระเบื้องติดฉลากก่อนส่งออกจากฝอซาน",
+      "width": 600,
+      "height": 600,
+      "url": "https://www.ddnzglobal.com/images/posts/foshan-nanzhuang-tiles-thailand-lcl-unloading/foshan-tile-pallet-labels.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/foshan-nanzhuang-tiles-thailand-lcl-unloading/#image-unloading",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/foshan-nanzhuang-tiles-thailand-lcl-unloading/tile-pallet-site-forklift.jpg",
+      "description": "รถยกติดรถบรรทุกสีแดงขนพาเลตวัสดุที่ห่อไว้บริเวณหน้างานด้านนอกบ้าน",
+      "caption": "ภาพถ่ายรถยกติดรถบรรทุกขนพาเลตที่หน้างาน",
+      "width": 1119,
+      "height": 762,
+      "url": "https://www.ddnzglobal.com/images/posts/foshan-nanzhuang-tiles-thailand-lcl-unloading/tile-pallet-site-forklift.jpg"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/th/blog/foshan-nanzhuang-tiles-thailand-lcl-unloading/#faq",
+      "inLanguage": "th",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ไซต์ไม่มีรถยก บริการส่งถึงที่รวมภาษีจะยกลงให้ด้วยไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ราคาส่งถึงที่ตามปกติระบุจุดส่งมอบที่ตกลงกัน ส่วนการขนลงมักเป็นหน้าที่ผู้รับ ถ้าจะให้ DDNZ จัดให้ ส่งน้ำหนักแต่ละพาเลตและรูปจุดขนลงตอนขอราคา แล้วขอให้แยกค่าอุปกรณ์ เวลานัด และจุดส่งมอบในใบเสนอราคา"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ถ้าพาเลตที่หนักสุดหนักกว่าที่แจ้งไว้ แต่พาเลตอื่นเท่าเดิม ต้องแจ้งใหม่ไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ต้องแจ้ง ให้ส่งหมายเลขพาเลต น้ำหนักจริง และขนาดภายนอกหลังแพ็ก เพื่อให้คลัง ทีมรถ และผู้ขนลงใช้ข้อมูลชุดเดียวกันตรวจการรับงานและค่าใช้จ่าย"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "พอรถมาถึง ให้คนขับช่วยขนกระเบื้องเข้าร้านได้ไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ให้ยึดจุดส่งมอบในใบเสนอราคา ถ้าจะขนเข้าร้านหรือขึ้นชั้นบน ให้แจ้งระยะจากจุดขนลงถึงจุดวางสินค้า ลักษณะทางเดิน และชั้นที่จะส่ง แล้วขอแยกค่าแรงขนย้าย หรือให้ทีมไซต์รับช่วงต่อ"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/th/blog/foshan-nanzhuang-tiles-thailand-lcl-unloading/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "บทความ",
+          "item": "https://www.ddnzglobal.com/th/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ส่งกระเบื้องจากหนานจวง ฝอซาน มาไทยแบบ LCL ถ้าไซต์ไม่มีรถยก คิดค่าส่งถึงที่อย่างไร?",
+          "item": "https://www.ddnzglobal.com/th/blog/foshan-nanzhuang-tiles-thailand-lcl-unloading/"
+        }
+      ]
+    }
+  ]
+}

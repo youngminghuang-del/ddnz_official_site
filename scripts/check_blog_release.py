@@ -81,6 +81,11 @@ def check(root,dist=None,slug=None):
    assert len(page.h1)==1 and plain(page.h1[0])==a['headline'], 'Headline/H1 mismatch'
    assert len(page.ids)==len(set(page.ids)), 'Duplicate DOM anchors'
    assert e['reviewer'] in text, 'Human reviewer not visible'
+   if e.get('editorial_date'):
+    date = e['editorial_date']
+    assert release.get('editorialDate') == date and re.fullmatch(r'\d{4}-\d{2}-\d{2}', date), 'Editorial date mismatch'
+    marker = r'<time\b[^>]*datetime="' + re.escape(date) + r'"[^>]*>[^<]+</time>'
+    assert len(re.findall(marker, source, re.I)) == 1, 'Editorial date must appear once on the live template'
    assert page.published_time==a['datePublished'], 'Rendered publication metadata differs from schema'
    if 'date' in matching: assert matching['date']==a['datePublished'], 'CMS display date differs from schema'
    for q in faq:

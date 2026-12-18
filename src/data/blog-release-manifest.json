@@ -897,6 +897,31 @@
         "image-packing": "ภาพถ่ายกล่องรองเท้าติดฉลากพร้อมส่งจากโรงงานในเวินโจว",
         "image-venue": "ภาพถ่ายการเตรียมบูธในไบเทค กรุงเทพฯ"
       }
+    },
+    {
+      "slug": "foshan-nanzhuang-tiles-thailand-lcl-unloading",
+      "canonical": "https://www.ddnzglobal.com/th/blog/foshan-nanzhuang-tiles-thailand-lcl-unloading/",
+      "language": "th",
+      "notion_page_id": "43aeac33-2618-8143-ae96-f5e05639e112",
+      "release_file": "src/data/foshanNanzhuangTilesThailandRelease.json",
+      "schema_file": "src/data/foshan-nanzhuang-tiles-thailand-lcl-unloading-schema.json",
+      "reviewer": "QI YANG",
+      "editorial_date": "2026-12-17",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/foshan-nanzhuang-tiles-thailand-lcl-unloading/nanzhuang-newpearl-showroom.jpg",
+      "images": [
+        "/images/posts/foshan-nanzhuang-tiles-thailand-lcl-unloading/nanzhuang-newpearl-showroom.jpg",
+        "/images/posts/foshan-nanzhuang-tiles-thailand-lcl-unloading/foshan-tile-pallet-labels.jpg",
+        "/images/posts/foshan-nanzhuang-tiles-thailand-lcl-unloading/tile-pallet-site-forklift.jpg"
+      ],
+      "faq_count": 3,
+      "item_list_count": 3,
+      "image_captions": {
+        "image-cover": "ภาพถ่ายโชว์รูม New Pearl ในหนานจวง ฝอซาน",
+        "image-pallets": "ภาพถ่ายพาเลตกระเบื้องติดฉลากก่อนส่งออกจากฝอซาน",
+        "image-unloading": "ภาพถ่ายรถยกติดรถบรรทุกขนพาเลตที่หน้างาน"
+      }
     }
   ]
 }

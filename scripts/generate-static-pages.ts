@@ -987,7 +987,9 @@ function injectSeoMeta(
     return `${completeText.trim()}…`;
   };
 
-  const optimizedDesc = lang === 'th' && relPath.replace(/\/+$/, '') === "blog/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl"
+  const optimizedDesc = lang === 'th' && relPath.replace(/\/+$/, '') === "blog/foshan-nanzhuang-tiles-thailand-lcl-unloading"
+    ? "ส่งกระเบื้อง 4 พาเลตจากหนานจวง ฝอซาน ถึงไซต์ในกรุงเทพฯ เทียบค่าขนลงเมื่อไซต์จัดรถยกเองกับให้ DDNZ จัดให้"
+    : lang === 'th' && relPath.replace(/\/+$/, '') === "blog/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl"
     ? "วางแผนส่งรองเท้าตัวอย่างจากโฮ่วเจีย ตงกวน แบบ LCL ให้ทันเข้าบูธในกรุงเทพฯ เช็กวันปล่อยของ คิวรถ จุดลงสินค้า และคนรับที่บูธ"
     : lang === 'th' && relPath.replace(/\/+$/, '') === "blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery"
     ? "กระเป๋าจากกุ้ยฮวากั่ง กว่างโจว พร้อมส่งวันเดียวกันและใช้ผู้นำเข้ารายเดียว รวมเป็นชิปเมนต์เดียวเพื่อลดต้นทุน แล้วแยกส่งกรุงเทพฯ และชลบุรีหลังผ่านพิธีการ"
@@ -2370,7 +2372,9 @@ function run() {
             const suffix = " | DDNZ Global";
             const maxTitleLen = 65;
             const titleLead = rawTitle.split(/[:：]/, 1)[0].trim();
-            if (post.slug === "dongguan-houjie-shoe-samples-bangkok-exhibition-lcl") {
+            if (post.slug === "foshan-nanzhuang-tiles-thailand-lcl-unloading") {
+              computedTitle = seoTitleOverrides["/th/blog/foshan-nanzhuang-tiles-thailand-lcl-unloading/"];
+            } else if (post.slug === "dongguan-houjie-shoe-samples-bangkok-exhibition-lcl") {
               computedTitle = seoTitleOverrides["/th/blog/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/"];
             } else if (post.slug === "guangzhou-guihuagang-bags-thailand-lcl-split-delivery") {
               computedTitle = seoTitleOverrides["/th/blog/guangzhou-guihuagang-bags-thailand-lcl-split-delivery/"];

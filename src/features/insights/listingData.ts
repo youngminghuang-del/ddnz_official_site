@@ -1,5 +1,6 @@
 import { articleRoutePath, normalizeArticleLocale } from '../../lib/notionArticleRouting';
 import type { BlogPost } from '../../types/content';
+import foshanNanzhuangTilesThailandRelease from '../../data/foshanNanzhuangTilesThailandRelease.json';
 import { articleTopic, type DiscoveryTopic } from './articleTopics';
 
 export type SiteArticleLocale = 'en' | 'zh' | 'ru' | 'fr' | 'es' | 'ar' | 'pt' | 'tr' | 'th' | 'vi' | 'ja' | 'ko';
@@ -33,7 +34,7 @@ export function listingArticles(source: SourceArticle[]): ListingArticle[] {
     summary: article.summary || '',
     topic: articleTopic(article.category, article.slug),
     language: normalizeArticleLocale(article.language),
-    date: article.date,
+    date: article.slug === foshanNanzhuangTilesThailandRelease.slug ? foshanNanzhuangTilesThailandRelease.editorialDate : article.date,
     image: localCover(article.listingThumbnailUrl || article.thumbnailUrl || '') || undefined,
     srcset: article.listingThumbnailSrcSet,
   }));
