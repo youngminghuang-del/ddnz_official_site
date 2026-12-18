@@ -1,3 +1,4 @@
+import {toolPath} from '../src/features/landed-cost/links.mjs';
 import { eastAsiaSiteRoute } from '../src/features/east-asia-site/routes.mjs';
 import { customerFreightEndpoint, customerFreightPeriodActive, validateCustomerFreight } from '../src/features/freight/rates/public-feed.mjs';
 import { usLaneRoute } from '../src/features/freight/us-lanes/routes.mjs';
@@ -17,7 +18,7 @@ const chicagoRoutes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]
 const usLaneRoutes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname)
   .filter(route => usLaneRoute(route));
 const nativeRoutes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname)
-  .filter(route => /^\/(ja|ko)\//.test(route));
+  .filter(route => /^\/(ja|ko)\//.test(route) && route!==toolPath('ja') && route!==toolPath('ko'));
 const nativeRateRows = nativeRoutes.length && customerFreightPeriodActive()
   ? validateCustomerFreight(JSON.parse(fs.readFileSync(path.join(dist, customerFreightEndpoint), 'utf8'))).rows : [];
 const routes = [...new Set([...freightStaticRoutes(sitemap), ...chicagoRoutes, ...usLaneRoutes, ...nativeRoutes])];

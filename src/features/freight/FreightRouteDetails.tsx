@@ -10,6 +10,176 @@ export type ShipmentType = (typeof shipmentTypes)[number] | '';
 export type DeliveryScope = (typeof deliveryScopes)[number] | '';
 
 const copy = {
+  ar: {
+    "heading": "الشحن والتسليم",
+    "intro": "أدخل مكان الانطلاق الفعلي ووجهة التسليم النهائية. يمكنك تعديل البيانات المنقولة.",
+    "mode": "طريقة النقل",
+    "editMode": "تغيير الطريقة",
+    "shipment": "نوع الشحن البحري",
+    "scope": "إلى أين تريد حساب تكلفة التوصيل؟",
+    "container": "حجم الحاوية",
+    "unknown": "يحدد لاحقاً",
+    "other": "حجم آخر",
+    "postcode": "الرمز البريدي للتسليم",
+    "optional": "(اختياري)",
+    "postcodeHelp": "أدخل الرمز البريدي للعنوان النهائي إن كان معروفاً.",
+    "country": "بلد الوجهة أو المدينة أو الميناء",
+    "ddpDestination": "بلد الوجهة والمدينة",
+    "ddpHelp": "طلبت تسليم DDP. سنراجع البضاعة وشروط الاستيراد والتوصيل.",
+    "ddp": "تقييم DDP",
+    "editRoute": "تعديل المسار والتسليم",
+    "shipmentLabels": {
+      "FCL": "FCL · حاوية كاملة",
+      "LCL": "LCL · شحنة مجمعة"
+    },
+    "scopeLabels": {
+      "terminal": "الاستلام من الميناء أو المحطة",
+      "warehouse": "التسليم للمستودع",
+      "door": "التوصيل إلى عنوان"
+    },
+    "modes": {
+      "Sea": "شحن بحري",
+      "Air": "شحن جوي",
+      "Land": "شحن بري",
+      "Warehouse": "تخزين"
+    }
+  },
+  ru: {
+    "heading": "Перевозка и доставка",
+    "intro": "Укажите место отправления и конечный адрес. Перенесённые данные можно изменить.",
+    "mode": "Способ перевозки",
+    "editMode": "Изменить способ",
+    "shipment": "Тип морской перевозки",
+    "scope": "До какого пункта рассчитать стоимость?",
+    "container": "Размер контейнера",
+    "unknown": "Уточняется",
+    "other": "Другой размер",
+    "postcode": "Индекс доставки",
+    "optional": "(необязательно)",
+    "postcodeHelp": "Укажите индекс конечного адреса, если он известен.",
+    "country": "Страна, город или порт назначения",
+    "ddpDestination": "Страна и город назначения",
+    "ddpHelp": "Запрошена доставка DDP. Требуется проверка груза, условий импорта и доставки.",
+    "ddp": "Расчёт DDP",
+    "editRoute": "Изменить маршрут и доставку",
+    "shipmentLabels": {
+      "FCL": "FCL · Полный контейнер",
+      "LCL": "LCL · Сборный груз"
+    },
+    "scopeLabels": {
+      "terminal": "Самовывоз из порта или терминала",
+      "warehouse": "Доставка на склад",
+      "door": "Доставка по адресу"
+    },
+    "modes": {
+      "Sea": "Морем",
+      "Air": "Самолётом",
+      "Land": "Наземный транспорт",
+      "Warehouse": "Хранение"
+    }
+  },
+  tr: {
+    "heading": "Taşıma ve teslimat",
+    "intro": "Çıkış ve teslim yerini yazın. Aktarılan bilgileri düzenleyebilirsiniz.",
+    "mode": "Taşıma şekli",
+    "editMode": "Taşıma şeklini değiştir",
+    "shipment": "Denizyolu yük tipi",
+    "scope": "Teklif nereye kadar geçerli olsun?",
+    "container": "Konteyner boyutu",
+    "unknown": "Teyit edilecek",
+    "other": "Diğer boyut",
+    "postcode": "Teslimat posta kodu",
+    "optional": "(isteğe bağlı)",
+    "postcodeHelp": "Biliyorsanız teslimat adresinin posta kodunu yazın.",
+    "country": "Varış ülkesi, şehir veya liman",
+    "ddpDestination": "Varış ülkesi ve şehir",
+    "ddpHelp": "DDP talep edildi. Yük, ithalat ve teslimat koşulları incelenecek.",
+    "ddp": "DDP değerlendirmesi",
+    "editRoute": "Rota ve teslimatı düzenle",
+    "shipmentLabels": {
+      "FCL": "FCL · Komple konteyner",
+      "LCL": "LCL · Parsiyel yük"
+    },
+    "scopeLabels": {
+      "terminal": "Limandan veya terminalden teslim alma",
+      "warehouse": "Depoya teslim",
+      "door": "Adrese teslim"
+    },
+    "modes": {
+      "Sea": "Denizyolu",
+      "Air": "Havayolu",
+      "Land": "Karayolu",
+      "Warehouse": "Depolama"
+    }
+  },
+  es: {
+    "heading": "Transporte y entrega",
+    "intro": "Indica el origen real y el destino final. Puedes modificar los datos recibidos.",
+    "mode": "Modo de transporte",
+    "editMode": "Cambiar modo",
+    "shipment": "Tipo de envío marítimo",
+    "scope": "¿Hasta dónde debe cubrir el transporte?",
+    "container": "Tamaño del contenedor",
+    "unknown": "Por confirmar",
+    "other": "Otro tamaño",
+    "postcode": "Código postal de entrega",
+    "optional": "(opcional)",
+    "postcodeHelp": "Si lo sabes, indica el código postal de la dirección final.",
+    "country": "País, ciudad o puerto de destino",
+    "ddpDestination": "País y ciudad de destino",
+    "ddpHelp": "Se solicita DDP. Hay que confirmar la mercancía, la importación y la entrega.",
+    "ddp": "Evaluación DDP",
+    "editRoute": "Editar ruta y entrega",
+    "shipmentLabels": {
+      "FCL": "FCL · Contenedor completo",
+      "LCL": "LCL · Carga consolidada"
+    },
+    "scopeLabels": {
+      "terminal": "Recogida en puerto o terminal",
+      "warehouse": "Entrega en almacén",
+      "door": "Entrega en una dirección"
+    },
+    "modes": {
+      "Sea": "Transporte marítimo",
+      "Air": "Transporte aéreo",
+      "Land": "Transporte terrestre",
+      "Warehouse": "Almacenamiento"
+    }
+  },
+  fr: {
+    "heading": "Transport et livraison",
+    "intro": "Précisez les points de départ et de livraison. Les informations reprises restent modifiables.",
+    "mode": "Mode de transport",
+    "editMode": "Changer de mode",
+    "shipment": "Type de fret maritime",
+    "scope": "Jusqu’où faut-il chiffrer le transport ?",
+    "container": "Taille du conteneur",
+    "unknown": "À confirmer",
+    "other": "Autre taille",
+    "postcode": "Code postal de livraison",
+    "optional": "(facultatif)",
+    "postcodeHelp": "Indiquez le code postal de l’adresse finale si vous le connaissez.",
+    "country": "Pays, ville ou port de destination",
+    "ddpDestination": "Pays et ville de destination",
+    "ddpHelp": "DDP demandé. La marchandise, les conditions d’importation et la livraison doivent être vérifiées.",
+    "ddp": "Évaluation DDP",
+    "editRoute": "Modifier le trajet et la livraison",
+    "shipmentLabels": {
+      "FCL": "FCL · Conteneur complet",
+      "LCL": "LCL · Groupage"
+    },
+    "scopeLabels": {
+      "terminal": "Retrait au port ou au terminal",
+      "warehouse": "Livraison en entrepôt",
+      "door": "Livraison à une adresse"
+    },
+    "modes": {
+      "Sea": "Fret maritime",
+      "Air": "Fret aérien",
+      "Land": "Transport terrestre",
+      "Warehouse": "Entreposage"
+    }
+  },
   en: {
     heading: 'Shipment and delivery',
     intro: 'Enter the actual origin and final delivery point. You can edit any details carried over from the previous page.',
@@ -79,7 +249,7 @@ const copy = {
 };
 
 export function freightRouteCopy(language: string) {
-  return language === 'th' ? thaiFreightRoute : language === 'vi' ? viFreightRoute : copy[language === 'zh' || language === 'pt' ? language : 'en'];
+  return language === 'th' ? thaiFreightRoute : language === 'vi' ? viFreightRoute : copy[Object.hasOwn(copy, language) ? language as keyof typeof copy : 'en'];
 }
 
 type RouteDetailsProps = {

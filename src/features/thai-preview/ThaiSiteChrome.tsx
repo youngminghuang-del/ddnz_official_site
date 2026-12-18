@@ -19,12 +19,14 @@ const sourcingLinks = [
   { href: thaiServiceRoutes['inspection-quality-control'], label: 'ตรวจคุณภาพสินค้าก่อนส่ง' },
   { href: thaiServiceRoutes['consolidation-export'], label: 'รวมสินค้าและส่งออก' },
 ];
+import {toolPath,nav} from '../landed-cost/links.mjs';
 const siteLinks = [
   { href: thaiRoutes.home, label: 'หน้าแรก' },
   { href: thaiRoutes.products, label: 'สินค้าและ OEM' },
   { href: thaiRoutes.sourcing, label: 'บริการจัดซื้อ' },
   { href: thaiRoutes.home + '#home-freight', label: 'บริการขนส่ง' },
   { href: thaiRoutes.freight, label: 'ขนส่งจากจีนมาไทย' },
+  { href: toolPath('th'), label: nav.th },
   { href: thaiRoutes.insights, label: 'คู่มือ' },
 ];
 
