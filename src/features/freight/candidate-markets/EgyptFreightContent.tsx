@@ -1,3 +1,4 @@
+import MarketCalculatorLinks from '../../landed-cost/MarketCalculatorLinks';
 import CountryBuyerGuide, { countryBuyerGuide } from './CountryBuyerGuide';
 import { CountryGatewayMap } from '../../../components/FreightRouteMap';
 import { quoteLinkProps } from '../../../lib/quoteLinkPolicy.mjs';
@@ -61,6 +62,7 @@ export default function EgyptFreightContent({ locale }: { locale: keyof typeof e
         {chapters.map(([id, label]) => <a key={id} href={'#' + id}>{label}</a>)}
         {buyerGuide && <a href="#quote-planning">{buyerGuide.nav}</a>}
       </nav>
+      <MarketCalculatorLinks country="egypt" locale={locale} />
       <section id="quotation" className="gulf-section">
         <h2>{c.quoteTitle}</h2>
         <div className="candidate-handover">

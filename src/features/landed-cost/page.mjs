@@ -1,3 +1,4 @@
+import {guideLabels,guidePath,countryLabel} from './guideLinks.mjs'
 import {markets,localCodes,productFields,tariffFor,vatRate,expired} from './markets.mjs'
 import {lanes,products,examples,calculate} from './calc.mjs'
 import {normal} from './numbers.mjs'
@@ -6,7 +7,7 @@ import {saveQuoteContext,clearQuoteContext} from '../../lib/quoteLinkPolicy.mjs'
 const $=id=>document.getElementById(id)
 const {t,l,base}=JSON.parse($('copy-data').textContent)
 const names=new Intl.DisplayNames([l],{type:'region'})
-const country=k=>names.of(k.split('-')[0].toUpperCase())
+const country=k=>countryLabel(names,l,k.split('-')[0].toUpperCase())
 const route=k=>country(k)+(lanes[k].price?' · '+(k==='tr'?t.air:t.sea):'')
 const fmt=(n,options={})=>n.toLocaleString(l,options)
 const num=n=>fmt(n,{maximumFractionDigits:12})
@@ -19,8 +20,8 @@ const remembered=['tr','au']
 let key=Object.hasOwn(lanes,location.hash.slice(1))?location.hash.slice(1):'tr'
 const lane=()=>lanes[key]
 const ddp=()=>Boolean(lane().price)
-const money=(n,d=2)=>n==null?t.unknown:fmt(n,{style:'currency',currency:lane().currency,currencyDisplay:l==='zh-cn'?'symbol':'code',minimumFractionDigits:2,maximumFractionDigits:d})
-const range=()=>key==='au'?'FOB > AUD '+num(1000):'CIF > SGD '+num(400)
+const money=(n,d=lane().digits??2)=>n==null?t.unknown:fmt(n,{style:'currency',currency:lane().currency,currencyDisplay:l==='zh-cn'?'symbol':'code',minimumFractionDigits:lane().digits??2,maximumFractionDigits:d})
+const range=()=>lane().minFOB?'FOB ≥ '+lane().currency+' '+num(lane().minFOB):key==='au'?'FOB > AUD '+num(1000):'CIF > SGD '+num(400)
 const productName=v=>v.product??(key==='tr'?t.pCase:t.ice)
 const quote=base+'/get-a-quote/'
 const checked=x=>x?' checked':''
@@ -56,6 +57,8 @@ const rateInput=id=>input(id,rateNames[id],'%')
 const extraLabel=()=>t.extra+(lane().extra?' · '+lane().extra:'')
 function rules(v){
  const a=lane(),extra=a.extra!==undefined?' + '+t.extra:''
+ if(key==='ca')return 'MFN · '+t.duty+' '+pct(0)+'<br>GST = (FOB + '+t.duty+') × '+pct(5)
+ if(key==='sa')return t.saFee+' = CIF × '+pct(0.15)+' ('+num(15)+'–'+num(500)+' SAR)<br>VAT = (CIF + '+t.duty+' + '+t.saFee+') × '+pct(15)
  if(key==='za'){
   const speaker=['single','multi'].includes(v.kind)
   return 'FOB ≈ '+t.customs+' · '+t.duty+' '+pct(0)+
@@ -72,8 +75,11 @@ function taxFields(v){
  const a=lane(),preset=tariffFor(key,v.kind)
  let s='<div class="tax-panel"><h2>'+t.importTax+'<small>2026 · '+a.currency+'</small></h2>'
  if(expired())return s+tip(t.expired)+'</div>'
- if(a.extra===undefined)s+=tip(t.noExtra)
- if(key==='za')return s+tip('<bdi dir="ltr">'+rules(v)+'</bdi>')+'</div>'
+ if(a.note)s+=tip(t[a.note])
+ if(a.minFOB)s+=tip(t.limit+' · <bdi>'+range()+'</bdi>')
+ if(key==='sa')s+=tip(t.saFee+' · CIF × '+pct(0.15)+' · <bdi>'+num(15)+'–'+num(500)+' SAR</bdi>')
+ else if(a.extra===undefined)s+=tip(t.noExtra)
+ if(key==='za'||key==='ca')return s+tip('<bdi dir="ltr">'+rules(v)+'</bdi>')+'</div>'
  s+=tip(t.verify)
  if(a.agreement)s+=toggle('preference',a.agreement+' · '+pct(preset)+' · '+t.preferTax,v)
  if(key==='br')s+=toggle('scope',t.brScope,v)
@@ -120,6 +126,11 @@ function draw(){
   else el.value=String(v[el.id]??'').replace('.',decimal)
  })
  $('sources').innerHTML='<p>'+new Date(2026,11,18).toLocaleDateString(l)+'</p>'+(d?'<p>'+t.ddpHelp+'</p><p>'+rate(key)+' · '+min(key)+'</p>':'<p>'+(ext()?'<bdi dir="ltr">'+rules(v)+'</bdi>':key==='au'?t.auRules:t.sgRules)+'</p>'+links[key].map(([name,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+name+' ↗</a>').join(''))
+ const guide=$('current-guide')
+ guide.href=guidePath(l,key)
+ guide.textContent=guideLabels[l==='zh-cn'?'zh':l]+' · '+country(key)+(l==='ar'?' ←':' →')
+ guide.hidden=false
+ guide.onclick=persist
  document.querySelectorAll('[data-language]').forEach(el=>{el.hash=key;el.onclick=persist})
  update()
 }
@@ -146,7 +157,9 @@ function update(){
  if(ext()){
   details+=line(t.freight,valid('freight'))+line(t.insurance,valid('insurance'))
   if(r.cif!=null)details+=line('CIF',r.cif)
+  if(key==='ca')details+=line(t.customs+' · FOB',r.customs)
   details+=line(t.duty+(key==='br'?' · II':'')+(r.rate!=null?' · '+pct(r.rate):''),r.duty)
+  if(key==='sa')details+=line(t.saFee,r.fee)
   if(a.extra!==undefined)details+=line(extraLabel(),r.extra)
   for(const x of r.items||[]){
    details+=line((x.name==='Ad valorem'?t.excise:x.name)+' · '+pct(x.rate),x.amount)
@@ -216,3 +229,23 @@ $('transfer').onclick=()=>{
 document.querySelectorAll('a[href="'+quote+'"]').forEach(el=>el.onclick=()=>clearQuoteContext(quote))
 window.addEventListener('hashchange',()=>{const next=location.hash.slice(1);if(Object.hasOwn(lanes,next))go(next)})
 draw()
+
+$('guides').addEventListener('click',event=>{
+ if(event.target.closest('a'))persist()
+})
+const header=document.querySelector('header')
+function dismissMenus(event){
+ for(const el of header.querySelectorAll('details[open]')){
+  if(!el.contains(event.target))el.open=false
+ }
+}
+document.addEventListener('click',dismissMenus)
+document.addEventListener('focusin',dismissMenus)
+document.addEventListener('keydown',event=>{
+ if(event.key!=='Escape')return
+ const menu=header.querySelector('details[open] details[open]')||header.querySelector('details[open]')
+ if(menu){
+  menu.open=false
+  menu.querySelector('summary').focus()
+ }
+})

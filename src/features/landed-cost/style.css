@@ -12,7 +12,7 @@ header{background:white;border-bottom:1px solid var(--line)}
 header .wrap,nav,.top,.heading,.row,#way,h2,.toggle,#modes button{display:flex;align-items:center}
 header .wrap{height:82px;gap:36px}
 .ddnz-brand{--brand-width:222px;display:block}
-nav{margin-left:auto;gap:36px;font-size:15px;font-weight:500}
+
 nav b,.link,#sources a{color:var(--violet)}
 .preview{font-weight:500;font-size:13px;color:#5a4775;background:#f2eff8;padding:5px 12px;border-radius:6px}
 main{padding-top:36px}
@@ -98,7 +98,7 @@ textarea{height:200px;margin:8px 0;padding:12px;font-size:16px;resize:vertical}
 #routes [aria-pressed=true]:after{right:6px;top:6px;width:14px;height:14px;line-height:14px}
 }
 @media(max-width:820px){
-.wrap{width:min(94%,640px)}.columns{display:block}.right{margin-top:16px}nav{display:none}header .wrap{justify-content:space-between;height:68px;gap:8px}
+.wrap{width:min(94%,640px)}.columns{display:block}.right{margin-top:16px}header .wrap{justify-content:space-between;height:68px;gap:8px}
 .ddnz-brand{--brand-width:182px}
 main{padding-top:24px}
 #jump{display:flex;align-items:center;justify-content:space-between;background:#f4f5fa;border-radius:9px;color:var(--violet);width:100%;padding:12px 14px;margin:0 0 16px;gap:5px}
@@ -138,8 +138,8 @@ body{overflow-wrap:anywhere}
 .languages div{position:absolute;inset-inline-end:0;z-index:5;top:calc(100% + 6px);width:min(310px,90vw);display:grid;grid-template-columns:1fr 1fr;background:white;border-radius:10px;padding:10px;box-shadow:0 6px 26px #15305130;max-height:72vh;overflow:auto}
 .languages a,footer div a{display:inline-block;padding:11px;font-size:15px;text-align:center}
 [aria-current=page]{font-weight:700;background:var(--tint);border-radius:8px}
-nav{margin-inline-start:auto;margin-inline-end:0;gap:20px}
-nav+.languages{margin-inline-start:0}
+
+
 #way{flex-wrap:wrap;gap:6px}
 #way svg,#modes svg{flex-shrink:0}
 #routes button{text-align:start;gap:10px;padding-inline-end:27px}
@@ -185,3 +185,48 @@ footer>a{display:inline-block;min-height:40px}
 .tax-line+div{border:none}
 #lines .math+.row{margin-top:10px}
 @media(max-width:540px){.tax-panel{padding:12px}.tax-panel .pair{display:block}#market,#kind{padding-inline:8px}.tax-panel .toggle{align-items:flex-start;padding-block:8px}.tax-panel .toggle input{margin-top:2px}}
+
+/* Keep all site sections reachable while editing long forms. */
+html{scroll-padding-top:92px}
+header{position:sticky;top:0;z-index:10}
+header .wrap{width:min(1460px,96%);gap:clamp(10px,1vw,20px)}
+header .ddnz-brand{--brand-width:clamp(165px,14vw,205px)}
+header summary{list-style:none}
+header summary::-webkit-details-marker{display:none}
+header nav{margin-inline:auto;gap:clamp(3px,.55vw,12px);font-size:clamp(14px,1.04vw,16px);font-weight:600}
+header nav a,header nav summary,.quote,.site-menu>summary{display:flex;align-items:center;padding:10px 6px;min-height:44px;border-radius:8px}
+header nav summary{gap:7px;justify-content:space-between}
+header nav summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);flex:none}
+header nav [open]>summary::after{transform:translateY(2px) rotate(225deg)}
+header nav a:hover,header summary:hover,header [open]>summary,header [aria-current]{background:var(--tint);color:var(--violet);text-decoration:none}
+header nav details{position:relative}
+header nav details div,.site-menu nav{position:absolute;top:100%;inset-inline-start:0;width:300px;max-height:calc(100vh - 94px);max-height:calc(100dvh - 94px);overflow:auto;background:white;box-shadow:0 10px 28px #142b4821;border:1px solid var(--line);padding:10px;border-radius:12px}
+header nav details a{padding-inline:12px;font-weight:500}
+header .languages{margin-inline-start:0;white-space:nowrap}
+header .quote{justify-content:center;background:#bd482b;color:white;font-size:15px;font-weight:600;padding-inline:15px;white-space:nowrap}
+header .quote:hover{background:#9e381f;color:white}
+.site-menu{display:none}
+@media(max-width:1199px){
+ header .wrap{height:68px;gap:8px}
+ header .wrap>nav,header .wrap>.quote{display:none}
+ header .languages{margin-inline-start:auto;position:static}
+ header .languages div{inset-inline-end:3vw;max-height:calc(100dvh - 86px)}
+ header .ddnz-brand{--brand-width:clamp(122px,42vw,202px)}
+ .site-menu{display:block}
+ .site-menu>summary{width:44px;justify-content:center}
+ .site-menu nav{display:block;width:min(100%,440px);inset-inline: auto 0;border-radius:0 0 12px 12px;padding:12px 18px 20px;font-size:16px;max-height:calc(100dvh - 72px);overscroll-behavior:contain}
+ .site-menu nav details div{position:static;max-height:none;box-shadow:none;width:auto;border:none;padding:0;padding-inline-start:12px;background:#f7f9fc}
+ .site-menu nav>a,.site-menu nav summary{padding-inline:12px}
+ .site-menu .quote{margin-top:10px}
+}
+@media(max-width:374px){header .wrap{gap:4px}header .languages summary{padding-inline:4px}}
+
+#current-guide:not([hidden]),#guides a{display:flex;min-height:44px;align-items:center;color:var(--violet);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+#current-guide{margin-top:8px;justify-content:center;text-align:center}
+#guides{margin-top:18px;font-size:15px}
+#guides div{padding:0 20px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,174px),1fr));column-gap:16px}
+
+@media(max-width:540px){
+ #guides div{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;padding-inline:14px}
+ #guides a{font-size:14px}
+}

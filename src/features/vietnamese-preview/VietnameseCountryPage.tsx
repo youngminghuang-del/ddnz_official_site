@@ -1,3 +1,4 @@
+import MarketCalculatorLinks from '../landed-cost/MarketCalculatorLinks';
 import { useEffect, useState } from 'react';
 import { ArrowRight, ClipboardList, FileText, PackageCheck, Plane, Ship, Truck } from 'lucide-react';
 import { CountryGatewayMap } from '../../components/FreightRouteMap';
@@ -62,6 +63,7 @@ export default function VietnameseCountryPage() {
     <nav aria-label="Nội dung tuyến Việt Nam" className="gulf-chapters vi-numbered-chapters">
       {chapters.map(([id,label],index)=><a key={id} href={`#${id}`} aria-current={active===id ? 'location' : undefined} onClick={()=>setActive(id)}><span aria-hidden="true">0{index+1}</span>{label}</a>)}
     </nav>
+    <MarketCalculatorLinks country="vietnam" locale="vi" />
     <section id="quotation" className="gulf-section candidate-scenarios"><h2>Chọn phạm vi vận chuyển cần báo giá</h2>
       <div className="candidate-scenario-grid">{scenarios.map(([id,title,detail,label],i)=>{
         const Icon=[Ship,Truck,ClipboardList][i];

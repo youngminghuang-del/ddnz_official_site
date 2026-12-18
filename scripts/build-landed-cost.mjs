@@ -1,3 +1,5 @@
+import {destinations,guideLabels,guidePath,countryLabel} from '../src/features/landed-cost/guideLinks.mjs'
+import {navigation} from './landed-navigation.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import {buildSync} from 'esbuild'
@@ -22,6 +24,11 @@ export function buildLandedCost(dist){
   if(Object.keys(t).sort().join()!==keys||Object.values(t).some(s=>!s.trim()))throw Error('Incomplete landed cost copy: '+l)
   const seo=esc(t.lead+' '+t.notice)
   const links=entries.map(x=>'<a lang="'+lang(x)+'" dir="auto" hreflang="'+x+'" data-language href="'+toolPath(x)+'"'+(l===x?' aria-current="page"':'')+'>'+languages[x]+'</a>').join('')
+  const regions=new Intl.DisplayNames([l],{type:'region'})
+  const guideTitle=guideLabels[l==='zh-cn'?'zh':l]
+  const routes=Object.keys(destinations).map(k=>[countryLabel(regions,l,k.slice(0,2).toUpperCase()),guidePath(l,k)])
+   .sort(([a],[b])=>a.localeCompare(b,l))
+   .map(([name,path])=>'<a href="'+path+'">'+esc(name)+'</a>').join('')
   const crumb={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[t.home,title].map((name,i)=>({'@type':'ListItem',position:i+1,name,item:i?url:root+base+'/'}))}
   const html=`<!doctype html>
 <html lang="${lang(l)}" dir="${rtl?'rtl':'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -31,8 +38,7 @@ export function buildLandedCost(dist){
 <link rel="stylesheet" href="${asset('.css')}"><script type="application/ld+json">${json(crumb)}</script>
 <script id="copy-data" type="application/json">${json({l,base,t})}</script><script type="module" src="${asset('.js')}"></script></head>
 <body><header><div class="wrap"><a href="${base}/" aria-label="DDNZ Global" class="ddnz-brand" dir="ltr"><img class="ddnz-brand__lockup" src="/images/brand/ddnz-approved-combination.png" alt="DDNZ Global" width="1774" height="887"></a>
-<nav><a href="${base}/services/ddp-shipping-from-china/">${t.ddp}</a><a href="${base}/get-a-quote/">${t.quote}</a></nav>
-<details class="languages"><summary aria-label="${t.language}">◎ ${languages[l]} ▾</summary><div>${links}</div></details></div></header>
+${navigation(l,t,links)}</div></header>
 <main class="wrap"><div class="trail"><a href="${base}/">${t.home}</a> / <span>${title}</span></div>
 <h1>${title}</h1><p class="lead">${t.lead}</p>
 <div id="modes" class="pair" role="group" aria-label="${title}"></div>
@@ -43,8 +49,9 @@ export function buildLandedCost(dist){
 <div class="right"><section id="result" class="card" aria-label="${t.detail}" tabindex="-1">
 <div class="hero"><div id="art" aria-hidden="true"></div><div id="way"></div><p id="label"></p><strong id="sum" aria-live="polite"></strong><div id="each"></div></div>
 <div class="detail"><h2>${t.detail} <small id="currency"></small></h2>
-<div id="lines"></div><div id="notice"></div><button id="ask">${t.ask} ${rtl?'←':'→'}</button></div></section>
+<div id="lines"></div><div id="notice"></div><button id="ask">${t.ask} ${rtl?'←':'→'}</button><a id="current-guide" hidden></a></div></section>
 <details id="rules" class="card"><summary>${t.sources}</summary><div id="sources"></div></details></div></div>
+<details class="card" id="guides"><summary>${guideTitle}</summary><div>${routes}</div></details>
 <footer><a href="${base}/services/ddp-shipping-from-china/">Heaven Born · ${t.ddp}</a> · <a href="${base}/get-a-quote/">${t.quote}</a><div data-crawlable-languages="true">${links}</div></footer></main>
 <dialog id="draft" aria-labelledby="draft-title"><div class="top"><h2 id="draft-title">${t.draft}</h2><button id="close" aria-label="${t.close}">✕</button></div>
 <label>${t.postal}<input id="postal" maxlength="100"></label><textarea id="message" rows="10" maxlength="1350" aria-label="${t.draft}"></textarea>

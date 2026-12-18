@@ -1,3 +1,4 @@
+import MarketCalculatorLinks from '../../landed-cost/MarketCalculatorLinks';
 import CountryBuyerGuide, { countryBuyerGuide } from './CountryBuyerGuide';
 import { Fragment, useState } from 'react';
 import { ArrowDown } from 'lucide-react';
@@ -134,6 +135,7 @@ export default function LocalizedCountryFreightContent({country, locale, market}
       {vi && <span aria-hidden="true">0{index + 1} · </span>}{label}</a>)}
      {egyptPlanning && buyerGuide && <a href="#quote-planning">{buyerGuide.nav}</a>}
     </nav>
+    <MarketCalculatorLinks country={country} locale={locale} />
     <section id="quotation" className="gulf-section">
      <h2>{common.routeHeading}</h2>
      <SeaDeliveryOptions options={options} prefix={prefix}/>

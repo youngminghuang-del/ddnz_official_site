@@ -31,7 +31,7 @@ export function calculate(key,v){
  }
  const extended=Object.hasOwn(markets,key),cap=extended?1e12:1e7
  const q=num('qty',true),price=num('unit',false,false,cap)
- let goods=q&&price?round(q*price):null
+ let goods=q&&price?round(q*price,lane.digits):null
  if(extended&&goods!=null&&(goods>1e12||!goods)){errors.unit='invalid';goods=null}
  const r={errors,goods,q,key}
  if(lane.price){
@@ -53,8 +53,8 @@ export function calculate(key,v){
    if(goods!=null&&r.shipping!=null)r.total=round(goods+r.shipping)
  }else{
    const au=key==='au',p=Object.hasOwn(products,v.kind)?products[v.kind]:null
-   const f=num('freight',false,true,cap,2),i=num('insurance',false,true,cap,2)
-   const local=num('local',false,true,cap,2)
+   const f=num('freight',false,true,cap,lane.digits??2),i=num('insurance',false,true,cap,lane.digits??2)
+   const local=num('local',false,true,cap,lane.digits??2)
    if(!p)r.issue='manual'
    else if(extended){
      r.code=p[1]
