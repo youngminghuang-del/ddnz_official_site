@@ -22,11 +22,13 @@ import './sitePreview.css';
 
 const { country: freightPath, quote: quotePath } = vietnameseRoutes;
 
+import {toolPath,nav} from '../landed-cost/links.mjs';
 const siteLinks = [
   ['Trang chủ', homePath],
   ['Sản phẩm và OEM', productsPath],
   ['Tìm nguồn hàng', sourcingPath],
   ['Vận chuyển về Việt Nam', freightPath],
+  [nav.vi, toolPath('vi')],
   ['Bài viết và hướng dẫn', insightsPath],
 ] as const;
 
@@ -77,7 +79,7 @@ export function VietnameseSiteHeader({ path, alternates }: SitePathProps) {
     <SiteHeaderFrame language="vi">
       <div className="vi-site-header mx-auto flex min-h-[72px] max-w-[1536px] items-center justify-between gap-2 px-4 sm:px-8">
         <a href={homePath} aria-label="DDNZ Global · Trang chủ"><DdnzBrand /></a>
-        <nav className="hidden items-center gap-x-3 min-[1360px]:flex" aria-label="Điều hướng chính">
+        <nav className="hidden items-center gap-x-3 min-[1440px]:flex" aria-label="Điều hướng chính">
           {siteLinks.map(([label, href]) => href === freightPath
             ? <LocalizedFreightDestinationMenu key={href} language="vi" desktop featuredLink={{ href, label }} />
             : <a className={linkClass + ' whitespace-nowrap'} href={href} key={href} aria-current={href === path ? 'page' : undefined}>{label}</a>)}
@@ -87,7 +89,7 @@ export function VietnameseSiteHeader({ path, alternates }: SitePathProps) {
             <summary>Tiếng Việt <ChevronDown size={15} aria-hidden="true" /></summary>
             <nav aria-label="Ngôn ngữ của trang" className="vi-site-panel"><LanguageLinks path={path} alternates={alternates} /></nav>
           </details>
-          <details className="vi-site-menu vi-site-navigation min-[1360px]:hidden" name="vi-site-header-menu">
+          <details className="vi-site-menu vi-site-navigation min-[1440px]:hidden" name="vi-site-header-menu">
             <summary aria-label="Menu chính"><span>Mục lục</span><Menu size={18} aria-hidden="true" /></summary>
             <nav className="vi-site-panel" aria-label="Điều hướng trên điện thoại">
               {siteLinks.map(([label, href]) => <a className={linkClass} href={href} key={href} aria-current={href === path ? 'page' : undefined}>{label}</a>)}

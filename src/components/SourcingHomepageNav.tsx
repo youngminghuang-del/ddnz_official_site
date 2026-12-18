@@ -17,6 +17,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ChevronDown, Globe2, Menu, X } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import type { Language } from '../i18n/translations';
+import {toolPath,nav as toolNav,labels as toolLabels} from '../features/landed-cost/links.mjs';
 import { freightServiceLinks, freightServiceNavigationLabels } from '../config/freightNavigation';
 import FreightDestinationDirectory from './FreightDestinationDirectory';
 import { buildQuoteHref } from '../lib/quoteLinks';
@@ -261,6 +262,7 @@ export default function SourcingHomepageNav({
   const nativeNav = native ? eastAsiaHomeNav[native] : undefined;
   const serviceLabels = serviceNavigationLabels[language];
   const labels = {...navLabels[language], services: serviceLabels.heading, ...nativeNav};
+  const toolLocale = native || language;
   const freightServices = freightServiceLinks(language).map(service => native ? {
     to:eastAsiaHomePath(native,service.to), label:eastAsia?.labelFor(service.to) ?? service.label,
   } : service);
@@ -511,6 +513,7 @@ export default function SourcingHomepageNav({
                 {freightServices.map(({ to, label }) => (
                   <DropdownLink key={to} onNavigate={closeDesktopDropdown} to={to}>{label}</DropdownLink>
                 ))}
+                <a href={toolPath(toolLocale)} data-native-navigation className="block rounded-lg px-3 py-2 text-sm font-semibold text-purple-900 hover:bg-purple-50">{toolLabels[toolLocale]}</a>
                 <DropdownLink onNavigate={closeDesktopDropdown} to={freightQuoteHref}>{freightQuoteText}</DropdownLink>
               </div>
               <div className="border-l border-slate-200 pl-2 rtl:border-l-0 rtl:border-r rtl:pl-0 rtl:pr-2">
@@ -531,6 +534,7 @@ export default function SourcingHomepageNav({
           >
             {labels.process}
           </Link>
+          <a href={toolPath(toolLocale)} data-native-navigation title={toolLabels[toolLocale]} className={`${native ? "hidden min-[1440px]:inline-flex" : compactDesktop ? "inline-flex" : language === "pt" ? "hidden" : "hidden min-[1650px]:inline-flex"} whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold hover:text-purple-900`}>{toolNav[toolLocale]}</a>
           <a
             onClick={closeDesktopDropdown}
             data-native-navigation
@@ -656,6 +660,7 @@ export default function SourcingHomepageNav({
             </div>
             <Link onClick={closeMobile} aria-current={isProcessPage ? 'page' : undefined} className={`rounded-lg px-3 py-3 font-semibold ${isProcessPage ? 'bg-[var(--ddnz-purple-soft)] text-[var(--ddnz-purple-strong)]' : 'text-[var(--ddnz-ink)] hover:bg-[var(--ddnz-purple-soft)]'}`} to={processPath}>{labels.process}</Link>
             <Link onClick={closeMobile} className="rounded-lg px-3 py-3 font-semibold text-[var(--ddnz-ink)]" to={localizedPath('/about/')}>{nativeNav?.about ?? aboutCopy[language].nav}</Link>
+            <a href={toolPath(toolLocale)} data-native-navigation className="block rounded-lg px-3 py-3 font-semibold text-purple-900">{toolLabels[toolLocale]}</a>
             <a onClick={closeMobile} data-native-navigation aria-current={isInsightsPage ? 'page' : undefined} className={`rounded-lg px-3 py-3 font-semibold ${isInsightsPage ? 'bg-[var(--ddnz-purple-soft)] text-[var(--ddnz-purple-strong)]' : 'text-[var(--ddnz-ink)] hover:bg-[var(--ddnz-purple-soft)]'}`} href={localizedPath('/insights')}>{labels.insights}</a>
             <Link onClick={closeMobile} className="mt-2 inline-flex min-h-12 items-center justify-center rounded-lg bg-[var(--ddnz-action)] px-5 font-bold text-white" to={quoteHref}>{quoteLabel}</Link>
           </div>

@@ -1,3 +1,4 @@
+import {buildLandedCost, languages as costLanguages} from './build-landed-cost.mjs';
 import { eastAsiaHomeHead } from '../src/features/east-asia-site/homeCopy';
 import { getUsLane, usLaneAlternates, usLaneForPath, usLanePaths } from '../src/features/freight/us-lanes/usLanes';
 import { usLaneLocales, usLocalePath } from '../src/features/freight/us-lanes/routes.mjs';
@@ -2551,13 +2552,15 @@ function run() {
     });
   });
 
+  
+  xml += buildLandedCost(distDir);
   xml += '\n</urlset>\n';
 
   // Write to both public/ and dist/
   const publicDir = path.resolve(process.cwd(), 'public');
   fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), xml, 'utf-8');
   fs.writeFileSync(path.join(distDir, 'sitemap.xml'), xml, 'utf-8');
-  const urlCount = allPaths.reduce((total, entry) => total + (entry.languages || languages).length, 0);
+  const urlCount = Object.keys(costLanguages).length + allPaths.reduce((total, entry) => total + (entry.languages || languages).length, 0);
   console.log(`✅ Dynamically generated sitemap.xml (with ${urlCount} URLs) at public/sitemap.xml and dist/sitemap.xml`);
 
   // Generate optimized robots.txt

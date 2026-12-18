@@ -23,6 +23,7 @@ import AboutProfiles, { AboutProfileHero } from '../company-identity/AboutProfil
 import { ddpQuote, NativeDdpBuyerGuide } from '../freight/DdpBuyerGuide';
 import { siteLabels } from './labels';
 
+import {toolPath,nav as costNav} from '../landed-cost/links.mjs';
 const primary = ['/','/products/','/sourcing-services/','/services/sea-freight/','/insights/'];
 const serviceGroups = [
   ['/about/','/how-we-work/','/products/','/insights/'],
@@ -83,12 +84,12 @@ export default function EastAsiaSiteContent({base,locale}: {base:string;locale:S
     <SiteHeaderFrame language={locale}>
       <div className="east-site-header">
         <a href={eastAsiaSitePath(locale,'/')} aria-label={'DDNZ Global · '+c.home}><DdnzBrand/></a>
-        <nav className="east-site-main-nav" aria-label={c.navigation}>{linkNav(primary)}</nav>
+        <nav className="east-site-main-nav" aria-label={c.navigation}>{linkNav(primary)}<a href={toolPath(locale)} data-native-navigation>{costNav[locale]}</a></nav>
         <div className="east-site-header-actions">
           <details name="east-site-navigation"><summary><Globe2 size={16} aria-hidden="true"/>{eastAsiaLanguageNames[locale]}</summary>
             <nav aria-label={c.language}><SiteLanguageOptions base={base} locale={locale}/></nav></details>
           <details name="east-site-navigation" className="east-site-mobile-menu"><summary aria-label={c.navigation}><Menu size={21} aria-hidden="true"/></summary>
-            <nav aria-label={c.navigation}>{linkNav([...primary,'/about/','/how-we-work/','/get-a-quote/'])}</nav></details>
+            <nav aria-label={c.navigation}>{linkNav([...primary,'/about/','/how-we-work/','/get-a-quote/'])}<a href={toolPath(locale)} data-native-navigation>{costNav[locale]}</a></nav></details>
         </div>
       </div>
       {(base.startsWith('/services/') || geo || card.freight) && <FreightExecutorRibbon label={c.ribbon}/>}

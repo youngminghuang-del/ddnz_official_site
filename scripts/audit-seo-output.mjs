@@ -1,3 +1,4 @@
+import { toolPath, languages as costLanguages } from '../src/features/landed-cost/links.mjs';
 import { eastAsiaSiteBases, eastAsiaSitePath } from '../src/features/east-asia-site/routes.mjs';
 import { lanePaths, usLaneRoute, usLocalePath } from '../src/features/freight/us-lanes/routes.mjs';
 import { isVietnameseReleaseEnabled, vietnameseImplementedRoutes } from '../src/features/vietnamese-preview/routes.mjs';
@@ -90,6 +91,14 @@ verifyLanguageGroups(['/th/shipping-from-china-to-chicago/'], 'th', true, thaiAl
 verifyLanguageGroups(['/vi/shipping-from-china-to-chicago/'], 'vi', true, vietnameseAlternates);
 verifyLanguageGroups(Object.values(lanePaths).map(path => usLocalePath('th', path)), 'th', true, thaiAlternates);
 verifyLanguageGroups(Object.values(lanePaths).map(path => usLocalePath('vi', path)), 'vi', true, vietnameseAlternates);
+for (const l of Object.keys(costLanguages)) {
+  requiredStaticH1Paths.add(toolPath(l));
+  const group = alternateEntries.get('https://www.ddnzglobal.com'+toolPath(l));
+  if (group?.[l] !== 'https://www.ddnzglobal.com'+toolPath(l) || Object.keys(group).length !== 13)
+    failures.push('Missing landed-cost alternate for '+l);
+}
+verifyLanguageGroups([toolPath('th')], 'th', true, thaiAlternates);
+verifyLanguageGroups([toolPath('vi')], 'vi', true, vietnameseAlternates);
 const nativeEastAsiaPaths = ['/ja/shipping-from-china-to-japan/', '/ko/shipping-from-china-to-south-korea/'];
 verifyLanguageGroups(nativeEastAsiaPaths.slice(0, 1), 'ja', true, eastAsiaAlternates);
 verifyLanguageGroups(nativeEastAsiaPaths.slice(1), 'ko', true, eastAsiaAlternates);

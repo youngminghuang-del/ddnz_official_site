@@ -3,6 +3,7 @@ import { quoteLinkProps } from '../../lib/quoteLinkPolicy.mjs';
 import { FreightEditorialPhoto, FreightSectionMark } from './FreightSectionVisual';
 import { lclDdpCopy } from './lclDdpCopy';
 import { localePrefix } from './locales/index.mjs';
+import {toolPath,labels as costLabels} from '../landed-cost/links.mjs';
 import ddpBuyerCopy from './locales/ddp-buyer.json';
 
 export type DdpLocale = keyof typeof ddpBuyerCopy;
@@ -97,6 +98,7 @@ export function DdpQuoteGuide({ locale }: { locale: DdpLocale }) {
     <section className={sectionClass} id="ddp-quote-guide">
       <h2><FreightSectionMark icon={ReceiptText} />{quote[0]}</h2>
       <p className="freight-intro">{quote[1]}</p>
+      <p className="my-4"><a href={toolPath(locale)} data-native-navigation className="inline-flex min-h-11 items-center font-bold text-purple-900 underline underline-offset-4">{costLabels[locale]} ↗</a></p>
       <div className="freight-guide-layout">
         <div>
           <dl className="freight-intent-rows">

@@ -421,11 +421,13 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
   const utmCampaign = attribution.utm_campaign || '';
   const utmContent = attribution.utm_content || '';
 
+  const calculatorEntry = isQuotePage && attributionParams.has('_ddnz_handoff')
+    && attributionParams.get('entryPage')?.endsWith('/tools/landed-cost-calculator/');
   const chicagoEntry = attributionParams.get('source') === 'international_country'
     && /^\/(?:zh-cn\/|fr\/|es\/|ru\/|ar\/|pt\/|tr\/|th\/|vi\/)?shipping-from-china-to-chicago\/$/.test(attributionParams.get('entryPage') ?? '');
   const entryLane = usLaneRoute(attributionParams.get('entryPage') ?? '');
   const usLaneEntry = Boolean(entryLane && leadSource === (entryLane.path === lanePaths.lax ? 'air_freight' : 'international_country'));
-  const supportsRouteContext = language === 'en' || language === 'zh' || chicagoEntry || usLaneEntry
+  const supportsRouteContext = calculatorEntry || language === 'en' || language === 'zh' || chicagoEntry || usLaneEntry
     || (language === 'pt' && attributionParams.get('source') === 'portugal_freight');
   const providedRoute = isQuotePage && (thai || vietnamese || supportsRouteContext) && attributionParams.get('freightRoute') === '1';
   const routeContext = providedRoute || ((thai || vietnamese) && isQuotePage);
@@ -759,7 +761,7 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
       setDeliveryScope('');
       setDeliveryEnabled(false);
       setDeliveryValues(emptyDeliveryAssessment());
-      if (notes === attributionParams.get('notes')) setNotes('');
+      if (!calculatorEntry && notes === attributionParams.get('notes')) setNotes('');
     }
     setSelectedService(service);
     // Tactile delay before auto-advancing to step 2 for unmatched friction-free UX!
@@ -774,7 +776,7 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
     if (type !== 'FCL') setContainerSize('');
     if (ddpRequested && type !== 'LCL') {
       setDeliveryValues(values => ({ ...values, terms: '' }));
-      if (notes === attributionParams.get('notes')) setNotes('');
+      if (!calculatorEntry && notes === attributionParams.get('notes')) setNotes('');
     }
   };
 
@@ -782,7 +784,7 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
     setDeliveryScope(scope);
     if (!scope || scope === 'terminal') {
       setDeliveryValues(values => ({ ...values, postcode: '', terms: ddpRequested ? '' : values.terms }));
-      if (ddpRequested && notes === attributionParams.get('notes')) setNotes('');
+      if (!calculatorEntry && ddpRequested && notes === attributionParams.get('notes')) setNotes('');
     }
   };
 
@@ -945,6 +947,14 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
                   </div>
                 </div>
 
+                {calculatorEntry && step <= 2 && (
+                  <label className="block mx-4 mt-4 text-sm font-semibold text-slate-700 sm:mx-8" data-calculator-brief>
+                    {readiness.notes}
+                    <textarea className="mt-2 w-full rounded-lg border border-slate-300 bg-white p-3 text-base font-normal"
+                      dir="auto" rows={4} maxLength={8000} value={notes}
+                      onChange={event => setNotes(event.target.value)} />
+                  </label>
+                )}
                 {/* Main animated multi-step container */}
                 <div className="p-4 sm:p-8 flex-1 flex flex-col justify-between overflow-hidden">
                   <AnimatePresence initial={false} custom={direction} mode="wait">
@@ -1242,7 +1252,7 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
 
                             {routeContext && <div className="w-full min-w-0 text-sm text-slate-700" data-freight-route-review>
                               <p className="break-words">{[
-                                ddpRequested ? routeCopy.ddp : shipmentType && routeCopy.shipmentLabels[shipmentType],
+                                ddpRequested ? (calculatorEntry ? 'DDP' : routeCopy.ddp) : shipmentType && routeCopy.shipmentLabels[shipmentType],
                                 containerSize && (containerSize === 'Other' ? routeCopy.other : containerSize),
                                 deliveryScope && routeCopy.scopeLabels[deliveryScope],
                                 postcodeInRoute && deliveryValues.postcode.trim() && routeCopy.postcode + ' · ' + deliveryValues.postcode.trim(),
