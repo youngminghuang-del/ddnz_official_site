@@ -107,7 +107,17 @@ function Calculator({locale,input,onChange,onAction}){
  {result.status==='complete'?<><dl><div><dt>{c('landed')}</dt><dd>{money(result.unitCost,locale,input.currency)}</dd></div><div><dt>{c('cash')}</dt><dd>{money(result.batchCost,locale,input.currency)}</dd></div><div><dt>{c('gross')}</dt><dd className={result.grossProfit<0?'ms-negative':''}>{money(result.grossProfit,locale,input.currency)}</dd></div><div><dt>{c('margin')}</dt><dd className={result.grossMargin<0?'ms-negative':''} data-testid="mobile-margin">{formatNumber(result.grossMargin,locale,1)}%</dd></div></dl><p>{c('marginNote')}</p></>:<p>{c(result.status==='below'?'below':'incomplete')}</p>}
  </div></div></section>;
 }
+function CaseInspectionExample(){
+ return <aside id="phone-case-rework" aria-labelledby="case-rework-title">
+  <p className="ms-eyebrow">Pre-shipment inspection · Türkiye</p>
+  <h2 id="case-rework-title">Why we held a batch of phone cases</h2>
+  <p>Our final check found defects in part of a mixed-model order. We stopped packing and set the affected cases aside. Once the buyer approved the remake, the factory replaced that batch in two days.</p>
+  <div><a href="/sourcing-services/inspection-quality-control/#service-case">Read the inspection case ↗</a>
+   <a href="#phone-case-enquiry-form">Go to enquiry ↓</a></div>
+ </aside>;
+}
 function Brief({draft,setDraft,locale,onPrivacy,onAction,pageId}){
+ const showCase=pageId==='cases'&&locale==='en';
  const c=tr(locale),id=useId(),[errors,setErrors]=useState({}),[status,setStatus]=useState('idle'),[production,setProduction]=useState(true),sending=useRef(false);
  useEffect(()=>setProduction(isProductionHost(currentHostname())),[]);
  useEffect(()=>{setStatus(s=>s==='submitting'?s:'idle')},[draft.rows.length,draft.inspectionChecks.join(',')]);
@@ -117,8 +127,8 @@ function Brief({draft,setDraft,locale,onPrivacy,onAction,pageId}){
  const err=key=>errors[key]?c(errors[key]):undefined;
  async function submit(e){e.preventDefault();if(sending.current)return;const next=validateMobileDraft(draft);setErrors(next);if(Object.keys(next).length){document.getElementById(id+'-'+Object.keys(next)[0])?.focus();return;}
   sending.current=true;setStatus('submitting');try{const r=await submitInquiry(payload);setStatus(r.mode==='preview'?'preview':'success');if(r.mode==='production')onAction('submit_success');}catch{setStatus('error');if(production)onAction('submit_error');}finally{sending.current=false;}}
- return <section className="ms-section ms-brief" id="buying-brief"><span id="rfq"/><div className="ms-section-head"><div><p className="ms-eyebrow">DDNZ / {formatNumber(draft.rows.length,locale)} {c('selected')}</p><h2>{copyFor(mixedCopy.title,locale)}</h2><p>{c('briefIntro')}</p><p>{copyFor(mixedCopy.scope,locale)}</p></div></div>
- <form noValidate onSubmit={submit}><fieldset disabled={status==='submitting'}>
+ return <section className="ms-section ms-brief" id="buying-brief"><span id="rfq"/>{showCase && <CaseInspectionExample/>}<div className="ms-section-head"><div><p className="ms-eyebrow">DDNZ / {formatNumber(draft.rows.length,locale)} {c('selected')}</p><h2>{copyFor(mixedCopy.title,locale)}</h2><p>{c('briefIntro')}</p><p>{copyFor(mixedCopy.scope,locale)}</p></div></div>
+ <form id={showCase?'phone-case-enquiry-form':undefined} noValidate onSubmit={submit}><fieldset disabled={status==='submitting'}>
  <div className="ms-brief-rows" id={id+'-rows'} tabIndex="-1">{draft.rows.length===0&&draft.inspectionChecks.length>0?<p>{copyFor(inspectionCopy.inspectionOnly,locale)}</p>:draft.rows.length===0?<p>{c('empty')} <a href={pageId==='compare'?link('cases',locale)+'#collection':'#collection'}>{c('range')} ↑</a></p>:draft.rows.map(row=>{const p=productById(row.id);return <div className="ms-brief-row" key={rowKey(row)} data-brief-style={row.id}><div className="ms-brief-style"><img src={displayProductImage(p)} alt={copyFor(p.name,locale)} width="90" height="90" loading="lazy"/><strong>{p.code} · {copyFor(p.name,locale)}</strong><button type="button" className="ms-text-button" onClick={()=>{setDraft(d=>({...d,rows:d.rows.filter(r=>rowKey(r)!==rowKey(row))}));onAction('remove_style');setStatus('idle');}} aria-label={c('remove')+' '+copyFor(p.name,locale)}>{c('remove')}</button></div>
  <Field id={id+'-'+rowKey(row)+'-quantity'} label={c('quantity')} value={row.quantity} onChange={v=>rowChange(row,'quantity',v)} inputMode="numeric" error={err(rowKey(row)+'-quantity')} required/>
  <Field id={id+'-'+rowKey(row)+'-model'} label={p.group==='power'?copyFor({en:'Plug / output / cable length',es:'Enchufe / potencia / longitud',ar:'القابس / القدرة / طول الكابل'},locale):c('model')} value={row.model} onChange={v=>rowChange(row,'model',v)} error={err(rowKey(row)+'-model')} required={['cases','film','power'].includes(p.group)}/>
@@ -149,7 +159,7 @@ export default function MobileContent({pageId='cases',locale='en',onPrivacy=()=>
  const add=id=>{if(draft.rows.some(r=>r.id===id)){document.getElementById('buying-brief')?.scrollIntoView({behavior:'smooth'});return;}if(draft.rows.length>=100)return;const p=productById(id);setDraft(d=>({...d,rows:[...d.rows,{id,quantity:String(p.addQty||p.tiers?.[0][0]||100),model:p.group==='power'?p.sourceRecord.model:'',colours:''}]}));onAction('add_style');};
  return <main id={['th','vi'].includes(locale)?'main-content':undefined} className={'ms-page ms-'+pageId} lang={locale} dir={locale==='ar'?'rtl':'ltr'}>
  {locale==='th' ? <ThaiBreadcrumbs route={link(pageId,locale)} className="ms-breadcrumbs"/> : <nav className="ms-breadcrumbs" aria-label={c('home')}><a href={locale==='en'?'/':`/${locale==='zh'?'zh-cn':locale}/`}>{c('home')}</a><span>/</span><a href={mobileProductPath('/products',locale)}>{c('products')}</a>{pageId!=='hub'&&<><span>/</span><a href={link('hub',locale)}>{c('hub')}</a></>}<span>/</span><span aria-current="page">{c(pageId)}</span></nav>}
- <section className={'ms-hero'+(['hub','cases','straps'].includes(pageId)?' catalogue-hero':'')}><div><p className="ms-eyebrow">{pageId==='hub'&&locale==='en'?'DDNZ / FACTORY MANUFACTURING & EXPORT':copyFor(page.eyebrow,locale)}</p><h1>{pageId==='straps' && locale==='en'?'Wholesale Phone Lanyards, Straps & Charms from China':copyFor(pageId==='hub'?accessoryCopy.heroHeading:page.heading,locale)}</h1><p className="ms-lead">{copyFor(pageId==='hub'?accessoryCopy.heroIntro:page.intro,locale)}</p><div className="ms-actions"><a className="ms-button" href={pageId==='hub'?'#buying-brief':pageId==='compare'?'#price-comparison':'#collection'}>{pageId==='hub'?(locale==='en'?'Request a factory quote':copyFor({en:'Build my sourcing request',es:'Solicitar cotización de fábrica',ar:'إعداد طلب التوريد'},locale)):pageId==='straps' && locale==='en'?'Browse styles and MOQ':c(pageId==='compare'?'comparison':'range')}<span aria-hidden="true">↓</span></a><a href={pageId==='hub'?'#categories':'#buying-brief'} className="ms-secondary">{pageId==='hub'?copyFor(accessoryCopy.browse,locale):pageId==='cases'?factoryCopy.quote:c('brief')} ↗</a></div>
+ <section className={'ms-hero'+(['hub','cases','straps'].includes(pageId)?' catalogue-hero':'')}><div><p className="ms-eyebrow">{pageId==='hub'&&locale==='en'?'DDNZ / FACTORY MANUFACTURING & EXPORT':copyFor(page.eyebrow,locale)}</p><h1>{pageId==='straps' && locale==='en'?'Wholesale Phone Lanyards, Straps & Charms from China':copyFor(pageId==='hub'?accessoryCopy.heroHeading:page.heading,locale)}</h1><p className="ms-lead">{copyFor(pageId==='hub'?accessoryCopy.heroIntro:page.intro,locale)}</p><div className="ms-actions"><a className="ms-button" href={pageId==='cases' && locale==='en'?'#case-materials':pageId==='hub'?'#buying-brief':pageId==='compare'?'#price-comparison':'#collection'}>{pageId==='hub'?(locale==='en'?'Request a factory quote':copyFor({en:'Build my sourcing request',es:'Solicitar cotización de fábrica',ar:'إعداد طلب التوريد'},locale)):(pageId==='cases'||pageId==='straps') && locale==='en'?(pageId==='cases'?'Styles & MOQ':'Browse styles and MOQ'):c(pageId==='compare'?'comparison':'range')}<span aria-hidden="true">↓</span></a><a href={pageId==='hub'?'#categories':'#buying-brief'} className="ms-secondary">{pageId==='hub'?copyFor(accessoryCopy.browse,locale):pageId==='cases'?(locale==='en'?'Get a quote':factoryCopy.quote):c('brief')} ↗</a></div>
  {pageId === 'hub' && locale === 'en' && <p className="ms-lead">
    For a mixed order, list the accessory categories, compatible device models, quantities per item and packaging requirements.
  </p>}
@@ -203,7 +213,8 @@ export default function MobileContent({pageId='cases',locale='en',onPrivacy=()=>
  {pageId==='cases'&&<div onClick={event=>{
    if(!['en','vi'].includes(locale)||filter==='all'||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
    const anchor=event.target.closest('a[href^="#style-"]');
-   if(anchor&&!document.getElementById(anchor.hash.slice(1)))flushSync(()=>setFilter('all'));
+   const showAll=locale==='en' && event.target.closest('a[href="#collection"]');
+   if(showAll || (anchor && !document.getElementById(anchor.hash.slice(1)))) flushSync(()=>setFilter('all'));
  }} dangerouslySetInnerHTML={{__html:locale==='en'?renderCaseEntry():renderLocalizedEntry('cases',locale)}}/>}
  {pageId==='cases'&&<CaseFactoryScope locale={locale}/>}
  {pageId === 'cases' && locale === 'pt' && (

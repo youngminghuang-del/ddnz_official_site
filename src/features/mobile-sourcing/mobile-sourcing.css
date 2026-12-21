@@ -95,3 +95,18 @@
     text-overflow: ellipsis;
   }
 }
+
+.ms-cases #phone-case-rework,.ms-cases #phone-case-enquiry-form {scroll-margin-top:108px}
+.ms-cases #phone-case-rework {background:white;padding:clamp(16px,3vw,28px);border-radius:10px;margin-bottom:28px;border:1px solid var(--ddnz-brand-line)}
+.ms-cases #phone-case-rework h2 {font-size:clamp(21px,2.2vw,29px);margin:8px 0 12px;letter-spacing:-.02em}
+.ms-cases #phone-case-rework p:not(.ms-eyebrow) {font-size:16px;line-height:1.55;max-width:78ch}
+.ms-cases #phone-case-rework div {display:flex;flex-wrap:wrap;gap:0 24px;margin-top:8px}
+.ms-cases #phone-case-rework a {display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--ms-purple);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px) {
+  .ms-cases[lang="en"] .ms-hero .ms-actions {display:flex;flex-direction:row;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:18px}
+  .ms-cases[lang="en"] .ms-hero .ms-actions a {width:auto;min-height:46px;font-size:15px}
+  .ms-cases[lang="en"] .ms-hero .ms-button {padding-inline:14px}
+  .ms-cases[lang="en"] .ms-hero .ms-eyebrow {font-size:12px;letter-spacing:.08em}
+  .ms-cases[lang="en"] .ms-hero h1 {font-size:32px;line-height:1.12;margin:14px 0}
+  .ms-cases[lang="en"] .ms-hero .ms-lead {font-size:16px;line-height:1.55;margin:14px 0}
+}
