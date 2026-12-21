@@ -946,6 +946,31 @@
         "image-packing": "ภาพถ่ายการแพ็กเสื้อผ้าลงถุง",
         "image-warehouse": "ภาพถ่ายการคัดแยกพัสดุในคลังลาดกระบัง กรุงเทพฯ"
       }
+    },
+    {
+      "slug": "guangzhou-yongfu-branded-auto-parts-thailand-lcl",
+      "canonical": "https://www.ddnzglobal.com/th/blog/guangzhou-yongfu-branded-auto-parts-thailand-lcl/",
+      "language": "th",
+      "notion_page_id": "43deac33-2618-810a-a062-faa34cff263c",
+      "release_file": "src/data/guangzhouYongfuBrandedAutoPartsThailandRelease.json",
+      "schema_file": "src/data/guangzhou-yongfu-branded-auto-parts-thailand-lcl-schema.json",
+      "reviewer": "Huang Matthew",
+      "editorial_datetime": "2026-12-20T18:00:00+08:00",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/guangzhou-yongfu-branded-auto-parts-thailand-lcl/jinyongfu-auto-parts-market.jpg",
+      "images": [
+        "/images/posts/guangzhou-yongfu-branded-auto-parts-thailand-lcl/jinyongfu-auto-parts-market.jpg",
+        "/images/posts/guangzhou-yongfu-branded-auto-parts-thailand-lcl/branded-wiper-blades-retail-box.jpg",
+        "/images/posts/guangzhou-yongfu-branded-auto-parts-thailand-lcl/cabin-filter-plain-carton.jpg"
+      ],
+      "faq_count": 3,
+      "item_list_count": 4,
+      "image_captions": {
+        "image-cover": "ทางเข้าตลาดอะไหล่รถยนต์จินหย่งฝู ถนนหย่งฝู กว่างโจว",
+        "image-wiper": "ภาพถ่ายใบปัดน้ำฝนและกล่องขายปลีก เห็นยี่ห้อ รหัสรุ่น และบาร์โค้ดบนกล่อง",
+        "image-filter": "ภาพถ่ายไส้กรองแอร์รถยนต์และกล่องกระดาษเรียบ"
+      }
     }
   ]
 }

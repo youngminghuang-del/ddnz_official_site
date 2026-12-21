@@ -1,5 +1,6 @@
 import { articleRoutePath, normalizeArticleLocale } from '../../lib/notionArticleRouting';
 import type { BlogPost } from '../../types/content';
+import guangzhouYongfuBrandedAutoPartsThailandRelease from '../../data/guangzhouYongfuBrandedAutoPartsThailandRelease.json';
 import foshanNanzhuangTilesThailandRelease from '../../data/foshanNanzhuangTilesThailandRelease.json';
 import { articleTopic, type DiscoveryTopic } from './articleTopics';
 
@@ -34,7 +35,7 @@ export function listingArticles(source: SourceArticle[]): ListingArticle[] {
     summary: article.summary || '',
     topic: articleTopic(article.category, article.slug),
     language: normalizeArticleLocale(article.language),
-    date: article.slug === foshanNanzhuangTilesThailandRelease.slug ? foshanNanzhuangTilesThailandRelease.editorialDate : article.date,
+    date: article.slug === guangzhouYongfuBrandedAutoPartsThailandRelease.slug ? guangzhouYongfuBrandedAutoPartsThailandRelease.editorialDatetime : article.slug === foshanNanzhuangTilesThailandRelease.slug ? foshanNanzhuangTilesThailandRelease.editorialDate : article.date,
     image: localCover(article.listingThumbnailUrl || article.thumbnailUrl || '') || undefined,
     srcset: article.listingThumbnailSrcSet,
   }));

@@ -1,0 +1,190 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-yongfu-branded-auto-parts-thailand-lcl/#webpage",
+      "name": "ส่งอะไหล่รถยนต์มีแบรนด์จากถนนหย่งฝู กว่างโจว มาไทย ต้องส่งอะไรให้เช็กราคาก่อน?",
+      "inLanguage": "th",
+      "description": "ส่งใบปัดน้ำฝนมีแบรนด์และไส้กรองแอร์จากถนนหย่งฝู กว่างโจว มาไทยแบบ LCL เช็กรูปสินค้า เลขอะไหล่ เอกสารแหล่งซื้อ และข้อมูลขอราคาส่งถึงร้านรวมภาษี",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-yongfu-branded-auto-parts-thailand-lcl/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-yongfu-branded-auto-parts-thailand-lcl/#article"
+      },
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Huang Matthew"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-yongfu-branded-auto-parts-thailand-lcl/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/th/blog/guangzhou-yongfu-branded-auto-parts-thailand-lcl/"
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-yongfu-branded-auto-parts-thailand-lcl/#article",
+      "headline": "ส่งอะไหล่รถยนต์มีแบรนด์จากถนนหย่งฝู กว่างโจว มาไทย ต้องส่งอะไรให้เช็กราคาก่อน?",
+      "alternativeHeadline": "ใบปัดน้ำฝนมีแบรนด์กับไส้กรองแอร์ไม่มีแบรนด์ ส่งถึงร้านเดียวกันในกรุงเทพฯ เช็กยี่ห้อ เลขอะไหล่ และหลักฐานแหล่งซื้อให้ตรงกับสินค้าแต่ละรายการ แล้วใช้ใบแพ็กกิ้งกับที่อยู่เต็มขอราคาส่งถึงร้านรวมภาษี",
+      "inLanguage": "th",
+      "description": "ส่งใบปัดน้ำฝนมีแบรนด์และไส้กรองแอร์จากถนนหย่งฝู กว่างโจว มาไทยแบบ LCL เช็กรูปสินค้า เลขอะไหล่ เอกสารแหล่งซื้อ และข้อมูลขอราคาส่งถึงร้านรวมภาษี",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-yongfu-branded-auto-parts-thailand-lcl/#webpage"
+      },
+      "citation": [
+        "https://yfqp.cpwlx.com/homepage/introduce/",
+        "https://www.dft.go.th/th-th/DFT-Service/Data-Service-Information/ProductMeasure-Import-Export/Detail-ProductMeasure-Import-Export/ArticleId/25279/StyleSheetWidget",
+        "https://www.customs.go.th/th/sea-cargo-import",
+        "https://www.tisi.go.th/website/standardlist/comp_thai/th",
+        "https://www.jdzj.com/shichang/sc_jyfqpc.html",
+        "https://www.ebay.co.uk/itm/186444135178",
+        "https://www.ebay.com/itm/325807737556"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-yongfu-branded-auto-parts-thailand-lcl/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-yongfu-branded-auto-parts-thailand-lcl/#image-wiper"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-yongfu-branded-auto-parts-thailand-lcl/#image-filter"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/th/blog/guangzhou-yongfu-branded-auto-parts-thailand-lcl/",
+      "datePublished": "2026-12-21T19:17:20+08:00",
+      "dateModified": "2026-12-21T19:17:20+08:00"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-yongfu-branded-auto-parts-thailand-lcl/#comparison-1",
+      "name": "ใบกำกับสินค้า ใบแพ็กกิ้ง และหลักฐานแหล่งซื้อต้องตรงกัน",
+      "numberOfItems": 4,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "รูปสินค้าและบรรจุภัณฑ์",
+          "description": "ตัวใบปัด ด้านหน้ากล่องขายปลีก และฉลากยี่ห้อกับเลขอะไหล่ · ตัวไส้กรอง กล่องขายปลีก และฉลากสเปก",
+          "url": "https://www.ddnzglobal.com/th/blog/guangzhou-yongfu-branded-auto-parts-thailand-lcl/#comparison-1-row-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ใบกำกับสินค้า (CI)",
+          "description": "ชื่อสินค้า ยี่ห้อ เลขอะไหล่ จำนวน หน่วย ราคาซื้อจริงต่อหน่วย และยอดรวม · ชื่อสินค้า ระบุว่าไม่มีแบรนด์ รุ่นหรือสเปก จำนวน หน่วย ราคาซื้อจริงต่อหน่วย และยอดรวม",
+          "url": "https://www.ddnzglobal.com/th/blog/guangzhou-yongfu-branded-auto-parts-thailand-lcl/#comparison-1-row-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "รายการบรรจุหีบห่อ (PL)",
+          "description": "ใช้เลขลัง เช่น W01–W04 ระบุรุ่น จำนวนชิ้น ขนาดภายนอก และน้ำหนักรวมของแต่ละลัง · ใช้เลขลัง เช่น F01–F02 ระบุจำนวนชิ้น ขนาดภายนอก และน้ำหนักรวมของแต่ละลัง",
+          "url": "https://www.ddnzglobal.com/th/blog/guangzhou-yongfu-branded-auto-parts-thailand-lcl/#comparison-1-row-3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "หลักฐานแหล่งซื้อ",
+          "description": "ขอใบกำกับหรือใบส่งของจากต้นทางที่โยงกับล็อตนี้ แนบหนังสืออนุญาตใช้แบรนด์ถ้ามี · เก็บใบกำกับจากร้านและรายการส่งของที่ระบุชื่อสินค้าและรุ่นตรงกัน",
+          "url": "https://www.ddnzglobal.com/th/blog/guangzhou-yongfu-branded-auto-parts-thailand-lcl/#comparison-1-row-4"
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-yongfu-branded-auto-parts-thailand-lcl/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/guangzhou-yongfu-branded-auto-parts-thailand-lcl/jinyongfu-auto-parts-market.jpg",
+      "description": "ทางเข้าตลาดอะไหล่รถยนต์จินหย่งฝู เลขที่ 48 ถนนหย่งฝู กว่างโจว มีป้ายร้านอะไหล่และรถอยู่ด้านหน้า",
+      "caption": "ทางเข้าตลาดอะไหล่รถยนต์จินหย่งฝู ถนนหย่งฝู กว่างโจว",
+      "width": 795,
+      "height": 571,
+      "url": "https://www.ddnzglobal.com/images/posts/guangzhou-yongfu-branded-auto-parts-thailand-lcl/jinyongfu-auto-parts-market.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-yongfu-branded-auto-parts-thailand-lcl/#image-wiper",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/guangzhou-yongfu-branded-auto-parts-thailand-lcl/branded-wiper-blades-retail-box.jpg",
+      "description": "ใบปัดน้ำฝนสองชิ้นวางข้างกล่อง Bosch Aerotwin ที่เห็นรหัสรุ่น A863S และบาร์โค้ด",
+      "caption": "ภาพถ่ายใบปัดน้ำฝนและกล่องขายปลีก เห็นยี่ห้อ รหัสรุ่น และบาร์โค้ดบนกล่อง",
+      "width": 1200,
+      "height": 1200,
+      "url": "https://www.ddnzglobal.com/images/posts/guangzhou-yongfu-branded-auto-parts-thailand-lcl/branded-wiper-blades-retail-box.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-yongfu-branded-auto-parts-thailand-lcl/#image-filter",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/guangzhou-yongfu-branded-auto-parts-thailand-lcl/cabin-filter-plain-carton.jpg",
+      "description": "ไส้กรองแอร์รถยนต์แบบจีบสีเทากรอบขาววางข้างกล่องกระดาษสีน้ำตาลที่มีฉลากสีขาวด้านข้าง",
+      "caption": "ภาพถ่ายไส้กรองแอร์รถยนต์และกล่องกระดาษเรียบ",
+      "width": 960,
+      "height": 960,
+      "url": "https://www.ddnzglobal.com/images/posts/guangzhou-yongfu-branded-auto-parts-thailand-lcl/cabin-filter-plain-carton.jpg"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-yongfu-branded-auto-parts-thailand-lcl/#faq",
+      "inLanguage": "th",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ตัวใบปัดไม่มีโลโก้ แต่มียี่ห้อบนกล่องขายปลีก ต้องแจ้งไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ต้องแจ้ง ถ่ายด้านที่มียี่ห้อ ฉลากเลขอะไหล่ และตัวใบปัดส่งให้ DDNZ ตัวแทนจะดูตัวสินค้า กล่อง และหลักฐานแหล่งซื้อประกอบกัน"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ร้านบอกว่าเป็นของแท้ แต่มีแค่ใบกำกับที่ร้านออกเอง จองเรือได้เลยไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ส่งใบกำกับ รูปสินค้า และเลขอะไหล่มาให้เราเช็กก่อนว่าต้องขอใบส่งของจากต้นทางหรือหนังสืออนุญาตเพิ่มไหม รอให้ตัวแทนตอบเรื่องใบปัดก่อนจองเรือ"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "เช็กไส้กรองเรียบร้อยแล้ว เพิ่มใบปัดเข้าไปในราคาเดิมได้ไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ส่งข้อมูลใบปัดมาให้เราคิดราคาใหม่ได้ เมื่อเช็กว่าใบปัดรับได้และต้องใช้เอกสารอะไรแล้ว เราจะปรับราคาส่งถึงร้านตามจำนวนลัง ขนาด น้ำหนักรวม มูลค่าของทั้งสองรายการ และภาษีที่เกี่ยวข้อง"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/th/blog/guangzhou-yongfu-branded-auto-parts-thailand-lcl/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "บทความ",
+          "item": "https://www.ddnzglobal.com/th/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ส่งอะไหล่รถยนต์มีแบรนด์จากถนนหย่งฝู กว่างโจว มาไทย ต้องส่งอะไรให้เช็กราคาก่อน?",
+          "item": "https://www.ddnzglobal.com/th/blog/guangzhou-yongfu-branded-auto-parts-thailand-lcl/"
+        }
+      ]
+    }
+  ]
+}

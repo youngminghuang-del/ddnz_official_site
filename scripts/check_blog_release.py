@@ -86,6 +86,12 @@ def check(root,dist=None,slug=None):
     assert release.get('editorialDate') == date and re.fullmatch(r'\d{4}-\d{2}-\d{2}', date), 'Editorial date mismatch'
     marker = r'<time\b[^>]*datetime="' + re.escape(date) + r'"[^>]*>[^<]+</time>'
     assert len(re.findall(marker, source, re.I)) == 1, 'Editorial date must appear once on the live template'
+   if e.get('editorial_datetime'):
+    timestamp = e['editorial_datetime']
+    assert release.get('editorialDatetime') == timestamp and zoned(timestamp), 'Editorial timestamp mismatch'
+    marker = r'<time\b[^>]*datetime="' + re.escape(timestamp) + r'"[^>]*>([^<]+)</time>'
+    shown = re.findall(marker, source, re.I)
+    assert len(shown) == 1 and timestamp[11:16] in shown[0], 'Editorial timestamp must appear once on the live template'
    assert page.published_time==a['datePublished'], 'Rendered publication metadata differs from schema'
    if 'date' in matching: assert matching['date']==a['datePublished'], 'CMS display date differs from schema'
    for q in faq:
