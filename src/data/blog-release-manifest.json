@@ -922,6 +922,30 @@
         "image-pallets": "ภาพถ่ายพาเลตกระเบื้องติดฉลากก่อนส่งออกจากฝอซาน",
         "image-unloading": "ภาพถ่ายรถยกติดรถบรรทุกขนพาเลตที่หน้างาน"
       }
+    },
+    {
+      "slug": "dongguan-humen-womenswear-thailand-lcl-named-importer",
+      "canonical": "https://www.ddnzglobal.com/th/blog/dongguan-humen-womenswear-thailand-lcl-named-importer/",
+      "language": "th",
+      "notion_page_id": "43deac33-2618-8124-aab2-e0f766bde143",
+      "release_file": "src/data/dongguanHumenWomenswearThailandRelease.json",
+      "schema_file": "src/data/dongguan-humen-womenswear-thailand-lcl-named-importer-schema.json",
+      "reviewer": "QI YANG",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/dongguan-humen-womenswear-thailand-lcl-named-importer/humen-fumin-market-archive.jpg",
+      "images": [
+        "/images/posts/dongguan-humen-womenswear-thailand-lcl-named-importer/humen-fumin-market-archive.jpg",
+        "/images/posts/dongguan-humen-womenswear-thailand-lcl-named-importer/dongguan-garment-packing.jpg",
+        "/images/posts/dongguan-humen-womenswear-thailand-lcl-named-importer/lat-krabang-warehouse-sorting.webp"
+      ],
+      "faq_count": 3,
+      "item_list_count": 4,
+      "image_captions": {
+        "image-cover": "ภาพเก่าบริเวณตลาดฝูหมิน หูเหมิน · ภาพโดย Chen Derong",
+        "image-packing": "ภาพถ่ายการแพ็กเสื้อผ้าลงถุง",
+        "image-warehouse": "ภาพถ่ายการคัดแยกพัสดุในคลังลาดกระบัง กรุงเทพฯ"
+      }
     }
   ]
 }

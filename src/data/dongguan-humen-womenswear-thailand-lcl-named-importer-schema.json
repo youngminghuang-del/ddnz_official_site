@@ -1,0 +1,191 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/th/blog/dongguan-humen-womenswear-thailand-lcl-named-importer/#webpage",
+      "name": "ส่งเสื้อผ้าสตรีจากหูเหมิน ตงกวน มาไทยแบบ LCL ใช้ชื่อบริษัทตัวเองนำเข้า ขอราคาส่งถึงที่รวมภาษีอย่างไร?",
+      "inLanguage": "th",
+      "description": "ส่งเสื้อผ้าสตรีจากหูเหมินถึงคลังลาดกระบังแบบ LCL เทียบราคาส่งถึงที่รวมภาษี เช็กชื่อผู้นำเข้า ผู้จ่ายภาษี และเอกสารให้ฝ่ายบัญชี",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/th/blog/dongguan-humen-womenswear-thailand-lcl-named-importer/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/th/blog/dongguan-humen-womenswear-thailand-lcl-named-importer/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/th/blog/dongguan-humen-womenswear-thailand-lcl-named-importer/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/th/blog/dongguan-humen-womenswear-thailand-lcl-named-importer/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "QI YANG"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/th/blog/dongguan-humen-womenswear-thailand-lcl-named-importer/#article",
+      "headline": "ส่งเสื้อผ้าสตรีจากหูเหมิน ตงกวน มาไทยแบบ LCL ใช้ชื่อบริษัทตัวเองนำเข้า ขอราคาส่งถึงที่รวมภาษีอย่างไร?",
+      "alternativeHeadline": "เสื้อผ้าล็อตเดียวกันส่งถึงคลังลาดกระบัง กรุงเทพฯ ก่อนเทียบราคา ให้ตกลงว่าใครเป็นผู้นำเข้า จ่ายภาษีอย่างไร และฝ่ายบัญชีจะได้เอกสารอะไรบ้าง",
+      "inLanguage": "th",
+      "description": "ส่งเสื้อผ้าสตรีจากหูเหมินถึงคลังลาดกระบังแบบ LCL เทียบราคาส่งถึงที่รวมภาษี เช็กชื่อผู้นำเข้า ผู้จ่ายภาษี และเอกสารให้ฝ่ายบัญชี",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/th/blog/dongguan-humen-womenswear-thailand-lcl-named-importer/#webpage"
+      },
+      "citation": [
+        "https://fipc.dg.gov.cn/tzdt/dgxw/content/post_4363231.html",
+        "https://lcpcb.customs.go.th/th/import-procedures",
+        "https://www.customs.go.th/th/customs-broker-broker-license",
+        "https://www.rd.go.th/english/37741.html",
+        "https://www.ddnzglobal.com/th/shipping-from-china-to-thailand/",
+        "https://static.nfnews.com/content/202411/21/c10272130.html?enterColumnId=653",
+        "https://www.lezhougarment.com/our-service/sample-mass-production/",
+        "https://www.spu.ac.th/fac/logistics/deklas-mycloud-ep-2/"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/dongguan-humen-womenswear-thailand-lcl-named-importer/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/dongguan-humen-womenswear-thailand-lcl-named-importer/#image-packing"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/th/blog/dongguan-humen-womenswear-thailand-lcl-named-importer/#image-warehouse"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/th/blog/dongguan-humen-womenswear-thailand-lcl-named-importer/",
+      "datePublished": "2026-12-21T16:14:11+08:00",
+      "dateModified": "2026-12-21T16:14:11+08:00"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/th/blog/dongguan-humen-womenswear-thailand-lcl-named-importer/#comparison-1",
+      "name": "เทียบสองใบเสนอราคาจากสินค้าและที่อยู่เดียวกัน",
+      "numberOfItems": 4,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ชื่อที่ใช้ยื่นใบขน",
+          "description": "ระบุชื่อบริษัทผู้ซื้อตามทะเบียนและเลขประจำตัวผู้เสียภาษี ตัวแทนทำตามที่ผู้ซื้อมอบอำนาจ · ให้ผู้เสนอราคาระบุบริษัทที่จะเป็นผู้นำเข้าและผู้ที่จะยื่นใบขนจริง",
+          "url": "https://www.ddnzglobal.com/th/blog/dongguan-humen-womenswear-thailand-lcl-named-importer/#comparison-1-row-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "อากรขาเข้าและภาษีมูลค่าเพิ่มนำเข้า",
+          "description": "ตกลงว่าผู้ซื้อจ่ายตรงหรือตัวแทนสำรองจ่ายตามที่ตกลงเป็นลายลักษณ์อักษร พร้อมระบุรายการในใบเสนอราคา · ให้ระบุว่าภาษีรายการใดอยู่ในราคารวม และจะจัดการส่วนต่างจากยอดที่ชำระจริงอย่างไร",
+          "url": "https://www.ddnzglobal.com/th/blog/dongguan-humen-womenswear-thailand-lcl-named-importer/#comparison-1-row-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "เอกสารที่ฝ่ายบัญชีจะได้รับ",
+          "description": "ระบุใบขนสินค้าขาเข้า ใบเสร็จชำระภาษี วิธีรับเอกสาร และชื่อที่จะปรากฏไว้ล่วงหน้า · ขอรายการเอกสารและชื่อที่จะปรากฏ แล้วให้ฝ่ายบัญชีตรวจว่าตรงกับที่ต้องใช้ไหม",
+          "url": "https://www.ddnzglobal.com/th/blog/dongguan-humen-womenswear-thailand-lcl-named-importer/#comparison-1-row-3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "การส่งถึงลาดกระบัง",
+          "description": "ใช้ที่อยู่เดียวกัน ระบุจุดส่งมอบและผู้ขนลง · คิดราคาจากที่อยู่และเงื่อนไขส่งมอบเดียวกัน",
+          "url": "https://www.ddnzglobal.com/th/blog/dongguan-humen-womenswear-thailand-lcl-named-importer/#comparison-1-row-4"
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/dongguan-humen-womenswear-thailand-lcl-named-importer/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/dongguan-humen-womenswear-thailand-lcl-named-importer/humen-fumin-market-archive.jpg",
+      "description": "ผู้คนเดินผ่านป้ายร้านเสื้อผ้ารอบตลาดค้าส่งฝูหมินในหูเหมิน ตงกวน",
+      "caption": "ภาพเก่าบริเวณตลาดฝูหมิน หูเหมิน · ภาพโดย Chen Derong",
+      "width": 1080,
+      "height": 526,
+      "url": "https://www.ddnzglobal.com/images/posts/dongguan-humen-womenswear-thailand-lcl-named-importer/humen-fumin-market-archive.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/dongguan-humen-womenswear-thailand-lcl-named-importer/#image-packing",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/dongguan-humen-womenswear-thailand-lcl-named-importer/dongguan-garment-packing.jpg",
+      "description": "พนักงานจัดเสื้อผ้าสำเร็จรูปที่แยกบรรจุในถุงใสบนโต๊ะแพ็กสินค้า",
+      "caption": "ภาพถ่ายการแพ็กเสื้อผ้าลงถุง",
+      "width": 500,
+      "height": 625,
+      "url": "https://www.ddnzglobal.com/images/posts/dongguan-humen-womenswear-thailand-lcl-named-importer/dongguan-garment-packing.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/th/blog/dongguan-humen-womenswear-thailand-lcl-named-importer/#image-warehouse",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/dongguan-humen-womenswear-thailand-lcl-named-importer/lat-krabang-warehouse-sorting.webp",
+      "description": "คนปฏิบัติงานใช้เครื่องมือถือดูฉลากพัสดุหน้าช่องคัดแยกในคลังลาดกระบัง กรุงเทพฯ โดยมีกล่องวางอยู่ด้านข้าง",
+      "caption": "ภาพถ่ายการคัดแยกพัสดุในคลังลาดกระบัง กรุงเทพฯ",
+      "width": 768,
+      "height": 1024,
+      "url": "https://www.ddnzglobal.com/images/posts/dongguan-humen-womenswear-thailand-lcl-named-importer/lat-krabang-warehouse-sorting.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/th/blog/dongguan-humen-womenswear-thailand-lcl-named-importer/#faq",
+      "inLanguage": "th",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ให้ตัวแทนออกของดำเนินการ แต่ยังใช้ชื่อบริษัทเราเป็นผู้นำเข้าได้ไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ทำได้ตามขั้นตอนการมอบอำนาจ ให้ตัวแทนตรวจทะเบียนและเอกสารมอบอำนาจก่อน แล้วขอให้ยืนยันเป็นลายลักษณ์อักษรว่าใบขนจะใช้ชื่อและเลขประจำตัวผู้เสียภาษีของบริษัทผู้ซื้อ"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ราคาส่งถึงที่รวมภาษี จะได้ใบเสร็จศุลกากรชื่อบริษัทเราเลยไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ให้ผู้เสนอราคาระบุชื่อผู้นำเข้าจริง ผู้ชำระภาษี และเอกสารชำระภาษีที่จะได้รับพร้อมชื่อบนเอกสาร ส่งข้อมูลชุดนี้ให้ฝ่ายบัญชีตรวจแล้วค่อยตกลงราคา"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ส่งของออกมาแล้ว เพิ่งขอเปลี่ยนเป็นชื่อบริษัทเราได้ไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ให้ตัวแทนฝั่งไทยเช็กข้อมูลใบตราส่งและสถานะการยื่นใบขนก่อน จากนั้นให้ยืนยันว่าแก้ได้ไหม ต้องแก้เอกสารใด และจะมีค่าใช้จ่ายหรือใช้เวลาเพิ่มเท่าไร"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/th/blog/dongguan-humen-womenswear-thailand-lcl-named-importer/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "บทความ",
+          "item": "https://www.ddnzglobal.com/th/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ส่งเสื้อผ้าสตรีจากหูเหมิน ตงกวน มาไทยแบบ LCL ใช้ชื่อบริษัทตัวเองนำเข้า ขอราคาส่งถึงที่รวมภาษีอย่างไร?",
+          "item": "https://www.ddnzglobal.com/th/blog/dongguan-humen-womenswear-thailand-lcl-named-importer/"
+        }
+      ]
+    }
+  ]
+}

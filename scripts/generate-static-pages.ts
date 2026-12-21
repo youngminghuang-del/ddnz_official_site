@@ -988,7 +988,9 @@ function injectSeoMeta(
     return `${completeText.trim()}…`;
   };
 
-  const optimizedDesc = lang === 'th' && relPath.replace(/\/+$/, '') === "blog/foshan-nanzhuang-tiles-thailand-lcl-unloading"
+  const optimizedDesc = lang === 'th' && relPath.replace(/\/+$/, '') === "blog/dongguan-humen-womenswear-thailand-lcl-named-importer"
+    ? "ส่งเสื้อผ้าสตรีจากหูเหมินถึงคลังลาดกระบังแบบ LCL เทียบราคาส่งถึงที่รวมภาษี เช็กชื่อผู้นำเข้า ผู้จ่ายภาษี และเอกสารให้ฝ่ายบัญชี"
+    : lang === 'th' && relPath.replace(/\/+$/, '') === "blog/foshan-nanzhuang-tiles-thailand-lcl-unloading"
     ? "ส่งกระเบื้อง 4 พาเลตจากหนานจวง ฝอซาน ถึงไซต์ในกรุงเทพฯ เทียบค่าขนลงเมื่อไซต์จัดรถยกเองกับให้ DDNZ จัดให้"
     : lang === 'th' && relPath.replace(/\/+$/, '') === "blog/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl"
     ? "วางแผนส่งรองเท้าตัวอย่างจากโฮ่วเจีย ตงกวน แบบ LCL ให้ทันเข้าบูธในกรุงเทพฯ เช็กวันปล่อยของ คิวรถ จุดลงสินค้า และคนรับที่บูธ"
@@ -2373,7 +2375,9 @@ function run() {
             const suffix = " | DDNZ Global";
             const maxTitleLen = 65;
             const titleLead = rawTitle.split(/[:：]/, 1)[0].trim();
-            if (post.slug === "foshan-nanzhuang-tiles-thailand-lcl-unloading") {
+            if (post.slug === "dongguan-humen-womenswear-thailand-lcl-named-importer") {
+              computedTitle = seoTitleOverrides["/th/blog/dongguan-humen-womenswear-thailand-lcl-named-importer/"];
+            } else if (post.slug === "foshan-nanzhuang-tiles-thailand-lcl-unloading") {
               computedTitle = seoTitleOverrides["/th/blog/foshan-nanzhuang-tiles-thailand-lcl-unloading/"];
             } else if (post.slug === "dongguan-houjie-shoe-samples-bangkok-exhibition-lcl") {
               computedTitle = seoTitleOverrides["/th/blog/dongguan-houjie-shoe-samples-bangkok-exhibition-lcl/"];
