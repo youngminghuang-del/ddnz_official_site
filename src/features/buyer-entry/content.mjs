@@ -6,14 +6,49 @@ const style = `<style>.buyer-entry{margin:2rem auto;padding:clamp(20px,3vw,36px)
 export const wrap = (id,title,body) => `${style}<section class="buyer-entry" id="${id}" aria-labelledby="${id}-heading"><h2 id="${id}-heading">${title}</h2>${body}</section>`;
 export function renderCaseEntry(){
   const context = esc(JSON.stringify({leadGoal:'Product Sourcing',source:'phone_cases',industry:'Mobile Accessories',productScope:'Phone cases'}));
-  return wrap('case-materials','Wholesale mobile phone cases by model and material',
-  `<style>#case-materials .buyer-entry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#case-materials article a{display:block}#case-materials .case-request{display:flex;align-items:center;gap:24px;border-top:1px solid var(--ddnz-brand-line);margin-top:28px;padding-top:28px}#case-materials .case-request-copy{flex:1;min-width:0}#case-materials .case-request p{margin-bottom:0}#case-materials .case-request .case-request-button{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 18px;border-radius:8px;background:var(--ddnz-brand-action);color:white;text-decoration:none;line-height:1.4}#case-materials .case-request-button:hover{background:#123950}@media(min-width:1200px){#case-materials .buyer-entry-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:760px){#case-materials .case-request{align-items:flex-start;flex-direction:column;gap:16px}}@media(max-width:520px){#case-materials .buyer-entry-grid{grid-template-columns:1fr}#case-materials .case-request-button{width:100%}}</style>`+
-  '<p>Choose the case material and finish, then list your exact phone models and quantities by colour. The references below show where to check fit, pricing tiers and packaging before requesting a batch quote from China.</p>'+cards([
-    ['Silicone cases','Soft-touch cases with an inner lining.','#style-silicone-jmetec','Browse silicone cases'],
-    ['Clear TPU cases','A clear everyday style for a simple retail range.','#style-clear-trendcomm','Browse clear TPU cases'],
-    ['PC cases','A mesh PC case for Samsung.','#style-mesh-longan','Browse PC cases'],
-    ['Foldable folio & card-slot wallet','Check C04 for foldable phone fit. C05 is a separate PU + TPU flip wallet with a card slot. Its supplier reference tier starts at 5 pieces. Confirm the exact phone model and order minimum before buying.','#style-fold-folio','View C04 foldable fit sample', [['#style-folio-bida','View C05 card-slot wallet'], ['#style-fabric-feishile','Browse textured PU cases']]],
-  ])+`<div class="case-request"><div class="case-request-copy"><h3>Need a mixed-model order or a different phone model?</h3><p>Share the exact iPhone, Samsung, Xiaomi / Redmi, OPPO or vivo models and how many pieces you need per style and colour. The quote confirms which variants can be combined, the applicable product minimums and any separate minimum for printed logos or custom packaging.</p></div><a class="case-request-button" href="/get-a-quote/" data-quote-context="${context}">Request matching cases <span aria-hidden="true">→</span></a></div>`);
+  return wrap('case-materials','Phone cases for a trial order',
+  `<style>
+    #case-materials {scroll-margin-top:112px}
+    #case-materials .case-picks {display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+    #case-materials .case-picks a {display:grid;grid-template-columns:clamp(70px,8vw,108px) 1fr auto;align-items:center;gap:14px;padding:14px;border-radius:10px;background:white;border:1px solid var(--ddnz-brand-line);text-decoration:none;line-height:1.35}
+    #case-materials .case-picks img {width:100%;aspect-ratio:1;object-fit:contain}
+    #case-materials .case-picks small {display:block;color:#506079;font-size:14px;font-weight:500;margin-top:6px}
+    #case-materials .case-picks a:hover,#case-materials .case-more a:hover {color:var(--ddnz-brand-action);border-color:currentColor}
+    #case-materials .case-more {display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+    #case-materials .case-more a {padding:10px 0;min-height:44px}
+    #case-materials .case-request {display:flex;align-items:center;gap:24px;border-top:1px solid var(--ddnz-brand-line);margin-top:20px;padding-top:24px}
+    #case-materials .case-request-copy {flex:1;min-width:0}
+    #case-materials .case-request p {margin-bottom:0}
+    #case-materials .case-request .case-request-button {flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 18px;border-radius:8px;background:var(--ddnz-brand-action);color:white;text-decoration:none;line-height:1.4}
+    #case-materials .case-request-button:hover {background:#123950}
+    @media(max-width:800px){
+      #case-materials .case-picks {grid-template-columns:1fr;gap:10px}
+      #case-materials .case-request {align-items:flex-start;flex-direction:column;gap:16px}
+      #case-materials .case-picks a {padding:10px;gap:10px}
+      #case-materials .case-more {gap:0 16px}
+    }
+    @media(max-width:520px){
+      #case-materials {padding:16px}
+      #case-materials .case-request-button {width:100%}
+      #case-materials .case-picks a {grid-template-columns:60px 1fr auto}
+    }
+  </style>
+  <p>Check the stock price tiers for each style. Confirm availability and MOQ for your phone model and colour.</p>
+  <div class="case-picks">
+    <a href="#style-folio-bida"><img loading="lazy" width="108" height="108" src="/mobile-sourcing-media/alibaba-20260915/folio-bida.jpg" alt=""/><span>C05 · Card-slot wallet<small>PU and TPU flip case</small></span><span aria-hidden="true">→</span></a>
+    <a href="#style-mesh-longan"><img loading="lazy" width="108" height="108" src="/mobile-sourcing-media/alibaba-20260915/mesh-longan.jpg" alt=""/><span>C08 · Samsung mesh<small>PC back with a magnetic ring</small></span><span aria-hidden="true">→</span></a>
+  </div>
+  <div class="case-more">
+    ${link('#style-silicone-jmetec','Silicone cases')}
+    ${link('#style-clear-trendcomm','Clear TPU cases')}
+    ${link('#style-fold-folio','C04 foldable folio')}
+    ${link('#style-fabric-feishile','Textured PU cases')}
+    ${link('#collection','All phone cases')}
+  </div>
+  <div class="case-request"><div class="case-request-copy"><h3>Can I mix phone models in one order?</h3>
+    <p>List each phone model, colour and quantity on a separate line. We’ll check which iPhone, Samsung, Xiaomi / Redmi, OPPO or vivo variants can share a price tier. Printed logos and custom boxes have separate minimums.</p></div>
+    <a class="case-request-button" href="/get-a-quote/" data-quote-context="${context}">Request matching cases <span aria-hidden="true">→</span></a>
+  </div>`);
 }
 
 export const entryStyle = `<style>.buyer-entry .entry-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:24px 0}.buyer-entry .entry-grid article{min-width:0;display:flex;flex-direction:column;gap:8px}.buyer-entry .entry-grid article p{margin:0 0 8px}.buyer-entry .entry-media{width:100%;height:170px;object-fit:contain;background:#fff;border-radius:6px;margin-bottom:8px}.buyer-entry .entry-brief-preview{height:170px;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:20px;background:var(--ddnz-surface-soft);border-radius:6px;margin-bottom:8px;color:#334b60}.buyer-entry .entry-brief-preview strong{font-size:28px}.buyer-entry .entry-card-links{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start}.buyer-entry .entry-request{display:flex;align-items:center;gap:24px;border-top:1px solid var(--ddnz-brand-line);margin-top:28px;padding-top:24px}.buyer-entry .entry-request>div{flex:1;min-width:0}.buyer-entry .entry-request p{margin-bottom:0}.buyer-entry .entry-request .entry-request-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;flex-shrink:0;padding:12px 18px;border-radius:8px;background:var(--ddnz-brand-action);color:#fff;text-decoration:none}.buyer-entry .entry-reading{border-top:1px solid var(--ddnz-brand-line);padding-top:24px;margin-top:24px}.buyer-entry .entry-reading-links{display:flex;flex-wrap:wrap;gap:8px 24px}.rkp-planner-details{max-width:1200px;margin:32px auto;border:1px solid var(--ddnz-brand-line);border-radius:12px;padding:20px}.rkp-planner-details>summary{cursor:pointer;font-size:20px;font-weight:700;min-height:40px}.rkp-planner-details .rkp-scenarios{margin-top:24px}#refrigeration-categories .entry-grid{grid-template-columns:repeat(6,minmax(0,1fr))}#refrigeration-categories .entry-grid article{grid-column:span 2}#refrigeration-categories .entry-grid article:nth-last-child(-n+2){grid-column:span 3}[id^="film-product-"]{scroll-margin-top:110px}@media(max-width:900px){.buyer-entry .entry-grid,#refrigeration-categories .entry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#refrigeration-categories .entry-grid article,#refrigeration-categories .entry-grid article:nth-last-child(-n+2){grid-column:auto}#refrigeration-categories .entry-grid article:last-child{grid-column:1/-1}.buyer-entry .entry-request{flex-direction:column;align-items:flex-start;gap:16px}}@media(max-width:600px){.buyer-entry .entry-grid,#refrigeration-categories .entry-grid{grid-template-columns:1fr}.buyer-entry .entry-request-button{width:100%}.rkp-planner-details{margin:24px 16px}}</style>`;

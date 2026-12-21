@@ -1,10 +1,10 @@
 import {vietnameseCaseFactory} from './vi-factory.mjs';
 
 export const caseFactoryCopy = {
- eyebrow: 'DDNZ / PHONE CASE MANUFACTURING & EXPORT',
- heading: 'Phone case manufacturing & wholesale from China.',
- intro: 'DDNZ manufactures and exports phone cases from China. Choose your styles and model-by-colour quantities; our quote identifies factory-made references, complementary styles and the packaging for your order.',
- description: 'DDNZ phone case manufacturing and wholesale from China. Choose styles, confirm model and colour MOQ, and request a factory quote with packaging details.',
+ eyebrow: 'DDNZ / MANUFACTURING & EXPORT',
+ heading: 'Wholesale phone cases from China',
+ intro: 'Start with one style or ask about mixing phone models. We’ll quote by model and colour, with separate minimums for logos and custom boxes.',
+ description: 'Compare wholesale phone cases from China by model and material. Check stock minimums and ask about mixed orders, logos and custom boxes.',
 };
 
 export const caseFactoryCopies = {

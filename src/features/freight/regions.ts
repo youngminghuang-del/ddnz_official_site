@@ -44,3 +44,9 @@ export const regions = {
     ],
   },
 } as const;
+
+
+export const westAfricaSeaMeta = {
+  title: 'Sea Freight from China to West Africa – LCL & FCL Options | DDNZ',
+  description: 'Compare LCL and FCL shipping from China to West Africa. Check pickup in Lagos, cargo release in Abidjan and onward delivery before requesting a quote.',
+};

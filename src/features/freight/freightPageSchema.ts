@@ -1,3 +1,4 @@
+import { westAfricaSeaMeta } from './regions';
 import { eastAsiaSiteRoute } from '../east-asia-site/routes.mjs';
 import type { SiteLocale } from '../east-asia-site/content';
 import { eastAsiaSiteSchema } from '../east-asia-site/schema';
@@ -45,6 +46,9 @@ export function freightPageInfo(path:string,language?:string){
  if(slug==='central-africa'){const x=centralAfricaCopy[locale as keyof typeof centralAfricaCopy];return {slug,locale,prefix,name:x.name,url:`${origin}${prefix}/${last}/`,title:x.title+' | DDNZ Global',description:x.intro,language:locale==='zh'?'zh-CN':locale};}
  if(slug==='central-america'||slug==='europe'){const x=marketRegions[slug][locale as keyof typeof marketRegions.europe];return {slug,locale,prefix,name:x.name,url:`${origin}${prefix}/${last}/`,title:x.title+' | DDNZ Global',description:x.intro,language:locale==='zh'?'zh-CN':locale};}
  const name=freightCountries[slug]?new Intl.DisplayNames([locale==='zh'?'zh-CN':locale],{type:'region'}).of(freightCountries[slug])!:c[2+Object.keys(freightRegions).indexOf(slug)];
+ if (locale === 'en' && slug === 'west-africa') {
+  return {slug,locale,prefix,name,url:`${origin}/${last}/`,...westAfricaSeaMeta,language:locale};
+ }
  if (locale==='en' && (slug==='india' || slug==='nigeria')) {
   const title = slug==='india' ? indiaEnglishFreight.title+' | DDNZ' : marketStories.nigeria.title;
   const description = slug==='india' ? indiaEnglishFreight.description : marketStories.nigeria.desc;
