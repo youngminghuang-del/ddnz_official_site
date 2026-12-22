@@ -988,7 +988,9 @@ function injectSeoMeta(
     return `${completeText.trim()}…`;
   };
 
-  const optimizedDesc = lang === 'th' && relPath.replace(/\/+$/, '') === "blog/guangzhou-yongfu-branded-auto-parts-thailand-lcl"
+  const optimizedDesc = lang === 'en' && relPath.replace(/\/+$/, '') === "blog/foshan-wood-furniture-shipping-sydney-documents"
+    ? "Ship wooden dining tables and sideboards from Foshan to Sydney. See how to arrange pickup, measure the packed furniture and compare LCL quotes for shop delivery."
+    : lang === 'th' && relPath.replace(/\/+$/, '') === "blog/guangzhou-yongfu-branded-auto-parts-thailand-lcl"
     ? "ส่งใบปัดน้ำฝนมีแบรนด์และไส้กรองแอร์จากถนนหย่งฝู กว่างโจว มาไทยแบบ LCL เช็กรูปสินค้า เลขอะไหล่ เอกสารแหล่งซื้อ และข้อมูลขอราคาส่งถึงร้านรวมภาษี"
     : lang === 'th' && relPath.replace(/\/+$/, '') === "blog/dongguan-humen-womenswear-thailand-lcl-named-importer"
     ? "ส่งเสื้อผ้าสตรีจากหูเหมินถึงคลังลาดกระบังแบบ LCL เทียบราคาส่งถึงที่รวมภาษี เช็กชื่อผู้นำเข้า ผู้จ่ายภาษี และเอกสารให้ฝ่ายบัญชี"
@@ -2377,7 +2379,9 @@ function run() {
             const suffix = " | DDNZ Global";
             const maxTitleLen = 65;
             const titleLead = rawTitle.split(/[:：]/, 1)[0].trim();
-            if (post.slug === "dongguan-humen-womenswear-thailand-lcl-named-importer") {
+            if (post.slug === "foshan-wood-furniture-shipping-sydney-documents") {
+              computedTitle = seoTitleOverrides["/blog/foshan-wood-furniture-shipping-sydney-documents/"];
+            } else if (post.slug === "dongguan-humen-womenswear-thailand-lcl-named-importer") {
               computedTitle = seoTitleOverrides["/th/blog/dongguan-humen-womenswear-thailand-lcl-named-importer/"];
             } else if (post.slug === "guangzhou-yongfu-branded-auto-parts-thailand-lcl") {
               computedTitle = seoTitleOverrides["/th/blog/guangzhou-yongfu-branded-auto-parts-thailand-lcl/"];

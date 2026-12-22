@@ -971,6 +971,30 @@
         "image-wiper": "ภาพถ่ายใบปัดน้ำฝนและกล่องขายปลีก เห็นยี่ห้อ รหัสรุ่น และบาร์โค้ดบนกล่อง",
         "image-filter": "ภาพถ่ายไส้กรองแอร์รถยนต์และกล่องกระดาษเรียบ"
       }
+    },
+    {
+      "slug": "foshan-wood-furniture-shipping-sydney-documents",
+      "canonical": "https://www.ddnzglobal.com/blog/foshan-wood-furniture-shipping-sydney-documents/",
+      "language": "en",
+      "notion_page_id": "43eeac33-2618-81ed-8da3-c4372730323c",
+      "release_file": "src/data/foshanLecongFurnitureSydneyRelease.json",
+      "schema_file": "src/data/foshan-wood-furniture-shipping-sydney-documents-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/foshan-wood-furniture-shipping-sydney-documents/foshan-wood-tabletops-workshop-retouched.webp",
+      "images": [
+        "/images/posts/foshan-wood-furniture-shipping-sydney-documents/foshan-wood-tabletops-workshop-retouched.webp",
+        "/images/posts/foshan-wood-furniture-shipping-sydney-documents/foshan-sideboard-packing-warehouse-retouched.webp",
+        "/images/posts/foshan-wood-furniture-shipping-sydney-documents/delivery-truck-tail-lift-at-ground-level.webp"
+      ],
+      "faq_count": 3,
+      "item_list_count": 4,
+      "image_captions": {
+        "image-cover": "Foshan furniture workshop",
+        "image-packing": "A reinforced sideboard package at a Foshan warehouse",
+        "image-delivery": "A truck's tail lift lowered to ground level"
+      }
     }
   ]
 }

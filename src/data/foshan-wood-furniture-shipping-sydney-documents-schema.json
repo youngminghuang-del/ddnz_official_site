@@ -1,0 +1,191 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-wood-furniture-shipping-sydney-documents/#webpage",
+      "name": "How to Ship Solid Wood Furniture from Foshan to Sydney",
+      "inLanguage": "en",
+      "description": "Ship wooden dining tables and sideboards from Foshan to Sydney. See how to arrange pickup, measure the packed furniture and compare LCL quotes for shop delivery.",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/blog/foshan-wood-furniture-shipping-sydney-documents/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/blog/foshan-wood-furniture-shipping-sydney-documents/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/foshan-wood-furniture-shipping-sydney-documents/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/blog/foshan-wood-furniture-shipping-sydney-documents/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Huang Matthew"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-wood-furniture-shipping-sydney-documents/#article",
+      "headline": "How to Ship Solid Wood Furniture from Foshan to Sydney",
+      "alternativeHeadline": "Six dining tables and four sideboards show what to send for a quote, what to measure after packing and what to arrange at the Sydney shop.",
+      "inLanguage": "en",
+      "description": "Ship wooden dining tables and sideboards from Foshan to Sydney. See how to arrange pickup, measure the packed furniture and compare LCL quotes for shop delivery.",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/foshan-wood-furniture-shipping-sydney-documents/#webpage"
+      },
+      "citation": [
+        "https://sdjyt.shunde.gov.cn/m/static.php?act=zjfc",
+        "https://leconglog.com/international/shipping-to-australia",
+        "https://www.agriculture.gov.au/import/goods/timber/types",
+        "https://www.agriculture.gov.au/import/goods/timber-packaging",
+        "https://www.tatanatransport.com.au/our-services/",
+        "https://foshanfactorydirect.com/zh-hans/factory-visits/timber-chairs-hotel-furniture/",
+        "https://sourcefoshan.com/blog/foshan-new-chinese-style-furniture-jakarta-delivered-assembled/",
+        "https://peakup.com.au/home-delivery-residential/"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/blog/foshan-wood-furniture-shipping-sydney-documents/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/foshan-wood-furniture-shipping-sydney-documents/#image-packing"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/foshan-wood-furniture-shipping-sydney-documents/#image-delivery"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/blog/foshan-wood-furniture-shipping-sydney-documents/",
+      "datePublished": "2026-12-22T15:23:18+08:00",
+      "dateModified": "2026-12-22T15:23:18+08:00"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-wood-furniture-shipping-sydney-documents/#comparison-1",
+      "name": "What should the sea freight quote cover?",
+      "numberOfItems": 4,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Foshan pickup and warehouse receipt",
+          "description": "Use the actual loading address and check the pickup and warehouse charges",
+          "url": "https://www.ddnzglobal.com/blog/foshan-wood-furniture-shipping-sydney-documents/#comparison-1-row-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "LCL sea freight",
+          "description": "Check the chargeable quantity against the final packing list and warehouse measurements",
+          "url": "https://www.ddnzglobal.com/blog/foshan-wood-furniture-shipping-sydney-documents/#comparison-1-row-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Sydney unpacking and clearance",
+          "description": "Ask how the destination depot, clearance service and any applicable taxes are listed",
+          "url": "https://www.ddnzglobal.com/blog/foshan-wood-furniture-shipping-sydney-documents/#comparison-1-row-3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Shop delivery",
+          "description": "Quote against the full address, with the truck's unloading point and any tail lift request",
+          "url": "https://www.ddnzglobal.com/blog/foshan-wood-furniture-shipping-sydney-documents/#comparison-1-row-4"
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-wood-furniture-shipping-sydney-documents/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/foshan-wood-furniture-shipping-sydney-documents/foshan-wood-tabletops-workshop-retouched.webp",
+      "description": "Rounded wooden tabletops stacked on a pallet next to workbenches in a Foshan furniture workshop.",
+      "caption": "Foshan furniture workshop",
+      "width": 900,
+      "height": 675,
+      "url": "https://www.ddnzglobal.com/images/posts/foshan-wood-furniture-shipping-sydney-documents/foshan-wood-tabletops-workshop-retouched.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-wood-furniture-shipping-sydney-documents/#image-packing",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/foshan-wood-furniture-shipping-sydney-documents/foshan-sideboard-packing-warehouse-retouched.webp",
+      "description": "A long packed sideboard in a Foshan warehouse with an external timber frame, diagonal braces and timber feet beneath it.",
+      "caption": "A reinforced sideboard package at a Foshan warehouse",
+      "width": 540,
+      "height": 480,
+      "url": "https://www.ddnzglobal.com/images/posts/foshan-wood-furniture-shipping-sydney-documents/foshan-sideboard-packing-warehouse-retouched.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-wood-furniture-shipping-sydney-documents/#image-delivery",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/foshan-wood-furniture-shipping-sydney-documents/delivery-truck-tail-lift-at-ground-level.webp",
+      "description": "A box truck parked on a paved surface with its rear open and its tail lift lowered to ground level.",
+      "caption": "A truck's tail lift lowered to ground level",
+      "width": 899,
+      "height": 600,
+      "url": "https://www.ddnzglobal.com/images/posts/foshan-wood-furniture-shipping-sydney-documents/delivery-truck-tail-lift-at-ground-level.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-wood-furniture-shipping-sydney-documents/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I get a quote before the factory has packed the furniture?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Send the estimated package count, packed dimensions, gross weight and both addresses. If the dimensions change after crating or palletising, use the new figures to update the quote."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does solid wood furniture need fumigation before shipping?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Send the furniture and packaging materials and photos first. The Australian agent can confirm what treatment or documents apply to the furniture and any timber packaging before you arrange them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does door-to-door delivery include carrying the furniture inside?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The receiver usually arranges unloading and moves the furniture inside. Tell DDNZ at the quote stage if you need a tail lift or extra hands. A tail lift lowers the freight to the ground. Arrange inside delivery separately."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-wood-furniture-shipping-sydney-documents/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ddnzglobal.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to Ship Solid Wood Furniture from Foshan to Sydney",
+          "item": "https://www.ddnzglobal.com/blog/foshan-wood-furniture-shipping-sydney-documents/"
+        }
+      ]
+    }
+  ]
+}
