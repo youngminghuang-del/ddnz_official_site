@@ -988,7 +988,9 @@ function injectSeoMeta(
     return `${completeText.trim()}…`;
   };
 
-  const optimizedDesc = lang === 'en' && relPath.replace(/\/+$/, '') === "blog/foshan-wood-furniture-shipping-sydney-documents"
+  const optimizedDesc = lang === 'en' && relPath.replace(/\/+$/, '') === "blog/foshan-wooden-chairs-new-zealand-fumigation"
+    ? "Shipping solid wood dining chairs from Foshan to Auckland? Find out when to plan for inspection, what to ask the factory and how to check the timber packing."
+    : lang === 'en' && relPath.replace(/\/+$/, '') === "blog/foshan-wood-furniture-shipping-sydney-documents"
     ? "Ship wooden dining tables and sideboards from Foshan to Sydney. See how to arrange pickup, measure the packed furniture and compare LCL quotes for shop delivery."
     : lang === 'th' && relPath.replace(/\/+$/, '') === "blog/guangzhou-yongfu-branded-auto-parts-thailand-lcl"
     ? "ส่งใบปัดน้ำฝนมีแบรนด์และไส้กรองแอร์จากถนนหย่งฝู กว่างโจว มาไทยแบบ LCL เช็กรูปสินค้า เลขอะไหล่ เอกสารแหล่งซื้อ และข้อมูลขอราคาส่งถึงร้านรวมภาษี"
@@ -2379,7 +2381,9 @@ function run() {
             const suffix = " | DDNZ Global";
             const maxTitleLen = 65;
             const titleLead = rawTitle.split(/[:：]/, 1)[0].trim();
-            if (post.slug === "foshan-wood-furniture-shipping-sydney-documents") {
+            if (post.slug === "foshan-wooden-chairs-new-zealand-fumigation") {
+              computedTitle = seoTitleOverrides["/blog/foshan-wooden-chairs-new-zealand-fumigation/"];
+            } else if (post.slug === "foshan-wood-furniture-shipping-sydney-documents") {
               computedTitle = seoTitleOverrides["/blog/foshan-wood-furniture-shipping-sydney-documents/"];
             } else if (post.slug === "dongguan-humen-womenswear-thailand-lcl-named-importer") {
               computedTitle = seoTitleOverrides["/th/blog/dongguan-humen-womenswear-thailand-lcl-named-importer/"];

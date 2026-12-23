@@ -995,6 +995,30 @@
         "image-packing": "A reinforced sideboard package at a Foshan warehouse",
         "image-delivery": "A truck's tail lift lowered to ground level"
       }
+    },
+    {
+      "slug": "foshan-wooden-chairs-new-zealand-fumigation",
+      "canonical": "https://www.ddnzglobal.com/blog/foshan-wooden-chairs-new-zealand-fumigation/",
+      "language": "en",
+      "notion_page_id": "43feac33-2618-81fd-b578-c3531739951b",
+      "release_file": "src/data/foshanLongjiangChairsAucklandRelease.json",
+      "schema_file": "src/data/foshan-wooden-chairs-new-zealand-fumigation-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/foshan-wooden-chairs-new-zealand-fumigation/wooden-chair-frames-workshop.webp",
+      "images": [
+        "/images/posts/foshan-wooden-chairs-new-zealand-fumigation/wooden-chair-frames-workshop.webp",
+        "/images/posts/foshan-wooden-chairs-new-zealand-fumigation/dining-chair-seat-underside.webp",
+        "/images/posts/foshan-wooden-chairs-new-zealand-fumigation/export-crate-timber-runners.webp"
+      ],
+      "faq_count": 3,
+      "item_list_count": 4,
+      "image_captions": {
+        "image-cover": "Wooden chair frames in the workshop",
+        "image-seat": "The seat underside and leg joints",
+        "image-crate": "Timber runners below the crate and an IPPC mark on the upper rail"
+      }
     }
   ]
 }

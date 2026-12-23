@@ -1,0 +1,190 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-wooden-chairs-new-zealand-fumigation/#webpage",
+      "name": "Do Wooden Dining Chairs from China Need Fumigation for New Zealand?",
+      "inLanguage": "en",
+      "description": "Shipping solid wood dining chairs from Foshan to Auckland? Find out when to plan for inspection, what to ask the factory and how to check the timber packing.",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/blog/foshan-wooden-chairs-new-zealand-fumigation/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/blog/foshan-wooden-chairs-new-zealand-fumigation/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/foshan-wooden-chairs-new-zealand-fumigation/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/blog/foshan-wooden-chairs-new-zealand-fumigation/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Huang Matthew"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-wooden-chairs-new-zealand-fumigation/#article",
+      "headline": "Do Wooden Dining Chairs from China Need Fumigation for New Zealand?",
+      "alternativeHeadline": "A Foshan factory says the price of crating 48 dining chairs includes fumigation. Before you pay, check whether the treatment charge covers the chairs or just the packing.",
+      "inLanguage": "en",
+      "description": "Shipping solid wood dining chairs from Foshan to Auckland? Find out when to plan for inspection, what to ask the factory and how to check the timber packing.",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/foshan-wooden-chairs-new-zealand-fumigation/#webpage"
+      },
+      "citation": [
+        "https://www.mpi.govt.nz/dmsdocument/1221/direct",
+        "https://www.mpi.govt.nz/dmsdocument/9890/direct",
+        "https://www.mpi.govt.nz/dmsdocument/1212/direct",
+        "https://www.mpi.govt.nz/import/forest-products/wood-products/fees-and-charges-for-importing-wood-products",
+        "https://www.furniturebymodern.com/info-detail/how-do-you-achieve-that-boutique-hotel-furniture-for-an-elegant-experience",
+        "https://dublino.sk/produkt/2617/clarisa-s-drevena-stolicka/6666/oak",
+        "https://www.marchlogistics.com/post/wood-packaging-treatment-requirements-for-imports-to-new-zealand"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/blog/foshan-wooden-chairs-new-zealand-fumigation/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/foshan-wooden-chairs-new-zealand-fumigation/#image-seat"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/foshan-wooden-chairs-new-zealand-fumigation/#image-crate"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/blog/foshan-wooden-chairs-new-zealand-fumigation/",
+      "datePublished": "2026-12-23T11:26:22+08:00",
+      "dateModified": "2026-12-23T11:26:22+08:00"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-wooden-chairs-new-zealand-fumigation/#comparison-1",
+      "name": "What can you see underneath the chair and the crate?",
+      "numberOfItems": 4,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Photo of the finished chair",
+          "description": "Look at the seat and leg joints. Ask which parts are solid timber and which are made from board.",
+          "url": "https://www.ddnzglobal.com/blog/foshan-wooden-chairs-new-zealand-fumigation/#comparison-1-row-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kiln-drying report",
+          "description": "Check the date, core temperature, duration and batch reference. Can the factory link it to these 48 chairs?",
+          "url": "https://www.ddnzglobal.com/blog/foshan-wooden-chairs-new-zealand-fumigation/#comparison-1-row-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Photo of the plywood crate",
+          "description": "Check the base, pallet and braces for extra pieces of solid timber.",
+          "url": "https://www.ddnzglobal.com/blog/foshan-wooden-chairs-new-zealand-fumigation/#comparison-1-row-3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "IPPC mark on the packing",
+          "description": "Make sure the mark is legible and belongs to the packaging being shipped. It covers the packaging only.",
+          "url": "https://www.ddnzglobal.com/blog/foshan-wooden-chairs-new-zealand-fumigation/#comparison-1-row-4"
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-wooden-chairs-new-zealand-fumigation/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/foshan-wooden-chairs-new-zealand-fumigation/wooden-chair-frames-workshop.webp",
+      "description": "Rows of unfinished wooden chair frames stacked beside a workshop aisle.",
+      "caption": "Wooden chair frames in the workshop",
+      "width": 1920,
+      "height": 1080,
+      "url": "https://www.ddnzglobal.com/images/posts/foshan-wooden-chairs-new-zealand-fumigation/wooden-chair-frames-workshop.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-wooden-chairs-new-zealand-fumigation/#image-seat",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/foshan-wooden-chairs-new-zealand-fumigation/dining-chair-seat-underside.webp",
+      "description": "Underside of a dining chair showing the seat panel, cross rails, corner braces and four legs.",
+      "caption": "The seat underside and leg joints",
+      "width": 1080,
+      "height": 1080,
+      "url": "https://www.ddnzglobal.com/images/posts/foshan-wooden-chairs-new-zealand-fumigation/dining-chair-seat-underside.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-wooden-chairs-new-zealand-fumigation/#image-crate",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/foshan-wooden-chairs-new-zealand-fumigation/export-crate-timber-runners.webp",
+      "description": "A shipping crate with timber runners, gaps for forklift forks and an IPPC mark on the upper front rail.",
+      "caption": "Timber runners below the crate and an IPPC mark on the upper rail",
+      "width": 1000,
+      "height": 707,
+      "url": "https://www.ddnzglobal.com/images/posts/foshan-wooden-chairs-new-zealand-fumigation/export-crate-timber-runners.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-wooden-chairs-new-zealand-fumigation/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "The factory price includes fumigation of the crates. Do I have to pay twice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check the goods named on the quote and certificate. If the charge covers only the crates, you still need an inspection or treatment plan for the chairs. If the certificate already covers these chairs, have your New Zealand broker review it before paying for another treatment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I avoid inspection by using cardboard cartons?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cartons with no solid timber pallets, runners or braces remove that wood packaging issue. The legs and backrests are still solid wood, so the same requirements apply to the chairs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "All 24 cartons are sealed. How can I get a photo of the seat underside?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask for a photo of a sample chair made to the same model and material specification. Send it with the model number and packing list. Get a separate photo for each different model. If a carton needs to be opened for verification, arrange it before factory pickup where possible."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-wooden-chairs-new-zealand-fumigation/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ddnzglobal.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Do Wooden Dining Chairs from China Need Fumigation for New Zealand?",
+          "item": "https://www.ddnzglobal.com/blog/foshan-wooden-chairs-new-zealand-fumigation/"
+        }
+      ]
+    }
+  ]
+}
