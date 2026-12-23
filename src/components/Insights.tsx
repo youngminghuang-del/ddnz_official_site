@@ -8,6 +8,7 @@ import { ArrowRight, CalendarDays } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
 import notionBlogPosts from '../data/notionBlogData.json';
+import perthSofas from '../data/foshanLongjiangSofasPerthRelease.json';
 import { articleRoutePath, canonicalSitePath, normalizeArticleLocale } from '../lib/notionArticleRouting';
 import type { BlogPost } from '../types/content';
 
@@ -121,7 +122,9 @@ export default function Insights() {
   const previewLocale = native ?? (vietnamese ? 'vi' : thai ? 'th' : undefined);
   const content = copy[previewLocale ?? language] || copy.en;
   const prefix = prefixByLanguage[language] || '';
-  const posts = notionBlogPosts as BlogPost[];
+  const posts = (notionBlogPosts as BlogPost[]).map(post =>
+    post.slug === perthSofas.slug ? { ...post, date: perthSofas.editorialDate } : post
+  );
 
   const displayPosts = latestHomepagePosts(posts, language);
   const [featuredPost, ...secondaryPosts] = displayPosts;
