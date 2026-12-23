@@ -1,0 +1,198 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-sofas-perth-40hq-loading-plan/#webpage",
+      "name": "Will 68 CBM of Sofas Fit in a 40ft High Cube from Foshan to Perth?",
+      "inLanguage": "en",
+      "description": "See how a Perth buyer can check a 40ft high cube loading plan for 48 cartons of sofas, chaises and ottomans before booking freight from Foshan.",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/blog/foshan-sofas-perth-40hq-loading-plan/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/blog/foshan-sofas-perth-40hq-loading-plan/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/foshan-sofas-perth-40hq-loading-plan/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/blog/foshan-sofas-perth-40hq-loading-plan/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "HE WENJUN"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-sofas-perth-40hq-loading-plan/#article",
+      "headline": "Will 68 CBM of Sofas Fit in a 40ft High Cube from Foshan to Perth?",
+      "alternativeHeadline": "The sofas and chaises fit, but 12 ottomans are still on the loading dock. Two loading plans show what changes when the factory takes 8 cm off the depth of each three-seater carton.",
+      "inLanguage": "en",
+      "description": "See how a Perth buyer can check a 40ft high cube loading plan for 48 cartons of sofas, chaises and ottomans before booking freight from Foshan.",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/foshan-sofas-perth-40hq-loading-plan/#webpage"
+      },
+      "citation": [
+        "https://www.hapag-lloyd.com/en/services-information/cargo-fleet/container/40-standard-high-cube.html",
+        "https://unece.org/sites/default/files/2023-09/CTU_Code_English.pdf#page=32",
+        "https://www.portsaustralia.com.au/members/fremantle-ports",
+        "https://www.ymhcustomfurniture.com/about",
+        "https://sorsefurniture.com/projects/australia-50cbm-whole-house-furniture-repeat-wardrobe-case-study/"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/blog/foshan-sofas-perth-40hq-loading-plan/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/foshan-sofas-perth-40hq-loading-plan/#image-packing"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/foshan-sofas-perth-40hq-loading-plan/#image-plan"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/foshan-sofas-perth-40hq-loading-plan/#image-loading"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/blog/foshan-sofas-perth-40hq-loading-plan/",
+      "datePublished": "2026-12-23T12:41:58+08:00",
+      "dateModified": "2026-12-23T12:41:58+08:00"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-sofas-perth-40hq-loading-plan/#comparison-1",
+      "name": "Which way round do the sofas go?",
+      "numberOfItems": 4,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "A Three-seater",
+          "description": "24 · 225 × 98 × 85 · 44.982",
+          "url": "https://www.ddnzglobal.com/blog/foshan-sofas-perth-40hq-loading-plan/#comparison-1-row-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "B Chaise",
+          "description": "12 · 200 × 98 × 85 · 19.992",
+          "url": "https://www.ddnzglobal.com/blog/foshan-sofas-perth-40hq-loading-plan/#comparison-1-row-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "C Ottoman",
+          "description": "12 · 72 × 70 × 50 · 3.024",
+          "url": "https://www.ddnzglobal.com/blog/foshan-sofas-perth-40hq-loading-plan/#comparison-1-row-3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Total",
+          "description": "48 ·  · 67.998",
+          "url": "https://www.ddnzglobal.com/blog/foshan-sofas-perth-40hq-loading-plan/#comparison-1-row-4"
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-sofas-perth-40hq-loading-plan/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/foshan-sofas-perth-40hq-loading-plan/longjiang-sectional-sofa-showroom.webp",
+      "description": "Ivory sectional sofa with a coffee table and tan lounge chair in a Longjiang furniture showroom in Foshan.",
+      "width": 1920,
+      "height": 1440,
+      "url": "https://www.ddnzglobal.com/images/posts/foshan-sofas-perth-40hq-loading-plan/longjiang-sectional-sofa-showroom.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-sofas-perth-40hq-loading-plan/#image-packing",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/foshan-sofas-perth-40hq-loading-plan/longjiang-carton-timber-reinforcement.webp",
+      "description": "Timber rails and diagonal corner braces extend beyond the faces of two furniture cartons in Longjiang.",
+      "width": 960,
+      "height": 720,
+      "url": "https://www.ddnzglobal.com/images/posts/foshan-sofas-perth-40hq-loading-plan/longjiang-carton-timber-reinforcement.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-sofas-perth-40hq-loading-plan/#image-plan",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/foshan-sofas-perth-40hq-loading-plan/sofa-loading-plan.svg",
+      "description": "Plan 1 leaves 27.2 cm after eight sofa and four chaise stacks. Plan 2 leaves 91.2 cm, enough for three stacks of ottomans, with 21.2 cm to spare.",
+      "caption": "Top view, doors on the right. Each A or B is a stack of three cartons. Each C is a stack of four.",
+      "width": 1440,
+      "height": 940,
+      "url": "https://www.ddnzglobal.com/images/posts/foshan-sofas-perth-40hq-loading-plan/sofa-loading-plan.svg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-sofas-perth-40hq-loading-plan/#image-loading",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/foshan-sofas-perth-40hq-loading-plan/foshan-upholstered-furniture-container-loading.jpg",
+      "description": "A forklift raises wrapped upholstered furniture to the open doors of a high cube container in Foshan for shipment to Australia.",
+      "width": 900,
+      "height": 1200,
+      "url": "https://www.ddnzglobal.com/images/posts/foshan-sofas-perth-40hq-loading-plan/foshan-upholstered-furniture-container-loading.jpg"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-sofas-perth-40hq-loading-plan/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which photos should I ask the factory for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask for a photo of a fully packed three-seater with a tape running from the front edge to the furthest point at the back. Make sure both ends and the reading are visible. A second photo before sealing should show where the backrest and fittings go."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does an extra 3 cm per carton matter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. If the revised carton measures 93 cm deep instead of 90 cm, eight rows take up an extra 24 cm. That leaves 67.2 cm at the doors, just 2.8 cm short of the space the ottomans need."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the three-seaters can only stack two high?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At 90 cm per row, the three-seaters alone would need 12 rows and take up 1,080 cm. That leaves 123.2 cm, too little for the four rows of chaises. Ask the factory for a different layout or a list of cartons to ship separately before booking."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-sofas-perth-40hq-loading-plan/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ddnzglobal.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Will 68 CBM of Sofas Fit in a 40ft High Cube from Foshan to Perth?",
+          "item": "https://www.ddnzglobal.com/blog/foshan-sofas-perth-40hq-loading-plan/"
+        }
+      ]
+    }
+  ]
+}

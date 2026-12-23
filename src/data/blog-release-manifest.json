@@ -1019,6 +1019,27 @@
         "image-seat": "The seat underside and leg joints",
         "image-crate": "Timber runners below the crate and an IPPC mark on the upper rail"
       }
+    },
+    {
+      "slug": "foshan-sofas-perth-40hq-loading-plan",
+      "canonical": "https://www.ddnzglobal.com/blog/foshan-sofas-perth-40hq-loading-plan/",
+      "language": "en",
+      "notion_page_id": "43feac33-2618-8138-a933-c47532a9631c",
+      "release_file": "src/data/foshanLongjiangSofasPerthRelease.json",
+      "schema_file": "src/data/foshan-sofas-perth-40hq-loading-plan-schema.json",
+      "reviewer": "HE WENJUN",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/foshan-sofas-perth-40hq-loading-plan/longjiang-sectional-sofa-showroom.webp",
+      "images": [
+        "/images/posts/foshan-sofas-perth-40hq-loading-plan/longjiang-sectional-sofa-showroom.webp",
+        "/images/posts/foshan-sofas-perth-40hq-loading-plan/longjiang-carton-timber-reinforcement.webp",
+        "/images/posts/foshan-sofas-perth-40hq-loading-plan/sofa-loading-plan.svg",
+        "/images/posts/foshan-sofas-perth-40hq-loading-plan/foshan-upholstered-furniture-container-loading.jpg"
+      ],
+      "faq_count": 3,
+      "item_list_count": 4,
+      "editorial_date": "2026-12-19"
     }
   ]
 }
