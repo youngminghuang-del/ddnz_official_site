@@ -1,0 +1,272 @@
+{
+  "es": {
+    "nav": "Muebles a Auckland",
+    "heading": "¿Cómo comparar dos ofertas para muebles a Auckland?",
+    "lead": "Compara la descarga en Auckland con el tren de Tauranga a MetroPort Auckland cuando esté disponible. Incluye el transbordo, el vaciado y el reparto al mismo almacén antes de fijar la fecha.",
+    "scenarios": [
+      {
+        "title": "Sillas de Foshan por grupaje",
+        "detail": "12 cajas de 80 × 60 × 50 cm suman 2,88 m³. Si se paletizan, vuelve a medir el conjunto. Con el peso bruto, consulta la base de cobro y el mínimo.",
+        "action": "Cotizar LCL a Auckland",
+        "notes": "Desglosar mínimo LCL, desconsolidación, fecha de retirada y entrega de muebles por código postal.",
+        "alt": "Parte inferior de una silla de madera",
+        "destination": "Nueva Zelanda · Auckland"
+      },
+      {
+        "title": "¿Dónde se vacía el contenedor?",
+        "detail": "Comprueba si el almacén está aprobado por el MPI para esta carga. Si no, incluye el traslado a un recinto autorizado, el vaciado, la entrega tras el levante y la devolución del vacío. Documenta por separado muebles y madera de embalaje.",
+        "action": "Comparar rutas FCL",
+        "notes": "Comparar Auckland y Tauranga vía MetroPort con ferrocarril, recinto MPI, vaciado, reparto y fecha de entrega.",
+        "alt": "Patines bajo un cajón de exportación",
+        "destination": "Nueva Zelanda · Auckland"
+      }
+    ],
+    "reading": "Sillas de madera y fumigación (en inglés)",
+    "wood": "Importación de productos de madera",
+    "other": "Envíos de China a Australia por mar",
+    "loading": "Consolidación en China"
+  },
+  "fr": {
+    "nav": "Mobilier vers Auckland",
+    "heading": "Deux devis pour livrer des meubles à Auckland ?",
+    "lead": "Comparez le déchargement à Auckland avec le train depuis Tauranga jusqu’à MetroPort Auckland selon le service réservé. Vérifiez le rail, le dépotage et le dernier trajet avant de fixer la réception.",
+    "scenarios": [
+      {
+        "title": "Chaises de Foshan en groupage",
+        "detail": "12 cartons de 80 × 60 × 50 cm occupent 2,88 m³. Après palettisation, mesurez les palettes chargées. Indiquez le poids brut et demandez l’unité payante et le minimum facturé.",
+        "action": "Chiffrer le groupage à Auckland",
+        "notes": "Préciser le minimum LCL, les frais de dégroupage, la date de retrait et la livraison des meubles par code postal.",
+        "alt": "Dessous d’une chaise en bois",
+        "destination": "Nouvelle-Zélande · Auckland"
+      },
+      {
+        "title": "Où dépoter le conteneur complet ?",
+        "detail": "Vérifiez si votre entrepôt est agréé par le MPI pour cet envoi. Sinon, prévoyez le transfert vers un site agréé, le dépotage, la livraison après mainlevée et le retour à vide. Distinguez le bois des meubles de celui des emballages.",
+        "action": "Comparer les deux trajets FCL",
+        "notes": "Comparer Auckland et Tauranga via MetroPort avec rail, site MPI, dépotage, retour à vide et date de livraison.",
+        "alt": "Patins en bois sous une caisse",
+        "destination": "Nouvelle-Zélande · Auckland"
+      }
+    ],
+    "reading": "Chaises en bois et fumigation (en anglais)",
+    "wood": "Importation de produits en bois",
+    "other": "Fret maritime de Chine vers l’Australie",
+    "loading": "Regrouper les achats en Chine"
+  },
+  "pt": {
+    "nav": "Móveis para Auckland",
+    "heading": "Como comparar duas cotações de móveis para Auckland?",
+    "lead": "Compare a descarga em Auckland com a conexão ferroviária de Tauranga a MetroPort Auckland, se disponível. Verifique o trem, a desova e a entrega no mesmo armazém.",
+    "scenarios": [
+      {
+        "title": "Cadeiras de Foshan em carga consolidada",
+        "detail": "12 caixas de 80 × 60 × 50 cm ocupam 2,88 m³. Após paletizar, meça o conjunto. Informe o peso bruto e confirme a base de cálculo e a tarifa mínima.",
+        "action": "Cotar LCL para Auckland",
+        "notes": "Separar tarifa mínima, desconsolidação, liberação e entrega por código postal.",
+        "alt": "Base de uma cadeira",
+        "destination": "Nova Zelândia · Auckland"
+      },
+      {
+        "title": "Onde desovar o contêiner?",
+        "detail": "Confirme se o MPI aprovou o armazém para essa carga. Caso contrário, inclua transferência ao local autorizado, desova, entrega após liberação e retorno do vazio. Separe os dados dos móveis e da madeira de embalagem.",
+        "action": "Comparar rotas FCL",
+        "notes": "Comparar Auckland e Tauranga via MetroPort com trem, local MPI, desova, devolução e data de entrega.",
+        "alt": "Apoios de madeira sob o engradado",
+        "destination": "Nova Zelândia · Auckland"
+      }
+    ],
+    "reading": "Cadeiras de madeira e fumigação (em inglês)",
+    "wood": "Importação de produtos de madeira",
+    "other": "Frete marítimo da China para a Austrália",
+    "loading": "Consolidação na China"
+  },
+  "tr": {
+    "nav": "Auckland’a mobilya",
+    "heading": "Auckland’a mobilya taşırken iki teklifi nasıl karşılaştırırsınız?",
+    "lead": "Auckland’da tahliye ile uygun seferlerde Tauranga’dan MetroPort Auckland’a demir yolu bağlantısını karşılaştırın. Tren, boşaltma ve son teslimin fiyata dahil olup olmadığını sorun.",
+    "scenarios": [
+      {
+        "title": "Foshan’dan parsiyel sandalye yükü",
+        "detail": "80 × 60 × 50 cm ölçülerinde 12 koli toplam 2,88 m³ tutar. Paletleme sonrası yeniden ölçün. Brüt ağırlığı bildirip hesaplama birimini ve asgari ücreti sorun.",
+        "action": "Auckland LCL fiyatı alın",
+        "notes": "Asgari ücret, ayrıştırma, çekim tarihi ve posta koduna göre teslimatı belirtin.",
+        "alt": "Sandalyenin alt kısmı",
+        "destination": "Yeni Zelanda · Auckland"
+      },
+      {
+        "title": "Konteyner nerede boşaltılacak?",
+        "detail": "Deponun bu yük için MPI onayı var mı? Yoksa onaylı tesise sevk, boşaltma, izin sonrası teslimat ve boş iadesini ekleyin. Mobilya ve ahşap ambalaj bilgilerini ayrı sunun.",
+        "action": "FCL rotalarını karşılaştırın",
+        "notes": "Auckland ile Tauranga üzerinden MetroPort seçeneğini tren, MPI tesisi, boşaltma ve teslim tarihiyle karşılaştırın.",
+        "alt": "Sandık altındaki ahşap kızaklar",
+        "destination": "Yeni Zelanda · Auckland"
+      }
+    ],
+    "reading": "Ahşap sandalye ve fümigasyon (İngilizce)",
+    "wood": "Ahşap ürün ithalatı",
+    "other": "Çin’den Avustralya’ya deniz yolu taşımacılığı",
+    "loading": "Çin’de yük birleştirme"
+  },
+  "ru": {
+    "nav": "Мебель в Окленд",
+    "heading": "Как сравнить две ставки на доставку мебели в Окленд?",
+    "lead": "Сравните выгрузку в Окленде и железнодорожный маршрут из Тауранги в MetroPort Auckland, если он доступен. Уточните стоимость поезда, разгрузки и доставки на один склад.",
+    "scenarios": [
+      {
+        "title": "Стулья из Фошаня сборным грузом",
+        "detail": "12 коробок по 80 × 60 × 50 см занимают 2,88 м³. После укладки измерьте гружёные палеты. Укажите вес брутто и запросите расчётную единицу и минимум.",
+        "action": "Рассчитать LCL до Окленда",
+        "notes": "Выделить минимальную плату, расформирование, дату выдачи и доставку по индексу.",
+        "alt": "Основание деревянного стула",
+        "destination": "Новая Зеландия · Окленд"
+      },
+      {
+        "title": "Где разгружать контейнер?",
+        "detail": "Проверьте допуск склада MPI для этой партии. Если допуска нет, учтите перевозку на одобренную площадку, выгрузку, доставку после выпуска и возврат контейнера. Отдельно опишите древесину мебели и упаковки.",
+        "action": "Сравнить маршруты FCL",
+        "notes": "Сравнить Окленд и Таурангу через MetroPort с учётом поезда, площадки MPI, разгрузки и даты доставки.",
+        "alt": "Полозья деревянного ящика",
+        "destination": "Новая Зеландия · Окленд"
+      }
+    ],
+    "reading": "Стулья и фумигация (на английском)",
+    "wood": "Ввоз изделий из дерева",
+    "other": "Морская доставка из Китая в Австралию",
+    "loading": "Консолидация в Китае"
+  },
+  "ar": {
+    "nav": "شحن الأثاث إلى أوكلاند",
+    "heading": "كيف تقارن عرضين لشحن الأثاث إلى أوكلاند؟",
+    "lead": "قارن التفريغ في أوكلاند بالنقل بالقطار من تاورانغا إلى متروبورت أوكلاند عند توفره. تحقّق من شمول القطار والتفريغ والتوصيل إلى المستودع نفسه.",
+    "scenarios": [
+      {
+        "title": "كراسٍ من فوشان بشحن جزئي",
+        "detail": "حجم ١٢ صندوقاً بأبعاد ٨٠ × ٦٠ × ٥٠ سم لكل صندوق هو ٢٫٨٨ م³. أعد القياس بعد وضعها على المنصات وأرسل الوزن الإجمالي واسأل عن أساس الاحتساب والحد الأدنى.",
+        "action": "اطلب سعر الشحن الجزئي",
+        "notes": "فصّل الحد الأدنى ورسوم فصل الشحنة وتاريخ الاستلام والتوصيل حسب الرمز البريدي.",
+        "alt": "قاعدة كرسي خشبي",
+        "destination": "نيوزيلندا · أوكلاند"
+      },
+      {
+        "title": "أين تُفرغ الحاوية الكاملة؟",
+        "detail": "تأكّد من اعتماد المستودع لهذه الشحنة لدى وزارة الصناعات الأولية النيوزيلندية. وإلا أضف النقل إلى منشأة معتمدة والتفريغ والتوصيل بعد الإفراج وإعادة الفارغ. افصل بيانات الأثاث عن خشب التغليف.",
+        "action": "قارن مساري الحاوية الكاملة",
+        "notes": "قارن أوكلاند وتاورانغا عبر متروبورت مع القطار والمنشأة المعتمدة والتفريغ وتاريخ التسليم.",
+        "alt": "دعامات أسفل صندوق التصدير",
+        "destination": "نيوزيلندا · أوكلاند"
+      }
+    ],
+    "reading": "الكراسي الخشبية والتبخير (بالإنجليزية)",
+    "wood": "استيراد المنتجات الخشبية",
+    "other": "الشحن البحري من الصين إلى أستراليا",
+    "loading": "تجميع الطلبات في الصين"
+  },
+  "ja": {
+    "nav": "家具の倉庫納品",
+    "heading": "オークランドへの家具輸送、見積もりはどう比べる？",
+    "lead": "オークランドでの荷揚げと、対応航路でのタウランガからメトロポート・オークランドへの鉄道輸送を比較。鉄道運賃、荷下ろし、倉庫配送の範囲をそろえます。",
+    "scenarios": [
+      {
+        "title": "仏山の椅子を混載便で送る",
+        "detail": "80 × 60 × 50 cm の箱が12個なら合計2.88 m³。パレット積み後は全体を測り直し、総重量と併せて運賃の計算基準と最低料金を確認します。",
+        "action": "オークランド向け混載見積もり",
+        "notes": "最低料金、混載仕分け料、引取可能日、郵便番号別の配送費を確認希望。",
+        "alt": "木製椅子の座面裏",
+        "destination": "ニュージーランド · オークランド"
+      },
+      {
+        "title": "コンテナをどこで開ける？",
+        "detail": "納品先がこの貨物に対応するMPI認可施設か確認します。対象外なら認可施設への輸送、荷下ろし、許可後の配送、空コンテナ返却を含めます。家具と木製梱包材は別々に材質を申告します。",
+        "action": "貸切コンテナの2経路を比較",
+        "notes": "オークランド港とタウランガ経由で、鉄道、MPI施設、荷下ろし、返却、納品日を比較希望。",
+        "alt": "輸出用木箱の底の角材",
+        "destination": "ニュージーランド · オークランド"
+      }
+    ],
+    "reading": "木製椅子とくん蒸 (英語)",
+    "wood": "木製品の輸入条件",
+    "other": "中国からオーストラリアへの海上輸送｜運賃と倉庫配送",
+    "loading": "中国での集荷と輸出"
+  },
+  "ko": {
+    "nav": "오클랜드 가구 배송",
+    "heading": "오클랜드 가구 운송 견적 두 건을 비교하려면?",
+    "lead": "오클랜드 하역과 타우랑가에서 메트로포트 오클랜드로 가는 철도 연계편을 비교하세요. 해당 선편의 철도 운임, 적출, 창고 배송 포함 여부를 확인하세요.",
+    "scenarios": [
+      {
+        "title": "포산 의자 혼재 운송",
+        "detail": "80 × 60 × 50cm 상자 12개는 총 2.88m³입니다. 팔레트 적재 후 전체를 다시 측정하세요. 총중량을 알려 주고 과금 기준과 최소 운임을 확인하세요.",
+        "action": "오클랜드 LCL 견적",
+        "notes": "최소 운임, 혼재 화물 분리비, 반출 가능일과 우편번호별 배송비 확인 요청.",
+        "alt": "나무 의자 아랫면",
+        "destination": "뉴질랜드 · 오클랜드"
+      },
+      {
+        "title": "컨테이너 적출 장소 확인",
+        "detail": "수령 창고가 이 화물에 대해 MPI 승인을 받았는지 확인하세요. 아니면 승인 시설로의 이송과 적출, 반출 후 배송, 빈 컨테이너 반납비를 포함하세요. 가구와 목재 포장재의 자료는 따로 준비합니다.",
+        "action": "두 FCL 경로 비교",
+        "notes": "오클랜드와 타우랑가 경유 운송의 철도, MPI 시설, 적출, 반납 및 입고일 비교 요청.",
+        "alt": "수출용 나무 상자의 받침목",
+        "destination": "뉴질랜드 · 오클랜드"
+      }
+    ],
+    "reading": "목재 의자와 훈증 (영문)",
+    "wood": "목제품 수입 요건",
+    "other": "중국발 호주 해상운송 운임과 창고 배송",
+    "loading": "중국 내 집하 및 수출"
+  },
+  "vi": {
+    "nav": "Gửi nội thất đi Auckland",
+    "heading": "So sánh hai báo giá nội thất về Auckland thế nào?",
+    "lead": "So sánh dỡ ở Auckland với chuyến có đường sắt từ Tauranga đến MetroPort Auckland. Kiểm tra phí đường sắt, rút hàng và giao về cùng kho trước khi hẹn ngày.",
+    "scenarios": [
+      {
+        "title": "Gửi ghế từ Phật Sơn theo LCL",
+        "detail": "12 thùng 80 × 60 × 50 cm chiếm 2,88 m³. Đo lại sau khi lên pallet. Gửi trọng lượng cả bì và hỏi đơn vị tính cùng mức tối thiểu.",
+        "action": "Hỏi giá LCL đi Auckland",
+        "notes": "Tách mức tối thiểu, phí tách hàng, ngày lấy và giao theo mã bưu chính.",
+        "alt": "Mặt dưới ghế gỗ",
+        "destination": "New Zealand · Auckland"
+      },
+      {
+        "title": "Rút hàng ở đâu?",
+        "detail": "Kiểm tra kho có được MPI phê duyệt cho lô này không. Nếu không, cộng phí chuyển tới cơ sở được duyệt, rút hàng, giao sau khi được phép và trả vỏ. Tách hồ sơ gỗ nội thất và gỗ đóng kiện.",
+        "action": "So sánh hai tuyến FCL",
+        "notes": "So sánh Auckland với Tauranga qua MetroPort, gồm đường sắt, cơ sở MPI, rút hàng, trả vỏ và ngày giao.",
+        "alt": "Thanh gỗ kê đáy kiện",
+        "destination": "New Zealand · Auckland"
+      }
+    ],
+    "reading": "Ghế gỗ và hun trùng (tiếng Anh)",
+    "wood": "Nhập khẩu sản phẩm gỗ",
+    "other": "Cước vận chuyển đường biển từ Trung Quốc đi Úc",
+    "loading": "Gom hàng tại Trung Quốc"
+  },
+  "th": {
+    "nav": "ส่งเฟอร์นิเจอร์ไปโอ๊คแลนด์",
+    "heading": "เทียบสองราคาเฟอร์นิเจอร์ไปโอ๊คแลนด์อย่างไร",
+    "lead": "เทียบลงที่โอ๊คแลนด์กับเที่ยวที่ต่อรถไฟจากทอรังกาไป MetroPort Auckland ตรวจค่ารถไฟ เปิดตู้ และส่งถึงคลังเดียวกันก่อนนัดรับ",
+    "scenarios": [
+      {
+        "title": "เก้าอี้จากฝอซานแบบรวมตู้",
+        "detail": "12 กล่อง ขนาดกล่องละ 80 × 60 × 50 ซม. รวม 2.88 ลบ.ม. ขึ้นพาเลตแล้ววัดใหม่ แจ้งน้ำหนักรวมและถามหน่วยคิดกับขั้นต่ำ",
+        "action": "ขอราคา LCL ไปโอ๊คแลนด์",
+        "notes": "แยกขั้นต่ำ ค่าแยกสินค้า วันรับ และค่าจัดส่งตามรหัสไปรษณีย์",
+        "alt": "ใต้เบาะเก้าอี้ไม้",
+        "destination": "นิวซีแลนด์ · โอ๊คแลนด์"
+      },
+      {
+        "title": "เปิดตู้ที่ไหน",
+        "detail": "ตรวจว่าคลังได้รับอนุมัติจาก MPI สำหรับสินค้านี้ไหม ถ้าไม่ ให้รวมค่าย้ายไปสถานที่อนุมัติ เปิดตู้ ส่งหลังตรวจปล่อย และคืนตู้ แยกข้อมูลไม้เฟอร์นิเจอร์จากไม้บรรจุภัณฑ์",
+        "action": "เทียบสองเส้นทาง FCL",
+        "notes": "เทียบโอ๊คแลนด์กับทอรังกาผ่าน MetroPort รวมรถไฟ สถานที่ MPI เปิดตู้ คืนตู้และวันส่ง",
+        "alt": "ไม้รองลัง",
+        "destination": "นิวซีแลนด์ · โอ๊คแลนด์"
+      }
+    ],
+    "reading": "เก้าอี้ไม้และการรมยา (ภาษาอังกฤษ)",
+    "wood": "นำเข้าผลิตภัณฑ์ไม้",
+    "other": "ค่าขนส่งทางเรือจากจีนไปออสเตรเลีย",
+    "loading": "รวมสินค้าในจีน"
+  }
+}

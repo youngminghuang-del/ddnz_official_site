@@ -99,6 +99,8 @@ export default function NativeInquiry({locale}: {locale: SiteLocale}) {
       <label>{c.phone}<input name="phone" type="tel" aria-describedby="native-contact-help" maxLength={50}/></label>
       <p id="native-contact-help" className="east-site-form-wide">{c.contactHelp}</p>
       {contactError && <p role="alert" className="east-site-form-wide east-site-error">{c.contactError}</p>}
+      {freight && /^\/(?:ja|ko)\/shipping-from-china-to-(?:australia|new-zealand)\/$/.test(incoming.get('entryPage') ?? '') && incoming.get('notes') &&
+        <p className="east-site-form-wide" data-quote-notes-review>{incoming.get('notes')}</p>}
       <label className="east-site-form-wide">{c.notes}<textarea name="message" rows={2} maxLength={2000}/></label>
       <input type="hidden" name="Lead_Source" value={incoming.get('source') || 'quote_page'}/>
       <input type="hidden" name="Entry_Page" value={incoming.get('entryPage') || pathname}/>

@@ -1,3 +1,5 @@
+import { AucklandFurniture } from './OceaniaFreight';
+import { newZealand } from './oceaniaCopy';
 import { ThaiBreadcrumbs } from '../../thai-preview/pageIdentity';
 import { thaiRoutes } from '../../thai-preview/routes.mjs';
 import { Fragment } from 'react';
@@ -43,6 +45,7 @@ export default function NewZealandFreightContent({ locale }: {locale: keyof type
         </header>
         <nav className="gulf-chapters" aria-label={copy.nav}>
           {chapters.map((id, index) => <a key={id} href={'#' + id}>{copy.chapters[index]}</a>)}
+          <a href="#auckland-furniture">{newZealand[locale].nav}</a>
         </nav>
         <section id="quotation" className="gulf-section">
           <h2>{copy.heading}</h2>
@@ -54,6 +57,7 @@ export default function NewZealandFreightContent({ locale }: {locale: keyof type
             {copy.costs.map(([title, detail]) => <article key={title}><h3>{title}</h3><p>{detail}</p></article>)}
           </div>
         </section>
+        <AucklandFurniture locale={locale}/>
         <section id="preparation" className="gulf-section">
           <h2>{copy.clearanceHeading}</h2>
           <div className="candidate-handover">

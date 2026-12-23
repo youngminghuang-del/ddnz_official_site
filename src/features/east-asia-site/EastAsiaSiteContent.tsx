@@ -1,3 +1,5 @@
+import { SydneyRates, NewZealandRoutes } from './OceaniaRoutes';
+import { AucklandFurniture, AustraliaQuotes, MelbourneArrival, AustraliaEnquiry } from '../freight/candidate-markets/OceaniaFreight';
 import MarketCalculatorLinks from '../landed-cost/MarketCalculatorLinks';
 import HomepageMain from '../../pages/HomepageMain';
 import HomepageSections from '../../pages/HomepageSections';
@@ -104,7 +106,8 @@ export default function EastAsiaSiteContent({base,locale}: {base:string;locale:S
         {isAbout ? <AboutProfileHero locale={locale}/> : <header className={base === '/get-a-quote/' ? 'east-site-quote-heading' : isInsights
           ? 'mb-4 border-s-2 border-[#a34b28] ps-3 sm:mb-5 sm:ps-4' : 'gulf-hero east-site-hero'}>
           <div className="gulf-hero-copy">
-            <h1>{text.heading}</h1><p className="gulf-lede">{text.intro}</p>
+            <h1>{locale === 'ja' && (geo?.country==='australia' || geo?.country==='new-zealand')
+              ? text.heading.replace('｜', ' ') : text.heading}</h1><p className="gulf-lede">{text.intro}</p>
             {base!=='/get-a-quote/' && !isInsights && <div className="gulf-actions"><a className="gulf-cta" {...request}>{ddpInquiry?.label ?? c.quote}<ArrowRight size={18} aria-hidden="true"/></a></div>}
           </div>
           {geo && countryMap ? <CountryGatewayMap country={geo.country} locale="en" destination={geo.label[locale]}
@@ -116,6 +119,13 @@ export default function EastAsiaSiteContent({base,locale}: {base:string;locale:S
           </figure>}
         </header>}
         <MarketCalculatorLinks country={base.match(/^\/shipping-from-china-to-([a-z-]+)\/$/)?.[1] ?? ''} locale={locale} />
+        {geo?.country==='australia' && <div data-country-cargo-planning="australia">
+          <AustraliaQuotes locale={locale}/>
+          <SydneyRates locale={locale}/>
+          <div className="gulf-actions"><AustraliaEnquiry locale={locale} topic="customs"/></div>
+          <MelbourneArrival locale={locale}/>
+        </div>}
+        {geo?.country==='new-zealand' && <><NewZealandRoutes locale={locale}/><AucklandFurniture locale={locale}/></>}
         {base==='/get-a-quote/' && <NativeInquiry locale={locale}/>}
         {base.startsWith('/screen-protectors/') && <FilmTools base={base} locale={locale}/>}
         {card.catalogReference && <p className="east-site-catalogue-link"><a href={base} hrefLang="en" data-native-navigation>

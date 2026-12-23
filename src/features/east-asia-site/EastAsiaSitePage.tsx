@@ -8,6 +8,7 @@ import { eastAsiaSiteAlternates, eastAsiaSitePath, eastAsiaSiteRoute } from './r
 import '../freight/freight.css';
 import '../freight/gulf-stories.css';
 import '../freight/country-editorial.css';
+import '../freight/candidate-markets/candidate.css';
 import './east-asia-site.css';
 
 export default function EastAsiaSitePage() {

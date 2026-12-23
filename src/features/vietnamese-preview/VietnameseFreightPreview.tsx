@@ -389,6 +389,8 @@ export function vietnamesePageMetadata(path: string) {
     ...(path===route.home ? [] : [[country ? 'Việt Nam' : calculator ? 'Tính chi phí kính cường lực' : vietnameseLabels[path], path]])];
   const schema = {
     '@context':'https://schema.org', '@graph':[
+      ...(['/vi/shipping-from-china-to-australia/', '/vi/shipping-from-china-to-new-zealand/'].includes(path)
+        ? [{'@type':'WebPage', '@id':site+path+'#webpage', name:title, description, url:site+path, inLanguage:'vi'}] : []),
       { '@type':quote ? 'ContactPage' : destination ? 'Service' : food || merchandising || cooling || audio || kitchenPackage || models || coffee || audioRoot || cooking || parts || scootersPage || coldPage || films || category || kitchenPage || outdoor || mobile ? 'CollectionPage' : page?.kind ?? 'WebPage', name:title, description,
         url:site+path, inLanguage:'vi', ...(destination && {
           areaServed: destination, provider:{'@type':'Organization',name:'Heaven Born'},

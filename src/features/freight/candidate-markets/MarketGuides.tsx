@@ -1,4 +1,6 @@
 import { ClipboardList, Clock3, ReceiptText, ShieldCheck, Ship } from 'lucide-react';
+import { AustraliaEnquiry } from './OceaniaFreight';
+import { australia } from './oceaniaCopy';
 import { pacificPorts } from '../locales/index.mjs';
 import { originNames } from '../rates/model.mjs';
 import { originNamesEn } from '../rates/copy.mjs';
@@ -60,7 +62,8 @@ export function MarketRateOverview({ country, locale, rows, presentation }: {
  country: StandardCandidateCountry; locale: CandidateLocale | 'th' | 'vi' | 'ja' | 'ko'; rows: readonly MarketRateRow[]; presentation?: MarketRatePresentation;
 }) {
  const siteLocale = locale === 'th' || locale === 'vi' || locale === 'ja' || locale === 'ko' ? 'en' : locale;
- const c = presentation?.copy ?? guide[siteLocale];
+ const original = presentation?.copy ?? guide[siteLocale];
+ const c = country === 'australia' ? {...original, ...australia[locale].rate} : original;
  const selected = rows.filter(row => row.country === country);
  const numerals = new Intl.NumberFormat(locale === 'zh' ? 'zh-CN' : locale, { maximumFractionDigits: 2 });
  const range = (values: (number | null)[]) => {
@@ -100,6 +103,7 @@ export function MarketRateOverview({ country, locale, rows, presentation }: {
   </>}
   {country === 'united-states' && locale !== 'vi' && <UsFreightReference locale={locale === 'ja' || locale === 'ko' ? siteLocale : locale} />}
   <p>{c.other}</p>
+  {country === 'australia' && <AustraliaEnquiry locale={locale} topic="port"/>}
  </section>;
 }
 
@@ -117,6 +121,7 @@ export function MarketImportRules({ country, locale }: {country: StandardCandida
     { icon:ReceiptText, badge:tax, title:rules.taxTitle, text:rules.taxBody },
     { icon:ShieldCheck, badge:check, title:rules.checkTitle, text:rules.checkBody },
    ]}/>
+   {country === 'australia' && <AustraliaEnquiry locale={locale} topic="customs"/>}
    {country === 'united-states' && <UsFreightPhoto locale={locale} kind="customs"/>}
    {reference && <p><a href={reference.url} target="_blank" rel="noreferrer"><bdi>{reference.name}</bdi> <span aria-hidden="true">↗</span></a></p>}
   </section>;

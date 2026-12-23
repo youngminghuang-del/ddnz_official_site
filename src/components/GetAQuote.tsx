@@ -427,7 +427,9 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
     && /^\/(?:zh-cn\/|fr\/|es\/|ru\/|ar\/|pt\/|tr\/|th\/|vi\/)?shipping-from-china-to-chicago\/$/.test(attributionParams.get('entryPage') ?? '');
   const entryLane = usLaneRoute(attributionParams.get('entryPage') ?? '');
   const usLaneEntry = Boolean(entryLane && leadSource === (entryLane.path === lanePaths.lax ? 'air_freight' : 'international_country'));
-  const supportsRouteContext = calculatorEntry || language === 'en' || language === 'zh' || chicagoEntry || usLaneEntry
+  const oceaniaEntry = attributionParams.get('source') === 'international_country'
+    && /^\/(?:fr|es|ru|ar|pt|tr)\/shipping-from-china-to-(?:australia|new-zealand)\/$/.test(attributionParams.get('entryPage') ?? '');
+  const supportsRouteContext = oceaniaEntry || calculatorEntry || language === 'en' || language === 'zh' || chicagoEntry || usLaneEntry
     || (language === 'pt' && attributionParams.get('source') === 'portugal_freight');
   const providedRoute = isQuotePage && (thai || vietnamese || supportsRouteContext) && attributionParams.get('freightRoute') === '1';
   const routeContext = providedRoute || ((thai || vietnamese) && isQuotePage);
