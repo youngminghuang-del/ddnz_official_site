@@ -1,3 +1,4 @@
+import australiaPorts from './candidate-markets/australiaPorts.json';
 import type { Language } from '../../i18n/translations';
 import { localizedPacificPort } from './locales/index.mjs';
 
@@ -150,7 +151,11 @@ export const countryGateways: Record<string, GatewayMap> = {
   ['Chicago','芝加哥',-87.63,41.88,'CHICAGO'],
  ]},
  canada: {id:'124', bounds:[-132,45,-114,53], ports:[['Vancouver','温哥华',-123.10,49.29,'VANCOUVER,CA']]},
- australia: {id:'036', ports:[['Sydney · Port Botany','悉尼 · 博塔尼港',151.218,-33.974]]},
+ australia: {id:'036', ports:[
+  ['Sydney · Port Botany','悉尼 · 博塔尼港',151.218,-33.974],
+  ['Port of Melbourne','墨尔本港',144.914,-37.814],
+  ['Perth via Fremantle','珀斯 · 弗里曼特尔港',115.7414,-32.0544],
+ ]},
  italy: {id:'380', bounds:[6.4,40.7,14.7,46.6], ports:[
   ['Genoa','热那亚',8.95,44.4167],
   ['La Spezia','拉斯佩齐亚',9.8333,44.1],
@@ -279,6 +284,15 @@ export function countryGatewayLabels(country: string, language: Language | 'th' 
    })),
   };
  }
+ if (country === 'australia' && language !== 'en' && language !== 'zh') {
+  const [title, note] = language === 'vi'
+   ? ['Cảng và điểm giao hàng','Vị trí gần đúng. Xác nhận bến và địa chỉ giao theo từng lô.']
+   : language === 'th' ? ['ท่าเรือและจุดรับสินค้า','ตำแหน่งโดยประมาณ โปรดยืนยันท่าเรือและที่อยู่จัดส่งก่อนจอง']
+   : mapText[language];
+  return {title, note, ports:countryGateways.australia.ports.map(([, , x, y], i) => ({
+   name: australiaPorts[language][i], coordinates: [x,y] as [number,number],
+  }))};
+ }
  const thaiNames = isPortMarketCountry(country) ? portMarketThaiCopy[country].ports
   : Object.hasOwn(thaiGatewayNames,country) ? thaiGatewayNames[country] : undefined;
  if (language === 'th' && thaiNames) {
@@ -295,7 +309,6 @@ export function countryGatewayLabels(country: string, language: Language | 'th' 
  }
  if (language === 'vi') {
   const names: Record<string, readonly string[]> = {
-   australia: ['Sydney · Cảng Botany'],
    canada: ['Cảng Vancouver'],
    egypt: ['Cảng Alexandria', 'Cảng El Dekheila', 'Cairo'],
    guatemala: ['Cảng Puerto Quetzal', 'Thành phố Guatemala (giao đường bộ)'],

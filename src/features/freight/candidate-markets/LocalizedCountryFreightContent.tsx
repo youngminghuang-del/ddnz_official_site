@@ -1,3 +1,5 @@
+import { AucklandFurniture } from './OceaniaFreight';
+import { newZealand } from './oceaniaCopy';
 import MarketCalculatorLinks from '../../landed-cost/MarketCalculatorLinks';
 import CountryBuyerGuide, { countryBuyerGuide } from './CountryBuyerGuide';
 import { Fragment, useState } from 'react';
@@ -133,6 +135,7 @@ export default function LocalizedCountryFreightContent({country, locale, market}
      {chapters.map(([id, label], index) => <a key={id} href={'#' + id}
       aria-current={vi && active === id ? 'location' : undefined} onClick={vi ? () => setActive(id) : undefined}>
       {vi && <span aria-hidden="true">0{index + 1} · </span>}{label}</a>)}
+     {country === 'new-zealand' && <a href="#auckland-furniture">{newZealand[locale].nav}</a>}
      {egyptPlanning && buyerGuide && <a href="#quote-planning">{buyerGuide.nav}</a>}
     </nav>
     <MarketCalculatorLinks country={country} locale={locale} />
@@ -151,6 +154,7 @@ export default function LocalizedCountryFreightContent({country, locale, market}
      </div>}
     </section>}
     {egyptPlanning && buyerGuide && <CountryBuyerGuide country={country} locale={locale} prefix={prefix}/>}
+    {country === 'new-zealand' && <AucklandFurniture locale={locale}/>}
     <section id="preparation" className="gulf-section">
      <h2>{common.documents}</h2>
      <div className="candidate-handover"><FreightDetails items={copy.documents}/></div>
@@ -161,7 +165,7 @@ export default function LocalizedCountryFreightContent({country, locale, market}
      <SeaEvidenceGallery photos={photos.map(key => {
        const photo = localizedFreightPhotos[key];
        const credit = vi && key === 'auckland'
-         ? {url:'https://commons.wikimedia.org/wiki/File:Ports_of_Auckland_Fergusson_Wharf.jpg', label:'Ingolfson · Phạm vi công cộng · Thu nhỏ, chuyển sang WebP'}
+         ? {url:'https://commons.wikimedia.org/wiki/File:Ports_of_Auckland_Fergusson_Wharf.jpg', label:'Ingolfson · Phạm vi công cộng'}
          : vi && key === 'latakia'
          ? {url:'https://commons.wikimedia.org/wiki/File:Latakia_harbour.jpg', label:'فادي شاهين · Phạm vi công cộng · Thu nhỏ, chuyển sang WebP'}
          : 'credit' in photo ? photo.credit : undefined;

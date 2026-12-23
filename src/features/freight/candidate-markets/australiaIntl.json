@@ -1,0 +1,822 @@
+{
+  "es": {
+    "eyebrow": "FCL / LCL",
+    "ask": "Cotizar por destino",
+    "heading": "Cotizar por destino",
+    "scenarios": [
+      {
+        "title": "De varias fábricas de Foshan a Melbourne",
+        "detail": "Agrupa muebles de baño y herrajes por tienda. Detalla los bultos y fechas por fábrica. Para espejos, adjunta fotos de las esquinas y del marco protector e indica si se pueden apilar.",
+        "action": "Cotizar la consolidación",
+        "notes": "Comparar LCL y FCL de Foshan a Melbourne con recogidas, almacenaje, etiquetado por tienda y entrega. Revisar la cobertura de los artículos frágiles.",
+        "alt": "Mueble embalado en almacén",
+        "destination": "Australia · Puerto de Melbourne"
+      },
+      {
+        "title": "Ya tengo reserva para Melbourne",
+        "detail": "Envía el aviso de llegada, la fecha prevista y el tipo de contenedor o volumen LCL. Indica quién tramita el despacho y si necesitas transporte tras el levante.",
+        "action": "Consultar gastos locales",
+        "notes": "Desglosar despacho, impuestos, retirada, transporte y devolución del vacío en Melbourne. Excluir los importes ya abonados.",
+        "alt": "Muebles cargados en un contenedor",
+        "destination": "Australia · Puerto de Melbourne"
+      },
+      {
+        "title": "De Port Botany a Sídney",
+        "detail": "Facilita el barrio, código postal, horario y peso del bulto mayor. Si no hay carretilla elevadora, consulta si el camión necesita plataforma elevadora.",
+        "action": "Cotizar la entrega en Sídney",
+        "notes": "Cotizar recogida en terminal o depósito, cita, descarga con plataforma y esperas en Sídney.",
+        "alt": "Camión con plataforma elevadora",
+        "destination": "Australia · Sídney · Port Botany"
+      },
+      {
+        "title": "De Fremantle al almacén en Perth",
+        "detail": "Para sofás, mide las cajas con los refuerzos. Indica el código postal y si entra un contenedor. Si no hay acceso, pide por separado el vaciado y el reparto en camión.",
+        "action": "Cotizar hasta Perth",
+        "notes": "Cotizar flete y plazo vía Fremantle a Perth, retirada, vaciado si procede, reparto y devolución del contenedor.",
+        "alt": "Refuerzos de madera en una caja",
+        "destination": "Australia · Perth vía Fremantle"
+      }
+    ],
+    "arrival": "¿Cuánto cuesta llevar la mercancía al almacén en Melbourne?",
+    "lead": "Compara ofertas al mismo código postal y comprueba qué conceptos cubre el flete.",
+    "storage": "Consultar almacenaje y entregas parciales",
+    "storageBrief": "Confirmar espacio tras el levante, coste por palé y día, recogida y reparto por parada en Melbourne.",
+    "rows": [
+      [
+        "Despacho e impuestos",
+        "Acuerda con el importador y el agente quién declara y paga aranceles y GST. Revisa las facturas, los conocimientos de embarque y el número de declaraciones por proveedor."
+      ],
+      [
+        "Recogida de grupaje",
+        "Con varios destinatarios, la desconsolidación se realiza bajo control aduanero en un recinto autorizado. Confirma gastos de liberación, fecha de retirada y último día libre de almacenaje."
+      ],
+      [
+        "Transporte del contenedor",
+        "Pregunta si se incluyen acceso a terminal, reserva de turno, combustible y devolución del vacío. Comprueba el tiempo de espera sin recargo."
+      ],
+      [
+        "Si se retrasa la obra",
+        "Indica palés, días y códigos postales. Confirma disponibilidad, entrada, salida, horario de recogida y coste por tienda."
+      ]
+    ],
+    "docs": "Consolidación de proveedores",
+    "lcl": "Desconsolidación LCL",
+    "sydney": "Documentos para muebles a Sídney (en inglés)",
+    "perth": "Carga de sofás para Perth (en inglés)",
+    "other": "Flete marítimo de China a Nueva Zelanda",
+    "port": {
+      "action": "Cotizar FCL hasta Sídney",
+      "destination": "Australia · Sídney · Port Botany",
+      "notes": "Cotizar FCL hasta Sídney · Sídney · Port Botany"
+    },
+    "customs": {
+      "action": "Consultar requisitos de importación",
+      "destination": "Australia",
+      "notes": "Consultar requisitos de importación · BICON, GST"
+    },
+    "rate": {
+      "reference": "FCL a Sídney · 4.º trimestre de 2026",
+      "origins": "Puertos de carga",
+      "scope": "Tarifas y tiempos de puerto a puerto solo para Sídney. Despacho, impuestos, gastos locales y reparto aparte. Melbourne y Perth se cotizan por separado.",
+      "routes": "opciones de transporte"
+    }
+  },
+  "fr": {
+    "eyebrow": "FCL / LCL",
+    "ask": "Demander un devis par destination",
+    "heading": "Demander un devis par destination",
+    "scenarios": [
+      {
+        "title": "Regrouper les achats à Foshan",
+        "detail": "Meubles de salle de bains, miroirs et ferrures de plusieurs usines ? Précisez les dates et le colisage par fournisseur. Repérez les cartons par magasin et photographiez les protections des miroirs.",
+        "action": "Chiffrer le groupage vers Melbourne",
+        "notes": "Comparer groupage et conteneur complet pour Melbourne, avec enlèvements, stockage, étiquetage par magasin et livraison. Vérifier la couverture des articles fragiles.",
+        "alt": "Meuble emballé en entrepôt",
+        "destination": "Australie · Port de Melbourne"
+      },
+      {
+        "title": "Frais locaux à Melbourne",
+        "detail": "Si le fret est réservé, envoyez l’avis d’arrivée, la date prévue et le type de conteneur ou le volume du lot. Qui dédouane et qui enlève la marchandise après mainlevée ?",
+        "action": "Chiffrer les frais à l’arrivée",
+        "notes": "Détailler dédouanement, taxes, enlèvement, camionnage et restitution du conteneur à Melbourne hors frais déjà réglés.",
+        "alt": "Mobilier chargé dans un conteneur",
+        "destination": "Australie · Port de Melbourne"
+      },
+      {
+        "title": "De Port Botany à Sydney",
+        "detail": "Indiquez la banlieue, le code postal, le créneau et le poids du colis le plus lourd. Sans chariot élévateur, vérifiez la possibilité de livrer par camion avec hayon.",
+        "action": "Chiffrer la livraison à Sydney",
+        "notes": "Inclure enlèvement au terminal ou au dépôt, rendez-vous, hayon et attente à Sydney.",
+        "alt": "Hayon du camion au sol",
+        "destination": "Australie · Sydney · Port Botany"
+      },
+      {
+        "title": "De Fremantle à Perth",
+        "detail": "Pour les canapés, mesurez les cartons avec leurs renforts. Précisez le code postal et l’accès au quai. Si le conteneur ne passe pas, faites chiffrer le dépotage et la livraison en porteur.",
+        "action": "Obtenir un devis pour Perth",
+        "notes": "Chiffrer fret et délai via Fremantle, enlèvement, dépotage éventuel, livraison à Perth et retour du conteneur vide.",
+        "alt": "Carton renforcé de bois",
+        "destination": "Australie · Perth via Fremantle"
+      }
+    ],
+    "arrival": "Quels frais prévoir du port de Melbourne à l’entrepôt ?",
+    "lead": "Vérifiez les frais locaux déjà inclus dans le fret puis comparez les devis pour un même code postal.",
+    "storage": "Vérifier le stockage et les livraisons fractionnées",
+    "storageBrief": "Confirmer les places disponibles après mainlevée, les frais par palette et par jour, le retrait et les livraisons par adresse.",
+    "rows": [
+      [
+        "Douane et GST",
+        "Déterminez avec l’importateur et le déclarant qui paie les droits et la GST. Pour plusieurs fournisseurs, vérifiez factures, connaissements et nombre de déclarations."
+      ],
+      [
+        "Retrait en groupage",
+        "Un conteneur partagé entre plusieurs destinataires est dégroupé sous contrôle douanier dans un site agréé. Vérifiez les frais de mise à disposition, la date de retrait et la fin de franchise."
+      ],
+      [
+        "Traction du conteneur",
+        "Le tarif comprend-il l’accès au terminal, la réservation du créneau, le carburant et le retour à vide ? Demandez la durée d’attente incluse et le tarif au-delà."
+      ],
+      [
+        "Chantier décalé",
+        "Communiquez le nombre de palettes, la durée et les codes postaux. Faites confirmer les places, les frais d’entrée et de sortie, les horaires de retrait et le coût par arrêt."
+      ]
+    ],
+    "docs": "Groupage fournisseurs",
+    "lcl": "Dégroupage LCL",
+    "sydney": "Documents pour le mobilier à Sydney (en anglais)",
+    "perth": "Chargement de canapés pour Perth (en anglais)",
+    "other": "Fret maritime de Chine vers la Nouvelle-Zélande",
+    "port": {
+      "action": "Fret FCL jusqu’à Sydney",
+      "destination": "Australie · Sydney · Port Botany",
+      "notes": "Fret FCL jusqu’à Sydney · Sydney · Port Botany"
+    },
+    "customs": {
+      "action": "Vérifier les formalités australiennes",
+      "destination": "Australie",
+      "notes": "Vérifier les formalités australiennes · BICON, GST"
+    },
+    "rate": {
+      "reference": "Sydney · FCL · T4 2026",
+      "origins": "Ports de chargement",
+      "scope": "Fret et délais port à port pour Sydney uniquement. Frais locaux, douane, taxes et livraison en sus. Demandez un tarif distinct pour Melbourne ou Perth.",
+      "routes": "services maritimes"
+    }
+  },
+  "pt": {
+    "eyebrow": "FCL / LCL",
+    "ask": "Cotar por destino",
+    "heading": "Cotar por destino",
+    "scenarios": [
+      {
+        "title": "Várias fábricas de Foshan",
+        "detail": "Separe móveis de banheiro e ferragens por loja. Indique volumes e datas por fábrica. Para espelhos, fotografe as proteções e indique se é possível empilhar.",
+        "action": "Cotar consolidação para Melbourne",
+        "notes": "Comparar LCL e FCL com coleta, armazenagem, etiquetas por loja e entrega em Melbourne. Verificar cobertura para itens frágeis.",
+        "alt": "Móvel embalado no depósito",
+        "destination": "Austrália · Porto de Melbourne"
+      },
+      {
+        "title": "Já reservei o frete para Melbourne",
+        "detail": "Envie o aviso de chegada, a data prevista e o tipo de contêiner ou volume LCL. Indique quem fará o desembaraço e se haverá retirada ou entrega.",
+        "action": "Cotar custos no destino",
+        "notes": "Separar desembaraço, tributos, coleta, transporte e devolução do vazio em Melbourne. Identificar custos já pagos.",
+        "alt": "Móveis no contêiner",
+        "destination": "Austrália · Porto de Melbourne"
+      },
+      {
+        "title": "De Port Botany a Sydney",
+        "detail": "Informe bairro, código postal, horário e peso da peça mais pesada. Sem empilhadeira, verifique a necessidade de caminhão com plataforma elevatória.",
+        "action": "Cotar entrega em Sydney",
+        "notes": "Incluir retirada no terminal ou depósito, agendamento, plataforma e espera.",
+        "alt": "Plataforma elevatória do caminhão",
+        "destination": "Austrália · Sydney · Port Botany"
+      },
+      {
+        "title": "De Fremantle a Perth",
+        "detail": "Meça os sofás com a embalagem reforçada. Informe o código postal e se o contêiner entra no armazém. Caso contrário, cote a desova e a entrega em caminhão menor.",
+        "action": "Cotar até Perth",
+        "notes": "Informar prazo e frete via Fremantle, coleta, desova se necessária, entrega em Perth e devolução do vazio.",
+        "alt": "Caixa com reforço de madeira",
+        "destination": "Austrália · Perth via Fremantle"
+      }
+    ],
+    "arrival": "Quanto custa levar a carga do porto de Melbourne ao armazém?",
+    "lead": "Compare orçamentos para o mesmo código postal e desconte itens já incluídos no frete.",
+    "storage": "Consultar armazenagem e entregas parciais",
+    "storageBrief": "Verificar vagas após a liberação, custos por palete e dia, retirada e entrega por endereço.",
+    "rows": [
+      [
+        "Desembaraço e GST",
+        "Confirme com o importador e o despachante quem declara e paga os tributos. Confira faturas, conhecimentos de embarque e número de declarações por fornecedor."
+      ],
+      [
+        "Retirada LCL",
+        "Com vários destinatários, a desconsolidação ocorre sob controle aduaneiro em local autorizado. Confira taxas de liberação, primeira data de retirada e fim da franquia de armazenagem."
+      ],
+      [
+        "Transporte do contêiner",
+        "Confirme acesso ao terminal, agendamento, combustível, devolução do vazio e tempo de espera incluído."
+      ],
+      [
+        "Obra atrasada",
+        "Informe paletes, dias e códigos postais. Confirme disponibilidade, entrada e saída, horários para retirada e custo por parada."
+      ]
+    ],
+    "docs": "Consolidação de fornecedores",
+    "lcl": "Desconsolidação LCL",
+    "sydney": "Documentos para móveis em Sydney (em inglês)",
+    "perth": "Embarque de sofás para Perth (em inglês)",
+    "other": "Frete marítimo da China para a Nova Zelândia",
+    "port": {
+      "action": "Cotar FCL até Sydney",
+      "destination": "Austrália · Sydney · Port Botany",
+      "notes": "Cotar FCL até Sydney · Sydney · Port Botany"
+    },
+    "customs": {
+      "action": "Verificar exigências de importação",
+      "destination": "Austrália",
+      "notes": "Verificar exigências de importação · BICON, GST"
+    },
+    "rate": {
+      "reference": "Sydney · FCL · 4º trimestre de 2026",
+      "origins": "Portos de embarque",
+      "scope": "Valores e prazos entre portos apenas para Sydney. Despesas locais, desembaraço, impostos e entrega à parte. Melbourne e Perth exigem cotação própria.",
+      "routes": "opções de transporte"
+    }
+  },
+  "tr": {
+    "eyebrow": "FCL / LCL",
+    "ask": "Varış yerine göre fiyat alın",
+    "heading": "Varış yerine göre fiyat alın",
+    "scenarios": [
+      {
+        "title": "Foshan’dan Melbourne’e yük birleştirme",
+        "detail": "Banyo dolapları ve aksesuarlar için koli sayısını ve hazır olma tarihini fabrika bazında yazın. Kolileri mağazaya göre işaretleyin. Aynaların köşe korumalarını ve istif koşullarını paylaşın.",
+        "action": "Yük birleştirme fiyatı alın",
+        "notes": "Foshan çıkışlı LCL ve FCL için toplama, depolama, etiketleme, kırılabilir ürün teminatı ve teslimi karşılaştırın.",
+        "alt": "Depoda paketlenmiş mobilya",
+        "destination": "Avustralya · Melbourne Limanı"
+      },
+      {
+        "title": "Melbourne varış masrafları",
+        "detail": "Navlun rezervasyonu yapıldıysa varış ihbarını, tarihi ve konteyner tipini veya parsiyel hacmi iletin. Gümrük işleminden sonra yükü kim alacak?",
+        "action": "Yerel masrafları sorun",
+        "notes": "Gümrükleme, vergiler, teslim alma, nakliye ve boş iadesini ayrı hesaplayın. Ödenmiş kalemleri belirtin.",
+        "alt": "Konteynere yüklenen mobilya",
+        "destination": "Avustralya · Melbourne Limanı"
+      },
+      {
+        "title": "Port Botany’den Sidney’e",
+        "detail": "Semt, posta kodu, kabul saatleri ve en ağır parçanın ağırlığını bildirin. Forklift yoksa liftli araç gerekip gerekmediğini kontrol edin.",
+        "action": "Sidney teslim fiyatı alın",
+        "notes": "Terminal veya depo çıkışı, randevu, liftli araç ve bekleme ücretini belirtin.",
+        "alt": "Kamyonun indirme lifti",
+        "destination": "Avustralya · Sidney · Port Botany"
+      },
+      {
+        "title": "Fremantle’dan Perth deposuna",
+        "detail": "Koltukları ambalaj takıldıktan sonra ölçün. Posta kodunu ve konteynerin depoya girip giremeyeceğini bildirin. Giriş yoksa boşaltma ve aktarma ücreti isteyin.",
+        "action": "Perth teslim fiyatı alın",
+        "notes": "Fremantle üzerinden navlun ve süre, limandan çekim, gerekirse aktarma, Perth teslimi ve boş iadesi.",
+        "alt": "Ahşap destekli koli",
+        "destination": "Avustralya · Fremantle üzerinden Perth"
+      }
+    ],
+    "arrival": "Melbourne Limanı’ndan depoya hangi giderler çıkar?",
+    "lead": "Aynı posta kodu için teklifleri karşılaştırın. Navluna dahil giderleri iki kez saymayın.",
+    "storage": "Depolama ve kısmi teslimatı sorun",
+    "storageBrief": "Gümrük çıkışı sonrası yer, palet başına günlük ücret, teslim alma ve durak başına dağıtımı kontrol edin.",
+    "rows": [
+      [
+        "Gümrük ve GST",
+        "İthalatçı ve gümrük müşaviriyle beyanı ve vergileri kimin üstleneceğini belirleyin. Her tedarikçi için fatura, konşimento ve beyanname sayısını kontrol edin."
+      ],
+      [
+        "Parsiyel yük teslimi",
+        "Birden fazla alıcının yükü gümrük gözetimindeki yetkili tesiste ayrılır. Teslim ücretini, çekim tarihini ve ücretsiz depolamanın son gününü sorun."
+      ],
+      [
+        "Konteyner çekimi",
+        "Terminal girişi, randevu, yakıt ve boş iadesi dahil mi? Ücretsiz bekleme süresini ve aşım ücretini öğrenin."
+      ],
+      [
+        "Şantiye gecikirse",
+        "Palet sayısı, gün ve posta kodlarını iletin. Yer durumunu, giriş çıkış ücretlerini ve her adres için dağıtım bedelini teyit edin."
+      ]
+    ],
+    "docs": "Tedarikçi yüklerini birleştirme",
+    "lcl": "Parsiyel yük ayrımı",
+    "sydney": "Sidney mobilya belgeleri (İngilizce)",
+    "perth": "Perth için koltuk yükleme (İngilizce)",
+    "other": "Çin’den Yeni Zelanda’ya deniz yolu navlunu",
+    "port": {
+      "action": "Sidney limanına FCL teklifi",
+      "destination": "Avustralya · Sidney · Port Botany",
+      "notes": "Sidney limanına FCL teklifi · Sidney · Port Botany"
+    },
+    "customs": {
+      "action": "İthalat koşullarını sorun",
+      "destination": "Avustralya",
+      "notes": "İthalat koşullarını sorun · BICON, GST"
+    },
+    "rate": {
+      "reference": "Sidney FCL · 2026 son çeyrek",
+      "origins": "Yükleme limanları",
+      "scope": "Navlun ve süreler yalnızca Sidney’e limandan limana geçerlidir. Yerel masraflar, vergiler ve teslimat ayrıca hesaplanır. Melbourne ve Perth için ayrı fiyat alın.",
+      "routes": "sefer seçeneği"
+    }
+  },
+  "ru": {
+    "eyebrow": "FCL / LCL",
+    "ask": "Рассчитать доставку",
+    "heading": "Рассчитать доставку",
+    "scenarios": [
+      {
+        "title": "Сбор заказов в Фошане",
+        "detail": "Для тумб и фурнитуры укажите количество мест и даты по фабрикам. Промаркируйте коробки по магазинам. Для зеркал приложите фото защиты углов и укажите, можно ли ставить груз в штабель.",
+        "action": "Рассчитать сборку груза",
+        "notes": "Сравнить LCL и FCL до Мельбурна с забором, хранением, маркировкой, страхованием хрупких товаров и доставкой.",
+        "alt": "Мебель в упаковке на складе",
+        "destination": "Австралия · Порт Мельбурна"
+      },
+      {
+        "title": "Груз уже в пути в Мельбурн",
+        "detail": "Пришлите извещение о прибытии, дату, тип контейнера или объём сборного груза. Кто оформляет ввоз и забирает товар после выпуска?",
+        "action": "Узнать расходы в порту",
+        "notes": "Разделить оформление, налоги, вывоз, доставку и возврат контейнера в Мельбурне. Учесть уже оплаченные услуги.",
+        "alt": "Мебель в контейнере",
+        "destination": "Австралия · Порт Мельбурна"
+      },
+      {
+        "title": "Из Порт-Ботани в Сидней",
+        "detail": "Укажите район, индекс, часы приёмки и вес самого тяжёлого места. Если погрузчика нет, уточните, нужна ли машина с гидробортом.",
+        "action": "Доставка по Сиднею",
+        "notes": "Учесть вывоз с терминала или склада, запись на разгрузку, гидроборт и ожидание.",
+        "alt": "Гидроборт грузовика",
+        "destination": "Австралия · Сидней · Порт-Ботани"
+      },
+      {
+        "title": "Из Фримантла на склад в Перте",
+        "detail": "Измерьте диваны с обрешёткой. Сообщите индекс и возможность подъезда контейнеровоза. Если он не пройдёт, запросите стоимость выгрузки и перегрузки на грузовик.",
+        "action": "Рассчитать доставку в Перт",
+        "notes": "Указать фрахт и срок через Фримантл, вывоз, перегрузку при необходимости, доставку в Перт и возврат контейнера.",
+        "alt": "Обрешётка коробки",
+        "destination": "Австралия · Перт через Фримантл"
+      }
+    ],
+    "arrival": "Что входит в доставку из порта Мельбурна до склада?",
+    "lead": "Сравнивайте сметы до одного адреса. Отметьте местные сборы, уже включённые во фрахт.",
+    "storage": "Уточнить хранение и развоз по адресам",
+    "storageBrief": "Проверить места после выпуска, суточную ставку за палету, самовывоз и стоимость развоза по адресам.",
+    "rows": [
+      [
+        "Оформление и GST",
+        "Уточните с импортёром и брокером, кто подаёт декларацию и платит пошлины и GST. Сверьте инвойсы, коносаменты и число деклараций по поставщикам."
+      ],
+      [
+        "Выдача сборного груза",
+        "Груз разных получателей разделяют на лицензированном складе под таможенным контролем. Спросите плату за выдачу, дату готовности и последний день бесплатного хранения."
+      ],
+      [
+        "Вывоз контейнера",
+        "Включены ли въезд, бронирование времени, топливо и возврат порожнего контейнера? Уточните часы бесплатного ожидания и тариф за простой."
+      ],
+      [
+        "Объект не готов",
+        "Сообщите число палет, срок и индексы магазинов. Проверьте наличие мест, плату за приёмку и выдачу, часы самовывоза и стоимость каждой остановки."
+      ]
+    ],
+    "docs": "Сбор заказов",
+    "lcl": "Разделение грузов LCL",
+    "sydney": "Документы на мебель для Сиднея (на английском)",
+    "perth": "Погрузка диванов для Перта (на английском)",
+    "other": "Морская доставка из Китая в Новую Зеландию",
+    "port": {
+      "action": "Фрахт FCL до Сиднея",
+      "destination": "Австралия · Сидней · Порт-Ботани",
+      "notes": "Фрахт FCL до Сиднея · Сидней · Порт-Ботани"
+    },
+    "customs": {
+      "action": "Проверить условия ввоза",
+      "destination": "Австралия",
+      "notes": "Проверить условия ввоза · BICON, GST"
+    },
+    "rate": {
+      "reference": "Сидней · FCL · IV квартал 2026",
+      "origins": "Порты погрузки",
+      "scope": "Ставки и сроки только до порта Сиднея. Местные сборы, оформление, налоги и доставка отдельно. Для Мельбурна и Перта нужен отдельный расчёт.",
+      "routes": "вариантов перевозки"
+    }
+  },
+  "ar": {
+    "eyebrow": "FCL / LCL",
+    "ask": "اطلب سعراً حسب الوجهة",
+    "heading": "اطلب سعراً حسب الوجهة",
+    "scenarios": [
+      {
+        "title": "تجميع طلبات فوشان إلى ملبورن",
+        "detail": "حدّد عدد طرود خزائن الحمام والملحقات وتاريخ الجاهزية لكل مصنع. ضع رمز المتجر على كل طرد وأرفق صور حماية زوايا المرايا وإمكانية تكديسها.",
+        "action": "اطلب تكلفة التجميع",
+        "notes": "قارن الحاوية الكاملة والشحن الجزئي مع الاستلام والتخزين ووضع الملصقات والتوصيل وتغطية الكسر.",
+        "alt": "أثاث مغلّف في المستودع",
+        "destination": "أستراليا · ميناء ملبورن"
+      },
+      {
+        "title": "تكاليف الوصول إلى ملبورن",
+        "detail": "أرسل إشعار الوصول والموعد المتوقع ونوع الحاوية أو حجم الشحنة الجزئية. حدّد من يتولى التخليص ومن يستلم البضاعة بعد الإفراج.",
+        "action": "اطلب الرسوم المحلية",
+        "notes": "افصل أجور التخليص والضرائب والسحب والنقل وإعادة الحاوية الفارغة في ملبورن وبيّن ما دُفع مسبقاً.",
+        "alt": "أثاث داخل الحاوية",
+        "destination": "أستراليا · ميناء ملبورن"
+      },
+      {
+        "title": "من ميناء بوتاني إلى سيدني",
+        "detail": "أرسل اسم الضاحية والرمز البريدي وساعات الاستلام ووزن أثقل طرد. عند عدم توفر رافعة شوكية تحقّق من الحاجة إلى شاحنة برافعة خلفية.",
+        "action": "اطلب سعر التوصيل إلى سيدني",
+        "notes": "احسب السحب من المحطة أو المستودع وحجز الموعد والتفريغ والانتظار.",
+        "alt": "رافعة خلفية لشاحنة",
+        "destination": "أستراليا · سيدني · ميناء بوتاني"
+      },
+      {
+        "title": "من فريمانتل إلى مستودع بيرث",
+        "detail": "قِس الأرائك بعد تدعيم التغليف وأرسل الرمز البريدي. إذا تعذّر دخول شاحنة الحاويات فاطلب تكلفة تفريغ الحاوية والنقل بشاحنة أصغر.",
+        "action": "اطلب سعر التوصيل إلى بيرث",
+        "notes": "حدّد الأجرة والمدة عبر فريمانتل وتكاليف السحب والتفريغ عند الحاجة والتوصيل إلى بيرث وإعادة الحاوية.",
+        "alt": "صندوق بدعامات خشبية",
+        "destination": "أستراليا · بيرث عبر فريمانتل"
+      }
+    ],
+    "arrival": "كم يكلف النقل من ميناء ملبورن إلى المستودع؟",
+    "lead": "قارن العروض للرمز البريدي نفسه وتحقق من الرسوم المحلية المشمولة في أجرة البحر.",
+    "storage": "استفسر عن التخزين والتوزيع",
+    "storageBrief": "تحقّق من المساحة بعد الإفراج وسعر المنصة يومياً ومواعيد الاستلام وتكلفة كل عنوان.",
+    "rows": [
+      [
+        "الجمارك وضريبة السلع والخدمات",
+        "اتفق مع المستورد والمخلّص على من يقدّم البيان ويدفع الرسوم والضريبة. راجع فواتير الموردين وبوالص الشحن وعدد البيانات."
+      ],
+      [
+        "استلام الشحنة الجزئية",
+        "تُفصل شحنات المستلمين المختلفين تحت الرقابة الجمركية في موقع مرخّص. تحقّق من رسوم التسليم وأول موعد للسحب وآخر يوم للتخزين المجاني."
+      ],
+      [
+        "سحب الحاوية",
+        "هل يشمل السعر دخول المحطة وحجز الموعد والوقود وإعادة الفارغ؟ اسأل عن مدة الانتظار المجانية ورسوم التأخير."
+      ],
+      [
+        "تأخّر تجهيز الموقع",
+        "بيّن عدد المنصات والأيام والرموز البريدية. تأكّد من توفر المساحة ورسوم الإدخال والإخراج ومواعيد الاستلام وتكلفة كل توقف."
+      ]
+    ],
+    "docs": "تجميع طلبات الموردين",
+    "lcl": "فصل الشحنات الجزئية",
+    "sydney": "مستندات الأثاث لسيدني (بالإنجليزية)",
+    "perth": "تحميل الأرائك لبيرث (بالإنجليزية)",
+    "other": "تكلفة الشحن البحري من الصين إلى نيوزيلندا",
+    "port": {
+      "action": "سعر الحاوية الكاملة إلى ميناء سيدني",
+      "destination": "أستراليا · سيدني · ميناء بوتاني",
+      "notes": "سعر الحاوية الكاملة إلى ميناء سيدني · سيدني · ميناء بوتاني"
+    },
+    "customs": {
+      "action": "راجع متطلبات الاستيراد",
+      "destination": "أستراليا",
+      "notes": "راجع متطلبات الاستيراد · BICON, GST"
+    },
+    "rate": {
+      "reference": "سيدني · حاوية كاملة · الربع الرابع ٢٠٢٦",
+      "origins": "موانئ التحميل",
+      "scope": "الأجور والمدة حتى ميناء سيدني فقط. الرسوم المحلية والتخليص والضرائب والتوصيل منفصلة. اطلب سعراً مستقلاً لملبورن أو بيرث.",
+      "routes": "خيار شحن"
+    }
+  },
+  "ja": {
+    "eyebrow": "FCL / LCL",
+    "ask": "納品先別に見積もりを依頼",
+    "heading": "納品先別に見積もりを依頼",
+    "scenarios": [
+      {
+        "title": "仏山の複数工場からメルボルンへ",
+        "detail": "洗面台や金具は工場ごとに梱包数と出荷日をまとめ、店舗別に箱番号を付けます。鏡は角当てや外枠の写真と段積みの可否をお知らせください。",
+        "action": "集荷と混載を見積もる",
+        "notes": "仏山での集荷、保管、店舗別のラベル貼り、配送を含めて混載と貸切を比較。割れ物の補償範囲も確認希望。",
+        "alt": "倉庫で梱包した家具",
+        "destination": "オーストラリア · メルボルン港"
+      },
+      {
+        "title": "メルボルンでの現地費用",
+        "detail": "本船手配済みの方は到着案内、入港予定日、コンテナの種類か混載貨物の容積をご用意ください。通関と輸入許可後の引き取りを誰が手配するかも確認します。",
+        "action": "現地費用を問い合わせる",
+        "notes": "メルボルンの通関料、税金、引き取り、配送、空コンテナ返却費を既払い分と分けて見積もり希望。",
+        "alt": "コンテナに積んだ家具",
+        "destination": "オーストラリア · メルボルン港"
+      },
+      {
+        "title": "ポートボタニーからシドニーへ",
+        "detail": "地区名、郵便番号、受入時間、最も重い荷物の重量をお知らせください。フォークリフトがない店舗ではゲート車の要否を確認します。",
+        "action": "シドニー配送を見積もる",
+        "notes": "ターミナルまたは倉庫での引き取り、予約、ゲート車、待機料を確認希望。",
+        "alt": "トラックの昇降ゲート",
+        "destination": "オーストラリア · シドニー・ポートボタニー"
+      },
+      {
+        "title": "フリーマントル港からパースへ",
+        "detail": "ソファは木枠を含む外寸を測り、納品先の郵便番号をお知らせください。コンテナ車が入れない場合は荷下ろしと小型車への積み替えを別途見積もります。",
+        "action": "パースの倉庫まで見積もる",
+        "notes": "フリーマントル港経由の運賃と日数、引き取り、必要な積み替え、パースへの配送と空コンテナ返却費を確認希望。",
+        "alt": "木枠で補強した外箱",
+        "destination": "オーストラリア · パース（フリーマントル港経由）"
+      }
+    ],
+    "arrival": "メルボルン港から倉庫まで、何に費用がかかる？",
+    "lead": "海上運賃に含まれる現地費用を確認し、同一の納品先までの総額で比較してください。",
+    "storage": "一時保管と分納を相談する",
+    "storageBrief": "輸入許可後の空き状況、パレット単位の日額、引き取り時間と納品先ごとの料金を確認希望。",
+    "rows": [
+      [
+        "輸入通関とGST",
+        "輸入者と通関業者に申告者と納税者を確認。工場ごとのインボイス、船荷証券、申告件数を照合します。"
+      ],
+      [
+        "混載貨物の引き取り",
+        "荷受人が異なる貨物は税関の管理下で許可施設で仕分けます。引渡手数料、引取可能日、無料保管の最終日を確認します。"
+      ],
+      [
+        "コンテナ輸送",
+        "ターミナル入場料、予約料、燃料費、空コンテナ返却費が含まれるか、無料待機時間と超過料金も確認します。"
+      ],
+      [
+        "工期が延びたら",
+        "パレット数、日数、店舗ごとの郵便番号をお知らせください。保管場所の空き、入出庫料、引取時間と配送費を確認します。"
+      ]
+    ],
+    "docs": "複数社の貨物の取りまとめ",
+    "lcl": "混載貨物の取り扱い",
+    "sydney": "シドニー向け家具の書類 (英語)",
+    "perth": "パース向けソファの積み付け (英語)",
+    "other": "中国からニュージーランドへの海上輸送｜運賃と納品日",
+    "port": {
+      "action": "シドニー港までのFCL運賃",
+      "destination": "オーストラリア · シドニー・ポートボタニー",
+      "notes": "シドニー港までのFCL運賃 · シドニー・ポートボタニー"
+    },
+    "customs": {
+      "action": "輸入条件を確認する",
+      "destination": "オーストラリア",
+      "notes": "輸入条件を確認する · BICON, GST"
+    },
+    "rate": {
+      "reference": "シドニー FCL · 2026年第4四半期",
+      "origins": "船積港",
+      "scope": "運賃と日数はシドニー港までの海上区間です。現地費用、通関、税金、配送は別途。メルボルンとパースは個別見積もりです。",
+      "routes": "件の輸送プラン"
+    }
+  },
+  "ko": {
+    "eyebrow": "FCL / LCL",
+    "ask": "도착지별 견적 요청",
+    "heading": "도착지별 견적 요청",
+    "scenarios": [
+      {
+        "title": "포산 여러 공장에서 멜버른까지",
+        "detail": "세면대 하부장과 철물은 공장별 수량과 출고일을 적고 매장별로 상자 번호를 붙이세요. 거울은 모서리와 프레임 보호 사진, 적층 가능 여부도 필요합니다.",
+        "action": "합배송 견적 받기",
+        "notes": "포산 픽업, 보관, 매장별 라벨과 배송을 포함해 LCL과 FCL 비교 및 파손 보상 범위 확인 요청.",
+        "alt": "창고에 포장된 가구",
+        "destination": "호주 · 멜버른항"
+      },
+      {
+        "title": "멜버른 현지 비용만 확인",
+        "detail": "이미 예약했다면 도착 통지서, 입항 예정일, 컨테이너 규격이나 혼재 화물 부피를 알려 주세요. 통관과 반출 후 픽업 담당자도 확인합니다.",
+        "action": "현지 비용 문의",
+        "notes": "멜버른 통관 수수료, 세금, 반출, 배송, 공컨테이너 반납비를 기지급 항목과 구분해 주세요.",
+        "alt": "컨테이너에 실린 가구",
+        "destination": "호주 · 멜버른항"
+      },
+      {
+        "title": "포트보타니에서 시드니까지",
+        "detail": "지역명, 우편번호, 입고 시간, 가장 무거운 포장의 중량을 알려 주세요. 지게차가 없으면 리프트 차량이 필요한지 확인하세요.",
+        "action": "시드니 배송 견적",
+        "notes": "터미널 또는 창고 픽업과 예약, 리프트 하역 및 대기료 확인 요청.",
+        "alt": "트럭의 리프트",
+        "destination": "호주 · 시드니·포트보타니"
+      },
+      {
+        "title": "프리맨틀항에서 퍼스 창고까지",
+        "detail": "소파는 보강재를 포함해 측정하세요. 우편번호와 컨테이너 차량 진입 여부를 알려 주세요. 진입이 어려우면 적출과 소형차 환적 비용을 따로 확인합니다.",
+        "action": "퍼스 입고 견적",
+        "notes": "프리맨틀 경유 운임과 소요일, 반출, 필요시 환적, 퍼스 창고 배송과 공컨테이너 반납비 확인 요청.",
+        "alt": "목재로 보강한 상자",
+        "destination": "호주 · 퍼스·프리맨틀항 경유"
+      }
+    ],
+    "arrival": "멜버른항에서 창고까지 비용은 어떻게 나뉘나요?",
+    "lead": "해상운임에 이미 포함된 현지 비용을 확인한 뒤 같은 우편번호까지 비교하세요.",
+    "storage": "임시 보관과 분할 배송 문의",
+    "storageBrief": "통관 후 보관 공간, 팔레트당 일일 요금, 직접 수령 시간과 배송지별 비용 확인 요청.",
+    "rows": [
+      [
+        "통관 및 GST",
+        "수입자와 관세사에게 신고 주체와 세금 납부자를 확인하세요. 공급처별 송장, 선하증권, 신고 건수를 대조합니다."
+      ],
+      [
+        "혼재 화물 인수",
+        "수하인이 여러 명인 화물은 세관 관리하에 허가된 시설에서 분리합니다. 인도 수수료와 반출 가능일, 무료 보관 종료일을 확인하세요."
+      ],
+      [
+        "컨테이너 운송",
+        "터미널 출입료, 예약료, 유류비, 공컨테이너 반납비가 포함되는지 확인하고 무료 대기 시간과 초과 요금을 물어보세요."
+      ],
+      [
+        "공사가 늦어질 때",
+        "팔레트 수, 보관 일수, 매장별 우편번호를 알려 주세요. 보관 가능 여부와 입출고비, 픽업 시간, 방문지별 운임을 확인합니다."
+      ]
+    ],
+    "docs": "여러 공급처의 화물 합배송",
+    "lcl": "혼재 화물 분리",
+    "sydney": "시드니 가구 수입 서류 (영문)",
+    "perth": "퍼스 소파 적입 (영문)",
+    "other": "중국발 뉴질랜드 해상운임과 창고 도착 일정",
+    "port": {
+      "action": "시드니항까지 FCL 견적",
+      "destination": "호주 · 시드니·포트보타니",
+      "notes": "시드니항까지 FCL 견적 · 시드니·포트보타니"
+    },
+    "customs": {
+      "action": "수입 요건 확인",
+      "destination": "호주",
+      "notes": "수입 요건 확인 · BICON, GST"
+    },
+    "rate": {
+      "reference": "시드니 FCL · 2026년 4분기",
+      "origins": "선적항",
+      "scope": "시드니항까지의 해상운임과 운송 기간입니다. 현지 비용, 통관, 세금, 배송은 별도이며 멜버른과 퍼스는 개별 견적입니다.",
+      "routes": "개 운송 옵션"
+    }
+  },
+  "vi": {
+    "eyebrow": "FCL / LCL",
+    "ask": "Hỏi giá theo điểm giao",
+    "heading": "Hỏi giá theo điểm giao",
+    "scenarios": [
+      {
+        "title": "Gom hàng Phật Sơn đi Melbourne",
+        "detail": "Với tủ lavabo và phụ kiện, ghi số kiện và lịch từng xưởng, đánh dấu theo cửa hàng. Gửi ảnh khung và góc bảo vệ gương, cho biết có thể xếp chồng không.",
+        "action": "Hỏi phí gom hàng",
+        "notes": "So sánh LCL và FCL gồm lấy hàng, lưu kho, dán nhãn, giao tại Melbourne và phạm vi bảo hiểm hàng dễ vỡ.",
+        "alt": "Nội thất đóng kiện trong kho",
+        "destination": "Úc · Cảng Melbourne"
+      },
+      {
+        "title": "Phí địa phương tại Melbourne",
+        "detail": "Đã đặt tàu? Gửi thông báo hàng đến, ngày dự kiến và loại container hoặc thể tích hàng lẻ. Nêu bên làm thủ tục và người nhận sau thông quan.",
+        "action": "Hỏi phí đầu đến",
+        "notes": "Tách phí khai quan, thuế, lấy hàng, vận chuyển và trả vỏ tại Melbourne. Trừ các khoản đã trả.",
+        "alt": "Nội thất trong container",
+        "destination": "Úc · Cảng Melbourne"
+      },
+      {
+        "title": "Từ Port Botany đến Sydney",
+        "detail": "Cho biết khu vực, mã bưu chính, giờ nhận và kiện nặng nhất. Nếu không có xe nâng, kiểm tra nhu cầu dùng xe có bàn nâng.",
+        "action": "Hỏi giá giao tại Sydney",
+        "notes": "Tính phí lấy hàng ở bến hoặc kho, đặt lịch, bàn nâng và chờ xe.",
+        "alt": "Bàn nâng xe tải",
+        "destination": "Úc · Sydney · Cảng Botany"
+      },
+      {
+        "title": "Từ Fremantle đến kho Perth",
+        "detail": "Đo cả khung gia cố khi gửi sofa. Gửi mã bưu chính và cho biết xe container có vào kho được không. Nếu không, hỏi riêng phí rút hàng và sang xe.",
+        "action": "Hỏi giá về kho Perth",
+        "notes": "Báo cước và thời gian qua Fremantle, lấy hàng, sang xe nếu cần, giao tại Perth và trả vỏ.",
+        "alt": "Thùng gia cố bằng gỗ",
+        "destination": "Úc · Perth qua Fremantle"
+      }
+    ],
+    "arrival": "Từ cảng Melbourne đến kho cần tính khoản nào?",
+    "lead": "Đối chiếu các khoản đã gồm trong cước tàu và so giá đến cùng mã bưu chính.",
+    "storage": "Hỏi chỗ lưu kho và giao nhiều đợt",
+    "storageBrief": "Kiểm tra chỗ sau thông quan, phí theo pallet mỗi ngày, tự lấy và giao từng điểm.",
+    "rows": [
+      [
+        "Khai quan và GST",
+        "Chốt bên khai và nộp thuế với nhà nhập khẩu và đại lý. Đối chiếu hóa đơn, vận đơn và số tờ khai theo từng nhà cung cấp."
+      ],
+      [
+        "Nhận hàng lẻ",
+        "Hàng của nhiều người nhận được tách tại cơ sở có phép dưới sự giám sát hải quan. Hỏi phí nhận hàng, ngày được lấy và hạn miễn lưu kho."
+      ],
+      [
+        "Kéo container",
+        "Kiểm tra phí vào bến, đặt lịch, nhiên liệu và trả vỏ. Hỏi thời gian chờ miễn phí và phí vượt giờ."
+      ],
+      [
+        "Công trình chậm tiến độ",
+        "Gửi số pallet, số ngày và mã bưu chính. Xác nhận chỗ, phí nhập xuất, giờ tự lấy và phí mỗi điểm giao."
+      ]
+    ],
+    "docs": "Gom hàng nhiều xưởng",
+    "lcl": "Tách hàng LCL",
+    "sydney": "Chứng từ nội thất đi Sydney (tiếng Anh)",
+    "perth": "Xếp sofa đi Perth (tiếng Anh)",
+    "other": "Cước tàu từ Trung Quốc đi New Zealand",
+    "port": {
+      "action": "Hỏi cước FCL đến cảng Sydney",
+      "destination": "Úc · Sydney · Cảng Botany",
+      "notes": "Hỏi cước FCL đến cảng Sydney · Sydney · Cảng Botany"
+    },
+    "customs": {
+      "action": "Kiểm tra điều kiện nhập khẩu",
+      "destination": "Úc",
+      "notes": "Kiểm tra điều kiện nhập khẩu · BICON, GST"
+    },
+    "rate": {
+      "reference": "Sydney FCL · Quý IV/2026",
+      "origins": "Cảng xếp hàng",
+      "scope": "Cước và thời gian chỉ tính giữa hai cảng đến Sydney. Phí tại chỗ, thông quan, thuế và giao hàng tính riêng. Melbourne và Perth cần báo giá riêng.",
+      "routes": "phương án vận chuyển"
+    }
+  },
+  "th": {
+    "eyebrow": "FCL / LCL",
+    "ask": "ขอราคาตามปลายทาง",
+    "heading": "ขอราคาตามปลายทาง",
+    "scenarios": [
+      {
+        "title": "รวมสินค้าจากฝอซานไปเมลเบิร์น",
+        "detail": "แจ้งจำนวนกล่องตู้ใต้อ่างและอุปกรณ์พร้อมวันส่งแยกตามโรงงาน ติดรหัสสาขาที่กล่อง กระจกให้ส่งรูปมุมและโครงกันกระแทกพร้อมแจ้งว่าซ้อนได้ไหม",
+        "action": "ขอราคารวมสินค้า",
+        "notes": "เทียบ LCL และ FCL รวมค่ารับ เก็บ ติดฉลาก ส่งถึงเมลเบิร์น และตรวจความคุ้มครองของแตกง่าย",
+        "alt": "เฟอร์นิเจอร์แพ็กในคลัง",
+        "destination": "ออสเตรเลีย · ท่าเรือเมลเบิร์น"
+      },
+      {
+        "title": "ค่าใช้จ่ายที่เมลเบิร์น",
+        "detail": "จองเรือแล้วให้ส่งใบแจ้งเรือเข้า วันถึง และขนาดตู้หรือปริมาตรสินค้ารวมตู้ ระบุผู้ทำพิธีการและผู้รับหลังตรวจปล่อย",
+        "action": "สอบถามค่าปลายทาง",
+        "notes": "แยกค่าผ่านพิธีการ ภาษี รับสินค้า ส่งต่อ และคืนตู้เปล่าที่เมลเบิร์น ระบุรายการที่จ่ายแล้ว",
+        "alt": "เฟอร์นิเจอร์ในตู้",
+        "destination": "ออสเตรเลีย · ท่าเรือเมลเบิร์น"
+      },
+      {
+        "title": "จากพอร์ตโบทานีไปซิดนีย์",
+        "detail": "แจ้งย่าน รหัสไปรษณีย์ เวลารับ และน้ำหนักชิ้นที่หนักที่สุด หากไม่มีรถยกให้ตรวจว่าต้องใช้รถติดลิฟต์ท้ายหรือไม่",
+        "action": "ขอราคาส่งในซิดนีย์",
+        "notes": "รวมค่ารับที่ท่าหรือคลัง จองคิว ลิฟต์ท้าย และเวลารอ",
+        "alt": "ลิฟต์ท้ายรถ",
+        "destination": "ออสเตรเลีย · ซิดนีย์ · พอร์ตโบทานี"
+      },
+      {
+        "title": "ฟรีแมนเทิลถึงคลังในเพิร์ท",
+        "detail": "วัดโซฟารวมโครงไม้ แจ้งรหัสไปรษณีย์และทางเข้าคลัง หากรถตู้คอนเทนเนอร์เข้าไม่ได้ ให้แยกค่าเปิดตู้และถ่ายสินค้าไปยังรถเล็ก",
+        "action": "ขอราคาส่งถึงเพิร์ท",
+        "notes": "ขอค่าเรือและเวลาผ่านฟรีแมนเทิล ค่ารับ ถ่ายรถถ้าจำเป็น ส่งถึงเพิร์ท และคืนตู้",
+        "alt": "กล่องเสริมไม้",
+        "destination": "ออสเตรเลีย · เพิร์ทผ่านฟรีแมนเทิล"
+      }
+    ],
+    "arrival": "จากท่าเรือเมลเบิร์นถึงคลังมีค่าอะไรบ้าง",
+    "lead": "เช็กรายการที่รวมในค่าเรือแล้วก่อนเทียบราคาถึงรหัสไปรษณีย์เดียวกัน",
+    "storage": "สอบถามการฝากและแบ่งส่ง",
+    "storageBrief": "ตรวจที่ว่างหลังปล่อยของ ค่าพาเลตรายวัน เวลารับเอง และค่าส่งแต่ละจุด",
+    "rows": [
+      [
+        "พิธีการและ GST",
+        "ตกลงผู้ยื่นใบขนและจ่ายภาษีกับผู้นำเข้าและตัวแทน ตรวจใบกำกับ ใบตราส่ง และจำนวนใบขนตามผู้ขาย"
+      ],
+      [
+        "รับสินค้ารวมตู้",
+        "สินค้าของผู้รับหลายรายต้องแยกที่สถานที่ได้รับอนุญาตภายใต้การควบคุมของศุลกากร ถามค่าปล่อย วันรับ และวันสุดท้ายที่ฝากฟรี"
+      ],
+      [
+        "ค่าลากตู้",
+        "ตรวจค่าเข้าท่า จองคิว น้ำมัน คืนตู้ และเวลารอฟรีพร้อมอัตราส่วนเกิน"
+      ],
+      [
+        "หน้างานยังไม่พร้อม",
+        "แจ้งจำนวนพาเลต วันฝากและรหัสไปรษณีย์ เช็กที่ว่าง ค่ารับเข้า จ่ายออก เวลารับเองและค่าส่งแต่ละสาขา"
+      ]
+    ],
+    "docs": "รวมสินค้าหลายโรงงาน",
+    "lcl": "แยกสินค้า LCL",
+    "sydney": "เอกสารเฟอร์นิเจอร์ไปซิดนีย์ (ภาษาอังกฤษ)",
+    "perth": "โหลดโซฟาไปเพิร์ท (ภาษาอังกฤษ)",
+    "other": "ค่าขนส่งทางเรือจากจีนไปนิวซีแลนด์",
+    "port": {
+      "action": "ขอราคา FCL ถึงท่าซิดนีย์",
+      "destination": "ออสเตรเลีย · ซิดนีย์ · พอร์ตโบทานี",
+      "notes": "ขอราคา FCL ถึงท่าซิดนีย์ · ซิดนีย์ · พอร์ตโบทานี"
+    },
+    "customs": {
+      "action": "ตรวจเงื่อนไขนำเข้า",
+      "destination": "ออสเตรเลีย",
+      "notes": "ตรวจเงื่อนไขนำเข้า · BICON, GST"
+    },
+    "rate": {
+      "reference": "ซิดนีย์ FCL · ไตรมาส 4 ปี 2026",
+      "origins": "ท่าเรือต้นทาง",
+      "scope": "ค่าเรือและเวลาถึงท่าซิดนีย์เท่านั้น ค่าท้องถิ่น พิธีการ ภาษีและส่งต่อคิดแยก เมลเบิร์นและเพิร์ทขอราคาแยก",
+      "routes": "ทางเลือกการขนส่ง"
+    }
+  }
+}

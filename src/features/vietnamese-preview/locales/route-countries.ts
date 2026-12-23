@@ -76,9 +76,9 @@ export const vietnameseRouteCountries: Partial<Record<ThaiRouteCountry, RouteCou
     checks:['Kiểm BN9, tài khoản RM và bên được ủy quyền.','Đối chiếu tên người nhận, tên hàng, mã, xuất xứ và chứng từ theo loại hàng.','Xác nhận thông quan và quyền lấy trước khi gọi xe.'],
   },
   australia: {
-    name:'Úc',title:'Vận chuyển từ Trung Quốc đến Úc qua Sydney',port:'Sydney',
-    intro:'Lập phương án giao container qua Sydney và chuyển đến kho. Kiểm gỗ đóng kiện và yêu cầu an toàn sinh học với máy móc trước khi xếp.',
-    summary:'Tách thời gian thông quan, kiểm an toàn sinh học và lấy hàng. Xác nhận bến hoặc kho rút hàng trước khi hẹn xe.',
+    name:'Úc',title: "Cước vận chuyển đường biển từ Trung Quốc đi Úc",port:'Sydney',
+    intro: "So sánh cước đi Sydney, gom hàng nhiều xưởng cho Melbourne và giao từ cảng Fremantle đến kho tại Perth theo mã bưu chính.",
+    summary: "Gửi kích thước sau đóng gói và ngày hàng sẵn của từng xưởng. Nếu đã đặt tàu, bạn có thể chỉ hỏi chi phí tại Úc.",
     sailing:'Lịch A3C của ANL ngày 2/11/2026 lấy ví dụ 13 ngày từ Thượng Hải (20/11) đến Sydney (3/12). Kiểm lịch và bến của chuyến đặt thực tế.',
     arrival:'Giải phóng, hẹn xe và nhận hàng tại Sydney',
     collection:'Xin tên bến hoặc kho CFS. Kiểm trạng thái giải phóng của hải quan và cơ quan an toàn sinh học trước khi đặt xe.',

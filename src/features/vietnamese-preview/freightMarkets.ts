@@ -66,8 +66,8 @@ export const vietnameseFreightMarketCopy: Record<string, CountryFreightLocale> =
     ],
   },
   'new-zealand': {
-    title: 'Vận chuyển đường biển từ Trung Quốc đến New Zealand',
-    intro: 'So sánh Auckland hoặc Tauranga cho Đảo Bắc, và Lyttelton cho kho tại Christchurch. Yêu cầu tách cước biển, chuyển đến cơ sở được MPI chấp thuận và giao cuối.',
+    title: "Cước tàu từ Trung Quốc đi New Zealand",
+    intro: "So sánh chi phí và thời gian về kho Auckland qua cảng Auckland hoặc Tauranga. Với kho ở Christchurch, hỏi giá qua Lyttelton.",
     places: ['Auckland', 'Tauranga', 'Lyttelton'],
     routes: [
       ['Dỡ tại Auckland và giao địa phương', 'Ghi bến đến, cơ sở tháo hàng được chấp thuận và địa chỉ nhận. Nếu đại lý tự lấy sau thông quan, ghi trạm nhận thay vì địa chỉ giao.'],

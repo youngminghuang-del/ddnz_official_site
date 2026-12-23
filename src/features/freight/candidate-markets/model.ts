@@ -140,7 +140,7 @@ export function candidateCopy(country: StandardCandidateCountry, locale: Candida
 }
 const southeastQuotePorts = { vietnam: 'HOCHIMINH CAT LAI', malaysia: 'PORT KELANG', singapore: 'SINGAPORE', thailand: 'LAEM CHABANG', indonesia: 'JAKARTA', philippines: 'MANILA' } as const;
 export function candidateQuoteDestination(country: StandardCandidateCountry, locale: CandidateLocale, name: string, scope: 'port' | 'door' = 'port') {
- if (country === 'united-states') return name;
+ if (country === 'united-states' || country === 'australia') return name;
  if (country === 'south-africa') {
   const c = southAfricaCopy[locale];
   return `${name} · ${scope === 'door' ? c.johannesburg : c.durban}`;

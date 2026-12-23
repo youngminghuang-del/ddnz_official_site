@@ -1,3 +1,4 @@
+import { AustraliaQuotes, MelbourneArrival, AustraliaEnquiry } from './OceaniaFreight';
 import MarketCalculatorLinks from '../../landed-cost/MarketCalculatorLinks';
 import { Fragment } from 'react';
 import CountryBuyerGuide, { countryBuyerGuide } from './CountryBuyerGuide';
@@ -62,7 +63,7 @@ export default function ThaiRouteCountryContent({ country, locale = 'th' }: { co
   const badges = c.badges ?? seaMarketBadges[country as keyof typeof seaMarketBadges];
   const factory = c.factory;
   const coast = c.name+' · '+c.port;
-  const quote = (scope: string, notes: string, destination = scope === 'door' ? c.name : coast) => quoteLinkProps(quotePath + '?' + new URLSearchParams({
+  const quote = (scope: string, notes: string, destination = scope === 'door' || (country === 'australia' && !scope) ? c.name : coast) => quoteLinkProps(quotePath + '?' + new URLSearchParams({
     leadGoal: 'Freight Export', source: 'international_country',
     destinationText: destination,
     ...(scope && {freightRoute:'1',deliveryScope:scope}),
@@ -80,7 +81,7 @@ export default function ThaiRouteCountryContent({ country, locale = 'th' }: { co
         </Fragment>)}
       </nav> : <ThaiBreadcrumbs route={thaiRouteCountryRoutes[country]} className="gulf-breadcrumb" />}
       <header className="gulf-hero">
-        <div className="gulf-hero-copy"><p className="gulf-eyebrow">{coast}</p><h1>{c.title}</h1>
+        <div className="gulf-hero-copy"><p className="gulf-eyebrow">{country === 'australia' ? 'FCL / LCL' : coast}</p><h1>{c.title}</h1>
           <p className="gulf-lede">{c.intro}</p><p className="candidate-hero-detail">{c.summary}</p>
           <div className="gulf-actions"><a className="gulf-cta" {...quote('',c.summary)}>{vi ? 'Yêu cầu báo giá ↗' : 'ขอราคาขนส่ง ↗'}</a><a className="gulf-secondary" href="#arrival">{vi ? 'Xem điểm nhận ↓' : 'ดูจุดรับสินค้า ↓'}</a></div>
           {american && <UsRouteNavigation locale={locale} />}
@@ -95,7 +96,7 @@ export default function ThaiRouteCountryContent({ country, locale = 'th' }: { co
       </nav>
       <MarketCalculatorLinks country={country} locale={locale} />
       {american && <UsRoutePlanner locale={locale} countryName={c.name} quoteFor={(destination,notes)=>quote('',notes,destination)} />}
-      <section id="quotation" className="gulf-section candidate-scenarios" aria-labelledby="quote-scenario-title">
+      {country === 'australia' ? <AustraliaQuotes locale={locale}/> : <section id="quotation" className="gulf-section candidate-scenarios" aria-labelledby="quote-scenario-title">
         <h2 id="quote-scenario-title">{vi ? 'Chọn báo giá theo phạm vi giao nhận' : 'เลือกราคาให้ตรงขอบเขตการขนส่ง'}</h2>
         <div className="candidate-scenario-grid">
           <article data-quote-scenario="port"><Ship size={23} aria-hidden="true"/><h3>{vi ? 'Tự nhận tại cảng' : 'รับเองที่ท่าเรือ'}</h3>
@@ -112,7 +113,7 @@ export default function ThaiRouteCountryContent({ country, locale = 'th' }: { co
             <a className="candidate-scenario-cta" {...quote('',c.checks.join('\n'))}>{vi ? 'Gửi thông tin đánh giá ' : 'ส่งข้อมูลเพื่อประเมิน '}<ArrowRight size={16} aria-hidden="true"/></a>
           </article>
         </div>
-      </section>
+      </section>}
       {buyerGuide && <CountryBuyerGuide country={country} locale={locale} prefix={vi ? '/vi' : '/th'} />}
       {eastAfrica ? <EastAfricaFreightReference country={country} locale={locale} /> : southAfrica
         ? <SouthAfricaFreightReference locale={locale} />
@@ -133,6 +134,7 @@ export default function ThaiRouteCountryContent({ country, locale = 'th' }: { co
           const Icon=[ClipboardList,ReceiptText,ShieldCheck][i];
           return <article key={badges[i]}><h3 className="candidate-policy-label"><Icon size={20} aria-hidden="true"/><bdi>{badges[i]}</bdi></h3><p>{check}</p></article>;
         })}</div>
+        {country === 'australia' && <AustraliaEnquiry locale={locale} topic="customs"/>}
         {american && vi && <a href="https://www.help.cbp.gov/s/article/Article-1868?language=en_US" target="_blank" rel="noopener noreferrer">Hướng dẫn thời hạn khai ISF của CBP ↗</a>}
         {american && <UsFreightPhoto locale={locale} kind="customs" />}
       </section>
@@ -144,10 +146,10 @@ export default function ThaiRouteCountryContent({ country, locale = 'th' }: { co
           <a {...internalLink(factory[0])}>{factory[1]} ↗</a>
         </section>}
       </section>
-      <section id="arrival" className="gulf-section"><h2>{c.arrival}</h2><div className="candidate-handover">
+      {country === 'australia' ? <MelbourneArrival locale={locale}/> : <section id="arrival" className="gulf-section"><h2>{c.arrival}</h2><div className="candidate-handover">
         <article><PackageCheck size={28} aria-hidden="true"/><h3>{vi ? 'Giải phóng và lấy khỏi cảng' : 'การปล่อยและรับออกจากท่า'}</h3><p>{c.collection}</p>{american && <UsFreightPhoto locale={locale} kind="terminal" />}</article>
         <article><Truck size={28} aria-hidden="true"/><h3>{vi ? 'Chuyển tiếp đến địa chỉ nhận' : 'ส่งต่อถึงที่อยู่ผู้รับ'}</h3><p>{c.delivery}</p>{american && <UsFreightPhoto locale={locale} kind="rail" />}</article>
-      </div></section>
+      </div></section>}
       {c.question && <section className="gulf-section candidate-market-guide"><details className="candidate-scenario-details">
         <summary>{c.question[0]}</summary><p>{c.question[1]}</p>
       </details></section>}

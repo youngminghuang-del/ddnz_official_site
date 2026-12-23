@@ -1,3 +1,4 @@
+import { SydneyRateOverview } from '../freight/candidate-markets/SydneyRateOverview';
 import FreightRatePreview, { type FreightRatePresentation } from '../freight/rates/FreightRatePreview';
 import { MarketRateOverview } from '../freight/candidate-markets/MarketGuides';
 import type { StandardCandidateCountry } from '../freight/candidate-markets/model';
@@ -88,6 +89,9 @@ export function VietnamesePublishedRateTable({market}:{market:Market}) {
   return <FreightRatePreview context={market.country} locale="vi" presentation={marketPresentation(market)} />;
 }
 export default function VietnameseFreightRates({market}: {market?:(Market & {country:StandardCandidateCountry})} = {}) {
+  if (market?.country === 'australia') return <SydneyRateOverview locale="vi" presentation={{
+    port:market.port, originLabel:'Cảng đi', originName, copy:overview,
+  }}/>;
   const country=market?.country ?? 'vietnam';
   const copy=market ? marketPresentation(market) : presentation;
   return <FreightRatePreview context={country} locale="vi" presentation={copy} renderOverview={payload =>

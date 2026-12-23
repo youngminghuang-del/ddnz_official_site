@@ -1,3 +1,4 @@
+import { SydneyRateOverview } from '../freight/candidate-markets/SydneyRateOverview';
 import { localizedDestination } from '../freight/locales/index.mjs';
 import type { StandardCandidateCountry } from '../freight/candidate-markets/model';
 import { MarketRateOverview } from '../freight/candidate-markets/MarketGuides';
@@ -100,6 +101,9 @@ const marketOverview = {
 };
 
 export function ThaiMarketRatePreview({country,name,overview}:{country:string;name:string;overview?:{country:StandardCandidateCountry;port:string}}) {
+  if (country === 'australia' && overview) return <SydneyRateOverview locale="th" presentation={{
+    port:overview.port, originLabel:'ท่าเรือต้นทาง', originName:presentation.originName, copy:marketOverview,
+  }}/>;
   const localized: FreightRatePresentation = {
     ...presentation,
     countryName: value => localizedDestination(value,'th') || name,
