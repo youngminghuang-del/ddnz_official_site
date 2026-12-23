@@ -1,3 +1,6 @@
+import { thailandPriceCopy } from './thailandPriceCopy';
+import { ThailandShippingPrices } from './ThailandShippingPrices';
+import { ThailandCases } from './FreightCaseLinks';
 import { AustraliaQuotes, MelbourneArrival } from './OceaniaFreight';
 import { australia } from './oceaniaCopy';
 import MarketCalculatorLinks from '../../landed-cost/MarketCalculatorLinks';
@@ -74,7 +77,7 @@ export default function CandidateContent({country,locale,initialRates=[]}:{count
  const usEnglish = isUs && locale === 'en';
  const buyerGuide = countryBuyerGuide(country, locale);
  const rateOverview = <FreightRatePreview context={country} locale={locale} renderOverview={payload => <MarketRateOverview country={country} locale={locale} rows={payload?.rows ?? initialRates}/>}/>;
- const thailandLocale = country === 'thailand' && (locale === 'en' || locale === 'zh') ? locale : null;
+ const thailandLocale = country === 'thailand' ? locale : null;
  const modes=[
   [c.fcl,c.fclBody],
   [c.lcl,c.lclBody],
@@ -83,20 +86,21 @@ export default function CandidateContent({country,locale,initialRates=[]}:{count
  return <CountryFreightFrame country={country} language={p.language} rtl={locale==='ar'}>
    <nav className="gulf-breadcrumb" aria-label={c.breadcrumb} data-freight-breadcrumb>{breadcrumb.map((b,n)=><Fragment key={b.path}>{n>0&&<span aria-hidden="true"> / </span>}{n===breadcrumb.length-1?<span aria-current="page">{b.name}</span>:<a href={b.path}>{b.name}</a>}</Fragment>)}</nav>
    <CountryFreightHero clearWhatsApp={isUs} map={<CountryGatewayMap country={country} locale={locale} destination={p.name}/>}>
-     <p className="gulf-eyebrow">{au ? australia[au].eyebrow : isUs ? usRouteCopy[locale].eyebrow : `${sea ? p.name : c.europe} · ${m.gateway.toUpperCase()}`}</p>
+     <p className="gulf-eyebrow">{au ? australia[au].eyebrow : thailandLocale ? 'FCL / LCL / DDP' : isUs ? usRouteCopy[locale].eyebrow : `${sea ? p.name : c.europe} · ${m.gateway.toUpperCase()}`}</p>
      <h1>{au === 'zh' ? c.title.split('｜').map(line => <span className="au-title-line" key={line}>{line}</span>) : c.title}</h1>
      <p className="gulf-lede">{isUs || thailandLocale ? c.intro : p.description}</p>
      {usEnglish ? <UsWarehouseQuote/> : <>
       <p className="candidate-hero-detail">{c.summary}</p>
       <div className="gulf-actions">
-       {au ? <a className="gulf-cta" href="#quotation">{australia[au].ask} ↓</a> : <a className="gulf-cta" {...quote}>{c.ask} ↗</a>}
+       {thailandLocale ? <a className="gulf-cta" href="#thailand-shipping-prices">{locale === 'zh' ? '比较海运、陆运和小包价格' : locale === 'en' ? 'Compare sea, road and parcel rates' : thailandPriceCopy[locale].nav} ↓</a> : au ? <a className="gulf-cta" href="#quotation">{australia[au].ask} ↓</a> : <a className="gulf-cta" {...quote}>{c.ask} ↗</a>}
        {!isUs && <a className="gulf-secondary" href="#arrival">{c.arrivalLink} ↓</a>}
       </div>
       {isUs && <UsRouteNavigation locale={locale}/>}
      </>}
    </CountryFreightHero>
-   <nav className="gulf-chapters" aria-label={c.onPage}><a href="#quotation">{decision?.quoteNav ?? scenarioCopy[locale].title}</a><a href="#cost-transit">{marketGuide[locale].costNav}</a>{buyerGuide && <a href="#quote-planning">{buyerGuide.nav}</a>}{usEnglish && <a href="#us-routes">U.S. gateways</a>}<a href="#routes">{c.routes}</a>{isSouthAfrica && <><a href="#air-freight">{tradeCopy[locale].air.nav}</a><a href="#local-trade">{tradeCopy[locale].nav}</a></>}{eastAfrica && <><a href="#air-freight">{eastAfricaAirCopy[locale].nav}</a><a href="#local-trade">{eastAfricaTradeCopy[locale].nav}</a></>}<a href="#import-rules">{marketGuide[locale].rulesNav}</a><a href="#preparation">{decision?.documentNav ?? c.documents}</a><a href="#arrival">{c.arrival}</a></nav>
+   <nav className="gulf-chapters" aria-label={c.onPage}>{thailandLocale && <a href="#thailand-shipping-prices">{locale === 'zh' ? '曼谷 DDP 与小包' : locale === 'en' ? 'Bangkok DDP and parcels' : thailandPriceCopy[locale].nav}</a>}<a href="#quotation">{decision?.quoteNav ?? scenarioCopy[locale].title}</a><a href="#cost-transit">{marketGuide[locale].costNav}</a>{buyerGuide && <a href="#quote-planning">{buyerGuide.nav}</a>}{usEnglish && <a href="#us-routes">U.S. gateways</a>}<a href="#routes">{c.routes}</a>{isSouthAfrica && <><a href="#air-freight">{tradeCopy[locale].air.nav}</a><a href="#local-trade">{tradeCopy[locale].nav}</a></>}{eastAfrica && <><a href="#air-freight">{eastAfricaAirCopy[locale].nav}</a><a href="#local-trade">{eastAfricaTradeCopy[locale].nav}</a></>}<a href="#import-rules">{marketGuide[locale].rulesNav}</a><a href="#preparation">{decision?.documentNav ?? c.documents}</a><a href="#arrival">{c.arrival}</a></nav>
    <MarketCalculatorLinks country={country} locale={locale} />
+   {thailandLocale && <ThailandShippingPrices locale={thailandLocale}/>}
    {usEnglish && <>{rateOverview}<UsFreightTransit/></>}
    {isUs && <UsRoutePlanner locale={locale} countryName={p.name} quoteFor={quoteFor}/>}
    {au ? <AustraliaQuotes locale={au}/> : <QuoteScenarios country={country} locale={locale}/>}
@@ -105,6 +109,7 @@ export default function CandidateContent({country,locale,initialRates=[]}:{count
    <section id="routes" className="gulf-section"><p className="gulf-eyebrow">01 / {c.routeChoice}</p><h2>{c.routeHeading}</h2><div className="candidate-mode-grid">{modes.map(([title,text],n)=><article key={title}><span className="candidate-number">0{n+1}</span><h3>{title}</h3><p>{text}</p></article>)}</div><div className="candidate-route-note"><Ship size={25} aria-hidden="true"/><div><h3>{c.sailing}</h3>{c.routeText && <p>{c.routeText}</p>}<p>{c.sailingBody}</p></div></div><RoutePhotoStory country={country} locale={locale}/></section>
    {isSouthAfrica && <><SouthAfricaAirFreight locale={locale}/><SouthAfricaTrade locale={locale}/></>}
    {eastAfrica && <><EastAfricaAirFreight country={country} locale={locale}/><EastAfricaTrade country={country} locale={locale}/></>}
+   {thailandLocale && <ThailandCases locale={thailandLocale}/>}
    <MarketImportRules country={country} locale={locale}/>
    <section id="preparation" className="gulf-section"><p className="gulf-eyebrow">03 / {c.documentCheck}</p><h2>{decision?.documentHeading ?? c.documents}</h2><div className="candidate-document-flow" role="group" aria-label={decision?.documentNav ?? c.documentWorkflow}>{documents.map(([a,b],n)=><article key={a}><div><FileText size={24}/><span>0{n+1}</span></div><h3>{a}</h3><p>{b}</p></article>)}</div><p>{decision?.documentText ?? c.documentText}</p>{!sea&&<a className="candidate-document-link" href={`${prefix}/shipping-from-china-to-europe/#europe-documents`}>
     <span className="candidate-document-thumbnail" dir="ltr" aria-hidden="true">
@@ -115,7 +120,7 @@ export default function CandidateContent({country,locale,initialRates=[]}:{count
    </a>}
     <FactoryHandoff country={country} locale={locale}/>
    </section>
-   {au ? <MelbourneArrival locale={au}/> : thailandLocale ? <ThailandDeliveryContent locale={thailandLocale}/> : <section id="arrival" className="gulf-section"><p className="gulf-eyebrow">04 / {c.arrivalSection}</p><h2>{c.gatewayHeading}</h2>{c.gatewayText && <p>{c.gatewayText}</p>}<div className="candidate-handover"><article><PackageCheck size={28}/><h3>{c.release}</h3><p>{c.releaseBody}</p>{isUs && <UsFreightPhoto locale={locale} kind="terminal"/>}</article><article><Truck size={28}/><h3>{c.addressDelivery}</h3><p>{c.inlandText}</p>{isUs && <UsFreightPhoto locale={locale} kind="rail"/>}</article></div>{eastAfricaZh && <p><a className="underline underline-offset-4" href={eastAfricaZh.portAuthority.href}>{eastAfricaZh.portAuthority.label} ↗</a></p>}</section>}
+   {au ? <MelbourneArrival locale={au}/> : (thailandLocale === "en" || thailandLocale === "zh") ? <ThailandDeliveryContent locale={thailandLocale}/> : <section id="arrival" className="gulf-section"><p className="gulf-eyebrow">04 / {c.arrivalSection}</p><h2>{c.gatewayHeading}</h2>{c.gatewayText && <p>{c.gatewayText}</p>}<div className="candidate-handover"><article><PackageCheck size={28}/><h3>{c.release}</h3><p>{c.releaseBody}</p>{isUs && <UsFreightPhoto locale={locale} kind="terminal"/>}</article><article><Truck size={28}/><h3>{c.addressDelivery}</h3><p>{c.inlandText}</p>{isUs && <UsFreightPhoto locale={locale} kind="rail"/>}</article></div>{eastAfricaZh && <p><a className="underline underline-offset-4" href={eastAfricaZh.portAuthority.href}>{eastAfricaZh.portAuthority.label} ↗</a></p>}</section>}
    {'freightQuestion' in c && c.freightQuestion && <section className="gulf-section candidate-market-guide">
     <details className="candidate-scenario-details">
      <summary>{c.freightQuestion[0]}</summary>

@@ -1,9 +1,10 @@
+import { thaiShipping } from '../../freight/candidate-markets/thailandBuyerLocales';
 export const vietnameseThailand = {
-  name:'Thái Lan',title:'Vận chuyển đường biển từ Trung Quốc đến Thái Lan',
-  description:'Hỏi cước FCL và LCL từ Trung Quốc đến Thái Lan. So nhận tại Laem Chabang, giao kho Bangkok và giao máy tới Chonburi hoặc Rayong.',
+  name:'Thái Lan',title:thaiShipping.vi.title,
+  description:thaiShipping.vi.min+' '+thaiShipping.vi.search,
   eyebrow:'Thái Lan · Laem Chabang',chapter:'Trong trang này',quote:'Hỏi giá vận chuyển',
-  intro:'Bổ sung hàng cho Bangkok hoặc giao máy tới nhà máy miền Đông. So tự lấy ở Laem Chabang với giao kho hoặc xưởng theo địa chỉ.',
-  summary:'Chọn FCL hay LCL theo kích thước, trọng lượng và ngày cần nhận.',
+  intro:thaiShipping.vi.intro,
+  summary:thaiShipping.vi.min+' '+thaiShipping.vi.timing,
   arrivalLink:'Xem cách bàn giao',quoteHeading:'Hỏi giá theo cách giao hàng',costLink:'Xem cước và thời gian tàu',
   doorDetails:'Xem các khoản theo chặng',customsDetails:'Xem các bước cần xác nhận',customsQuote:'Gửi thông tin kiểm thủ tục',typeQuote:'Hỏi giá theo phương án này',
   routesHeading:'Chọn phương thức và điểm giao trước khi so giá',

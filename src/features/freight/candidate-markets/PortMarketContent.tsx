@@ -1,3 +1,4 @@
+import { TurkeyComparison, turkeyPlanning } from './FreightCaseLinks';
 import MarketCalculatorLinks from '../../landed-cost/MarketCalculatorLinks';
 import CountryBuyerGuide, { countryBuyerGuide } from './CountryBuyerGuide';
 import {useState} from 'react';
@@ -66,6 +67,7 @@ export function PortMarketContent({country, locale}: {country: PortMarketCountry
   const breadcrumbLabel = vi ? viCommon.breadcrumb : thai ? undefined : sharedCopy[locale].breadcrumb;
   const connection = 'connection' in c ? c.connection : null;
   const factory = vi ? vietnameseHomeLink(market.factoryPath) : thai ? thaiInternalLink(market.factoryPath) : { href: prefix + market.factoryPath };
+  const trPlan = turkeyPlanning(country, locale);
   const buyerGuide = countryBuyerGuide(country, locale);
   const chapters = [['cost-transit',pageGuide.costNav], ['import-rules',pageGuide.rulesNav], ['factory-handoff',common.documents], ['arrival',common.arrivalLink]];
   const [active, setActive] = useState('cost-transit');
@@ -92,6 +94,7 @@ export function PortMarketContent({country, locale}: {country: PortMarketCountry
         <div className="candidate-hero-map" data-whatsapp-clear><CountryGatewayMap country={country} locale={locale} destination={c.name}/></div>
       </header>
       <nav className={vi ? 'gulf-chapters vi-numbered-chapters' : 'gulf-chapters'} aria-label={common.onPage}>
+        {trPlan && <a href="#turkey-comparison">{trPlan.nav}</a>}
         {buyerGuide && <a href="#quote-planning">{buyerGuide.nav}</a>}
         {chapters.map(([id, title], index) => <a key={id} href={'#' + id} aria-current={vi && active === id ? 'location' : undefined} onClick={vi ? () => setActive(id) : undefined}>
           {vi && <span aria-hidden="true">0{index + 1} · </span>}{title}</a>)}
@@ -109,11 +112,11 @@ export function PortMarketContent({country, locale}: {country: PortMarketCountry
               <p className="candidate-policy-label"><bdi>{port.code}</bdi></p>
               <h3>{name}</h3>
               <dl>
-                <div><dt><Clock3 size={18} aria-hidden="true"/>{labels.transit}</dt>
+                <div><dt><Clock3 size={18} aria-hidden="true"/>{trPlan && locale==='tr' ? 'Tahmini deniz transit süresi' : labels.transit}</dt>
                   <dd><strong><bdi>{port.days}</bdi> {pageGuide.days}</strong>
                     <span><bdi>{port.shanghai ? labels.shanghai : labels.china}</bdi> · <bdi>{name}</bdi></span>
                     <a href={port.transitUrl}><bdi>{port.transitSource}</bdi> ↗</a></dd></div>
-                <div><dt><Ship size={18} aria-hidden="true"/>{labels.rate}</dt>
+                <div><dt><Ship size={18} aria-hidden="true"/>{trPlan?.rate ?? labels.rate}</dt>
                   <dd><strong><bdi>USD {currency.format(port.rate)}</bdi></strong><a href={port.rateUrl}>JHZ ↗</a></dd></div>
               </dl>
               <div className="candidate-port-actions">
@@ -123,8 +126,9 @@ export function PortMarketContent({country, locale}: {country: PortMarketCountry
             </article>;
           })}
         </div>
-        <p className="candidate-market-sample">{labels.scope}{'transitBasis' in c && ` ${c.transitBasis}`}</p>
+        <p className="candidate-market-sample">{trPlan?.scope ?? labels.scope}{'transitBasis' in c && ` ${c.transitBasis}`}</p>
       </section>
+      {trPlan && <TurkeyComparison copy={trPlan} prefix={prefix}/>}
       <section className="gulf-section candidate-market-guide" id="import-rules" aria-labelledby="import-rules-title">
         <h2 id="import-rules-title">{pageGuide.rulesTitle}</h2>
         <div className="candidate-policy-grid">{market.customsBadges.map((badge, i) => {

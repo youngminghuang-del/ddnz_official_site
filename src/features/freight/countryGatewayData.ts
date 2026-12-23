@@ -106,8 +106,8 @@ export const countryGateways: Record<string, GatewayMap> = {
  ]},
  thailand: {id:'764', ports:[
   ['Laem Chabang','林查班',100.882,13.075,'LAEM CHABANG'],
-  ['Siam Commercial Seaport','Siam Commercial Seaport（SSP）',100.877222,13.13],
-  ['KLN Seaport','KLN Seaport（Kerry）',100.876667,13.138333],
+  ['Siam Commercial Seaport','暹罗商业港（SSP）',100.877222,13.13],
+  ['KLN Seaport','嘉里暹罗港（KLN）',100.876667,13.138333],
  ]},
  indonesia: {id:'360', bounds:[95,-10,121,7], ports:[
   ['Jakarta · JICT (UTC1)','雅加达 · JICT（UTC1）',106.893056,-6.097778],

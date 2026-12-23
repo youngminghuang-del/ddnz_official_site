@@ -53,6 +53,7 @@ test('customer condition copy preserves cargo thresholds but leaves conditional 
 test('a source route that repeats its destination requires transit confirmation',()=>{
  assert.equal(routeDescription({route:'Transfer JEBEL ALI',port:'JEBEL ALI'}),'中转安排待确认');
  assert.equal(routeDescription({route:'Transfer SINGAPORE',port:'TEMA'}),'中转 · SINGAPORE');
+ assert.equal(routeDescription({route:'Transfer HONGKONG',port:'LAEM CHABANG'}),'中转 · 香港');
  assert.equal(routeDescription({route:'Direct',port:'CALLAO'}),'直航');
 });
 

@@ -1,3 +1,4 @@
+import { thaiPortRates } from './thailandBuyerLocales';
 import { ClipboardList, Clock3, ReceiptText, ShieldCheck, Ship } from 'lucide-react';
 import { AustraliaEnquiry } from './OceaniaFreight';
 import { australia } from './oceaniaCopy';
@@ -63,7 +64,11 @@ export function MarketRateOverview({ country, locale, rows, presentation }: {
 }) {
  const siteLocale = locale === 'th' || locale === 'vi' || locale === 'ja' || locale === 'ko' ? 'en' : locale;
  const original = presentation?.copy ?? guide[siteLocale];
- const c = country === 'australia' ? {...original, ...australia[locale].rate} : original;
+ const c = country === 'australia' ? {...original, ...australia[locale].rate}
+  : country === 'thailand' && locale === 'zh' ? {...original, origins:'起运港', reference:'2026 年第四季度整柜运费', scope:'以上为港到港运费和航程。港杂、清关、税费和派送另核。', routes:'条承运方案'}
+  : country === 'thailand' && locale === 'en' ? {...original, origins:'Ports of loading', reference:'Q4 2026 FCL rates', scope:'Port to port only. Local charges, customs clearance, duties and final delivery are quoted separately.', routes:'carrier options'}
+  : country === 'thailand' && locale !== 'en' && locale !== 'zh' ? {...original,...thaiPortRates[locale]}
+  : original;
  const selected = rows.filter(row => row.country === country);
  const numerals = new Intl.NumberFormat(locale === 'zh' ? 'zh-CN' : locale, { maximumFractionDigits: 2 });
  const range = (values: (number | null)[]) => {

@@ -4,11 +4,11 @@ const consolidation = '/images/operations/warehouse-barcode-scan-candid-v1.webp'
 
 export const thailandDeliveryCopy = {
   en: {
-    title: 'Sea freight from China to Thailand',
-    searchTitle: 'China to Thailand Sea Freight | Laem Chabang & Bangkok',
-    description: 'Compare China to Thailand FCL and LCL freight. Quote Laem Chabang port pickup, Bangkok warehouse delivery or equipment delivery to Chonburi and Rayong.',
-    intro: 'Buying machinery for an eastern Thailand factory or restocking a Bangkok warehouse? Compare Laem Chabang port pickup with delivery to your postcode, and price consolidated cargo separately from a full container.',
-    summary: 'Check the actual port and terminal on the booking, then compare direct sailings and transshipment against the date your team can receive the cargo.',
+    title: "China to Thailand Shipping Costs & Transit Times",
+    searchTitle: "China to Thailand Shipping Costs | Bangkok DDP & FCL",
+    description: "Compare sea and road DDP to Bangkok, Laem Chabang FCL rates and parcel charges. General cargo by sea starts at CNY 790/m³ with a 1 m³ minimum.",
+    intro: "Restocking a Bangkok warehouse? Compare sea and road rates using your packed volume and weight. For a full container, check Laem Chabang pickup or ask for delivery to Chonburi or Rayong.",
+    summary: "Bangkok DDP by sea starts at CNY 790/m³ for general cargo. Allow about 13–17 days from sailing to Bangkok.",
     routeText: 'For heavy crates, start with access and unloading at the plant. For mixed cartons, start with the Bangkok-area depot where the consolidator will release your shipment.',
     heading: 'Choose where the Thailand freight quote ends',
     options: [
@@ -50,11 +50,11 @@ export const thailandDeliveryCopy = {
     ],
   },
   zh: {
-    title: '中国到泰国海运',
-    searchTitle: '中国到泰国海运｜林查班整柜、曼谷拼箱与送厂',
-    description: '比较中国到泰国的整柜与拼箱运费。可按林查班码头提柜、曼谷仓库补货或春武里和罗勇工厂收设备分列港杂、送货、卸货和还柜费用。',
-    intro: '曼谷仓库补货，还是给泰国东部工厂发设备？按林查班到港提柜、曼谷拼箱到仓、春武里或罗勇送厂分别核价。先把卸货条件和最终收货地址写清，再比较整柜与拼箱。',
-    summary: '订舱时核对实际卸货港和码头，按仓库能收货的日期比较直达与中转。',
+    title: "中国到泰国运费与时效",
+    searchTitle: "中国到泰国运费与时效｜曼谷双清到门、林查班整柜",
+    description: "中国到泰国海运双清包税，曼谷普货 790 元/方起，开船后约 13–17 天到曼谷。比较陆运重货、泡货、小包及林查班整柜到港费用。",
+    intro: "几箱货送曼谷，还是整柜到林查班自提？按外箱尺寸、毛重和邮编比较海运与陆运。发设备到春武里或罗勇工厂，可另询送厂和卸货费用。",
+    summary: "曼谷海运双清包税，普货 790 元/方起，开船后约 13–17 天到曼谷。",
     routeText: '发设备时先看工厂能否进拖车、由谁吊装。多款纸箱补货时，先确认拆箱仓和实际放货点，再决定自提还是送仓。',
     heading: '林查班提柜、曼谷到仓、东部工厂交付怎么选？',
     options: [
