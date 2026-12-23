@@ -7,6 +7,7 @@
   "route": "DDP 운송 경로",
   "market": "수입국",
   "air": "항공",
+  "bangkokGeneral": "방콕 · 일반 화물",
   "sea": "해상",
   "min": "최소 과금",
   "clear": "초기화",

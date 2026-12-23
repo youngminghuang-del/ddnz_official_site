@@ -72,7 +72,7 @@ check('new rule snapshot expires, both freight lanes remain available',t=>{
  t.mock.timers.setTime(Date.UTC(2027,0,1))
  for(const k of Object.keys(markets))assert.equal(calculate(k,input).issue,'expired')
  assert.equal(calculate('tr',{...examples.tr,weight:2}).shipping,2900)
- assert.equal(calculate('th',{...examples.th,volume:.3}).shipping,890)
+ assert.equal(calculate('th',{...examples.th,volume:.3}).shipping,790)
 })
 check('OMR retains baisa, other cash fees accept only minor units',()=>{
  const om={...examples.om,tariff:5,extra:'0.001'}

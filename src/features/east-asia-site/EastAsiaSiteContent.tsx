@@ -1,3 +1,5 @@
+import { ThailandShippingPrices } from '../freight/candidate-markets/ThailandShippingPrices';
+import { ThailandCases, TurkeyComparison, turkeyPlanning } from '../freight/candidate-markets/FreightCaseLinks';
 import { SydneyRates, NewZealandRoutes } from './OceaniaRoutes';
 import { AucklandFurniture, AustraliaQuotes, MelbourneArrival, AustraliaEnquiry } from '../freight/candidate-markets/OceaniaFreight';
 import MarketCalculatorLinks from '../landed-cost/MarketCalculatorLinks';
@@ -108,7 +110,10 @@ export default function EastAsiaSiteContent({base,locale}: {base:string;locale:S
           <div className="gulf-hero-copy">
             <h1>{locale === 'ja' && (geo?.country==='australia' || geo?.country==='new-zealand')
               ? text.heading.replace('｜', ' ') : text.heading}</h1><p className="gulf-lede">{text.intro}</p>
-            {base!=='/get-a-quote/' && !isInsights && <div className="gulf-actions"><a className="gulf-cta" {...request}>{ddpInquiry?.label ?? c.quote}<ArrowRight size={18} aria-hidden="true"/></a></div>}
+            {base!=='/get-a-quote/' && !isInsights && <div className="gulf-actions">
+              {geo?.country==='thailand' && <a className="gulf-secondary" href="#thailand-shipping-prices">{locale==='ja'?'海上・陸送の料金を比較':'해상·육상 요금 비교'} ↓</a>}
+              {geo?.country==='turkey' && <a className="gulf-secondary" href="#turkey-comparison">{turkeyPlanning('turkey',locale)?.nav} ↓</a>}
+              <a className="gulf-cta" {...request}>{ddpInquiry?.label ?? c.quote}<ArrowRight size={18} aria-hidden="true"/></a></div>}
           </div>
           {geo && countryMap ? <CountryGatewayMap country={geo.country} locale="en" destination={geo.label[locale]}
             labels={{ title: locale==='ja'?'主な引渡し地点':'주요 인계 지점',
@@ -119,6 +124,8 @@ export default function EastAsiaSiteContent({base,locale}: {base:string;locale:S
           </figure>}
         </header>}
         <MarketCalculatorLinks country={base.match(/^\/shipping-from-china-to-([a-z-]+)\/$/)?.[1] ?? ''} locale={locale} />
+        {geo?.country==='thailand' && <><ThailandShippingPrices locale={locale}/><ThailandCases locale={locale}/></>}
+        {geo?.country==='turkey' && <TurkeyComparison copy={turkeyPlanning('turkey',locale)!} prefix={'/'+locale}/>}
         {geo?.country==='australia' && <div data-country-cargo-planning="australia">
           <AustraliaQuotes locale={locale}/>
           <SydneyRates locale={locale}/>

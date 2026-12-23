@@ -37,7 +37,7 @@ export function filteredRates(rows,{countries,port='all',origin='all'}) {
 export function routeDescription(row) {
  if(row.route.startsWith('Direct'))return '直航';
  const transit=row.route.replace(/^Transfer\s*/,'').trim();
- return !transit||transit.toUpperCase()===row.port.toUpperCase()?'中转安排待确认':`中转 · ${transit}`;
+ return !transit||transit.toUpperCase()===row.port.toUpperCase()?'中转安排待确认':`中转 · ${/^LAEM CHABANG/i.test(row.port) && /^HONG ?KONG$/i.test(transit) ? '香港' : transit}`;
 }
 // Region rows are concrete route examples, never a regional minimum price.
 export function routeExamples(rows) {

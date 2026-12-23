@@ -1,3 +1,5 @@
+import { ThailandShippingPrices } from '../freight/candidate-markets/ThailandShippingPrices';
+import { ThailandCases } from '../freight/candidate-markets/FreightCaseLinks';
 import MarketCalculatorLinks from '../landed-cost/MarketCalculatorLinks';
 import CountryBuyerGuide, { countryBuyerGuide } from '../freight/candidate-markets/CountryBuyerGuide';
 import type { ReactNode } from 'react';
@@ -131,17 +133,19 @@ export default function ThaiFreightPage({locale='th',breadcrumbs}:{locale?:'th'|
           <p className="gulf-eyebrow">{vi?c.eyebrow:'ประเทศไทย · แหลมฉบัง'}</p>
           <h1>{vi?c.title:thaiSearchCopy.freight.heading}</h1>
           <p className="gulf-lede">{vi?c.intro:'นำเข้าสินค้าเพื่อเติมสต็อกในกรุงเทพฯ หรือส่งเครื่องจักรไปโรงงานทางภาคตะวันออก เปรียบเทียบการรับที่ท่าเรือแหลมฉบังกับการส่งถึงคลังหรือโรงงานตามที่อยู่จริง'}</p>
-          <p className="candidate-hero-detail">{vi?c.summary:'เลือกขนส่งแบบเต็มตู้ (FCL) หรือไม่เต็มตู้ (LCL) ตามขนาด น้ำหนัก และกำหนดรับสินค้า'}</p>
+          <p className="candidate-hero-detail">{vi?c.summary:'สินค้าทั่วไปทางเรือแบบ DDP เริ่มต้น 790 หยวนต่อลูกบาศก์เมตร คิดขั้นต่ำ 1 คิว ใช้เวลาประมาณ 13–17 วันจากวันเรือออกถึงกรุงเทพฯ'}</p>
           <div className="gulf-actions">
-            <a className="gulf-cta" {...actionProps}>{quoteAction} ↗</a>
+            {vi ? <a className="gulf-cta" {...actionProps}>{quoteAction} ↗</a> : <a className="gulf-cta" href="#thailand-shipping-prices">เทียบค่าขนส่งทางเรือและทางรถ ↓</a>}
             <a className="gulf-secondary" href="#arrival">{vi?c.arrivalLink:'ดูทางเลือกการส่งมอบ'} <ArrowDown size={16} aria-hidden="true" /></a>
           </div>
         </CountryFreightHero>
         <nav className="gulf-chapters" aria-label={vi?c.chapter:"หัวข้อในหน้านี้"}>
-          {buyerGuide && <a href="#quote-planning">{buyerGuide.nav}</a>}
+          <a href="#thailand-shipping-prices">{vi ? 'Cước DDP và bưu kiện' : 'ราคา DDP และพัสดุ'}</a>
+        {buyerGuide && <a href="#quote-planning">{buyerGuide.nav}</a>}
           {(vi?c.chapters:chapters).map(([id, label]) => <a key={id} href={'#' + id}>{label}</a>)}
         </nav>
         <MarketCalculatorLinks country="thailand" locale={locale} />
+        <ThailandShippingPrices locale={locale}/>
         <ThaiQuoteScenarios vi={vi} />
         {buyerGuide && <CountryBuyerGuide country="thailand" locale={locale} prefix={vi ? "/vi" : "/th"}/>}
         {vi?<VietnameseFreightRates market={{country:'thailand',name:c.name,port:'Laem Chabang'}}/>:<ThaiFreightRates />}
@@ -184,6 +188,7 @@ export default function ThaiFreightPage({locale='th',breadcrumbs}:{locale?:'th'|
             <a {...internalLink('/services/sea-freight/')}>{vi?c.seaLink:'ดูบริการจองเรือจากจีน'} <ArrowRight size={16} aria-hidden="true" /></a>
           </section>
         </section>
+        <ThailandCases locale={locale}/>
         <section id="arrival" className="gulf-section">
           <h2>{vi?c.arrival:'รับที่แหลมฉบัง ส่งถึงคลังกรุงเทพฯ หรือส่งถึงโรงงาน'}</h2>
           <SeaDeliveryOptions options={vi?c.options.map(option=>({...option,notes:option.detail,action:c.typeQuote})):quoteOptions} prefix={vi?"/vi":"/th"} quoteHref={vi?undefined:quoteHref} />

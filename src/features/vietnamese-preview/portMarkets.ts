@@ -111,8 +111,8 @@ export const vietnamesePortMarkets: Record<PortMarketCountry, PortMarketCopy> = 
   },
   turkey: {
     name: 'Thổ Nhĩ Kỳ',
-    title: 'Vận tải biển từ Trung Quốc đi Thổ Nhĩ Kỳ | Ambarlı và İzmit',
-    intro: 'So sánh tuyến biển đến Ambarlı và İzmit. Báo riêng chặng xe đến kho tại Istanbul hoặc Kocaeli theo mã bưu chính.',
+    title: 'Cước tàu từ Trung Quốc đi Thổ Nhĩ Kỳ | LCL và FCL đến Istanbul',
+    intro: 'So sánh chi phí và thời gian qua Ambarlı hoặc İzmit đến cùng một kho ở Istanbul. Hỏi giá riêng nếu cần giao tới nhà máy tại Kocaeli.',
     ports: ['Ambarlı', 'İzmit'],
     inland: 'Istanbul',
     delivery: 'Dùng cùng địa chỉ kho để so hai tuyến. Gửi mã bưu chính, giới hạn xe, thiết bị dỡ và giờ nhận. Xác nhận bến dỡ cùng bãi trả vỏ trước khi so giá.',

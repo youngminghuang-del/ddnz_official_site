@@ -1,9 +1,10 @@
+import {bangkokSeaDDP} from './thailandTariff.mjs'
 import {markets,marketSamples,estimate,round} from './markets.mjs'
 export {round}
 export const lanes = {
  ...markets,
  tr:{price:290,min:10, unit:'kg', currency:'CNY'},
- th:{price:890,min:1, unit:'m³', currency:'CNY'},
+ th:bangkokSeaDDP,
  au:{currency:'AUD', gst:10},
  sg:{currency:'SGD', gst:9}
 }

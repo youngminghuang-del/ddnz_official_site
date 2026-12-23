@@ -1,3 +1,4 @@
+import { thaiShipping } from './thailandBuyerLocales';
 import { localizedCountryMarket, localizedRegionName } from './country-locales';
 import { COMPANY } from '../../../config/companyIdentity';
 import { getCoastalMarketCopy, coastalMarketSlugs, isCoastalMarket } from './coastalMarketCopy';
@@ -67,6 +68,10 @@ export function seaCountryCopy(country: SeaCandidate, locale: CandidateLocale) {
  if (country === 'thailand' && (locale === 'en' || locale === 'zh')) {
   const {title, intro, summary, routeText} = thailandDeliveryCopy[locale];
   return {...seaMarketCopy.thailand[locale], title, intro, summary, routeText};
+ }
+ if (country === 'thailand' && locale !== 'zh' && locale !== 'en') {
+  const {title,intro,min,timing}=thaiShipping[locale];
+  return {...seaMarketCopy.thailand[locale],title,intro,summary:min+' '+timing};
  }
  if (!isEastAfrica(country)) return seaMarketCopy[country][locale];
  const c = eastAfricaCopy[country][locale];
@@ -209,6 +214,7 @@ export function candidateInfo(slug: CandidateCountry, locale: CandidateLocale) {
  const {name,title,intro} = isPortMarketCountry(slug) ? portMarketCopy[slug][locale] : candidateCopy(slug, locale);
  const search = slug === 'united-states' ? [usCopy[locale].searchTitle, usCopy[locale].searchDescription]
   : slug === 'thailand' && (locale === 'en' || locale === 'zh') ? [thailandDeliveryCopy[locale].searchTitle, thailandDeliveryCopy[locale].description]
+  : slug === 'thailand' && locale !== 'en' && locale !== 'zh' ? [title,thaiShipping[locale].min+' '+thaiShipping[locale].search]
   : isEastAfrica(slug) && (locale === 'en' || locale === 'zh') ? eastAfricaSearch[slug][locale]
   : [title, intro];
  return {slug, locale, prefix:candidatePrefix(locale), name, url:origin+candidatePath(slug,locale), title:search[0]+' | DDNZ', description:search[1], language:candidateLanguage(locale)};

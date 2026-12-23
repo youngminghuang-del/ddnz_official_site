@@ -482,3 +482,48 @@
 
 .oceania-briefs article { min-width: 0; overflow-wrap: anywhere; }
 [dir="rtl"] .oceania-briefs .candidate-scenario-cta svg { transform: scaleX(-1); }
+
+.th-price-grid,.freight-story-grid {display:grid;gap:20px;margin-block:26px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.th-price-card {display:flex;flex-direction:column;min-width:0;padding:22px;border:1px solid #d5dae4;border-radius:14px;background:#fff}
+.th-parcel-rates summary {padding:16px 18px;color:#55277a;background:#f4f1f8;font-weight:650;border-radius:10px;cursor:pointer}
+.th-price-card > div:last-child {display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding-top:10px}
+@media(min-width:781px){
+  [data-thailand-shipping-price="sea-ddp"] {grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;column-gap:32px;align-items:center}
+  [data-thailand-shipping-price="sea-ddp"] dl {grid-column:2;grid-row:1/3}
+  [data-thailand-shipping-price="sea-ddp"] > div:last-child {grid-column:1/-1;gap:24px}
+}
+[data-thailand-shipping-price="sea-ddp"] {border-color:#9674a6;background:#fcf9fd}
+.th-price-card .th-price-photo {width:102px;height:86px;object-fit:cover;border-radius:8px;flex-shrink:0}
+.th-price-card header h3,.freight-story-grid h3 {margin:0 0 8px;line-height:1.35}
+.th-price-card p,.th-price-card header p {font-size:15px;line-height:1.65;margin:0 0 6px}
+.th-price-card dd strong {font-size:1.3rem;color:#55277a}
+.th-ddp-calculator,.freight-story-grid a {color:#59297a;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.freight-story-grid {grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px}
+.freight-story-grid article {display:flex;flex-direction:column;align-items:start;min-width:0}
+.freight-story-grid img {width:100%;aspect-ratio:1.8;object-fit:cover;border-radius:10px;margin-bottom:16px}
+.freight-story-grid p {flex:1;margin:0 0 16px}
+.freight-comparison {width:100%;table-layout:fixed;margin-top:24px;border-collapse:collapse;font-size:16px;line-height:1.6;overflow-wrap:anywhere}
+.freight-comparison th,.freight-comparison td {padding:14px;text-align:start;border-bottom:1px solid #d5dae4;vertical-align:top}
+.freight-comparison thead {background:#142d48;color:white}
+.freight-comparison th:first-child {width:22%}
+.freight-comparison tbody tr:nth-child(even) {background:#f5f3f7}
+@media(max-width:780px){
+  .th-price-grid,.freight-story-grid {grid-template-columns:1fr}
+  .th-price-card {padding:16px}
+  .th-price-card .th-price-photo {width:78px;height:72px}
+  .freight-comparison {font-size:14px}
+  .freight-comparison th,.freight-comparison td {padding:10px 5px}
+  .freight-story-grid {gap:32px}
+}
+
+.th-parcel-rates summary::before {content:'+';display:inline-block;font-size:1.25em;margin-inline-end:12px}
+.th-parcel-rates[open] summary::before {content:'−'}
+.th-parcel-rates summary {list-style:none}
+.th-parcel-rates summary::-webkit-details-marker {display:none}
+.th-price-card,.freight-story-grid article,#turkey-comparison .gulf-actions a {overflow-wrap:anywhere}
+.th-price-card .candidate-scenario-cta,#turkey-comparison .candidate-scenario-cta {white-space:normal;max-width:100%}
+:is(#thailand-shipping-prices,#turkey-comparison,#thailand-cases) {scroll-margin-top:130px}
+@media(max-width:430px) {
+ .th-price-card header {flex-wrap:wrap}
+ .th-price-card header > div {flex:1 1 160px}
+}

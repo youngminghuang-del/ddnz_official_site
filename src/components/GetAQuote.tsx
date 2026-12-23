@@ -429,7 +429,9 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
   const usLaneEntry = Boolean(entryLane && leadSource === (entryLane.path === lanePaths.lax ? 'air_freight' : 'international_country'));
   const oceaniaEntry = attributionParams.get('source') === 'international_country'
     && /^\/(?:fr|es|ru|ar|pt|tr)\/shipping-from-china-to-(?:australia|new-zealand)\/$/.test(attributionParams.get('entryPage') ?? '');
-  const supportsRouteContext = oceaniaEntry || calculatorEntry || language === 'en' || language === 'zh' || chicagoEntry || usLaneEntry
+  const countryQuoteEntry = /^\/(?:fr|es|ru|ar|pt|tr)\/shipping-from-china-to-(?:turkey|thailand)\/$/.test(attributionParams.get('entryPage') ?? '')
+    && ['international_country','thailand_freight','warehouse_services','land_door_delivery'].includes(attributionParams.get('source') ?? '');
+  const supportsRouteContext = countryQuoteEntry || oceaniaEntry || calculatorEntry || language === 'en' || language === 'zh' || chicagoEntry || usLaneEntry
     || (language === 'pt' && attributionParams.get('source') === 'portugal_freight');
   const providedRoute = isQuotePage && (thai || vietnamese || supportsRouteContext) && attributionParams.get('freightRoute') === '1';
   const routeContext = providedRoute || ((thai || vietnamese) && isQuotePage);
