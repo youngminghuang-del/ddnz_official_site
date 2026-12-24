@@ -1,0 +1,185 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-furniture-auckland-container-unpacking/#webpage",
+      "name": "Can I Unpack a Container of Furniture from Foshan at My Auckland Warehouse?",
+      "inLanguage": "en",
+      "description": "Shipping furniture from Foshan to Auckland? Check if your warehouse can receive the container and compare devanning, empty return and delivery charges.",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/blog/foshan-furniture-auckland-container-unpacking/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/blog/foshan-furniture-auckland-container-unpacking/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/foshan-furniture-auckland-container-unpacking/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/blog/foshan-furniture-auckland-container-unpacking/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Huang Matthew"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-furniture-auckland-container-unpacking/#article",
+      "headline": "Can I Unpack a Container of Furniture from Foshan at My Auckland Warehouse?",
+      "alternativeHeadline": "A forklift and room for a truck are a good start. Check the warehouse address before booking cartage, then price the trip from the wharf to your receiving bay.",
+      "inLanguage": "en",
+      "description": "Shipping furniture from Foshan to Auckland? Check if your warehouse can receive the container and compare devanning, empty return and delivery charges.",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/foshan-furniture-auckland-container-unpacking/#webpage"
+      },
+      "citation": [
+        "https://www.mpi.govt.nz/import/border-clearance/containers-and-cargo-border-clearance/steps-to-importing-containers-and-cargo",
+        "https://www.mpi.govt.nz/import/border-clearance/transitional-and-containment-facilities-for-border-clearance/finding-a-suitable-transitional-facility",
+        "https://www.mpi.govt.nz/import/border-clearance/containers-and-cargo-border-clearance/100-sea-container-checks-for-transitional-facilities",
+        "https://rpcnz.co.nz/cross-docking-and-devanning-services-auckland-christchurch/",
+        "https://www.warehouselogistics.co.nz/container-devanning"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/blog/foshan-furniture-auckland-container-unpacking/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/foshan-furniture-auckland-container-unpacking/#image-packing"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/foshan-furniture-auckland-container-unpacking/#image-crate"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/blog/foshan-furniture-auckland-container-unpacking/",
+      "datePublished": "2026-12-24T12:23:18+08:00",
+      "dateModified": "2026-12-24T12:23:18+08:00"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-furniture-auckland-container-unpacking/#comparison-1",
+      "name": "What does the Auckland delivery price cover?",
+      "numberOfItems": 4,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Port cartage and empty return",
+          "description": "Check that both trips are included · Check the same two trips in the delivered price",
+          "url": "https://www.ddnzglobal.com/blog/foshan-furniture-auckland-container-unpacking/#comparison-1-row-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Devanning",
+          "description": "Ask for a count by carton code and the cost of loading your truck · Check whether sorting, pallets and reloading are included",
+          "url": "https://www.ddnzglobal.com/blog/foshan-furniture-auckland-container-unpacking/#comparison-1-row-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Transport to East Tāmaki",
+          "description": "Allow for driver time, truck hire and any second trip · Confirm the postcode, vehicle size and number of loads",
+          "url": "https://www.ddnzglobal.com/blog/foshan-furniture-auckland-container-unpacking/#comparison-1-row-3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Unloading at the shop",
+          "description": "Book your own crew and equipment · Confirm where the driver stops and who takes the goods off",
+          "url": "https://www.ddnzglobal.com/blog/foshan-furniture-auckland-container-unpacking/#comparison-1-row-4"
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-furniture-auckland-container-unpacking/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/foshan-furniture-auckland-container-unpacking/warehouse-forklift-container-devanning.jpg",
+      "description": "A forklift and two warehouse workers handling a wrapped pallet at the open doors of a shipping container.",
+      "width": 1919,
+      "height": 1441,
+      "url": "https://www.ddnzglobal.com/images/posts/foshan-furniture-auckland-container-unpacking/warehouse-forklift-container-devanning.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-furniture-auckland-container-unpacking/#image-packing",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/foshan-furniture-auckland-container-unpacking/foshan-furniture-cartons-in-container.jpg",
+      "description": "Furniture cartons stacked inside a container in Foshan, with shipping marks and handling symbols visible on the ends.",
+      "width": 1200,
+      "height": 1116,
+      "url": "https://www.ddnzglobal.com/images/posts/foshan-furniture-auckland-container-unpacking/foshan-furniture-cartons-in-container.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-furniture-auckland-container-unpacking/#image-crate",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/foshan-furniture-auckland-container-unpacking/plywood-export-crate-fork-entry.jpg",
+      "description": "A strapped plywood export crate with openings between the timber runners for forklift access.",
+      "width": 1440,
+      "height": 1080,
+      "url": "https://www.ddnzglobal.com/images/posts/foshan-furniture-auckland-container-unpacking/plywood-export-crate-fork-entry.jpg"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-furniture-auckland-container-unpacking/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can my own driver pick up the furniture after devanning?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, if the facility offers collection. Wait for confirmation that the goods have cleared and are ready. Get the collection reference, loading appointment and vehicle requirements before dispatching your driver."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I still have an FCL shipment if the furniture arrives by truck?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You booked the container for your order on the ocean leg. Once the approved facility has unpacked it, the furniture and the empty container can travel to different destinations."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I book my shop staff for the day the ship arrives?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wait for a delivery slot. Ask the agent for the unpacking appointment first, then confirm release and the truck booking. Use the truck’s arrival window to roster your team."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/blog/foshan-furniture-auckland-container-unpacking/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ddnzglobal.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Can I Unpack a Container of Furniture from Foshan at My Auckland Warehouse?",
+          "item": "https://www.ddnzglobal.com/blog/foshan-furniture-auckland-container-unpacking/"
+        }
+      ]
+    }
+  ]
+}

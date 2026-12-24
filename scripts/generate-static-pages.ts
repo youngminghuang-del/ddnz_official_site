@@ -988,7 +988,9 @@ function injectSeoMeta(
     return `${completeText.trim()}…`;
   };
 
-  const optimizedDesc = lang === 'en' && relPath.replace(/\/+$/, '') === "blog/foshan-sofas-perth-40hq-loading-plan"
+  const optimizedDesc = lang === 'en' && relPath.replace(/\/+$/, '') === "blog/foshan-furniture-auckland-container-unpacking"
+    ? "Shipping furniture from Foshan to Auckland? Check if your warehouse can receive the container and compare devanning, empty return and delivery charges."
+    : lang === 'en' && relPath.replace(/\/+$/, '') === "blog/foshan-sofas-perth-40hq-loading-plan"
     ? "See how a Perth buyer can check a 40ft high cube loading plan for 48 cartons of sofas, chaises and ottomans before booking freight from Foshan."
     : lang === 'en' && relPath.replace(/\/+$/, '') === "blog/foshan-wooden-chairs-new-zealand-fumigation"
     ? "Shipping solid wood dining chairs from Foshan to Auckland? Find out when to plan for inspection, what to ask the factory and how to check the timber packing."
@@ -2387,6 +2389,8 @@ function run() {
               computedTitle = seoTitleOverrides["/blog/foshan-wooden-chairs-new-zealand-fumigation/"];
             } else if (post.slug === "foshan-sofas-perth-40hq-loading-plan") {
               computedTitle = seoTitleOverrides["/blog/foshan-sofas-perth-40hq-loading-plan/"];
+            } else if (post.slug === "foshan-furniture-auckland-container-unpacking") {
+              computedTitle = seoTitleOverrides["/blog/foshan-furniture-auckland-container-unpacking/"];
             } else if (post.slug === "foshan-wood-furniture-shipping-sydney-documents") {
               computedTitle = seoTitleOverrides["/blog/foshan-wood-furniture-shipping-sydney-documents/"];
             } else if (post.slug === "dongguan-humen-womenswear-thailand-lcl-named-importer") {

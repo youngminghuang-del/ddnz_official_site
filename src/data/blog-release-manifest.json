@@ -1040,6 +1040,25 @@
       "faq_count": 3,
       "item_list_count": 4,
       "editorial_date": "2026-12-19"
+    },
+    {
+      "slug": "foshan-furniture-auckland-container-unpacking",
+      "canonical": "https://www.ddnzglobal.com/blog/foshan-furniture-auckland-container-unpacking/",
+      "language": "en",
+      "notion_page_id": "440eac33-2618-8145-a74c-d83aeb48e4d8",
+      "release_file": "src/data/foshanFurnitureAucklandDevanningRelease.json",
+      "schema_file": "src/data/foshan-furniture-auckland-container-unpacking-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/foshan-furniture-auckland-container-unpacking/warehouse-forklift-container-devanning.jpg",
+      "images": [
+        "/images/posts/foshan-furniture-auckland-container-unpacking/warehouse-forklift-container-devanning.jpg",
+        "/images/posts/foshan-furniture-auckland-container-unpacking/foshan-furniture-cartons-in-container.jpg",
+        "/images/posts/foshan-furniture-auckland-container-unpacking/plywood-export-crate-fork-entry.jpg"
+      ],
+      "faq_count": 3,
+      "item_list_count": 4
     }
   ]
 }
