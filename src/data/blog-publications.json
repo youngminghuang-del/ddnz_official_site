@@ -300,6 +300,12 @@
       "run_id": 51509101172,
       "commit": "40c7e099004ba34edaeccfc13c3994019e351d89",
       "source": "Successful Deploy to GitHub Pages step"
+    },
+    "how-to-palletize-cartons-for-export": {
+      "published_at": "2026-12-24T11:32:32Z",
+      "run_id": 51575241439,
+      "commit": "d7c45f17cfb768724aa1d6aa4b37c53531c42593",
+      "source": "Successful Deploy to GitHub Pages step"
     }
   }
 }
