@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="en" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="guide-pallet-layout-title guide-pallet-layout-desc" font-family="Inter, Arial, PingFang SC, Microsoft YaHei, sans-serif"><title id="guide-pallet-layout-title">Same pallet, same cartons</title><desc id="guide-pallet-layout-desc">Rotating a 400 by 300 mm carton on its base changes the layout from six to eight per layer on a 1,200 by 800 mm pallet.</desc>
+<rect x="0" y="0" width="960" height="560" fill="#fffdfb" rx="0" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="960" height="560" fill="none" rx="18" stroke="#dce3ea" stroke-width="3"/>
+<text x="35" y="56" fill="#b94625" font-size="32" font-weight="800" text-anchor="start">01</text>
+<line x1="94" y1="28" x2="94" y2="60" stroke="#dce3ea" stroke-width="3" stroke-dasharray="none"/>
+<text x="116" y="57" fill="#10243f" font-size="34" font-weight="750" text-anchor="start">Same pallet, same cartons</text>
+<line x1="34" y1="84" x2="926" y2="84" stroke="#dce3ea" stroke-width="2" stroke-dasharray="none"/>
+<text x="480" y="138" fill="#52647c" font-size="29" font-weight="550" text-anchor="middle">1,200 × 800 mm deck   /   400 × 300 mm cartons</text>
+<rect x="56" y="178" width="396" height="264" fill="#eee9f3" rx="2" stroke="#10243f" stroke-width="3"/>
+<line x1="56" y1="178" x2="452" y2="178" stroke="#c5b8d0" stroke-width="1" stroke-dasharray="none"/>
+<line x1="56" y1="211" x2="452" y2="211" stroke="#c5b8d0" stroke-width="1" stroke-dasharray="none"/>
+<line x1="56" y1="244" x2="452" y2="244" stroke="#c5b8d0" stroke-width="1" stroke-dasharray="none"/>
+<line x1="56" y1="277" x2="452" y2="277" stroke="#c5b8d0" stroke-width="1" stroke-dasharray="none"/>
+<line x1="56" y1="310" x2="452" y2="310" stroke="#c5b8d0" stroke-width="1" stroke-dasharray="none"/>
+<line x1="56" y1="343" x2="452" y2="343" stroke="#c5b8d0" stroke-width="1" stroke-dasharray="none"/>
+<line x1="56" y1="376" x2="452" y2="376" stroke="#c5b8d0" stroke-width="1" stroke-dasharray="none"/>
+<line x1="56" y1="409" x2="452" y2="409" stroke="#c5b8d0" stroke-width="1" stroke-dasharray="none"/>
+<rect x="58.0" y="180" width="128.0" height="95" fill="#f7dcb6" rx="3" stroke="#95613d" stroke-width="2"/>
+<rect x="59.0" y="221.5" width="126.0" height="12" fill="#ffeed3" rx="0" stroke="none" stroke-width="1"/>
+<text x="122.0" y="237.5" fill="#10243f" font-size="30" font-weight="750" text-anchor="middle">1</text>
+<rect x="190.0" y="180" width="128.0" height="95" fill="#f7dcb6" rx="3" stroke="#95613d" stroke-width="2"/>
+<rect x="191.0" y="221.5" width="126.0" height="12" fill="#ffeed3" rx="0" stroke="none" stroke-width="1"/>
+<text x="254.0" y="237.5" fill="#10243f" font-size="30" font-weight="750" text-anchor="middle">2</text>
+<rect x="322.0" y="180" width="128.0" height="95" fill="#f7dcb6" rx="3" stroke="#95613d" stroke-width="2"/>
+<rect x="323.0" y="221.5" width="126.0" height="12" fill="#ffeed3" rx="0" stroke="none" stroke-width="1"/>
+<text x="386.0" y="237.5" fill="#10243f" font-size="30" font-weight="750" text-anchor="middle">3</text>
+<rect x="58.0" y="279" width="128.0" height="95" fill="#f7dcb6" rx="3" stroke="#95613d" stroke-width="2"/>
+<rect x="59.0" y="320.5" width="126.0" height="12" fill="#ffeed3" rx="0" stroke="none" stroke-width="1"/>
+<text x="122.0" y="336.5" fill="#10243f" font-size="30" font-weight="750" text-anchor="middle">4</text>
+<rect x="190.0" y="279" width="128.0" height="95" fill="#f7dcb6" rx="3" stroke="#95613d" stroke-width="2"/>
+<rect x="191.0" y="320.5" width="126.0" height="12" fill="#ffeed3" rx="0" stroke="none" stroke-width="1"/>
+<text x="254.0" y="336.5" fill="#10243f" font-size="30" font-weight="750" text-anchor="middle">5</text>
+<rect x="322.0" y="279" width="128.0" height="95" fill="#f7dcb6" rx="3" stroke="#95613d" stroke-width="2"/>
+<rect x="323.0" y="320.5" width="126.0" height="12" fill="#ffeed3" rx="0" stroke="none" stroke-width="1"/>
+<text x="386.0" y="336.5" fill="#10243f" font-size="30" font-weight="750" text-anchor="middle">6</text>
+<text x="254" y="421" fill="#763c9c" font-size="26" font-weight="650" text-anchor="middle">200 mm unused</text>
+<text x="254" y="510" fill="#10243f" font-size="34" font-weight="750" text-anchor="middle">3 × 2 = 6 cartons</text>
+<rect x="508" y="178" width="396" height="264" fill="#eee9f3" rx="2" stroke="#10243f" stroke-width="3"/>
+<line x1="508" y1="178" x2="904" y2="178" stroke="#c5b8d0" stroke-width="1" stroke-dasharray="none"/>
+<line x1="508" y1="211" x2="904" y2="211" stroke="#c5b8d0" stroke-width="1" stroke-dasharray="none"/>
+<line x1="508" y1="244" x2="904" y2="244" stroke="#c5b8d0" stroke-width="1" stroke-dasharray="none"/>
+<line x1="508" y1="277" x2="904" y2="277" stroke="#c5b8d0" stroke-width="1" stroke-dasharray="none"/>
+<line x1="508" y1="310" x2="904" y2="310" stroke="#c5b8d0" stroke-width="1" stroke-dasharray="none"/>
+<line x1="508" y1="343" x2="904" y2="343" stroke="#c5b8d0" stroke-width="1" stroke-dasharray="none"/>
+<line x1="508" y1="376" x2="904" y2="376" stroke="#c5b8d0" stroke-width="1" stroke-dasharray="none"/>
+<line x1="508" y1="409" x2="904" y2="409" stroke="#c5b8d0" stroke-width="1" stroke-dasharray="none"/>
+<rect x="510.0" y="180" width="95.0" height="128" fill="#f7dcb6" rx="3" stroke="#95613d" stroke-width="2"/>
+<rect x="551.5" y="181" width="12" height="126" fill="#ffeed3" rx="0" stroke="none" stroke-width="1"/>
+<text x="557.5" y="254.0" fill="#10243f" font-size="30" font-weight="750" text-anchor="middle">1</text>
+<rect x="609.0" y="180" width="95.0" height="128" fill="#f7dcb6" rx="3" stroke="#95613d" stroke-width="2"/>
+<rect x="650.5" y="181" width="12" height="126" fill="#ffeed3" rx="0" stroke="none" stroke-width="1"/>
+<text x="656.5" y="254.0" fill="#10243f" font-size="30" font-weight="750" text-anchor="middle">2</text>
+<rect x="708.0" y="180" width="95.0" height="128" fill="#f7dcb6" rx="3" stroke="#95613d" stroke-width="2"/>
+<rect x="749.5" y="181" width="12" height="126" fill="#ffeed3" rx="0" stroke="none" stroke-width="1"/>
+<text x="755.5" y="254.0" fill="#10243f" font-size="30" font-weight="750" text-anchor="middle">3</text>
+<rect x="807.0" y="180" width="95.0" height="128" fill="#ffbc87" rx="3" stroke="#b94625" stroke-width="2"/>
+<rect x="848.5" y="181" width="12" height="126" fill="#ffeed3" rx="0" stroke="none" stroke-width="1"/>
+<text x="854.5" y="254.0" fill="#10243f" font-size="30" font-weight="750" text-anchor="middle">4</text>
+<rect x="510.0" y="312" width="95.0" height="128" fill="#f7dcb6" rx="3" stroke="#95613d" stroke-width="2"/>
+<rect x="551.5" y="313" width="12" height="126" fill="#ffeed3" rx="0" stroke="none" stroke-width="1"/>
+<text x="557.5" y="386.0" fill="#10243f" font-size="30" font-weight="750" text-anchor="middle">5</text>
+<rect x="609.0" y="312" width="95.0" height="128" fill="#f7dcb6" rx="3" stroke="#95613d" stroke-width="2"/>
+<rect x="650.5" y="313" width="12" height="126" fill="#ffeed3" rx="0" stroke="none" stroke-width="1"/>
+<text x="656.5" y="386.0" fill="#10243f" font-size="30" font-weight="750" text-anchor="middle">6</text>
+<rect x="708.0" y="312" width="95.0" height="128" fill="#f7dcb6" rx="3" stroke="#95613d" stroke-width="2"/>
+<rect x="749.5" y="313" width="12" height="126" fill="#ffeed3" rx="0" stroke="none" stroke-width="1"/>
+<text x="755.5" y="386.0" fill="#10243f" font-size="30" font-weight="750" text-anchor="middle">7</text>
+<rect x="807.0" y="312" width="95.0" height="128" fill="#ffbc87" rx="3" stroke="#b94625" stroke-width="2"/>
+<rect x="848.5" y="313" width="12" height="126" fill="#ffeed3" rx="0" stroke="none" stroke-width="1"/>
+<text x="854.5" y="386.0" fill="#10243f" font-size="30" font-weight="750" text-anchor="middle">8</text>
+<text x="706" y="510" fill="#b94625" font-size="34" font-weight="750" text-anchor="middle">4 × 2 = 8 cartons</text></svg>

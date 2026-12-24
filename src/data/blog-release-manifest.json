@@ -1059,6 +1059,36 @@
       ],
       "faq_count": 3,
       "item_list_count": 4
+    },
+    {
+      "slug": "how-to-palletize-cartons-for-export",
+      "canonical": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/",
+      "language": "en",
+      "notion_page_id": "440eac33-2618-81ab-804e-c3d99fff25b5",
+      "editorial_date": "2024-12-24",
+      "release_file": "src/data/palletizingCartonsRelease.json",
+      "schema_file": "src/data/how-to-palletize-cartons-for-export-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/how-to-palletize-cartons-for-export/forklift-carrying-wrapped-cartons.jpg",
+      "images": [
+        "/images/posts/how-to-palletize-cartons-for-export/forklift-carrying-wrapped-cartons.jpg",
+        "/images/posts/how-to-palletize-cartons-for-export/pallet-type-timber.png",
+        "/images/posts/how-to-palletize-cartons-for-export/pallet-type-plastic.png",
+        "/images/posts/how-to-palletize-cartons-for-export/pallet-type-metal.png",
+        "/images/posts/how-to-palletize-cartons-for-export/pallet-type-paper.png",
+        "/images/posts/how-to-palletize-cartons-for-export/pallet-type-composite.png",
+        "/images/posts/how-to-palletize-cartons-for-export/warehouse-pallet-racks.webp",
+        "/images/posts/how-to-palletize-cartons-for-export/pallet-boards-and-blocks.jpg",
+        "/images/posts/how-to-palletize-cartons-for-export/china-wood-pallet-ippc-ht.jpg",
+        "/images/posts/how-to-palletize-cartons-for-export/guide-pallet-layout.svg",
+        "/images/posts/how-to-palletize-cartons-for-export/wrapped-cartons-in-warehouse.webp",
+        "/images/posts/how-to-palletize-cartons-for-export/strapped-tile-cartons-and-labels.jpg",
+        "/images/posts/how-to-palletize-cartons-for-export/guide-pallet-dimensions.svg"
+      ],
+      "faq_count": 3,
+      "item_list_count": 5
     }
   ]
 }

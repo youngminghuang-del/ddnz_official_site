@@ -1,0 +1,337 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#webpage",
+      "name": "How to Palletize Cartons for Export",
+      "inLanguage": "en",
+      "description": "See how 24 cartons fit on one pallet. Compare layouts, check IPPC treatment codes and measure the finished load for an export freight quote.",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#article"
+      },
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Huang Matthew"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/"
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#article",
+      "headline": "How to Palletize Cartons for Export",
+      "alternativeHeadline": "See how a quarter turn saves a whole layer on a 24-carton order, then check the wood, wrapping and measurements before pickup.",
+      "inLanguage": "en",
+      "description": "See how 24 cartons fit on one pallet. Compare layouts, check IPPC treatment codes and measure the finished load for an export freight quote.",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#webpage"
+      },
+      "citation": [
+        "https://assets.ippc.int/static/media/files/publication/en/2019/02/ISPM_15_2018_En_WoodPackaging_Post-CPM13_Rev_Annex1and2_Fixed_2019-02-01.pdf#page=9",
+        "https://www.agriculture.gov.au/import/goods/timber-packaging/ispm-15",
+        "https://planthealthportal.defra.gov.uk/trade/exports/exports-overview/wood-packaging",
+        "https://www.dhl.com/us-en/home/express/shipping-and-tracking/shipping/packing-and-supplies/packing-with-care.html",
+        "https://www.dhl.com/content/dam/dhl/global/dhl-express/documents/pdf/dhl-express-packing-guide-en.pdf#page=9",
+        "https://ref.gs1.org/guidelines/logistic-label/#page=30",
+        "https://www.craemer.com/03_Products/Plastics/01%20General%20information/Brochures%20and%20flyer/Plastic%20Pallets/Palettenbroschuere_2025_EN-US_web.pdf#page=47",
+        "https://gxt.fj.gov.cn/zwgk/zfxxgk/fdzdgknr/gzdt/202502/P020250224479008700814.pdf#page=72",
+        "https://www.epal-pallets.org/eu-en/load-carriers/overview",
+        "https://www.chep.com/us/en/products/pallets/pooled-wood-block-pallet",
+        "https://www.mlit.go.jp/seisakutokatsu/freight/content/001410773.pdf#page=3",
+        "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01874571&bidPbancOrd=000&fileSeq=2&fileType=&prcmBsneSeCd=02#page=36",
+        "https://www.chep.com/au/en/platforms/pallets"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#image-type-timber"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#image-type-plastic"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#image-type-metal"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#image-type-paper"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#image-type-composite"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#image-racking"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#image-wood"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#image-mark"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#image-layout"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#image-stacking"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#image-restraint"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#image-dimensions"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/",
+      "datePublished": "2026-12-24T19:23:08+08:00",
+      "dateModified": "2026-12-24T19:23:08+08:00"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#comparison-1",
+      "name": "Which pallet will your warehouse accept?",
+      "numberOfItems": 5,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "China",
+          "description": "1,200 × 1,000 mm",
+          "url": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#comparison-1-row-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Europe, Euro pallet",
+          "description": "1,200 × 800 mm",
+          "url": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#comparison-1-row-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "US, 48 × 40 in",
+          "description": "About 1,219 × 1,016 mm",
+          "url": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#comparison-1-row-3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Japan and South Korea",
+          "description": "1,100 × 1,100 mm",
+          "url": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#comparison-1-row-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Australia",
+          "description": "1,165 × 1,165 mm",
+          "url": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#comparison-1-row-5"
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/how-to-palletize-cartons-for-export/forklift-carrying-wrapped-cartons.jpg",
+      "description": "A forklift carries a pallet of cartons secured with black stretch film beside a trailer.",
+      "width": 1400,
+      "height": 933,
+      "creditText": "Caleb Oquendo",
+      "isBasedOn": "https://www.pexels.com/photo/forklift-operators-loading-pallets-on-truck-34585120/",
+      "license": "https://www.pexels.com/license/",
+      "url": "https://www.ddnzglobal.com/images/posts/how-to-palletize-cartons-for-export/forklift-carrying-wrapped-cartons.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#image-type-timber",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/how-to-palletize-cartons-for-export/pallet-type-timber.png",
+      "description": "A wooden pallet with gaps between the deck boards.",
+      "width": 220,
+      "height": 131,
+      "url": "https://www.ddnzglobal.com/images/posts/how-to-palletize-cartons-for-export/pallet-type-timber.png"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#image-type-plastic",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/how-to-palletize-cartons-for-export/pallet-type-plastic.png",
+      "description": "A blue plastic pallet with an open grid deck.",
+      "width": 220,
+      "height": 131,
+      "url": "https://www.ddnzglobal.com/images/posts/how-to-palletize-cartons-for-export/pallet-type-plastic.png"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#image-type-metal",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/how-to-palletize-cartons-for-export/pallet-type-metal.png",
+      "description": "A silver metal pallet with parallel crossbars and a central support.",
+      "width": 220,
+      "height": 131,
+      "url": "https://www.ddnzglobal.com/images/posts/how-to-palletize-cartons-for-export/pallet-type-metal.png"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#image-type-paper",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/how-to-palletize-cartons-for-export/pallet-type-paper.png",
+      "description": "Two brown paperboard pallets with flat decks stacked at an angle.",
+      "width": 220,
+      "height": 131,
+      "url": "https://www.ddnzglobal.com/images/posts/how-to-palletize-cartons-for-export/pallet-type-paper.png"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#image-type-composite",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/how-to-palletize-cartons-for-export/pallet-type-composite.png",
+      "description": "A dark slatted pallet identified as composite in the supplied reference.",
+      "width": 220,
+      "height": 131,
+      "url": "https://www.ddnzglobal.com/images/posts/how-to-palletize-cartons-for-export/pallet-type-composite.png"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#image-racking",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/how-to-palletize-cartons-for-export/warehouse-pallet-racks.webp",
+      "description": "Pallets of cartons sit on orange rack beams on either side of a warehouse aisle.",
+      "width": 1200,
+      "height": 800,
+      "creditText": "Tiger Lily",
+      "isBasedOn": "https://www.pexels.com/photo/4487383/",
+      "license": "https://www.pexels.com/license/",
+      "url": "https://www.ddnzglobal.com/images/posts/how-to-palletize-cartons-for-export/warehouse-pallet-racks.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#image-wood",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/how-to-palletize-cartons-for-export/pallet-boards-and-blocks.jpg",
+      "description": "Side view of stacked wooden pallets showing the grain of the boards and the different textures of the support blocks.",
+      "width": 1280,
+      "height": 804,
+      "creditText": "W.carter",
+      "isBasedOn": "https://commons.wikimedia.org/wiki/File:Wooden-pallets_stacked_7.jpg",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://www.ddnzglobal.com/images/posts/how-to-palletize-cartons-for-export/pallet-boards-and-blocks.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#image-mark",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/how-to-palletize-cartons-for-export/china-wood-pallet-ippc-ht.jpg",
+      "description": "IPPC mark on a pallet from China with CN on the upper line and HT on the lower line.",
+      "width": 1280,
+      "height": 960,
+      "creditText": "Oaktree b",
+      "isBasedOn": "https://commons.wikimedia.org/wiki/File:Ippc_china_HT.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/2.5/ca/",
+      "url": "https://www.ddnzglobal.com/images/posts/how-to-palletize-cartons-for-export/china-wood-pallet-ippc-ht.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#image-layout",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/how-to-palletize-cartons-for-export/guide-pallet-layout.svg",
+      "description": "Rotating a 400 by 300 mm carton on its base changes the layout from six to eight per layer on a 1,200 by 800 mm pallet.",
+      "width": 960,
+      "height": 560,
+      "url": "https://www.ddnzglobal.com/images/posts/how-to-palletize-cartons-for-export/guide-pallet-layout.svg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#image-stacking",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/how-to-palletize-cartons-for-export/wrapped-cartons-in-warehouse.webp",
+      "description": "Rows of boxed goods in a warehouse, with clear film around the sides and wooden pallet bases visible underneath.",
+      "width": 1440,
+      "height": 960,
+      "creditText": "Freek Wolsink",
+      "isBasedOn": "https://www.pexels.com/photo/industrial-warehouse-with-stacked-cardboard-boxes-34221998/",
+      "license": "https://www.pexels.com/license/",
+      "url": "https://www.ddnzglobal.com/images/posts/how-to-palletize-cartons-for-export/wrapped-cartons-in-warehouse.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#image-restraint",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/how-to-palletize-cartons-for-export/strapped-tile-cartons-and-labels.jpg",
+      "description": "Tile cartons secured with green straps and wooden edge protection, with labels on the outward-facing sides.",
+      "width": 600,
+      "height": 600,
+      "creditText": "Lands Building",
+      "isBasedOn": "https://www.landsbuilding.com/our-story/our-factory-warehouse/",
+      "url": "https://www.ddnzglobal.com/images/posts/how-to-palletize-cartons-for-export/strapped-tile-cartons-and-labels.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#image-dimensions",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/how-to-palletize-cartons-for-export/guide-pallet-dimensions.svg",
+      "description": "The wrapped pallet measures 1,200 by 800 by 900 mm, occupies 0.864 cubic metres and weighs 262 kg gross.",
+      "width": 960,
+      "height": 560,
+      "url": "https://www.ddnzglobal.com/images/posts/how-to-palletize-cartons-for-export/guide-pallet-dimensions.svg"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is a fumigation-free pallet cheaper?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask for two quotes with the same footprint, load rating and packing work. Have the supplier list treatment, wrapping and strapping separately so you can compare the total per finished pallet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I put 1,500 kg on any pallet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Ask for the exact pallet model’s rating for lifting and storage. Check the forklift, rack and carrier limits too. Include the pallet and packing materials when checking gross weight limits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can fragile goods and liquids share a pallet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check product compatibility and carrier acceptance first. Cushion fragile items separately. For permitted nonhazardous liquids, use leakproof containers with secondary containment and follow the orientation marks. Split the load if a leak could damage other cartons."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ddnzglobal.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to Palletize Cartons for Export",
+          "item": "https://www.ddnzglobal.com/blog/how-to-palletize-cartons-for-export/"
+        }
+      ]
+    }
+  ]
+}
