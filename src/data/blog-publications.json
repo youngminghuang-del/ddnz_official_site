@@ -312,6 +312,12 @@
       "run_id": 51731130714,
       "commit": "c9a2999464ad355fd7b72c127f9d048d9c16bede",
       "source": "Successful Deploy to GitHub Pages step"
+    },
+    "ship-sofa-from-china-or-buy-in-australia": {
+      "published_at": "2026-12-25T13:17:25Z",
+      "run_id": 51790268589,
+      "commit": "38844942e2bc2fa71ae2bc895f54352f900a33c8",
+      "source": "Successful Deploy to GitHub Pages step"
     }
   }
 }
