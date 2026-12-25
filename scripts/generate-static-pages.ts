@@ -988,7 +988,9 @@ function injectSeoMeta(
     return `${completeText.trim()}…`;
   };
 
-  const optimizedDesc = lang === 'en' && relPath.replace(/\/+$/, '') === "blog/china-to-australia-furniture-door-delivery"
+  const optimizedDesc = lang === 'en' && relPath.replace(/\/+$/, '') === "blog/ship-sofa-from-china-or-buy-in-australia"
+    ? "Compare buying a sofa in Australia with shipping one from Foshan alone or with a dining set. Work out the break-even cost before you pay a deposit."
+    : lang === 'en' && relPath.replace(/\/+$/, '') === "blog/china-to-australia-furniture-door-delivery"
     ? "Compare driveway delivery and a full moving service for 11 cubic metres of furniture from Foshan to Melbourne, including uncrating, assembly and disposal."
     : lang === 'en' && relPath.replace(/\/+$/, '') === "blog/how-to-palletize-cartons-for-export"
     ? "See how 24 cartons fit on one pallet. Compare layouts, check IPPC treatment codes and measure the finished load for an export freight quote."
@@ -2399,6 +2401,8 @@ function run() {
               computedTitle = seoTitleOverrides["/blog/how-to-palletize-cartons-for-export/"];
             } else if (post.slug === "china-to-australia-furniture-door-delivery") {
               computedTitle = seoTitleOverrides["/blog/china-to-australia-furniture-door-delivery/"];
+            } else if (post.slug === "ship-sofa-from-china-or-buy-in-australia") {
+              computedTitle = seoTitleOverrides["/blog/ship-sofa-from-china-or-buy-in-australia/"];
             } else if (post.slug === "foshan-wood-furniture-shipping-sydney-documents") {
               computedTitle = seoTitleOverrides["/blog/foshan-wood-furniture-shipping-sydney-documents/"];
             } else if (post.slug === "dongguan-humen-womenswear-thailand-lcl-named-importer") {

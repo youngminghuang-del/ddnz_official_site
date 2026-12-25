@@ -1,0 +1,176 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/blog/ship-sofa-from-china-or-buy-in-australia/#webpage",
+      "name": "Is It Cheaper to Ship One Sofa from China or Buy It in Australia?",
+      "inLanguage": "en",
+      "description": "Compare buying a sofa in Australia with shipping one from Foshan alone or with a dining set. Work out the break-even cost before you pay a deposit.",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/blog/ship-sofa-from-china-or-buy-in-australia/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/blog/ship-sofa-from-china-or-buy-in-australia/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/ship-sofa-from-china-or-buy-in-australia/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/blog/ship-sofa-from-china-or-buy-in-australia/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Huang Matthew"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/blog/ship-sofa-from-china-or-buy-in-australia/#article",
+      "headline": "Is It Cheaper to Ship One Sofa from China or Buy It in Australia?",
+      "alternativeHeadline": "Suppose a Foshan sofa costs A$890 and shipping it to Melbourne adds A$1,180. Would you still buy it if you already had a dining set coming from China?",
+      "inLanguage": "en",
+      "description": "Compare buying a sofa in Australia with shipping one from Foshan alone or with a dining set. Work out the break-even cost before you pay a deposit.",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/ship-sofa-from-china-or-buy-in-australia/#webpage"
+      },
+      "citation": [
+        "https://www.ikea.com/au/en/p/kivik-3-seat-sofa-tibbleby-beige-grey-s59440592/",
+        "https://www.dhl.com/au-en/home/global-forwarding/freight-forwarding-education-center/the-cost-drivers-of-lcl-rates.html",
+        "https://au.koala.com/pages/delivery"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/blog/ship-sofa-from-china-or-buy-in-australia/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/ship-sofa-from-china-or-buy-in-australia/#image-packing"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/ship-sofa-from-china-or-buy-in-australia/#image-loading"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/blog/ship-sofa-from-china-or-buy-in-australia/",
+      "datePublished": "2026-12-25T21:08:01+08:00",
+      "dateModified": "2026-12-25T21:08:01+08:00"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/blog/ship-sofa-from-china-or-buy-in-australia/#comparison-1",
+      "name": "What changes when the dining set is already going?",
+      "numberOfItems": 3,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Buy in Melbourne",
+          "description": "A$1,790 delivered and assembled · A$1,790 in total",
+          "url": "https://www.ddnzglobal.com/blog/ship-sofa-from-china-or-buy-in-australia/#comparison-1-row-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ship it alone",
+          "description": "A$890 + A$1,180 = A$2,070 · A$280 more",
+          "url": "https://www.ddnzglobal.com/blog/ship-sofa-from-china-or-buy-in-australia/#comparison-1-row-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Add it to the dining order",
+          "description": "A$890 + (A$3,840 − A$3,200) = A$1,530 · A$260 less",
+          "url": "https://www.ddnzglobal.com/blog/ship-sofa-from-china-or-buy-in-australia/#comparison-1-row-3"
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/ship-sofa-from-china-or-buy-in-australia/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/ship-sofa-from-china-or-buy-in-australia/longjiang-sectional-sofa-showroom.webp",
+      "description": "Ivory sectional sofa with a coffee table and tan lounge chair in a Longjiang furniture showroom in Foshan.",
+      "width": 1920,
+      "height": 1440,
+      "url": "https://www.ddnzglobal.com/images/posts/ship-sofa-from-china-or-buy-in-australia/longjiang-sectional-sofa-showroom.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/ship-sofa-from-china-or-buy-in-australia/#image-packing",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/ship-sofa-from-china-or-buy-in-australia/sofa-packages-en.svg",
+      "description": "IKEA KIVIK three-seater shown inside a 1.80 m³ outline beside two frame packs and one cover pack totalling 1.14 m³.",
+      "width": 1200,
+      "height": 800,
+      "url": "https://www.ddnzglobal.com/images/posts/ship-sofa-from-china-or-buy-in-australia/sofa-packages-en.svg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/ship-sofa-from-china-or-buy-in-australia/#image-loading",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/ship-sofa-from-china-or-buy-in-australia/foshan-furniture-cartons-in-container.jpg",
+      "description": "Furniture cartons stacked inside a container in Foshan, with shipping marks and handling symbols visible on the ends.",
+      "width": 1200,
+      "height": 1116,
+      "url": "https://www.ddnzglobal.com/images/posts/ship-sofa-from-china-or-buy-in-australia/foshan-furniture-cartons-in-container.jpg"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/blog/ship-sofa-from-china-or-buy-in-australia/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should I buy extra furniture to spread the freight cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only count an order you would place anyway. If you add chairs just to get a lower rate per cubic metre, include the price of those chairs in your spending decision."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the factory can only give me an estimated packing size?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask for the packing list from a recent shipment of the same model, size and fabric option. Agree when the supplier will confirm the final measurements and what happens if the revised quote exceeds your budget."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use a per-cubic-metre rate from another furniture shipment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use it as a question for the forwarder. Ask for a fresh total for your actual packages, postcode and delivery scope. A minimum charge or a separate collection can change the price of a single sofa."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/blog/ship-sofa-from-china-or-buy-in-australia/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ddnzglobal.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Is It Cheaper to Ship One Sofa from China or Buy It in Australia?",
+          "item": "https://www.ddnzglobal.com/blog/ship-sofa-from-china-or-buy-in-australia/"
+        }
+      ]
+    }
+  ]
+}

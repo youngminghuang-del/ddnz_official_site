@@ -1115,6 +1115,30 @@
         "image-truck": "Tail lift at ground level · Peak Up Transport",
         "image-fittings": "Dining table packed with fittings · COCOLI"
       }
+    },
+    {
+      "slug": "ship-sofa-from-china-or-buy-in-australia",
+      "canonical": "https://www.ddnzglobal.com/blog/ship-sofa-from-china-or-buy-in-australia/",
+      "language": "en",
+      "notion_page_id": "441eac33-2618-8155-a5c4-fef51ccdbe82",
+      "release_file": "src/data/sofaAustraliaCostRelease.json",
+      "schema_file": "src/data/ship-sofa-from-china-or-buy-in-australia-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/ship-sofa-from-china-or-buy-in-australia/longjiang-sectional-sofa-showroom.webp",
+      "images": [
+        "/images/posts/ship-sofa-from-china-or-buy-in-australia/longjiang-sectional-sofa-showroom.webp",
+        "/images/posts/ship-sofa-from-china-or-buy-in-australia/sofa-packages-en.svg",
+        "/images/posts/ship-sofa-from-china-or-buy-in-australia/foshan-furniture-cartons-in-container.jpg"
+      ],
+      "faq_count": 3,
+      "item_list_count": 3,
+      "image_captions": {
+        "image-cover": "Foshan showroom · YMH Furniture",
+        "image-packing": "KIVIK 594.405.92 · IKEA Australia dimensions. Figures rounded.",
+        "image-loading": "A separate furniture shipment from Foshan to Australia · Sorse Furniture"
+      }
     }
   ]
 }
