@@ -1,3 +1,4 @@
+import { ddpCopy } from '../features/product-positioning/priorityDdpCopy';
 import { useEastAsiaHomepage, eastAsiaDestination, eastAsiaHomePath } from '../features/east-asia-site/homeLocale';
 import { eastAsiaHero, eastAsiaSupply, eastAsiaHomeHead, eastAsiaHomeHeadingLines } from '../features/east-asia-site/homeCopy';
 
@@ -181,6 +182,7 @@ export default function SourcingHomepageHero({ afterProducts }: { afterProducts?
   const vietnamese = useVietnameseHomepage();
   const eastAsia = useEastAsiaHomepage();
   const native = eastAsia?.locale;
+  const ddpLocale = native ?? (vietnamese ? 'vi' : thai ? 'th' : language);
   const localeCopy = native ? eastAsiaHero[native] : vietnamese ? vietnameseHero : thai ? thaiHeroCopy : null;
   const productLed = true;
   const supply = native ? eastAsiaSupply[native] : vietnamese ? vietnameseSupply : thai ? thaiSupply : supplyPositioning[language];
@@ -309,7 +311,12 @@ export default function SourcingHomepageHero({ afterProducts }: { afterProducts?
         </div>
         <div className="home-intro-support">
           <p><UsersRound className="h-5 w-5 shrink-0" aria-hidden="true" />{copy.support}</p>
-          <p><img src="/images/brand/heaven-born-wing-logo-v1.png" alt="" width="420" height="295" aria-hidden="true" />{copy.heritage}</p>
+          <p>
+            <a className="ddp-jump" href="#home-ddp-routes">
+              <img src="/images/brand/heaven-born-wing-logo-v1.png" alt="" width="420" height="295" aria-hidden="true" />
+              <span>{copy.heritage} <strong>{ddpCopy[ddpLocale].menu} <span aria-hidden="true">↓</span></strong></span>
+            </a>
+          </p>
         </div>
       </section>
 

@@ -1,3 +1,4 @@
+import { DdpMenu } from '../features/product-positioning/PriorityDdpRoutes';
 import { useEastAsiaHomepage, eastAsiaHomePath } from '../features/east-asia-site/homeLocale';
 import { eastAsiaRegionName, type FreightHomeRegion } from '../features/east-asia-site/homeFreightCopy';
 import { eastAsiaHomeNav } from '../features/east-asia-site/homeNavCopy';
@@ -101,6 +102,7 @@ export function LocalizedFreightDestinationMenu({ language, desktop = false, fea
     <div className={desktop
       ? 'absolute start-0 top-full z-50 mt-3 max-h-[calc(100dvh-140px)] w-80 max-w-[calc(100vw-2rem)] overflow-auto rounded-xl border border-slate-200 bg-white p-2 shadow-xl'
       : 'ms-3 border-s border-slate-200 ps-2'}>
+      <DdpMenu locale={language} />
       {featuredLink && <a className={linkClass} href={featuredLink.href} data-native-navigation>{featuredLink.label}</a>}
       <FreightDestinationDirectory language={language}/>
     </div>
