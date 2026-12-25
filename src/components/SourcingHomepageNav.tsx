@@ -1,3 +1,4 @@
+import { DdpMenu } from '../features/product-positioning/PriorityDdpRoutes';
 import { useEastAsiaHomepage, eastAsiaHomePath } from '../features/east-asia-site/homeLocale';
 import { eastAsiaHomeNav } from '../features/east-asia-site/homeNavCopy';
 import { eastAsiaSupply } from '../features/east-asia-site/homeCopy';
@@ -507,6 +508,7 @@ export default function SourcingHomepageNav({
             <DropdownLink onNavigate={closeDesktopDropdown} to={localizedPath('/sourcing-services/supplier-search')}>{labels.sourcing}</DropdownLink>
           </Dropdown>
           <Dropdown id="markets" label={labels.markets} open={openDropdown === 'markets'} active={isMarketsPage} align="right" panelClassName="w-[min(780px,calc(100vw-2rem))]" onToggle={toggleDesktopDropdown}>
+            <DdpMenu locale={toolLocale} close={closeDesktopDropdown} />
             <div className="grid grid-cols-3 gap-3">
               <div>
                 <p className="px-3 py-2 text-xs font-bold uppercase tracking-[0.08em] text-slate-500">{freightMenu.services}</p>
@@ -646,6 +648,7 @@ export default function SourcingHomepageNav({
               </button>
               {mobileSection === 'markets' ? (
               <div id="mobile-markets-menu" className="mb-1 ml-3 grid border-l-2 border-[var(--ddnz-purple)] pl-2 rtl:ml-0 rtl:mr-3 rtl:border-l-0 rtl:border-r-2 rtl:pl-0 rtl:pr-2">
+                <DdpMenu locale={toolLocale} close={closeMobile} />
                 <p className="px-3 py-2 text-xs font-bold uppercase tracking-[0.08em] text-slate-500">{freightMenu.services}</p>
                 {freightServices.map(({ to, label }) => (
                   <DropdownLink key={to} onNavigate={closeMobile} to={to}>{label}</DropdownLink>

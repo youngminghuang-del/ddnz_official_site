@@ -1,0 +1,74 @@
+.ddp-menu {
+  display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center;
+  padding: 8px; margin-bottom: 6px; background: #f6f5fb; border-radius: 10px;
+  color: #182e4a; font-size: .9rem; line-height: 1.4; overflow-wrap: anywhere;
+}
+.ddp-menu strong { padding: 4px 6px; }
+.ddp-menu a {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 7px;
+  min-height: 44px; padding: 6px 10px; border-radius: 7px;
+  font-weight: 650; color: #572b79; background: white; border: 1px solid #e1daec;
+}
+.ddp-menu a:hover, .ddp-menu a:focus-visible { border-color: #724799; }
+.ddp-menu svg, .ddp-action svg { flex: none; }
+[dir="rtl"] :is(.ddp-menu, .ddp-action) svg { transform: scaleX(-1); }
+#home-ddp-routes { scroll-margin-top: 96px; }
+.ddp-routes { color: #152d49; line-height: 1.5;
+  padding-block: 14px 40px; margin-bottom: 26px; border-bottom: 1px solid #d9e1eb;
+  overflow-wrap: anywhere;
+}
+.ddp-head { display: grid; grid-template-columns: 1.08fr 1fr; align-items: end; gap: 48px; margin-bottom: 24px; }
+.ddp-routes .ddp-origin { color: #673383; font-size: .88rem; font-weight: 700; white-space: pre-wrap; }
+.ddp-routes h2 { margin: 10px 0 0; font-size: clamp(1.8rem, 3vw, 2.7rem); font-weight: 730; line-height: 1.2; text-wrap: balance; white-space: pre-line; }
+.ddp-routes .ddp-intro, .ddp-routes .ddp-note { color: #465c73; line-height: 1.65; }
+.ddp-lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.ddp-lane {
+  display: flex; flex-direction: column; background: white; color: inherit; text-decoration: none;
+  border: 1px solid #d7e0ea; border-radius: 16px; overflow: hidden;
+}
+.ddp-lane img { min-width: 0; width: 100%; aspect-ratio: 2.15; object-fit: cover; background: #eef1f6; }
+.ddp-body { display: flex; flex-direction: column; flex: 1; padding: 20px; }
+.ddp-routes h3 { margin: 0; color: #152d49; font-size: 1.55rem; line-height: 1.25; font-weight: 700; }
+.ddp-routes .ddp-cities { margin: 6px 0 12px; color: #475e78; font-size: .9rem; font-weight: 600; }
+.ddp-routes .ddp-note { margin-bottom: 18px; font-size: .96rem; }
+.ddp-action {
+  display: flex; justify-content: center; align-items: center; text-align: center;
+  min-height: 46px; gap: 7px; margin-top: auto; border-radius: 8px; padding: 9px;
+  font-size: .94rem; font-weight: 650; line-height: 1.35; color: white; background: #b94622;
+}
+.ddp-lane:is(:hover,:focus-visible) { border-color: #be7355; box-shadow: 0 6px 16px #19334c12; }
+.ddp-lane:is(:hover,:focus-visible) .ddp-action { background: #9d3617; }
+@media (max-width: 950px) {
+  .ddp-head { grid-template-columns: 1fr; gap: 12px; margin-bottom: 18px; }
+  .ddp-lanes { grid-template-columns: 1fr; gap: 12px; }
+  .ddp-lane { display: grid; grid-template-columns: 28% minmax(0,1fr); padding: 12px; gap: 14px; align-items: center; }
+  .ddp-lane img { border-radius: 9px; height: 100%; min-height: 104px; aspect-ratio: auto; }
+  .ddp-lane:first-child img { object-position: 26% center; }
+  .ddp-body { padding: 0; }
+  .ddp-routes h3 { font-size: 1.3rem; }
+  .ddp-routes .ddp-cities { font-size: .84rem; margin: 5px 0 9px; }
+  .ddp-routes .ddp-note { margin-bottom: 12px; }
+  .ddp-action { min-height: 44px; padding: 8px; font-size: .89rem; }
+}
+@media (max-width: 600px) {
+  .ddp-routes { padding-block: 4px 28px; margin-bottom: 18px; }
+  .ddp-routes .ddp-intro { font-size: .95rem; }
+  .ddp-routes h2 { font-size: clamp(1.45rem, 6.7vw, 1.85rem); line-height: 1.32; }
+  .ddp-lane { grid-template-columns: 24% minmax(0,1fr); gap: 12px; padding: 10px; }
+  .ddp-lane img { min-height: 96px; }
+  .ddp-routes .ddp-cities { margin: 4px 0 7px; }
+  .ddp-routes .ddp-note { display: none; }
+  .ddp-menu strong { flex-basis: 100%; }
+  .ddp-menu { gap: 5px; }
+  .ddp-menu a { font-size: .85rem; gap: 4px; padding-inline: 7px; }
+}
+.home-intro-support .ddp-jump {
+  display: flex; align-items: center; gap: 10px; min-height: 44px;
+  color: inherit; text-decoration: none;
+}
+.ddp-jump img { flex-shrink: 0; }
+.ddp-jump strong {
+  display: inline-block; margin-inline-start: 3px; color: #643381;
+  font-size: .84rem; text-decoration: underline; text-underline-offset: 3px;
+}
+.ddp-jump:is(:hover,:focus-visible) strong { color: #9d3617; }

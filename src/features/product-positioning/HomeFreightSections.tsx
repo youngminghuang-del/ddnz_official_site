@@ -1,3 +1,4 @@
+import { PriorityDdpRoutes } from './PriorityDdpRoutes';
 import { eastAsiaFreightHome } from '../east-asia-site/homeFreightCopy';
 import { useEastAsiaHomepage, eastAsiaHomePath } from '../east-asia-site/homeLocale';
 import type { SiteLocale } from '../east-asia-site/contentTypes';
@@ -67,6 +68,7 @@ function HomeFreightServices({ language }: { language: keyof typeof copy | SiteL
 
   return (
     <section id="home-freight" className="home-freight" aria-labelledby="home-freight-title">
+      <PriorityDdpRoutes locale={language} />
       <div className="home-freight-panel">
         <div className="home-freight-intro">
           <h2 id="home-freight-title">{text.title}</h2>
@@ -130,7 +132,9 @@ export function HomeFreightSections({ language }: {language: Language}) {
   return (
     <>
       <HomeOneTeamBridge hideFreight={Boolean(serviceLanguage)} />
-      {serviceLanguage && <HomeFreightServices language={serviceLanguage} />}
+      {serviceLanguage ? <HomeFreightServices language={serviceLanguage} /> : (
+        <div id="home-freight" className="home-freight"><PriorityDdpRoutes locale={language} /></div>
+      )}
       <WorldFreightMap language={native ?? (vietnamese ? 'vi' : thai ? 'th' : language)} expanded={Boolean(serviceLanguage)} />
     </>
   );
