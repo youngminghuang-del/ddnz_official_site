@@ -1,0 +1,190 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/blog/china-to-australia-furniture-door-delivery/#webpage",
+      "name": "Does Door-to-Door Furniture Shipping from China to Australia Include Moving It Inside?",
+      "inLanguage": "en",
+      "description": "Compare driveway delivery and a full moving service for 11 cubic metres of furniture from Foshan to Melbourne, including uncrating, assembly and disposal.",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/blog/china-to-australia-furniture-door-delivery/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/blog/china-to-australia-furniture-door-delivery/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/china-to-australia-furniture-door-delivery/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/blog/china-to-australia-furniture-door-delivery/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Huang Matthew"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/blog/china-to-australia-furniture-door-delivery/#article",
+      "headline": "Does Door-to-Door Furniture Shipping from China to Australia Include Moving It Inside?",
+      "alternativeHeadline": "Driveway delivery for 11 cubic metres of furniture from Foshan to Melbourne comes to RMB 25,850 in this example. Is it worth paying another RMB 9,350 for uncrating, indoor delivery and assembly?",
+      "inLanguage": "en",
+      "description": "Compare driveway delivery and a full moving service for 11 cubic metres of furniture from Foshan to Melbourne, including uncrating, assembly and disposal.",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/china-to-australia-furniture-door-delivery/#webpage"
+      },
+      "citation": [
+        "https://www.modernfurniture.com.au/pages/delivery-shipping",
+        "https://au.koala.com/pages/delivery",
+        "https://peakup.com.au/home-delivery-residential/",
+        "https://www.globewest.com.au/media/files/GlobeWest_Measure_for_Delivery_Guide_1.pdf"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/blog/china-to-australia-furniture-door-delivery/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/china-to-australia-furniture-door-delivery/#image-frame"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/china-to-australia-furniture-door-delivery/#image-truck"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/china-to-australia-furniture-door-delivery/#image-fittings"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/blog/china-to-australia-furniture-door-delivery/",
+      "datePublished": "2026-12-25T13:18:21+08:00",
+      "dateModified": "2026-12-25T13:18:21+08:00"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/blog/china-to-australia-furniture-door-delivery/#comparison-1",
+      "name": "How much more does a full moving service cost?",
+      "numberOfItems": 3,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Driveway",
+          "description": "The crew lowers the packed furniture onto the agreed spot on the driveway. · Arrange a crew to move it inside, remove frames, assemble the table and clear the waste.",
+          "url": "https://www.ddnzglobal.com/blog/china-to-australia-furniture-door-delivery/#comparison-1-row-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Room delivery",
+          "description": "The crew takes the sofa and dining furniture to their rooms and leaves the sideboard inside the garage. · Confirm who opens the frames before the carry. Arrange assembly and disposal if excluded.",
+          "url": "https://www.ddnzglobal.com/blog/china-to-australia-furniture-door-delivery/#comparison-1-row-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Full moving service",
+          "description": "The crew opens the timber crates or frames, carries the furniture inside, assembles the table and removes the agreed packaging. · Check that the waste collection includes timber and pallets, and that the garage door closes.",
+          "url": "https://www.ddnzglobal.com/blog/china-to-australia-furniture-door-delivery/#comparison-1-row-3"
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/china-to-australia-furniture-door-delivery/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-to-australia-furniture-door-delivery/timber-crates-at-garage-entrance.webp",
+      "description": "A long timber crate at the garage entrance with more timber-framed cartons inside",
+      "creditText": "Mark煮面吃",
+      "width": 1080,
+      "height": 1440,
+      "url": "https://www.ddnzglobal.com/images/posts/china-to-australia-furniture-door-delivery/timber-crates-at-garage-entrance.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/china-to-australia-furniture-door-delivery/#image-frame",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-to-australia-furniture-door-delivery/longjiang-carton-timber-reinforcement.webp",
+      "description": "Timber rails and diagonal corner braces extend beyond the faces of two furniture cartons in Longjiang.",
+      "width": 960,
+      "height": 720,
+      "url": "https://www.ddnzglobal.com/images/posts/china-to-australia-furniture-door-delivery/longjiang-carton-timber-reinforcement.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/china-to-australia-furniture-door-delivery/#image-truck",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-to-australia-furniture-door-delivery/delivery-truck-tail-lift-at-ground-level.webp",
+      "description": "A box truck parked on a paved surface with its rear open and its tail lift lowered to ground level.",
+      "width": 899,
+      "height": 600,
+      "url": "https://www.ddnzglobal.com/images/posts/china-to-australia-furniture-door-delivery/delivery-truck-tail-lift-at-ground-level.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/china-to-australia-furniture-door-delivery/#image-fittings",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/china-to-australia-furniture-door-delivery/dining-table-flat-pack.jpg",
+      "description": "An open carton containing a tabletop, a long box of parts and a bag of fittings.",
+      "width": 2750,
+      "height": 2475,
+      "url": "https://www.ddnzglobal.com/images/posts/china-to-australia-furniture-door-delivery/dining-table-flat-pack.jpg"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/blog/china-to-australia-furniture-door-delivery/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does a two-person delivery count as a full moving service?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A two-person crew may only be booked to carry the goods into a room. Ask the provider to specify who will open the crates, which items they’ll assemble and whether they’ll take away the timber and pallets."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the supplier adds a timber frame after I book?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask for the final outer dimensions and gross weight. Have the forwarder recheck the price and the local crew review access before collection."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the crew still can’t reach the agreed spot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Call the dispatcher while the crew is there. Photograph the obstruction, agree on a safe temporary location and list any unfinished work on the delivery docket. Confirm the charge before booking another visit."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/blog/china-to-australia-furniture-door-delivery/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ddnzglobal.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Does Door-to-Door Furniture Shipping from China to Australia Include Moving It Inside?",
+          "item": "https://www.ddnzglobal.com/blog/china-to-australia-furniture-door-delivery/"
+        }
+      ]
+    }
+  ]
+}

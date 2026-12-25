@@ -1089,6 +1089,32 @@
       ],
       "faq_count": 3,
       "item_list_count": 5
+    },
+    {
+      "slug": "china-to-australia-furniture-door-delivery",
+      "canonical": "https://www.ddnzglobal.com/blog/china-to-australia-furniture-door-delivery/",
+      "language": "en",
+      "notion_page_id": "441eac33-2618-8103-95f3-e6482da2c4a0",
+      "release_file": "src/data/melbourneFurnitureDeliveryRelease.json",
+      "schema_file": "src/data/china-to-australia-furniture-door-delivery-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/china-to-australia-furniture-door-delivery/timber-crates-at-garage-entrance.webp",
+      "images": [
+        "/images/posts/china-to-australia-furniture-door-delivery/timber-crates-at-garage-entrance.webp",
+        "/images/posts/china-to-australia-furniture-door-delivery/longjiang-carton-timber-reinforcement.webp",
+        "/images/posts/china-to-australia-furniture-door-delivery/delivery-truck-tail-lift-at-ground-level.webp",
+        "/images/posts/china-to-australia-furniture-door-delivery/dining-table-flat-pack.jpg"
+      ],
+      "faq_count": 3,
+      "item_list_count": 3,
+      "image_captions": {
+        "image-cover": "Garage entrance photo from Mark煮面吃. The measurements and costs are illustrative.",
+        "image-frame": "Timber framing around furniture cartons · YMH Furniture, Foshan",
+        "image-truck": "Tail lift at ground level · Peak Up Transport",
+        "image-fittings": "Dining table packed with fittings · COCOLI"
+      }
     }
   ]
 }

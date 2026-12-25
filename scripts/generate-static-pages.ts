@@ -988,7 +988,9 @@ function injectSeoMeta(
     return `${completeText.trim()}…`;
   };
 
-  const optimizedDesc = lang === 'en' && relPath.replace(/\/+$/, '') === "blog/how-to-palletize-cartons-for-export"
+  const optimizedDesc = lang === 'en' && relPath.replace(/\/+$/, '') === "blog/china-to-australia-furniture-door-delivery"
+    ? "Compare driveway delivery and a full moving service for 11 cubic metres of furniture from Foshan to Melbourne, including uncrating, assembly and disposal."
+    : lang === 'en' && relPath.replace(/\/+$/, '') === "blog/how-to-palletize-cartons-for-export"
     ? "See how 24 cartons fit on one pallet. Compare layouts, check IPPC treatment codes and measure the finished load for an export freight quote."
     : lang === 'en' && relPath.replace(/\/+$/, '') === "blog/foshan-furniture-auckland-container-unpacking"
     ? "Shipping furniture from Foshan to Auckland? Check if your warehouse can receive the container and compare devanning, empty return and delivery charges."
@@ -2395,6 +2397,8 @@ function run() {
               computedTitle = seoTitleOverrides["/blog/foshan-furniture-auckland-container-unpacking/"];
             } else if (post.slug === "how-to-palletize-cartons-for-export") {
               computedTitle = seoTitleOverrides["/blog/how-to-palletize-cartons-for-export/"];
+            } else if (post.slug === "china-to-australia-furniture-door-delivery") {
+              computedTitle = seoTitleOverrides["/blog/china-to-australia-furniture-door-delivery/"];
             } else if (post.slug === "foshan-wood-furniture-shipping-sydney-documents") {
               computedTitle = seoTitleOverrides["/blog/foshan-wood-furniture-shipping-sydney-documents/"];
             } else if (post.slug === "dongguan-humen-womenswear-thailand-lcl-named-importer") {
