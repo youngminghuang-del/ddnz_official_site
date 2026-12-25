@@ -60,13 +60,29 @@ function ThaiLanguageLinks({ page, inMenu = false, articleAlternates }: ThaiChro
 }
 
 export function ThaiSiteHeader({ page, articleAlternates }: ThaiChromeProps) {
-  const [openMenu, setOpenMenu] = useState<'language' | 'site' | null>(null);
+  const home = page === thaiRoutes.home;
+  // The static homepage can be used before the locale bundle arrives. Preserve
+  // both open disclosures when createRoot replaces the pre-rendered header.
+  const [early] = useState(() => {
+    const menu = home && typeof document !== 'undefined'
+      ? document.querySelector('details[data-thai-home-menu][open]') : null;
+    return { site: !!menu, freight: !!menu?.querySelector('[data-localized-freight-menu][open]') };
+  });
+  const [openMenu, setOpenMenu] = useState<'language' | 'site' | null>(early.site ? 'site' : null);
+  const summary = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const languageButton = useRef<HTMLButtonElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const freight = page.startsWith('/th/shipping-from-china-to-') || page.startsWith('/th/services/');
   const languagesOpen = openMenu === 'language';
   const siteOpen = openMenu === 'site';
+
+  useEffect(() => {
+    if (early.freight) {
+      const freightMenu = headerRef.current?.querySelector<HTMLDetailsElement>('#thai-mobile-navigation [data-localized-freight-menu]');
+      if (freightMenu) freightMenu.open = true;
+    }
+  }, [early]);
 
   useEffect(() => {
     if (!openMenu) return;
@@ -76,7 +92,7 @@ export function ThaiSiteHeader({ page, articleAlternates }: ThaiChromeProps) {
     function escape(event: KeyboardEvent) {
       if (event.key !== 'Escape') return;
       setOpenMenu(null);
-      (openMenu === 'site' ? menuButton : languageButton).current?.focus();
+      (openMenu === 'site' ? summary.current ?? menuButton.current : languageButton.current)?.focus();
     }
     document.addEventListener('pointerdown', outside);
     document.addEventListener('keydown', escape);
@@ -87,6 +103,17 @@ export function ThaiSiteHeader({ page, articleAlternates }: ThaiChromeProps) {
   }, [openMenu]);
 
   const quoteClass = 'min-h-12 items-center justify-center rounded-lg bg-[var(--ddnz-action)] px-4 text-sm font-bold text-white hover:bg-[var(--ddnz-coral-strong)]';
+  const mobileNav = (
+    <nav id="thai-mobile-navigation" aria-label="เมนูหลัก" hidden={!home && !siteOpen}
+      className="absolute inset-x-0 top-full max-h-[calc(100dvh-120px)] overflow-y-auto border-t border-slate-200 bg-white px-5 pb-4 pt-2 shadow-xl xl:hidden">
+      <div className="mx-auto grid max-w-2xl gap-1">
+        {siteLinks.map(({ href, label }) => <a key={href} href={href} onClick={home ? () => setOpenMenu(null) : undefined} aria-current={page === href ? 'page' : undefined}
+          className="rounded-lg px-3 py-3 font-semibold hover:bg-[var(--ddnz-purple-soft)] aria-[current=page]:bg-[var(--ddnz-purple-soft)]">{label}</a>)}
+        <LocalizedFreightDestinationMenu language="th" />
+        <a href={thaiRoutes.quote} className={`inline-flex ${quoteClass}`}>{quoteLabel}</a>
+      </div>
+    </nav>
+  );
   return (
     <SiteHeaderFrame language="th" headerRef={headerRef} mobileOpen={siteOpen}>
       <div className="mx-auto flex h-[82px] max-w-[1536px] items-center justify-between gap-2 px-4 sm:px-8 lg:px-7 2xl:px-12">
@@ -110,24 +137,31 @@ export function ThaiSiteHeader({ page, articleAlternates }: ThaiChromeProps) {
               <ThaiLanguageLinks page={page} inMenu articleAlternates={articleAlternates} />
             </nav>
           </div>
-          <button ref={menuButton} type="button" aria-label={siteOpen ? 'ปิดเมนู' : 'เปิดเมนู'} aria-expanded={siteOpen} aria-controls="thai-mobile-navigation"
-            onClick={() => setOpenMenu(siteOpen ? null : 'site')}
-            className="grid h-11 w-11 place-items-center rounded-lg text-[var(--ddnz-ink)] hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-[var(--ddnz-purple)] xl:hidden">
-            {siteOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-          </button>
+          {home ? (
+            <details data-thai-home-menu className="group/th-menu xl:hidden" open={siteOpen}>
+              <summary ref={summary} aria-label="เมนูหลัก" aria-controls="thai-mobile-navigation"
+                className="grid h-11 w-11 cursor-pointer list-none place-items-center rounded-lg text-[var(--ddnz-ink)] hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-[var(--ddnz-purple)] [&::-webkit-details-marker]:hidden"
+                onClick={event => {
+                  event.preventDefault();
+                  setOpenMenu(siteOpen ? null : 'site');
+                }}>
+                <Menu aria-hidden="true" className="group-open/th-menu:hidden" />
+                <X aria-hidden="true" className="hidden group-open/th-menu:block" />
+              </summary>
+              {mobileNav}
+            </details>
+          ) : (
+            <button ref={menuButton} type="button" aria-label={siteOpen ? 'ปิดเมนู' : 'เปิดเมนู'} aria-expanded={siteOpen} aria-controls="thai-mobile-navigation"
+              onClick={() => setOpenMenu(siteOpen ? null : 'site')}
+              className="grid h-11 w-11 place-items-center rounded-lg text-[var(--ddnz-ink)] hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-[var(--ddnz-purple)] xl:hidden">
+              {siteOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+            </button>
+          )}
           <a href={thaiRoutes.quote} className={`hidden xl:inline-flex ${quoteClass}`}>{quoteLabel}</a>
         </div>
       </div>
       {freight && <FreightExecutorRibbon label={freightRole} />}
-      <nav id="thai-mobile-navigation" aria-label="เมนูหลัก" hidden={!siteOpen}
-        className="absolute inset-x-0 top-full max-h-[calc(100dvh-120px)] overflow-y-auto border-t border-slate-200 bg-white px-5 pb-4 pt-2 shadow-xl xl:hidden">
-        <div className="mx-auto grid max-w-2xl gap-1">
-          {siteLinks.map(({ href, label }) => <a key={href} href={href} aria-current={page === href ? 'page' : undefined}
-            className="rounded-lg px-3 py-3 font-semibold hover:bg-[var(--ddnz-purple-soft)] aria-[current=page]:bg-[var(--ddnz-purple-soft)]">{label}</a>)}
-          <LocalizedFreightDestinationMenu language="th" />
-          <a href={thaiRoutes.quote} className={`inline-flex ${quoteClass}`}>{quoteLabel}</a>
-        </div>
-      </nav>
+      {!home && mobileNav}
     </SiteHeaderFrame>
   );
 }
