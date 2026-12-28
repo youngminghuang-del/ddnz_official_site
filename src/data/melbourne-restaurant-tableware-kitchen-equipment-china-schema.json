@@ -112,7 +112,12 @@
       "creditText": "N509FZ",
       "width": 1280,
       "height": 853,
-      "url": "https://www.ddnzglobal.com/images/posts/melbourne-restaurant-tableware-kitchen-equipment-china/noodle-set.jpg"
+      "url": "https://www.ddnzglobal.com/images/posts/melbourne-restaurant-tableware-kitchen-equipment-china/noodle-set.jpg",
+      "creator": {
+        "@type": "Person",
+        "name": "N509FZ"
+      },
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
       "@type": "ImageObject",
@@ -122,7 +127,12 @@
       "creditText": "Mussi Katz",
       "width": 1280,
       "height": 853,
-      "url": "https://www.ddnzglobal.com/images/posts/melbourne-restaurant-tableware-kitchen-equipment-china/tableware.jpg"
+      "url": "https://www.ddnzglobal.com/images/posts/melbourne-restaurant-tableware-kitchen-equipment-china/tableware.jpg",
+      "creator": {
+        "@type": "Person",
+        "name": "Mussi Katz"
+      },
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "@type": "ImageObject",
@@ -132,7 +142,12 @@
       "creditText": "VictorSchmidt",
       "width": 1280,
       "height": 853,
-      "url": "https://www.ddnzglobal.com/images/posts/melbourne-restaurant-tableware-kitchen-equipment-china/porcelain-decoration-kiln.jpg"
+      "url": "https://www.ddnzglobal.com/images/posts/melbourne-restaurant-tableware-kitchen-equipment-china/porcelain-decoration-kiln.jpg",
+      "creator": {
+        "@type": "Person",
+        "name": "VictorSchmidt"
+      },
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
       "@type": "ImageObject",
@@ -162,7 +177,12 @@
       "creditText": "Danny.w.macklin",
       "width": 960,
       "height": 1280,
-      "url": "https://www.ddnzglobal.com/images/posts/melbourne-restaurant-tableware-kitchen-equipment-china/washer.jpg"
+      "url": "https://www.ddnzglobal.com/images/posts/melbourne-restaurant-tableware-kitchen-equipment-china/washer.jpg",
+      "creator": {
+        "@type": "Person",
+        "name": "Danny.w.macklin"
+      },
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
       "@type": "FAQPage",
