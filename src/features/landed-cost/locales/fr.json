@@ -101,5 +101,10 @@
   "caScope": "Valeur FOB au point d’expédition directe. TPS fédérale seule. Machines à glaçons uniquement pour la réfrigération. Vérifiez le classement NPF et les surtaxes.",
   "gulfScope": "TVA normale payée à l’importation. Hors zones franches, report et autoliquidation.",
   "phScope": "Déclaration commerciale formelle uniquement. Saisissez ici les frais taxables de courtage et de traitement avant mainlevée, une seule fois.",
-  "saFee": "Frais par déclaration"
+  "saFee": "Frais par déclaration",
+  "billed": "Volume facturable",
+  "waAsk": "Demander sur WhatsApp",
+  "waHint": "Vérifiez les valeurs d’exemple avant de confirmer l’envoi dans WhatsApp.",
+  "bangkokNote": "Estimation pour du fret général à Bangkok. Le devis dépend du code postal et du déchargement.",
+  "reviewRequest": "Vérifier la demande avant envoi par WhatsApp ou formulaire"
 }

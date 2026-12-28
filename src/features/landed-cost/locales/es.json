@@ -101,5 +101,10 @@
   "caScope": "Valor FOB en el punto de envío directo. Solo GST federal. La categoría de hielo cubre solo máquinas de cubitos. Verifique la clasificación NMF y los recargos.",
   "gulfScope": "IVA general pagado al importar. Se excluyen zonas francas, aplazamiento e inversión del sujeto pasivo.",
   "phScope": "Solo declaración comercial formal. Incluya aquí, una sola vez, los gastos gravables de gestión y despacho previos al levante.",
-  "saFee": "Tramitación por declaración"
+  "saFee": "Tramitación por declaración",
+  "billed": "Volumen facturable",
+  "waAsk": "Consultar por WhatsApp",
+  "waHint": "Revisa los datos de ejemplo. Tú confirmas el envío en WhatsApp.",
+  "bangkokNote": "Estimación para carga general en Bangkok. La cotización depende del código postal y la descarga.",
+  "reviewRequest": "Revisar solicitud para WhatsApp o formulario"
 }

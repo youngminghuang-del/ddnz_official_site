@@ -101,5 +101,10 @@
   "caScope": "Valor FOB no ponto de embarque direto. Apenas GST federal. Para gelo, somente máquinas de cubos. Confira a classificação NMF e as sobretaxas.",
   "gulfScope": "IVA padrão pago na importação. Exclui zonas francas, diferimento e autoliquidação.",
   "phScope": "Somente declaração comercial formal. Inclua aqui, uma única vez, as despesas tributáveis de despacho e processamento antes da liberação.",
-  "saFee": "Taxa por declaração"
+  "saFee": "Taxa por declaração",
+  "billed": "Volume faturável",
+  "waAsk": "Consultar pelo WhatsApp",
+  "waHint": "Confira os dados do exemplo. Você confirma o envio no WhatsApp.",
+  "bangkokNote": "Estimativa para carga geral em Bangkok. O preço depende do CEP e da descarga.",
+  "reviewRequest": "Revisar pedido para WhatsApp ou formulário"
 }

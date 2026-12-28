@@ -101,5 +101,10 @@
   "caScope": "Doğrudan sevk noktasındaki FOB esas alınır. Yalnızca federal GST. Buz makinelerinde sadece küp buz modelleri. MFN kodunu ve ek vergileri kontrol edin.",
   "gulfScope": "İthalat sırasında ödenen standart KDV. Serbest bölgeler, erteleme ve tersine vergilendirme hariçtir.",
   "phScope": "Yalnızca resmi ticari beyan. Teslimden önce vergiye tabi müşavirlik ve işlem ücretlerini buraya yalnızca bir kez girin.",
-  "saFee": "Beyanname başına işlem ücreti"
+  "saFee": "Beyanname başına işlem ücreti",
+  "billed": "Ücrete esas hacim",
+  "waAsk": "WhatsApp’tan sorun",
+  "waHint": "Örnek verileri kontrol edin. Gönderimi WhatsApp’ta siz onaylarsınız.",
+  "bangkokNote": "Bangkok genel yük tahmini. Posta kodu ve boşaltma koşulları fiyatı etkiler.",
+  "reviewRequest": "Talebi kontrol edin ve WhatsApp ya da formu seçin"
 }

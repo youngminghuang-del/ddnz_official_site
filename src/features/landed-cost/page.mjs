@@ -11,6 +11,7 @@ const country=k=>countryLabel(names,l,k.split('-')[0].toUpperCase())
 const route=k=>country(k)+(lanes[k].price?' · '+(k==='tr'?t.air:t.sea+' · '+t.bangkokGeneral):'')
 const fmt=(n,options={})=>n.toLocaleString(l,options)
 const num=n=>fmt(n,{maximumFractionDigits:12})
+const measurement=(value,unit)=>l==='ar'?'\u2066'+num(value)+' '+unit+'\u2069':num(value)+' '+unit
 const pct=n=>fmt(n/100,{style:'percent',maximumFractionDigits:4})
 const decimal=new Intl.NumberFormat(l).formatToParts(1.1).find(p=>p.type==='decimal').value
 const values=Object.fromEntries(Object.entries(examples).map(([k,v])=>[k,{...v,sample:true}]))
@@ -172,6 +173,7 @@ function update(){
  }
  function valid(id){return r.errors[id]?null:Number(v[id])}
  $('lines').innerHTML=details
+ $('ask').textContent=(key==='th'?t.reviewRequest:t.ask)+(l==='ar'?' ←':' →')
  $('notice').textContent=(r.issue==='limit'?t.limit+' · '+range():t[r.issue])||(pending&&Object.keys(r.errors).some(id=>productFields.includes(id))?t.verify:Object.keys(r.errors).length?t.invalid:d?t.notice:t.review)
  $('jump').firstElementChild.dataset.label=$('label').textContent
  $('jump').firstElementChild.textContent=$('sum').textContent
@@ -201,19 +203,32 @@ $('ask').onclick=()=>{
  lines.push(t.product+' · '+(ddp()?productName(v):Object.hasOwn(products,v.kind)?t[v.kind]:v.product||t.unknown))
  if(r.q)lines.push(t.qty+' · '+num(r.q))
  if(v.sensitive)lines.push(t.sensitiveHelp)
- if(r.base)lines.push((key==='th'?t.volume:t.weight)+' · '+num(r.base)+' '+a.unit+' / '+min(key)+' / '+t.ddp+' · '+money(r.shipping))
- if(v.byBox&&r.base)lines.push(t.boxes+' · '+num(+v.boxes)+' × '+[v.length,v.width,v.height].map(x=>num(+x)).join(' × ')+' cm')
+ if(r.base)lines.push((key==='th'?t.volume:t.weight)+' · '+measurement(r.base,a.unit)+' / '+t.min+' '+measurement(a.min,a.unit)+' / '+t.ddp+' · '+money(r.shipping))
+ if(key==='th'&&r.bill!=null)lines.push(t.billed+' · '+measurement(r.bill,a.unit)+' × '+money(a.price))
+ if(v.byBox&&r.base){
+   const sizes=[v.boxes,v.length,v.width,v.height].map(x=>num(+x)).join(' × ')+' cm'
+   lines.push(t.boxes+' · '+(l==='ar'?'\u2066'+sizes+'\u2069':sizes))
+ }
+ if(key==='th')lines.push(t.bangkokNote)
  if(r.code)lines.push(t.hs+' · '+(localCodes(key,v.kind)||r.code))
  if(ext())lines.push(t.importTax+' · '+a.currency+(a.agreement&&v.preference?' · '+a.agreement:'')+(r.total==null?' · '+t.pending:''))
  lines.push(t.check)
  $('message').value=lines.join('\n')
  $('postal').value=v.postal||''
  $('status').textContent=''
+ $('th-contact').hidden=key!=='th'
+ $('wa-hint').textContent=v.sample||v.modified?t.waHint:t.bangkokNote
  $('draft').showModal()
 }
 $('postal').oninput=()=>{values[key].postal=$('postal').value}
 $('close').onclick=()=>$('draft').close()
 const msg=()=>[$('message').value.trim(),$('postal').value.trim()?t.postal+' · '+$('postal').value.trim():''].filter(Boolean).join('\n')
+// Build the external URL only after the buyer has reviewed the editable draft.
+$('whatsapp').onclick=()=>{
+ if(key!=='th')return
+ if(!$('message').value.trim()) { $('message').focus();return }
+ window.open('https://wa.me/85261077362?text='+encodeURIComponent(msg()),'_blank','noopener,noreferrer')
+}
 $('copy').onclick=async()=>{
  try{await navigator.clipboard.writeText(msg());$('status').textContent=t.copied}
  catch{$('message').select();$('status').textContent=t.storageError}

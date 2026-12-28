@@ -1,3 +1,4 @@
+import { DoorJump, DoorDelivery } from '../freight/DoorQuote';
 import { ThailandShippingPrices } from '../freight/candidate-markets/ThailandShippingPrices';
 import { ThailandCases, TurkeyComparison, turkeyPlanning } from '../freight/candidate-markets/FreightCaseLinks';
 import { SydneyRates, NewZealandRoutes } from './OceaniaRoutes';
@@ -111,6 +112,7 @@ export default function EastAsiaSiteContent({base,locale}: {base:string;locale:S
             <h1>{locale === 'ja' && (geo?.country==='australia' || geo?.country==='new-zealand')
               ? text.heading.replace('｜', ' ') : text.heading}</h1><p className="gulf-lede">{text.intro}</p>
             {base!=='/get-a-quote/' && !isInsights && <div className="gulf-actions">
+              {(geo?.country==='australia' || geo?.country==='new-zealand') && <DoorJump locale={locale}/>}
               {geo?.country==='thailand' && <a className="gulf-secondary" href="#thailand-shipping-prices">{locale==='ja'?'海上・陸送の料金を比較':'해상·육상 요금 비교'} ↓</a>}
               {geo?.country==='turkey' && <a className="gulf-secondary" href="#turkey-comparison">{turkeyPlanning('turkey',locale)?.nav} ↓</a>}
               <a className="gulf-cta" {...request}>{ddpInquiry?.label ?? c.quote}<ArrowRight size={18} aria-hidden="true"/></a></div>}
@@ -132,7 +134,7 @@ export default function EastAsiaSiteContent({base,locale}: {base:string;locale:S
           <div className="gulf-actions"><AustraliaEnquiry locale={locale} topic="customs"/></div>
           <MelbourneArrival locale={locale}/>
         </div>}
-        {geo?.country==='new-zealand' && <><NewZealandRoutes locale={locale}/><AucklandFurniture locale={locale}/></>}
+        {geo?.country==='new-zealand' && <><DoorDelivery locale={locale} country="new-zealand"/><NewZealandRoutes locale={locale}/><AucklandFurniture locale={locale}/></>}
         {base==='/get-a-quote/' && <NativeInquiry locale={locale}/>}
         {base.startsWith('/screen-protectors/') && <FilmTools base={base} locale={locale}/>}
         {card.catalogReference && <p className="east-site-catalogue-link"><a href={base} hrefLang="en" data-native-navigation>

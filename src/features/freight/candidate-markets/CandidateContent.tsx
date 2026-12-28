@@ -1,3 +1,4 @@
+import { DoorJump } from '../DoorQuote';
 import { thailandPriceCopy } from './thailandPriceCopy';
 import { ThailandShippingPrices } from './ThailandShippingPrices';
 import { ThailandCases } from './FreightCaseLinks';
@@ -93,6 +94,7 @@ export default function CandidateContent({country,locale,initialRates=[]}:{count
       <p className="candidate-hero-detail">{c.summary}</p>
       <div className="gulf-actions">
        {thailandLocale ? <a className="gulf-cta" href="#thailand-shipping-prices">{locale === 'zh' ? '比较海运、陆运和小包价格' : locale === 'en' ? 'Compare sea, road and parcel rates' : thailandPriceCopy[locale].nav} ↓</a> : au ? <a className="gulf-cta" href="#quotation">{australia[au].ask} ↓</a> : <a className="gulf-cta" {...quote}>{c.ask} ↗</a>}
+       {au && <DoorJump locale={au}/> }
        {!isUs && <a className="gulf-secondary" href="#arrival">{c.arrivalLink} ↓</a>}
       </div>
       {isUs && <UsRouteNavigation locale={locale}/>}

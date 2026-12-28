@@ -1,3 +1,4 @@
+import { DoorJump, DoorDelivery } from '../DoorQuote';
 import { AucklandFurniture } from './OceaniaFreight';
 import { newZealand } from './oceaniaCopy';
 import MarketCalculatorLinks from '../../landed-cost/MarketCalculatorLinks';
@@ -122,6 +123,7 @@ export default function LocalizedCountryFreightContent({country, locale, market}
       <p className="gulf-lede">{copy.intro}</p>
       <div className="gulf-actions">
        <a className="gulf-cta" href="#quotation">{labels.quote} <ArrowDown size={17} aria-hidden="true"/></a>
+       {country === 'new-zealand' && <DoorJump locale={locale}/>}
        {egyptPlanning && <div className="flex flex-wrap gap-x-6 gap-y-1">
         <a className="gulf-secondary" href="#cost-transit">{egyptPlanning.costsNav} <span aria-hidden="true">↓</span></a>
         <a className="gulf-secondary" href="#delivery-time">{egyptPlanning.transit.nav} <span aria-hidden="true">↓</span></a>
@@ -139,6 +141,7 @@ export default function LocalizedCountryFreightContent({country, locale, market}
      {egyptPlanning && buyerGuide && <a href="#quote-planning">{buyerGuide.nav}</a>}
     </nav>
     <MarketCalculatorLinks country={country} locale={locale} />
+    {country === 'new-zealand' && <DoorDelivery locale={locale} country="new-zealand"/>}
     <section id="quotation" className="gulf-section">
      <h2>{common.routeHeading}</h2>
      <SeaDeliveryOptions options={options} prefix={prefix}/>

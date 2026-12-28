@@ -1,3 +1,4 @@
+import { DoorJump, DoorDelivery } from '../DoorQuote';
 import { AucklandFurniture } from './OceaniaFreight';
 import { newZealand } from './oceaniaCopy';
 import { ThaiBreadcrumbs } from '../../thai-preview/pageIdentity';
@@ -39,6 +40,7 @@ export default function NewZealandFreightContent({ locale }: {locale: keyof type
             <p className="gulf-lede">{copy.intro}</p>
             <div className="gulf-actions">
               <a className="gulf-cta" href="#quotation">{copy.ask} <ArrowDown size={17} aria-hidden="true"/></a>
+              <DoorJump locale={locale}/>
             </div>
           </div>
           <div className="candidate-hero-map"><CountryGatewayMap country="new-zealand" locale={locale} destination={copy.name}/></div>
@@ -47,6 +49,7 @@ export default function NewZealandFreightContent({ locale }: {locale: keyof type
           {chapters.map((id, index) => <a key={id} href={'#' + id}>{copy.chapters[index]}</a>)}
           <a href="#auckland-furniture">{newZealand[locale].nav}</a>
         </nav>
+        <DoorDelivery locale={locale} country="new-zealand"/>
         <section id="quotation" className="gulf-section">
           <h2>{copy.heading}</h2>
           <SeaDeliveryOptions options={copy.options} prefix={prefix}/>
