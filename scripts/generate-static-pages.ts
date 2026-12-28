@@ -988,7 +988,9 @@ function injectSeoMeta(
     return `${completeText.trim()}…`;
   };
 
-  const optimizedDesc = lang === 'en' && relPath.replace(/\/+$/, '') === "blog/melbourne-restaurant-tableware-kitchen-equipment-china"
+  const optimizedDesc = lang === 'en' && relPath.replace(/\/+$/, '') === "blog/1200mm-refrigerated-cake-display-case-capacity"
+    ? "Test cake board sizes and spacing with a shelf calculator. See what to measure before ordering a refrigerated cake display from China for a Sydney shop."
+    : lang === 'en' && relPath.replace(/\/+$/, '') === "blog/melbourne-restaurant-tableware-kitchen-equipment-china"
     ? "Plan tableware quantities and kitchen equipment for a 60-seat Melbourne noodle shop. Check carton sizes, cooking capacity and bench depth before ordering from China."
     : lang === 'en' && relPath.replace(/\/+$/, '') === "blog/ship-sofa-from-china-or-buy-in-australia"
     ? "Compare buying a sofa in Australia with shipping one from Foshan alone or with a dining set. Work out the break-even cost before you pay a deposit."
@@ -2407,6 +2409,8 @@ function run() {
               computedTitle = seoTitleOverrides["/blog/ship-sofa-from-china-or-buy-in-australia/"];
             } else if (post.slug === "melbourne-restaurant-tableware-kitchen-equipment-china") {
               computedTitle = seoTitleOverrides["/blog/melbourne-restaurant-tableware-kitchen-equipment-china/"];
+            } else if (post.slug === "1200mm-refrigerated-cake-display-case-capacity") {
+              computedTitle = seoTitleOverrides["/blog/1200mm-refrigerated-cake-display-case-capacity/"];
             } else if (post.slug === "foshan-wood-furniture-shipping-sydney-documents") {
               computedTitle = seoTitleOverrides["/blog/foshan-wood-furniture-shipping-sydney-documents/"];
             } else if (post.slug === "dongguan-humen-womenswear-thailand-lcl-named-importer") {

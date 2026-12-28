@@ -1169,6 +1169,32 @@
         "image-four": "Four-basket · YST-ZML50-2 · 520 × 630 mm",
         "image-washer": ""
       }
+    },
+    {
+      "slug": "1200mm-refrigerated-cake-display-case-capacity",
+      "canonical": "https://www.ddnzglobal.com/blog/1200mm-refrigerated-cake-display-case-capacity/",
+      "language": "en",
+      "notion_page_id": "444eac33-2618-818d-876c-fc4490fd52b9",
+      "release_file": "src/data/sydneyCakeDisplayRelease.json",
+      "schema_file": "src/data/1200mm-refrigerated-cake-display-case-capacity-schema.json",
+      "reviewer": "QI YANG",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/1200mm-refrigerated-cake-display-case-capacity/cheesecakes.jpg",
+      "images": [
+        "/images/posts/1200mm-refrigerated-cake-display-case-capacity/cheesecakes.jpg",
+        "/images/posts/1200mm-refrigerated-cake-display-case-capacity/cake-boards.jpg",
+        "/images/posts/1200mm-refrigerated-cake-display-case-capacity/cake-floor-straight.webp",
+        "/images/posts/1200mm-refrigerated-cake-display-case-capacity/cake-floor-curved.webp"
+      ],
+      "faq_count": 3,
+      "item_list_count": 3,
+      "image_captions": {
+        "image-cover": "",
+        "image-boards": "",
+        "image-straight": "VE-900Z · 900 × 700 × 1,200 mm",
+        "image-curved": "VE-1200R · 1,200 × 700 × 1,200 mm"
+      }
     }
   ]
 }

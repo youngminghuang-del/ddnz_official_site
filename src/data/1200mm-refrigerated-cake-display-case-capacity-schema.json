@@ -1,0 +1,202 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/blog/1200mm-refrigerated-cake-display-case-capacity/#webpage",
+      "name": "How Many Cakes Fit in a 1,200 mm Refrigerated Display Case?",
+      "inLanguage": "en",
+      "description": "Test cake board sizes and spacing with a shelf calculator. See what to measure before ordering a refrigerated cake display from China for a Sydney shop.",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/blog/1200mm-refrigerated-cake-display-case-capacity/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/blog/1200mm-refrigerated-cake-display-case-capacity/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/1200mm-refrigerated-cake-display-case-capacity/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/blog/1200mm-refrigerated-cake-display-case-capacity/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "QI YANG"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/blog/1200mm-refrigerated-cake-display-case-capacity/#article",
+      "headline": "How Many Cakes Fit in a 1,200 mm Refrigerated Display Case?",
+      "alternativeHeadline": "A Sydney dessert shop wants four whole cakes side by side. With 300 mm boards and 20 mm between them, the fourth cake needs another 60 mm even before you allow for the glass and frame.",
+      "inLanguage": "en",
+      "description": "Test cake board sizes and spacing with a shelf calculator. See what to measure before ordering a refrigerated cake display from China for a Sydney shop.",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/1200mm-refrigerated-cake-display-case-capacity/#webpage"
+      },
+      "citation": [
+        "https://www.ddnzglobal.com/sourcing/commercial-refrigerated-bakery-display-cases-from-china/",
+        "https://www.cakedecoratingcentral.com.au/products/round-12-inch-black-mdf-board",
+        "https://festive.co.nz/wp-content/uploads/2021/07/BAKER-RANGE.pdf#page=2"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/blog/1200mm-refrigerated-cake-display-case-capacity/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/1200mm-refrigerated-cake-display-case-capacity/#image-boards"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/1200mm-refrigerated-cake-display-case-capacity/#image-straight"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/1200mm-refrigerated-cake-display-case-capacity/#image-curved"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/blog/1200mm-refrigerated-cake-display-case-capacity/",
+      "datePublished": "2026-12-28T15:10:24+08:00",
+      "dateModified": "2026-12-28T15:10:24+08:00"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/blog/1200mm-refrigerated-cake-display-case-capacity/#comparison-1",
+      "name": "Try one row on a measured shelf",
+      "numberOfItems": 3,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Three 300 mm boards",
+          "description": "900 + 40 = 940 mm · 160 mm spare",
+          "url": "https://www.ddnzglobal.com/blog/1200mm-refrigerated-cake-display-case-capacity/#comparison-1-row-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Four 300 mm boards",
+          "description": "1,200 + 60 = 1,260 mm · 160 mm short",
+          "url": "https://www.ddnzglobal.com/blog/1200mm-refrigerated-cake-display-case-capacity/#comparison-1-row-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Four 260 mm boards",
+          "description": "1,040 + 60 = 1,100 mm · Exact fit with no spare width",
+          "url": "https://www.ddnzglobal.com/blog/1200mm-refrigerated-cake-display-case-capacity/#comparison-1-row-3"
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/1200mm-refrigerated-cake-display-case-capacity/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/1200mm-refrigerated-cake-display-case-capacity/cheesecakes.jpg",
+      "description": "Round cheesecakes on individual platters with flavour cards along the front of the display.",
+      "creditText": "Trilok Rangan",
+      "creator": {
+        "@type": "Person",
+        "name": "Trilok Rangan"
+      },
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 1280,
+      "height": 960,
+      "url": "https://www.ddnzglobal.com/images/posts/1200mm-refrigerated-cake-display-case-capacity/cheesecakes.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/1200mm-refrigerated-cake-display-case-capacity/#image-boards",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/1200mm-refrigerated-cake-display-case-capacity/cake-boards.jpg",
+      "description": "A view from above showing the rims of the cake boards extending beyond the cakes.",
+      "creditText": "Orderinchaos",
+      "creator": {
+        "@type": "Person",
+        "name": "Orderinchaos"
+      },
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1280,
+      "height": 960,
+      "url": "https://www.ddnzglobal.com/images/posts/1200mm-refrigerated-cake-display-case-capacity/cake-boards.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/1200mm-refrigerated-cake-display-case-capacity/#image-straight",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/1200mm-refrigerated-cake-display-case-capacity/cake-floor-straight.webp",
+      "description": "Straight glass floor-standing refrigerated cake display from the DDNZ catalogue.",
+      "creditText": "DDNZ Global",
+      "width": 750,
+      "height": 750,
+      "url": "https://www.ddnzglobal.com/images/posts/1200mm-refrigerated-cake-display-case-capacity/cake-floor-straight.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/1200mm-refrigerated-cake-display-case-capacity/#image-curved",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/1200mm-refrigerated-cake-display-case-capacity/cake-floor-curved.webp",
+      "description": "Curved glass floor-standing refrigerated cake display from the DDNZ catalogue.",
+      "creditText": "DDNZ Global",
+      "width": 750,
+      "height": 750,
+      "url": "https://www.ddnzglobal.com/images/posts/1200mm-refrigerated-cake-display-case-capacity/cake-floor-curved.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/blog/1200mm-refrigerated-cake-display-case-capacity/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I put two rows of 300 mm boards on a 420 mm deep shelf?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two rows lined up front to back with a 20 mm gap need 620 mm of usable depth. A 420 mm shelf falls 200 mm short. The calculator checks one straight row at a time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I allow for different cake sizes in one row?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Add the actual widths of all the boards and the gaps between them. Two 300 mm boards and two 210 mm boards with three 20 mm gaps need 1,080 mm. Check depth against the largest board and test removal with the full row in place."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I multiply the first shelf’s result by the number of levels?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if each level has the same usable space and access for those cakes. Check each shelf separately, including the clearance above the tallest decoration and the route through the open door."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/blog/1200mm-refrigerated-cake-display-case-capacity/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ddnzglobal.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How Many Cakes Fit in a 1,200 mm Refrigerated Display Case?",
+          "item": "https://www.ddnzglobal.com/blog/1200mm-refrigerated-cake-display-case-capacity/"
+        }
+      ]
+    }
+  ]
+}
