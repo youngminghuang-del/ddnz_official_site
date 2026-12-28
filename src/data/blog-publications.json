@@ -324,6 +324,12 @@
       "run_id": 52230165046,
       "commit": "3e7561edb93b5f97c1987296691886c3376699a2",
       "source": "Successful Deploy to GitHub Pages step"
+    },
+    "1200mm-refrigerated-cake-display-case-capacity": {
+      "published_at": "2026-12-28T07:20:05Z",
+      "run_id": 52246085113,
+      "commit": "c65ab238a5d0f2763b42b0aca28f1388bda0a89c",
+      "source": "Successful Deploy to GitHub Pages step"
     }
   }
 }
