@@ -54,7 +54,8 @@ ${navigation(l,t,links)}</div></header>
 <details class="card" id="guides"><summary>${guideTitle}</summary><div>${routes}</div></details>
 <footer><a href="${base}/services/ddp-shipping-from-china/">Heaven Born · ${t.ddp}</a> · <a href="${base}/get-a-quote/">${t.quote}</a><div data-crawlable-languages="true">${links}</div></footer></main>
 <dialog id="draft" aria-labelledby="draft-title"><div class="top"><h2 id="draft-title">${t.draft}</h2><button id="close" aria-label="${t.close}">✕</button></div>
-<label>${t.postal}<input id="postal" maxlength="100"></label><textarea id="message" rows="10" maxlength="1350" aria-label="${t.draft}"></textarea>
+<label>${t.postal}<input id="postal" dir="auto" maxlength="100"></label><textarea id="message" rows="10" maxlength="1350" aria-label="${t.draft}"></textarea>
+<div id="th-contact" hidden><button id="whatsapp" type="button">${t.waAsk} ${rtl?'↖':'↗'}</button><p id="wa-hint"></p></div>
 <button id="transfer">${t.continueForm}</button><button id="copy">${t.copy}</button><span role="status" id="status"></span></dialog></body></html>`
   const folder=path.join(dist,toolPath(l))
   fs.mkdirSync(folder,{recursive:true})

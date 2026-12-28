@@ -1,0 +1,314 @@
+{
+  "zh": {
+    "label": "双清包税到门（DDP）",
+    "auTitle": "送到澳洲，谁来卸货？",
+    "nzTitle": "几家工厂的货，怎么一起发到新西兰？",
+    "scope": "到港运费和含税到门价分开报。请发品名、件数、外箱尺寸、毛重和收货邮编。Heaven Born 会先确认这票货能否做 DDP，再列明清关、税费和派送费用。",
+    "au": "如果现场没有叉车，请告诉我们最重的一件有多重、货车能否开到门口。需要尾板车、搬进室内或拆包装，可以分项询价。",
+    "nz": "请列出每家工厂的提货城市和备货日期。如果用了木箱或托盘，请附上照片。我们会安排在中国集货，并和你确认奥克兰或基督城的仓库能否接收整柜、由谁卸货。",
+    "ask": "询含税到门价",
+    "auGuide": "澳洲家具到门，谁负责搬进屋？",
+    "nzGuide": "奥克兰仓库能直接拆柜吗？",
+    "factory": "送到春武里或罗勇的工厂",
+    "outside": "送厂费用按实际地址另报。请提供工厂邮编、包装尺寸，并注明现场有没有叉车，我们会分别核算派送和卸货费。",
+    "chon": "春武里",
+    "rayong": "罗勇",
+    "auSteps": [
+      "如果只约了送到车道，司机把货卸在约定位置就完成了交付。想把沙发搬进客厅，请在订舱前说明。",
+      "量一下带木架的最长一件。比如沙发连架长 2.35 米，车库只空出 2.20 米，直着放就差 15 厘米。拍一张从车道看向车库的照片，标出转弯处和摆放位置。",
+      "请在报价单上写清在哪里拆木架、谁搬入室内、是否组装，以及谁清走包装。"
+    ],
+    "nzSteps": [
+      "把仓库登记名称、地址和新西兰初级产业部（MPI）的场地编号发给报关行，确认这批家具能否在这里拆柜。",
+      "如果可以，提前约好检查人员、卸柜时段和空柜回收。如果不行，请分别询问获批场地的拆柜费和放行后送仓的运费。",
+      "按包装件数收货。12 张桌子的桌面和桌脚分开包装，共 24 件。48 把椅子每两把一箱，也是 24 件。请工厂给这 48 件货逐一编号，和装箱单对上。"
+    ],
+    "readArticle": "阅读英文原文"
+  },
+  "en": {
+    "label": "Duty-paid delivery (DDP)",
+    "auTitle": "Who unloads your delivery in Australia?",
+    "nzTitle": "Shipping to New Zealand from several factories?",
+    "scope": "For a duty-paid quote to your door, send the product, package count, packed dimensions, gross weight and postcode. Heaven Born will check DDP availability and itemise clearance, duties, taxes and delivery separately from the port rate.",
+    "au": "No forklift in Sydney, Melbourne or Perth? Tell us the weight of the heaviest piece and whether a truck can reach the entrance. Ask for tail-lift service, carrying inside and unpacking as separate items.",
+    "nz": "Send each supplier’s pickup city and ready date, along with photos of wooden crates or pallets. As your freight forwarder in China, we’ll plan when to combine the loads and check who can unload at your Auckland or Christchurch warehouse.",
+    "ask": "Request a DDP quote",
+    "auGuide": "Who carries the furniture inside?",
+    "nzGuide": "Can your Auckland warehouse unpack the container?",
+    "factory": "Factory delivery outside Bangkok",
+    "outside": "Bangkok estimates do not cover these factory deliveries. Send the postcode, packed sizes and unloading arrangements for a separate delivery and unloading quote.",
+    "chon": "Chon Buri",
+    "rayong": "Rayong",
+    "auSteps": [
+      "If you book a driveway drop, delivery ends at the agreed spot. Tell us before booking if the sofa needs to reach the living room.",
+      "Measure the longest piece in its timber frame. A 2.35 m crate sticks out by 15 cm if the garage has only 2.20 m of clear space. Mark the turns and final position on a photo taken from the driveway.",
+      "Ask the team to put the uncrating point, indoor carry, assembly and packaging disposal in writing."
+    ],
+    "nzSteps": [
+      "Give your broker the registered facility name, address and New Zealand Ministry for Primary Industries (MPI) facility number. Check that the site can unpack this shipment.",
+      "If approved, book the accredited person, unloading slot and empty container collection. Otherwise, ask for separate prices for unpacking at an approved facility and trucking the released goods to your warehouse.",
+      "Count packages on the packing list. Twelve tables with tops and bases packed separately, plus 48 chairs packed in pairs, make 48 packages. Match the labels to the list."
+    ],
+    "readArticle": "Read the full guide"
+  },
+  "fr": {
+    "label": "Livraison droits acquittés (DDP)",
+    "auTitle": "Qui décharge en Australie ?",
+    "nzTitle": "Plusieurs usines pour un envoi en Nouvelle-Zélande ?",
+    "scope": "Le tarif au port est distinct du prix livré. Indiquez le produit, le nombre de colis, leurs dimensions, le poids brut et le code postal. Heaven Born vérifiera la possibilité d’un envoi DDP et détaillera dédouanement, droits, taxes et livraison.",
+    "au": "Pas de chariot élévateur à Sydney, Melbourne ou Perth ? Précisez le poids du colis le plus lourd et l’accès camion. Demandez un chiffrage séparé pour le hayon, le portage à l’intérieur et le déballage.",
+    "nz": "Indiquez la ville et la date de disponibilité chez chaque fournisseur, avec des photos des caisses ou palettes en bois. Nous planifierons le groupage en Chine et vérifierons si votre entrepôt à Auckland ou Christchurch peut recevoir le conteneur et qui le déchargera.",
+    "ask": "Demander un devis DDP",
+    "auGuide": "Qui transporte les meubles à l’intérieur en Australie ?",
+    "nzGuide": "Pouvez-vous décharger le conteneur dans votre entrepôt à Auckland ?",
+    "factory": "Livraison en usine hors de Bangkok",
+    "outside": "Le tarif de Bangkok ne s’applique pas à ces livraisons. Indiquez le code postal, les dimensions des colis et les moyens de déchargement sur place pour obtenir le détail des frais.",
+    "chon": "Chon Buri",
+    "rayong": "Rayong",
+    "auSteps": [
+      "Si vous avez prévu une dépose dans l’allée, le chauffeur s’arrête au point convenu. Précisez avant la réservation si le canapé doit aller jusqu’au salon.",
+      "Mesurez le colis avec son cadre en bois. Avec 2,20 m de recul dans le garage, une caisse de 2,35 m dépasse de 15 cm. Sur une photo prise depuis l’allée, indiquez les virages et l’emplacement prévu.",
+      "Faites préciser sur le devis où ouvrir les caisses, qui portera les meubles à l’intérieur, qui les montera et qui évacuera les emballages."
+    ],
+    "nzSteps": [
+      "Envoyez au déclarant en douane le nom enregistré, l’adresse et le numéro MPI de l’entrepôt. Faites vérifier que l’agrément du site couvre ce lot.",
+      "Si oui, réservez le contrôle par une personne accréditée, le créneau de déchargement et la reprise du conteneur vide. Sinon, demandez séparément le tarif de dépotage sur un site agréé et celui de la livraison après mainlevée.",
+      "Comptez les colis. Douze tables avec plateaux et piétements séparés et 48 chaises emballées par deux donnent 48 colis. Vérifiez les numéros sur la liste de colisage."
+    ],
+    "readArticle": "Lire le guide complet en anglais"
+  },
+  "es": {
+    "label": "Entrega con impuestos pagados (DDP)",
+    "auTitle": "¿Quién descarga en Australia?",
+    "nzTitle": "¿Envías a Nueva Zelanda desde varias fábricas?",
+    "scope": "El flete hasta el puerto se cotiza aparte. Indica producto, bultos, dimensiones con embalaje, peso bruto y código postal. Heaven Born revisará si procede DDP y desglosará despacho, aranceles, impuestos y entrega.",
+    "au": "¿No hay montacargas en Sídney, Melbourne o Perth? Indica el peso del bulto más pesado y el acceso para camiones. Pide precios separados para plataforma elevadora, traslado al interior y desembalaje.",
+    "nz": "Envía la ciudad y fecha de disponibilidad de cada proveedor y fotos de las cajas o palés de madera. Organizaremos la consolidación en China y revisaremos si tu almacén en Auckland o Christchurch puede recibir el contenedor y quién lo descarga.",
+    "ask": "Cotizar entrega DDP",
+    "auGuide": "¿Quién lleva los muebles al interior de la vivienda en Australia?",
+    "nzGuide": "¿Puedes vaciar el contenedor en tu almacén de Auckland?",
+    "factory": "Entrega en fábrica fuera de Bangkok",
+    "outside": "La tarifa de Bangkok no cubre estas entregas. Indica código postal, dimensiones con embalaje y condiciones de descarga para cotizar transporte local y descarga aparte.",
+    "chon": "Chon Buri",
+    "rayong": "Rayong",
+    "auSteps": [
+      "Si contratas la entrega en la entrada del garaje, el servicio termina en el punto acordado. Avisa antes de reservar si el sofá debe llegar hasta la sala.",
+      "Mide la pieza más larga con su armazón de madera. Si el garaje tiene 2,20 m libres, una caja de 2,35 m sobresale 15 cm. Marca los giros y la ubicación final en una foto tomada desde la entrada.",
+      "Pide que el presupuesto indique dónde se abre el embalaje y quién se encarga del traslado al interior, el montaje y la retirada de residuos."
+    ],
+    "nzSteps": [
+      "Facilita al agente de aduanas el nombre registrado del almacén, su dirección y el número de instalación del MPI de Nueva Zelanda. Confirma si la autorización cubre este envío.",
+      "Si está autorizado, coordina la inspección con personal acreditado, la descarga y la recogida del contenedor vacío. Si no, pide precios separados para la descarga en un centro autorizado y la entrega tras el despacho.",
+      "Cuenta los bultos. Doce mesas con tableros y bases por separado y 48 sillas embaladas de dos en dos suman 48 bultos. Comprueba los números en la lista de empaque."
+    ],
+    "readArticle": "Leer la guía completa en inglés"
+  },
+  "ru": {
+    "label": "Доставка с уплатой пошлин (DDP)",
+    "auTitle": "Кто разгрузит товар в Австралии?",
+    "nzTitle": "Поставка в Новую Зеландию с нескольких фабрик",
+    "scope": "Стоимость до порта рассчитывается отдельно. Укажите товар, количество мест, габариты в упаковке, вес брутто и индекс. Heaven Born проверит возможность DDP и распишет расходы на оформление, пошлины, налоги и доставку.",
+    "au": "В Сиднее, Мельбурне или Перте нет погрузчика? Укажите вес самого тяжёлого места и условия подъезда. Запросите отдельные цены на гидроборт, занос в помещение и распаковку.",
+    "nz": "Укажите город и дату готовности груза у каждого поставщика, приложите фото деревянных ящиков или поддонов. Мы спланируем консолидацию в Китае и уточним, примет ли склад в Окленде или Крайстчерче контейнер и кто его разгрузит.",
+    "ask": "Запросить расчёт DDP",
+    "auGuide": "Кто занесёт мебель в дом в Австралии?",
+    "nzGuide": "Можно ли разгрузить контейнер на вашем складе в Окленде?",
+    "factory": "Доставка на завод за пределами Бангкока",
+    "outside": "Тариф Бангкока здесь не действует. Укажите индекс, габариты в упаковке и условия разгрузки для отдельного расчёта доставки и разгрузки.",
+    "chon": "Чонбури",
+    "rayong": "Районг",
+    "auSteps": [
+      "При доставке до подъездной дорожки водитель оставит груз в согласованном месте. Если диван нужно занести в гостиную, сообщите об этом до бронирования.",
+      "Измерьте самую длинную секцию вместе с обрешёткой. При свободной глубине гаража 2,20 м ящик длиной 2,35 м выступит на 15 см. На фото со стороны въезда отметьте повороты и конечное место.",
+      "Укажите в заявке, где снять обрешётку, кто занесёт и соберёт мебель и кто заберёт упаковку."
+    ],
+    "nzSteps": [
+      "Передайте таможенному представителю зарегистрированное название склада, адрес и номер объекта MPI Новой Зеландии. Уточните, разрешена ли там разгрузка этой партии.",
+      "Если да, согласуйте осмотр аккредитованным специалистом, время разгрузки и вывоз пустого контейнера. Иначе запросите отдельно стоимость разгрузки на одобренной площадке и доставки после выпуска груза.",
+      "Сверяйте грузовые места. У 12 столов отдельно упакованы столешницы и основания, а 48 стульев уложены попарно. Всего 48 мест. Проверьте маркировку по упаковочному листу."
+    ],
+    "readArticle": "Читать статью на английском"
+  },
+  "pt": {
+    "label": "Entrega com impostos pagos (DDP)",
+    "auTitle": "Quem descarrega na Austrália?",
+    "nzTitle": "Envio para a Nova Zelândia de várias fábricas?",
+    "scope": "O frete até o porto tem preço separado. Informe produto, volumes, dimensões embaladas, peso bruto e CEP. A Heaven Born verificará a viabilidade do DDP e detalhará desembaraço, tarifas, impostos e entrega.",
+    "au": "Sem empilhadeira em Sydney, Melbourne ou Perth? Informe o peso do volume mais pesado e o acesso para caminhões. Peça valores separados para plataforma elevatória, transporte até o interior e desembalagem.",
+    "nz": "Indique a cidade e a data de disponibilidade de cada fornecedor e envie fotos das caixas ou paletes de madeira. Planejaremos a consolidação na China e verificaremos se o armazém em Auckland ou Christchurch pode receber o contêiner e quem fará a descarga.",
+    "ask": "Pedir cotação DDP",
+    "auGuide": "Quem leva os móveis para dentro de casa na Austrália?",
+    "nzGuide": "É possível descarregar o contêiner no seu armazém em Auckland?",
+    "factory": "Entrega na fábrica fora de Bangkok",
+    "outside": "A tarifa de Bangkok não cobre essas entregas. Envie CEP, dimensões embaladas e condições de descarga para cotar entrega e descarga à parte.",
+    "chon": "Chon Buri",
+    "rayong": "Rayong",
+    "auSteps": [
+      "Se contratar a entrega na entrada da garagem, o serviço termina no ponto combinado. Avise antes da reserva se o sofá precisa chegar até a sala.",
+      "Meça a peça mais longa com a armação de madeira. Se houver 2,20 m livres na garagem, uma caixa de 2,35 m ficará 15 cm para fora. Marque as curvas e a posição final em uma foto tirada da entrada.",
+      "Peça que a cotação especifique onde retirar a armação e quem vai levar os móveis para dentro, montá-los e recolher a embalagem."
+    ],
+    "nzSteps": [
+      "Envie ao despachante o nome registrado, o endereço e o número da instalação no MPI da Nova Zelândia. Confirme se a autorização abrange essa carga.",
+      "Em caso afirmativo, agende a inspeção por pessoa credenciada, a descarga e a retirada do contêiner vazio. Caso contrário, peça valores separados para desova em local autorizado e entrega após liberação.",
+      "Confira os volumes. Doze mesas com tampos e bases separados e 48 cadeiras embaladas aos pares totalizam 48 volumes. Compare a numeração com a lista de embalagem."
+    ],
+    "readArticle": "Ler o guia completo em inglês"
+  },
+  "tr": {
+    "label": "Vergiler dahil teslimat (DDP)",
+    "auTitle": "Avustralya’da yükü kim indirecek?",
+    "nzTitle": "Yeni Zelanda’ya birkaç fabrikadan mı gönderiyorsunuz?",
+    "scope": "Limana kadar navlun ayrı hesaplanır. Ürün, koli sayısı, paketli ölçüler, brüt ağırlık ve posta kodunu iletin. Heaven Born DDP uygunluğunu kontrol edip gümrükleme, vergi ve teslimat giderlerini ayrı gösterecektir.",
+    "au": "Sidney, Melbourne veya Perth’te forklift yok mu? En ağır parçanın ağırlığını ve kamyonun yanaşıp yanaşamayacağını belirtin. Liftli araç, içeri taşıma ve ambalaj açma ücretlerini ayrı isteyin.",
+    "nz": "Her tedarikçinin şehrini, hazır olma tarihini ve ahşap sandık veya palet fotoğraflarını gönderin. Çin’de yükleri birleştirmeyi planlayıp Auckland veya Christchurch’teki deponun konteyner kabulünü ve boşaltmayı kimin yapacağını netleştirelim.",
+    "ask": "DDP teklifi alın",
+    "auGuide": "Avustralya’da mobilyayı eve kim taşıyacak?",
+    "nzGuide": "Konteyner Auckland’daki deponuzda boşaltılabilir mi?",
+    "factory": "Bangkok dışındaki fabrikalara teslimat",
+    "outside": "Bangkok tarifesi bu teslimatları kapsamaz. Teslimat ve boşaltma için posta kodunu, ambalajlı ölçüleri ve boşaltma koşullarını iletin.",
+    "chon": "Chon Buri",
+    "rayong": "Rayong",
+    "auSteps": [
+      "Garaj girişine teslim seçtiyseniz sürücü yükü kararlaştırılan yere bırakır. Koltuğun salona taşınmasını istiyorsanız rezervasyondan önce belirtin.",
+      "En uzun parçayı ahşap kafesiyle ölçün. Garajda 2,20 m boşluk varsa 2,35 m uzunluğundaki sandık 15 cm dışarıda kalır. Girişten çekilen fotoğrafta dönüşleri ve bırakılacak yeri işaretleyin.",
+      "Kafesin nerede açılacağını, içeri taşıma, montaj ve ambalajların toplanmasını kimin üstleneceğini teklife yazdırın."
+    ],
+    "nzSteps": [
+      "Deponun kayıtlı adını, adresini ve Yeni Zelanda MPI tesis numarasını gümrük müşavirine iletin. Tesis onayının bu yükü kapsadığını doğrulatın.",
+      "Onay varsa yetkili kişinin kontrolünü, boşaltma saatini ve boş konteynerin alınmasını planlayın. Yoksa onaylı tesiste boşaltma ve serbest bırakılan yükün depoya nakli için ayrı fiyat isteyin.",
+      "Paket sayısını kontrol edin. Tablaları ve ayakları ayrı paketlenmiş 12 masa ile ikişerli paketlenmiş 48 sandalye toplam 48 pakettir. Etiketleri çeki listesiyle karşılaştırın."
+    ],
+    "readArticle": "Rehberin tamamını İngilizce okuyun"
+  },
+  "ar": {
+    "label": "التوصيل شامل الرسوم والضرائب (DDP)",
+    "auTitle": "من يتولى التفريغ في أستراليا؟",
+    "nzTitle": "هل تشحن إلى نيوزيلندا من عدة مصانع؟",
+    "scope": "سعر النقل إلى الميناء منفصل. أرسل نوع البضاعة وعدد الطرود وأبعادها بعد التغليف والوزن الإجمالي والرمز البريدي. تتحقق Heaven Born من إمكانية الشحن بنظام DDP وتفصّل تكاليف التخليص والرسوم والضرائب والتوصيل.",
+    "au": "لا توجد رافعة شوكية في سيدني أو ملبورن أو بيرث؟ حدّد وزن أثقل طرد وإمكانية وصول الشاحنة. اطلب تكلفة منفصلة للرافعة الخلفية والنقل إلى الداخل وفك التغليف.",
+    "nz": "أرسل مدينة كل مورّد وموعد الجاهزية وصور الصناديق أو المنصات الخشبية. نخطط لتجميع الشحنة في الصين ونتحقق من إمكانية استقبال الحاوية في مستودعك في أوكلاند أو كرايستشيرش ومن سيتولى تفريغها.",
+    "ask": "اطلب عرض سعر DDP",
+    "auGuide": "من ينقل الأثاث إلى داخل المنزل في أستراليا؟",
+    "nzGuide": "هل يمكن تفريغ الحاوية في مستودعك في أوكلاند؟",
+    "factory": "التوصيل إلى المصانع خارج بانكوك",
+    "outside": "لا يشمل تقدير بانكوك هذه المصانع. أرسل الرمز البريدي والأبعاد بعد التغليف وظروف التفريغ لحساب تكلفة التوصيل والتفريغ بشكل منفصل.",
+    "chon": "تشون بوري",
+    "rayong": "رايونغ",
+    "auSteps": [
+      "إذا طلبت التسليم عند مدخل المرآب، تنتهي مهمة السائق في المكان المتفق عليه. أخبرنا قبل الحجز إن كنت تريد نقل الأريكة إلى غرفة الجلوس.",
+      "قِس أطول قطعة مع الإطار الخشبي. إذا كان عمق المساحة الخالية في المرآب ٢٫٢٠ م وطول الصندوق ٢٫٣٥ م فسيبرز منه ١٥ سم. حدّد المنعطفات ومكان التسليم على صورة ملتقطة من المدخل.",
+      "اطلب توضيح مكان فك الإطار في عرض السعر، ومن يتولى النقل إلى الداخل والتركيب وإزالة مواد التغليف."
+    ],
+    "nzSteps": [
+      "أرسل إلى المخلّص الجمركي اسم المستودع المسجّل وعنوانه ورقم المنشأة لدى وزارة الصناعات الأولية النيوزيلندية (MPI). اطلب منه التأكد من أن الموافقة تشمل الشحنة.",
+      "إذا كان الموقع معتمدًا للشحنة فنسّق موعد الفحص مع الشخص المعتمد ووقت التفريغ واستلام الحاوية الفارغة. وإلا فاطلب سعرًا للتفريغ في موقع معتمد وآخر للنقل بعد الإفراج.",
+      "طابق أرقام الطرود مع قائمة التعبئة. عند تغليف سطح كل طاولة وقاعدتها على حدة، ووضع كل كرسيين في صندوق، يصبح مجموع طرود ١٢ طاولة و٤٨ كرسيًا ٤٨ طردًا."
+    ],
+    "readArticle": "اقرأ الدليل الكامل بالإنجليزية"
+  },
+  "th": {
+    "label": "ส่งถึงที่รวมภาษี (DDP)",
+    "auTitle": "ใครขนสินค้าลงเมื่อถึงออสเตรเลีย",
+    "nzTitle": "ส่งของจากหลายโรงงานไปนิวซีแลนด์อย่างไร",
+    "scope": "ค่าระวางถึงท่าเรือแยกจากราคาส่งถึงที่ แจ้งชนิดสินค้า จำนวนหีบห่อ ขนาดหลังแพ็ก น้ำหนักรวม และรหัสไปรษณีย์ Heaven Born จะตรวจสอบว่าส่งแบบ DDP ได้หรือไม่ พร้อมแจกแจงค่าผ่านพิธีการ อากร ภาษี และค่าจัดส่ง",
+    "au": "หากจุดรับในซิดนีย์ เมลเบิร์น หรือเพิร์ทไม่มีรถยก แจ้งน้ำหนักชิ้นที่หนักที่สุดและทางเข้ารถบรรทุก ขอแยกค่ารถติดลิฟต์ท้าย ค่าขนเข้าบ้าน และค่าแกะบรรจุภัณฑ์",
+    "nz": "แจ้งเมืองและวันพร้อมรับของแต่ละโรงงาน พร้อมรูปกล่องไม้หรือพาเลต เราจะวางแผนรวมสินค้าในจีน ตรวจสอบว่าคลังในโอ๊คแลนด์หรือไครสต์เชิร์ชรับตู้ได้หรือไม่ และใครจะขนของลง",
+    "ask": "ขอราคา DDP",
+    "auGuide": "ใครจะยกเฟอร์นิเจอร์เข้าบ้านในออสเตรเลีย",
+    "nzGuide": "เปิดตู้เพื่อนำสินค้าออกที่คลังในโอ๊คแลนด์ได้ไหม",
+    "factory": "ส่งถึงโรงงานนอกกรุงเทพฯ",
+    "outside": "ราคากรุงเทพฯ ไม่รวมการส่งถึงโรงงานต่อไปนี้ กรุณาแจ้งรหัสไปรษณีย์ ขนาดหลังแพ็ก และวิธีขนลง เพื่อแยกค่าจัดส่งและค่าขนลง",
+    "chon": "ชลบุรี",
+    "rayong": "ระยอง",
+    "auSteps": [
+      "หากตกลงให้วางของตรงทางเข้าบ้าน งานของคนขับจะจบที่จุดนั้น หากต้องยกโซฟาเข้าห้องนั่งเล่นให้แจ้งก่อนจอง",
+      "วัดชิ้นที่ยาวที่สุดรวมโครงไม้ หากโรงรถมีที่ว่าง 2.20 เมตร แต่ลังยาว 2.35 เมตร ลังจะยื่นออกมา 15 ซม. ถ่ายรูปจากทางเข้าแล้วทำเครื่องหมายจุดเลี้ยวและจุดวาง",
+      "ขอให้ระบุในใบเสนอราคาว่าจะแกะโครงไม้ตรงไหน ใครยกเข้าบ้าน ประกอบ และเก็บวัสดุห่อหุ้มออกไป"
+    ],
+    "nzSteps": [
+      "ส่งชื่อคลังที่จดทะเบียน ที่อยู่ และเลขสถานที่ของ MPI นิวซีแลนด์ให้ตัวแทนออกของตรวจว่าใบอนุญาตครอบคลุมสินค้าล็อตนี้หรือไม่",
+      "หากทำได้ ให้นัดผู้ตรวจที่ได้รับการรับรอง จองเวลาขนของลงและคืนตู้เปล่า หากทำไม่ได้ ขอแยกราคาเปิดตู้ที่สถานที่ที่ได้รับอนุญาตกับค่ารถส่งคลังหลังปล่อยสินค้า",
+      "นับตามหีบห่อ โต๊ะ 12 ตัวแยกหน้าโต๊ะกับฐาน เก้าอี้ 48 ตัวบรรจุกล่องละ 2 ตัว รวม 48 หีบห่อ ตรวจเลขบนกล่องให้ตรงกับรายการบรรจุสินค้า"
+    ],
+    "readArticle": "อ่านบทความฉบับเต็มภาษาอังกฤษ"
+  },
+  "vi": {
+    "label": "Giao tận nơi đã gồm thuế (DDP)",
+    "auTitle": "Ai dỡ hàng tại Úc?",
+    "nzTitle": "Gửi hàng từ nhiều nhà máy đến New Zealand?",
+    "scope": "Cước đến cảng được báo riêng. Hãy gửi tên hàng, số kiện, kích thước đóng gói, trọng lượng cả bì và mã bưu chính. Heaven Born sẽ kiểm tra khả năng giao DDP và tách rõ phí thông quan, thuế và giao hàng.",
+    "au": "Nếu nơi nhận ở Sydney, Melbourne hoặc Perth không có xe nâng, hãy cho biết trọng lượng kiện nặng nhất và lối vào cho xe tải. Yêu cầu báo riêng phí xe nâng đuôi, chuyển vào trong và tháo bao bì.",
+    "nz": "Gửi thành phố, ngày hàng sẵn sàng của từng nhà cung cấp và ảnh thùng hoặc pallet gỗ. Chúng tôi sẽ lên kế hoạch gom hàng tại Trung Quốc, kiểm tra kho ở Auckland hoặc Christchurch có nhận được container và ai sẽ dỡ hàng.",
+    "ask": "Yêu cầu báo giá DDP",
+    "auGuide": "Ai đưa đồ nội thất vào nhà tại Úc?",
+    "nzGuide": "Có thể rút hàng khỏi container tại kho ở Auckland không?",
+    "factory": "Giao đến nhà máy ngoài Bangkok",
+    "outside": "Giá giao tại Bangkok không áp dụng cho hai điểm này. Hãy gửi mã bưu chính, kích thước kiện hàng và điều kiện dỡ hàng để nhận báo giá riêng cho từng khoản.",
+    "chon": "Chon Buri",
+    "rayong": "Rayong",
+    "auSteps": [
+      "Nếu chọn giao ở lối vào gara, tài xế chỉ dỡ hàng tại điểm đã hẹn. Hãy báo trước khi đặt chỗ nếu cần đưa sofa vào phòng khách.",
+      "Đo kiện dài nhất kể cả khung gỗ. Nếu gara chỉ còn trống 2,20 m mà kiện dài 2,35 m thì sẽ nhô ra 15 cm. Chụp ảnh từ lối vào và đánh dấu chỗ rẽ cùng vị trí đặt hàng.",
+      "Yêu cầu ghi rõ trong báo giá nơi tháo khung gỗ, người chuyển đồ vào nhà, lắp ráp và thu dọn bao bì."
+    ],
+    "nzSteps": [
+      "Gửi tên đăng ký, địa chỉ và mã cơ sở do MPI New Zealand cấp cho đại lý hải quan để kiểm tra kho có được phép rút lô hàng này không.",
+      "Nếu được, hẹn người có chứng nhận đến kiểm tra, đặt giờ dỡ hàng và thu hồi vỏ container. Nếu không, yêu cầu báo riêng phí rút hàng tại cơ sở được phép và phí giao về kho sau thông quan.",
+      "Đối chiếu số kiện. 12 bàn đóng riêng mặt và chân bàn, 48 ghế đóng hai chiếc mỗi thùng, tổng cộng 48 kiện. Kiểm tra mã kiện trên phiếu đóng gói."
+    ],
+    "readArticle": "Đọc bài đầy đủ bằng tiếng Anh"
+  },
+  "ja": {
+    "label": "関税・諸税込みの配送（DDP）",
+    "auTitle": "豪州での荷降ろしは誰が担当しますか？",
+    "nzTitle": "複数の工場の荷物をまとめてニュージーランドに送るには？",
+    "scope": "港までの運賃と納品先までの料金は別に見積もります。品名、個数、梱包寸法、総重量、郵便番号をお知らせください。Heaven Born が DDP の可否と通関費、関税、諸税、配送費の内訳を確認します。",
+    "au": "シドニー、メルボルン、パースの納品先にフォークリフトがない場合は、最も重い荷物の重量とトラックの進入可否をお知らせください。ゲート車、屋内搬入、開梱の費用は個別にご確認ください。",
+    "nz": "仕入先ごとの集荷都市と出荷可能日、木箱やパレットの写真をお送りください。中国での混載を計画し、オークランドやクライストチャーチの倉庫でコンテナを受け入れられるか、誰が荷降ろしを行うかを確認します。",
+    "ask": "DDP 見積もりを依頼",
+    "auGuide": "オーストラリアで家具を室内まで運ぶのは誰ですか？",
+    "nzGuide": "オークランドの自社倉庫でコンテナから荷物を取り出せますか？",
+    "factory": "バンコク以外の工場への配送",
+    "outside": "バンコク向け料金の対象外です。郵便番号、梱包寸法、荷降ろし条件を添えて配送費と荷降ろし費を別途お問い合わせください。",
+    "chon": "チョンブリー",
+    "rayong": "ラヨーン",
+    "auSteps": [
+      "車庫前での引き渡しを指定した場合、配送はそこで完了します。ソファをリビングまで運ぶ場合は予約前にお知らせください。",
+      "木枠を含めて最長の荷物を測ります。車庫の空きが2.20 mで梱包後の長さが2.35 mなら、15 cmはみ出します。入口から写真を撮り、曲がり角と置き場所を示してください。",
+      "木枠を外す場所、室内への搬入、組み立て、梱包材の回収を誰が担当するか見積書に明記してもらいましょう。"
+    ],
+    "nzSteps": [
+      "倉庫の登録名、住所、ニュージーランド第一次産業省（MPI）の施設番号を通関業者に伝え、今回の貨物を扱えるか確認してください。",
+      "可能なら、有資格者による検査、荷降ろし、空コンテナの引き取りを手配します。難しい場合は、認可施設での荷出しと、貨物の引き取り許可後の倉庫配送について、別々に見積もりを依頼してください。",
+      "天板と脚を別梱包にしたテーブル12台と、2脚ずつ箱に入れた椅子48脚なら合計48梱包です。梱包明細書と荷札の番号を照合してください。"
+    ],
+    "readArticle": "英語の全文を読む"
+  },
+  "ko": {
+    "label": "관세·세금 포함 배송(DDP)",
+    "auTitle": "호주 도착 후 누가 하역하나요?",
+    "nzTitle": "여러 공장에서 뉴질랜드로 함께 보내려면?",
+    "scope": "항구까지의 운임은 별도로 산정합니다. 품명, 포장 수량, 포장 치수, 총중량과 우편번호를 알려 주세요. Heaven Born이 DDP 가능 여부와 통관비, 관세, 세금, 배송비 내역을 확인합니다.",
+    "au": "시드니, 멜버른, 퍼스의 도착지에 지게차가 없나요? 가장 무거운 포장 단위의 중량과 트럭 진입 여부를 알려 주세요. 리프트 차량, 실내 반입, 포장 해체 비용을 따로 요청하세요.",
+    "nz": "공급업체별 도시와 출고 가능일, 목재 상자나 팔레트 사진을 보내 주세요. 중국에서 화물 합배송을 계획하고 오클랜드 또는 크라이스트처치 창고의 컨테이너 반입 가능 여부와 하역 담당자를 확인합니다.",
+    "ask": "DDP 견적 요청",
+    "auGuide": "호주에서는 가구를 집 안까지 누가 옮겨 주나요?",
+    "nzGuide": "오클랜드 창고에서 컨테이너 화물을 꺼낼 수 있나요?",
+    "factory": "방콕 외 지역 공장 배송",
+    "outside": "방콕 요금은 이 공장에 적용되지 않습니다. 우편번호, 포장 치수, 하역 조건을 알려 주시면 배송비와 하역비를 별도로 산정합니다.",
+    "chon": "촌부리",
+    "rayong": "라용",
+    "auSteps": [
+      "차고 앞 인도로 예약하면 약속한 장소에 짐을 내리는 것으로 배송이 끝납니다. 소파를 거실까지 옮기려면 예약 전에 알려 주세요.",
+      "나무틀을 포함해 가장 긴 짐을 재세요. 차고에 남은 공간이 2.20m이고 포장 길이가 2.35m라면 15cm가 튀어나옵니다. 입구에서 사진을 찍고 꺾이는 곳과 놓을 위치를 표시하세요.",
+      "나무틀 해체 장소, 실내 운반, 조립, 포장재 수거 담당자를 견적서에 명시해 달라고 요청하세요."
+    ],
+    "nzSteps": [
+      "창고 등록명과 주소, 뉴질랜드 1차산업부(MPI) 시설 번호를 통관사에 보내 이번 화물을 취급할 수 있는지 확인하세요.",
+      "가능하면 공인 검사 담당자와 하역 시간, 빈 컨테이너 회수를 예약하세요. 어렵다면 승인 시설의 하역비와 반출 승인 후 창고까지의 운송비를 따로 요청하세요.",
+      "상판과 다리를 따로 포장한 탁자 12개와 두 개씩 포장한 의자 48개는 총 48포장입니다. 포장 번호와 포장 명세서를 대조하세요."
+    ],
+    "readArticle": "영문 원문 읽기"
+  }
+}

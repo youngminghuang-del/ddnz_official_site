@@ -101,5 +101,10 @@
   "caScope": "Giá FOB tại điểm gửi hàng trực tiếp. Chỉ tính GST liên bang. Máy làm đá chỉ áp dụng cho loại làm đá viên hình khối. Kiểm tra mã MFN và phụ thu.",
   "gulfScope": "Thuế GTGT tiêu chuẩn nộp khi nhập khẩu. Không áp dụng cho khu phi thuế quan, hoãn nộp hay nộp thay.",
   "phScope": "Chỉ áp dụng cho khai báo thương mại chính ngạch. Nhập phí môi giới và xử lý chịu thuế trước khi thông quan tại đây, không tính hai lần.",
-  "saFee": "Phí xử lý mỗi tờ khai"
+  "saFee": "Phí xử lý mỗi tờ khai",
+  "billed": "Thể tích tính cước",
+  "waAsk": "Hỏi qua WhatsApp",
+  "waHint": "Kiểm tra dữ liệu mẫu trước khi xác nhận gửi trong WhatsApp.",
+  "bangkokNote": "Ước tính cho hàng thông thường tại Bangkok. Giá cuối phụ thuộc vào mã bưu chính và việc dỡ hàng.",
+  "reviewRequest": "Xem yêu cầu trước khi gửi qua WhatsApp hoặc biểu mẫu"
 }

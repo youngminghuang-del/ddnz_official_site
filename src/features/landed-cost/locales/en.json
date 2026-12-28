@@ -101,5 +101,10 @@
   "caScope": "FOB at the point of direct shipment. Federal GST only. Ice cube makers only for the ice category. Check MFN classification and surtaxes.",
   "gulfScope": "Standard VAT paid at import. Excludes free zones, deferral and reverse charge.",
   "phScope": "Formal commercial entry only. Include taxable brokerage and processing charges before release here, once only.",
-  "saFee": "Processing fee per declaration"
+  "saFee": "Processing fee per declaration",
+  "billed": "Chargeable volume",
+  "waAsk": "Ask on WhatsApp",
+  "waHint": "Check the example values. You decide when to send the message in WhatsApp.",
+  "bangkokNote": "Estimate for general cargo in Bangkok. Postcode and unloading needs may change the final quote.",
+  "reviewRequest": "Review enquiry for WhatsApp or the form"
 }

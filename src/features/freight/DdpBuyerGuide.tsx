@@ -1,3 +1,4 @@
+import { DoorRoutes } from './DoorQuote';
 import { CircleHelp, ClipboardList, FileCheck, ReceiptText, Ship, Truck, Warehouse } from 'lucide-react';
 import { quoteLinkProps } from '../../lib/quoteLinkPolicy.mjs';
 import { FreightEditorialPhoto, FreightSectionMark } from './FreightSectionVisual';
@@ -68,6 +69,8 @@ export function DdpTerms({ locale }: { locale: DdpLocale }) {
   const { compare, criteria, terms, delivery, suitable, rule } = ddpBuyerCopy[locale];
   const [title, intro] = compare;
   return (
+    <>
+    <DoorRoutes locale={locale}/>
     <section id="delivery-scope" className={sectionClass}>
       <link rel="stylesheet" href="/media/freight-20260918/freight-intent-guide.css" precedence="freight-intent" />
       <h2><FreightSectionMark icon={FileCheck} />{title}</h2>
@@ -88,6 +91,7 @@ export function DdpTerms({ locale }: { locale: DdpLocale }) {
         <a href="https://library.iccwbo.org/content/tfb/BOOKS/BK_0049/BK_0049_04_RulesAny.htm" target="_blank" rel="noreferrer">{rule[1]} <span aria-hidden="true">↗</span></a>
       </p>
     </section>
+    </>
   );
 }
 

@@ -1,3 +1,4 @@
+import { DoorJump } from '../DoorQuote';
 import { AustraliaQuotes, MelbourneArrival, AustraliaEnquiry } from './OceaniaFreight';
 import MarketCalculatorLinks from '../../landed-cost/MarketCalculatorLinks';
 import { Fragment } from 'react';
@@ -83,7 +84,7 @@ export default function ThaiRouteCountryContent({ country, locale = 'th' }: { co
       <header className="gulf-hero">
         <div className="gulf-hero-copy"><p className="gulf-eyebrow">{country === 'australia' ? 'FCL / LCL' : coast}</p><h1>{c.title}</h1>
           <p className="gulf-lede">{c.intro}</p><p className="candidate-hero-detail">{c.summary}</p>
-          <div className="gulf-actions"><a className="gulf-cta" {...quote('',c.summary)}>{vi ? 'Yêu cầu báo giá ↗' : 'ขอราคาขนส่ง ↗'}</a><a className="gulf-secondary" href="#arrival">{vi ? 'Xem điểm nhận ↓' : 'ดูจุดรับสินค้า ↓'}</a></div>
+          <div className="gulf-actions">{country === 'australia' && <DoorJump locale={locale}/>}<a className="gulf-cta" {...quote('',c.summary)}>{vi ? 'Yêu cầu báo giá ↗' : 'ขอราคาขนส่ง ↗'}</a><a className="gulf-secondary" href="#arrival">{vi ? 'Xem điểm nhận ↓' : 'ดูจุดรับสินค้า ↓'}</a></div>
           {american && <UsRouteNavigation locale={locale} />}
         </div>
         <div className="candidate-hero-map"><CountryGatewayMap country={country} locale={locale} destination={c.name}/></div>

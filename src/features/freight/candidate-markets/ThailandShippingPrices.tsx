@@ -1,3 +1,4 @@
+import { ThaiFactories } from '../DoorQuote';
 import { thaiShipping } from './thailandBuyerLocales';
 import { ArrowRight } from 'lucide-react';
 import { quoteLinkProps } from '../../../lib/quoteLinkPolicy.mjs';
@@ -72,6 +73,7 @@ export function ThailandShippingPrices({ locale }: { locale: ThailandPriceLocale
       <div className="th-price-grid">
         {cards.slice(0, 3)}
       </div>
+      <ThaiFactories locale={locale}/>
       <details className="th-parcel-rates">
         <summary>{extra?.parcel ?? ({zh:'海运小包与泰国全境集运价格',en:'Sea parcel and nationwide consolidation rates',th:'ค่าขนส่งพัสดุทางเรือและค่ารวมพัสดุส่งทั่วไทย'} as Record<string,string>)[locale]}</summary>
         <div className="th-price-grid">{cards.slice(3)}</div>

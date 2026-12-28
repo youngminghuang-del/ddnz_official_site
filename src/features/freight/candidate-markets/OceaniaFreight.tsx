@@ -1,3 +1,4 @@
+import { DoorDelivery } from '../DoorQuote';
 import { ArrowUpRight } from 'lucide-react';
 import { quoteLinkProps } from '../../../lib/quoteLinkPolicy.mjs';
 import { australia, newZealand, type FreightBrief, type OceaniaLocale } from './oceaniaCopy';
@@ -40,10 +41,13 @@ export function AustraliaEnquiry({locale, topic}: Props & {topic: 'port' | 'cust
 
 export function AustraliaQuotes({locale}: Props) {
   const c = australia[locale];
-  return <section id="quotation" className="gulf-section">
-    <h2>{c.heading}</h2>
-    <ShipmentCards locale={locale} briefs={c.scenarios}/>
-  </section>;
+  return <>
+    <DoorDelivery locale={locale} country="australia"/>
+    <section id="quotation" className="gulf-section">
+      <h2>{c.heading}</h2>
+      <ShipmentCards locale={locale} briefs={c.scenarios}/>
+    </section>
+  </>;
 }
 
 export function MelbourneArrival({locale}: Props) {
