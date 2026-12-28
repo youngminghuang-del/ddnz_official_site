@@ -1139,6 +1139,36 @@
         "image-packing": "KIVIK 594.405.92 · IKEA Australia dimensions. Figures rounded.",
         "image-loading": "A separate furniture shipment from Foshan to Australia · Sorse Furniture"
       }
+    },
+    {
+      "slug": "melbourne-restaurant-tableware-kitchen-equipment-china",
+      "canonical": "https://www.ddnzglobal.com/blog/melbourne-restaurant-tableware-kitchen-equipment-china/",
+      "language": "en",
+      "notion_page_id": "444eac33-2618-81ab-9b32-c970c17cfd5e",
+      "release_file": "src/data/melbourneRestaurantOrderRelease.json",
+      "schema_file": "src/data/melbourne-restaurant-tableware-kitchen-equipment-china-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/melbourne-restaurant-tableware-kitchen-equipment-china/noodle-set.jpg",
+      "images": [
+        "/images/posts/melbourne-restaurant-tableware-kitchen-equipment-china/noodle-set.jpg",
+        "/images/posts/melbourne-restaurant-tableware-kitchen-equipment-china/tableware.jpg",
+        "/images/posts/melbourne-restaurant-tableware-kitchen-equipment-china/porcelain-decoration-kiln.jpg",
+        "/images/posts/melbourne-restaurant-tableware-kitchen-equipment-china/yst-zml50x.webp",
+        "/images/posts/melbourne-restaurant-tableware-kitchen-equipment-china/yst-zml50-2.webp",
+        "/images/posts/melbourne-restaurant-tableware-kitchen-equipment-china/washer.jpg"
+      ],
+      "faq_count": 3,
+      "item_list_count": 3,
+      "image_captions": {
+        "image-cover": "",
+        "image-tableware": "",
+        "image-kiln": "",
+        "image-two": "Two-basket · YST-ZML50X · 350 × 530 mm",
+        "image-four": "Four-basket · YST-ZML50-2 · 520 × 630 mm",
+        "image-washer": ""
+      }
     }
   ]
 }

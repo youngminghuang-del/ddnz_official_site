@@ -1,0 +1,223 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/blog/melbourne-restaurant-tableware-kitchen-equipment-china/#webpage",
+      "name": "Buying Tableware and Kitchen Equipment from China for a Melbourne Noodle Shop",
+      "inLanguage": "en",
+      "description": "Plan tableware quantities and kitchen equipment for a 60-seat Melbourne noodle shop. Check carton sizes, cooking capacity and bench depth before ordering from China.",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/blog/melbourne-restaurant-tableware-kitchen-equipment-china/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/blog/melbourne-restaurant-tableware-kitchen-equipment-china/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/melbourne-restaurant-tableware-kitchen-equipment-china/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/blog/melbourne-restaurant-tableware-kitchen-equipment-china/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Huang Matthew"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/blog/melbourne-restaurant-tableware-kitchen-equipment-china/#article",
+      "headline": "Buying Tableware and Kitchen Equipment from China for a Melbourne Noodle Shop",
+      "alternativeHeadline": "Why would a 60-seat restaurant order 96 noodle bowls? The four-basket cooker on the shopping list is 30 mm too deep for the bench. Which lines would you sign off today?",
+      "inLanguage": "en",
+      "description": "Plan tableware quantities and kitchen equipment for a 60-seat Melbourne noodle shop. Check carton sizes, cooking capacity and bench depth before ordering from China.",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/melbourne-restaurant-tableware-kitchen-equipment-china/#webpage"
+      },
+      "citation": [
+        "https://www.ddnzglobal.com/sourcing/commercial-countertop-noodle-cookers-from-china/",
+        "https://www.safefood.vic.gov.au/",
+        "https://www.legislation.gov.au/F1996B03651/2026-11-30/2026-11-30/text/original/epub/OEBPS/document_1/document_1.html",
+        "https://www.energysafe.vic.gov.au/sites/default/files/2022-12/Buying_Elec_Equip_Online_brochure.pdf",
+        "https://www.washtech.com.au/products/washtech-xu",
+        "https://www.foodstandards.gov.au/business/food-safety/cleaning-and-sanitising",
+        "https://www.trenton.com.au/catalogue/sections/trenton-catalogue-section-care-and-maintenance.pdf#page=12",
+        "https://www.decalspecialists.com.au/img/cms/DigitalDecalFiringInstructions.pdf"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/blog/melbourne-restaurant-tableware-kitchen-equipment-china/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/melbourne-restaurant-tableware-kitchen-equipment-china/#image-tableware"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/melbourne-restaurant-tableware-kitchen-equipment-china/#image-kiln"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/melbourne-restaurant-tableware-kitchen-equipment-china/#image-two"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/melbourne-restaurant-tableware-kitchen-equipment-china/#image-four"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/melbourne-restaurant-tableware-kitchen-equipment-china/#image-washer"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/blog/melbourne-restaurant-tableware-kitchen-equipment-china/",
+      "datePublished": "2026-12-28T13:12:22+08:00",
+      "dateModified": "2026-12-28T13:12:22+08:00"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/blog/melbourne-restaurant-tableware-kitchen-equipment-china/#comparison-1",
+      "name": "Why order 96 bowls for 60 seats?",
+      "numberOfItems": 3,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Noodle bowls",
+          "description": "60 + 18 + 12 = 90 · 12 · 8 cartons · 96 bowls",
+          "url": "https://www.ddnzglobal.com/blog/melbourne-restaurant-tableware-kitchen-equipment-china/#comparison-1-row-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Soup spoons",
+          "description": "60 + 24 + 12 = 96 · 24 · 4 cartons · 96 spoons",
+          "url": "https://www.ddnzglobal.com/blog/melbourne-restaurant-tableware-kitchen-equipment-china/#comparison-1-row-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Side plates",
+          "description": "24 + 8 + 6 = 38 · 12 · 4 cartons · 48 plates",
+          "url": "https://www.ddnzglobal.com/blog/melbourne-restaurant-tableware-kitchen-equipment-china/#comparison-1-row-3"
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/melbourne-restaurant-tableware-kitchen-equipment-china/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/melbourne-restaurant-tableware-kitchen-equipment-china/noodle-set.jpg",
+      "description": "A bowl of beef noodles in Lanzhou with chopsticks and a side dish on a tray.",
+      "creditText": "N509FZ",
+      "width": 1280,
+      "height": 853,
+      "url": "https://www.ddnzglobal.com/images/posts/melbourne-restaurant-tableware-kitchen-equipment-china/noodle-set.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/melbourne-restaurant-tableware-kitchen-equipment-china/#image-tableware",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/melbourne-restaurant-tableware-kitchen-equipment-china/tableware.jpg",
+      "description": "Stacks of white bowls and plates at a tableware shop in Bangkok.",
+      "creditText": "Mussi Katz",
+      "width": 1280,
+      "height": 853,
+      "url": "https://www.ddnzglobal.com/images/posts/melbourne-restaurant-tableware-kitchen-equipment-china/tableware.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/melbourne-restaurant-tableware-kitchen-equipment-china/#image-kiln",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/melbourne-restaurant-tableware-kitchen-equipment-china/porcelain-decoration-kiln.jpg",
+      "description": "Decorated porcelain cups and plates on stacked shelves inside a kiln at Porcelana Schmidt in Brazil.",
+      "creditText": "VictorSchmidt",
+      "width": 1280,
+      "height": 853,
+      "url": "https://www.ddnzglobal.com/images/posts/melbourne-restaurant-tableware-kitchen-equipment-china/porcelain-decoration-kiln.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/melbourne-restaurant-tableware-kitchen-equipment-china/#image-two",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/melbourne-restaurant-tableware-kitchen-equipment-china/yst-zml50x.webp",
+      "description": "Two-basket countertop noodle cooker YST-ZML50X with a front drain tap.",
+      "creditText": "DDNZ Global",
+      "width": 1536,
+      "height": 1024,
+      "url": "https://www.ddnzglobal.com/images/posts/melbourne-restaurant-tableware-kitchen-equipment-china/yst-zml50x.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/melbourne-restaurant-tableware-kitchen-equipment-china/#image-four",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/melbourne-restaurant-tableware-kitchen-equipment-china/yst-zml50-2.webp",
+      "description": "Four-basket countertop noodle cooker YST-ZML50-2 with a front drain tap.",
+      "creditText": "DDNZ Global",
+      "width": 1536,
+      "height": 1024,
+      "url": "https://www.ddnzglobal.com/images/posts/melbourne-restaurant-tableware-kitchen-equipment-china/yst-zml50-2.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/melbourne-restaurant-tableware-kitchen-equipment-china/#image-washer",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/melbourne-restaurant-tableware-kitchen-equipment-china/washer.jpg",
+      "description": "A Jackson hood dishwasher with the hood raised and a blue rack of plates exposed.",
+      "creditText": "Danny.w.macklin",
+      "width": 960,
+      "height": 1280,
+      "url": "https://www.ddnzglobal.com/images/posts/melbourne-restaurant-tableware-kitchen-equipment-china/washer.jpg"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/blog/melbourne-restaurant-tableware-kitchen-equipment-china/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should I order a matching set for every seat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Count each item separately. If only 24 guests have a side dish at peak service, you may have more use for another carton of bowls than another 60 side plates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I buy the dishwasher locally and import the bowls?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Ask the local dealer to load your sample in the actual rack before you approve the ceramic order. Include installation and service cover in the comparison."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the branded bowls won’t arrive before opening?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Price a plain opening batch and a later printed order. Include the second freight charge and decide where the plain bowls will be used after the branded ones arrive."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/blog/melbourne-restaurant-tableware-kitchen-equipment-china/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ddnzglobal.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Buying Tableware and Kitchen Equipment from China for a Melbourne Noodle Shop",
+          "item": "https://www.ddnzglobal.com/blog/melbourne-restaurant-tableware-kitchen-equipment-china/"
+        }
+      ]
+    }
+  ]
+}

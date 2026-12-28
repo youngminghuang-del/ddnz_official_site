@@ -988,7 +988,9 @@ function injectSeoMeta(
     return `${completeText.trim()}…`;
   };
 
-  const optimizedDesc = lang === 'en' && relPath.replace(/\/+$/, '') === "blog/ship-sofa-from-china-or-buy-in-australia"
+  const optimizedDesc = lang === 'en' && relPath.replace(/\/+$/, '') === "blog/melbourne-restaurant-tableware-kitchen-equipment-china"
+    ? "Plan tableware quantities and kitchen equipment for a 60-seat Melbourne noodle shop. Check carton sizes, cooking capacity and bench depth before ordering from China."
+    : lang === 'en' && relPath.replace(/\/+$/, '') === "blog/ship-sofa-from-china-or-buy-in-australia"
     ? "Compare buying a sofa in Australia with shipping one from Foshan alone or with a dining set. Work out the break-even cost before you pay a deposit."
     : lang === 'en' && relPath.replace(/\/+$/, '') === "blog/china-to-australia-furniture-door-delivery"
     ? "Compare driveway delivery and a full moving service for 11 cubic metres of furniture from Foshan to Melbourne, including uncrating, assembly and disposal."
@@ -2403,6 +2405,8 @@ function run() {
               computedTitle = seoTitleOverrides["/blog/china-to-australia-furniture-door-delivery/"];
             } else if (post.slug === "ship-sofa-from-china-or-buy-in-australia") {
               computedTitle = seoTitleOverrides["/blog/ship-sofa-from-china-or-buy-in-australia/"];
+            } else if (post.slug === "melbourne-restaurant-tableware-kitchen-equipment-china") {
+              computedTitle = seoTitleOverrides["/blog/melbourne-restaurant-tableware-kitchen-equipment-china/"];
             } else if (post.slug === "foshan-wood-furniture-shipping-sydney-documents") {
               computedTitle = seoTitleOverrides["/blog/foshan-wood-furniture-shipping-sydney-documents/"];
             } else if (post.slug === "dongguan-humen-womenswear-thailand-lcl-named-importer") {
