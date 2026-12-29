@@ -1,3 +1,4 @@
+import {brandAsset} from '../src/components/brandAsset.mjs'
 import {destinations,guideLabels,guidePath,countryLabel} from '../src/features/landed-cost/guideLinks.mjs'
 import {navigation} from './landed-navigation.mjs'
 import fs from 'node:fs'
@@ -37,7 +38,7 @@ export function buildLandedCost(dist){
 <meta property="og:title" content="${title}"><meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:description" content="${seo}">
 <link rel="stylesheet" href="${asset('.css')}"><script type="application/ld+json">${json(crumb)}</script>
 <script id="copy-data" type="application/json">${json({l,base,t})}</script><script type="module" src="${asset('.js')}"></script></head>
-<body><header><div class="wrap"><a href="${base}/" aria-label="DDNZ Global" class="ddnz-brand" dir="ltr"><img class="ddnz-brand__lockup" src="/images/brand/ddnz-approved-combination.png" alt="DDNZ Global" width="1774" height="887"></a>
+<body><header><div class="wrap"><a href="${base}/" aria-label="DDNZ Global" class="ddnz-brand" dir="ltr"><picture><source type="image/webp" srcset="${brandAsset.webp}"><img class="ddnz-brand__lockup" src="${brandAsset.png}" alt="DDNZ Global" width="${brandAsset.width}" height="${brandAsset.height}"></picture></a>
 ${navigation(l,t,links)}</div></header>
 <main class="wrap"><div class="trail"><a href="${base}/">${t.home}</a> / <span>${title}</span></div>
 <h1>${title}</h1><p class="lead">${t.lead}</p>

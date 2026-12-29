@@ -1,8 +1,12 @@
+import { brandAsset } from './brandAsset.mjs';
 import './ddnz-brand.css';
 
-/** Display the exact approved horizontal artwork, without regenerating letterforms. */
+/** The surrounding link provides the localized accessible name. */
 export default function DdnzBrand() {
   return <span className="ddnz-brand" dir="ltr" aria-hidden="true">
-    <img className="ddnz-brand__lockup" src="/images/brand/ddnz-approved-combination.png" width="1774" height="887" alt="" />
+    <picture>
+      <source type="image/webp" srcSet={brandAsset.webp} />
+      <img className="ddnz-brand__lockup" src={brandAsset.png} width={brandAsset.width} height={brandAsset.height} alt="" />
+    </picture>
   </span>;
 }
