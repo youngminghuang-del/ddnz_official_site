@@ -988,7 +988,9 @@ function injectSeoMeta(
     return `${completeText.trim()}…`;
   };
 
-  const optimizedDesc = lang === 'en' && relPath.replace(/\/+$/, '') === "blog/1200mm-refrigerated-cake-display-case-capacity"
+  const optimizedDesc = lang === 'en' && relPath.replace(/\/+$/, '') === "blog/600x400-bakery-trays-10-tray-combi-oven"
+    ? "Compare Gastronorm (GN 1/1) and Euronorm (600 × 400 mm) trays, check oven runners and calculate the cost of replacing 60 pans before ordering from China."
+    : lang === 'en' && relPath.replace(/\/+$/, '') === "blog/1200mm-refrigerated-cake-display-case-capacity"
     ? "Test cake board sizes and spacing with a shelf calculator. See what to measure before ordering a refrigerated cake display from China for a Sydney shop."
     : lang === 'en' && relPath.replace(/\/+$/, '') === "blog/melbourne-restaurant-tableware-kitchen-equipment-china"
     ? "Plan tableware quantities and kitchen equipment for a 60-seat Melbourne noodle shop. Check carton sizes, cooking capacity and bench depth before ordering from China."
@@ -2411,6 +2413,8 @@ function run() {
               computedTitle = seoTitleOverrides["/blog/melbourne-restaurant-tableware-kitchen-equipment-china/"];
             } else if (post.slug === "1200mm-refrigerated-cake-display-case-capacity") {
               computedTitle = seoTitleOverrides["/blog/1200mm-refrigerated-cake-display-case-capacity/"];
+            } else if (post.slug === "600x400-bakery-trays-10-tray-combi-oven") {
+              computedTitle = seoTitleOverrides["/blog/600x400-bakery-trays-10-tray-combi-oven/"];
             } else if (post.slug === "foshan-wood-furniture-shipping-sydney-documents") {
               computedTitle = seoTitleOverrides["/blog/foshan-wood-furniture-shipping-sydney-documents/"];
             } else if (post.slug === "dongguan-humen-womenswear-thailand-lcl-named-importer") {

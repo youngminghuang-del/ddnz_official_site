@@ -330,6 +330,12 @@
       "run_id": 52246085113,
       "commit": "c65ab238a5d0f2763b42b0aca28f1388bda0a89c",
       "source": "Successful Deploy to GitHub Pages step"
+    },
+    "600x400-bakery-trays-10-tray-combi-oven": {
+      "published_at": "2026-12-29T04:14:57Z",
+      "run_id": 52446570049,
+      "commit": "2d5d09d67f57176fdb2c6750a9ada30406e7dbd4",
+      "source": "Successful Deploy to GitHub Pages step"
     }
   }
 }

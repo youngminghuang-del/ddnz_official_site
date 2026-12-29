@@ -1195,6 +1195,34 @@
         "image-straight": "VE-900Z · 900 × 700 × 1,200 mm",
         "image-curved": "VE-1200R · 1,200 × 700 × 1,200 mm"
       }
+    },
+    {
+      "slug": "600x400-bakery-trays-10-tray-combi-oven",
+      "canonical": "https://www.ddnzglobal.com/blog/600x400-bakery-trays-10-tray-combi-oven/",
+      "language": "en",
+      "notion_page_id": "445eac33-2618-818b-8331-ce83ad2f4c07",
+      "release_file": "src/data/riyadhBakeryTraysRelease.json",
+      "schema_file": "src/data/600x400-bakery-trays-10-tray-combi-oven-schema.json",
+      "reviewer": "QI YANG",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/600x400-bakery-trays-10-tray-combi-oven/bakery-workflow.jpg",
+      "images": [
+        "/images/posts/600x400-bakery-trays-10-tray-combi-oven/bakery-workflow.jpg",
+        "/images/posts/600x400-bakery-trays-10-tray-combi-oven/unox-TG890.png",
+        "/images/posts/600x400-bakery-trays-10-tray-combi-oven/unox-TG432.png",
+        "/images/posts/600x400-bakery-trays-10-tray-combi-oven/baking-trays.jpg",
+        "/images/posts/600x400-bakery-trays-10-tray-combi-oven/oven-runners.jpg"
+      ],
+      "faq_count": 3,
+      "item_list_count": 2,
+      "image_captions": {
+        "image-cover": "",
+        "image-gn": "Gastronorm (GN 1/1) 530 × 325 mm UNOX TG890",
+        "image-bakery": "Euronorm (EN) 600 × 400 mm UNOX TG432",
+        "image-rack": "",
+        "image-oven": ""
+      }
     }
   ]
 }
