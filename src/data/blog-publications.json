@@ -336,6 +336,12 @@
       "run_id": 52446570049,
       "commit": "2d5d09d67f57176fdb2c6750a9ada30406e7dbd4",
       "source": "Successful Deploy to GitHub Pages step"
+    },
+    "pizza-restaurant-equipment-cost-saudi-arabia": {
+      "published_at": "2026-12-29T13:02:32Z",
+      "run_id": 52525221493,
+      "commit": "98b6c15674e3912eb0b7e2db14bc856d2d40b05e",
+      "source": "Successful Deploy to GitHub Pages step"
     }
   }
 }
