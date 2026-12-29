@@ -1,3 +1,4 @@
+import { ArticleTip } from '../ArticleTip';
 import { journeyCopy } from '../product-purchase/journey-copy.mjs';
 import KitchenProjectBriefStart from './KitchenProjectBriefStart.jsx';
 import { ThaiBreadcrumbs } from '../thai-preview/pageIdentity';
@@ -194,6 +195,7 @@ export default function BuyerGuideContent({ guide, modelQuery = '', locale = 'en
     <StartupBuyingContent kind={guide.id} locale={lang} compact={isProject} />
     {guide.id==='private-label'&&<PrivateLabelScope locale={lang} onAction={onAction}/>}
     <section className="buyer-steps"><h2>{copy.stepsTitle}</h2><div>{page.steps.map(([title, body], index) => <article key={title}><span className="buyer-step-number" aria-hidden="true">{new Intl.NumberFormat(lang).format(index + 1).padStart(2, lang === 'ar' ? '٠' : '0')}</span><h3>{title}</h3><p>{body}</p></article>)}</div></section>
+    {guide.id === 'phone-stores' && lang === 'en' && <ArticleTip topic="film" />}
     <div className={tasks ? 'buyer-content-columns buyer-content-form-first' : 'buyer-content-columns'}>
       {tasks ? <>{formBlock}{faqBlock}</> : <>{faqBlock}{formBlock}</>}
     </div>

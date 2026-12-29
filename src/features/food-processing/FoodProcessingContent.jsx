@@ -1,3 +1,4 @@
+import { ArticleTip } from '../ArticleTip';
 import StandingGrinderCatalogue,{StandingGrinderRequest} from './StandingGrinderCatalogue';
 import {grinderEligible,cleanGrinderSelection,standingGrinderTotals,combinedFoodInquiry,grinderCopy} from './standingGrinders';
 import CatalogueHeroMedia from '../../components/catalogue-hero/CatalogueHeroMedia';
@@ -43,7 +44,9 @@ export default function FoodProcessingContent({ page }) {
       {page.category?.slug==='vegetable-processing-machinery'&&<div dangerouslySetInnerHTML={{__html:renderVegetableEntry()}}/>}
       <PriceNote/>
       {page.kind==='hub'&&<section className="fp-section" aria-labelledby="family-heading"><p className="fp-overline">EXPLORE THE RANGE</p><h2 id="family-heading">Choose a preparation function.</h2><div className="fp-family-grid">{categoryPages.map((c,i)=><a href={`${categoryPath(c)}/`} key={c.slug}><span>0{i+1}</span><h3>{c.title}</h3><p>{c.intro}</p><strong>Compare this range <ArrowRight size={16}/></strong></a>)}</div><p className="fp-caption">Poultry pluckers are also included in the equipment catalogue below.</p></section>}
-      {page.category&&<section className="fp-section fp-guide"><p className="fp-overline">BEFORE YOU COMPARE</p><h2>Match the machine to the job.</h2><ol>{page.category.checks.map(t=><li key={t}>{t}</li>)}</ol></section>}
+      {page.category&&<section className="fp-section fp-guide"><p className="fp-overline">BEFORE YOU COMPARE</p><h2>Match the machine to the job.</h2><ol>{page.category.checks.map(t=><li key={t}>{t}</li>)}</ol>
+        {page.category.slug === 'dough-and-bakery-machinery' && <ArticleTip topic="dough" />}
+      </section>}
       {page.bundle&&<section className="fp-section fp-workflow"><p className="fp-overline">PACKAGE SCOPE</p><h2>From ingredient to preparation step.</h2><ol>{page.bundle.steps.map((step,i)=><li key={step}><span>0{i+1}</span>{step}</li>)}</ol><p>{page.bundle.extra}</p><p className="fp-caption">A proposed equipment selection, with one of each machine. Quantities can be changed below. Recipe trials and capacity matching are required before confirming a working process.</p></section>}
       {page.kind==='hub'&&<section className="fp-section" id="packages"><p className="fp-overline">BUILD BY APPLICATION</p><h2>Start with a practical combination.</h2><p className="fp-lead-small">Each package has a machine list, separate packing costs and a clear scope. Adjust quantities to match your project.</p><FoodPackageLinks/></section>}
       {page.category&&<section className="fp-section" id="packages"><p className="fp-overline">RELATED EQUIPMENT PACKAGES</p><h2>Bring the machines together.</h2><div className="fp-related">{page.bundles.map(p=><a href={`${packagePath(p)}/`} key={p.id}>{p.title} <ArrowRight size={16}/></a>)}</div></section>}

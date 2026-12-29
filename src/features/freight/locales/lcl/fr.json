@@ -1,0 +1,105 @@
+{
+  "home": "Accueil",
+  "sea": "Fret maritime",
+  "crumb": "Groupage LCL",
+  "title": "Groupage maritime depuis la Chine (LCL)",
+  "intro": "Quelques cartons ou plusieurs palettes à enlever dans différentes usines ? Indiquez les lieux d’enlèvement et précisez si vous retirez la marchandise au dépôt ou souhaitez une livraison à votre adresse.",
+  "quote": "Demander un devis LCL",
+  "fitNav": "Avant de réserver",
+  "costNav": "Volume et coûts",
+  "photoNav": "Photos du chargement",
+  "errorNav": "Erreurs de chargement",
+  "fitTitle": "Le groupage convient-il à votre envoi ?",
+  "costsTitle": "Comment comparer deux devis LCL ?",
+  "cover": "Cartons et sacs dans un même conteneur",
+  "volume": "Volume de 10 cartons",
+  "dimensions": "60 × 40 × 50 cm par carton",
+  "note": "Ce volume est calculé avant palettisation. Mesurez ensuite l’ensemble, palette comprise, et vérifiez le poids brut et le minimum facturé par envoi.",
+  "stages": [
+    [
+      "Enlèvement en Chine",
+      "Vérifiez les frais d’enlèvement dans chaque usine, de réception, de groupage et de dédouanement à l’export."
+    ],
+    [
+      "Fret maritime",
+      "À ports identiques, comparez le fret, les surcharges, le poids ou volume facturable et le minimum par expédition."
+    ],
+    [
+      "Livraison à destination",
+      "Précisez qui paie le dégroupage, le stockage, le dédouanement à l’import, les taxes et la livraison finale."
+    ]
+  ],
+  "questionsTitle": "Les points à régler avant le départ",
+  "briefJump": "Voir les informations à fournir",
+  "fit": [
+    [
+      "Les colis sont-ils gerbables ?",
+      "Indiquez les dimensions et le poids brut de chaque colis, avec des photos. Signalez les marchandises fragiles, longues, lourdes ou non gerbables. Confirmez séparément l’acceptation des batteries et liquides."
+    ],
+    [
+      "La marchandise arrivera-t-elle avant la clôture ?",
+      "Confirmez l’adresse, la référence d’entrée, le rendez-vous et la date limite de réception. Distinguez disponibilité en usine et arrivée à l’entrepôt. En cas de retard, revoyez le départ et le stockage."
+    ],
+    [
+      "Qui récupère la marchandise à destination ?",
+      "Confirmez l’entrepôt de dégroupage, les conditions de mise à disposition, le rendez-vous et le matériel de déchargement. Distinguez un devis jusqu’au port, à l’entrepôt ou à l’adresse finale."
+    ]
+  ],
+  "questions": [
+    [
+      "Un fournisseur est en retard : attendre ou fractionner ?",
+      "Listez les dates d’arrivée prévues. Comparez coûts et délais des deux options, le début du stockage payant et la personne qui autorise un départ partiel. Ne réservez pas uniquement selon la première usine prête."
+    ],
+    [
+      "La palettisation change-t-elle le devis ?",
+      "Fournissez dimensions, poids et limites de gerbage initiaux. Convenez séparément du prix de palettisation ou de réemballage, puis recalculez le transport sur les colis terminés."
+    ],
+    [
+      "Comment confirmer le contenu de l’envoi ?",
+      "Rapprochez marques, quantités et état des emballages par fournisseur. Isolez les manquants et contrôles en attente. Validez la liste avant départ et précisez les photos, listes de palettes ou remises à un transitaire désigné."
+    ],
+    [
+      "Pas de chariot élévateur chez le destinataire ?",
+      "Précisez entrepôt, magasin, domicile ou chantier, accès au quai et restrictions des véhicules. Confirmez hayon, personnel, rendez-vous et attente. Une livraison à l’adresse ne définit pas à elle seule la manutention à l’intérieur."
+    ],
+    [
+      "Que vérifier pour un retrait par vos soins ?",
+      "Adresse, avis de mise à disposition, rendez-vous et frais ; puis dimensions finales, poids, capacité du véhicule et chargement. Incluez votre transport, votre personnel et votre temps."
+    ]
+  ],
+  "photosTitle": "Plusieurs emballages dans un conteneur",
+  "errorsTitle": "Ce qui rentre n’est pas forcément bien chargé.",
+  "errorLabel": "Exemple incorrect",
+  "open": "Voir la photo complète",
+  "photos": [
+    [
+      "Caisses et palettes en cours de chargement",
+      "Caisses en bois, palettes et marchandises regroupées pendant le chargement."
+    ],
+    [
+      "Caisses et palettes superposées",
+      "Des palettes sont placées au-dessus de caisses en bois. Précisez la structure de l’emballage et les conditions de gerbage autorisées."
+    ],
+    [
+      "Sacs et cartons par couches",
+      "Des intercalaires sont visibles entre certaines couches. Vérifiez les poids réels et la résistance des emballages avant de décider quoi poser au-dessus."
+    ]
+  ],
+  "errors": [
+    [
+      "Piles inégales et cartons déformés",
+      "Vérifiez les angles, les zones comprimées et les vides entre sacs et cartons. Examinez emballage et marchandise avant de décider d’un réemballage, d’une réorganisation ou de supports supplémentaires."
+    ],
+    [
+      "Cartons inclinés et couches décalées",
+      "Certaines boîtes sont visiblement courbées. Ne rajoutez pas de fret au seul motif qu’il reste de la place. Vérifiez poids, limites de gerbage et état de l’emballage."
+    ]
+  ],
+  "sourcingTitle": "Vous coordonnez encore les commandes ?",
+  "sourcingBody": "Délais des usines, quantités commandées et écarts relèvent de la préparation des achats. Consultez le service distinct de consolidation et de remise pour exportation.",
+  "sourcingLink": "Consolidation des achats et export",
+  "briefTitle": "Les données pour comparer les devis",
+  "brief": "Produit et usage, photos d’emballage, nombre de colis, dimensions extérieures, poids brut, adresse d’enlèvement en Chine, date de disponibilité, adresse finale et périmètre jusqu’au port ou à l’adresse. Confirmez les inclusions : origine, fret maritime, opérations à destination, taxes et livraison.",
+  "costsIntro": "Demandez les deux options pour les mêmes marchandises et la même adresse. Comparez l’ensemble des frais, pas seulement le taux de fret maritime.",
+  "scope": "Confirmez les inclusions : origine, fret maritime, opérations à destination, taxes et livraison."
+}

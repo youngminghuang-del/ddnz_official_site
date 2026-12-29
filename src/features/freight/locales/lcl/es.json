@@ -1,0 +1,95 @@
+{
+  "home": "Inicio",
+  "sea": "Transporte marítimo",
+  "crumb": "Carga consolidada LCL",
+  "title": "Carga marítima consolidada (LCL) desde China",
+  "intro": "¿Tiene cajas o palés de varias fábricas? Indique dónde recoger cada lote y si necesita entrega en puerto o en su almacén. Así podrá comparar el costo total del envío.",
+  "quote": "Solicitar cotización LCL",
+  "fitNav": "Antes de reservar",
+  "costNav": "Volumen y costos",
+  "photoNav": "Fotos de carga",
+  "errorNav": "Errores de carga",
+  "fitTitle": "¿Le conviene un envío LCL?",
+  "costsTitle": "Cómo comparar dos cotizaciones LCL",
+  "cover": "Cajas y sacos en un mismo contenedor",
+  "volume": "Volumen de 10 cajas",
+  "dimensions": "60 × 40 × 50 cm cada una",
+  "note": "Las diez cajas ocupan 1,2 m³ antes de paletizar. Si se envían sobre un palé, mida el largo, el ancho y la altura con el palé incluido y confirme el peso bruto antes de pedir el precio final.",
+  "stages": [
+    [
+      "Recogida en China",
+      "Compruebe si el precio incluye recoger la carga en cada fábrica, recibirla en el almacén, consolidarla y tramitar la exportación."
+    ],
+    [
+      "Flete marítimo",
+      "Revise el puerto de salida, el de llegada, los recargos y el importe mínimo por envío. Pida el peso y el volumen que se usarán para facturar."
+    ],
+    [
+      "Entrega en destino",
+      "Confirme quién paga la desconsolidación, el almacenaje, el despacho de importación, los impuestos y el transporte hasta su dirección."
+    ]
+  ],
+  "questionsTitle": "¿Quién recibe la carga?",
+  "briefJump": "Ver los datos para cotizar",
+  "fit": [
+    [
+      "¿Cuándo conviene compartir un contenedor?",
+      "Si la carga ocupa solo una parte del contenedor, pida una cotización LCL. Si los bultos son voluminosos o no se pueden apilar, compare también el costo de un contenedor completo hasta la misma dirección."
+    ],
+    [
+      "¿Qué medidas necesita el almacén?",
+      "Indique el largo, el ancho, la altura y el peso bruto de cada bulto ya embalado. Si contiene baterías o líquidos, o si no admite peso encima, avise antes de reservar para comprobar las condiciones de transporte."
+    ],
+    [
+      "¿Qué pasa si un proveedor se retrasa?",
+      "Compare la fecha de recepción de cada lote con el cierre del almacén. Pregunte cuándo empieza a cobrarse el almacenaje y cuánto costaría enviar el lote pendiente por separado."
+    ]
+  ],
+  "questions": [
+    [
+      "Recogida en el almacén de destino",
+      "Confirme la dirección del almacén de desconsolidación, los documentos para retirar la carga, el horario de recogida y los días libres de almacenaje."
+    ],
+    [
+      "Entrega en tienda o almacén sin montacargas",
+      "Indique el código postal, el horario y las restricciones de acceso. Pregunte si el precio incluye un camión con plataforma elevadora y quién se encargará de la descarga."
+    ]
+  ],
+  "photosTitle": "Cómo se combinan distintos embalajes",
+  "errorsTitle": "Dos errores que conviene detectar antes de salir",
+  "errorLabel": "Carga incorrecta",
+  "open": "Ampliar foto",
+  "photos": [
+    [
+      "Cajones y palés durante la carga",
+      "Anote el número de bultos de cada proveedor y compruebe las marcas antes de cerrar el contenedor."
+    ],
+    [
+      "Palés sobre cajones de madera",
+      "Antes de apilar, confirme con el proveedor cuánto peso soporta cada cajón."
+    ],
+    [
+      "Sacos y cajas en distintas capas",
+      "El material entre las capas separa los embalajes. Revise el peso que recae sobre las cajas inferiores."
+    ]
+  ],
+  "errors": [
+    [
+      "Pilas desiguales y cajas aplastadas",
+      "Revise las esquinas y el contenido de las cajas deformadas. Decida con el almacén qué bultos volver a embalar."
+    ],
+    [
+      "Cajas inclinadas y fuera de línea",
+      "Las filas superiores se han desplazado. Antes de añadir más carga, pida al almacén que revise los apoyos y la estabilidad de la pila."
+    ]
+  ],
+  "sourcingTitle": "¿Aún está coordinando los pedidos?",
+  "sourcingBody": "DDNZ puede ayudarle a reunir las fechas, cantidades y referencias de cada proveedor antes de entregar la carga a Heaven Born para el transporte.",
+  "sourcingLink": "Consolidación de pedidos y preparación para la exportación",
+  "briefTitle": "Datos para cotizar su envío LCL",
+  "brief": "Envíe el producto, las fotos del embalaje, la cantidad de bultos, las medidas y el peso bruto. Añada la ciudad de recogida en China, la fecha de disponibilidad de cada lote y el puerto o la dirección de entrega.",
+  "costsIntro": "Pida ambas ofertas para los mismos bultos, con el mismo punto de recogida y el mismo lugar de entrega.",
+  "split": "Cuándo esperar a otro proveedor y cuándo dividir el envío",
+  "claim": "Qué documentar si faltan bultos o llega mercancía dañada",
+  "compare": "Comparar costos"
+}

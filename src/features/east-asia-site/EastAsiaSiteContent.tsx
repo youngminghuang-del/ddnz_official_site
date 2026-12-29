@@ -1,3 +1,4 @@
+import LclService from '../freight/LclService';
 import { DoorJump, DoorDelivery } from '../freight/DoorQuote';
 import { ThailandShippingPrices } from '../freight/candidate-markets/ThailandShippingPrices';
 import { ThailandCases, TurkeyComparison, turkeyPlanning } from '../freight/candidate-markets/FreightCaseLinks';
@@ -100,6 +101,7 @@ export default function EastAsiaSiteContent({base,locale}: {base:string;locale:S
       </div>
       {(base.startsWith('/services/') || geo || card.freight) && <FreightExecutorRibbon label={c.ribbon}/>}
     </SiteHeaderFrame>
+    {base === '/services/lcl-shipping-from-china/' ? <LclService locale={locale} /> :
     <main id="main-content" className={isAbout ? 'about-page about-product-led about-detailed' : 'gulf-page country-editorial east-site-body'}>
       <div className={isAbout ? undefined : 'gulf-wrap'}>
         {trail.length>0 && <nav className={isAbout ? 'gulf-breadcrumb about-inner about-native-trail' : 'gulf-breadcrumb'} aria-label={c.breadcrumbs} data-east-site-breadcrumb>
@@ -165,7 +167,7 @@ export default function EastAsiaSiteContent({base,locale}: {base:string;locale:S
           </div>
         </section>
       </div>
-    </main>
+    </main>}
     <EastAsiaSiteFooter base={base} locale={locale} />
   </div>;
 }

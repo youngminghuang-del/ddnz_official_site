@@ -1,3 +1,4 @@
+import { ArticleTip } from '../ArticleTip';
 import {ThaiBreadcrumbs} from '../thai-preview/pageIdentity';
 import CaseFactoryScope from './CaseFactoryScope.jsx';
 import { caseFactoryFor } from './case-factory-copy.mjs';
@@ -252,6 +253,9 @@ export default function MobileContent({pageId='cases',locale='en',onPrivacy=()=>
  {(pageId==='compare'||(pageId==='hub'&&locale!=='es'))&&<SupplierComparison locale={locale} pageId={pageId} onRequest={requestInspection}/>}
  {pageId!=='compare'&&<section className="ms-section ms-editorial" id="control"><h2>{c('checks')}</h2><div>{editorial[pageId].map(([title,body],i)=><article key={i}><span className="ms-step">0{i+1}</span><h3>{copyFor(title,locale)}</h3><p>{copyFor(body,locale)}</p></article>)}</div>{pageId==='cases'&&<a className="ms-secondary" href={link('compare',locale)}>{c('compare')} ↗</a>}</section>}
  {pageId!=='straps'&&<OrderChecks locale={locale} onAction={onAction} onRequest={requestInspection}/>}
+ {pageId === 'cases' && (locale === 'es' || locale === 'tr') && (
+   <div className="ms-section"><ArticleTip topic={locale === 'es' ? 'casesEs' : 'casesTr'} /></div>
+ )}
  <Calculator locale={locale} input={draft.calculator} onChange={v=>setDraft(d=>({...d,calculator:v}))} onAction={onAction}/>
 
  <section className="ms-section ms-related"><h2>{c('related')}</h2><MobileCategoryLinks locale={locale}/><div>{mobileArticleSlugs.map((slug,i)=><a href={'/blog/'+slug+'/'} key={slug}><small>{c('englishArticle')}</small>{copyFor({en:['Mixed-SKU cases: MOQ, packing and reorders','Magnetic phone cases: dealer verification','Ring stands: four-sample comparison'][i]},['th','vi'].includes(locale)?locale:'en')} ↗</a>)}</div></section>

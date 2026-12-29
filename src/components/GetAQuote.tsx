@@ -431,7 +431,10 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
     && /^\/(?:fr|es|ru|ar|pt|tr)\/shipping-from-china-to-(?:australia|new-zealand)\/$/.test(attributionParams.get('entryPage') ?? '');
   const countryQuoteEntry = /^\/(?:fr|es|ru|ar|pt|tr)\/shipping-from-china-to-(?:turkey|thailand)\/$/.test(attributionParams.get('entryPage') ?? '')
     && ['international_country','thailand_freight','warehouse_services','land_door_delivery'].includes(attributionParams.get('source') ?? '');
-  const supportsRouteContext = countryQuoteEntry || oceaniaEntry || calculatorEntry || language === 'en' || language === 'zh' || chicagoEntry || usLaneEntry
+  const lclEntry = attributionParams.get('source') === 'lcl_shipping'
+    && attributionParams.get('shipmentType') === 'LCL';
+  const lclCountries = useMemo(() => lclEntry ? new Intl.DisplayNames([language], { type: 'region' }) : null, [lclEntry, language]);
+  const supportsRouteContext = lclEntry || countryQuoteEntry || oceaniaEntry || calculatorEntry || language === 'en' || language === 'zh' || chicagoEntry || usLaneEntry
     || (language === 'pt' && attributionParams.get('source') === 'portugal_freight');
   const providedRoute = isQuotePage && (thai || vietnamese || supportsRouteContext) && attributionParams.get('freightRoute') === '1';
   const routeContext = providedRoute || ((thai || vietnamese) && isQuotePage);
@@ -1161,7 +1164,7 @@ export default function GetAQuote({ locale, context, presetDestination, presetSe
                               </span>
                               <div className="flex flex-wrap gap-2.5">
                                 {(thai ? thaiPopularDestinations : popularDestinationOptions).map((c) => {
-                                  const cName = thai ? thaiCountryNames.of(c.code) || c.nameEn : vietnamese ? viCountryNames.of(c.code) || c.nameEn : language === 'zh' ? c.nameZh : c.nameEn;
+                                  const cName = lclCountries ? lclCountries.of(c.code) || c.nameEn : thai ? thaiCountryNames.of(c.code) || c.nameEn : vietnamese ? viCountryNames.of(c.code) || c.nameEn : language === 'zh' ? c.nameZh : c.nameEn;
                                   const isSelected = destination === cName;
                                   return (
                                     <button

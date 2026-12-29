@@ -1,0 +1,106 @@
+{
+  "home": "Ana sayfa",
+  "sea": "Deniz yolu taşımacılığı",
+  "crumb": "Parsiyel yük",
+  "title": "Çin’den parsiyel deniz yolu taşımacılığı (LCL)",
+  "intro": "Birkaç fabrikadan koli veya palet mi toplatacaksınız? Her yükün alınacağı adresi ve varışta depodan teslim mi yoksa adrese teslim mi istediğinizi belirtin.",
+  "quote": "LCL teklifi alın",
+  "fitNav": "Rezervasyon öncesi",
+  "costNav": "Hacim ve maliyet",
+  "photoNav": "Yükleme fotoğrafları",
+  "errorNav": "Yükleme hataları",
+  "fitTitle": "Parsiyel taşıma yükünüze uygun mu?",
+  "costsTitle": "İki LCL teklifi nasıl karşılaştırılır?",
+  "cover": "Aynı konteynerde koliler ve çuvallar",
+  "volume": "10 kolinin hacmi",
+  "dimensions": "Her koli 60 × 40 × 50 cm",
+  "note": "Bu hacim paletleme öncesine aittir. Yükü paletle birlikte yeniden ölçün, brüt ağırlığı ve gönderi başına asgari ücreti doğrulayın.",
+  "stages": [
+    [
+      "Çin’de teslim alma",
+      "Her fabrikadan alım, depoya kabul, konsolidasyon ve ihracat gümrükleme ücretlerini kontrol edin."
+    ],
+    [
+      "Deniz navlunu",
+      "Aynı limanlar için navlunu, ek ücretleri, hesaplamaya esas ağırlığı veya hacmi ve asgari ücreti karşılaştırın."
+    ],
+    [
+      "Varış ve teslimat",
+      "Yük ayrıştırma, depolama, ithalat işlemleri, vergiler ve son teslimat giderlerini kimin ödeyeceğini netleştirin."
+    ]
+  ],
+  "questionsTitle": "Sevkiyat öncesi kararlar",
+  "briefJump": "Teklif için gerekli bilgiler",
+  "fit": [
+    [
+      "Ambalajlar istiflenebilir mi?",
+      "Her parçanın ölçülerini, brüt ağırlığını ve ambalaj fotoğraflarını paylaşın. Kırılgan, uzun, ağır veya istiflenemeyen yükü önceden belirtin. Pil ve sıvı kabulünü ayrıca teyit edin."
+    ],
+    [
+      "Depo kabul kapanışına yetişir mi?",
+      "Depo adresini, giriş referansını, randevuyu ve son kabul zamanını doğrulayın. Fabrikada hazır olma ve depoya varış farklı tarihlerdir. Gecikmede seferi ve depolamayı yeniden görüşün."
+    ],
+    [
+      "Varışta yükü kim teslim alır?",
+      "Ayrıştırma deposunu, serbest bırakma koşullarını, teslim alma randevusunu ve boşaltma ekipmanını teyit edin. Liman, depo ve son adrese teslim kapsamlarını ayırın."
+    ]
+  ],
+  "questions": [
+    [
+      "Bir tedarikçi gecikti: beklemeli mi, bölmeli mi?",
+      "Her tedarikçinin beklenen geliş tarihini listeleyin. İki seçeneğin maliyet ve süresini, ücretli depolamanın başlangıcını ve kısmi sevkiyatı kimin onaylayacağını karşılaştırın. Yalnızca ilk hazır fabrikaya göre rezervasyon yapmayın."
+    ],
+    [
+      "Paletleme teklifi değiştirir mi?",
+      "İlk koli ölçülerini, ağırlığını ve istif sınırlarını verin. Paletleme veya yeniden ambalajlama ücretini ayrı kararlaştırın; taşımayı nihai paketler üzerinden yeniden hesaplayın."
+    ],
+    [
+      "Bu sevkiyatın içeriği nasıl onaylanır?",
+      "Tedarikçi bazında işaretleri, adetleri ve ambalajı kontrol edin. Eksikleri ve bekleyen kontrolleri ayırın. Çıkıştan önce listeyi onaylayın; fotoğraf, palet listesi veya belirlenen nakliyeciye teslim gereksinimlerini önceden bildirin."
+    ],
+    [
+      "Teslimat yerinde forklift yoksa?",
+      "Depo, mağaza, konut veya şantiye olduğunu; rampa ve araç kısıtlarını belirtin. Liftli araç, işçi, randevu ve bekleme ihtiyacını teyit edin. Adrese teslim, tek başına bina içine taşımayı kapsamaz."
+    ],
+    [
+      "Yükü kendim alacaksam neyi kontrol etmeliyim?",
+      "Adres, teslim izni, randevu ve ücretler; ardından nihai ölçü, ağırlık, araç kapasitesi ve yükleme düzeni. Kendi araç, işçilik ve zaman maliyetinizi de karşılaştırmaya katın."
+    ]
+  ],
+  "photosTitle": "Aynı konteynerde farklı ambalajlar",
+  "errorsTitle": "Sığması, doğru yüklendiği anlamına gelmez.",
+  "errorLabel": "Hatalı örnek",
+  "open": "Fotoğrafı tam aç",
+  "photos": [
+    [
+      "Sandık ve palet yükleme süreci",
+      "Yükleme sırasında ahşap sandıklar, paletler ve gruplanmış mallar."
+    ],
+    [
+      "Sandıkların üzerinde paletler",
+      "Ahşap sandıkların üzerinde paletli yük görülüyor. Ambalaj yapısını ve izin verilen istif koşullarını belirtin."
+    ],
+    [
+      "Çuval ve koli katmanları",
+      "Bazı katmanlar arasında ayırıcı malzeme görülüyor. Üste ne konacağını belirlemeden önce gerçek ağırlığı ve ambalaj dayanımını kontrol edin."
+    ]
+  ],
+  "errors": [
+    [
+      "Düzensiz istif ve deforme koliler",
+      "Köşeleri, ezilmiş alanları ve çuval-koli boşluklarını kontrol edin. Yeniden ambalajlama, yer değiştirme veya ek destek kararından önce ambalajı ve ürünü inceleyin."
+    ],
+    [
+      "Eğilmiş koliler ve kaymış katmanlar",
+      "Bazı koliler belirgin biçimde bükülmüş. Sırf boşluk kaldı diye yük eklemeyin; önce koli ağırlığı, istif sınırı ve ambalaj durumunu kontrol edin."
+    ]
+  ],
+  "sourcingTitle": "Tedarikçi siparişlerini hâlâ koordine ediyor musunuz?",
+  "sourcingBody": "Fabrika tarihleri, sipariş adetleri ve uyuşmazlıklar satın alma hazırlığının parçasıdır. Bunun için ayrı sipariş konsolidasyonu ve ihracata teslim hizmetini inceleyin.",
+  "sourcingLink": "Satın alma konsolidasyonu ve ihracat",
+  "briefTitle": "Karşılaştırılabilir teklif için bilgiler",
+  "brief": "Ürün ve kullanım amacı, ambalaj fotoğrafları, paket adedi, dış ölçüler, brüt ağırlık, Çin’de alım adresi, hazır olma tarihi, varış adresi ve limana ya da kapıya teslim kapsamı. Çıkış masrafları, deniz navlunu, varış işlemleri, vergiler ve teslimatta nelerin dahil olduğunu teyit edin.",
+  "costsIntro": "Aynı yük ve teslimat adresi için iki seçeneği de isteyin. Yalnızca deniz navlununu değil, toplam masrafı karşılaştırın.",
+  "scope": "Çıkış masrafları, deniz navlunu, varış işlemleri, vergiler ve teslimatta nelerin dahil olduğunu teyit edin.",
+  "pallet": "Ambarlı için paletli yükün hacmini hesaplayın"
+}
