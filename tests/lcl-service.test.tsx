@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { lclCover } from '../src/features/freight/lclCover';
 import LclService from '../src/features/freight/LclService';
 import { lclServiceCopy } from '../src/features/freight/lclServiceCopy';
 
@@ -22,6 +23,10 @@ for (const locale of ['en','zh','ru','fr','es','ar','pt','tr','th','vi','ja','ko
     }
     const images = Array.from(html.matchAll(/<img[^>]*src="([^"]+)"/g), m => m[1]);
     assert.equal(images.length, 6);
+    assert.equal(images[0], lclCover.original);
+    assert.ok(html.includes(`<source type="image/webp" srcSet="${lclCover.srcSet}" sizes="${lclCover.sizes}"`));
+    assert.ok(html.includes(`<a href="${lclCover.original}" target="_blank"`));
+    assert.ok(!html.includes(`rel="preload" as="image" href="${lclCover.original}"`));
     assert.equal(new Set(images).size, 6);
     for (const image of images) assert.ok(html.includes('href="' + image + '"'));
     for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes('id="' + id + '"'));
