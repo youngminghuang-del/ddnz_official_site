@@ -1,3 +1,4 @@
+import { brandAsset } from '../src/components/brandAsset.mjs';
 import { resolveSeoTitle } from '../src/lib/seoTitle.mjs';
 import { applyContentLastmod } from './lib/content-lastmod.mjs';
 import contentUpdates from '../src/data/contentUpdates.json' with { type: 'json' };
@@ -10,6 +11,11 @@ const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','
 let titles=0,navs=0;
 for(const route of routes){
  const file=path.join(dist,route,'index.html');let html=fs.readFileSync(file,'utf8');
+ // Preload only when this document already contains the logo. Client-only
+ // navigation requests it at mount, avoiding a second transfer without cache.
+ // Non-WebP clients skip the hint and use the lossless PNG inside <picture>.
+ const preload = `<link rel="preload" as="image" type="image/webp" href="${brandAsset.webp}">`;
+ if (html.includes('class="ddnz-brand__lockup"') && !html.includes(preload)) html=html.replace('</head>', preload+'\n</head>');
  const rawTitle=html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]||'';
  const decoded=rawTitle.replace(/&(?:amp|quot|apos|lt|gt|#39);/g,m=>({'&amp;':'&','&quot;':'\"','&apos;':"'",'&#39;':"'",'&lt;':'<','&gt;':'>'}[m]));
  // Freight metadata is generated with the same reviewed data as its JSON-LD.
