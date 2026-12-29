@@ -81,7 +81,7 @@ export function VietnameseSiteHeader({ path, alternates }: SitePathProps) {
         <a href={homePath} aria-label="DDNZ Global · Trang chủ"><DdnzBrand /></a>
         <nav className="hidden items-center gap-x-3 min-[1440px]:flex" aria-label="Điều hướng chính">
           {siteLinks.map(([label, href]) => href === freightPath
-            ? <LocalizedFreightDestinationMenu key={href} language="vi" desktop featuredLink={{ href, label }} />
+            ? <LocalizedFreightDestinationMenu prerender={path === '/vi/' && typeof document === 'undefined'} key={href} language="vi" desktop featuredLink={{ href, label }} />
             : <a className={linkClass + ' whitespace-nowrap'} href={href} key={href} aria-current={href === path ? 'page' : undefined}>{label}</a>)}
         </nav>
         <div className="flex shrink-0 items-center gap-1">
@@ -93,7 +93,7 @@ export function VietnameseSiteHeader({ path, alternates }: SitePathProps) {
             <summary aria-label="Menu chính"><span>Mục lục</span><Menu size={18} aria-hidden="true" /></summary>
             <nav className="vi-site-panel" aria-label="Điều hướng trên điện thoại">
               {siteLinks.map(([label, href]) => <a className={linkClass} href={href} key={href} aria-current={href === path ? 'page' : undefined}>{label}</a>)}
-              <LocalizedFreightDestinationMenu language="vi" />
+              <LocalizedFreightDestinationMenu prerender={path === '/vi/' && typeof document === 'undefined'} language="vi" />
               <a className={linkClass} href={quotePath}>Yêu cầu báo giá</a>
             </nav>
           </details>

@@ -168,9 +168,11 @@ function Dropdown({
   active = false,
   align = 'left',
   panelClassName = '',
+  prerender = false,
   onToggle,
 }: {
   id: DesktopDropdownId;
+  prerender?: boolean;
   label: React.ReactNode;
   children: React.ReactNode;
   open: boolean;
@@ -208,7 +210,7 @@ function Dropdown({
         {label}
         <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
       </button>
-      {(open || id === 'language' || id === 'products') ? (
+      {(open || prerender || id === 'language' || id === 'products') ? (
         <div
           hidden={!open}
           id={panelId}
@@ -293,6 +295,8 @@ export default function SourcingHomepageNav({
   const isHomeRoute = normalizedPath === (native ? '/' + native : prefix || '/');
   const isProcessPage = /\/how-we-work\/?$/.test(location.pathname);
   const isHomePage = isHomeRoute;
+  // Keep the server menus and the interactive ones on the same localized link lists.
+  const prerender = isHomePage && typeof document === 'undefined';
   const articleTranslation = (locale: string) => {
     const href = pageAlternates?.find(link => link.hrefLang === (locale === 'zh' ? 'zh-cn' : locale))?.href
       ?? articleAlternates?.find(link => link.hrefLang === normalizeArticleLocale(locale))?.href;
@@ -501,13 +505,13 @@ export default function SourcingHomepageNav({
           <Dropdown id="products" label={native ? labels.products : language==='zh'?'产品目录':language==='en'?'Products':labels.products} open={openDropdown === 'products'} active={isProductsPage} onToggle={toggleDesktopDropdown}>
             {productMenu(closeDesktopDropdown, 'desktop')}
           </Dropdown>
-          <Dropdown id="services" label={labels.services} open={openDropdown === 'services'} active={isServicesPage} onToggle={toggleDesktopDropdown}>
+          <Dropdown prerender={prerender} id="services" label={labels.services} open={openDropdown === 'services'} active={isServicesPage} onToggle={toggleDesktopDropdown}>
             <DropdownLink onNavigate={() => { recordServiceOverviewClick('desktop'); closeDesktopDropdown(); }} to={localizedPath('/sourcing-services')}>{nativeNav?.overview ?? serviceLabels.overview}</DropdownLink>
             <DropdownLink onNavigate={closeDesktopDropdown} to={localizedPath('/sourcing-services/inspection-quality-control')}>{labels.qc}</DropdownLink>
             <DropdownLink onNavigate={closeDesktopDropdown} to={localizedPath('/sourcing-services/consolidation-export')}>{labels.consolidation}</DropdownLink>
             <DropdownLink onNavigate={closeDesktopDropdown} to={localizedPath('/sourcing-services/supplier-search')}>{labels.sourcing}</DropdownLink>
           </Dropdown>
-          <Dropdown id="markets" label={labels.markets} open={openDropdown === 'markets'} active={isMarketsPage} align="right" panelClassName="w-[min(780px,calc(100vw-2rem))]" onToggle={toggleDesktopDropdown}>
+          <Dropdown prerender={prerender} id="markets" label={labels.markets} open={openDropdown === 'markets'} active={isMarketsPage} align="right" panelClassName="w-[min(780px,calc(100vw-2rem))]" onToggle={toggleDesktopDropdown}>
             <DdpMenu locale={toolLocale} close={closeDesktopDropdown} />
             <div className="grid grid-cols-3 gap-3">
               <div>
@@ -520,7 +524,7 @@ export default function SourcingHomepageNav({
               </div>
               <div className="border-l border-slate-200 pl-2 rtl:border-l-0 rtl:border-r rtl:pl-0 rtl:pr-2">
                 <p className="px-3 py-2 text-xs font-bold uppercase tracking-[0.08em] text-slate-500">{freightMenu.regions}</p>
-                <FreightDestinationDirectory language={language} onNavigate={closeDesktopDropdown} />
+                <FreightDestinationDirectory prerender={prerender} language={language} onNavigate={closeDesktopDropdown} />
               </div>
               <div className="border-l border-slate-200 pl-2 rtl:border-l-0 rtl:border-r rtl:pl-0 rtl:pr-2">
                 <p className="px-3 py-2 text-xs font-bold uppercase tracking-[0.08em] text-slate-500">{freightMenu.routes}</p>
@@ -597,7 +601,7 @@ export default function SourcingHomepageNav({
               onKeyDown={event => { if (event.key === 'ArrowDown') { event.preventDefault(); setMobileOpen(false); setMobileLanguageOpen(true); } }}>
               <Globe2 className="h-4 w-4 shrink-0" aria-hidden="true" /><span>{nativeNav?.language ?? languageLabels[language]}</span>
             </button>
-            {mobileLanguageOpen && <div id="mobile-language-menu" className="absolute end-0 top-full z-50 mt-3 grid max-h-[calc(100dvh-100px)] w-64 max-w-[calc(100vw-2rem)] grid-cols-2 gap-1 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2 shadow-xl" aria-label={nativeNav?.languagePrompt ?? languagePrompts[language]}>
+            {(mobileLanguageOpen || prerender) && <div hidden={!mobileLanguageOpen} id="mobile-language-menu" className="absolute end-0 top-full z-50 mt-3 grid max-h-[calc(100dvh-100px)] w-64 max-w-[calc(100vw-2rem)] grid-cols-2 gap-1 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2 shadow-xl" aria-label={nativeNav?.languagePrompt ?? languagePrompts[language]}>
               {languageOptions.map(item => <a key={item} href={languageHref(item)} data-native-navigation={pageAlternates ? '' : undefined} lang={item === 'zh' ? 'zh-CN' : item} dir={item === 'ar' ? 'rtl' : 'ltr'} aria-current={!native && item === language ? 'page' : undefined}
                 onClick={event => { if (!pageAlternates && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) { event.preventDefault(); void switchLanguage(item); } }}
                 className="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)] aria-[current=page]:bg-[var(--ddnz-purple-soft)] aria-[current=page]:text-[var(--ddnz-purple-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)]">{siteLanguageNames[item]}</a>)}
@@ -606,7 +610,7 @@ export default function SourcingHomepageNav({
               {eastAsiaLinks.map(nativeEastAsia => <a key={nativeEastAsia.hrefLang} href={new URL(nativeEastAsia.href).pathname} lang={nativeEastAsia.hrefLang} hrefLang={nativeEastAsia.hrefLang} aria-current={native===nativeEastAsia.hrefLang?'page':undefined} data-native-navigation className="flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)]">{eastAsiaLanguageNames[nativeEastAsia.hrefLang]}</a>)}
             </div>}
           </div>
-        <button ref={mobileTriggerRef} type="button" className={`grid h-11 w-11 place-items-center rounded-lg text-[var(--ddnz-ink)] hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)] ${mobileVisibility}`} aria-label={mobileOpen ? labels.closeMenu : labels.openMenu} aria-controls="mobile-navigation" aria-expanded={mobileOpen} onClick={() => { setMobileLanguageOpen(false); closeDesktopDropdown(); setMobileOpen((value) => !value); }}>
+        <button ref={mobileTriggerRef} type="button" className={`grid h-11 w-11 place-items-center rounded-lg text-[var(--ddnz-ink)] hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)] ${mobileVisibility}`} aria-label={mobileOpen ? labels.closeMenu : labels.openMenu} data-close-label={prerender ? labels.closeMenu : undefined} aria-controls="mobile-navigation" aria-expanded={mobileOpen} onClick={() => { setMobileLanguageOpen(false); closeDesktopDropdown(); setMobileOpen((value) => !value); }}>
           {mobileOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
         </button>
         </div>
@@ -615,16 +619,16 @@ export default function SourcingHomepageNav({
       {showFreightExecutor && <FreightExecutorRibbon label={freightRoles[language].badge} />}
 
       </div>
-      {mobileOpen ? (
-        <nav id="mobile-navigation" className={`absolute inset-x-0 top-full max-h-[calc(100dvh-var(--ddnz-header-height,83px))] overscroll-contain overflow-y-auto border-t border-slate-200 bg-white px-5 pb-4 pt-2 shadow-xl ${mobileVisibility}`} aria-label={nativeNav ? labels.openMenu : 'Mobile navigation'}>
+      {(mobileOpen || prerender) ? (
+        <nav hidden={!mobileOpen} id="mobile-navigation" className={`absolute inset-x-0 top-full max-h-[calc(100dvh-var(--ddnz-header-height,83px))] overscroll-contain overflow-y-auto border-t border-slate-200 bg-white px-5 pb-4 pt-2 shadow-xl ${mobileVisibility}`} aria-label={nativeNav ? labels.openMenu : 'Mobile navigation'}>
           <div className="mx-auto grid max-w-2xl gap-0.5">
             <Link onClick={closeMobile} aria-current={isHomePage ? 'page' : undefined} className={`rounded-lg px-3 py-3 font-semibold ${isHomePage ? 'bg-[var(--ddnz-purple-soft)] text-[var(--ddnz-purple-strong)]' : 'text-[var(--ddnz-ink)] hover:bg-[var(--ddnz-purple-soft)]'}`} to={localizedPath('/')}>{labels.home}</Link>
             <div>
               <button type="button" aria-expanded={mobileSection === 'products'} aria-controls="mobile-products-menu" onClick={() => toggleMobileSection('products')} className={`flex min-h-12 w-full items-center justify-between rounded-lg px-3 py-3 text-left font-semibold rtl:text-right ${isProductsPage ? 'bg-[var(--ddnz-purple-soft)] text-[var(--ddnz-purple-strong)]' : 'text-[var(--ddnz-ink)] hover:bg-[var(--ddnz-purple-soft)]'}`}>
                 {native ? labels.products : language==='zh'?'产品目录':language==='en'?'Products':labels.products}<ChevronDown className={`h-4 w-4 transition-transform ${mobileSection === 'products' ? 'rotate-180' : ''}`} aria-hidden="true" />
               </button>
-              {mobileSection === 'products' ? (
-              <div id="mobile-products-menu" className="mb-1 ml-3 grid border-l-2 border-[var(--ddnz-purple)] pl-2 rtl:ml-0 rtl:mr-3 rtl:border-l-0 rtl:border-r-2 rtl:pl-0 rtl:pr-2">
+              {(mobileSection === 'products' || prerender) ? (
+              <div hidden={mobileSection !== 'products'} id="mobile-products-menu" className="mb-1 ml-3 grid border-l-2 border-[var(--ddnz-purple)] pl-2 rtl:ml-0 rtl:mr-3 rtl:border-l-0 rtl:border-r-2 rtl:pl-0 rtl:pr-2">
                 {productMenu(closeMobile, 'mobile')}
               </div>
               ) : null}
@@ -633,8 +637,8 @@ export default function SourcingHomepageNav({
               <button type="button" aria-expanded={mobileSection === 'services'} aria-controls="mobile-services-menu" onClick={() => toggleMobileSection('services')} className={`flex min-h-12 w-full items-center justify-between rounded-lg px-3 py-3 text-left font-semibold rtl:text-right ${isServicesPage ? 'bg-[var(--ddnz-purple-soft)] text-[var(--ddnz-purple-strong)]' : 'text-[var(--ddnz-ink)] hover:bg-[var(--ddnz-purple-soft)]'}`}>
                 {labels.services}<ChevronDown className={`h-4 w-4 transition-transform ${mobileSection === 'services' ? 'rotate-180' : ''}`} aria-hidden="true" />
               </button>
-              {mobileSection === 'services' ? (
-              <div id="mobile-services-menu" className="mb-1 ml-3 grid border-l-2 border-[var(--ddnz-purple)] pl-2 rtl:ml-0 rtl:mr-3 rtl:border-l-0 rtl:border-r-2 rtl:pl-0 rtl:pr-2">
+              {(mobileSection === 'services' || prerender) ? (
+              <div hidden={mobileSection !== 'services'} id="mobile-services-menu" className="mb-1 ml-3 grid border-l-2 border-[var(--ddnz-purple)] pl-2 rtl:ml-0 rtl:mr-3 rtl:border-l-0 rtl:border-r-2 rtl:pl-0 rtl:pr-2">
                 <Link onClick={() => { recordServiceOverviewClick('mobile'); closeMobile(); }} className="rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)]" to={localizedPath('/sourcing-services')}>{nativeNav?.overview ?? serviceLabels.overview}</Link>
                 <Link onClick={closeMobile} className="rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)]" to={localizedPath('/sourcing-services/inspection-quality-control')}>{labels.qc}</Link>
                 <Link onClick={closeMobile} className="rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)]" to={localizedPath('/sourcing-services/consolidation-export')}>{labels.consolidation}</Link>
@@ -646,8 +650,8 @@ export default function SourcingHomepageNav({
               <button type="button" aria-expanded={mobileSection === 'markets'} aria-controls="mobile-markets-menu" onClick={() => toggleMobileSection('markets')} className={`flex min-h-12 w-full items-center justify-between rounded-lg px-3 py-3 text-left font-semibold rtl:text-right ${isMarketsPage ? 'bg-[var(--ddnz-purple-soft)] text-[var(--ddnz-purple-strong)]' : 'text-[var(--ddnz-ink)] hover:bg-[var(--ddnz-purple-soft)]'}`}>
                 {labels.markets}<ChevronDown className={`h-4 w-4 transition-transform ${mobileSection === 'markets' ? 'rotate-180' : ''}`} aria-hidden="true" />
               </button>
-              {mobileSection === 'markets' ? (
-              <div id="mobile-markets-menu" className="mb-1 ml-3 grid border-l-2 border-[var(--ddnz-purple)] pl-2 rtl:ml-0 rtl:mr-3 rtl:border-l-0 rtl:border-r-2 rtl:pl-0 rtl:pr-2">
+              {(mobileSection === 'markets' || prerender) ? (
+              <div hidden={mobileSection !== 'markets'} id="mobile-markets-menu" className="mb-1 ml-3 grid border-l-2 border-[var(--ddnz-purple)] pl-2 rtl:ml-0 rtl:mr-3 rtl:border-l-0 rtl:border-r-2 rtl:pl-0 rtl:pr-2">
                 <DdpMenu locale={toolLocale} close={closeMobile} />
                 <p className="px-3 py-2 text-xs font-bold uppercase tracking-[0.08em] text-slate-500">{freightMenu.services}</p>
                 {freightServices.map(({ to, label }) => (
@@ -655,7 +659,7 @@ export default function SourcingHomepageNav({
                 ))}
                 <DropdownLink onNavigate={closeMobile} to={freightQuoteHref}>{freightQuoteText}</DropdownLink>
                 <p className="mt-2 border-t px-3 py-2 text-xs font-bold uppercase tracking-[0.08em] text-slate-500">{freightMenu.regions}</p>
-                <FreightDestinationDirectory language={language} onNavigate={closeMobile} />
+                <FreightDestinationDirectory prerender={prerender} language={language} onNavigate={closeMobile} />
                 <p className="mt-2 border-t px-3 py-2 text-xs font-bold uppercase tracking-[0.08em] text-slate-500">{freightMenu.routes}</p>
                 {siteNavigation.featuredFreightCountries.map((path, index) => <Link key={path} onClick={closeMobile} className="rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-[var(--ddnz-purple-soft)]" to={localizedPath(path)}>{eastAsia?.labelFor(path) ?? freightCountryLabels[language][index]}</Link>)}
               </div>

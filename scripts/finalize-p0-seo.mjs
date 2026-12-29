@@ -1,3 +1,4 @@
+import { prepareHomeShell } from './lib/home-shell.mjs';
 import { brandAsset } from '../src/components/brandAsset.mjs';
 import { resolveSeoTitle } from '../src/lib/seoTitle.mjs';
 import { applyContentLastmod } from './lib/content-lastmod.mjs';
@@ -16,6 +17,7 @@ for(const route of routes){
  // Non-WebP clients skip the hint and use the lossless PNG inside <picture>.
  const preload = `<link rel="preload" as="image" type="image/webp" href="${brandAsset.webp}">`;
  if (html.includes('class="ddnz-brand__lockup"') && !html.includes(preload)) html=html.replace('</head>', preload+'\n</head>');
+ html=prepareHomeShell(html,route,preload);
  const rawTitle=html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]||'';
  const decoded=rawTitle.replace(/&(?:amp|quot|apos|lt|gt|#39);/g,m=>({'&amp;':'&','&quot;':'\"','&apos;':"'",'&#39;':"'",'&lt;':'<','&gt;':'>'}[m]));
  // Freight metadata is generated with the same reviewed data as its JSON-LD.
