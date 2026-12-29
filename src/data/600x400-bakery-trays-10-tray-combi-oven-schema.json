@@ -1,0 +1,218 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/blog/600x400-bakery-trays-10-tray-combi-oven/#webpage",
+      "name": "Will Your 600 × 400 mm Bakery Trays Fit a 10-Tray Combi Oven?",
+      "inLanguage": "en",
+      "description": "Compare Gastronorm (GN 1/1) and Euronorm (600 × 400 mm) trays, check oven runners and calculate the cost of replacing 60 pans before ordering from China.",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/blog/600x400-bakery-trays-10-tray-combi-oven/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/blog/600x400-bakery-trays-10-tray-combi-oven/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/600x400-bakery-trays-10-tray-combi-oven/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/blog/600x400-bakery-trays-10-tray-combi-oven/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "QI YANG"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/blog/600x400-bakery-trays-10-tray-combi-oven/#article",
+      "headline": "Will Your 600 × 400 mm Bakery Trays Fit a 10-Tray Combi Oven?",
+      "alternativeHeadline": "A Riyadh bakery has 60 trays measuring 600 × 400 mm. Can it keep them if it buys the cheaper of two ten-tray ovens?",
+      "inLanguage": "en",
+      "description": "Compare Gastronorm (GN 1/1) and Euronorm (600 × 400 mm) trays, check oven runners and calculate the cost of replacing 60 pans before ordering from China.",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/600x400-bakery-trays-10-tray-combi-oven/#webpage"
+      },
+      "citation": [
+        "https://www.unox.com/en_sa/ovens/cheftop-mindmaps-plus-xevc-1011-eprm/",
+        "https://www.unox.com/en_sa/ovens/bakertop-mindmaps-plus-xebc-10eu-eprm/",
+        "https://www.unox.com/en_gb/accessories/tg890/",
+        "https://www.unox.com/en_gb/accessories/tg432/",
+        "https://www.unox.com/en_gb/accessories/xuc067/",
+        "https://www.bartscher.com/int/en/product/100427/lochblech-1-1-al",
+        "https://www.smeg-professional.com/binaries/content/documents/foodservice/unitedkingdom_en/catalogues/2022-topline-brochure/2022-topline-brochure/brx%3Afile#page=32",
+        "https://www.smeg-professional.com/products/LEV420"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/blog/600x400-bakery-trays-10-tray-combi-oven/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/600x400-bakery-trays-10-tray-combi-oven/#image-gn"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/600x400-bakery-trays-10-tray-combi-oven/#image-bakery"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/600x400-bakery-trays-10-tray-combi-oven/#image-rack"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/600x400-bakery-trays-10-tray-combi-oven/#image-oven"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/blog/600x400-bakery-trays-10-tray-combi-oven/",
+      "datePublished": "2026-12-29T12:06:47+08:00",
+      "dateModified": "2026-12-29T12:06:47+08:00"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/blog/600x400-bakery-trays-10-tray-combi-oven/#comparison-1",
+      "name": "What does “10 trays” actually tell you?",
+      "numberOfItems": 2,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CHEFTOP XEVC-1011-EPRM",
+          "description": "Gastronorm (GN 1/1) · 530 × 325 mm · 67 mm",
+          "url": "https://www.ddnzglobal.com/blog/600x400-bakery-trays-10-tray-combi-oven/#comparison-1-row-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "BAKERTOP XEBC-10EU-EPRM",
+          "description": "Euronorm (EN 600 × 400) · 600 × 400 mm · 80 mm",
+          "url": "https://www.ddnzglobal.com/blog/600x400-bakery-trays-10-tray-combi-oven/#comparison-1-row-2"
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/600x400-bakery-trays-10-tray-combi-oven/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/600x400-bakery-trays-10-tray-combi-oven/bakery-workflow.jpg",
+      "description": "A bakery with racks, ovens and a long workbench along the production aisle.",
+      "creditText": "Eric Polk",
+      "creator": {
+        "@type": "Person",
+        "name": "Eric Polk"
+      },
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 444,
+      "url": "https://www.ddnzglobal.com/images/posts/600x400-bakery-trays-10-tray-combi-oven/bakery-workflow.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/600x400-bakery-trays-10-tray-combi-oven/#image-gn",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/600x400-bakery-trays-10-tray-combi-oven/unox-TG890.png",
+      "description": "UNOX TG890 Gastronorm (GN 1/1) shallow black perforated aluminium tray, 530 × 325 mm.",
+      "creditText": "UNOX",
+      "width": 1024,
+      "height": 471,
+      "url": "https://www.ddnzglobal.com/images/posts/600x400-bakery-trays-10-tray-combi-oven/unox-TG890.png"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/600x400-bakery-trays-10-tray-combi-oven/#image-bakery",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/600x400-bakery-trays-10-tray-combi-oven/unox-TG432.png",
+      "description": "UNOX TG432 Euronorm (EN) shallow black perforated aluminium tray, 600 × 400 mm.",
+      "creditText": "UNOX",
+      "width": 1024,
+      "height": 569,
+      "url": "https://www.ddnzglobal.com/images/posts/600x400-bakery-trays-10-tray-combi-oven/unox-TG432.png"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/600x400-bakery-trays-10-tray-combi-oven/#image-rack",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/600x400-bakery-trays-10-tray-combi-oven/baking-trays.jpg",
+      "description": "Trays of shaped bagels resting on successive rack levels before baking.",
+      "creditText": "Roll 3d6",
+      "creator": {
+        "@type": "Person",
+        "name": "Roll 3d6"
+      },
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 1707,
+      "url": "https://www.ddnzglobal.com/images/posts/600x400-bakery-trays-10-tray-combi-oven/baking-trays.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/600x400-bakery-trays-10-tray-combi-oven/#image-oven",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/600x400-bakery-trays-10-tray-combi-oven/oven-runners.jpg",
+      "description": "A Venix exhibition oven with the tray runners visible through its glass door.",
+      "creditText": "Travelarz",
+      "creator": {
+        "@type": "Person",
+        "name": "Travelarz"
+      },
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+      "width": 960,
+      "height": 1280,
+      "url": "https://www.ddnzglobal.com/images/posts/600x400-bakery-trays-10-tray-combi-oven/oven-runners.jpg"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/blog/600x400-bakery-trays-10-tray-combi-oven/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I use a GN 1/1 pan in an oven set up for 600 × 400 mm Euronorm trays?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check the fitted supports. A smaller pan needs an approved support or compatible rack that holds it securely. Ask the supplier to demonstrate your exact pan and oven combination."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is 80 mm tray pitch enough for an 80 mm loaf?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pitch alone cannot answer that. Measure from the baking surface to the lowest obstruction above it and allow for the rise during baking and the clearance specified for the oven."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to send all 60 trays for a fit test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One representative sample of each distinct rim shape and size is a useful starting point. Check the rest locally for bent corners, different edge profiles and variations between suppliers."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/blog/600x400-bakery-trays-10-tray-combi-oven/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ddnzglobal.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Will Your 600 × 400 mm Bakery Trays Fit a 10-Tray Combi Oven?",
+          "item": "https://www.ddnzglobal.com/blog/600x400-bakery-trays-10-tray-combi-oven/"
+        }
+      ]
+    }
+  ]
+}
