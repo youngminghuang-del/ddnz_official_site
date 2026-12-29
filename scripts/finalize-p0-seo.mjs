@@ -1,3 +1,4 @@
+import { prepareHomeStyles } from './lib/home-styles.mjs';
 import { prepareHomeShell } from './lib/home-shell.mjs';
 import { brandAsset } from '../src/components/brandAsset.mjs';
 import { resolveSeoTitle } from '../src/lib/seoTitle.mjs';
@@ -18,6 +19,7 @@ for(const route of routes){
  const preload = `<link rel="preload" as="image" type="image/webp" href="${brandAsset.webp}">`;
  if (html.includes('class="ddnz-brand__lockup"') && !html.includes(preload)) html=html.replace('</head>', preload+'\n</head>');
  html=prepareHomeShell(html,route,preload);
+ if (html.includes('<header data-early-home=')) html=prepareHomeStyles(html, dist);
  const rawTitle=html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]||'';
  const decoded=rawTitle.replace(/&(?:amp|quot|apos|lt|gt|#39);/g,m=>({'&amp;':'&','&quot;':'\"','&apos;':"'",'&#39;':"'",'&lt;':'<','&gt;':'>'}[m]));
  // Freight metadata is generated with the same reviewed data as its JSON-LD.
