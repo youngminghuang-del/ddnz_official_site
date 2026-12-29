@@ -5,8 +5,9 @@ import { DoorDeliveryLink } from './DoorDeliveryContent';
 import { FreightServiceIntro } from './FreightServiceIntro';
 import { lclServiceCopy, type LclLocale } from './lclServiceCopy';
 import { quoteLinkProps } from '../../lib/quoteLinkPolicy.mjs';
+import { lclCover } from './lclCover';
 
-const cover = '/media/freight-20260918/mixed-cargo-loading.jpg';
+const cover = lclCover.original;
 const records = [['loading-in-progress',1547],['crates-and-pallets',1328],['bags-and-cartons',2145]] as const;
 const warnings = [['wrong-example-mixed-stack',1901],['wrong-example-carton-stack',1615]] as const;
 
@@ -50,7 +51,10 @@ export default function LclService({locale,children}: {locale: LclLocale; childr
       actions={<>{action}<a className="gulf-secondary" href="#lcl-costs">{c.compare ?? c.costNav} ↓</a></>}
       detail={<figure data-whatsapp-clear>
         <a href={cover} target="_blank" rel="noreferrer" aria-label={c.open + ' · ' + c.cover}>
-          <img src={cover} width={1290} height={1490} alt={c.cover} fetchPriority="high" />
+          <picture>
+            <source type="image/webp" srcSet={lclCover.srcSet} sizes={lclCover.sizes} />
+            <img src={cover} width={1290} height={1490} alt={c.cover} fetchPriority="high" />
+          </picture>
         </a>
         <figcaption>{c.cover} · <a href={cover} target="_blank" rel="noreferrer">{c.open} ↗</a></figcaption>
       </figure>}

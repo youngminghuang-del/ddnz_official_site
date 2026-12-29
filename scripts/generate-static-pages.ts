@@ -164,6 +164,7 @@ import NewFreightEvidence from '../src/features/freight/NewFreightEvidence';
 import UaeContent, { uaeMetadata } from '../src/features/freight/UaeContent';
 import NigeriaContent, { nigeriaMetadata } from '../src/features/freight/NigeriaContent';
 import MexicoContent, { mexicoMetadata } from '../src/features/freight/MexicoContent';
+import { lclCover } from '../src/features/freight/lclCover';
 import LclContent, { lclMetadata } from '../src/features/freight/LclContent';
 import LclInternationalContent, { internationalLclMetadata } from '../src/features/freight/LclInternationalContent';
 import type { LclExtraLocale } from '../src/features/freight/lclInternationalCopy';
@@ -919,6 +920,13 @@ function injectSeoMeta(
   const freightInfo=['th','vi','ja','ko'].includes(lang) ? undefined : freightPageInfo('/'+relPath,lang);
   if(freightInfo) seo={...seo,title:freightInfo.title,desc:freightInfo.description};
   let output = htmlContent;
+
+  if (relPath === 'services/lcl-shipping-from-china') {
+    // The viewport must be known before the browser selects a candidate.
+    // Without responsive preload support, let <picture> choose the file.
+    const link = `<link rel="preload" as="image" type="image/webp" imagesrcset="${lclCover.srcSet}" imagesizes="${lclCover.sizes}" fetchpriority="high">`;
+    output = output.replace(/<meta name="viewport"[^>]*>/i, tag => tag + '\n  ' + link);
+  }
 
   // 1. Update <html lang="..."> attribute
   const htmlLangMap: Record<string, string> = {
