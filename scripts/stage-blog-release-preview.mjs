@@ -1,5 +1,6 @@
 // Local/PR preview only. Production still requires strict live Notion Published status.
 import fs from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 const read=async f=>JSON.parse(await fs.readFile(f,'utf8'));
 const {releases}=await read('src/data/blog-release-manifest.json');const data=await read('src/data/notionBlogData.json');
 for(const e of releases){
@@ -11,7 +12,10 @@ for(const e of releases){
 }
 // These linked articles predate the manifest and are absent from the committed
 // Notion snapshot. Use their approved release files for offline previews only.
-for (const {file, post} of await read('scripts/linked-article-previews.json')) {
+// A standalone catalog can be staged without the site-specific supplement.
+const supplement = 'scripts/linked-article-previews.json';
+const linkedArticles = existsSync(supplement) ? await read(supplement) : [];
+for (const {file, post} of linkedArticles) {
   if (data.some(p => p.id === post.id || (p.language === post.language && p.slug === post.slug))) continue;
   const release = await read(file);
   if (release.slug !== post.slug || release.language !== post.language || !release.content) {
