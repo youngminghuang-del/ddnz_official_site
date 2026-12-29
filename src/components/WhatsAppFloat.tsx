@@ -33,6 +33,7 @@ export default function WhatsAppFloat({ language }: { language: WhatsAppLocale }
     const desktop = window.matchMedia('(min-width: 960px) and (hover: hover) and (pointer: fine)');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const coarsePointer = window.matchMedia('(pointer: coarse)');
+    const lclService = /^\/(?:[a-z]{2}(?:-cn)?\/)?services\/lcl-shipping-from-china\/?$/.test(pathname);
     const protectedContent = '.qatar-gallery-thumbnails, .oman-gallery-thumbnails, .market-gallery-controls, .market-gallery video, .market-gallery figcaption a';
     let frame = 0;
     let animation: Animation | undefined;
@@ -58,8 +59,8 @@ export default function WhatsAppFloat({ language }: { language: WhatsAppLocale }
 
         const bounds = element.getBoundingClientRect();
         const compact = window.innerWidth < 768 || coarsePointer.matches;
-        const protectedSelector = compact ? `${protectedContent}, [data-whatsapp-clear]` : protectedContent;
-        const overlaps = (window.innerWidth <= 820 || compact) && [...document.querySelectorAll(protectedSelector)].some(control => {
+        const protectedSelector = lclService ? '.lcl-service .gulf-chapters a, .lcl-service .gulf-actions a, .lcl-service summary, .lcl-service .freight-section a, .lcl-service .lcl-service-costs dd, .lcl-service [data-door-delivery-support] a, .lcl-service [data-whatsapp-clear]' : compact ? `${protectedContent}, [data-whatsapp-clear]` : protectedContent;
+        const overlaps = (lclService || window.innerWidth <= 820 || compact) && [...document.querySelectorAll(protectedSelector)].some(control => {
           const rect = control.getBoundingClientRect();
           return rect.width > 0 && rect.height > 0 && rect.left < bounds.right + 8 && rect.right > bounds.left - 8
             && rect.top < bounds.bottom + 8 && rect.bottom > bounds.top - 8;

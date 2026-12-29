@@ -1,3 +1,4 @@
+import { ArticleTip } from '../ArticleTip';
 import IcePurchaseStart, { iceModelQuoteProps } from './components/IcePurchaseStart.jsx';
 import IceSelectionGuide from './components/IceSelectionGuide';
 import griddleCopy from './locales/planning/griddle-thickness.json';
@@ -75,6 +76,7 @@ export default function KitchenCategoryContent({ category, homeHref = '/', onTra
       <section className="wrap mb-10" aria-labelledby="ice-supply-title">
         <h2 id="ice-supply-title">Ice machine supply and export</h2>
         <p className="mt-3 max-w-3xl leading-relaxed">DDNZ Global combines manufacturing and export supply. For each ice machine on your shortlist, we confirm the manufacturer, available configuration and supply terms. Share your destination, quantities, peak ice demand and site requirements so we can quote the machine, storage bin where applicable and export packing.</p>
+        <ArticleTip topic="ice" />
       </section>
       <IceQuotePaths count={sharedList.count}/>
       <EquipmentConfiguration/>

@@ -1,3 +1,4 @@
+import { ArticleTip } from '../ArticleTip';
 import { ArrowRight, PackageCheck, TrainFront, Truck } from 'lucide-react';
 import type { Language } from '../../i18n/translations';
 import { corridorCopy, corridorNodes } from './centralAsiaRouteCopy';
@@ -164,6 +165,7 @@ export default function CentralAsiaRouteOptions({ locale, destination }: { local
           })}
         </div>
       </>}
+      {isEurope && locale === 'en' && <ArticleTip topic="rail" />}
       {!isRussia && !isEurope && <div className="central-corridor__notes">
         <p>{rail}</p>
         <p>{tir}</p>

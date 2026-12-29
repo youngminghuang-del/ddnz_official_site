@@ -1,3 +1,4 @@
+import LclService from '../freight/LclService';
 import { ArrowRight, ClipboardList, PackageSearch, Ship, Truck } from 'lucide-react';
 import { LclDdpQuote, NativeDdpBuyerGuide } from '../freight/DdpBuyerGuide';
 import { vietnameseQuoteProps } from './quoteContext';
@@ -55,6 +56,7 @@ export const vietnameseLabels: Record<string,string> = {
 };
 const freightServices = new Set<string>([route.sea, route.lcl, route.air, route.ddp]);
 export default function VietnameseCorePages({path,freightDestinations}:{path:string;freightDestinations?:readonly (readonly [string,string])[]}) {
+ if (path === route.lcl) return <LclService locale="vi" />;
  const copy=vietnamesePageCopy[path];
  const isDdp = path === route.ddp;
  const intent = freightServices.has(path) ? 'Freight Export' : path===route.inspection || path===route.consolidation ? inspection : sourcing;

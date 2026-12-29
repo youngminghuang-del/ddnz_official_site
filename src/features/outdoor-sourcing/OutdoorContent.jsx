@@ -1,3 +1,4 @@
+import { ArticleTip } from '../ArticleTip';
 import { journeyCopy } from '../product-purchase/journey-copy.mjs';
 import wagonVietnamese from '../catalogue-additions/wagon-vi.json';
 import wagonThai from '../catalogue-additions/wagon-th.json';
@@ -132,6 +133,7 @@ export default function OutdoorContent({locale='en',category='all',onCategoryCha
    </section>
 
    <section id="supplier-checks" className="ods-section"><header className="ods-section-header"><div><p className="ods-eyebrow">06 / {tr('SUPPLIER CAPABILITY','CAPACIDAD DEL PROVEEDOR','قدرات المورد')}</p><h2>{t('supplierHeading')}</h2><p>{t('supplierIntro')}</p></div></header><div className="ods-supplier-cards">{ui.evidenceLevels.map(([title,body],i)=><article key={i}><span className="ods-index">0{i+1}</span><h3>{c(title)}</h3><p>{c(body)}</p></article>)}</div>
+     {locale === 'en' && <ArticleTip topic="cooler" />}
     <div className="ods-dimensions">{ui.dimensions.map(([title,body],i)=><div key={i}><h3>{c(title)}</h3><p>{c(body)}</p></div>)}</div>
    </section>
    <section id="order-checkpoints" className="ods-section"><header className="ods-section-header"><div><p className="ods-eyebrow">DDNZ / {tr('FROM BRIEF TO BATCH','DE LA SOLICITUD AL LOTE','من الموجز إلى الدفعة')}</p><h2>{t('processHeading')}</h2><p>{t('processIntro')}</p></div></header><div className="ods-process">{ui.steps.map((s,i)=><article key={s.id}><span className="ods-step-number">0{i+1}</span><h3>{c(s.title)}</h3><p>{c(s.body)}</p><a href="#buying-brief" className="ods-text-link" onClick={()=>{toggleCheck(s.id,true);onAction('request_check');}}>{t('requestCheck')}<Plus size={16}/></a></article>)}</div><p className="ods-note">{t('documentNote')} <a href="https://www.iata.org/contentassets/05e6d8742b0047259bf3a700bc9d42b9/lithium-battery-guidance-document.pdf" target="_blank" rel="noopener noreferrer">{t('iata')} ↗</a></p></section>

@@ -1,0 +1,105 @@
+{
+  "home": "Início",
+  "sea": "Frete marítimo",
+  "crumb": "Carga consolidada LCL",
+  "title": "Frete marítimo de carga consolidada da China (LCL)",
+  "intro": "Precisa reunir caixas ou paletes de várias fábricas? Informe os locais de coleta e diga se prefere retirar a carga no terminal ou recebê-la no seu depósito.",
+  "quote": "Solicitar cotação LCL",
+  "fitNav": "Antes da reserva",
+  "costNav": "Volume e custos",
+  "photoNav": "Fotos do carregamento",
+  "errorNav": "Erros de estiva",
+  "fitTitle": "Quando vale a pena usar o LCL?",
+  "costsTitle": "Como comparar duas cotações LCL",
+  "cover": "Caixas e sacos no mesmo contêiner",
+  "volume": "Volume de 10 caixas",
+  "dimensions": "60 × 40 × 50 cm por caixa",
+  "note": "Esse é o volume antes da paletização. Meça a carga com o palete, confira o peso bruto e pergunte qual é a cobrança mínima por embarque.",
+  "stages": [
+    [
+      "Coleta na China",
+      "Confira a coleta em cada fábrica, o recebimento no armazém, a consolidação e o despacho de exportação."
+    ],
+    [
+      "Frete marítimo",
+      "Use os mesmos portos e compare o frete, as sobretaxas, o peso ou volume cobrado e a tarifa mínima."
+    ],
+    [
+      "Entrega no destino",
+      "Confirme quem paga a desconsolidação, a armazenagem, o desembaraço de importação, os impostos e a entrega final."
+    ]
+  ],
+  "questionsTitle": "O que acertar antes do embarque",
+  "briefJump": "Ver dados para a cotação",
+  "fit": [
+    [
+      "Os volumes podem ser empilhados?",
+      "Informe dimensões e peso bruto por volume, com fotos da embalagem. Avise sobre itens frágeis, compridos, pesados ou não empilháveis. Confirme separadamente a aceitação de baterias e líquidos."
+    ],
+    [
+      "A carga chega antes do encerramento da recepção?",
+      "Confirme endereço, referência de entrada, agendamento e prazo final. Prontidão na fábrica e chegada ao armazém são datas diferentes. Em caso de atraso, reveja a saída e a armazenagem."
+    ],
+    [
+      "Quem retira no destino?",
+      "Confirme armazém de desconsolidação, condições de liberação, agendamento e equipamentos de descarga. Diferencie cotação até o porto, armazém ou endereço final."
+    ]
+  ],
+  "questions": [
+    [
+      "Um fornecedor atrasou: esperar ou dividir?",
+      "Liste a chegada prevista de cada fornecedor. Compare custo e prazo das opções, início da armazenagem paga e quem autoriza o embarque parcial. Não reserve apenas pela primeira fábrica pronta."
+    ],
+    [
+      "Paletizar altera a cotação?",
+      "Envie medidas, peso e limites de empilhamento originais. Combine paletização ou reembalagem separadamente e recalcule o transporte com os volumes finais."
+    ],
+    [
+      "Como confirmar o que será enviado?",
+      "Confira marcas, quantidades e embalagem por fornecedor. Separe faltantes e inspeções pendentes. Aprove a lista antes da saída e informe requisitos de fotos, relação de paletes ou entrega a um agente indicado."
+    ],
+    [
+      "Não há empilhadeira no recebimento?",
+      "Informe se é armazém, loja, residência ou obra, com doca e restrições de veículos. Confirme plataforma elevatória, pessoal, agendamento e espera. Entrega no endereço não define, por si só, a colocação dentro do imóvel."
+    ],
+    [
+      "O que conferir para retirar por conta própria?",
+      "Endereço, aviso de liberação, agendamento e taxas; depois medidas finais, peso, capacidade do veículo e carregamento. Inclua veículo, mão de obra e tempo próprios na comparação."
+    ]
+  ],
+  "photosTitle": "Embalagens diferentes no mesmo contêiner",
+  "errorsTitle": "Caber não significa estar bem carregado.",
+  "errorLabel": "Exemplo incorreto",
+  "open": "Ver foto completa",
+  "photos": [
+    [
+      "Caixotes e paletes durante o carregamento",
+      "Caixotes de madeira, paletes e carga agrupada durante a operação."
+    ],
+    [
+      "Paletes sobre caixotes",
+      "Há carga paletizada acima dos caixotes de madeira. Informe a estrutura da embalagem e as condições de empilhamento permitidas."
+    ],
+    [
+      "Sacos e caixas em camadas",
+      "Há material separador visível entre algumas camadas. Confira pesos reais e resistência da embalagem antes de decidir o que colocar acima."
+    ]
+  ],
+  "errors": [
+    [
+      "Pilhas desiguais e caixas deformadas",
+      "Verifique cantos, áreas comprimidas e espaços entre sacos e caixas. Inspecione embalagem e mercadoria antes de decidir por reembalagem, rearranjo ou apoios adicionais."
+    ],
+    [
+      "Caixas inclinadas e camadas deslocadas",
+      "Algumas caixas estão visivelmente curvadas. Não acrescente carga só porque sobrou espaço: confira peso por caixa, limites de empilhamento e estado da embalagem."
+    ]
+  ],
+  "sourcingTitle": "Ainda coordenando os pedidos?",
+  "sourcingBody": "Prazos das fábricas, quantidades e divergências fazem parte da preparação das compras. Consulte o serviço separado de consolidação e entrega para exportação.",
+  "sourcingLink": "Consolidação de compras e exportação",
+  "briefTitle": "Dados para comparar as cotações",
+  "brief": "Produto e uso, fotos da embalagem, quantidade de volumes, dimensões externas, peso bruto, endereço de coleta na China, data de prontidão, endereço final e escopo até o porto ou a porta. Confirme o que está incluído na origem, frete marítimo, operações no destino, tributos e entrega.",
+  "costsIntro": "Peça as duas opções para a mesma carga e endereço. Compare os custos completos, não apenas o frete marítimo.",
+  "scope": "Confirme o que está incluído na origem, frete marítimo, operações no destino, tributos e entrega."
+}

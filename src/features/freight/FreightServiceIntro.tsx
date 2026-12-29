@@ -24,7 +24,7 @@ export function FreightServiceBreadcrumb({ locale, current, parent }: {
 }
 
 export function FreightServiceIntro({ locale, breadcrumb, eyebrow, title, subtitle, actions, detail, chapters }: {
-  locale: Language | 'th';
+  locale: Language | 'th' | 'vi' | 'ja' | 'ko';
   breadcrumb: ReactNode;
   eyebrow: ReactNode;
   title: string;

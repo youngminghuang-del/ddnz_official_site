@@ -1,0 +1,93 @@
+{
+  "home": "Trang chủ",
+  "sea": "Vận tải biển",
+  "crumb": "Hàng lẻ LCL",
+  "title": "Gửi hàng lẻ đường biển (LCL) từ Trung Quốc",
+  "intro": "Bạn cần gom vài thùng hàng hoặc vài pallet từ nhiều nhà máy? Hãy cho biết địa điểm lấy từng lô và nơi nhận hàng để so sánh chi phí nhận tại cảng với giao tận kho.",
+  "quote": "Yêu cầu báo giá LCL",
+  "fitNav": "Trước khi đặt chỗ",
+  "costNav": "Thể tích và chi phí",
+  "photoNav": "Ảnh đóng hàng",
+  "errorNav": "Lỗi xếp hàng",
+  "fitTitle": "Khi nào nên gửi hàng lẻ LCL?",
+  "costsTitle": "Cách so sánh hai báo giá LCL",
+  "cover": "Thùng carton và bao hàng trong cùng một container",
+  "volume": "Thể tích của 10 thùng",
+  "dimensions": "Mỗi thùng 60 × 40 × 50 cm",
+  "note": "Đây là thể tích trước khi lên pallet. Đo lại cả kiện, tính cả đế pallet và phần nhô ra, rồi xác nhận trọng lượng cả bì và mức phí tối thiểu cho mỗi lô.",
+  "stages": [
+    [
+      "Lấy hàng tại Trung Quốc",
+      "Kiểm tra phí lấy hàng tại từng nhà máy, nhập kho, gom hàng và khai báo hải quan xuất khẩu."
+    ],
+    [
+      "Cước biển",
+      "So sánh cùng cảng đi và cảng đến. Yêu cầu ghi rõ phụ phí, số kg hoặc m³ tính cước và mức thu tối thiểu."
+    ],
+    [
+      "Nhận hàng tại điểm đến",
+      "Xác nhận bên chịu phí rút hàng, lưu kho, thông quan nhập khẩu, thuế và giao hàng tới địa chỉ nhận."
+    ]
+  ],
+  "questionsTitle": "Bạn nhận hàng ở đâu?",
+  "briefJump": "Xem thông tin cần gửi để báo giá",
+  "fit": [
+    [
+      "Nên gửi hàng lẻ hay thuê nguyên container?",
+      "Hàng ít có thể đi chung container. Nếu kiện chiếm nhiều diện tích sàn hoặc không thể xếp chồng, hãy so sánh cả giá nguyên container tới cùng địa chỉ."
+    ],
+    [
+      "Cần đo gì sau khi đóng gói?",
+      "Ghi mã kiện, số lượng, dài, rộng, cao và trọng lượng cả bì của từng loại kiện. Gửi ảnh và báo trước nếu hàng dễ vỡ, cần gia cố, chứa pin hoặc chất lỏng."
+    ],
+    [
+      "Nếu một nhà cung cấp giao muộn thì sao?",
+      "Đối chiếu ngày hàng đến kho gom với hạn chót nhận hàng. Hỏi thời điểm bắt đầu tính phí lưu kho rồi so sánh chi phí chờ với gửi riêng lô đến muộn."
+    ]
+  ],
+  "questions": [
+    [
+      "Tự lấy tại kho hàng lẻ",
+      "Xác nhận địa chỉ kho CFS, ngày có thể lấy hàng sau khi rút container, chứng từ nhận hàng, lịch hẹn và thời gian miễn phí lưu kho."
+    ],
+    [
+      "Giao tới cửa hàng hoặc kho",
+      "Cho biết mã bưu chính, giờ nhận hàng và giới hạn xe ra vào. Nếu không có xe nâng, hãy xác nhận có cần xe tải có bàn nâng và ai sẽ dỡ hàng."
+    ]
+  ],
+  "photosTitle": "Xếp chung các loại bao bì",
+  "errorsTitle": "Hai lỗi cần phát hiện trước khi xuất hàng",
+  "errorLabel": "Xếp hàng sai",
+  "open": "Xem ảnh lớn",
+  "photos": [
+    [
+      "Kiện gỗ và pallet trong lúc đóng hàng",
+      "Đối chiếu mã kiện và số lượng của từng nhà cung cấp với phiếu đóng gói."
+    ],
+    [
+      "Pallet đặt trên kiện gỗ",
+      "Hỏi nhà cung cấp tải trọng mà kiện gỗ phía dưới có thể chịu được."
+    ],
+    [
+      "Bao hàng và thùng carton xếp theo lớp",
+      "Dù có tấm ngăn giữa các lớp, vẫn cần kiểm tra tải trọng đè lên thùng bên dưới."
+    ]
+  ],
+  "errors": [
+    [
+      "Chồng hàng không đều và thùng bị móp",
+      "Kiểm tra các góc thùng và hàng bên trong trước khi thống nhất với kho kiện nào cần đóng gói lại."
+    ],
+    [
+      "Thùng bị nghiêng và lệch lớp",
+      "Kiểm tra mặt đỡ và xếp lại các thùng trước khi chất thêm hàng."
+    ]
+  ],
+  "sourcingTitle": "Bạn đang gom đơn từ nhiều nhà cung cấp?",
+  "sourcingBody": "DDNZ hỗ trợ đối chiếu mã hàng, số lượng và ngày sẵn hàng của từng đơn trước khi bàn giao cho Heaven Born vận chuyển.",
+  "sourcingLink": "Xem dịch vụ gom hàng và chuẩn bị xuất khẩu",
+  "briefTitle": "Thông tin cần gửi để báo giá LCL",
+  "brief": "Gửi tên hàng, công dụng, ảnh bao bì, số kiện, kích thước, trọng lượng cả bì và khả năng xếp chồng. Ghi rõ địa chỉ lấy hàng tại Trung Quốc, ngày sẵn hàng và cảng đến hoặc địa chỉ giao hàng.",
+  "costsIntro": "Hãy yêu cầu báo giá cho cùng lô hàng đã đóng gói, cùng nơi lấy và cùng địa chỉ giao hàng.",
+  "route": "Xem tuyến vận chuyển từ Trung Quốc về Việt Nam"
+}

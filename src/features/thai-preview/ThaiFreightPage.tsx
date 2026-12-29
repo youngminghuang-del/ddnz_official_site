@@ -1,3 +1,4 @@
+import { ArticleTip } from '../ArticleTip';
 import { ThailandShippingPrices } from '../freight/candidate-markets/ThailandShippingPrices';
 import { ThailandCases } from '../freight/candidate-markets/FreightCaseLinks';
 import MarketCalculatorLinks from '../landed-cost/MarketCalculatorLinks';
@@ -196,6 +197,7 @@ export default function ThaiFreightPage({locale='th',breadcrumbs}:{locale?:'th'|
           <SeaEvidenceGallery photos={thailandDeliveryCopy.en.photos.map(({ src }, index) => ({
             src, alt: (vi?c.photos:deliveryPhotos)[index][0], caption: (vi?c.photos:deliveryPhotos)[index][1],
           }))} />
+          {!vi && <ArticleTip topic="bangkok" />}
         </section>
         <section className="gulf-section candidate-market-guide">
           <details className="candidate-scenario-details">

@@ -1,3 +1,4 @@
+import { ArticleTip } from '../ArticleTip';
 import {vietnameseHomeLink} from '../vietnamese-preview/homeLocale';
 import { ThaiBreadcrumbs } from '../thai-preview/pageIdentity';
 import { thaiRoutes } from '../thai-preview/routes.mjs';
@@ -250,6 +251,7 @@ export default function LocalizedKitchenContent({ locale, activeAnchor = '', ini
           </article>)}
         </div>
       </section>
+      {locale === 'ar' && <div className="wrap"><ArticleTip topic="meals" /></div>}
       <KitchenManufacturing locale={chinese ? 'zh' : locale}/>
       {chinese && inquirySection}
       {chinese ? <ChineseKitchenSupport/> : <>

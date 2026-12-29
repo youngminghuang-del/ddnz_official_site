@@ -1,7 +1,7 @@
 import {customerFreightEndpoint,customerRatesAllowed,validateCustomerFreight} from './public-feed.mjs';
 import {freightLocalizations,localePrefix,localizedDestination,localizedFee,localizedExtraFee,localizedCutoff,localizedPacificPort} from '../locales/index.mjs';
 import {rateCopy,countryNamesEn,originNamesEn,routeLabelEn} from './copy.mjs';
-import {useEffect,useId,useState,type ReactNode} from 'react';
+import {useEffect,useId,useRef,useState,type ReactNode} from 'react';
 import {quoteLinkProps} from '../../../lib/quoteLinkPolicy.mjs';
 import {trackEvent} from '../../../lib/utils';
 import {sampleCountries,sampleRegions,countryNames,regionCountries,portNames,originNames,filteredRates,routeExamples,inquiryNotes,additionalOrigins,routeDescription} from './model.mjs';
@@ -102,6 +102,26 @@ export default function FreightRatePreview({context,locale,children,renderOvervi
   cachedPayload??=fetch(customerFreightEndpoint,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Customer reference unavailable');return r.json();}).then(d=>validateCustomerFreight(d)).catch(e=>{cachedPayload=undefined;throw e;});
   cachedPayload.then(d=>{if(live)setPayload(d);}).catch(()=>{});return()=>{live=false;};
  },[allowed]);
+ // The rates table expands above the article after native fragment navigation.
+ const followReading = useRef(false);
+ useEffect(() => {
+  if (!allowed || window.location.hash !== '#related-reading') return;
+  if (payload) {
+   if (followReading.current) {
+    const target = document.getElementById('related-reading');
+    if (target && target.getBoundingClientRect().top >= window.innerHeight) {
+     target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+   }
+   followReading.current = false;
+   return;
+  }
+  followReading.current = true;
+  const cancel = () => { followReading.current = false; };
+  const events = ['wheel', 'touchstart', 'keydown', 'pointerdown', 'hashchange'];
+  events.forEach(event => window.addEventListener(event, cancel, { passive: true }));
+  return () => events.forEach(event => window.removeEventListener(event, cancel));
+ }, [allowed, payload]);
  useEffect(()=>{if(payload&&window.location.hash==='#freight-rates')document.getElementById('freight-rates')?.scrollIntoView({block:'start'});},[payload]);
  if(!allowed||!payload)return <>{renderOverview?.(null)}{children}</>;
  return <>{renderOverview?.(payload)}<Rates key={context+locale} payload={payload} context={context} locale={locale} presentation={presentation}/>{children&&<details className="frp-existing"><summary>{(presentation?.copy ?? rateCopy[locale]).original}</summary>{children}</details>}</>;

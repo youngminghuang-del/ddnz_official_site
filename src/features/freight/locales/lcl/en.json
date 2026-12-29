@@ -1,0 +1,93 @@
+{
+  "home": "Home",
+  "sea": "Sea freight",
+  "crumb": "LCL shipping",
+  "title": "LCL shipping from China",
+  "intro": "Shipping a few cartons or pallets from several factories? Share the pickup locations and tell us whether you’ll collect the cargo at destination or need delivery to your warehouse.",
+  "quote": "Request an LCL quote",
+  "fitNav": "Before booking",
+  "costNav": "Volume and costs",
+  "photoNav": "Loading photos",
+  "errorNav": "Loading mistakes",
+  "fitTitle": "Is LCL right for your shipment?",
+  "costsTitle": "How to compare two LCL quotes",
+  "cover": "Cartons and bags sharing a container",
+  "volume": "Volume of 10 cartons",
+  "dimensions": "60 × 40 × 50 cm each",
+  "note": "This is the volume before palletizing. Measure the loaded pallet including the base and any overhang, then confirm gross weight and the minimum charge per shipment.",
+  "stages": [
+    [
+      "Pickup in China",
+      "Check whether the price covers collection at each factory, warehouse receiving, consolidation and export clearance."
+    ],
+    [
+      "Ocean freight",
+      "Match the ports and compare the freight rate, surcharges, chargeable weight or volume and minimum charge."
+    ],
+    [
+      "Destination and delivery",
+      "Find out who pays for unpacking the container, storage, import clearance, taxes and delivery to your address."
+    ]
+  ],
+  "questionsTitle": "Who will take delivery?",
+  "briefJump": "See what to send for a quote",
+  "fit": [
+    [
+      "When should I compare LCL with a full container?",
+      "LCL lets you share space with other shipments. If your cargo takes up a lot of floor space or cannot be stacked, compare both options through to the same delivery address."
+    ],
+    [
+      "What does the warehouse need to know?",
+      "Send the outer dimensions, gross weight and photos of each package. Flag fragile, oversized or non-stackable pieces. Check acceptance for batteries or liquids before booking."
+    ],
+    [
+      "What if one supplier is running late?",
+      "Compare each supplier’s warehouse arrival date with the receiving cutoff. Ask when storage starts accruing and what it would cost to ship the late batch separately."
+    ]
+  ],
+  "questions": [
+    [
+      "Collecting at the destination warehouse",
+      "Confirm the warehouse address, release documents, pickup appointment and free storage period. Ask when the cargo will actually be available after the vessel arrives."
+    ],
+    [
+      "Delivery to a shop or warehouse",
+      "Share the postcode, access restrictions and receiving hours. If there is no forklift, check who unloads the truck and whether a liftgate is included."
+    ]
+  ],
+  "photosTitle": "How different packages share a container",
+  "errorsTitle": "Two loading problems to catch before departure",
+  "errorLabel": "Incorrect loading",
+  "open": "View full photo",
+  "photos": [
+    [
+      "Crates and pallets during loading",
+      "Check shipping marks, counts and visible damage against each supplier’s packing list."
+    ],
+    [
+      "Pallets stacked above wooden crates",
+      "Ask the supplier how much weight the crates can support before stacking cargo on top."
+    ],
+    [
+      "Bags and cartons in separate layers",
+      "Sheets separate the layers. Check the weight on the bottom cartons before adding more cargo."
+    ]
+  ],
+  "errors": [
+    [
+      "Uneven stacks and crushed cartons",
+      "Inspect the corners and contents of damaged cartons. Agree with the warehouse which packages need repacking."
+    ],
+    [
+      "Leaning cartons and shifted layers",
+      "Ask the warehouse to check support under the stack and realign the cartons before loading more."
+    ]
+  ],
+  "sourcingTitle": "Still coordinating several suppliers?",
+  "sourcingBody": "DDNZ can reconcile quantities, item references and ready dates with each factory before handing the shipment to Heaven Born for transport.",
+  "sourcingLink": "See how we consolidate orders for export",
+  "briefTitle": "What to send for an LCL quote",
+  "brief": "Send the product name and use, packing photos, package count, dimensions, gross weight and stacking limits. Include each pickup address in China, the ready dates and the destination port or delivery address.",
+  "costsIntro": "Use the same packed cargo, pickup points and delivery address. Check which charges each offer includes before comparing totals.",
+  "unload": "Check unloading arrangements for an LCL warehouse delivery"
+}
