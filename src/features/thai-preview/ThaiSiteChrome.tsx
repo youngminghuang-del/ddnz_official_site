@@ -109,7 +109,7 @@ export function ThaiSiteHeader({ page, articleAlternates }: ThaiChromeProps) {
       <div className="mx-auto grid max-w-2xl gap-1">
         {siteLinks.map(({ href, label }) => <a key={href} href={href} onClick={home ? () => setOpenMenu(null) : undefined} aria-current={page === href ? 'page' : undefined}
           className="rounded-lg px-3 py-3 font-semibold hover:bg-[var(--ddnz-purple-soft)] aria-[current=page]:bg-[var(--ddnz-purple-soft)]">{label}</a>)}
-        <LocalizedFreightDestinationMenu language="th" />
+        <LocalizedFreightDestinationMenu prerender={home && typeof document === 'undefined'} language="th" />
         <a href={thaiRoutes.quote} className={`inline-flex ${quoteClass}`}>{quoteLabel}</a>
       </div>
     </nav>
@@ -123,7 +123,7 @@ export function ThaiSiteHeader({ page, articleAlternates }: ThaiChromeProps) {
         <nav aria-label="เมนูหลัก" className="hidden items-center gap-1 xl:flex 2xl:gap-3">
           {siteLinks.map(({ href, label }) => <a key={href} href={href} aria-current={page === href ? 'page' : undefined}
             className="rounded-lg px-2 py-2 text-sm font-semibold text-[var(--ddnz-ink)] hover:text-[var(--ddnz-purple-strong)] aria-[current=page]:bg-[var(--ddnz-purple-soft)]">{label}</a>)}
-          <LocalizedFreightDestinationMenu language="th" desktop />
+          <LocalizedFreightDestinationMenu prerender={home && typeof document === 'undefined'} language="th" desktop />
         </nav>
         <div className="flex shrink-0 items-center gap-1 xl:gap-3">
           <div className="relative">

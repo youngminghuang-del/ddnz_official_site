@@ -23,7 +23,9 @@ import './styles/ddnz-refinement.css';
 installQuoteLinkHandoff();
 
 const root = document.getElementById('root')!;
-const mount = () => {
+// The generated homepage owns the active navigation until the visitor closes it.
+type HomeWindow = Window & { ddnzHomeReady?: (render: () => void) => void };
+const render = () => {
   const listing = getEarlyListing();
   const focus = document.activeElement;
   if (listing && focus instanceof HTMLElement && listing.panel.contains(focus)) listing.focused = focus;
@@ -33,10 +35,19 @@ const mount = () => {
     </StrictMode>,
   );
 };
+const mount = () => {
+  const ready = (window as HomeWindow).ddnzHomeReady;
+  if (ready) ready(render);
+  else render();
+};
 const preparation = root.querySelector('main') && preparePrerenderedRoute(location.pathname);
 if (preparation) {
   void preparation.then(mount, error => {
     // Keep the generated article links usable if the Insights controls cannot load.
+    if (root.querySelector('[data-early-home]')) {
+      console.error('Home bundle unavailable. Keeping the static navigation.', error);
+      return;
+    }
     if (root.querySelector('[data-insights-list]')) {
       console.error('Insights controls could not be initialized.', error);
       return;

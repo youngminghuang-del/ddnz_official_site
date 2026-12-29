@@ -15,7 +15,7 @@ import { usLaneUi } from '../features/freight/us-lanes/usLaneUi';
 
 const linkClass = 'block min-h-11 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-[var(--ddnz-purple-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ddnz-purple)]';
 
-export default function FreightDestinationDirectory({ language, onNavigate }: { language: FreightDirectoryLanguage; onNavigate?: () => void }) {
+export default function FreightDestinationDirectory({ language, onNavigate, prerender = false }: { prerender?: boolean; language: FreightDirectoryLanguage; onNavigate?: () => void }) {
   const [expanded, setExpanded] = useState<string | null>(null);
   const instanceId = useId();
   const native = useEastAsiaHomepage();
@@ -61,10 +61,10 @@ export default function FreightDestinationDirectory({ language, onNavigate }: { 
         <div id={panelId} hidden={!open} className="ms-3 mb-2 border-s border-slate-200 ps-2">
           {overviewHref && renderLink(overviewHref, <>{overviewLabel} <span aria-hidden="true">↗</span></>,
             `${overviewLabel} · ${region}`)}
-          {open && <div className={countries.length > 5 ? 'grid grid-cols-2 gap-x-1 [overflow-wrap:anywhere]' : undefined}>
+          {(open || prerender) && <div className={countries.length > 5 ? 'grid grid-cols-2 gap-x-1 [overflow-wrap:anywhere]' : undefined}>
             {countries.map(({ href, iso }) => renderLink(href, names.of(iso)))}
           </div>}
-          {open && group.id === 'north-america' &&
+          {(open || prerender) && group.id === 'north-america' &&
             <div className="mt-1 border-t border-slate-200 pt-2" data-us-lane-directory>
               <p className="px-3 text-xs font-semibold text-slate-600">{native ? eastAsiaHomeNav[native.locale].usLanes : usLaneUi[language].usRoutes}</p>
               {getUsLaneNav(language).map(({ href, label }) => native ? renderLink(eastAsiaHomePath(native.locale,href),native.labelFor(href) ?? label) : renderLink(href,label))}
@@ -80,7 +80,8 @@ export const localizedFreightDirectoryLabels = {
   vi: 'Điểm đến vận chuyển',
 };
 
-export function LocalizedFreightDestinationMenu({ language, desktop = false, featuredLink }: {
+export function LocalizedFreightDestinationMenu({ language, desktop = false, featuredLink, prerender }: {
+  prerender?: boolean;
   language: 'th' | 'vi';
   desktop?: boolean;
   featuredLink?: { href: string; label: string };
@@ -104,7 +105,7 @@ export function LocalizedFreightDestinationMenu({ language, desktop = false, fea
       : 'ms-3 border-s border-slate-200 ps-2'}>
       <DdpMenu locale={language} />
       {featuredLink && <a className={linkClass} href={featuredLink.href} data-native-navigation>{featuredLink.label}</a>}
-      <FreightDestinationDirectory language={language}/>
+      <FreightDestinationDirectory language={language} prerender={prerender}/>
     </div>
   </details>;
 }

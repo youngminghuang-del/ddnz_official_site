@@ -25,7 +25,7 @@ import { chicagoLocaleFor, chicagoLocales, chicagoLocalPath } from './features/f
 import { lanePaths, usLaneLocales, usLaneRoute, usLocalePath } from './features/freight/us-lanes/routes.mjs';
 const UsLanePage = preparablePage(() => import('./features/freight/us-lanes/UsLanePage'));
 const ChicagoWarehousePage = preparablePage(() => import('./features/freight/candidate-markets/ChicagoWarehousePreview'));
-const Home = lazy(() => import('./pages/Home'));
+const Home = preparablePage(() => import('./pages/Home'));
 const NewMarketFreightPage = preparablePage(() => import('./features/freight/new-markets/NewMarketFreightPage'));
 const EcuadorFreightPage = preparablePage(() => import('./features/freight/EcuadorFreightPage'));
 
@@ -488,6 +488,8 @@ function GlobalConversionTracker() {
 // Keep the generated HTML in place until the initial route can render synchronously.
 export function preparePrerenderedRoute(pathname: string) {
   const route = pathname.replace(/\/+$/, '');
+  // Do not replace the rendered home with a loading screen while its chunk is in flight.
+  if (/^(?:\/(?:zh-cn|es|ar|ru|fr|pt|tr))?$/.test(route)) return Home.prepare();
   if (eastAsiaSiteRoute(route)) return EastAsiaSitePage.prepare();
   if (eastAsiaNativeRoute(route)) return EastAsiaNativePage.prepare();
   if (chicagoLocaleFor(route)) return ChicagoWarehousePage.prepare();
