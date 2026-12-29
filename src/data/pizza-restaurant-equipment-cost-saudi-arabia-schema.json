@@ -1,0 +1,207 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/blog/pizza-restaurant-equipment-cost-saudi-arabia/#webpage",
+      "name": "How Much Does Pizza Restaurant Equipment from China Cost in Saudi Arabia?",
+      "inLanguage": "en",
+      "description": "Compare China equipment prices for a Riyadh pizza shop. Add sea freight and installation, check oven output and size your dough mixer before you buy.",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/blog/pizza-restaurant-equipment-cost-saudi-arabia/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/blog/pizza-restaurant-equipment-cost-saudi-arabia/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/pizza-restaurant-equipment-cost-saudi-arabia/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/blog/pizza-restaurant-equipment-cost-saudi-arabia/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Huang Matthew"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/blog/pizza-restaurant-equipment-cost-saudi-arabia/#article",
+      "headline": "How Much Does Pizza Restaurant Equipment from China Cost in Saudi Arabia?",
+      "alternativeHeadline": "A Riyadh takeaway needs to serve 20 pizzas in half an hour. Here’s what four machines cost on paper and how to compare the installed price with a local offer.",
+      "inLanguage": "en",
+      "description": "Compare China equipment prices for a Riyadh pizza shop. Add sea freight and installation, check oven output and size your dough mixer before you buy.",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/pizza-restaurant-equipment-cost-saudi-arabia/#webpage"
+      },
+      "citation": [
+        "https://boynekitchen.en.made-in-china.com/product/ZdgahoEJnkcv/China-Commercial-One-Deck-Electric-Pizza-Baking-Oven-with-Stone.html",
+        "https://www.chinamoney.com.cn/chinese/ccprnoticecontent/index.html?searchDate=2026-12-29",
+        "https://www.se.com.sa/-/media/DAD1209B0CFB41529FF0F8FB71B3EAED.ashx#page=7",
+        "https://zatca.gov.sa/en/eServices/Pages/eServices-220.aspx",
+        "https://saber.sa/home/ImportersSPCertificateComercial?culture=en-US",
+        "https://famagsrl.it/en/impastatrici/im-20_400/"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/blog/pizza-restaurant-equipment-cost-saudi-arabia/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/pizza-restaurant-equipment-cost-saudi-arabia/#image-mixer"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/pizza-restaurant-equipment-cost-saudi-arabia/#image-fridge"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/pizza-restaurant-equipment-cost-saudi-arabia/#image-bench"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/blog/pizza-restaurant-equipment-cost-saudi-arabia/",
+      "datePublished": "2026-12-29T20:53:07+08:00",
+      "dateModified": "2026-12-29T20:53:07+08:00"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/blog/pizza-restaurant-equipment-cost-saudi-arabia/#comparison-1",
+      "name": "How much do the oven, mixer and refrigeration cost?",
+      "numberOfItems": 4,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "H20 spiral mixer",
+          "description": "CNY 3,450.00 · The listed 220 V, 50 Hz version includes a wooden frame. Request a price for a suitable 60 Hz version.",
+          "url": "https://www.ddnzglobal.com/blog/pizza-restaurant-equipment-cost-saudi-arabia/#comparison-1-row-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "GN650TNPro upright fridge",
+          "description": "CNY 4,534.41 · Check how many of your covered dough boxes fit on the shelves of this 566 L cabinet.",
+          "url": "https://www.ddnzglobal.com/blog/pizza-restaurant-equipment-cost-saudi-arabia/#comparison-1-row-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "GNT2MTNPro refrigerated bench",
+          "description": "CNY 3,170.91 · Allow 1,308 × 700 mm of floor space plus clearances. Price the chilled topping rail separately.",
+          "url": "https://www.ddnzglobal.com/blog/pizza-restaurant-equipment-cost-saudi-arabia/#comparison-1-row-3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Boyne BY-DBS-1C oven",
+          "description": "USD 390–490 · The seller lists 380 V and 4.2 kW. Confirm the electrical version and test your pizza size.",
+          "url": "https://www.ddnzglobal.com/blog/pizza-restaurant-equipment-cost-saudi-arabia/#comparison-1-row-4"
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/pizza-restaurant-equipment-cost-saudi-arabia/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/pizza-restaurant-equipment-cost-saudi-arabia/dough-balls.jpg",
+      "description": "Six pizza dough balls resting in a rectangular proofing box.",
+      "creditText": "Hitze-und-teig",
+      "creator": {
+        "@type": "Person",
+        "name": "Hitze-und-teig"
+      },
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 960,
+      "height": 826,
+      "url": "https://www.ddnzglobal.com/images/posts/pizza-restaurant-equipment-cost-saudi-arabia/dough-balls.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/pizza-restaurant-equipment-cost-saudi-arabia/#image-mixer",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/pizza-restaurant-equipment-cost-saudi-arabia/spiral-mixer.webp",
+      "description": "DDNZ H20 spiral mixer with a stainless steel bowl and wire guard.",
+      "creditText": "DDNZ Global",
+      "width": 627,
+      "height": 627,
+      "url": "https://www.ddnzglobal.com/images/posts/pizza-restaurant-equipment-cost-saudi-arabia/spiral-mixer.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/pizza-restaurant-equipment-cost-saudi-arabia/#image-fridge",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/pizza-restaurant-equipment-cost-saudi-arabia/fridge.webp",
+      "description": "GN650TNPro upright refrigerator with 730 × 870 mm footprint and 2,010 mm height.",
+      "creditText": "DDNZ Global",
+      "width": 452,
+      "height": 700,
+      "url": "https://www.ddnzglobal.com/images/posts/pizza-restaurant-equipment-cost-saudi-arabia/fridge.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/pizza-restaurant-equipment-cost-saudi-arabia/#image-bench",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/pizza-restaurant-equipment-cost-saudi-arabia/bench.webp",
+      "description": "GNT2MTNPro two-door refrigerated workbench with a flat top, 1,308 mm wide.",
+      "creditText": "DDNZ Global",
+      "width": 900,
+      "height": 619,
+      "url": "https://www.ddnzglobal.com/images/posts/pizza-restaurant-equipment-cost-saudi-arabia/bench.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/blog/pizza-restaurant-equipment-cost-saudi-arabia/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I buy just one oven?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Boyne lists a minimum of one for this model. Confirm the minimum for your electrical version and compare the cost delivered to the shop with a local unit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the equipment subtotal cover a complete kitchen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It covers four machines. Allow separately for the topping rail, washing area, extraction, small tools, freight, import costs and installation unless your quote explicitly includes them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the shop already has refrigeration?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Send the model labels, shelf dimensions and photos of the door swing. Check the fit with loaded dough boxes before taking a replacement fridge off the list."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/blog/pizza-restaurant-equipment-cost-saudi-arabia/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ddnzglobal.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How Much Does Pizza Restaurant Equipment from China Cost in Saudi Arabia?",
+          "item": "https://www.ddnzglobal.com/blog/pizza-restaurant-equipment-cost-saudi-arabia/"
+        }
+      ]
+    }
+  ]
+}

@@ -1223,6 +1223,32 @@
         "image-rack": "",
         "image-oven": ""
       }
+    },
+    {
+      "slug": "pizza-restaurant-equipment-cost-saudi-arabia",
+      "canonical": "https://www.ddnzglobal.com/blog/pizza-restaurant-equipment-cost-saudi-arabia/",
+      "language": "en",
+      "notion_page_id": "445eac33-2618-8123-8931-f93819789c00",
+      "release_file": "src/data/riyadhPizzaBudgetRelease.json",
+      "schema_file": "src/data/pizza-restaurant-equipment-cost-saudi-arabia-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/pizza-restaurant-equipment-cost-saudi-arabia/dough-balls.jpg",
+      "images": [
+        "/images/posts/pizza-restaurant-equipment-cost-saudi-arabia/dough-balls.jpg",
+        "/images/posts/pizza-restaurant-equipment-cost-saudi-arabia/spiral-mixer.webp",
+        "/images/posts/pizza-restaurant-equipment-cost-saudi-arabia/fridge.webp",
+        "/images/posts/pizza-restaurant-equipment-cost-saudi-arabia/bench.webp"
+      ],
+      "faq_count": 3,
+      "item_list_count": 4,
+      "image_captions": {
+        "image-cover": "",
+        "image-mixer": "",
+        "image-fridge": "",
+        "image-bench": ""
+      }
     }
   ]
 }

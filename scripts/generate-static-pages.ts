@@ -996,7 +996,9 @@ function injectSeoMeta(
     return `${completeText.trim()}…`;
   };
 
-  const optimizedDesc = lang === 'en' && relPath.replace(/\/+$/, '') === "blog/600x400-bakery-trays-10-tray-combi-oven"
+  const optimizedDesc = lang === 'en' && relPath.replace(/\/+$/, '') === "blog/pizza-restaurant-equipment-cost-saudi-arabia"
+    ? "Compare China equipment prices for a Riyadh pizza shop. Add sea freight and installation, check oven output and size your dough mixer before you buy."
+    : lang === 'en' && relPath.replace(/\/+$/, '') === "blog/600x400-bakery-trays-10-tray-combi-oven"
     ? "Compare Gastronorm (GN 1/1) and Euronorm (600 × 400 mm) trays, check oven runners and calculate the cost of replacing 60 pans before ordering from China."
     : lang === 'en' && relPath.replace(/\/+$/, '') === "blog/1200mm-refrigerated-cake-display-case-capacity"
     ? "Test cake board sizes and spacing with a shelf calculator. See what to measure before ordering a refrigerated cake display from China for a Sydney shop."
@@ -2423,6 +2425,8 @@ function run() {
               computedTitle = seoTitleOverrides["/blog/1200mm-refrigerated-cake-display-case-capacity/"];
             } else if (post.slug === "600x400-bakery-trays-10-tray-combi-oven") {
               computedTitle = seoTitleOverrides["/blog/600x400-bakery-trays-10-tray-combi-oven/"];
+            } else if (post.slug === "pizza-restaurant-equipment-cost-saudi-arabia") {
+              computedTitle = seoTitleOverrides["/blog/pizza-restaurant-equipment-cost-saudi-arabia/"];
             } else if (post.slug === "foshan-wood-furniture-shipping-sydney-documents") {
               computedTitle = seoTitleOverrides["/blog/foshan-wood-furniture-shipping-sydney-documents/"];
             } else if (post.slug === "dongguan-humen-womenswear-thailand-lcl-named-importer") {
