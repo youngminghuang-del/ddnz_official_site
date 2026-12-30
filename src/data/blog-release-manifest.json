@@ -1249,6 +1249,28 @@
         "image-fridge": "",
         "image-bench": ""
       }
+    },
+    {
+      "slug": "chattogram-port-fcl-storage-charges-january-2027",
+      "canonical": "https://www.ddnzglobal.com/blog/chattogram-port-fcl-storage-charges-january-2027/",
+      "language": "en",
+      "notion_page_id": "446eac33-2618-81e3-bb10-da17cc2a0369",
+      "release_file": "src/data/chattogramFclRelease.json",
+      "schema_file": "src/data/chattogram-port-fcl-storage-charges-january-2027-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/chattogram-port-fcl-storage-charges-january-2027/chittagong-container-stacks.jpg",
+      "images": [
+        "/images/posts/chattogram-port-fcl-storage-charges-january-2027/chittagong-container-stacks.jpg",
+        "/images/posts/chattogram-port-fcl-storage-charges-january-2027/patenga-chattogram-pjhubs-07.webp"
+      ],
+      "faq_count": 3,
+      "item_list_count": 3,
+      "image_captions": {
+        "image-cover": "File photo · Chattogram Port, April 2015",
+        "image-coast": "Off Patenga, Chattogram · PJHubs"
+      }
     }
   ]
 }

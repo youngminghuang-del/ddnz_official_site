@@ -996,7 +996,9 @@ function injectSeoMeta(
     return `${completeText.trim()}…`;
   };
 
-  const optimizedDesc = lang === 'en' && relPath.replace(/\/+$/, '') === "blog/pizza-restaurant-equipment-cost-saudi-arabia"
+  const optimizedDesc = lang === 'en' && relPath.replace(/\/+$/, '') === "blog/chattogram-port-fcl-storage-charges-january-2027"
+    ? "Importing from China to Bangladesh? Check whether 14 free days cover Chattogram port rent, compare sailings and plan delivery before your factory needs the goods."
+    : lang === 'en' && relPath.replace(/\/+$/, '') === "blog/pizza-restaurant-equipment-cost-saudi-arabia"
     ? "Compare China equipment prices for a Riyadh pizza shop. Add sea freight and installation, check oven output and size your dough mixer before you buy."
     : lang === 'en' && relPath.replace(/\/+$/, '') === "blog/600x400-bakery-trays-10-tray-combi-oven"
     ? "Compare Gastronorm (GN 1/1) and Euronorm (600 × 400 mm) trays, check oven runners and calculate the cost of replacing 60 pans before ordering from China."
@@ -2427,6 +2429,8 @@ function run() {
               computedTitle = seoTitleOverrides["/blog/600x400-bakery-trays-10-tray-combi-oven/"];
             } else if (post.slug === "pizza-restaurant-equipment-cost-saudi-arabia") {
               computedTitle = seoTitleOverrides["/blog/pizza-restaurant-equipment-cost-saudi-arabia/"];
+            } else if (post.slug === "chattogram-port-fcl-storage-charges-january-2027") {
+              computedTitle = seoTitleOverrides["/blog/chattogram-port-fcl-storage-charges-january-2027/"];
             } else if (post.slug === "foshan-wood-furniture-shipping-sydney-documents") {
               computedTitle = seoTitleOverrides["/blog/foshan-wood-furniture-shipping-sydney-documents/"];
             } else if (post.slug === "dongguan-humen-womenswear-thailand-lcl-named-importer") {

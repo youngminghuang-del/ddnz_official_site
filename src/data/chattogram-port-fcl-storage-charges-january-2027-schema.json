@@ -1,0 +1,179 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/blog/chattogram-port-fcl-storage-charges-january-2027/#webpage",
+      "name": "Shipping from China to Bangladesh? Do 14 free days cover Chattogram port rent?",
+      "inLanguage": "en",
+      "description": "Importing from China to Bangladesh? Check whether 14 free days cover Chattogram port rent, compare sailings and plan delivery before your factory needs the goods.",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/blog/chattogram-port-fcl-storage-charges-january-2027/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/blog/chattogram-port-fcl-storage-charges-january-2027/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/chattogram-port-fcl-storage-charges-january-2027/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/blog/chattogram-port-fcl-storage-charges-january-2027/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Huang Matthew"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/blog/chattogram-port-fcl-storage-charges-january-2027/#article",
+      "headline": "Shipping from China to Bangladesh? Do 14 free days cover Chattogram port rent?",
+      "alternativeHeadline": "30 December 2026 · Chattogram Port may charge extra rent on import FCLs from 1 January. Before you book, check exactly what those 14 days cover.",
+      "inLanguage": "en",
+      "description": "Importing from China to Bangladesh? Check whether 14 free days cover Chattogram port rent, compare sailings and plan delivery before your factory needs the goods.",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/chattogram-port-fcl-storage-charges-january-2027/#webpage"
+      },
+      "citation": [
+        "https://www.tbsnews.net/bangladesh/ctg-port-congestion-threatens-vessel-surcharges-yard-occupancy-reaches-80-1644431",
+        "https://www.bssnews.net/business/460944",
+        "https://www.bssnews.net/business/447529",
+        "https://www.maersk.com/local-information/imea/bangladesh/import",
+        "https://bangladeshcustoms.gov.bd/procedures/p_import"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/blog/chattogram-port-fcl-storage-charges-january-2027/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/chattogram-port-fcl-storage-charges-january-2027/#image-coast"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/blog/chattogram-port-fcl-storage-charges-january-2027/",
+      "datePublished": "2026-12-30T09:42:10+08:00",
+      "dateModified": "2026-12-30T09:42:10+08:00"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/blog/chattogram-port-fcl-storage-charges-january-2027/#comparison-1",
+      "name": "What should I get in writing before the goods leave China?",
+      "numberOfItems": 3,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Chinese supplier",
+          "description": "Cargo-ready date, draft commercial invoice, packing list and who will arrange bill of lading (B/L) release. · Your C&F agent can flag a mismatch in the consignee name or package count while the supplier can still correct it.",
+          "url": "https://www.ddnzglobal.com/blog/chattogram-port-fcl-storage-charges-january-2027/#comparison-1-row-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Forwarder or shipping agent",
+          "description": "Cut-off, expected arrival, any transhipment, local charges and what starts and ends the line’s free time. · Two quotes can both say “14 days free” and cover different periods.",
+          "url": "https://www.ddnzglobal.com/blog/chattogram-port-fcl-storage-charges-january-2027/#comparison-1-row-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "C&F agent in Bangladesh",
+          "description": "Where you’ll take delivery, what’s missing for the Bill of Entry and which yard’s rent applies. · You can budget for the actual collection point and arrange transport to your factory or godown.",
+          "url": "https://www.ddnzglobal.com/blog/chattogram-port-fcl-storage-charges-january-2027/#comparison-1-row-3"
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/chattogram-port-fcl-storage-charges-january-2027/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/chattogram-port-fcl-storage-charges-january-2027/chittagong-container-stacks.jpg",
+      "description": "A tractor and skeletal trailer alongside stacked containers at Chattogram Port",
+      "creditText": "Moheen Reeyad",
+      "creator": {
+        "@type": "Person",
+        "name": "Moheen Reeyad"
+      },
+      "isBasedOn": "https://commons.wikimedia.org/wiki/File:Stacking_Intermodal_container_in_Port_of_Chittagong_%2814%29.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1280,
+      "height": 851,
+      "url": "https://www.ddnzglobal.com/images/posts/chattogram-port-fcl-storage-charges-january-2027/chittagong-container-stacks.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/chattogram-port-fcl-storage-charges-january-2027/#image-coast",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/chattogram-port-fcl-storage-charges-january-2027/patenga-chattogram-pjhubs-07.webp",
+      "description": "A small boat on the shore near Patenga, with cargo vessels offshore at Chattogram",
+      "creditText": "PJHubs",
+      "creator": {
+        "@type": "Person",
+        "name": "PJHubs"
+      },
+      "isBasedOn": "https://www.xiaohongshu.com/explore/6b27cbe800000000130078da",
+      "width": 1080,
+      "height": 1440,
+      "url": "https://www.ddnzglobal.com/images/posts/chattogram-port-fcl-storage-charges-january-2027/patenga-chattogram-pjhubs-07.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/blog/chattogram-port-fcl-storage-charges-january-2027/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should I allow for four times the usual rent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bangladesh Sangbad Sangstha reported in November that the suspension of fourfold charges would run through 28 February 2027. As of 30 December, we couldn’t verify a new CPA notice changing that arrangement or confirming the January rates. Ask your agent to identify the applicable rate slab before accepting a fourfold estimate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "My box has gone to a private ICD. Whose rates apply?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask your C&F agent to name the inland container depot (ICD) and get its rent-free dates and tariff in writing. Check which charges, if any, accrued at the port before transfer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the warning cover less-than-container-load (LCL) cargo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The warning specifies import FCLs. If you’re sharing a container, ask your consolidator when your goods will be ready after unpacking and when the warehouse starts charging rent."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/blog/chattogram-port-fcl-storage-charges-january-2027/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ddnzglobal.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Shipping from China to Bangladesh? Do 14 free days cover Chattogram port rent?",
+          "item": "https://www.ddnzglobal.com/blog/chattogram-port-fcl-storage-charges-january-2027/"
+        }
+      ]
+    }
+  ]
+}
