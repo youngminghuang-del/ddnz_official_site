@@ -996,7 +996,9 @@ function injectSeoMeta(
     return `${completeText.trim()}…`;
   };
 
-  const optimizedDesc = lang === 'en' && relPath.replace(/\/+$/, '') === "blog/fried-chicken-shop-equipment-cost-china"
+  const optimizedDesc = lang === 'en' && relPath.replace(/\/+$/, '') === "blog/top-10-fast-food-equipment-suppliers-china"
+    ? "Compare 10 suppliers in China for a fried chicken or burger shop. See who to ask about breading, frying, holding and prep, with a sample quote request."
+    : lang === 'en' && relPath.replace(/\/+$/, '') === "blog/fried-chicken-shop-equipment-cost-china"
     ? "Plan a fried chicken shop in Riyadh. See China equipment prices, compare open and pressure fryers and check your installed cost against a local quote."
     : lang === 'en' && relPath.replace(/\/+$/, '') === "blog/chattogram-port-fcl-storage-charges-january-2027"
     ? "Importing from China to Bangladesh? Check whether 14 free days cover Chattogram port rent, compare sailings and plan delivery before your factory needs the goods."
@@ -2435,6 +2437,8 @@ function run() {
               computedTitle = seoTitleOverrides["/blog/chattogram-port-fcl-storage-charges-january-2027/"];
             } else if (post.slug === "fried-chicken-shop-equipment-cost-china") {
               computedTitle = seoTitleOverrides["/blog/fried-chicken-shop-equipment-cost-china/"];
+            } else if (post.slug === "top-10-fast-food-equipment-suppliers-china") {
+              computedTitle = seoTitleOverrides["/blog/top-10-fast-food-equipment-suppliers-china/"];
             } else if (post.slug === "foshan-wood-furniture-shipping-sydney-documents") {
               computedTitle = seoTitleOverrides["/blog/foshan-wood-furniture-shipping-sydney-documents/"];
             } else if (post.slug === "dongguan-humen-womenswear-thailand-lcl-named-importer") {

@@ -1303,6 +1303,40 @@
         "image-twin": "",
         "image-single": ""
       }
+    },
+    {
+      "slug": "top-10-fast-food-equipment-suppliers-china",
+      "canonical": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/",
+      "language": "en",
+      "notion_page_id": "447eac33-2618-8138-801c-ec744f566194",
+      "release_file": "src/data/fastFoodSuppliersRelease.json",
+      "schema_file": "src/data/top-10-fast-food-equipment-suppliers-china-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/top-10-fast-food-equipment-suppliers-china/fries-basket-rack.jpg",
+      "images": [
+        "/images/posts/top-10-fast-food-equipment-suppliers-china/fries-basket-rack.jpg",
+        "/images/posts/top-10-fast-food-equipment-suppliers-china/zh-102v-twin-tank-fryer.webp",
+        "/images/posts/top-10-fast-food-equipment-suppliers-china/zh-818-electric-flat-griddle.webp",
+        "/images/posts/top-10-fast-food-equipment-suppliers-china/kitchen-pass.jpg",
+        "/images/posts/top-10-fast-food-equipment-suppliers-china/burger-griddle.jpg",
+        "/images/posts/top-10-fast-food-equipment-suppliers-china/bench.webp",
+        "/images/posts/top-10-fast-food-equipment-suppliers-china/gastronorm-pans.jpg",
+        "/images/posts/top-10-fast-food-equipment-suppliers-china/fry-line.jpg"
+      ],
+      "faq_count": 3,
+      "item_list_count": 10,
+      "image_captions": {
+        "image-cover": "",
+        "image-fryer": "",
+        "image-flat-top": "",
+        "image-pass": "",
+        "image-griddle": "",
+        "image-counter": "",
+        "image-pans": "",
+        "image-line": ""
+      }
     }
   ]
 }

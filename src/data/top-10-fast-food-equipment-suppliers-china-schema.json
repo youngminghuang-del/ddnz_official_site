@@ -1,0 +1,325 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#webpage",
+      "name": "Top 10 Fast Food Equipment Suppliers in China for Chicken and Burger Shops",
+      "inLanguage": "en",
+      "description": "Compare 10 suppliers in China for a fried chicken or burger shop. See who to ask about breading, frying, holding and prep, with a sample quote request.",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Huang Matthew"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#article",
+      "headline": "Top 10 Fast Food Equipment Suppliers in China for Chicken and Burger Shops",
+      "alternativeHeadline": "Opening a takeaway? Pick two companies to quote the kitchen and a third to price the station that could slow down your lunch service.",
+      "inLanguage": "en",
+      "description": "Compare 10 suppliers in China for a fried chicken or burger shop. See who to ask about breading, frying, holding and prep, with a sample quote request.",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#webpage"
+      },
+      "citation": [
+        "https://www.kinghigher.com/fast-food-kitchen.html",
+        "https://dllin.com/fast-food-equipment/",
+        "https://www.giiko.cn/",
+        "https://www.cnixchina.com/products/western/pressure/67.html",
+        "https://www.minewe.com/",
+        "https://www.cnglead.com.cn/fast-food-equipment/",
+        "https://marchef.cn/about-us/",
+        "https://www.cateringhird.com/",
+        "https://www.gdasiangroup.com/vrx1600-330-refrigerated-topping-unit-vrx-prep-chiller.html",
+        "https://www.partnerfood.cn/"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#image-fryer"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#image-flat-top"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#image-pass"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#image-griddle"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#image-counter"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#image-pans"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#image-line"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/",
+      "datePublished": "2026-12-31T12:32:02+08:00",
+      "dateModified": "2026-12-31T12:32:02+08:00"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#comparison-1",
+      "name": "Who would you ask for a quote?",
+      "numberOfItems": 10,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "01 · KingHigher",
+          "description": "A burger and chicken kitchen with a griddle, fryers and a heated pickup area · A scaled plan showing where each basket lands and how staff reach the packing bench.",
+          "url": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#comparison-1-row-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "02 · Dalin",
+          "description": "A chicken line with marinating, breading, frying and a fries station · Separate prices for each station. Mark which pieces you can drop if you already own a fryer.",
+          "url": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#comparison-1-row-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "03 · GIIKO",
+          "description": "A breading station in a tight prep area. Start with the GU-120 and GU-1220B · Two drawings with the removable bins pulled out. Can staff empty them without blocking the aisle?",
+          "url": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#comparison-1-row-3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "04 · CNIX / Shanghai Yixi",
+          "description": "A pressure fryer for a bone-in chicken menu. Look at the PFE/PFG-800 listing · The exact variant, its rating plate and a parts list for the lid seal and filter assembly.",
+          "url": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#comparison-1-row-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "05 · MIJIAGAO",
+          "description": "An open fryer for strips and a separate pressure fryer option for bone-in pieces · A timed demonstration for each product, with the weight in each load and the wait before reloading.",
+          "url": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#comparison-1-row-5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "06 · Guangzhou Glead",
+          "description": "Adding one fryer to an existing shop. The GL-8C is one catalogue starting point · A photo of the quoted unit beside its model plate, plus the baskets included in the carton.",
+          "url": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#comparison-1-row-6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "07 · MARCHEF",
+          "description": "A griddle for burgers and a chips warmer beside the fryers · The working width of the griddle and the footprint of the warmer, including the space to remove its tray.",
+          "url": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#comparison-1-row-7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "08 · Guangzhou Hird",
+          "description": "Choosing between a heated display at the counter and a warmer at the packing station · A photo from the server’s side showing the doors open, with your tray size marked.",
+          "url": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#comparison-1-row-8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "09 · GD ASIAN",
+          "description": "A chilled topping rail for assembling burgers. Check the VRX1600/330 · A pan layout, the price of the pans and lids, and the depth left on your bench for wrapping burgers.",
+          "url": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#comparison-1-row-9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "10 · Guangzhou PartnerFood",
+          "description": "Filling gaps around the cooking line with sinks, stainless tables and undercounter refrigeration · One dimensioned drawing with sink outlets, fridge door swings and the route in through the back door.",
+          "url": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#comparison-1-row-10"
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/top-10-fast-food-equipment-suppliers-china/fries-basket-rack.jpg",
+      "description": "Baskets of fries on a rack between commercial fryers under an extraction hood in Pittsburgh",
+      "creditText": "David Hoshor",
+      "creator": {
+        "@type": "Person",
+        "name": "David Hoshor"
+      },
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 1280,
+      "height": 960,
+      "url": "https://www.ddnzglobal.com/images/posts/top-10-fast-food-equipment-suppliers-china/fries-basket-rack.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#image-fryer",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/top-10-fast-food-equipment-suppliers-china/zh-102v-twin-tank-fryer.webp",
+      "description": "DDNZ ZH-102V countertop electric fryer with two covered tanks, separate controls and two front drain valves",
+      "creditText": "DDNZ Global",
+      "width": 1200,
+      "height": 900,
+      "url": "https://www.ddnzglobal.com/images/posts/top-10-fast-food-equipment-suppliers-china/zh-102v-twin-tank-fryer.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#image-flat-top",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/top-10-fast-food-equipment-suppliers-china/zh-818-electric-flat-griddle.webp",
+      "description": "DDNZ ZH-818 electric flat-top griddle with raised splash guards, a front drawer and a temperature dial",
+      "creditText": "DDNZ Global",
+      "width": 1200,
+      "height": 900,
+      "url": "https://www.ddnzglobal.com/images/posts/top-10-fast-food-equipment-suppliers-china/zh-818-electric-flat-griddle.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#image-pass",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/top-10-fast-food-equipment-suppliers-china/kitchen-pass.jpg",
+      "description": "Kitchen staff setting plates on a restaurant pass in Salem, Oregon",
+      "creditText": "Visitor7",
+      "creator": {
+        "@type": "Person",
+        "name": "Visitor7"
+      },
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 1280,
+      "height": 853,
+      "url": "https://www.ddnzglobal.com/images/posts/top-10-fast-food-equipment-suppliers-china/kitchen-pass.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#image-griddle",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/top-10-fast-food-equipment-suppliers-china/burger-griddle.jpg",
+      "description": "Patties and onions on the griddle with burger buns stacked beside the cook at White Manna in New Jersey",
+      "creditText": "Gatorfan252525",
+      "creator": {
+        "@type": "Person",
+        "name": "Gatorfan252525"
+      },
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1280,
+      "height": 960,
+      "url": "https://www.ddnzglobal.com/images/posts/top-10-fast-food-equipment-suppliers-china/burger-griddle.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#image-counter",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/top-10-fast-food-equipment-suppliers-china/bench.webp",
+      "description": "GNT2MTNPro two-door refrigerated workbench with a flat top, 1,308 mm wide.",
+      "creditText": "DDNZ Global",
+      "width": 900,
+      "height": 619,
+      "url": "https://www.ddnzglobal.com/images/posts/top-10-fast-food-equipment-suppliers-china/bench.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#image-pans",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/top-10-fast-food-equipment-suppliers-china/gastronorm-pans.jpg",
+      "description": "Stacks of stainless steel Gastronorm pans and lids on a restaurant worktop",
+      "creditText": "Diego F. Parra",
+      "creator": {
+        "@type": "Person",
+        "name": "Diego F. Parra"
+      },
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 1280,
+      "url": "https://www.ddnzglobal.com/images/posts/top-10-fast-food-equipment-suppliers-china/gastronorm-pans.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#image-line",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/top-10-fast-food-equipment-suppliers-china/fry-line.jpg",
+      "description": "A cook tending several fryers beneath a commercial extraction hood",
+      "creditText": "Krista",
+      "creator": {
+        "@type": "Person",
+        "name": "Krista"
+      },
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 1000,
+      "height": 666,
+      "url": "https://www.ddnzglobal.com/images/posts/top-10-fast-food-equipment-suppliers-china/fry-line.jpg"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I buy one of each machine?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask for a one-shop quote using standard finishes and packaging. Have the supplier list the minimum quantity separately for each model, then price logo work and printed cartons as options."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I order from several factories?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Compare the combined cost of pickups, export packing and freight with a single supplier’s delivered offer. Give one person responsibility for checking all the drawings together before production."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What spare parts should I ask for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start with the machine that would stop service if it went down. Ask for the parts diagram, exact part numbers, prices and dispatch times. Check who can fit the parts locally and what the warranty covers."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ddnzglobal.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Top 10 Fast Food Equipment Suppliers in China for Chicken and Burger Shops",
+          "item": "https://www.ddnzglobal.com/blog/top-10-fast-food-equipment-suppliers-china/"
+        }
+      ]
+    }
+  ]
+}
