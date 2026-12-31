@@ -1,0 +1,274 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ddnzglobal.com/#organization",
+      "name": "DDNZ Global Trade Co., Ltd.",
+      "url": "https://www.ddnzglobal.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#webpage",
+      "name": "How Much Does Fried Chicken Shop Equipment from China Cost?",
+      "inLanguage": "en",
+      "description": "Plan a fried chicken shop in Riyadh. See China equipment prices, compare open and pressure fryers and check your installed cost against a local quote.",
+      "breadcrumb": {
+        "@id": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#article"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#image-cover"
+      },
+      "url": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Huang Matthew"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#article",
+      "headline": "How Much Does Fried Chicken Shop Equipment from China Cost?",
+      "alternativeHeadline": "A Riyadh takeaway needs to serve 30 boxes in 15 minutes. Here’s what to buy for the first shop, what to price locally and how to compare the two offers.",
+      "inLanguage": "en",
+      "description": "Plan a fried chicken shop in Riyadh. See China equipment prices, compare open and pressure fryers and check your installed cost against a local quote.",
+      "publisher": {
+        "@id": "https://www.ddnzglobal.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#webpage"
+      },
+      "citation": [
+        "https://www.ddnzglobal.com/sourcing/commercial-kitchen-equipment-from-china/",
+        "https://www.ddnzglobal.com/sourcing/commercial-electric-fryers-from-china/",
+        "https://www.ddnzglobal.com/sourcing/restaurant-kitchen-packages-from-china/takeaway-qsr/",
+        "https://www.hennypenny.com/find-your-fryer/",
+        "https://www.hennypenny.com/fried-chicken-restaurant-equipment-guide-for-commercial-kitchens/",
+        "https://www.pitco.com/blog/why-fryer-recovery-times-are-important/",
+        "https://sfda.gov.sa/en/news/18660",
+        "https://saso.gov.sa/en/eservices/pages/details.aspx?serviceid=397"
+      ],
+      "image": [
+        {
+          "@id": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#image-cover"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#image-fridge"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#image-freezer"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#image-bench"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#image-line"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#image-twin"
+        },
+        {
+          "@id": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#image-single"
+        }
+      ],
+      "url": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/",
+      "datePublished": "2026-12-31T09:43:59+08:00",
+      "dateModified": "2026-12-31T09:43:59+08:00"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#comparison-1",
+      "name": "What goes into one takeaway box?",
+      "numberOfItems": 7,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Chilled chicken",
+          "description": "GN650TNPro upright fridge, 566 L · 4,534.41",
+          "url": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#comparison-1-row-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Frozen fries",
+          "description": "GN650BTPro upright freezer, 566 L · Get a quote",
+          "url": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#comparison-1-row-2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Breading",
+          "description": "Stainless bench, flour sifter, pans and scales · Get a quote",
+          "url": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#comparison-1-row-3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Frying",
+          "description": "ZH-102V open fryer, two 10 L tanks · 824.44",
+          "url": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#comparison-1-row-4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Slaw and assembly",
+          "description": "GNT2MTNPro refrigerated bench, 1,308 mm wide · 3,170.91",
+          "url": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#comparison-1-row-5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Pickup",
+          "description": "Packing counter, shelving and holding cabinet if needed · Get a quote",
+          "url": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#comparison-1-row-6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Wash and clean-up",
+          "description": "Handwash basin, warewashing, oil handling and cleaning kit · Check what stays",
+          "url": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#comparison-1-row-7"
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#image-cover",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/fried-chicken-shop-equipment-cost-china/chicken-strips-fries.jpg",
+      "description": "Chicken strips with a basket of fries and ketchup",
+      "creditText": "Shixart1985",
+      "creator": {
+        "@type": "Person",
+        "name": "Shixart1985"
+      },
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 1280,
+      "height": 852,
+      "url": "https://www.ddnzglobal.com/images/posts/fried-chicken-shop-equipment-cost-china/chicken-strips-fries.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#image-fridge",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/fried-chicken-shop-equipment-cost-china/fridge.webp",
+      "description": "GN650TNPro upright refrigerator with 730 × 870 mm footprint and 2,010 mm height.",
+      "creditText": "DDNZ Global",
+      "width": 452,
+      "height": 700,
+      "url": "https://www.ddnzglobal.com/images/posts/fried-chicken-shop-equipment-cost-china/fridge.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#image-freezer",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/fried-chicken-shop-equipment-cost-china/freezer.webp",
+      "description": "GN650BTPro upright freezer for frozen stock",
+      "creditText": "DDNZ Global",
+      "width": 452,
+      "height": 700,
+      "url": "https://www.ddnzglobal.com/images/posts/fried-chicken-shop-equipment-cost-china/freezer.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#image-bench",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/fried-chicken-shop-equipment-cost-china/bench.webp",
+      "description": "GNT2MTNPro two-door refrigerated workbench with a flat top, 1,308 mm wide.",
+      "creditText": "DDNZ Global",
+      "width": 900,
+      "height": 619,
+      "url": "https://www.ddnzglobal.com/images/posts/fried-chicken-shop-equipment-cost-china/bench.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#image-line",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/fried-chicken-shop-equipment-cost-china/fry-line.jpg",
+      "description": "A cook tending several fryers beneath a commercial extraction hood",
+      "creditText": "Krista",
+      "creator": {
+        "@type": "Person",
+        "name": "Krista"
+      },
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 1000,
+      "height": 666,
+      "url": "https://www.ddnzglobal.com/images/posts/fried-chicken-shop-equipment-cost-china/fry-line.jpg"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#image-twin",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/fried-chicken-shop-equipment-cost-china/zh-102v-twin-tank-electric-fryer.webp",
+      "description": "DDNZ catalogue ZH-102V twin-tank electric fryer with two control panels and two front drain valves",
+      "creditText": "DDNZ Global",
+      "width": 1200,
+      "height": 900,
+      "url": "https://www.ddnzglobal.com/images/posts/fried-chicken-shop-equipment-cost-china/zh-102v-twin-tank-electric-fryer.webp"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#image-single",
+      "contentUrl": "https://www.ddnzglobal.com/images/posts/fried-chicken-shop-equipment-cost-china/zh-101v-single-tank-electric-fryer.webp",
+      "description": "DDNZ catalogue ZH-101V single-tank electric fryer with one control panel and one front drain valve",
+      "creditText": "DDNZ Global",
+      "width": 1200,
+      "height": 900,
+      "url": "https://www.ddnzglobal.com/images/posts/fried-chicken-shop-equipment-cost-china/zh-101v-single-tank-electric-fryer.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I buy for one branch before ordering for five?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask for the trial quantity and price for each model. Before paying a deposit on the other four, agree on delivery dates, storage and the price for the second shipment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I already own a fridge or a fryer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Send the nameplate, dimensions and a photo of its position. Once you confirm it can stay, enter zero for that purchase and keep any relocation or connection costs in the budget."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this cover everything I need to open?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The worksheet covers kitchen equipment and installation. Budget separately for rent, front-of-house fit-out, licences, opening stock, packaging supplies, payroll and working capital."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DDNZ Global",
+          "item": "https://www.ddnzglobal.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ddnzglobal.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How Much Does Fried Chicken Shop Equipment from China Cost?",
+          "item": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/"
+        }
+      ]
+    }
+  ]
+}

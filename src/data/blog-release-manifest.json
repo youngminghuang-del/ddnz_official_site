@@ -1271,6 +1271,38 @@
         "image-cover": "File photo · Chattogram Port, April 2015",
         "image-coast": "Off Patenga, Chattogram · PJHubs"
       }
+    },
+    {
+      "slug": "fried-chicken-shop-equipment-cost-china",
+      "canonical": "https://www.ddnzglobal.com/blog/fried-chicken-shop-equipment-cost-china/",
+      "language": "en",
+      "notion_page_id": "447eac33-2618-81e6-a463-da3c53b6d120",
+      "release_file": "src/data/friedChickenShopRelease.json",
+      "schema_file": "src/data/fried-chicken-shop-equipment-cost-china-schema.json",
+      "reviewer": "Huang Matthew",
+      "publication_authorized": true,
+      "image_rights_confirmed": true,
+      "cover": "/images/posts/fried-chicken-shop-equipment-cost-china/chicken-strips-fries.jpg",
+      "images": [
+        "/images/posts/fried-chicken-shop-equipment-cost-china/chicken-strips-fries.jpg",
+        "/images/posts/fried-chicken-shop-equipment-cost-china/fridge.webp",
+        "/images/posts/fried-chicken-shop-equipment-cost-china/freezer.webp",
+        "/images/posts/fried-chicken-shop-equipment-cost-china/bench.webp",
+        "/images/posts/fried-chicken-shop-equipment-cost-china/fry-line.jpg",
+        "/images/posts/fried-chicken-shop-equipment-cost-china/zh-102v-twin-tank-electric-fryer.webp",
+        "/images/posts/fried-chicken-shop-equipment-cost-china/zh-101v-single-tank-electric-fryer.webp"
+      ],
+      "faq_count": 3,
+      "item_list_count": 7,
+      "image_captions": {
+        "image-cover": "",
+        "image-fridge": "",
+        "image-freezer": "",
+        "image-bench": "",
+        "image-line": "",
+        "image-twin": "",
+        "image-single": ""
+      }
     }
   ]
 }
