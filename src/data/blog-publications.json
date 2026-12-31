@@ -348,6 +348,12 @@
       "run_id": 52657093869,
       "commit": "a7ae1221c171b7ebe0e6d91050990697f181db7a",
       "source": "Successful Deploy to GitHub Pages step"
+    },
+    "fried-chicken-shop-equipment-cost-china": {
+      "published_at": "2026-12-31T01:54:59Z",
+      "run_id": 52881429608,
+      "commit": "d25b69a5b4cbecba123818d05a5d3c3e16133e13",
+      "source": "Successful Deploy to GitHub Pages step"
     }
   }
 }
